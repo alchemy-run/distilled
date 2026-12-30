@@ -135,7 +135,7 @@ export interface Project {
   /** Output only. The type of Management Project. This field is only populated if `is_management_project` is `true`. */
   managementType?: ProjectManagementTypeEnum | (string & {}) | undefined;
   /** The number uniquely identifying the project. Example: `415104041262` Read-only. */
-  projectNumber?: string | undefined;
+  projectNumber?: bigint | undefined;
   /** The optional user-assigned display name of the Project. When present it must be between 4 to 30 characters. Allowed characters are: lowercase and uppercase letters, numbers, hyphen, single-quote, double-quote, space, and exclamation point. Example: `My Project` Read-write. */
   name?: string | undefined;
   /** Output only. If this project is a Management Project, list of capabilities configured on the parent folder. Note, presence of any capability implies that this is a Management Project. Example: `folders/123/capabilities/app-management`. OUTPUT ONLY. */
@@ -973,7 +973,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           managementType: S.optional(S.String),
-          projectNumber: S.optional(S.String),
+          projectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           configuredCapabilities: S.optional(__S(120, __c15, 0)),
           parent: S.optional(__S(112, __c14, 0)),

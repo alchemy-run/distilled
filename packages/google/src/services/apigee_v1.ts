@@ -179,7 +179,7 @@ export interface GoogleTypeMoney {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
 }
 /** Request for AdjustAppGroupBalance. */
 export interface GoogleCloudApigeeV1AdjustAppGroupBalanceRequest {
@@ -197,7 +197,7 @@ export interface GoogleCloudApigeeV1AppGroupBalanceWallet {
   /** Current remaining balance of the AppGroup for a particular currency. */
   balance?: GoogleTypeMoney | undefined;
   /** Output only. Time at which the AppGroup last added credit to the account in milliseconds since epoch. */
-  lastCreditTime?: string | undefined;
+  lastCreditTime?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1AppGroupBalanceWalletList =
   Array<GoogleCloudApigeeV1AppGroupBalanceWallet>;
@@ -222,7 +222,7 @@ export interface GoogleCloudApigeeV1DeveloperBalanceWallet {
   /** Current remaining balance of the developer for a particular currency. */
   balance?: GoogleTypeMoney | undefined;
   /** Output only. Time at which the developer last added credit to the account in milliseconds since epoch. */
-  lastCreditTime?: string | undefined;
+  lastCreditTime?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1DeveloperBalanceWalletList =
   Array<GoogleCloudApigeeV1DeveloperBalanceWallet>;
@@ -515,7 +515,7 @@ export interface GoogleCloudApigeeV1SecurityIncident {
   /** Output only. Detection types which are part of the incident. Examples: Flooder, OAuth Abuser, Static Content Scraper, Anomaly Detection. */
   detectionTypes?: StringList | undefined;
   /** Total traffic detected as part of the incident. */
-  trafficCount?: string | undefined;
+  trafficCount?: bigint | undefined;
   /** Output only. The time when events associated with the incident were last detected. */
   lastDetectedTime?: string | undefined;
 }
@@ -1000,14 +1000,14 @@ export interface GoogleCloudApigeeV1ConnectorsPlatformConfig {
   /** Flag that specifies whether the Connectors Platform add-on is enabled. */
   enabled?: boolean | undefined;
   /** Output only. Time at which the Connectors Platform add-on expires in milliseconds since epoch. If unspecified, the add-on will never expire. */
-  expiresAt?: string | undefined;
+  expiresAt?: bigint | undefined;
 }
 /** Configurations of the API Security add-on. */
 export interface GoogleCloudApigeeV1ApiSecurityConfig {
   /** Flag that specifies whether the API security add-on is enabled. */
   enabled?: boolean | undefined;
   /** Output only. Time at which the API Security add-on expires in milliseconds since epoch. If unspecified, the add-on will never expire. */
-  expiresAt?: string | undefined;
+  expiresAt?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1AnalyticsConfigStateEnum =
   | "ADDON_STATE_UNSPECIFIED"
@@ -1024,7 +1024,7 @@ export interface GoogleCloudApigeeV1AnalyticsConfig {
   /** Output only. The state of the Analytics add-on. */
   state?: GoogleCloudApigeeV1AnalyticsConfigStateEnum | (string & {}) | undefined;
   /** Output only. Time at which the Analytics add-on expires in milliseconds since epoch. If unspecified, the add-on will never expire. */
-  expireTimeMillis?: string | undefined;
+  expireTimeMillis?: bigint | undefined;
 }
 /** Configuration for the Integration add-on. */
 export interface GoogleCloudApigeeV1IntegrationConfig {
@@ -1074,7 +1074,7 @@ export interface GoogleCloudApigeeV1Organization {
   /** Output only. Name of the Apigee organization. */
   name?: string | undefined;
   /** Output only. Time that the Apigee organization was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Output only. List of environments in the Apigee organization. */
   environments?: StringList | undefined;
   /** Optional. This field is needed only for customers using non-default data residency regions. Apigee stores some control plane data only in single region. This field determines which single region Apigee should use. For example: "us-west1" when control plane is in US or "europe-west2" when control plane is in EU. */
@@ -1095,7 +1095,7 @@ export interface GoogleCloudApigeeV1Organization {
   /** Required. Runtime type of the Apigee organization based on the Apigee subscription purchased. */
   runtimeType?: GoogleCloudApigeeV1OrganizationRuntimeTypeEnum | (string & {}) | undefined;
   /** Output only. Time that the Apigee organization is scheduled for deletion. */
-  expiresAt?: string | undefined;
+  expiresAt?: bigint | undefined;
   /** Optional. Flag that specifies if internet egress is restricted for VPC Service Controls. Valid only when runtime_type is `CLOUD` and disable_vpc_peering is `true`. */
   networkEgressRestricted?: boolean | undefined;
   /** Optional. Description of the Apigee organization. */
@@ -1113,7 +1113,7 @@ export interface GoogleCloudApigeeV1Organization {
   /** Not used by Apigee. */
   type?: GoogleCloudApigeeV1OrganizationTypeEnum | (string & {}) | undefined;
   /** Output only. Time that the Apigee organization was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Optional. Configuration for the Portals settings. */
   portalDisabled?: boolean | undefined;
   /** Optional. Cloud KMS key name used for encrypting control plane data that is stored in a multi region. Only used for the data residency region "US" or "EU". If not specified or [BillingType](#BillingType) is `EVALUATION`, a Google-Managed encryption key will be used. Format: `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*` */
@@ -1141,11 +1141,11 @@ export interface GoogleCloudApigeeV1DatastoreConfig {
 /** The data store defines the connection to export data repository (Cloud Storage, BigQuery), including the credentials used to access the data repository. */
 export interface GoogleCloudApigeeV1Datastore {
   /** Output only. Datastore last update time, in milliseconds since the epoch of 1970-01-01T00:00:00Z */
-  lastUpdateTime?: string | undefined;
+  lastUpdateTime?: bigint | undefined;
   /** Destination storage type. Supported types `gcs` or `bigquery`. */
   targetType?: string | undefined;
   /** Output only. Datastore create time, in milliseconds since the epoch of 1970-01-01T00:00:00Z */
-  createTime?: string | undefined;
+  createTime?: bigint | undefined;
   /** Required. Display name in UI */
   displayName?: string | undefined;
   /** Output only. Organization that the datastore belongs to */
@@ -1427,7 +1427,7 @@ export interface GoogleCloudApigeeV1ApiProduct {
   /** Optional. Configuration used to group Apigee proxies with gRPC services and method names. This grouping allows us to set quota for a particular proxy with the gRPC service name and method. If a method name is not set, this implies quota and authorization are applied to all gRPC methods implemented by that proxy for that particular gRPC service. */
   grpcOperationGroup?: GoogleCloudApigeeV1GrpcOperationGroup | undefined;
   /** Response only. Modified time of this environment as milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Scope of the quota decides how the quota counter gets applied and evaluate for quota violation. If the Scope is set as PROXY, then all the operations defined for the APIproduct that are associated with the same proxy will share the same quota counter set at the APIproduct level, making it a global counter at a proxy level. If the Scope is set as OPERATION, then each operations get the counter set at the API product dedicated, making it a local counter. Note that, the QuotaCounterScope applies only when an operation does not have dedicated quota set for itself. */
   quotaCounterScope?:
     | GoogleCloudApigeeV1ApiProductQuotaCounterScopeEnum
@@ -1438,7 +1438,7 @@ export interface GoogleCloudApigeeV1ApiProduct {
   /** Description of the API product. Include key information about the API product that is not captured by other fields. */
   description?: string | undefined;
   /** Response only. Creation time of this environment as milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Comma-separated list of API resources to be bundled in the API product. By default, the resource paths are mapped from the `proxy.pathsuffix` variable. The proxy path suffix is defined as the URI fragment following the ProxyEndpoint base path. For example, if the `apiResources` element is defined to be `/forecastrss` and the base path defined for the API proxy is `/weather`, then only requests to `/weather/forecastrss` are permitted by the API product. You can select a specific path, or you can select all subpaths with the following wildcard: - `/**`: Indicates that all sub-URIs are included. - `/*` : Indicates that only URIs one level down are included. By default, / supports the same resources as /** as well as the base path defined by the API proxy. For example, if the base path of the API proxy is `/v1/weatherapikey`, then the API product supports requests to `/v1/weatherapikey` and to any sub-URIs, such as `/v1/weatherapikey/forecastrss`, `/v1/weatherapikey/region/CA`, and so on. For more information, see Managing API products. */
   apiResources?: StringList | undefined;
   /** Configuration used to group Apigee proxies or remote services with resources, method types, and quotas. The resource refers to the resource URI (excluding the base path). With this grouping, the API product creator is able to fine-tune and give precise control over which REST methods have access to specific resources and how many calls can be made (using the `quota` setting). **Note:** The `api_resources` setting cannot be specified for both the API product and operation group; otherwise the call will fail. */
@@ -1474,9 +1474,9 @@ export type GoogleCloudApigeeV1RatePlanConsumptionPricingTypeEnum =
 /** API call volume range and the fees charged when the total number of API calls is within the range. */
 export interface GoogleCloudApigeeV1RateRange {
   /** Ending value of the range. Set to 0 or `null` for the last range of values. */
-  end?: string | undefined;
+  end?: bigint | undefined;
   /** Starting value of the range. Set to 0 or `null` for the initial range of values. */
-  start?: string | undefined;
+  start?: bigint | undefined;
   /** Fee to charge when total number of API calls falls within this range. */
   fee?: GoogleTypeMoney | undefined;
 }
@@ -1484,23 +1484,23 @@ export type GoogleCloudApigeeV1RateRangeList = Array<GoogleCloudApigeeV1RateRang
 /** API call volume range and the percentage of revenue to share with the developer when the total number of API calls is within the range. */
 export interface GoogleCloudApigeeV1RevenueShareRange {
   /** Ending value of the range. Set to 0 or `null` for the last range of values. */
-  end?: string | undefined;
+  end?: bigint | undefined;
   /** Percentage of the revenue to be shared with the developer. For example, to share 21 percent of the total revenue with the developer, set this value to 21. Specify a decimal number with a maximum of two digits following the decimal point. */
   sharePercentage?: number | undefined;
   /** Starting value of the range. Set to 0 or `null` for the initial range of values. */
-  start?: string | undefined;
+  start?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1RevenueShareRangeList = Array<GoogleCloudApigeeV1RevenueShareRange>;
 /** Rate plan details. */
 export interface GoogleCloudApigeeV1RatePlan {
   /** Time when the rate plan becomes active in milliseconds since epoch. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
   /** Frequency at which the fixed fee is charged. */
   fixedFeeFrequency?: number | undefined;
   /** Frequency at which the customer will be billed. */
   billingPeriod?: GoogleCloudApigeeV1RatePlanBillingPeriodEnum | (string & {}) | undefined;
   /** Time when the rate plan will expire in milliseconds since epoch. Set to 0 or `null` to indicate that the rate plan should never expire. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
   /** Name of the API product that the rate plan is associated with. */
   apiproduct?: string | undefined;
   /** DEPRECATED: This field is no longer supported and will eventually be removed when Apigee Hybrid 1.5/1.6 is no longer supported. Instead, use the `billingType` field inside `DeveloperMonetizationConfig` resource. Flag that specifies the billing account type, prepaid or postpaid. */
@@ -1513,7 +1513,7 @@ export interface GoogleCloudApigeeV1RatePlan {
   /** Fixed amount that is charged at a defined interval and billed in advance of use of the API product. The fee will be prorated for the first billing period. */
   fixedRecurringFee?: GoogleTypeMoney | undefined;
   /** Output only. Time that the rate plan was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Current state of the rate plan (draft or published). */
   state?: GoogleCloudApigeeV1RatePlanStateEnum | (string & {}) | undefined;
   /** Method used to calculate the revenue that is shared with developers. */
@@ -1521,7 +1521,7 @@ export interface GoogleCloudApigeeV1RatePlan {
   /** Output only. Name of the rate plan. */
   name?: string | undefined;
   /** Output only. Time the rate plan was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Currency to be used for billing. Consists of a three-letter code as defined by the [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) standard. */
   currencyCode?: string | undefined;
   /** Description of the rate plan. */
@@ -1643,9 +1643,9 @@ export interface GoogleCloudApigeeV1ApiProxyRevision {
   /** Output only. This field will be marked as true if revision contains any policies marked as extensible. */
   hasExtensiblePolicy?: boolean | undefined;
   /** Time that the API proxy revision was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Time that the API proxy revision was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Metadata describing the API proxy revision as a key-value map. */
   entityMetaDataAsProperties?: StringMap | undefined;
 }
@@ -1682,7 +1682,7 @@ export interface GoogleCloudApigeeV1AppGroup {
   /** Optional. Email of the AppGroup. */
   email?: string | undefined;
   /** Output only. Created time as milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** A reference to the associated storefront/marketplace. */
   channelUri?: string | undefined;
   /** A list of attributes */
@@ -1698,7 +1698,7 @@ export interface GoogleCloudApigeeV1AppGroup {
   /** Valid values are `active` or `inactive`. Note that the status of the AppGroup should be updated via UpdateAppGroupRequest by setting the action as `active` or `inactive`. */
   status?: string | undefined;
   /** Output only. Modified time as milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** app group name displayed in the UI */
   displayName?: string | undefined;
 }
@@ -1725,19 +1725,19 @@ export interface GoogleCloudApigeeV1Credential {
   /** Secret key. */
   consumerSecret?: Redacted.Redacted<string> | undefined;
   /** Time the credential was issued in milliseconds since epoch. */
-  issuedAt?: string | undefined;
+  issuedAt?: bigint | undefined;
   /** List of API products this credential can be used for. */
   apiProducts?: GoogleCloudApigeeV1ApiProductRefList | undefined;
   /** Status of the credential. Valid values include `approved` or `revoked`. */
   status?: string | undefined;
   /** Time the credential will expire in milliseconds since epoch. */
-  expiresAt?: string | undefined;
+  expiresAt?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1CredentialList = Array<GoogleCloudApigeeV1Credential>;
 /** Response for [GetAppGroupApp].[AppGroupApps.GetAppGroupApp], [CreateAppGroupAppRequest].[AppGroupApp.CreateAppGroupAppRequest] and [DeleteAppGroupApp].[AppGroupApp.DeleteAppGroupApp] */
 export interface GoogleCloudApigeeV1AppGroupApp {
   /** Output only. Time the AppGroup app was modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Output only. Set of credentials for the AppGroup app consisting of the consumer key/secret pairs associated with the API products. */
   credentials?: GoogleCloudApigeeV1CredentialList | undefined;
   /** Callback URL used by OAuth 2.0 authorization servers to communicate authorization codes back to AppGroup apps. */
@@ -1745,13 +1745,13 @@ export interface GoogleCloudApigeeV1AppGroupApp {
   /** Immutable. ID of the AppGroup app. */
   appId?: string | undefined;
   /** Output only. Time the AppGroup app was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Immutable. Name of the AppGroup app whose resource name format is of syntax (organizations/*\/appgroups/*\/apps/*). */
   name?: string | undefined;
   /** List of API products associated with the AppGroup app. */
   apiProducts?: StringList | undefined;
   /** Immutable. Expiration time, in seconds, for the consumer key that is generated for the AppGroup app. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
-  keyExpiresIn?: string | undefined;
+  keyExpiresIn?: bigint | undefined;
   /** Scopes to apply to the AppGroup app. The specified scopes must already exist for the API product that you associate with the AppGroup app. */
   scopes?: StringList | undefined;
   /** List of attributes for the AppGroup app. */
@@ -1781,19 +1781,19 @@ export interface GoogleCloudApigeeV1AppGroupAppKey {
   /** Immutable. Consumer key. */
   consumerKey?: string | undefined;
   /** Output only. Time the AppGroup app expires in milliseconds since epoch. */
-  expiresAt?: string | undefined;
+  expiresAt?: bigint | undefined;
   /** Status of the credential. Valid values include `approved` or `revoked`. */
   status?: string | undefined;
   /** Scopes to apply to the app. The specified scope names must already be defined for the API product that you associate with the app. */
   scopes?: StringList | undefined;
   /** Output only. Time the AppGroup app was created in milliseconds since epoch. */
-  issuedAt?: string | undefined;
+  issuedAt?: bigint | undefined;
   /** List of attributes associated with the credential. */
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
   /** Output only. List of API products and its status for which the credential can be used. **Note**: Use UpdateAppGroupAppKeyApiProductRequest API to make the association after the consumer key and secret are created. */
   apiProducts?: GoogleCloudApigeeV1APIProductAssociationList | undefined;
   /** Immutable. Expiration time, in seconds, for the consumer key. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
-  expiresInSeconds?: string | undefined;
+  expiresInSeconds?: bigint | undefined;
   /** Secret key. */
   consumerSecret?: Redacted.Redacted<string> | undefined;
 }
@@ -1806,17 +1806,17 @@ export interface CreateOrganizationsAppgroupsAppsKeysRequest extends GoogleCloud
 /** AppGroup Subscription details. */
 export interface GoogleCloudApigeeV1AppGroupSubscription {
   /** Output only. Time when the API product subscription was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Output only. Time when the API product subscription ends in milliseconds since epoch. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
   /** Output only. Name of the API product subscription. */
   name?: string | undefined;
   /** Output only. Time when the API product subscription was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Required. Name of the API product for which the appgroup is purchasing a subscription. */
   apiproduct?: string | undefined;
   /** Output only. Time when the API product subscription starts in milliseconds since epoch. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
 }
 export interface CreateOrganizationsAppgroupsSubscriptionsRequest extends GoogleCloudApigeeV1AppGroupSubscription {
   /** Selector specifying which fields to include in a partial response. */
@@ -1840,9 +1840,9 @@ export interface GoogleCloudApigeeV1DataCollector {
   /** ID of the data collector. Must begin with `dc_`. */
   name?: string | undefined;
   /** Output only. The time at which the Data Collector was last updated in milliseconds since the epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Output only. The time at which the data collector was created in milliseconds since the epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
 }
 export interface CreateOrganizationsDatacollectorsRequest extends GoogleCloudApigeeV1DataCollector {
   /** Selector specifying which fields to include in a partial response. */
@@ -1854,7 +1854,7 @@ export interface CreateOrganizationsDatacollectorsRequest extends GoogleCloudApi
 }
 export interface GoogleCloudApigeeV1Developer {
   /** Output only. Time at which the developer was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Access type. */
   accessType?: string | undefined;
   /** Developer app family. */
@@ -1876,7 +1876,7 @@ export interface GoogleCloudApigeeV1Developer {
   /** Required. First name of the developer. */
   firstName?: string | undefined;
   /** Output only. Time at which the developer was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Output only. Name of the Apigee organization in which the developer resides. */
   organizationName?: string | undefined;
   /** Output only. Status of the developer. Valid values are `active` and `inactive`. */
@@ -1894,7 +1894,7 @@ export interface GoogleCloudApigeeV1DeveloperApp {
   /** Output only. Set of credentials for the developer app consisting of the consumer key/secret pairs associated with the API products. */
   credentials?: GoogleCloudApigeeV1CredentialList | undefined;
   /** Output only. Time the developer app was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Name of the developer app. */
   name?: string | undefined;
   /** List of API products associated with the developer app. */
@@ -1904,9 +1904,9 @@ export interface GoogleCloudApigeeV1DeveloperApp {
   /** Developer app family. */
   appFamily?: string | undefined;
   /** Expiration time, in milliseconds, for the consumer key that is generated for the developer app. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
-  keyExpiresIn?: string | undefined;
+  keyExpiresIn?: bigint | undefined;
   /** Output only. Time the developer app was modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** ID of the developer. */
   developerId?: string | undefined;
   /** Scopes to apply to the developer app. The specified scopes must already exist for the API product that you associate with the developer app. */
@@ -1925,7 +1925,7 @@ export interface CreateOrganizationsDevelopersAppsRequest extends GoogleCloudApi
 export type DocumentList = Array<unknown>;
 export interface GoogleCloudApigeeV1DeveloperAppKey {
   /** Input only. Expiration time, in seconds, for the consumer key. If not set or left to the default value of `-1`, the API key never expires. The expiration time can't be updated after it is set. */
-  expiresInSeconds?: string | undefined;
+  expiresInSeconds?: bigint | undefined;
   /** List of attributes associated with the credential. */
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
   /** List of API products for which the credential can be used. **Note**: Do not specify the list of API products when creating a consumer key and secret for a developer app. Instead, use the UpdateDeveloperAppKey API to make the association after the consumer key and secret are created. */
@@ -1935,9 +1935,9 @@ export interface GoogleCloudApigeeV1DeveloperAppKey {
   /** Consumer key. */
   consumerKey?: string | undefined;
   /** Time the developer app expires in milliseconds since epoch. */
-  expiresAt?: string | undefined;
+  expiresAt?: bigint | undefined;
   /** Time the developer app was created in milliseconds since epoch. */
-  issuedAt?: string | undefined;
+  issuedAt?: bigint | undefined;
   /** Status of the credential. Valid values include `approved` or `revoked`. */
   status?: string | undefined;
   /** Secret key. */
@@ -1962,13 +1962,13 @@ export interface GoogleCloudApigeeV1DeveloperSubscription {
   /** Output only. Name of the API product subscription. */
   name?: string | undefined;
   /** Output only. Time when the API product subscription was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Time when the API product subscription starts in milliseconds since epoch. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
   /** Output only. Time when the API product subscription was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Time when the API product subscription ends in milliseconds since epoch. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
 }
 export interface CreateOrganizationsDevelopersSubscriptionsRequest extends GoogleCloudApigeeV1DeveloperSubscription {
   /** Selector specifying which fields to include in a partial response. */
@@ -2067,13 +2067,13 @@ export interface GoogleCloudApigeeV1EnvironmentGroup {
   /** Output only. State of the environment group. Values other than ACTIVE means the resource is not ready to use. */
   state?: GoogleCloudApigeeV1EnvironmentGroupStateEnum | (string & {}) | undefined;
   /** Output only. The time at which the environment group was last updated as milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** ID of the environment group. */
   name?: string | undefined;
   /** Required. Host names for this environment group. */
   hostnames?: StringList | undefined;
   /** Output only. The time at which the environment group was created as milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
 }
 export interface CreateOrganizationsEnvgroupsRequest extends Omit<
   GoogleCloudApigeeV1EnvironmentGroup,
@@ -2093,7 +2093,7 @@ export interface GoogleCloudApigeeV1EnvironmentGroupAttachment {
   /** Required. ID of the attached environment. */
   environment?: string | undefined;
   /** Output only. The time at which the environment group attachment was created as milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** ID of the environment group attachment. */
   name?: string | undefined;
 }
@@ -2135,11 +2135,11 @@ export type GoogleCloudApigeeV1EnvironmentTypeEnum =
 /** NodeConfig for setting the min/max number of nodes associated with the environment. */
 export interface GoogleCloudApigeeV1NodeConfig {
   /** Optional. The minimum total number of gateway nodes that the is reserved for all instances that has the specified environment. If not specified, the default is determined by the recommended minimum number of nodes for that gateway. */
-  minNodeCount?: string | undefined;
+  minNodeCount?: bigint | undefined;
   /** Optional. The maximum total number of gateway nodes that the is reserved for all instances that has the specified environment. If not specified, the default is determined by the recommended maximum number of nodes for that gateway. */
-  maxNodeCount?: string | undefined;
+  maxNodeCount?: bigint | undefined;
   /** Output only. The current total number of gateway nodes that each environment currently has across all instances. */
-  currentAggregateNodeCount?: string | undefined;
+  currentAggregateNodeCount?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1EnvironmentDeploymentTypeEnum =
   | "DEPLOYMENT_TYPE_UNSPECIFIED"
@@ -2155,7 +2155,7 @@ export interface GoogleCloudApigeeV1Environment {
   /** Output only. State of the environment. Values other than ACTIVE means the resource is not ready to use. */
   state?: GoogleCloudApigeeV1EnvironmentStateEnum | (string & {}) | undefined;
   /** Output only. Last modification time of this environment as milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Optional. Description of the environment. */
   description?: string | undefined;
   hasAttachedFlowHooks?: boolean | undefined;
@@ -2170,7 +2170,7 @@ export interface GoogleCloudApigeeV1Environment {
   /** Optional. Key-value pairs that may be used for customizing the environment. */
   properties?: GoogleCloudApigeeV1Properties | undefined;
   /** Output only. Creation time of this environment as milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Optional. Deployment type supported by the environment. The deployment type can be set when creating the environment and cannot be changed. When you enable archive deployment, you will be **prevented from performing** a [subset of actions](/apigee/docs/api-platform/local-development/overview#prevented-actions) within the environment, including: * Managing the deployment of API proxy or shared flow revisions * Creating, updating, or deleting resource files * Creating, updating, or deleting target servers */
   deploymentType?: GoogleCloudApigeeV1EnvironmentDeploymentTypeEnum | (string & {}) | undefined;
 }
@@ -2238,7 +2238,7 @@ export interface GoogleCloudApigeeV1DebugSession {
   /** A unique ID for this DebugSession. */
   name?: string | undefined;
   /** Optional. The time in seconds after which this DebugSession should end. This value will override the value in query param, if both are provided. */
-  timeout?: string | undefined;
+  timeout?: bigint | undefined;
   /** Optional. The length of time, in seconds, that this debug session is valid, starting from when it's received in the control plane. Min = 1, Max = 15, Default = 10. */
   validity?: number | undefined;
   /** Optional. The maximum number of bytes captured from the response payload. Min = 0, Max = 5120, Default = 5120. */
@@ -2259,12 +2259,12 @@ export interface CreateOrganizationsEnvironmentsApisRevisionsDebugsessionsReques
   /** Required. The resource name of the API Proxy revision deployment for which to create the DebugSession. Must be of the form `organizations/{organization}/environments/{environment}/apis/{api}/revisions/{revision}`. If the API proxy resource has the `space` attribute set, IAM permissions are checked differently . To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
   parent: string;
   /** Optional. The time in seconds after which this DebugSession should end. A timeout specified in DebugSession will overwrite this value. */
-  timeout?: string | undefined;
+  timeout?: bigint | undefined;
 }
 /** Archive Deployment information. */
 export interface GoogleCloudApigeeV1ArchiveDeployment {
   /** Output only. The time at which the Archive Deployment was created in milliseconds since the epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Input only. The Google Cloud Storage signed URL returned from GenerateUploadUrl and used to upload the Archive zip file. */
   gcsUri?: string | undefined;
   /** Output only. A reference to the LRO that created this Archive Deployment in the following format: `organizations/{org}/operations/{id}` */
@@ -2274,7 +2274,7 @@ export interface GoogleCloudApigeeV1ArchiveDeployment {
   /** Name of the Archive Deployment in the following format: `organizations/{org}/environments/{env}/archiveDeployments/{id}`. */
   name?: string | undefined;
   /** Output only. The time at which the Archive Deployment was updated in milliseconds since the epoch. */
-  updatedAt?: string | undefined;
+  updatedAt?: bigint | undefined;
 }
 export interface CreateOrganizationsEnvironmentsArchiveDeploymentsRequest extends GoogleCloudApigeeV1ArchiveDeployment {
   /** Selector specifying which fields to include in a partial response. */
@@ -2325,11 +2325,11 @@ export interface GoogleCloudApigeeV1CertInfo {
   /** Flag that specifies whether the certificate is valid. Flag is set to `Yes` if the certificate is valid, `No` if expired, or `Not yet` if not yet valid. */
   isValid?: string | undefined;
   /** X.509 `notBefore` validity period in milliseconds since epoch. */
-  validFrom?: string | undefined;
+  validFrom?: bigint | undefined;
   /** X.509 issuer. */
   issuer?: string | undefined;
   /** X.509 `notAfter` validity period in milliseconds since epoch. */
-  expiryDate?: string | undefined;
+  expiryDate?: bigint | undefined;
   /** X.509 serial number. */
   serialNumber?: string | undefined;
   /** X.509 basic constraints extension. */
@@ -2439,7 +2439,7 @@ export interface GoogleCloudApigeeV1AsyncQuery {
   /** Creation time of the query. */
   created?: string | undefined;
   /** ResultRows is available only after the query is completed. */
-  resultRows?: string | undefined;
+  resultRows?: bigint | undefined;
   /** Last updated timestamp for the query. */
   updated?: string | undefined;
   /** ResultFileSize is available only after the query is completed. */
@@ -2504,6 +2504,7 @@ export interface GoogleCloudApigeeV1SecurityActionFlag {
   /** Optional. A list of HTTP headers to be sent to the target in case of a FLAG SecurityAction. Limit 5 headers per SecurityAction. At least one is mandatory. */
   headers?: GoogleCloudApigeeV1SecurityActionHttpHeaderList | undefined;
 }
+export type LongList = Array<bigint>;
 /** The following are a list of conditions. A valid SecurityAction must contain at least one condition. Within a condition, each element is ORed. Across conditions elements are ANDed. For example if a SecurityAction has the following: ip_address_ranges: ["ip1", "ip2"] and bot_reasons: ["Flooder", "Robot Abuser"] then this is interpreted as: enforce the action if the incoming request has ((ip_address_ranges = "ip1" OR ip_address_ranges = "ip2") AND (bot_reasons="Flooder" OR bot_reasons="Robot Abuser")). Conditions other than ip_address_ranges and bot_reasons cannot be ANDed. */
 export interface GoogleCloudApigeeV1SecurityActionConditionConfig {
   /** Optional. A list of API keys. Limit 1000 per action. */
@@ -2517,7 +2518,7 @@ export interface GoogleCloudApigeeV1SecurityActionConditionConfig {
   /** Optional. Act only on particular HTTP methods. E.g. A read-only API can block POST/PUT/DELETE methods. Accepted values are: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE and PATCH. */
   httpMethods?: StringList | undefined;
   /** Optional. A list of ASN numbers to act on, e.g. 23. https://en.wikipedia.org/wiki/Autonomous_system_(Internet) This uses int64 instead of uint32 because of https://linter.aip.dev/141/forbidden-types. */
-  asns?: StringList | undefined;
+  asns?: LongList | undefined;
   /** Optional. A list of API Products. Limit 1000 per action. */
   apiProducts?: StringList | undefined;
   /** Optional. A list of developers. Limit 1000 per action. */
@@ -2650,7 +2651,7 @@ export interface GoogleCloudApigeeV1SecurityReport {
   /** Output only. Last updated timestamp for the query. */
   updated?: string | undefined;
   /** ResultRows is available only after the query is completed. */
-  resultRows?: string | undefined;
+  resultRows?: bigint | undefined;
   /** Query state could be "enqueued", "running", "completed", "expired" and "failed". */
   state?: string | undefined;
   /** Creation time of the query. */
@@ -2848,7 +2849,7 @@ export interface GoogleCloudApigeeV1MaintenanceUpdatePolicy {
 /** Apigee runtime instance. */
 export interface GoogleCloudApigeeV1Instance {
   /** Output only. Time the instance was last modified in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Output only. Resource name of the service attachment created for the instance in the format: `projects/*\/regions/*\/serviceAttachments/*` Apigee customers can privately forward traffic to this service attachment using the PSC endpoints. */
   serviceAttachment?: string | undefined;
   /** Optional. Customer accept list represents the list of projects (id/number) on customer side that can privately connect to the service attachment. It is an optional field which the customers can provide during the instance creation. By default, the customer project associated with the Apigee organization will be included to the list. */
@@ -2882,7 +2883,7 @@ export interface GoogleCloudApigeeV1Instance {
   /** Required. Compute Engine location where the instance resides. */
   location?: string | undefined;
   /** Output only. Time the instance was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Output only. Version of the runtime system running in the instance. The runtime system is the set of components that serve the API Proxy traffic in your Environments. */
   runtimeVersion?: string | undefined;
 }
@@ -2895,7 +2896,7 @@ export interface CreateOrganizationsInstancesRequest extends GoogleCloudApigeeV1
 /** InstanceAttachment represents the installation of an environment onto an instance. */
 export interface GoogleCloudApigeeV1InstanceAttachment {
   /** Output only. Time the attachment was created in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Output only. ID of the attachment. */
   name?: string | undefined;
   /** ID of the attached environment. */
@@ -3007,7 +3008,7 @@ export interface GoogleCloudApigeeV1CustomReport {
   /** Legacy field: not used. This field contains the top k parameter value for restricting the result */
   topk?: string | undefined;
   /** Output only. Last viewed time of this entity as milliseconds since epoch */
-  lastViewedAt?: string | undefined;
+  lastViewedAt?: bigint | undefined;
   /** Required. Unique identifier for the report T his is a legacy field used to encode custom report unique id */
   name?: string | undefined;
   /** Legacy field: not used This field contains the limit for the result retrieved */
@@ -3027,7 +3028,7 @@ export interface GoogleCloudApigeeV1CustomReport {
   /** Legacy field: not used much. Contains the list of sort by columns */
   sortByCols?: StringList | undefined;
   /** Output only. Modified time of this entity as milliseconds since epoch. json key: lastModifiedAt */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** This is the display name for the report */
   displayName?: string | undefined;
   /** Legacy field: not used. Contains the end time for the report */
@@ -3035,7 +3036,7 @@ export interface GoogleCloudApigeeV1CustomReport {
   /** This field contains report properties such as ui metadata etc. */
   properties?: GoogleCloudApigeeV1ReportPropertyList | undefined;
   /** Output only. Unix time when the app was created json key: createdAt */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Required. This contains the list of metrics */
   metrics?: GoogleCloudApigeeV1CustomReportMetricList | undefined;
   /** Legacy field: not used. This field contains a list of tags associated with custom report */
@@ -3211,7 +3212,7 @@ export interface GoogleCloudApigeeV1SecurityProfile {
   /** List of environments attached to security profile. */
   environments?: GoogleCloudApigeeV1SecurityProfileEnvironmentList | undefined;
   /** Output only. Revision ID of the security profile. */
-  revisionId?: string | undefined;
+  revisionId?: bigint | undefined;
   /** Description of the security profile. */
   description?: string | undefined;
   /** Output only. DEPRECATED: DO NOT USE The time when revision was published. Once published, the security profile revision cannot be updated further and can be attached to environments. */
@@ -3244,7 +3245,7 @@ export interface GoogleCloudApigeeV1SecurityProfileEnvironmentAssociation {
   /** Output only. The time when environment was attached to the security profile. */
   attachTime?: string | undefined;
   /** DEPRECATED: DO NOT USE Revision ID of the security profile. */
-  securityProfileRevisionId?: string | undefined;
+  securityProfileRevisionId?: bigint | undefined;
   /** Immutable. The environment ID that the profile is attached to, e.g. `prod`. This is the bare environment ID, not a full resource name; see b/288477507. */
   name?: string | undefined;
 }
@@ -3345,7 +3346,7 @@ export interface GoogleCloudApigeeV1SharedFlowRevision {
   /** A textual description of the shared flow revision. */
   contextInfo?: string | undefined;
   /** Time at which this shared flow revision was most recently modified, in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Output only. Resource file validation findings, such as problems in OpenAPI specs, from the create or update call that produced this revision. Findings are stored with the revision and returned on later `Get` calls. Each finding keeps the severity it had when the upload was checked. Without `treat_resource_file_validation_errors_as_warnings`, any finding, `WARNING` included, would have blocked the upload. The severity only says how serious the problem is. At most 100 findings are returned, errors before warnings. The total number of findings is in `resource_file_validation_error_count`. Each entry's `details` include a `google.rpc.ErrorInfo` with domain `apigee.googleapis.com`. Its `reason` is the finding category in UPPER_SNAKE_CASE (for example, `PARSE_ERROR`), and its `metadata` has the `file`, the `location` in the file as an RFC 6901 JSON Pointer (for example, `/paths/~1pets/get`), and the `severity` (`ERROR` or `WARNING`). */
   resourceFileValidationErrors?: GoogleRpcStatusList | undefined;
   /** The resource files included in this shared flow revision. */
@@ -3365,7 +3366,7 @@ export interface GoogleCloudApigeeV1SharedFlowRevision {
   /** The resource ID of this revision. */
   revision?: string | undefined;
   /** Time at which this shared flow revision was created, in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** A list of the resources included in this shared flow revision formatted as "{type}://{name}". */
   resources?: StringList | undefined;
   /** Description of the shared flow revision. */
@@ -3382,7 +3383,7 @@ export interface GoogleCloudApigeeV1ApiCategory {
   /** ID of the category (a UUID). */
   id?: string | undefined;
   /** Time the category was last modified in milliseconds since epoch. */
-  updateTime?: string | undefined;
+  updateTime?: bigint | undefined;
   /** Name of the category. */
   name?: string | undefined;
 }
@@ -3420,7 +3421,7 @@ export interface GoogleCloudApigeeV1ApiDoc {
   /** Optional. Whether a callback URL is required when this catalog item's API product is enabled in a developer app. When true, a portal user will be required to input a URL when managing the app (this is typically used for the app's OAuth flow). */
   requireCallbackUrl?: boolean | undefined;
   /** Output only. The ID of the catalog item. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Optional. DEPRECATED: use the `published` field instead */
   visibility?: boolean | undefined;
   /** Required. The user-facing name of the catalog item. `title` must be a non-empty string with a max length of 255 characters. */
@@ -3430,7 +3431,7 @@ export interface GoogleCloudApigeeV1ApiDoc {
   /** Required. Immutable. The `name` field of the associated [API product](/apigee/docs/reference/apis/apigee/rest/v1/organizations.apiproducts). A portal may have only one catalog item associated with a given API product. */
   apiProductName?: string | undefined;
   /** Output only. Time the catalog item was last modified in milliseconds since epoch. */
-  modified?: string | undefined;
+  modified?: bigint | undefined;
   /** Optional. The IDs of the API categories to which this catalog item belongs. */
   categoryIds?: StringList | undefined;
   /** Optional. DEPRECATED: manage documentation through the `getDocumentation` and `updateDocumentation` methods */
@@ -3579,9 +3580,9 @@ export interface GoogleCloudApigeeV1EntityMetadata {
   /** The type of entity described */
   subType?: string | undefined;
   /** Time at which the API proxy was most recently modified, in milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Time at which the API proxy was created, in milliseconds since epoch. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1ApiProxyApiProxyTypeEnum =
   | "API_PROXY_TYPE_UNSPECIFIED"
@@ -3992,11 +3993,11 @@ export interface GoogleCloudApigeeV1PodStatus {
   /** Name of the pod which is reporting the status. */
   podName?: string | undefined;
   /** Time the pod status was reported in milliseconds since epoch. */
-  podStatusTime?: string | undefined;
+  podStatusTime?: bigint | undefined;
   /** Time the proxy was deployed in milliseconds since epoch. */
-  deploymentTime?: string | undefined;
+  deploymentTime?: bigint | undefined;
   /** Time the deployment status was reported in milliseconds since epoch. */
-  deploymentStatusTime?: string | undefined;
+  deploymentStatusTime?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1PodStatusList = Array<GoogleCloudApigeeV1PodStatus>;
 export type GoogleCloudApigeeV1DeploymentStateEnum =
@@ -4056,7 +4057,7 @@ export interface GoogleCloudApigeeV1Deployment {
   /** Status reported by runtime pods. **Note**: **This field is deprecated**. Runtime versions 1.3 and above report instance level status rather than pod status. */
   pods?: GoogleCloudApigeeV1PodStatusList | undefined;
   /** Time the API proxy was marked `deployed` in the control plane in millisconds since epoch. */
-  deployStartTime?: string | undefined;
+  deployStartTime?: bigint | undefined;
   /** Current state of the deployment. **Note**: This field is displayed only when viewing deployment status. */
   state?: GoogleCloudApigeeV1DeploymentStateEnum | undefined;
   /** Status reported by each runtime instance. **Note**: This field is displayed only when viewing deployment status. */
@@ -4240,7 +4241,7 @@ export interface GoogleCloudApigeeV1ApiSecurityRuntimeConfig {
   /** Time that the API Security Runtime configuration was updated. */
   updateTime?: string | undefined;
   /** Revision ID of the API Security Runtime configuration. The higher the value, the more recently the configuration was deployed. */
-  revisionId?: string | undefined;
+  revisionId?: bigint | undefined;
   /** Unique ID for the API Security Runtime configuration. The ID will only change if the environment is deleted and recreated. */
   uid?: string | undefined;
 }
@@ -4546,7 +4547,7 @@ export interface GoogleCloudApigeeV1DeploymentGroupConfig {
   /** Unique ID. The ID will only change if the deployment group is deleted and recreated. */
   uid?: string | undefined;
   /** Revision number which can be used by the runtime to detect if the deployment group has changed between two versions. */
-  revisionId?: string | undefined;
+  revisionId?: bigint | undefined;
   /** Type of the deployment group, which will be either Standard or Extensible. */
   deploymentGroupType?: GoogleCloudApigeeV1DeploymentGroupConfigDeploymentGroupTypeEnum | undefined;
   /** Name of the deployment group in the following format: `organizations/{org}/environments/{env}/deploymentGroups/{group}`. */
@@ -4635,11 +4636,11 @@ export interface GoogleCloudApigeeV1EnvironmentConfig {
   /** Deprecated: Envoy-based configurable gateways are no longer supported. The location for the config blob of API Runtime Control, aka Envoy Adapter, for op-based authentication as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based gateways. */
   arcConfigLocation?: string | undefined;
   /** DEPRECATED: Use revision_id. */
-  sequenceNumber?: string | undefined;
+  sequenceNumber?: bigint | undefined;
   /** List of keystores in the environment. */
   keystores?: GoogleCloudApigeeV1KeystoreConfigList | undefined;
   /** Revision ID of the environment configuration. The higher the value, the more recently the configuration was deployed. */
-  revisionId?: string | undefined;
+  revisionId?: bigint | undefined;
   /** Time that the environment configuration was created. */
   createTime?: string | undefined;
   /** Trace configurations. Contains config for the environment and config overrides for specific API proxies. */
@@ -4673,7 +4674,7 @@ export interface GoogleCloudApigeeV1EnvironmentConfig {
   /** The latest runtime configurations for add-ons. */
   addonsConfig?: GoogleCloudApigeeV1RuntimeAddonsConfig | undefined;
   /** Revision ID for environment-scoped resources (e.g. target servers, keystores) in this config. This ID will increment any time a resource not scoped to a deployment group changes. */
-  envScopedRevisionId?: string | undefined;
+  envScopedRevisionId?: bigint | undefined;
 }
 export type GetDeployedIngressConfigOrganizationsViewEnum =
   | "INGRESS_CONFIG_VIEW_UNSPECIFIED"
@@ -4706,7 +4707,7 @@ export interface GoogleCloudApigeeV1RoutingRule {
   /** Name of a deployment group in an environment bound to the environment group in the following format: `organizations/{org}/environment/{env}/deploymentGroups/{group}` Only one of environment or deployment_group will be set. */
   deploymentGroup?: string | undefined;
   /** The env group config revision_id when this rule was added or last updated. This value is set when the rule is created and will only update if the the environment_id changes. It is used to determine if the runtime is up to date with respect to this rule. This field is omitted from the IngressConfig unless the GetDeployedIngressConfig API is called with view=FULL. */
-  envGroupRevision?: string | undefined;
+  envGroupRevision?: bigint | undefined;
   /** URI path prefix used to route to the specified environment. May contain one or more wildcards. For example, path segments consisting of a single `*` character will match any string. */
   basepath?: string | undefined;
   /** The resource name of the proxy revision that is receiving this basepath in the following format: `organizations/{org}/apis/{api}/revisions/{rev}`. This field is omitted from the IngressConfig unless the GetDeployedIngressConfig API is called with view=FULL. */
@@ -4716,7 +4717,7 @@ export type GoogleCloudApigeeV1RoutingRuleList = Array<GoogleCloudApigeeV1Routin
 /** EnvironmentGroupConfig is a revisioned snapshot of an EnvironmentGroup and its associated routing rules. */
 export interface GoogleCloudApigeeV1EnvironmentGroupConfig {
   /** Revision id that defines the ordering of the EnvironmentGroupConfig resource. The higher the revision, the more recently the configuration was deployed. */
-  revisionId?: string | undefined;
+  revisionId?: bigint | undefined;
   /** Host names for the environment group. */
   hostnames?: StringList | undefined;
   /** A unique id for the environment group config that will only change if the environment group is deleted and recreated. */
@@ -4738,7 +4739,7 @@ export interface GoogleCloudApigeeV1IngressConfig {
   /** A unique id for the ingress config that will only change if the organization is deleted and recreated. */
   uid?: string | undefined;
   /** Revision id that defines the ordering on IngressConfig resources. The higher the revision, the more recently the configuration was deployed. */
-  revisionId?: string | undefined;
+  revisionId?: bigint | undefined;
   /** List of environment groups in the organization. */
   environmentGroups?: GoogleCloudApigeeV1EnvironmentGroupConfigList | undefined;
   /** Time at which the IngressConfig revision was created. */
@@ -4915,7 +4916,7 @@ export interface GoogleCloudApigeeV1McpServerConfig {
   /** Identifier. Resource name in the singleton form: organizations/{org}/mcpServerConfig */
   name?: string | undefined;
   /** Output only. Revision ID that defines the ordering on McpServerConfig revisions. Higher values indicate more recently deployed configurations. Monotonically non-decreasing per organization. Mirrors IngressConfig.revision_id. */
-  revisionId?: string | undefined;
+  revisionId?: bigint | undefined;
   /** Output only. Cloud Storage URI to the McpServerConfigData blob in the Apigee tenant project bucket. The sidecar fetches this URI using Cloud Storage, and deserializes the. protojson blob to McpServerConfigData. Treat this as an opaque URI -- its format may change. Example: gs://{apigee-tp-bucket}/apigee-mcp-config-{org}-{revision_id}.json */
   mcpServerConfigDataLocation?: string | undefined;
 }
@@ -5049,7 +5050,7 @@ export interface GetOrganizationsAppsRequest {
 }
 export interface GoogleCloudApigeeV1App {
   /** Output only. Last modified time as milliseconds since epoch. */
-  lastModifiedAt?: string | undefined;
+  lastModifiedAt?: bigint | undefined;
   /** Scopes to apply to the app. The specified scope names must already exist on the API product that you associate with the app. */
   scopes?: StringList | undefined;
   /** Status of the credential. */
@@ -5059,7 +5060,7 @@ export interface GoogleCloudApigeeV1App {
   /** Output only. Set of credentials for the app. Credentials are API key/secret pairs associated with API products. */
   credentials?: GoogleCloudApigeeV1CredentialList | undefined;
   /** Duration, in milliseconds, of the consumer key that will be generated for the app. The default value, -1, indicates an infinite validity period. Once set, the expiration can't be updated. json key: keyExpiresIn */
-  keyExpiresIn?: string | undefined;
+  keyExpiresIn?: bigint | undefined;
   /** ID of the app. */
   appId?: string | undefined;
   /** List of API products associated with the app. */
@@ -5067,7 +5068,7 @@ export interface GoogleCloudApigeeV1App {
   /** List of attributes. */
   attributes?: GoogleCloudApigeeV1AttributeList | undefined;
   /** Output only. Unix time when the app was created. */
-  createdAt?: string | undefined;
+  createdAt?: bigint | undefined;
   /** Name of the app. */
   name?: string | undefined;
   /** Callback URL used by OAuth 2.0 authorization servers to communicate authorization codes back to apps. */
@@ -5335,7 +5336,7 @@ export interface GoogleCloudApigeeV1OptimizedStatsResponse {
   /** Boolean flag that indicates whether the results were truncated based on the limit parameter. */
   resultTruncated?: boolean | undefined;
   /** List of time unit values. Time unit refers to an epoch timestamp value. */
-  TimeUnit?: StringList | undefined;
+  TimeUnit?: LongList | undefined;
 }
 /** Encapsulates a response format for JavaScript Optimized Scenario. */
 export interface GoogleCloudApigeeV1OptimizedStats {
@@ -5739,7 +5740,7 @@ export interface GoogleCloudApigeeV1GetAsyncQueryResultUrlResponseURLInfo {
   /** The MD5 Hash of the JSON data */
   md5?: string | undefined;
   /** The size of the returned file in bytes */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1GetAsyncQueryResultUrlResponseURLInfoList =
   Array<GoogleCloudApigeeV1GetAsyncQueryResultUrlResponseURLInfo>;
@@ -6029,7 +6030,7 @@ export interface ListOrganizationsApiproductsRequest {
   /** Value of the attribute used to filter the search. */
   attributevalue?: string | undefined;
   /** Enter the number of API products you want returned in the API call. The limit is 1000. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Optional. The Space to list API products for. When none provided, all the spaces the user has list access, will be used implicitly, and the same following rules will apply. Can be used in conjunction with start_key, expand and count for paginated response. Composite queries with attributename and attributevalue are not supported yet. */
   space?: string | undefined;
   /** Required. Name of the organization. Use the following structure in your request: `organizations/{org}` If the resource has the `space` attribute set, IAM permissions are checked against the Space resource path. To learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-administration/spaces/apigee-spaces-overview). */
@@ -6239,7 +6240,7 @@ export interface ListOrganizationsAppsRequest {
   /** Optional. Flag that specifies whether to include credentials in the response. **Note**: If set to `true`, the `apigee.apps.get` permission is required. */
   includeCred?: boolean | undefined;
   /** Optional. Maximum number of app IDs to return. Defaults to 1000, which is also the upper limit. To get more than 1000, use pagination with 'pageSize' and 'pageToken' parameters. */
-  rows?: string | undefined;
+  rows?: bigint | undefined;
   /** Optional. Flag that specifies whether to return an expanded list of apps for the organization. Defaults to `false`. **Note**: If set to `true`, the `apigee.apps.get` permission is required. */
   expand?: boolean | undefined;
   /** Optional. Count of apps a single page can have in the response. If unspecified, at most 1000 apps will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. "page_size" is supported from ver 1.10.0 and above. **Note**: If set, the response contains expanded apps and the `apigee.apps.get` permission is required. */
@@ -6291,7 +6292,7 @@ export interface ListOrganizationsDevelopersRequest {
   /** Required. Name of the Apigee organization. Use the following structure in your request: `organizations/{org}`. */
   parent: string;
   /** Optional. Number of developers to return in the API call. Use with the `startKey` parameter to provide more targeted filtering. The limit is 1000. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Specifies whether to expand the results. Set to `true` to expand the results. This query parameter is not valid if you use the `count` or `startKey` query parameters. */
   expand?: boolean | undefined;
   /** Optional. List of IDs to include, separated by commas. */
@@ -6306,7 +6307,7 @@ export interface ListOrganizationsDevelopersAppsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Number of developer apps to return in the API call. Use with the `startKey` parameter to provide more targeted filtering. The limit is 1000. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Required. Name of the developer. Use the following structure in your request: `organizations/{org}/developers/{developer_email}` */
   parent: string;
   /** Optional. Specifies whether to expand the results in shallow mode. Set to `true` to expand the results in shallow mode. **Note**: If set to `true`, the `apigee.developerapps.get` permission is required. */
@@ -6459,7 +6460,7 @@ export interface GoogleCloudApigeeV1Session {
   /** The debug session ID. */
   id?: string | undefined;
   /** The first transaction creation timestamp in millisecond, recorded by UAP. */
-  timestampMs?: string | undefined;
+  timestampMs?: bigint | undefined;
 }
 export type GoogleCloudApigeeV1SessionList = Array<GoogleCloudApigeeV1Session>;
 export interface GoogleCloudApigeeV1ListDebugSessionsResponse {
@@ -7912,11 +7913,11 @@ export const activateOrganizationsInstancesNatAddresses: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13152,
-    __c411,
+    13184,
+    __c412,
     0,
   ) as any as S.Schema<ActivateOrganizationsInstancesNatAddressesRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7939,8 +7940,8 @@ export const adjustOrganizationsAppgroupsBalance: API.OperationMethod<
   AdjustOrganizationsAppgroupsBalanceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13952, __c436, 0) as any as S.Schema<AdjustOrganizationsAppgroupsBalanceRequest>,
-  output: __S(14050, __c439, 2) as any as S.Schema<GoogleCloudApigeeV1AppGroupBalance>,
+  input: __S(13984, __c437, 0) as any as S.Schema<AdjustOrganizationsAppgroupsBalanceRequest>,
+  output: __S(14082, __c440, 2) as any as S.Schema<GoogleCloudApigeeV1AppGroupBalance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7963,8 +7964,8 @@ export const adjustOrganizationsDevelopersBalance: API.OperationMethod<
   AdjustOrganizationsDevelopersBalanceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14720, __c460, 0) as any as S.Schema<AdjustOrganizationsDevelopersBalanceRequest>,
-  output: __S(14050, __c439, 2) as any as S.Schema<GoogleCloudApigeeV1DeveloperBalance>,
+  input: __S(14752, __c461, 0) as any as S.Schema<AdjustOrganizationsDevelopersBalanceRequest>,
+  output: __S(14082, __c440, 2) as any as S.Schema<GoogleCloudApigeeV1DeveloperBalance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7988,11 +7989,11 @@ export const attachSharedFlowToFlowHookOrganizationsEnvironmentsFlowhooks: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    15104,
-    __c472,
+    15136,
+    __c473,
     0,
   ) as any as S.Schema<AttachSharedFlowToFlowHookOrganizationsEnvironmentsFlowhooksRequest>,
-  output: __S(15136, __c473, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
+  output: __S(15168, __c474, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8015,8 +8016,8 @@ export const attributesOrganizationsApiproducts: API.OperationMethod<
   AttributesOrganizationsApiproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15552, __c486, 0) as any as S.Schema<AttributesOrganizationsApiproductsRequest>,
-  output: __S(15648, __c489, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  input: __S(15584, __c487, 0) as any as S.Schema<AttributesOrganizationsApiproductsRequest>,
+  output: __S(15680, __c490, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8040,7 +8041,7 @@ export const attributesOrganizationsDevelopers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AttributesOrganizationsDevelopersRequest>,
-  output: __S(15648, __c489, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15680, __c490, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8064,7 +8065,7 @@ export const attributesOrganizationsDevelopersApps: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<AttributesOrganizationsDevelopersAppsRequest>,
-  output: __S(15648, __c489, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15680, __c490, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8202,7 +8203,7 @@ export const createOrganizations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2720, __c85, 0) as any as S.Schema<CreateOrganizationsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8250,7 +8251,7 @@ export const createOrganizationsApimServiceExtensions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3680, __c115, 0) as any as S.Schema<CreateOrganizationsApimServiceExtensionsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8642,7 +8643,7 @@ export const createOrganizationsDnsZones: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10656, __c333, 0) as any as S.Schema<CreateOrganizationsDnsZonesRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8666,7 +8667,7 @@ export const createOrganizationsEndpointAttachments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11040, __c345, 0) as any as S.Schema<CreateOrganizationsEndpointAttachmentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8690,7 +8691,7 @@ export const createOrganizationsEnvgroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11424, __c357, 0) as any as S.Schema<CreateOrganizationsEnvgroupsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8714,7 +8715,7 @@ export const createOrganizationsEnvgroupsAttachments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11808, __c369, 0) as any as S.Schema<CreateOrganizationsEnvgroupsAttachmentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8738,7 +8739,7 @@ export const createOrganizationsEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12192, __c381, 0) as any as S.Schema<CreateOrganizationsEnvironmentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8822,7 +8823,7 @@ export const createOrganizationsEnvironmentsArchiveDeployments: API.OperationMet
     __c393,
     0,
   ) as any as S.Schema<CreateOrganizationsEnvironmentsArchiveDeploymentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9034,7 +9035,7 @@ export const createOrganizationsEnvironmentsSecurityActions: API.OperationMethod
     __c409,
     0,
   ) as any as S.Schema<CreateOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(13123, __c410, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(13155, __c411, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9058,11 +9059,11 @@ export const createOrganizationsEnvironmentsSecurityReports: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13312,
-    __c416,
+    13344,
+    __c417,
     0,
   ) as any as S.Schema<CreateOrganizationsEnvironmentsSecurityReportsRequest>,
-  output: __S(13408, __c419, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityReport>,
+  output: __S(13440, __c420, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityReport>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9086,11 +9087,11 @@ export const createOrganizationsEnvironmentsTargetservers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13440,
-    __c420,
+    13472,
+    __c421,
     0,
   ) as any as S.Schema<CreateOrganizationsEnvironmentsTargetserversRequest>,
-  output: __S(13474, __c421, 2) as any as S.Schema<GoogleCloudApigeeV1TargetServer>,
+  output: __S(13506, __c422, 2) as any as S.Schema<GoogleCloudApigeeV1TargetServer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9114,11 +9115,11 @@ export const createOrganizationsEnvironmentsTraceConfigOverrides: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13504,
-    __c422,
+    13536,
+    __c423,
     0,
   ) as any as S.Schema<CreateOrganizationsEnvironmentsTraceConfigOverridesRequest>,
-  output: __S(13568, __c424, 0) as any as S.Schema<GoogleCloudApigeeV1TraceConfigOverride>,
+  output: __S(13600, __c425, 0) as any as S.Schema<GoogleCloudApigeeV1TraceConfigOverride>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9141,7 +9142,7 @@ export const createOrganizationsHostQueries: API.OperationMethod<
   CreateOrganizationsHostQueriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13600, __c425, 0) as any as S.Schema<CreateOrganizationsHostQueriesRequest>,
+  input: __S(13632, __c426, 0) as any as S.Schema<CreateOrganizationsHostQueriesRequest>,
   output: __S(12960, __c405, 0) as any as S.Schema<GoogleCloudApigeeV1AsyncQuery>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9165,8 +9166,8 @@ export const createOrganizationsHostSecurityReports: API.OperationMethod<
   CreateOrganizationsHostSecurityReportsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13632, __c426, 0) as any as S.Schema<CreateOrganizationsHostSecurityReportsRequest>,
-  output: __S(13408, __c419, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityReport>,
+  input: __S(13664, __c427, 0) as any as S.Schema<CreateOrganizationsHostSecurityReportsRequest>,
+  output: __S(13440, __c420, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityReport>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9189,8 +9190,8 @@ export const createOrganizationsInstances: API.OperationMethod<
   CreateOrganizationsInstancesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13664, __c427, 0) as any as S.Schema<CreateOrganizationsInstancesRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(13696, __c428, 0) as any as S.Schema<CreateOrganizationsInstancesRequest>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9213,8 +9214,8 @@ export const createOrganizationsInstancesAttachments: API.OperationMethod<
   CreateOrganizationsInstancesAttachmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13728, __c429, 0) as any as S.Schema<CreateOrganizationsInstancesAttachmentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(13760, __c430, 0) as any as S.Schema<CreateOrganizationsInstancesAttachmentsRequest>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9238,11 +9239,11 @@ export const createOrganizationsInstancesCanaryevaluations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13792,
-    __c431,
+    13824,
+    __c432,
     0,
   ) as any as S.Schema<CreateOrganizationsInstancesCanaryevaluationsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9265,8 +9266,8 @@ export const createOrganizationsInstancesNatAddresses: API.OperationMethod<
   CreateOrganizationsInstancesNatAddressesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13856, __c433, 0) as any as S.Schema<CreateOrganizationsInstancesNatAddressesRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(13888, __c434, 0) as any as S.Schema<CreateOrganizationsInstancesNatAddressesRequest>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9289,7 +9290,7 @@ export const createOrganizationsKeyvaluemaps: API.OperationMethod<
   CreateOrganizationsKeyvaluemapsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13920, __c435, 0) as any as S.Schema<CreateOrganizationsKeyvaluemapsRequest>,
+  input: __S(13952, __c436, 0) as any as S.Schema<CreateOrganizationsKeyvaluemapsRequest>,
   output: __S(5536, __c173, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueMap>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9313,7 +9314,7 @@ export const createOrganizationsKeyvaluemapsEntries: API.OperationMethod<
   CreateOrganizationsKeyvaluemapsEntriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14080, __c440, 0) as any as S.Schema<CreateOrganizationsKeyvaluemapsEntriesRequest>,
+  input: __S(14112, __c441, 0) as any as S.Schema<CreateOrganizationsKeyvaluemapsEntriesRequest>,
   output: __S(2848, __c89, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9337,8 +9338,8 @@ export const createOrganizationsReports: API.OperationMethod<
   CreateOrganizationsReportsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14112, __c441, 0) as any as S.Schema<CreateOrganizationsReportsRequest>,
-  output: __S(14148, __c442, 4) as any as S.Schema<GoogleCloudApigeeV1CustomReport>,
+  input: __S(14144, __c442, 0) as any as S.Schema<CreateOrganizationsReportsRequest>,
+  output: __S(14180, __c443, 4) as any as S.Schema<GoogleCloudApigeeV1CustomReport>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9361,8 +9362,8 @@ export const createOrganizationsSecurityFeedback: API.OperationMethod<
   CreateOrganizationsSecurityFeedbackError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14176, __c443, 0) as any as S.Schema<CreateOrganizationsSecurityFeedbackRequest>,
-  output: __S(14210, __c444, 2) as any as S.Schema<GoogleCloudApigeeV1SecurityFeedback>,
+  input: __S(14208, __c444, 0) as any as S.Schema<CreateOrganizationsSecurityFeedbackRequest>,
+  output: __S(14242, __c445, 2) as any as S.Schema<GoogleCloudApigeeV1SecurityFeedback>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9386,11 +9387,11 @@ export const createOrganizationsSecurityMonitoringConditions: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    14240,
-    __c445,
+    14272,
+    __c446,
     0,
   ) as any as S.Schema<CreateOrganizationsSecurityMonitoringConditionsRequest>,
-  output: __S(14272, __c446, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityMonitoringCondition>,
+  output: __S(14304, __c447, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityMonitoringCondition>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9413,8 +9414,8 @@ export const createOrganizationsSecurityProfiles: API.OperationMethod<
   CreateOrganizationsSecurityProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14304, __c447, 0) as any as S.Schema<CreateOrganizationsSecurityProfilesRequest>,
-  output: __S(14343, __c448, 7) as any as S.Schema<GoogleCloudApigeeV1SecurityProfile>,
+  input: __S(14336, __c448, 0) as any as S.Schema<CreateOrganizationsSecurityProfilesRequest>,
+  output: __S(14375, __c449, 7) as any as S.Schema<GoogleCloudApigeeV1SecurityProfile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9438,13 +9439,13 @@ export const createOrganizationsSecurityProfilesEnvironments: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    14369,
-    __c449,
+    14401,
+    __c450,
     1,
   ) as any as S.Schema<CreateOrganizationsSecurityProfilesEnvironmentsRequest>,
   output: __S(
-    14368,
-    __c449,
+    14400,
+    __c450,
     0,
   ) as any as S.Schema<GoogleCloudApigeeV1SecurityProfileEnvironmentAssociation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
@@ -9469,8 +9470,8 @@ export const createOrganizationsSecurityProfilesV2: API.OperationMethod<
   CreateOrganizationsSecurityProfilesV2Error,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14400, __c450, 0) as any as S.Schema<CreateOrganizationsSecurityProfilesV2Request>,
-  output: __S(14435, __c451, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityProfileV2>,
+  input: __S(14432, __c451, 0) as any as S.Schema<CreateOrganizationsSecurityProfilesV2Request>,
+  output: __S(14467, __c452, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityProfileV2>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9493,8 +9494,8 @@ export const createOrganizationsSharedflows: API.OperationMethod<
   CreateOrganizationsSharedflowsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14464, __c452, 0) as any as S.Schema<CreateOrganizationsSharedflowsRequest>,
-  output: __S(14496, __c453, 0) as any as S.Schema<GoogleCloudApigeeV1SharedFlowRevision>,
+  input: __S(14496, __c453, 0) as any as S.Schema<CreateOrganizationsSharedflowsRequest>,
+  output: __S(14528, __c454, 0) as any as S.Schema<GoogleCloudApigeeV1SharedFlowRevision>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9517,8 +9518,8 @@ export const createOrganizationsSitesApicategories: API.OperationMethod<
   CreateOrganizationsSitesApicategoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14528, __c454, 0) as any as S.Schema<CreateOrganizationsSitesApicategoriesRequest>,
-  output: __S(14592, __c456, 0) as any as S.Schema<GoogleCloudApigeeV1ApiCategoryResponse>,
+  input: __S(14560, __c455, 0) as any as S.Schema<CreateOrganizationsSitesApicategoriesRequest>,
+  output: __S(14624, __c457, 0) as any as S.Schema<GoogleCloudApigeeV1ApiCategoryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9541,8 +9542,8 @@ export const createOrganizationsSitesApidocs: API.OperationMethod<
   CreateOrganizationsSitesApidocsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14624, __c457, 0) as any as S.Schema<CreateOrganizationsSitesApidocsRequest>,
-  output: __S(14688, __c459, 0) as any as S.Schema<GoogleCloudApigeeV1ApiDocResponse>,
+  input: __S(14656, __c458, 0) as any as S.Schema<CreateOrganizationsSitesApidocsRequest>,
+  output: __S(14720, __c460, 0) as any as S.Schema<GoogleCloudApigeeV1ApiDocResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9565,8 +9566,8 @@ export const createOrganizationsSpaces: API.OperationMethod<
   CreateOrganizationsSpacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14752, __c461, 0) as any as S.Schema<CreateOrganizationsSpacesRequest>,
-  output: __S(14784, __c462, 0) as any as S.Schema<GoogleCloudApigeeV1Space>,
+  input: __S(14784, __c462, 0) as any as S.Schema<CreateOrganizationsSpacesRequest>,
+  output: __S(14816, __c463, 0) as any as S.Schema<GoogleCloudApigeeV1Space>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9588,7 +9589,7 @@ export const createProjectsLocationsAuthProviders: API.OperationMethod<
   CreateProjectsLocationsAuthProvidersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14816, __c463, 0) as any as S.Schema<CreateProjectsLocationsAuthProvidersRequest>,
+  input: __S(14848, __c464, 0) as any as S.Schema<CreateProjectsLocationsAuthProvidersRequest>,
   output: __S(2255, __c70, 15) as any as S.Schema<GoogleCloudApigeeV1AuthProvider>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -9612,8 +9613,8 @@ export const creditOrganizationsAppgroupsBalance: API.OperationMethod<
   CreditOrganizationsAppgroupsBalanceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14849, __c464, 1) as any as S.Schema<CreditOrganizationsAppgroupsBalanceRequest>,
-  output: __S(14050, __c439, 2) as any as S.Schema<GoogleCloudApigeeV1AppGroupBalance>,
+  input: __S(14881, __c465, 1) as any as S.Schema<CreditOrganizationsAppgroupsBalanceRequest>,
+  output: __S(14082, __c440, 2) as any as S.Schema<GoogleCloudApigeeV1AppGroupBalance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9636,8 +9637,8 @@ export const creditOrganizationsDevelopersBalance: API.OperationMethod<
   CreditOrganizationsDevelopersBalanceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14881, __c465, 1) as any as S.Schema<CreditOrganizationsDevelopersBalanceRequest>,
-  output: __S(14050, __c439, 2) as any as S.Schema<GoogleCloudApigeeV1DeveloperBalance>,
+  input: __S(14913, __c466, 1) as any as S.Schema<CreditOrganizationsDevelopersBalanceRequest>,
+  output: __S(14082, __c440, 2) as any as S.Schema<GoogleCloudApigeeV1DeveloperBalance>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9659,8 +9660,8 @@ export const csrOrganizationsEnvironmentsKeystoresAliases: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    14912,
-    __c466,
+    14944,
+    __c467,
     0,
   ) as any as S.Schema<CsrOrganizationsEnvironmentsKeystoresAliasesRequest>,
   output: __S(4992, __c156, 0) as any as S.Schema<GoogleApiHttpBody>,
@@ -9687,11 +9688,11 @@ export const deleteDataOrganizationsEnvironmentsApisRevisionsDebugsessions: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    14944,
-    __c467,
+    14976,
+    __c468,
     0,
   ) as any as S.Schema<DeleteDataOrganizationsEnvironmentsApisRevisionsDebugsessionsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9714,8 +9715,8 @@ export const deleteOrganizations: API.OperationMethod<
   DeleteOrganizationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14976, __c468, 0) as any as S.Schema<DeleteOrganizationsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(15008, __c469, 0) as any as S.Schema<DeleteOrganizationsRequest>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9738,8 +9739,8 @@ export const deleteOrganizationsAnalyticsDatastores: API.OperationMethod<
   DeleteOrganizationsAnalyticsDatastoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15008, __c469, 0) as any as S.Schema<DeleteOrganizationsAnalyticsDatastoresRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(15040, __c470, 0) as any as S.Schema<DeleteOrganizationsAnalyticsDatastoresRequest>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9762,8 +9763,8 @@ export const deleteOrganizationsApimServiceExtensions: API.OperationMethod<
   DeleteOrganizationsApimServiceExtensionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15040, __c470, 0) as any as S.Schema<DeleteOrganizationsApimServiceExtensionsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(15072, __c471, 0) as any as S.Schema<DeleteOrganizationsApimServiceExtensionsRequest>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9786,7 +9787,7 @@ export const deleteOrganizationsApiproducts: API.OperationMethod<
   DeleteOrganizationsApiproductsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15072, __c471, 0) as any as S.Schema<DeleteOrganizationsApiproductsRequest>,
+  input: __S(15104, __c472, 0) as any as S.Schema<DeleteOrganizationsApiproductsRequest>,
   output: __S(4154, __c129, 26) as any as S.Schema<GoogleCloudApigeeV1ApiProduct>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9810,8 +9811,8 @@ export const deleteOrganizationsApiproductsAttributes: API.OperationMethod<
   DeleteOrganizationsApiproductsAttributesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15168, __c474, 0) as any as S.Schema<DeleteOrganizationsApiproductsAttributesRequest>,
-  output: __S(15584, __c487, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  input: __S(15200, __c475, 0) as any as S.Schema<DeleteOrganizationsApiproductsAttributesRequest>,
+  output: __S(15616, __c488, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9834,7 +9835,7 @@ export const deleteOrganizationsApiproductsRateplans: API.OperationMethod<
   DeleteOrganizationsApiproductsRateplansError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15200, __c475, 0) as any as S.Schema<DeleteOrganizationsApiproductsRateplansRequest>,
+  input: __S(15232, __c476, 0) as any as S.Schema<DeleteOrganizationsApiproductsRateplansRequest>,
   output: __S(4580, __c143, 4) as any as S.Schema<GoogleCloudApigeeV1RatePlan>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9858,8 +9859,8 @@ export const deleteOrganizationsApis: API.OperationMethod<
   DeleteOrganizationsApisError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15232, __c476, 0) as any as S.Schema<DeleteOrganizationsApisRequest>,
-  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
+  input: __S(15264, __c477, 0) as any as S.Schema<DeleteOrganizationsApisRequest>,
+  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9882,7 +9883,7 @@ export const deleteOrganizationsApisKeyvaluemaps: API.OperationMethod<
   DeleteOrganizationsApisKeyvaluemapsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15328, __c479, 0) as any as S.Schema<DeleteOrganizationsApisKeyvaluemapsRequest>,
+  input: __S(15360, __c480, 0) as any as S.Schema<DeleteOrganizationsApisKeyvaluemapsRequest>,
   output: __S(5536, __c173, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueMap>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9907,8 +9908,8 @@ export const deleteOrganizationsApisKeyvaluemapsEntries: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    15360,
-    __c480,
+    15392,
+    __c481,
     0,
   ) as any as S.Schema<DeleteOrganizationsApisKeyvaluemapsEntriesRequest>,
   output: __S(2848, __c89, 0) as any as S.Schema<GoogleCloudApigeeV1KeyValueEntry>,
@@ -9934,7 +9935,7 @@ export const deleteOrganizationsApisRevisions: API.OperationMethod<
   DeleteOrganizationsApisRevisionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15392, __c481, 0) as any as S.Schema<DeleteOrganizationsApisRevisionsRequest>,
+  input: __S(15424, __c482, 0) as any as S.Schema<DeleteOrganizationsApisRevisionsRequest>,
   output: __S(5152, __c161, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxyRevision>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9958,7 +9959,7 @@ export const deleteOrganizationsAppgroups: API.OperationMethod<
   DeleteOrganizationsAppgroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15424, __c482, 0) as any as S.Schema<DeleteOrganizationsAppgroupsRequest>,
+  input: __S(15456, __c483, 0) as any as S.Schema<DeleteOrganizationsAppgroupsRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<GoogleCloudApigeeV1AppGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -9982,7 +9983,7 @@ export const deleteOrganizationsAppgroupsApps: API.OperationMethod<
   DeleteOrganizationsAppgroupsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15456, __c483, 0) as any as S.Schema<DeleteOrganizationsAppgroupsAppsRequest>,
+  input: __S(15488, __c484, 0) as any as S.Schema<DeleteOrganizationsAppgroupsAppsRequest>,
   output: __S(6912, __c216, 0) as any as S.Schema<GoogleCloudApigeeV1AppGroupApp>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -10006,7 +10007,7 @@ export const deleteOrganizationsAppgroupsAppsKeys: API.OperationMethod<
   DeleteOrganizationsAppgroupsAppsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15488, __c484, 0) as any as S.Schema<DeleteOrganizationsAppgroupsAppsKeysRequest>,
+  input: __S(15520, __c485, 0) as any as S.Schema<DeleteOrganizationsAppgroupsAppsKeysRequest>,
   output: __S(7360, __c230, 0) as any as S.Schema<GoogleCloudApigeeV1AppGroupAppKey>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -10031,8 +10032,8 @@ export const deleteOrganizationsAppgroupsAppsKeysApiproducts: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    15520,
-    __c485,
+    15552,
+    __c486,
     0,
   ) as any as S.Schema<DeleteOrganizationsAppgroupsAppsKeysApiproductsRequest>,
   output: __S(7360, __c230, 0) as any as S.Schema<GoogleCloudApigeeV1AppGroupAppKey>,
@@ -10058,8 +10059,8 @@ export const deleteOrganizationsDatacollectors: API.OperationMethod<
   DeleteOrganizationsDatacollectorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15680, __c490, 0) as any as S.Schema<DeleteOrganizationsDatacollectorsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(15712, __c491, 0) as any as S.Schema<DeleteOrganizationsDatacollectorsRequest>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10082,7 +10083,7 @@ export const deleteOrganizationsDevelopers: API.OperationMethod<
   DeleteOrganizationsDevelopersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15712, __c491, 0) as any as S.Schema<DeleteOrganizationsDevelopersRequest>,
+  input: __S(15744, __c492, 0) as any as S.Schema<DeleteOrganizationsDevelopersRequest>,
   output: __S(8576, __c268, 0) as any as S.Schema<GoogleCloudApigeeV1Developer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -10106,7 +10107,7 @@ export const deleteOrganizationsDevelopersApps: API.OperationMethod<
   DeleteOrganizationsDevelopersAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15744, __c492, 0) as any as S.Schema<DeleteOrganizationsDevelopersAppsRequest>,
+  input: __S(15776, __c493, 0) as any as S.Schema<DeleteOrganizationsDevelopersAppsRequest>,
   output: __S(8992, __c281, 0) as any as S.Schema<GoogleCloudApigeeV1DeveloperApp>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -10131,11 +10132,11 @@ export const deleteOrganizationsDevelopersAppsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    15776,
-    __c493,
+    15808,
+    __c494,
     0,
   ) as any as S.Schema<DeleteOrganizationsDevelopersAppsAttributesRequest>,
-  output: __S(15584, __c487, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15616, __c488, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10158,7 +10159,7 @@ export const deleteOrganizationsDevelopersAppsKeys: API.OperationMethod<
   DeleteOrganizationsDevelopersAppsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15808, __c494, 0) as any as S.Schema<DeleteOrganizationsDevelopersAppsKeysRequest>,
+  input: __S(15840, __c495, 0) as any as S.Schema<DeleteOrganizationsDevelopersAppsKeysRequest>,
   output: __S(9440, __c295, 0) as any as S.Schema<GoogleCloudApigeeV1DeveloperAppKey>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
@@ -10183,8 +10184,8 @@ export const deleteOrganizationsDevelopersAppsKeysApiproducts: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    15840,
-    __c495,
+    15872,
+    __c496,
     0,
   ) as any as S.Schema<DeleteOrganizationsDevelopersAppsKeysApiproductsRequest>,
   output: __S(9440, __c295, 0) as any as S.Schema<GoogleCloudApigeeV1DeveloperAppKey>,
@@ -10210,8 +10211,8 @@ export const deleteOrganizationsDevelopersAttributes: API.OperationMethod<
   DeleteOrganizationsDevelopersAttributesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15872, __c496, 0) as any as S.Schema<DeleteOrganizationsDevelopersAttributesRequest>,
-  output: __S(15584, __c487, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  input: __S(15904, __c497, 0) as any as S.Schema<DeleteOrganizationsDevelopersAttributesRequest>,
+  output: __S(15616, __c488, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10234,8 +10235,8 @@ export const deleteOrganizationsDnsZones: API.OperationMethod<
   DeleteOrganizationsDnsZonesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15904, __c497, 0) as any as S.Schema<DeleteOrganizationsDnsZonesRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(15936, __c498, 0) as any as S.Schema<DeleteOrganizationsDnsZonesRequest>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10258,8 +10259,8 @@ export const deleteOrganizationsEndpointAttachments: API.OperationMethod<
   DeleteOrganizationsEndpointAttachmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15936, __c498, 0) as any as S.Schema<DeleteOrganizationsEndpointAttachmentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(15968, __c499, 0) as any as S.Schema<DeleteOrganizationsEndpointAttachmentsRequest>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10282,8 +10283,8 @@ export const deleteOrganizationsEnvgroups: API.OperationMethod<
   DeleteOrganizationsEnvgroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15968, __c499, 0) as any as S.Schema<DeleteOrganizationsEnvgroupsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(16000, __c500, 0) as any as S.Schema<DeleteOrganizationsEnvgroupsRequest>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10307,7 +10308,7 @@ export const deleteOrganizationsEnvgroupsAttachments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<DeleteOrganizationsEnvgroupsAttachmentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10331,7 +10332,7 @@ export const deleteOrganizationsEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<DeleteOrganizationsEnvironmentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10359,7 +10360,7 @@ export const deleteOrganizationsEnvironmentsArchiveDeployments: API.OperationMet
     __c3,
     0,
   ) as any as S.Schema<DeleteOrganizationsEnvironmentsArchiveDeploymentsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10383,7 +10384,7 @@ export const deleteOrganizationsEnvironmentsCaches: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeleteOrganizationsEnvironmentsCachesRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10563,7 +10564,7 @@ export const deleteOrganizationsEnvironmentsSecurityActions: API.OperationMethod
     __c12,
     0,
   ) as any as S.Schema<DeleteOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10587,7 +10588,7 @@ export const deleteOrganizationsEnvironmentsTargetservers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeleteOrganizationsEnvironmentsTargetserversRequest>,
-  output: __S(13474, __c421, 2) as any as S.Schema<GoogleCloudApigeeV1TargetServer>,
+  output: __S(13506, __c422, 2) as any as S.Schema<GoogleCloudApigeeV1TargetServer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10615,7 +10616,7 @@ export const deleteOrganizationsEnvironmentsTraceConfigOverrides: API.OperationM
     __c14,
     0,
   ) as any as S.Schema<DeleteOrganizationsEnvironmentsTraceConfigOverridesRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10639,7 +10640,7 @@ export const deleteOrganizationsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeleteOrganizationsInstancesRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10663,7 +10664,7 @@ export const deleteOrganizationsInstancesAttachments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteOrganizationsInstancesAttachmentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10687,7 +10688,7 @@ export const deleteOrganizationsInstancesNatAddresses: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<DeleteOrganizationsInstancesNatAddressesRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10783,7 +10784,7 @@ export const deleteOrganizationsSecurityFeedback: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<DeleteOrganizationsSecurityFeedbackRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10811,7 +10812,7 @@ export const deleteOrganizationsSecurityMonitoringConditions: API.OperationMetho
     __c26,
     0,
   ) as any as S.Schema<DeleteOrganizationsSecurityMonitoringConditionsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10835,7 +10836,7 @@ export const deleteOrganizationsSecurityProfiles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<DeleteOrganizationsSecurityProfilesRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10863,7 +10864,7 @@ export const deleteOrganizationsSecurityProfilesEnvironments: API.OperationMetho
     __c28,
     0,
   ) as any as S.Schema<DeleteOrganizationsSecurityProfilesEnvironmentsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10887,7 +10888,7 @@ export const deleteOrganizationsSecurityProfilesV2: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<DeleteOrganizationsSecurityProfilesV2Request>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10935,7 +10936,7 @@ export const deleteOrganizationsSharedflowsRevisions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<DeleteOrganizationsSharedflowsRevisionsRequest>,
-  output: __S(14496, __c453, 0) as any as S.Schema<GoogleCloudApigeeV1SharedFlowRevision>,
+  output: __S(14528, __c454, 0) as any as S.Schema<GoogleCloudApigeeV1SharedFlowRevision>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11007,7 +11008,7 @@ export const deleteOrganizationsSpaces: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<DeleteOrganizationsSpacesRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11030,7 +11031,7 @@ export const deleteProjectsLocationsAuthProviders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<DeleteProjectsLocationsAuthProvidersRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11114,7 +11115,7 @@ export const detachSharedFlowFromFlowHookOrganizationsEnvironmentsFlowhooks: API
     __c45,
     0,
   ) as any as S.Schema<DetachSharedFlowFromFlowHookOrganizationsEnvironmentsFlowhooksRequest>,
-  output: __S(15136, __c473, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
+  output: __S(15168, __c474, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11142,7 +11143,7 @@ export const disableOrganizationsEnvironmentsSecurityActions: API.OperationMetho
     __c46,
     0,
   ) as any as S.Schema<DisableOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(13123, __c410, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(13155, __c411, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11170,7 +11171,7 @@ export const enableOrganizationsEnvironmentsSecurityActions: API.OperationMethod
     __c47,
     0,
   ) as any as S.Schema<EnableOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(13123, __c410, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(13155, __c411, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11428,7 +11429,7 @@ export const getBalanceOrganizationsAppgroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<GetBalanceOrganizationsAppgroupsRequest>,
-  output: __S(14050, __c439, 2) as any as S.Schema<GoogleCloudApigeeV1AppGroupBalance>,
+  output: __S(14082, __c440, 2) as any as S.Schema<GoogleCloudApigeeV1AppGroupBalance>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11450,7 +11451,7 @@ export const getBalanceOrganizationsDevelopers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<GetBalanceOrganizationsDevelopersRequest>,
-  output: __S(14050, __c439, 2) as any as S.Schema<GoogleCloudApigeeV1DeveloperBalance>,
+  output: __S(14082, __c440, 2) as any as S.Schema<GoogleCloudApigeeV1DeveloperBalance>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11910,7 +11911,7 @@ export const getOrganizationsApiproductsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3104, __c97, 0) as any as S.Schema<GetOrganizationsApiproductsAttributesRequest>,
-  output: __S(15584, __c487, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15616, __c488, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11950,7 +11951,7 @@ export const getOrganizationsApis: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3168, __c99, 0) as any as S.Schema<GetOrganizationsApisRequest>,
-  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
+  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12210,7 +12211,7 @@ export const getOrganizationsDevelopersAppsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<GetOrganizationsDevelopersAppsAttributesRequest>,
-  output: __S(15584, __c487, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15616, __c488, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12254,7 +12255,7 @@ export const getOrganizationsDevelopersAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3808, __c119, 0) as any as S.Schema<GetOrganizationsDevelopersAttributesRequest>,
-  output: __S(15584, __c487, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15616, __c488, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12534,7 +12535,7 @@ export const getOrganizationsEnvironmentsFlowhooks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4256, __c133, 0) as any as S.Schema<GetOrganizationsEnvironmentsFlowhooksRequest>,
-  output: __S(15136, __c473, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
+  output: __S(15168, __c474, 0) as any as S.Schema<GoogleCloudApigeeV1FlowHook>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12744,7 +12745,7 @@ export const getOrganizationsEnvironmentsSecurityActions: API.OperationMethod<
     __c146,
     0,
   ) as any as S.Schema<GetOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(13123, __c410, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(13155, __c411, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12796,7 +12797,7 @@ export const getOrganizationsEnvironmentsSecurityReports: API.OperationMethod<
     __c148,
     0,
   ) as any as S.Schema<GetOrganizationsEnvironmentsSecurityReportsRequest>,
-  output: __S(13408, __c419, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityReport>,
+  output: __S(13440, __c420, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityReport>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12840,7 +12841,7 @@ export const getOrganizationsEnvironmentsTargetservers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4832, __c151, 0) as any as S.Schema<GetOrganizationsEnvironmentsTargetserversRequest>,
-  output: __S(13474, __c421, 2) as any as S.Schema<GoogleCloudApigeeV1TargetServer>,
+  output: __S(13506, __c422, 2) as any as S.Schema<GoogleCloudApigeeV1TargetServer>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12866,7 +12867,7 @@ export const getOrganizationsEnvironmentsTraceConfigOverrides: API.OperationMeth
     __c152,
     0,
   ) as any as S.Schema<GetOrganizationsEnvironmentsTraceConfigOverridesRequest>,
-  output: __S(13568, __c424, 0) as any as S.Schema<GoogleCloudApigeeV1TraceConfigOverride>,
+  output: __S(13600, __c425, 0) as any as S.Schema<GoogleCloudApigeeV1TraceConfigOverride>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12910,7 +12911,7 @@ export const getOrganizationsHostSecurityReports: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4928, __c154, 0) as any as S.Schema<GetOrganizationsHostSecurityReportsRequest>,
-  output: __S(13408, __c419, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityReport>,
+  output: __S(13440, __c420, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityReport>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12954,7 +12955,7 @@ export const getOrganizationsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5216, __c163, 0) as any as S.Schema<GetOrganizationsInstancesRequest>,
-  output: __S(13702, __c428, 6) as any as S.Schema<GoogleCloudApigeeV1Instance>,
+  output: __S(13734, __c429, 6) as any as S.Schema<GoogleCloudApigeeV1Instance>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12976,7 +12977,7 @@ export const getOrganizationsInstancesAttachments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5248, __c164, 0) as any as S.Schema<GetOrganizationsInstancesAttachmentsRequest>,
-  output: __S(13760, __c430, 0) as any as S.Schema<GoogleCloudApigeeV1InstanceAttachment>,
+  output: __S(13792, __c431, 0) as any as S.Schema<GoogleCloudApigeeV1InstanceAttachment>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12998,7 +12999,7 @@ export const getOrganizationsInstancesCanaryevaluations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5280, __c165, 0) as any as S.Schema<GetOrganizationsInstancesCanaryevaluationsRequest>,
-  output: __S(13825, __c432, 1) as any as S.Schema<GoogleCloudApigeeV1CanaryEvaluation>,
+  output: __S(13857, __c433, 1) as any as S.Schema<GoogleCloudApigeeV1CanaryEvaluation>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13020,7 +13021,7 @@ export const getOrganizationsInstancesNatAddresses: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5312, __c166, 0) as any as S.Schema<GetOrganizationsInstancesNatAddressesRequest>,
-  output: __S(13888, __c434, 0) as any as S.Schema<GoogleCloudApigeeV1NatAddress>,
+  output: __S(13920, __c435, 0) as any as S.Schema<GoogleCloudApigeeV1NatAddress>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13086,7 +13087,7 @@ export const getOrganizationsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5408, __c169, 0) as any as S.Schema<GetOrganizationsOperationsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13130,7 +13131,7 @@ export const getOrganizationsReports: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5472, __c171, 0) as any as S.Schema<GetOrganizationsReportsRequest>,
-  output: __S(14148, __c442, 4) as any as S.Schema<GoogleCloudApigeeV1CustomReport>,
+  output: __S(14180, __c443, 4) as any as S.Schema<GoogleCloudApigeeV1CustomReport>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13152,7 +13153,7 @@ export const getOrganizationsSecurityFeedback: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5568, __c174, 0) as any as S.Schema<GetOrganizationsSecurityFeedbackRequest>,
-  output: __S(14210, __c444, 2) as any as S.Schema<GoogleCloudApigeeV1SecurityFeedback>,
+  output: __S(14242, __c445, 2) as any as S.Schema<GoogleCloudApigeeV1SecurityFeedback>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13178,7 +13179,7 @@ export const getOrganizationsSecurityMonitoringConditions: API.OperationMethod<
     __c175,
     0,
   ) as any as S.Schema<GetOrganizationsSecurityMonitoringConditionsRequest>,
-  output: __S(14272, __c446, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityMonitoringCondition>,
+  output: __S(14304, __c447, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityMonitoringCondition>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13200,7 +13201,7 @@ export const getOrganizationsSecurityProfiles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5632, __c176, 0) as any as S.Schema<GetOrganizationsSecurityProfilesRequest>,
-  output: __S(14343, __c448, 7) as any as S.Schema<GoogleCloudApigeeV1SecurityProfile>,
+  output: __S(14375, __c449, 7) as any as S.Schema<GoogleCloudApigeeV1SecurityProfile>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13222,7 +13223,7 @@ export const getOrganizationsSecurityProfilesV2: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5664, __c177, 0) as any as S.Schema<GetOrganizationsSecurityProfilesV2Request>,
-  output: __S(14435, __c451, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityProfileV2>,
+  output: __S(14467, __c452, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityProfileV2>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13288,7 +13289,7 @@ export const getOrganizationsSitesApicategories: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5760, __c180, 0) as any as S.Schema<GetOrganizationsSitesApicategoriesRequest>,
-  output: __S(14592, __c456, 0) as any as S.Schema<GoogleCloudApigeeV1ApiCategoryResponse>,
+  output: __S(14624, __c457, 0) as any as S.Schema<GoogleCloudApigeeV1ApiCategoryResponse>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13310,7 +13311,7 @@ export const getOrganizationsSitesApidocs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5792, __c181, 0) as any as S.Schema<GetOrganizationsSitesApidocsRequest>,
-  output: __S(14688, __c459, 0) as any as S.Schema<GoogleCloudApigeeV1ApiDocResponse>,
+  output: __S(14720, __c460, 0) as any as S.Schema<GoogleCloudApigeeV1ApiDocResponse>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13332,7 +13333,7 @@ export const getOrganizationsSpaces: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5824, __c182, 0) as any as S.Schema<GetOrganizationsSpacesRequest>,
-  output: __S(14784, __c462, 0) as any as S.Schema<GoogleCloudApigeeV1Space>,
+  output: __S(14816, __c463, 0) as any as S.Schema<GoogleCloudApigeeV1Space>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13869,7 +13870,7 @@ export const listOrganizationsApiproductsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6976, __c218, 0) as any as S.Schema<ListOrganizationsApiproductsAttributesRequest>,
-  output: __S(15648, __c489, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15680, __c490, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14209,7 +14210,7 @@ export const listOrganizationsDevelopersAppsAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7584, __c237, 0) as any as S.Schema<ListOrganizationsDevelopersAppsAttributesRequest>,
-  output: __S(15648, __c489, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15680, __c490, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14231,7 +14232,7 @@ export const listOrganizationsDevelopersAttributes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7616, __c238, 0) as any as S.Schema<ListOrganizationsDevelopersAttributesRequest>,
-  output: __S(15648, __c489, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
+  output: __S(15680, __c490, 0) as any as S.Schema<GoogleCloudApigeeV1Attributes>,
   errors: [NotFound, Forbidden, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15225,7 +15226,7 @@ export const modifyEnvironmentOrganizationsEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9216, __c288, 0) as any as S.Schema<ModifyEnvironmentOrganizationsEnvironmentsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15273,7 +15274,7 @@ export const moveOrganizationsApis: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9312, __c291, 0) as any as S.Schema<MoveOrganizationsApisRequest>,
-  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
+  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15321,7 +15322,7 @@ export const patchOrganizationsApimServiceExtensions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9472, __c296, 0) as any as S.Schema<PatchOrganizationsApimServiceExtensionsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15345,7 +15346,7 @@ export const patchOrganizationsApis: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9504, __c297, 0) as any as S.Schema<PatchOrganizationsApisRequest>,
-  output: __S(15296, __c478, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
+  output: __S(15328, __c479, 0) as any as S.Schema<GoogleCloudApigeeV1ApiProxy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15393,7 +15394,7 @@ export const patchOrganizationsEnvgroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9568, __c299, 0) as any as S.Schema<PatchOrganizationsEnvgroupsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15449,7 +15450,7 @@ export const patchOrganizationsEnvironmentsSecurityActions: API.OperationMethod<
     __c301,
     0,
   ) as any as S.Schema<PatchOrganizationsEnvironmentsSecurityActionsRequest>,
-  output: __S(13123, __c410, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
+  output: __S(13155, __c411, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityAction>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15505,7 +15506,7 @@ export const patchOrganizationsEnvironmentsTraceConfigOverrides: API.OperationMe
     __c303,
     0,
   ) as any as S.Schema<PatchOrganizationsEnvironmentsTraceConfigOverridesRequest>,
-  output: __S(13568, __c424, 0) as any as S.Schema<GoogleCloudApigeeV1TraceConfigOverride>,
+  output: __S(13600, __c425, 0) as any as S.Schema<GoogleCloudApigeeV1TraceConfigOverride>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15529,7 +15530,7 @@ export const patchOrganizationsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9728, __c304, 0) as any as S.Schema<PatchOrganizationsInstancesRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15553,7 +15554,7 @@ export const patchOrganizationsSecurityFeedback: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9760, __c305, 0) as any as S.Schema<PatchOrganizationsSecurityFeedbackRequest>,
-  output: __S(14210, __c444, 2) as any as S.Schema<GoogleCloudApigeeV1SecurityFeedback>,
+  output: __S(14242, __c445, 2) as any as S.Schema<GoogleCloudApigeeV1SecurityFeedback>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15581,7 +15582,7 @@ export const patchOrganizationsSecurityMonitoringConditions: API.OperationMethod
     __c307,
     0,
   ) as any as S.Schema<PatchOrganizationsSecurityMonitoringConditionsRequest>,
-  output: __S(14272, __c446, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityMonitoringCondition>,
+  output: __S(14304, __c447, 0) as any as S.Schema<GoogleCloudApigeeV1SecurityMonitoringCondition>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15605,7 +15606,7 @@ export const patchOrganizationsSecurityProfiles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9856, __c308, 0) as any as S.Schema<PatchOrganizationsSecurityProfilesRequest>,
-  output: __S(14343, __c448, 7) as any as S.Schema<GoogleCloudApigeeV1SecurityProfile>,
+  output: __S(14375, __c449, 7) as any as S.Schema<GoogleCloudApigeeV1SecurityProfile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15629,7 +15630,7 @@ export const patchOrganizationsSecurityProfilesV2: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9888, __c309, 0) as any as S.Schema<PatchOrganizationsSecurityProfilesV2Request>,
-  output: __S(14435, __c451, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityProfileV2>,
+  output: __S(14467, __c452, 3) as any as S.Schema<GoogleCloudApigeeV1SecurityProfileV2>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15653,7 +15654,7 @@ export const patchOrganizationsSitesApicategories: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9920, __c310, 0) as any as S.Schema<PatchOrganizationsSitesApicategoriesRequest>,
-  output: __S(14592, __c456, 0) as any as S.Schema<GoogleCloudApigeeV1ApiCategoryResponse>,
+  output: __S(14624, __c457, 0) as any as S.Schema<GoogleCloudApigeeV1ApiCategoryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15677,7 +15678,7 @@ export const patchOrganizationsSpaces: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9952, __c311, 0) as any as S.Schema<PatchOrganizationsSpacesRequest>,
-  output: __S(14784, __c462, 0) as any as S.Schema<GoogleCloudApigeeV1Space>,
+  output: __S(14816, __c463, 0) as any as S.Schema<GoogleCloudApigeeV1Space>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15724,7 +15725,7 @@ export const provisionOrganizationProjects: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10017, __c313, 1) as any as S.Schema<ProvisionOrganizationProjectsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15832,7 +15833,7 @@ export const reportStatusOrganizationsInstances: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10247, __c320, 7) as any as S.Schema<ReportStatusOrganizationsInstancesRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleCloudApigeeV1ReportInstanceStatusResponse>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleCloudApigeeV1ReportInstanceStatusResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15860,7 +15861,7 @@ export const setAddonEnablementOrganizationsEnvironmentsAddonsConfig: API.Operat
     __c321,
     1,
   ) as any as S.Schema<SetAddonEnablementOrganizationsEnvironmentsAddonsConfigRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15884,7 +15885,7 @@ export const setAddonsOrganizations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10305, __c322, 1) as any as S.Schema<SetAddonsOrganizationsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -15908,7 +15909,7 @@ export const setDeveloperStatusOrganizationsDevelopers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10336, __c323, 0) as any as S.Schema<SetDeveloperStatusOrganizationsDevelopersRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -16164,7 +16165,7 @@ export const undeployOrganizationsEnvironmentsApisRevisions: API.OperationMethod
     __c338,
     0,
   ) as any as S.Schema<UndeployOrganizationsEnvironmentsApisRevisionsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -16192,7 +16193,7 @@ export const undeployOrganizationsEnvironmentsSharedflowsRevisions: API.Operatio
     __c339,
     0,
   ) as any as S.Schema<UndeployOrganizationsEnvironmentsSharedflowsRevisionsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -16216,7 +16217,7 @@ export const unsubscribeOrganizationsEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10880, __c340, 0) as any as S.Schema<UnsubscribeOrganizationsEnvironmentsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -16244,7 +16245,7 @@ export const updateApiProductAttributeOrganizationsApiproductsAttributes: API.Op
     __c341,
     0,
   ) as any as S.Schema<UpdateApiProductAttributeOrganizationsApiproductsAttributesRequest>,
-  output: __S(15584, __c487, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15616, __c488, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -16300,7 +16301,7 @@ export const updateAppGroupAppKeyApiProductOrganizationsAppgroupsAppsKeysApiprod
     __c343,
     0,
   ) as any as S.Schema<UpdateAppGroupAppKeyApiProductOrganizationsAppgroupsAppsKeysApiproductsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -16352,7 +16353,7 @@ export const updateControlPlaneAccessOrganizations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11104, __c347, 0) as any as S.Schema<UpdateControlPlaneAccessOrganizationsRequest>,
-  output: __S(13280, __c415, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(13312, __c416, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -16404,7 +16405,7 @@ export const updateDeveloperAppAttributeOrganizationsDevelopersAppsAttributes: A
     __c349,
     0,
   ) as any as S.Schema<UpdateDeveloperAppAttributeOrganizationsDevelopersAppsAttributesRequest>,
-  output: __S(15584, __c487, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15616, __c488, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -16432,7 +16433,7 @@ export const updateDeveloperAppKeyApiProductOrganizationsDevelopersAppsKeysApipr
     __c350,
     0,
   ) as any as S.Schema<UpdateDeveloperAppKeyApiProductOrganizationsDevelopersAppsKeysApiproductsRequest>,
-  output: __S(13184, __c412, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(13216, __c413, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -16488,7 +16489,7 @@ export const updateDeveloperAttributeOrganizationsDevelopersAttributes: API.Oper
     __c352,
     0,
   ) as any as S.Schema<UpdateDeveloperAttributeOrganizationsDevelopersAttributesRequest>,
-  output: __S(15584, __c487, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
+  output: __S(15616, __c488, 0) as any as S.Schema<GoogleCloudApigeeV1Attribute>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -17032,7 +17033,7 @@ export const updateOrganizationsEnvironmentsTargetservers: API.OperationMethod<
     __c377,
     0,
   ) as any as S.Schema<UpdateOrganizationsEnvironmentsTargetserversRequest>,
-  output: __S(13474, __c421, 2) as any as S.Schema<GoogleCloudApigeeV1TargetServer>,
+  output: __S(13506, __c422, 2) as any as S.Schema<GoogleCloudApigeeV1TargetServer>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -17104,7 +17105,7 @@ export const updateOrganizationsReports: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12160, __c380, 0) as any as S.Schema<UpdateOrganizationsReportsRequest>,
-  output: __S(14148, __c442, 4) as any as S.Schema<GoogleCloudApigeeV1CustomReport>,
+  output: __S(14180, __c443, 4) as any as S.Schema<GoogleCloudApigeeV1CustomReport>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -17128,7 +17129,7 @@ export const updateOrganizationsSitesApidocs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12288, __c384, 0) as any as S.Schema<UpdateOrganizationsSitesApidocsRequest>,
-  output: __S(14688, __c459, 0) as any as S.Schema<GoogleCloudApigeeV1ApiDocResponse>,
+  output: __S(14720, __c460, 0) as any as S.Schema<GoogleCloudApigeeV1ApiDocResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -17208,7 +17209,7 @@ export const updateSharedFlowRevisionOrganizationsSharedflowsRevisions: API.Oper
     __c387,
     0,
   ) as any as S.Schema<UpdateSharedFlowRevisionOrganizationsSharedflowsRevisionsRequest>,
-  output: __S(14496, __c453, 0) as any as S.Schema<GoogleCloudApigeeV1SharedFlowRevision>,
+  output: __S(14528, __c454, 0) as any as S.Schema<GoogleCloudApigeeV1SharedFlowRevision>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApigeeResourceNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -17251,7 +17252,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15648, __c489, 0),
+          __S(15680, __c490, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -17443,7 +17444,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15648, __c489, 0),
+          __S(15680, __c490, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -17659,7 +17660,7 @@ function __c22(j: number): any {
           apiHubApis: S.optional(__S(704, __c22, 0)),
           pageSize: S.optional(S.Number),
           profile: S.optional(S.String),
-          includeAllResources: S.optional(__S(13184, __c412, 0)),
+          includeAllResources: S.optional(__S(13216, __c413, 0)),
           scope: S.optional(S.String),
           pageToken: S.optional(S.String),
           include: S.optional(__S(800, __c25, 0)),
@@ -17757,7 +17758,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scoringResult: S.optional(__S(714, __c22, 10)),
-          error: S.optional(__S(13248, __c414, 0)),
+          error: S.optional(__S(13280, __c415, 0)),
           createTime: S.optional(S.String),
           resource: S.optional(__S(716, __c22, 12)),
         }),
@@ -17906,7 +17907,7 @@ function __c31(j: number): any {
           revision: S.optional(__S(736, __c23, 0)),
           space: S.optional(S.String),
           name: S.optional(S.String),
-          metaData: S.optional(__S(15264, __c477, 0)),
+          metaData: S.optional(__S(15296, __c478, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SharedFlow" });
   }
@@ -18063,7 +18064,7 @@ function __c39(j: number): any {
           firstDetectedTime: S.optional(S.String),
           name: S.optional(S.String),
           detectionTypes: S.optional(__S(736, __c23, 0)),
-          trafficCount: S.optional(S.String),
+          trafficCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastDetectedTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityIncident" });
@@ -18129,9 +18130,9 @@ function __c43(j: number): any {
           statusCodeDetails: S.optional(S.String),
           statusCode: S.optional(S.String),
           podName: S.optional(S.String),
-          podStatusTime: S.optional(S.String),
-          deploymentTime: S.optional(S.String),
-          deploymentStatusTime: S.optional(S.String),
+          podStatusTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          deploymentTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          deploymentStatusTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1PodStatus" });
     case 1:
@@ -18177,7 +18178,7 @@ function __c43(j: number): any {
           routeConflicts: S.optional(__S(1346, __c42, 2)),
           proxyDeploymentType: S.optional(S.String),
           pods: S.optional(__S(1377, __c43, 1)),
-          deployStartTime: S.optional(S.String),
+          deployStartTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           instances: S.optional(__S(1383, __c43, 7)),
         }),
@@ -18229,7 +18230,7 @@ function __c46(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(13184, __c412, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(13216, __c413, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18247,7 +18248,7 @@ function __c47(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(13184, __c412, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(13216, __c413, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18265,7 +18266,7 @@ function __c48(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(13184, __c412, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(13216, __c413, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18283,7 +18284,7 @@ function __c49(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(13184, __c412, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(13216, __c413, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18362,7 +18363,7 @@ function __c52(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(13184, __c412, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(13216, __c413, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18535,7 +18536,7 @@ function __c57(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          body: S.optional(__S(13184, __c412, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(13216, __c413, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18584,7 +18585,7 @@ function __c59(j: number): any {
           name: S.optional(S.String),
           location: S.optional(__S(736, __c23, 0)),
           updateTime: S.optional(S.String),
-          revisionId: S.optional(S.String),
+          revisionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiSecurityRuntimeConfig" });
@@ -18836,7 +18837,7 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uid: S.optional(S.String),
-          revisionId: S.optional(S.String),
+          revisionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           deploymentGroupType: S.optional(S.String),
           name: S.optional(S.String),
         }),
@@ -18904,9 +18905,9 @@ function __c67(j: number): any {
           flowhooks: S.optional(__S(2151, __c67, 7)),
           name: S.optional(S.String),
           arcConfigLocation: S.optional(S.String),
-          sequenceNumber: S.optional(S.String),
+          sequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           keystores: S.optional(__S(2155, __c67, 11)),
-          revisionId: S.optional(S.String),
+          revisionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
           traceConfig: S.optional(__S(2160, __c67, 16)),
           clientIpResolutionConfig: S.optional(__S(12225, __c382, 1)),
@@ -18922,7 +18923,7 @@ function __c67(j: number): any {
           pubsubTopic: S.optional(S.String),
           resourceReferences: S.optional(__S(2168, __c67, 24)),
           addonsConfig: S.optional(__S(2171, __c67, 27)),
-          envScopedRevisionId: S.optional(S.String),
+          envScopedRevisionId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1EnvironmentConfig" });
   }
@@ -19124,7 +19125,7 @@ function __c70(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          gatewayServiceAccount: S.optional(__S(13184, __c412, 0)),
+          gatewayServiceAccount: S.optional(__S(13216, __c413, 0)),
           createTime: S.optional(S.String),
           description: S.optional(S.String),
           jwtBearerAssertionConfig: S.optional(__S(2244, __c70, 4)),
@@ -19164,7 +19165,7 @@ function __c71(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           uid: S.optional(S.String),
-          revisionId: S.optional(S.String),
+          revisionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           environmentGroups: S.optional(__S(2273, __c71, 1)),
           revisionCreateTime: S.optional(S.String),
         }),
@@ -19189,7 +19190,7 @@ function __c72(j: number): any {
           updateTime: S.optional(S.String),
           environment: S.optional(S.String),
           deploymentGroup: S.optional(S.String),
-          envGroupRevision: S.optional(S.String),
+          envGroupRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
           basepath: S.optional(S.String),
           receiver: S.optional(S.String),
         }),
@@ -19199,7 +19200,7 @@ function __c72(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          revisionId: S.optional(S.String),
+          revisionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           hostnames: S.optional(__S(736, __c23, 0)),
           uid: S.optional(S.String),
           endpointChainingRules: S.optional(__S(2305, __c72, 1)),
@@ -19443,7 +19444,7 @@ function __c82(j: number): any {
           revisionCreateTime: S.optional(S.String),
           uid: S.optional(S.String),
           name: S.optional(S.String),
-          revisionId: S.optional(S.String),
+          revisionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           mcpServerConfigDataLocation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1McpServerConfig" });
@@ -19508,7 +19509,7 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          expiresAt: S.optional(S.String),
+          expiresAt: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ConnectorsPlatformConfig" });
     case 1:
@@ -19517,7 +19518,7 @@ function __c87(j: number): any {
           updateTime: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           state: S.optional(S.String),
-          expireTimeMillis: S.optional(S.String),
+          expireTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AnalyticsConfig" });
     case 2:
@@ -19547,7 +19548,7 @@ function __c88(j: number): any {
           customerName: S.optional(S.String),
           billingType: S.optional(S.String),
           name: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           environments: S.optional(__S(736, __c23, 0)),
           apiConsumerDataLocation: S.optional(S.String),
           state: S.optional(S.String),
@@ -19556,7 +19557,7 @@ function __c88(j: number): any {
           displayName: S.optional(S.String),
           runtimeDatabaseEncryptionKeyName: S.optional(S.String),
           runtimeType: S.optional(S.String),
-          expiresAt: S.optional(S.String),
+          expiresAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           networkEgressRestricted: S.optional(S.Boolean),
           description: S.optional(S.String),
           attributes: S.optional(__S(736, __c23, 0)),
@@ -19565,7 +19566,7 @@ function __c88(j: number): any {
           apiConsumerDataEncryptionKeyName: S.optional(S.String),
           projectId: S.optional(S.String),
           type: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           portalDisabled: S.optional(S.Boolean),
           controlPlaneEncryptionKeyName: S.optional(S.String),
         }),
@@ -19764,9 +19765,9 @@ function __c103(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lastUpdateTime: S.optional(S.String),
+          lastUpdateTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           targetType: S.optional(S.String),
-          createTime: S.optional(S.String),
+          createTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
           org: S.optional(S.String),
           self: S.optional(S.String),
@@ -19859,16 +19860,16 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           scopes: S.optional(__S(736, __c23, 0)),
           status: S.optional(S.String),
           appGroup: S.optional(S.String),
           credentials: S.optional(__S(6881, __c215, 1)),
-          keyExpiresIn: S.optional(S.String),
+          keyExpiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
           appId: S.optional(S.String),
           apiProducts: S.optional(__S(6849, __c214, 1)),
-          attributes: S.optional(__S(15616, __c488, 0)),
-          createdAt: S.optional(S.String),
+          attributes: S.optional(__S(15648, __c489, 0)),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           callbackUrl: S.optional(S.String),
           developerId: S.optional(S.String),
@@ -20171,7 +20172,7 @@ function __c129(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operations: S.optional(__S(4129, __c129, 1)),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           apiSource: S.optional(S.String),
           quota: S.optional(__S(4130, __c129, 2)),
         }),
@@ -20198,7 +20199,7 @@ function __c129(j: number): any {
         S.Struct({
           apiSource: S.optional(S.String),
           operations: S.optional(__S(4135, __c129, 7)),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           quota: S.optional(__S(4130, __c129, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1GraphQLOperationConfig" });
@@ -20227,7 +20228,7 @@ function __c129(j: number): any {
           llmTokenQuota: S.optional(__S(4130, __c129, 2)),
           apiSource: S.optional(S.String),
           llmOperations: S.optional(__S(4140, __c129, 12)),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1LlmOperationConfig" });
     case 14:
@@ -20252,7 +20253,7 @@ function __c129(j: number): any {
         S.Struct({
           apiSource: S.optional(S.String),
           methods: S.optional(__S(736, __c23, 0)),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           quota: S.optional(__S(4130, __c129, 2)),
           service: S.optional(S.String),
         }),
@@ -20279,7 +20280,7 @@ function __c129(j: number): any {
         S.Struct({
           apiSource: S.optional(S.String),
           operations: S.optional(__S(4150, __c129, 22)),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           quota: S.optional(__S(4130, __c129, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1OperationConfig" });
@@ -20304,7 +20305,7 @@ function __c129(j: number): any {
           graphqlOperationGroup: S.optional(__S(4138, __c129, 10)),
           environments: S.optional(__S(736, __c23, 0)),
           space: S.optional(S.String),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           llmQuota: S.optional(S.String),
           proxies: S.optional(__S(736, __c23, 0)),
           approvalType: S.optional(S.String),
@@ -20312,11 +20313,11 @@ function __c129(j: number): any {
           quota: S.optional(S.String),
           identityBindings: S.optional(__S(4145, __c129, 17)),
           grpcOperationGroup: S.optional(__S(4148, __c129, 20)),
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           quotaCounterScope: S.optional(S.String),
           displayName: S.optional(S.String),
           description: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           apiResources: S.optional(__S(736, __c23, 0)),
           operationGroup: S.optional(__S(4153, __c129, 25)),
           name: S.optional(S.String),
@@ -20541,7 +20542,7 @@ function __c140(j: number): any {
           stats: S.optional(__S(4480, __c140, 0)),
           metaData: S.optional(__S(4448, __c139, 0)),
           resultTruncated: S.optional(S.Boolean),
-          TimeUnit: S.optional(__S(736, __c23, 0)),
+          TimeUnit: S.optional(__S(13120, __c410, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1OptimizedStatsResponse" });
     case 2:
@@ -20590,9 +20591,9 @@ function __c143(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.String),
-          start: S.optional(S.String),
-          fee: S.optional(__S(14016, __c438, 0)),
+          end: S.optional(S.BigInt.pipe(T.BigIntString())),
+          start: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fee: S.optional(__S(14048, __c439, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1RateRange" });
     case 1:
@@ -20600,9 +20601,9 @@ function __c143(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.String),
+          end: S.optional(S.BigInt.pipe(T.BigIntString())),
           sharePercentage: S.optional(S.Number),
-          start: S.optional(S.String),
+          start: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1RevenueShareRange" });
     case 3:
@@ -20610,19 +20611,19 @@ function __c143(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
+          startTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           fixedFeeFrequency: S.optional(S.Number),
           billingPeriod: S.optional(S.String),
-          endTime: S.optional(S.String),
+          endTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           apiproduct: S.optional(S.String),
           paymentFundingModel: S.optional(S.String),
-          setupFee: S.optional(__S(14016, __c438, 0)),
-          fixedRecurringFee: S.optional(__S(14016, __c438, 0)),
-          createdAt: S.optional(S.String),
+          setupFee: S.optional(__S(14048, __c439, 0)),
+          fixedRecurringFee: S.optional(__S(14048, __c439, 0)),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           revenueShareType: S.optional(S.String),
           name: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           currencyCode: S.optional(S.String),
           description: S.optional(S.String),
           consumptionPricingType: S.optional(S.String),
@@ -20866,7 +20867,7 @@ function __c156(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contentType: S.optional(S.String),
-          extensions: S.optional(__S(13217, __c413, 1)),
+          extensions: S.optional(__S(13249, __c414, 1)),
           data: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleApiHttpBody" });
@@ -20886,7 +20887,7 @@ function __c157(j: number): any {
 function __c158(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(13248, __c414, 0));
+      return S.Array(__S(13280, __c415, 0));
   }
 }
 function __c159(j: number): any {
@@ -20942,8 +20943,8 @@ function __c161(j: number): any {
           spec: S.optional(S.String),
           teams: S.optional(__S(736, __c23, 0)),
           hasExtensiblePolicy: S.optional(S.Boolean),
-          createdAt: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           entityMetaDataAsProperties: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiProxyRevision" });
@@ -21390,7 +21391,7 @@ function __c191(j: number): any {
         S.Struct({
           uri: S.optional(S.String),
           md5: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1GetAsyncQueryResultUrlResponseURLInfo" });
     case 2:
@@ -21424,7 +21425,7 @@ function __c193(j: number): any {
           error: S.optional(S.String),
           code: S.optional(S.Number),
           rows: S.optional(__S(9408, __c294, 0)),
-          metadata: S.optional(__S(13376, __c418, 0)),
+          metadata: S.optional(__S(13408, __c419, 0)),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReportResultView" });
@@ -21514,15 +21515,15 @@ function __c198(j: number): any {
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           channelUri: S.optional(S.String),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           organization: S.optional(S.String),
           appGroupId: S.optional(S.String),
           name: S.optional(S.String),
           channelId: S.optional(S.String),
           status: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroup" });
@@ -21624,7 +21625,7 @@ function __c204(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(13184, __c412, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(13216, __c413, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -21676,7 +21677,7 @@ function __c207(j: number): any {
           otelCollectorSecurityScheme: S.optional(S.String),
           spanSemantics: S.optional(S.String),
           exporter: S.optional(S.String),
-          samplingConfig: S.optional(__S(13536, __c423, 0)),
+          samplingConfig: S.optional(__S(13568, __c424, 0)),
           endpoint: S.optional(S.String),
           mtlsConfig: S.optional(__S(6624, __c207, 0)),
         }),
@@ -21844,14 +21845,14 @@ function __c215(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           consumerKey: S.optional(S.String),
           scopes: S.optional(__S(736, __c23, 0)),
           consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          issuedAt: S.optional(S.String),
+          issuedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           apiProducts: S.optional(__S(6849, __c214, 1)),
           status: S.optional(S.String),
-          expiresAt: S.optional(S.String),
+          expiresAt: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Credential" });
     case 1:
@@ -21863,16 +21864,16 @@ function __c216(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           credentials: S.optional(__S(6881, __c215, 1)),
           callbackUrl: S.optional(S.String),
           appId: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           apiProducts: S.optional(__S(736, __c23, 0)),
-          keyExpiresIn: S.optional(S.String),
+          keyExpiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
           scopes: S.optional(__S(736, __c23, 0)),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           status: S.optional(S.String),
           appGroup: S.optional(S.String),
         }),
@@ -21888,7 +21889,7 @@ function __c217(j: number): any {
           attributename: S.optional(S.String.pipe(T.Query())),
           expand: S.optional(S.Boolean.pipe(T.Query())),
           attributevalue: S.optional(S.String.pipe(T.Query())),
-          count: S.optional(S.String.pipe(T.Query())),
+          count: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           space: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           startKey: S.optional(S.String.pipe(T.Query())),
@@ -21977,7 +21978,7 @@ function __c220(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsApisRequest" });
     case 1:
-      return S.Array(__S(15296, __c478, 0));
+      return S.Array(__S(15328, __c479, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22183,13 +22184,13 @@ function __c230(j: number): any {
       return S.suspend(() =>
         S.Struct({
           consumerKey: S.optional(S.String),
-          expiresAt: S.optional(S.String),
+          expiresAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           scopes: S.optional(__S(736, __c23, 0)),
-          issuedAt: S.optional(S.String),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          issuedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+          attributes: S.optional(__S(15648, __c489, 0)),
           apiProducts: S.optional(__S(6849, __c214, 1)),
-          expiresInSeconds: S.optional(S.String),
+          expiresInSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroupAppKey" });
@@ -22239,7 +22240,7 @@ function __c232(j: number): any {
           filter: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           includeCred: S.optional(S.Boolean.pipe(T.Query())),
-          rows: S.optional(S.String.pipe(T.Query())),
+          rows: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           expand: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -22318,7 +22319,7 @@ function __c235(j: number): any {
           startKey: S.optional(S.String.pipe(T.Query())),
           app: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          count: S.optional(S.String.pipe(T.Query())),
+          count: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           expand: S.optional(S.Boolean.pipe(T.Query())),
           ids: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -22345,7 +22346,7 @@ function __c236(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          count: S.optional(S.String.pipe(T.Query())),
+          count: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           shallowExpand: S.optional(S.Boolean.pipe(T.Query())),
           startKey: S.optional(S.String.pipe(T.Query())),
@@ -22483,12 +22484,12 @@ function __c242(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.optional(S.String),
-          endTime: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           apiproduct: S.optional(S.String),
-          startTime: S.optional(S.String),
+          startTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroupSubscription" });
   }
@@ -22640,7 +22641,7 @@ function __c248(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          timestampMs: S.optional(S.String),
+          timestampMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Session" });
     case 2:
@@ -22784,8 +22785,8 @@ function __c255(j: number): any {
           type: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DataCollector" });
   }
@@ -22827,7 +22828,7 @@ function __c257(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsEnvironmentsSecurityActionsRequest" });
     case 1:
-      return S.Array(__S(13123, __c410, 3));
+      return S.Array(__S(13155, __c411, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22891,7 +22892,7 @@ function __c259(j: number): any {
 function __c260(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(13408, __c419, 0));
+      return S.Array(__S(13440, __c420, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -22936,7 +22937,7 @@ function __c262(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsEnvironmentsTraceConfigOverridesRequest" });
     case 1:
-      return S.Array(__S(13568, __c424, 0));
+      return S.Array(__S(13600, __c425, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23013,7 +23014,7 @@ function __c265(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsInstancesRequest" });
     case 1:
-      return S.Array(__S(13702, __c428, 6));
+      return S.Array(__S(13734, __c429, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23041,7 +23042,7 @@ function __c266(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsInstancesAttachmentsRequest" });
     case 1:
-      return S.Array(__S(13760, __c430, 0));
+      return S.Array(__S(13792, __c431, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23076,7 +23077,7 @@ function __c268(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           accessType: S.optional(S.String),
           appFamily: S.optional(S.String),
           companies: S.optional(__S(736, __c23, 0)),
@@ -23084,10 +23085,10 @@ function __c268(j: number): any {
           lastName: S.optional(S.String),
           email: S.optional(S.String),
           userName: S.optional(S.String),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           developerId: S.optional(S.String),
           firstName: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           organizationName: S.optional(S.String),
           status: S.optional(S.String),
         }),
@@ -23112,7 +23113,7 @@ function __c269(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsInstancesNatAddressesRequest" });
     case 1:
-      return S.Array(__S(13888, __c434, 0));
+      return S.Array(__S(13920, __c435, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23161,7 +23162,7 @@ function __c271(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsOperationsRequest" });
     case 1:
-      return S.Array(__S(13280, __c415, 0));
+      return S.Array(__S(13312, __c416, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23189,7 +23190,7 @@ function __c272(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsReportsRequest" });
     case 1:
-      return S.Array(__S(14148, __c442, 4));
+      return S.Array(__S(14180, __c443, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23216,7 +23217,7 @@ function __c273(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsSecurityFeedbackRequest" });
     case 1:
-      return S.Array(__S(14210, __c444, 2));
+      return S.Array(__S(14242, __c445, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23246,7 +23247,7 @@ function __c274(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsSecurityMonitoringConditionsRequest" });
     case 1:
-      return S.Array(__S(14272, __c446, 0));
+      return S.Array(__S(14304, __c447, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23278,7 +23279,7 @@ function __c275(j: number): any {
 function __c276(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(14343, __c448, 7));
+      return S.Array(__S(14375, __c449, 7));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -23307,7 +23308,7 @@ function __c277(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsSecurityProfilesV2Request" });
     case 1:
-      return S.Array(__S(14435, __c451, 3));
+      return S.Array(__S(14467, __c452, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23387,15 +23388,15 @@ function __c281(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(15616, __c488, 0)),
+          attributes: S.optional(__S(15648, __c489, 0)),
           credentials: S.optional(__S(6881, __c215, 1)),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           apiProducts: S.optional(__S(736, __c23, 0)),
           appId: S.optional(S.String),
           appFamily: S.optional(S.String),
-          keyExpiresIn: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
+          keyExpiresIn: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           developerId: S.optional(S.String),
           scopes: S.optional(__S(736, __c23, 0)),
           callbackUrl: S.optional(S.String),
@@ -23437,7 +23438,7 @@ function __c283(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsSitesApicategoriesRequest" });
     case 1:
-      return S.Array(__S(14560, __c455, 0));
+      return S.Array(__S(14592, __c456, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23468,7 +23469,7 @@ function __c284(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsSitesApidocsRequest" });
     case 1:
-      return S.Array(__S(14656, __c458, 0));
+      return S.Array(__S(14688, __c459, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23500,7 +23501,7 @@ function __c285(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationsSpacesRequest" });
     case 1:
-      return S.Array(__S(14784, __c462, 0));
+      return S.Array(__S(14816, __c463, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23675,13 +23676,13 @@ function __c295(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expiresInSeconds: S.optional(S.String),
-          attributes: S.optional(__S(15616, __c488, 0)),
+          expiresInSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          attributes: S.optional(__S(15648, __c489, 0)),
           apiProducts: S.optional(__S(9408, __c294, 0)),
           scopes: S.optional(__S(736, __c23, 0)),
           consumerKey: S.optional(S.String),
-          expiresAt: S.optional(S.String),
-          issuedAt: S.optional(S.String),
+          expiresAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+          issuedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -23711,7 +23712,7 @@ function __c297(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15296, __c478, 0),
+          __S(15328, __c479, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -23779,7 +23780,7 @@ function __c301(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13123, __c410, 3),
+          __S(13155, __c411, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -23813,7 +23814,7 @@ function __c303(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13568, __c424, 0),
+          __S(13600, __c425, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -23830,7 +23831,7 @@ function __c304(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13702, __c428, 6),
+          __S(13734, __c429, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -23847,7 +23848,7 @@ function __c305(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14210, __c444, 2),
+          __S(14242, __c445, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -23884,7 +23885,7 @@ function __c307(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14272, __c446, 0),
+          __S(14304, __c447, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -23901,7 +23902,7 @@ function __c308(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14343, __c448, 7),
+          __S(14375, __c449, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -23918,7 +23919,7 @@ function __c309(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14435, __c451, 3),
+          __S(14467, __c452, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -23935,7 +23936,7 @@ function __c310(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14560, __c455, 0),
+          __S(14592, __c456, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -23951,7 +23952,7 @@ function __c311(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14784, __c462, 0),
+          __S(14816, __c463, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -24159,10 +24160,10 @@ function __c319(j: number): any {
         S.Struct({
           apiproduct: S.optional(S.String),
           name: S.optional(S.String),
-          createdAt: S.optional(S.String),
-          startTime: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          endTime: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1DeveloperSubscription" });
   }
@@ -24614,7 +24615,7 @@ function __c341(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15584, __c487, 0),
+          __S(15616, __c488, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -24762,7 +24763,7 @@ function __c349(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15584, __c487, 0),
+          __S(15616, __c488, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -24814,7 +24815,7 @@ function __c352(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15584, __c487, 0),
+          __S(15616, __c488, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -24918,10 +24919,10 @@ function __c358(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           hostnames: S.optional(__S(736, __c23, 0)),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1EnvironmentGroup" });
   }
@@ -25115,7 +25116,7 @@ function __c370(j: number): any {
         S.Struct({
           environmentGroupId: S.optional(S.String),
           environment: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1EnvironmentGroupAttachment" });
@@ -25230,7 +25231,7 @@ function __c377(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13474, __c421, 2),
+          __S(13506, __c422, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -25278,7 +25279,7 @@ function __c380(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14148, __c442, 4),
+          __S(14180, __c443, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -25334,9 +25335,9 @@ function __c383(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minNodeCount: S.optional(S.String),
-          maxNodeCount: S.optional(S.String),
-          currentAggregateNodeCount: S.optional(S.String),
+          minNodeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxNodeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currentAggregateNodeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1NodeConfig" });
     case 1:
@@ -25346,7 +25347,7 @@ function __c383(j: number): any {
           displayName: S.optional(S.String),
           apiProxyType: S.optional(S.String),
           state: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           hasAttachedFlowHooks: S.optional(S.Boolean),
           clientIpResolutionConfig: S.optional(__S(12225, __c382, 1)),
@@ -25354,7 +25355,7 @@ function __c383(j: number): any {
           nodeConfig: S.optional(__S(12256, __c383, 0)),
           name: S.optional(S.String),
           properties: S.optional(__S(2912, __c91, 0)),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           deploymentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Environment" });
@@ -25365,7 +25366,7 @@ function __c384(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14656, __c458, 0),
+          __S(14688, __c459, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -25512,7 +25513,7 @@ function __c391(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            timeout: S.optional(S.String.pipe(T.Query())),
+            timeout: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -25532,7 +25533,7 @@ function __c392(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          timeout: S.optional(S.String),
+          timeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           validity: S.optional(S.Number),
           tracesize: S.optional(S.Number),
           createTime: S.optional(S.String),
@@ -25567,12 +25568,12 @@ function __c394(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           gcsUri: S.optional(S.String),
           operation: S.optional(S.String),
           labels: S.optional(__S(2208, __c69, 0)),
           name: S.optional(S.String),
-          updatedAt: S.optional(S.String),
+          updatedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ArchiveDeployment" });
   }
@@ -25642,9 +25643,9 @@ function __c398(j: number): any {
           sigAlgName: S.optional(S.String),
           version: S.optional(S.Number),
           isValid: S.optional(S.String),
-          validFrom: S.optional(S.String),
+          validFrom: S.optional(S.BigInt.pipe(T.BigIntString())),
           issuer: S.optional(S.String),
-          expiryDate: S.optional(S.String),
+          expiryDate: S.optional(S.BigInt.pipe(T.BigIntString())),
           serialNumber: S.optional(S.String),
           basicConstraints: S.optional(S.String),
           subject: S.optional(S.String),
@@ -25795,7 +25796,7 @@ function __c405(j: number): any {
         S.Struct({
           state: S.optional(S.String),
           created: S.optional(S.String),
-          resultRows: S.optional(S.String),
+          resultRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           updated: S.optional(S.String),
           resultFileSize: S.optional(S.String),
           result: S.optional(__S(12864, __c402, 0)),
@@ -25870,7 +25871,7 @@ function __c409(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13123, __c410, 3),
+          __S(13155, __c411, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             securityActionId: S.optional(S.String.pipe(T.Query())),
@@ -25889,9 +25890,15 @@ function __c409(j: number): any {
 function __c410(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+  }
+}
+function __c411(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(15616, __c488, 0)),
+          headers: S.optional(__S(15648, __c489, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityActionFlag" });
     case 1:
@@ -25902,7 +25909,7 @@ function __c410(j: number): any {
           accessTokens: S.optional(__S(736, __c23, 0)),
           userAgents: S.optional(__S(736, __c23, 0)),
           httpMethods: S.optional(__S(736, __c23, 0)),
-          asns: S.optional(__S(736, __c23, 0)),
+          asns: S.optional(__S(13120, __c410, 0)),
           apiProducts: S.optional(__S(736, __c23, 0)),
           developers: S.optional(__S(736, __c23, 0)),
           regionCodes: S.optional(__S(736, __c23, 0)),
@@ -25920,29 +25927,29 @@ function __c410(j: number): any {
       return S.suspend(() =>
         S.Struct({
           apiProxies: S.optional(__S(736, __c23, 0)),
-          allow: S.optional(__S(13184, __c412, 0)),
-          flag: S.optional(__S(13120, __c410, 0)),
+          allow: S.optional(__S(13216, __c413, 0)),
+          flag: S.optional(__S(13152, __c411, 0)),
           ttl: S.optional(S.String),
-          conditionConfig: S.optional(__S(13121, __c410, 1)),
+          conditionConfig: S.optional(__S(13153, __c411, 1)),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
           expireTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          deny: S.optional(__S(13122, __c410, 2)),
+          deny: S.optional(__S(13154, __c411, 2)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityAction" });
   }
 }
-function __c411(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(13184, __c412, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(13216, __c413, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -25953,7 +25960,7 @@ function __c411(j: number): any {
       ).annotate({ identifier: "ActivateOrganizationsInstancesNatAddressesRequest" });
   }
 }
-function __c412(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -25961,24 +25968,12 @@ function __c412(j: number): any {
       });
   }
 }
-function __c413(j: number): any {
+function __c414(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
-      return S.Array(__S(13216, __c413, 0));
-  }
-}
-function __c414(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          code: S.optional(S.Number),
-          details: S.optional(__S(13217, __c413, 1)),
-        }),
-      ).annotate({ identifier: "GoogleRpcStatus" });
+      return S.Array(__S(13248, __c414, 0));
   }
 }
 function __c415(j: number): any {
@@ -25986,21 +25981,33 @@ function __c415(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          metadata: S.optional(__S(13216, __c413, 0)),
-          error: S.optional(__S(13248, __c414, 0)),
-          name: S.optional(S.String),
-          response: S.optional(__S(13216, __c413, 0)),
+          message: S.optional(S.String),
+          code: S.optional(S.Number),
+          details: S.optional(__S(13249, __c414, 1)),
         }),
-      ).annotate({ identifier: "GoogleLongrunningOperation" });
+      ).annotate({ identifier: "GoogleRpcStatus" });
   }
 }
 function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(13248, __c414, 0)),
+          error: S.optional(__S(13280, __c415, 0)),
+          name: S.optional(S.String),
+          response: S.optional(__S(13248, __c414, 0)),
+        }),
+      ).annotate({ identifier: "GoogleLongrunningOperation" });
+  }
+}
+function __c417(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(13346, __c417, 2),
+          __S(13378, __c418, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26015,7 +26022,7 @@ function __c416(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsEnvironmentsSecurityReportsRequest" });
   }
 }
-function __c417(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26028,11 +26035,11 @@ function __c417(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReportQueryMetric" });
     case 1:
-      return S.Array(__S(13344, __c417, 0));
+      return S.Array(__S(13376, __c418, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(13345, __c417, 1)),
+          metrics: S.optional(__S(13377, __c418, 1)),
           filter: S.optional(S.String),
           timeRange: S.optional(S.Unknown),
           groupByTimeUnit: S.optional(S.String),
@@ -26047,7 +26054,7 @@ function __c417(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReportQuery" });
   }
 }
-function __c418(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26062,15 +26069,15 @@ function __c418(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReportMetadata" });
   }
 }
-function __c419(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           reportDefinitionId: S.optional(S.String),
-          queryParams: S.optional(__S(13376, __c418, 0)),
+          queryParams: S.optional(__S(13408, __c419, 0)),
           updated: S.optional(S.String),
-          resultRows: S.optional(S.String),
+          resultRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           created: S.optional(S.String),
           executionTime: S.optional(S.String),
@@ -26084,12 +26091,12 @@ function __c419(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityReport" });
   }
 }
-function __c420(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13474, __c421, 2),
+          __S(13506, __c422, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26105,7 +26112,7 @@ function __c420(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsEnvironmentsTargetserversRequest" });
   }
 }
-function __c421(j: number): any {
+function __c422(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26124,7 +26131,7 @@ function __c421(j: number): any {
           enabled: S.optional(S.Boolean),
           trustStore: S.optional(S.String),
           protocols: S.optional(__S(736, __c23, 0)),
-          commonName: S.optional(__S(13472, __c421, 0)),
+          commonName: S.optional(__S(13504, __c422, 0)),
           keyStore: S.optional(S.String),
           ciphers: S.optional(__S(736, __c23, 0)),
         }),
@@ -26135,7 +26142,7 @@ function __c421(j: number): any {
           host: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          sSLInfo: S.optional(__S(13473, __c421, 1)),
+          sSLInfo: S.optional(__S(13505, __c422, 1)),
           isEnabled: S.optional(S.Boolean),
           port: S.optional(S.Number),
           protocol: S.optional(S.String),
@@ -26143,12 +26150,12 @@ function __c421(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1TargetServer" });
   }
 }
-function __c422(j: number): any {
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13568, __c424, 0),
+          __S(13600, __c425, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26163,7 +26170,7 @@ function __c422(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsEnvironmentsTraceConfigOverridesRequest" });
   }
 }
-function __c423(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26174,19 +26181,19 @@ function __c423(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1TraceSamplingConfig" });
   }
 }
-function __c424(j: number): any {
+function __c425(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          samplingConfig: S.optional(__S(13536, __c423, 0)),
+          samplingConfig: S.optional(__S(13568, __c424, 0)),
           apiProxy: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1TraceConfigOverride" });
   }
 }
-function __c425(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26206,12 +26213,12 @@ function __c425(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsHostQueriesRequest" });
   }
 }
-function __c426(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13346, __c417, 2),
+          __S(13378, __c418, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26226,12 +26233,12 @@ function __c426(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsHostSecurityReportsRequest" });
   }
 }
-function __c427(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13702, __c428, 6),
+          __S(13734, __c429, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26246,7 +26253,7 @@ function __c427(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsInstancesRequest" });
   }
 }
-function __c428(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26274,50 +26281,50 @@ function __c428(j: number): any {
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.String),
-          startTime: S.optional(__S(13698, __c428, 2)),
+          startTime: S.optional(__S(13730, __c429, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1MaintenanceUpdatePolicyMaintenanceWindow" });
     case 4:
-      return S.Array(__S(13699, __c428, 3));
+      return S.Array(__S(13731, __c429, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          maintenanceWindows: S.optional(__S(13700, __c428, 4)),
+          maintenanceWindows: S.optional(__S(13732, __c429, 4)),
           maintenanceChannel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1MaintenanceUpdatePolicy" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           serviceAttachment: S.optional(S.String),
           consumerAcceptList: S.optional(__S(736, __c23, 0)),
           host: S.optional(S.String),
           ipRange: S.optional(S.String),
-          scheduledMaintenance: S.optional(__S(13696, __c428, 0)),
+          scheduledMaintenance: S.optional(__S(13728, __c429, 0)),
           name: S.optional(S.String),
           state: S.optional(S.String),
           diskEncryptionKeyName: S.optional(S.String),
           peeringCidrRange: S.optional(S.String),
           isVersionLocked: S.optional(S.Boolean),
           port: S.optional(S.String),
-          accessLoggingConfig: S.optional(__S(13697, __c428, 1)),
-          maintenanceUpdatePolicy: S.optional(__S(13701, __c428, 5)),
+          accessLoggingConfig: S.optional(__S(13729, __c429, 1)),
+          maintenanceUpdatePolicy: S.optional(__S(13733, __c429, 5)),
           displayName: S.optional(S.String),
           description: S.optional(S.String),
           location: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           runtimeVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1Instance" });
   }
 }
-function __c429(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13760, __c430, 0),
+          __S(13792, __c431, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26332,24 +26339,24 @@ function __c429(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsInstancesAttachmentsRequest" });
   }
 }
-function __c430(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           environment: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1InstanceAttachment" });
   }
 }
-function __c431(j: number): any {
+function __c432(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13825, __c432, 1),
+          __S(13857, __c433, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26364,7 +26371,7 @@ function __c431(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsInstancesCanaryevaluationsRequest" });
   }
 }
-function __c432(j: number): any {
+function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26385,17 +26392,17 @@ function __c432(j: number): any {
           startTime: S.optional(S.String),
           createTime: S.optional(S.String),
           treatment: S.optional(S.String),
-          metricLabels: S.optional(__S(13824, __c432, 0)),
+          metricLabels: S.optional(__S(13856, __c433, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1CanaryEvaluation" });
   }
 }
-function __c433(j: number): any {
+function __c434(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13888, __c434, 0),
+          __S(13920, __c435, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26410,7 +26417,7 @@ function __c433(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsInstancesNatAddressesRequest" });
   }
 }
-function __c434(j: number): any {
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26422,7 +26429,7 @@ function __c434(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1NatAddress" });
   }
 }
-function __c435(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26442,12 +26449,12 @@ function __c435(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsKeyvaluemapsRequest" });
   }
 }
-function __c436(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13984, __c437, 0),
+          __S(14016, __c438, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -26462,26 +26469,14 @@ function __c436(j: number): any {
       ).annotate({ identifier: "AdjustOrganizationsAppgroupsBalanceRequest" });
   }
 }
-function __c437(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          adjustment: S.optional(__S(14016, __c438, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1AdjustAppGroupBalanceRequest" });
-  }
-}
 function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nanos: S.optional(S.Number),
-          currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          adjustment: S.optional(__S(14048, __c439, 0)),
         }),
-      ).annotate({ identifier: "GoogleTypeMoney" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1AdjustAppGroupBalanceRequest" });
   }
 }
 function __c439(j: number): any {
@@ -26489,21 +26484,33 @@ function __c439(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          balance: S.optional(__S(14016, __c438, 0)),
-          lastCreditTime: S.optional(S.String),
+          nanos: S.optional(S.Number),
+          currencyCode: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleTypeMoney" });
+  }
+}
+function __c440(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          balance: S.optional(__S(14048, __c439, 0)),
+          lastCreditTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroupBalanceWallet" });
     case 1:
-      return S.Array(__S(14048, __c439, 0));
+      return S.Array(__S(14080, __c440, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          wallets: S.optional(__S(14049, __c439, 1)),
+          wallets: S.optional(__S(14081, __c440, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1AppGroupBalance" });
   }
 }
-function __c440(j: number): any {
+function __c441(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26523,12 +26530,12 @@ function __c440(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsKeyvaluemapsEntriesRequest" });
   }
 }
-function __c441(j: number): any {
+function __c442(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14148, __c442, 4),
+          __S(14180, __c443, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26543,17 +26550,17 @@ function __c441(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsReportsRequest" });
   }
 }
-function __c442(j: number): any {
+function __c443(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(15616, __c488, 0)),
+          value: S.optional(__S(15648, __c489, 0)),
           property: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ReportProperty" });
     case 1:
-      return S.Array(__S(14144, __c442, 0));
+      return S.Array(__S(14176, __c443, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -26562,13 +26569,13 @@ function __c442(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1CustomReportMetric" });
     case 3:
-      return S.Array(__S(14146, __c442, 2));
+      return S.Array(__S(14178, __c443, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           chartType: S.optional(S.String),
           topk: S.optional(S.String),
-          lastViewedAt: S.optional(S.String),
+          lastViewedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           limit: S.optional(S.String),
           organization: S.optional(S.String),
@@ -26578,12 +26585,12 @@ function __c442(j: number): any {
           dimensions: S.optional(__S(736, __c23, 0)),
           environment: S.optional(S.String),
           sortByCols: S.optional(__S(736, __c23, 0)),
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
           toTime: S.optional(S.String),
-          properties: S.optional(__S(14145, __c442, 1)),
-          createdAt: S.optional(S.String),
-          metrics: S.optional(__S(14147, __c442, 3)),
+          properties: S.optional(__S(14177, __c443, 1)),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+          metrics: S.optional(__S(14179, __c443, 3)),
           tags: S.optional(__S(736, __c23, 0)),
           timeUnit: S.optional(S.String),
           filter: S.optional(S.String),
@@ -26592,12 +26599,12 @@ function __c442(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1CustomReport" });
   }
 }
-function __c443(j: number): any {
+function __c444(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14210, __c444, 2),
+          __S(14242, __c445, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26613,7 +26620,7 @@ function __c443(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsSecurityFeedbackRequest" });
   }
 }
-function __c444(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26623,13 +26630,13 @@ function __c444(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityFeedbackFeedbackContext" });
     case 1:
-      return S.Array(__S(14208, __c444, 0));
+      return S.Array(__S(14240, __c445, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           reason: S.optional(S.String),
           name: S.optional(S.String),
-          feedbackContexts: S.optional(__S(14209, __c444, 1)),
+          feedbackContexts: S.optional(__S(14241, __c445, 1)),
           feedbackType: S.optional(S.String),
           displayName: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -26639,12 +26646,12 @@ function __c444(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityFeedback" });
   }
 }
-function __c445(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14272, __c446, 0),
+          __S(14304, __c447, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             securityMonitoringConditionId: S.optional(S.String.pipe(T.Query())),
@@ -26660,7 +26667,7 @@ function __c445(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsSecurityMonitoringConditionsRequest" });
   }
 }
-function __c446(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26675,17 +26682,17 @@ function __c446(j: number): any {
           scope: S.optional(S.String),
           createTime: S.optional(S.String),
           profile: S.optional(S.String),
-          includeAllResources: S.optional(__S(13184, __c412, 0)),
+          includeAllResources: S.optional(__S(13216, __c413, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityMonitoringCondition" });
   }
 }
-function __c447(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14343, __c448, 7),
+          __S(14375, __c449, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             securityProfileId: S.optional(S.String.pipe(T.Query())),
@@ -26701,7 +26708,7 @@ function __c447(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsSecurityProfilesRequest" });
   }
 }
-function __c448(j: number): any {
+function __c449(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26711,7 +26718,7 @@ function __c448(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileEnvironment" });
     case 1:
-      return S.Array(__S(14336, __c448, 0));
+      return S.Array(__S(14368, __c449, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -26721,59 +26728,59 @@ function __c448(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileScoringConfig" });
     case 3:
-      return S.Array(__S(14338, __c448, 2));
+      return S.Array(__S(14370, __c449, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          authorization: S.optional(__S(13184, __c412, 0)),
-          mediation: S.optional(__S(13184, __c412, 0)),
-          threat: S.optional(__S(13184, __c412, 0)),
-          mtls: S.optional(__S(13184, __c412, 0)),
-          cors: S.optional(__S(13184, __c412, 0)),
-          abuse: S.optional(__S(13184, __c412, 0)),
+          authorization: S.optional(__S(13216, __c413, 0)),
+          mediation: S.optional(__S(13216, __c413, 0)),
+          threat: S.optional(__S(13216, __c413, 0)),
+          mtls: S.optional(__S(13216, __c413, 0)),
+          cors: S.optional(__S(13216, __c413, 0)),
+          abuse: S.optional(__S(13216, __c413, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ProfileConfigCategory" });
     case 5:
-      return S.Array(__S(14340, __c448, 4));
+      return S.Array(__S(14372, __c449, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          categories: S.optional(__S(14341, __c448, 5)),
+          categories: S.optional(__S(14373, __c449, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ProfileConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          environments: S.optional(__S(14337, __c448, 1)),
-          revisionId: S.optional(S.String),
+          environments: S.optional(__S(14369, __c449, 1)),
+          revisionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           revisionPublishTime: S.optional(S.String),
           minScore: S.optional(S.Number),
           revisionUpdateTime: S.optional(S.String),
-          scoringConfigs: S.optional(__S(14339, __c448, 3)),
+          scoringConfigs: S.optional(__S(14371, __c449, 3)),
           displayName: S.optional(S.String),
           maxScore: S.optional(S.Number),
           revisionCreateTime: S.optional(S.String),
-          profileConfig: S.optional(__S(14342, __c448, 6)),
+          profileConfig: S.optional(__S(14374, __c449, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfile" });
   }
 }
-function __c449(j: number): any {
+function __c450(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           attachTime: S.optional(S.String),
-          securityProfileRevisionId: S.optional(S.String),
+          securityProfileRevisionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileEnvironmentAssociation" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(14368, __c449, 0),
+          __S(14400, __c450, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26788,12 +26795,12 @@ function __c449(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsSecurityProfilesEnvironmentsRequest" });
   }
 }
-function __c450(j: number): any {
+function __c451(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14435, __c451, 3),
+          __S(14467, __c452, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             securityProfileV2Id: S.optional(S.String.pipe(T.Query())),
@@ -26809,7 +26816,7 @@ function __c450(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsSecurityProfilesV2Request" });
   }
 }
-function __c451(j: number): any {
+function __c452(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26824,11 +26831,11 @@ function __c451(j: number): any {
       return S.suspend(() =>
         S.Struct({
           weight: S.optional(S.String),
-          include: S.optional(__S(14432, __c451, 0)),
+          include: S.optional(__S(14464, __c452, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileV2ProfileAssessmentConfig" });
     case 2:
-      return S.Record(S.String, __S(14433, __c451, 1));
+      return S.Record(S.String, __S(14465, __c452, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -26837,13 +26844,13 @@ function __c451(j: number): any {
           riskAssessmentType: S.optional(S.String),
           updateTime: S.optional(S.String),
           description: S.optional(S.String),
-          profileAssessmentConfigs: S.optional(__S(14434, __c451, 2)),
+          profileAssessmentConfigs: S.optional(__S(14466, __c452, 2)),
           googleDefined: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1SecurityProfileV2" });
   }
 }
-function __c452(j: number): any {
+function __c453(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26867,13 +26874,13 @@ function __c452(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsSharedflowsRequest" });
   }
 }
-function __c453(j: number): any {
+function __c454(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           contextInfo: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceFileValidationErrors: S.optional(__S(5056, __c158, 0)),
           resourceFiles: S.optional(__S(5089, __c159, 1)),
           entityMetaDataAsProperties: S.optional(__S(2208, __c69, 0)),
@@ -26883,7 +26890,7 @@ function __c453(j: number): any {
           type: S.optional(S.String),
           sharedFlows: S.optional(__S(736, __c23, 0)),
           revision: S.optional(S.String),
-          createdAt: S.optional(S.String),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
           resources: S.optional(__S(736, __c23, 0)),
           description: S.optional(S.String),
           configurationVersion: S.optional(__S(5120, __c160, 0)),
@@ -26892,12 +26899,12 @@ function __c453(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1SharedFlowRevision" });
   }
 }
-function __c454(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14560, __c455, 0),
+          __S(14592, __c456, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26912,25 +26919,25 @@ function __c454(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsSitesApicategoriesRequest" });
   }
 }
-function __c455(j: number): any {
+function __c456(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           siteId: S.optional(S.String),
           id: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          updateTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiCategory" });
   }
 }
-function __c456(j: number): any {
+function __c457(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(14560, __c455, 0)),
+          data: S.optional(__S(14592, __c456, 0)),
           message: S.optional(S.String),
           requestId: S.optional(S.String),
           status: S.optional(S.String),
@@ -26939,12 +26946,12 @@ function __c456(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiCategoryResponse" });
   }
 }
-function __c457(j: number): any {
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14656, __c458, 0),
+          __S(14688, __c459, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -26959,7 +26966,7 @@ function __c457(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsSitesApidocsRequest" });
   }
 }
-function __c458(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26970,12 +26977,12 @@ function __c458(j: number): any {
           siteId: S.optional(S.String),
           imageUrl: S.optional(S.String),
           requireCallbackUrl: S.optional(S.Boolean),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           visibility: S.optional(S.Boolean),
           title: S.optional(S.String),
           graphqlSchemaDisplayName: S.optional(S.String),
           apiProductName: S.optional(S.String),
-          modified: S.optional(S.String),
+          modified: S.optional(S.BigInt.pipe(T.BigIntString())),
           categoryIds: S.optional(__S(736, __c23, 0)),
           graphqlSchema: S.optional(S.String),
           description: S.optional(S.String),
@@ -26985,26 +26992,26 @@ function __c458(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiDoc" });
   }
 }
-function __c459(j: number): any {
+function __c460(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           requestId: S.optional(S.String),
-          data: S.optional(__S(14656, __c458, 0)),
+          data: S.optional(__S(14688, __c459, 0)),
           errorCode: S.optional(S.String),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1ApiDocResponse" });
   }
 }
-function __c460(j: number): any {
+function __c461(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(13984, __c437, 0),
+          __S(14016, __c438, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -27019,12 +27026,12 @@ function __c460(j: number): any {
       ).annotate({ identifier: "AdjustOrganizationsDevelopersBalanceRequest" });
   }
 }
-function __c461(j: number): any {
+function __c462(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(14784, __c462, 0),
+          __S(14816, __c463, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             spaceId: S.optional(S.String.pipe(T.Query())),
@@ -27040,7 +27047,7 @@ function __c461(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsSpacesRequest" });
   }
 }
-function __c462(j: number): any {
+function __c463(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27053,7 +27060,7 @@ function __c462(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1Space" });
   }
 }
-function __c463(j: number): any {
+function __c464(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27074,42 +27081,15 @@ function __c463(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAuthProvidersRequest" });
   }
 }
-function __c464(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          transactionId: S.optional(S.String),
-          transactionAmount: S.optional(__S(14016, __c438, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1CreditAppGroupBalanceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(14848, __c464, 0),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+name}:credit",
-            baseUrl: "https://apigee.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreditOrganizationsAppgroupsBalanceRequest" });
-  }
-}
 function __c465(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          transactionAmount: S.optional(__S(14016, __c438, 0)),
           transactionId: S.optional(S.String),
+          transactionAmount: S.optional(__S(14048, __c439, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1CreditDeveloperBalanceRequest" });
+      ).annotate({ identifier: "GoogleCloudApigeeV1CreditAppGroupBalanceRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
@@ -27125,10 +27105,37 @@ function __c465(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "CreditOrganizationsDevelopersBalanceRequest" });
+      ).annotate({ identifier: "CreditOrganizationsAppgroupsBalanceRequest" });
   }
 }
 function __c466(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          transactionAmount: S.optional(__S(14048, __c439, 0)),
+          transactionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1CreditDeveloperBalanceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(14912, __c466, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+name}:credit",
+            baseUrl: "https://apigee.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreditOrganizationsDevelopersBalanceRequest" });
+  }
+}
+function __c467(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27145,7 +27152,7 @@ function __c466(j: number): any {
       ).annotate({ identifier: "CsrOrganizationsEnvironmentsKeystoresAliasesRequest" });
   }
 }
-function __c467(j: number): any {
+function __c468(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27164,7 +27171,7 @@ function __c467(j: number): any {
       });
   }
 }
-function __c468(j: number): any {
+function __c469(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27182,7 +27189,7 @@ function __c468(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsRequest" });
   }
 }
-function __c469(j: number): any {
+function __c470(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27199,7 +27206,7 @@ function __c469(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsAnalyticsDatastoresRequest" });
   }
 }
-function __c470(j: number): any {
+function __c471(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27216,7 +27223,7 @@ function __c470(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApimServiceExtensionsRequest" });
   }
 }
-function __c471(j: number): any {
+function __c472(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27233,12 +27240,12 @@ function __c471(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsApiproductsRequest" });
   }
 }
-function __c472(j: number): any {
+function __c473(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(15136, __c473, 0),
+          __S(15168, __c474, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -27251,7 +27258,7 @@ function __c472(j: number): any {
       });
   }
 }
-function __c473(j: number): any {
+function __c474(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27262,23 +27269,6 @@ function __c473(j: number): any {
           sharedFlow: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudApigeeV1FlowHook" });
-  }
-}
-function __c474(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://apigee.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteOrganizationsApiproductsAttributesRequest" });
   }
 }
 function __c475(j: number): any {
@@ -27295,7 +27285,7 @@ function __c475(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsApiproductsRateplansRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsApiproductsAttributesRequest" });
   }
 }
 function __c476(j: number): any {
@@ -27312,39 +27302,10 @@ function __c476(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsApisRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsApiproductsRateplansRequest" });
   }
 }
 function __c477(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subType: S.optional(S.String),
-          lastModifiedAt: S.optional(S.String),
-          createdAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1EntityMetadata" });
-  }
-}
-function __c478(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          space: S.optional(S.String),
-          readOnly: S.optional(S.Boolean),
-          revision: S.optional(__S(736, __c23, 0)),
-          latestRevisionId: S.optional(S.String),
-          metaData: S.optional(__S(15264, __c477, 0)),
-          name: S.optional(S.String),
-          labels: S.optional(__S(2208, __c69, 0)),
-          apiProxyType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1ApiProxy" });
-  }
-}
-function __c479(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27358,7 +27319,36 @@ function __c479(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsApisKeyvaluemapsRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsApisRequest" });
+  }
+}
+function __c478(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subType: S.optional(S.String),
+          lastModifiedAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+          createdAt: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1EntityMetadata" });
+  }
+}
+function __c479(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          space: S.optional(S.String),
+          readOnly: S.optional(S.Boolean),
+          revision: S.optional(__S(736, __c23, 0)),
+          latestRevisionId: S.optional(S.String),
+          metaData: S.optional(__S(15296, __c478, 0)),
+          name: S.optional(S.String),
+          labels: S.optional(__S(2208, __c69, 0)),
+          apiProxyType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1ApiProxy" });
   }
 }
 function __c480(j: number): any {
@@ -27375,7 +27365,7 @@ function __c480(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsApisKeyvaluemapsEntriesRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsApisKeyvaluemapsRequest" });
   }
 }
 function __c481(j: number): any {
@@ -27392,7 +27382,7 @@ function __c481(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsApisRevisionsRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsApisKeyvaluemapsEntriesRequest" });
   }
 }
 function __c482(j: number): any {
@@ -27409,7 +27399,7 @@ function __c482(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsAppgroupsRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsApisRevisionsRequest" });
   }
 }
 function __c483(j: number): any {
@@ -27426,7 +27416,7 @@ function __c483(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsAppgroupsAppsRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsAppgroupsRequest" });
   }
 }
 function __c484(j: number): any {
@@ -27443,7 +27433,7 @@ function __c484(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsAppgroupsAppsKeysRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsAppgroupsAppsRequest" });
   }
 }
 function __c485(j: number): any {
@@ -27460,15 +27450,32 @@ function __c485(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsAppgroupsAppsKeysApiproductsRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsAppgroupsAppsKeysRequest" });
   }
 }
 function __c486(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1/{+name}",
+            baseUrl: "https://apigee.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteOrganizationsAppgroupsAppsKeysApiproductsRequest" });
+  }
+}
+function __c487(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(15648, __c489, 0),
+          __S(15680, __c490, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -27483,7 +27490,7 @@ function __c486(j: number): any {
       ).annotate({ identifier: "AttributesOrganizationsApiproductsRequest" });
   }
 }
-function __c487(j: number): any {
+function __c488(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27494,20 +27501,10 @@ function __c487(j: number): any {
       ).annotate({ identifier: "GoogleCloudApigeeV1Attribute" });
   }
 }
-function __c488(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(15584, __c487, 0));
-  }
-}
 function __c489(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          attribute: S.optional(__S(15616, __c488, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudApigeeV1Attributes" });
+      return S.Array(__S(15616, __c488, 0));
   }
 }
 function __c490(j: number): any {
@@ -27515,16 +27512,9 @@ function __c490(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://apigee.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteOrganizationsDatacollectorsRequest" });
+          attribute: S.optional(__S(15648, __c489, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudApigeeV1Attributes" });
   }
 }
 function __c491(j: number): any {
@@ -27541,7 +27531,7 @@ function __c491(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsDevelopersRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsDatacollectorsRequest" });
   }
 }
 function __c492(j: number): any {
@@ -27558,7 +27548,7 @@ function __c492(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsDevelopersRequest" });
   }
 }
 function __c493(j: number): any {
@@ -27575,7 +27565,7 @@ function __c493(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsAttributesRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsRequest" });
   }
 }
 function __c494(j: number): any {
@@ -27592,7 +27582,7 @@ function __c494(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsKeysRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsAttributesRequest" });
   }
 }
 function __c495(j: number): any {
@@ -27609,7 +27599,7 @@ function __c495(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsKeysApiproductsRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsKeysRequest" });
   }
 }
 function __c496(j: number): any {
@@ -27626,7 +27616,7 @@ function __c496(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsDevelopersAttributesRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsDevelopersAppsKeysApiproductsRequest" });
   }
 }
 function __c497(j: number): any {
@@ -27643,7 +27633,7 @@ function __c497(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsDnsZonesRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsDevelopersAttributesRequest" });
   }
 }
 function __c498(j: number): any {
@@ -27660,10 +27650,27 @@ function __c498(j: number): any {
             baseUrl: "https://apigee.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteOrganizationsEndpointAttachmentsRequest" });
+      ).annotate({ identifier: "DeleteOrganizationsDnsZonesRequest" });
   }
 }
 function __c499(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1/{+name}",
+            baseUrl: "https://apigee.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteOrganizationsEndpointAttachmentsRequest" });
+  }
+}
+function __c500(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

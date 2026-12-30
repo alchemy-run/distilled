@@ -127,7 +127,7 @@ export interface PartitionId {
 /** A (kind, ID/name) pair used to construct a key path. If either name or ID is set, the element is complete. If neither is set, the element is incomplete. */
 export interface PathElement {
   /** The auto-allocated ID of the entity. Never equal to zero. Values less than zero are discouraged and may not be supported in the future. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The name of the entity. A name matching regex `__.*__` is reserved/read-only. A name must not be more than 1500 bytes when UTF-8 encoded. Cannot be `""`. Must be valid UTF-8 bytes. Legacy values that are not valid UTF-8 are encoded as `__bytes__` where `` is the base-64 encoding of the bytes. */
   name?: string | undefined;
   /** The kind of the entity. A kind matching regex `__.*__` is reserved/read-only. A kind must not contain more than 1500 bytes when UTF-8 encoded. Cannot be `""`. Must be valid UTF-8 bytes. Legacy values that are not valid UTF-8 are encoded as `__bytes__` where `` is the base-64 encoding of the bytes. */
@@ -259,7 +259,7 @@ export interface Value {
   /** If the value should be excluded from all indexes including those defined explicitly. */
   excludeFromIndexes?: boolean | undefined;
   /** An integer value. */
-  integerValue?: string | undefined;
+  integerValue?: bigint | undefined;
 }
 export type ValueMap = { [key: string]: Value | undefined };
 /** A Datastore data object. Must not exceed 1 MiB - 4 bytes. */
@@ -300,7 +300,7 @@ export type MutationConflictResolutionStrategyEnum =
 /** A mutation to apply to an entity. */
 export interface Mutation {
   /** The version of the entity that this mutation is being applied to. If this does not match the current version on the server, the mutation conflicts. */
-  baseVersion?: string | undefined;
+  baseVersion?: bigint | undefined;
   /** The entity to insert. The entity must not already exist. The entity key's final path element may be incomplete. */
   insert?: Entity | undefined;
   /** The key of the entity to delete. The entity may or may not already exist. Must have a complete key path and must not be reserved/read-only. */
@@ -349,7 +349,7 @@ export interface MutationResult {
   /** The update time of the entity on the server after processing the mutation. If the mutation doesn't change anything on the server, then the timestamp will be the update timestamp of the current entity. This field will not be set after a 'delete'. */
   updateTime?: string | undefined;
   /** The version of the entity on the server after processing the mutation. If the mutation doesn't change anything on the server, then the version will be the version of the current entity or, if no entity is present, a version that is strictly greater than the version of any previous entity and less than the version of any possible future entity. */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Whether a conflict was detected for this mutation. Always false when a conflict detection strategy field is not set in the mutation. */
   conflictDetected?: boolean | undefined;
   /** The automatically allocated key. Set only when the mutation allocated a key. */
@@ -591,7 +591,7 @@ export interface EntityResult {
   /** A cursor that points to the position after the result entity. Set only when the `EntityResult` is part of a `QueryResultBatch` message. */
   cursor?: string | undefined;
   /** The version of the entity, a strictly positive number that monotonically increases with changes to the entity. This field is set for `FULL` entity results. For missing entities in `LookupResponse`, this is the version of the snapshot that was used to look up the entity, and it is always set except for eventually consistent reads. */
-  version?: string | undefined;
+  version?: bigint | undefined;
 }
 export type EntityResultList = Array<EntityResult>;
 /** The response for Datastore.Lookup. */
@@ -673,7 +673,7 @@ export interface ExplainOptions {
 /** Count of entities that match the query. The `COUNT(*)` aggregation function operates on the entire entity so it does not require a field reference. */
 export interface Count {
   /** Optional. Optional constraint on the maximum number of entities to count. This provides a way to set an upper bound on the number of entities to scan, limiting latency, and cost. Unspecified is interpreted as no bound. If a zero value is provided, a count result of zero should always be expected. High-Level Example: ``` AGGREGATE COUNT_UP_TO(1000) OVER ( SELECT * FROM k ); ``` Requires: * Must be non-negative when present. */
-  upTo?: string | undefined;
+  upTo?: bigint | undefined;
 }
 /** A reference to a property relative to the kind expressions. */
 export interface PropertyReference {
@@ -844,9 +844,9 @@ export interface ExecutionStats {
   /** Debugging statistics from the execution of the query. Note that the debugging stats are subject to change as Firestore evolves. It could include: { "indexes_entries_scanned": "1000", "documents_scanned": "20", "billing_details" : { "documents_billable": "20", "index_entries_billable": "1000", "min_query_cost": "0" } } */
   debugStats?: DocumentMap | undefined;
   /** Total number of results returned, including documents, projections, aggregation results, keys. */
-  resultsReturned?: string | undefined;
+  resultsReturned?: bigint | undefined;
   /** Total billable read operations. */
-  readOperations?: string | undefined;
+  readOperations?: bigint | undefined;
 }
 /** Explain metrics for the query. */
 export interface ExplainMetrics {
@@ -930,7 +930,7 @@ export interface QueryResultBatch {
   /** Read timestamp this batch was returned from. This applies to the range of results from the query's `start_cursor` (or the beginning of the query if no cursor was given) to this batch's `end_cursor` (not the query's `end_cursor`). In a single transaction, subsequent query result batches for the same query can have a greater timestamp. Each batch's read timestamp is valid for all preceding batches. This value will not be set for eventually consistent queries in Cloud Datastore. */
   readTime?: string | undefined;
   /** The version number of the snapshot this batch was returned from. This applies to the range of results from the query's `start_cursor` (or the beginning of the query if no cursor was given) to this batch's `end_cursor` (not the query's `end_cursor`). In a single transaction, subsequent query result batches for the same query can have a greater snapshot version number. Each batch's snapshot version is valid for all preceding batches. The value will be zero for eventually consistent queries. */
-  snapshotVersion?: string | undefined;
+  snapshotVersion?: bigint | undefined;
   /** The state of the query after the current batch. */
   moreResults?: QueryResultBatchMoreResultsEnum | undefined;
   /** A cursor that points to the position after the last result in the batch. */
@@ -1556,7 +1556,7 @@ function __c10(j: number): any {
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           cursor: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "EntityResult" });
     case 1:
@@ -1618,7 +1618,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          upTo: S.optional(S.String),
+          upTo: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Count" });
     case 1:
@@ -1809,8 +1809,8 @@ function __c14(j: number): any {
         S.Struct({
           executionDuration: S.optional(S.String),
           debugStats: S.optional(__S(1024, __c32, 0)),
-          resultsReturned: S.optional(S.String),
-          readOperations: S.optional(S.String),
+          resultsReturned: S.optional(S.BigInt.pipe(T.BigIntString())),
+          readOperations: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ExecutionStats" });
     case 19:
@@ -1858,7 +1858,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           readTime: S.optional(S.String),
-          snapshotVersion: S.optional(S.String),
+          snapshotVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           moreResults: S.optional(S.String),
           endCursor: S.optional(S.String),
           entityResults: S.optional(__S(321, __c10, 1)),
@@ -1952,7 +1952,7 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -2068,7 +2068,7 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          baseVersion: S.optional(S.String),
+          baseVersion: S.optional(S.BigInt.pipe(T.BigIntString())),
           insert: S.optional(__S(869, __c27, 5)),
           delete: S.optional(__S(675, __c21, 3)),
           updateTime: S.optional(S.String),
@@ -2114,7 +2114,7 @@ function __c26(j: number): any {
         S.Struct({
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           conflictDetected: S.optional(S.Boolean),
           key: S.optional(__S(675, __c21, 3)),
           transformResults: S.optional(__S(865, __c27, 1)),
@@ -2164,7 +2164,7 @@ function __c27(j: number): any {
           timestampValue: S.optional(S.String),
           arrayValue: S.optional(__S(866, __c27, 2)),
           excludeFromIndexes: S.optional(S.Boolean),
-          integerValue: S.optional(S.String),
+          integerValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Value" });
     case 4:

@@ -493,11 +493,11 @@ export interface CreateMattersRequest extends Matter {
 /** Progress information for an export. */
 export interface ExportStats {
   /** The number of messages or files to be exported. */
-  totalArtifactCount?: string | undefined;
+  totalArtifactCount?: bigint | undefined;
   /** The number of messages or files already processed for export. */
-  exportedArtifactCount?: string | undefined;
+  exportedArtifactCount?: bigint | undefined;
   /** The size of export in bytes. */
-  sizeInBytes?: string | undefined;
+  sizeInBytes?: bigint | undefined;
 }
 export type GeminiExportOptionsExportFormatEnum =
   | "EXPORT_FORMAT_UNSPECIFIED"
@@ -625,7 +625,7 @@ export interface CloudStorageFile {
   /** The md5 hash of the file. */
   md5Hash?: string | undefined;
   /** The export file size. */
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 export type CloudStorageFileList = Array<CloudStorageFile>;
 /** Export sink for Cloud Storage files. */
@@ -1854,9 +1854,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalArtifactCount: S.optional(S.String),
-          exportedArtifactCount: S.optional(S.String),
-          sizeInBytes: S.optional(S.String),
+          totalArtifactCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          exportedArtifactCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sizeInBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ExportStats" });
     case 1:
@@ -1900,7 +1900,7 @@ function __c2(j: number): any {
           bucketName: S.optional(S.String),
           objectName: S.optional(S.String),
           md5Hash: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CloudStorageFile" });
     case 6:

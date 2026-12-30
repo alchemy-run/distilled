@@ -461,7 +461,7 @@ export interface Scope3FlightSegment {
   /** Optional. 2-character [IATA carrier code](https://www.iata.org/en/publications/directories/code-search/), e.g. `KE`. This is required if specific flight matching is desired. Otherwise, this is unused for typical flight and distance-based emissions models. This could be both operating and marketing carrier code (i.e. codeshare is covered). */
   carrierCode?: string | undefined;
   /** Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This is used to match a flight to distance-based emissions when origin and destination are not provided or there are no matching TIM-based or typical flight emissions. Note that distance is not computed from [origin and destination, so this field must be explicitly provided if you want to request or fall back to distance-based emissions. */
-  distanceKm?: string | undefined;
+  distanceKm?: bigint | undefined;
   /** Required. The cabin class of the flight. */
   cabinClass?: Scope3FlightSegmentCabinClassEnum | (string & {}) | undefined;
   /** Optional. Up to 4-digit [flight number](https://en.wikipedia.org/wiki/Flight_number), e.g. `71`, from [1, 9999]. This is first used to match a specific flight if a flight number is specified alongside origin, destination, and carrier. If a flight number is not specified, we will first try to match the flight to a typical flight between the provided origin and destination airports. If that fails and/or origin & destination are not provided, we will use the distance-based emissions model based on the flight distance provided. */
@@ -493,15 +493,15 @@ export type Scope3FlightEmissionsSourceEnum =
 /** Scope 3 flight with emission estimates. */
 export interface Scope3FlightEmissions {
   /** Optional. Total flight emissions (sum of well-to-tank and tank-to-wake) per passenger based on the requested info. This is the total emissions and unless you have specific reasons for using TTW or WTT emissions, you should use this number. */
-  wtwEmissionsGramsPerPax?: string | undefined;
+  wtwEmissionsGramsPerPax?: bigint | undefined;
   /** Optional. The model version under which the emissions were computed. */
   modelVersion?: ModelVersion | undefined;
   /** Identifier. Matches the flight identifiers in the request. */
   flight?: Scope3FlightSegment | undefined;
   /** Optional. Well-to-tank flight emissions per passenger based on the requested info. */
-  wttEmissionsGramsPerPax?: string | undefined;
+  wttEmissionsGramsPerPax?: bigint | undefined;
   /** Optional. Tank-to-wake flight emissions per passenger based on the requested info. */
-  ttwEmissionsGramsPerPax?: string | undefined;
+  ttwEmissionsGramsPerPax?: bigint | undefined;
   /** Optional. The source of the emissions data. */
   source?: Scope3FlightEmissionsSourceEnum | undefined;
 }
@@ -1007,7 +1007,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           carrierCode: S.optional(S.String),
-          distanceKm: S.optional(S.String),
+          distanceKm: S.optional(S.BigInt.pipe(T.BigIntString())),
           cabinClass: S.optional(S.String),
           flightNumber: S.optional(S.Number),
           departureDate: S.optional(__S(32, __c2, 0)),
@@ -1020,11 +1020,11 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          wtwEmissionsGramsPerPax: S.optional(S.String),
+          wtwEmissionsGramsPerPax: S.optional(S.BigInt.pipe(T.BigIntString())),
           modelVersion: S.optional(__S(48, __c3, 0)),
           flight: S.optional(__S(128, __c8, 0)),
-          wttEmissionsGramsPerPax: S.optional(S.String),
-          ttwEmissionsGramsPerPax: S.optional(S.String),
+          wttEmissionsGramsPerPax: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ttwEmissionsGramsPerPax: S.optional(S.BigInt.pipe(T.BigIntString())),
           source: S.optional(S.String),
         }),
       ).annotate({ identifier: "Scope3FlightEmissions" });

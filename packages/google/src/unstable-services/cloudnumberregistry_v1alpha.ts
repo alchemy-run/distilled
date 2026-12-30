@@ -177,7 +177,7 @@ export interface IpamAdminScopeAvailability {
   /** The availability of the scope. */
   availability?: IpamAdminScopeAvailabilityAvailabilityEnum | undefined;
   /** The admin project of the IpamAdminScope if it exists. */
-  adminProject?: string | undefined;
+  adminProject?: bigint | undefined;
 }
 export type IpamAdminScopeAvailabilityList = Array<IpamAdminScopeAvailability>;
 /** Response message for the CloudNumberRegistry.CheckAvailabilityIpamAdminScopes method. */
@@ -3227,7 +3227,7 @@ function __c54(j: number): any {
         S.Struct({
           scope: S.optional(S.String),
           availability: S.optional(S.String),
-          adminProject: S.optional(S.String),
+          adminProject: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IpamAdminScopeAvailability" });
     case 2:

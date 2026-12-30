@@ -325,14 +325,14 @@ export interface GcpConfig {
 /** Describes the effective capacity configuration of a Kafka cluster, both cluster-wide and per-broker. */
 export interface EffectiveCapacityConfig {
   /** Output only. The number of brokers in the cluster. */
-  brokerCount?: string | undefined;
+  brokerCount?: bigint | undefined;
   /** Output only. The disk assigned to each broker in Gibibytes. */
-  brokerDiskSizeGib?: string | undefined;
+  brokerDiskSizeGib?: bigint | undefined;
 }
 /** Capacity configuration at a per-broker level within the Kafka cluster. The config will be appled to each broker in the cluster. */
 export interface BrokerCapacityConfig {
   /** Optional. The disk to provision for each broker in Gibibytes. Minimum: 100 GiB. */
-  diskSizeGib?: string | undefined;
+  diskSizeGib?: bigint | undefined;
 }
 export type ClusterStateEnum =
   | "STATE_UNSPECIFIED"
@@ -343,9 +343,9 @@ export type ClusterStateEnum =
 /** Details of a broker in the Kafka cluster. */
 export interface BrokerDetails {
   /** Output only. The node id of the broker. */
-  nodeId?: string | undefined;
+  nodeId?: bigint | undefined;
   /** Output only. The index of the broker. */
-  brokerIndex?: string | undefined;
+  brokerIndex?: bigint | undefined;
   /** Output only. The rack of the broker. */
   rack?: string | undefined;
 }
@@ -360,9 +360,9 @@ export interface PublicClusterDetails {
 /** A capacity configuration of a Kafka cluster. */
 export interface CapacityConfig {
   /** Required. The memory to provision for the cluster in bytes. The CPU:memory ratio (vCPU:GiB) must be between 1:1 and 1:8. Minimum: 3221225472 (3 GiB). */
-  memoryBytes?: string | undefined;
+  memoryBytes?: bigint | undefined;
   /** Required. The number of vCPUs to provision for the cluster. Minimum: 3. */
-  vcpuCount?: string | undefined;
+  vcpuCount?: bigint | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 export type RebalanceConfigModeEnum =
@@ -823,7 +823,7 @@ export interface ConsumerPartitionMetadata {
   /** Optional. The associated metadata for this partition, or empty if it does not exist. */
   metadata?: string | undefined;
   /** Required. The current offset for this partition, or 0 if no offset has been committed. */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
 }
 export type ConsumerPartitionMetadataMap = { [key: string]: ConsumerPartitionMetadata | undefined };
 /** Metadata for a consumer group corresponding to a specific topic. */
@@ -3831,8 +3831,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memoryBytes: S.optional(S.String),
-          vcpuCount: S.optional(S.String),
+          memoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          vcpuCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CapacityConfig" });
   }
@@ -3901,21 +3901,21 @@ function __c8(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          brokerCount: S.optional(S.String),
-          brokerDiskSizeGib: S.optional(S.String),
+          brokerCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          brokerDiskSizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "EffectiveCapacityConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          diskSizeGib: S.optional(S.String),
+          diskSizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BrokerCapacityConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          nodeId: S.optional(S.String),
-          brokerIndex: S.optional(S.String),
+          nodeId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          brokerIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           rack: S.optional(S.String),
         }),
       ).annotate({ identifier: "BrokerDetails" });
@@ -4615,7 +4615,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(S.String),
-          offset: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConsumerPartitionMetadata" });
     case 1:

@@ -72,9 +72,9 @@ export interface BatchAnalyzeRequest {
 }
 export interface Vertex {
   /** X coordinate in pixels. */
-  x: string;
+  x: bigint;
   /** Y coordinate in pixels. */
-  y: string;
+  y: bigint;
 }
 export type VertexList = Array<Vertex>;
 export interface Polygon {
@@ -98,7 +98,7 @@ export interface Word {
   /** A list of detected languages together with confidence. */
   languages: WordDetectedLanguageList;
   /** Id of recognized word in entities array */
-  entityIndex: string;
+  entityIndex: bigint;
 }
 export type WordList = Array<Word>;
 export interface Line {
@@ -126,9 +126,9 @@ export interface Entity {
 export type EntityList = Array<Entity>;
 export interface Page {
   /** Page width in pixels. */
-  width: string;
+  width: bigint;
   /** Page height in pixels. */
-  height: string;
+  height: bigint;
   /** Recognized text blocks in this page. */
   blocks: BlockList;
   /** Recognized entities */
@@ -172,7 +172,7 @@ export interface CopyMatch {
 export type CopyMatchList = Array<CopyMatch>;
 export interface ImageCopySearchAnnotation {
   /** Number of image copies */
-  copyCount: string;
+  copyCount: bigint;
   /** Top relevance result of image copy search */
   topResults: CopyMatchList;
 }
@@ -284,8 +284,8 @@ function __c0(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          x: S.String.pipe(S.withDecodingDefaultKey("0")),
-          y: S.String.pipe(S.withDecodingDefaultKey("0")),
+          x: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          y: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Vertex" });
     case 9:
@@ -312,7 +312,7 @@ function __c0(j: number): any {
           text: S.String.pipe(S.withDecodingDefaultKey("")),
           confidence: S.Number.pipe(S.withDecodingDefaultKey(0)),
           languages: __S(12, __c0, 12).pipe(S.withDecodingDefaultKey([])),
-          entityIndex: S.String.pipe(S.withDecodingDefaultKey("0")),
+          entityIndex: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Word" });
     case 14:
@@ -348,8 +348,8 @@ function __c0(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          width: S.String.pipe(S.withDecodingDefaultKey("0")),
-          height: S.String.pipe(S.withDecodingDefaultKey("0")),
+          width: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          height: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           blocks: __S(18, __c0, 18).pipe(S.withDecodingDefaultKey([])),
           entities: __S(20, __c0, 20).pipe(S.withDecodingDefaultKey([])),
         }),
@@ -409,7 +409,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          copyCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          copyCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           topResults: __S(31, __c0, 31).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ImageCopySearchAnnotation" });

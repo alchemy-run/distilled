@@ -786,7 +786,7 @@ export interface Ces_Schema {
   /** Optional. The value should be validated against any (one or more) of the subschemas in the list. */
   anyOf?: Ces_SchemaList | undefined;
   /** Optional. Maximum number of the elements for Type.ARRAY. */
-  maxItems?: string | undefined;
+  maxItems?: bigint | undefined;
   /** Required. The type of the data. */
   type?: Ces_SchemaTypeEnum | (string & {}) | undefined;
   /** Optional. Schema of the elements of Type.ARRAY. */
@@ -804,7 +804,7 @@ export interface Ces_Schema {
   /** Optional. Can either be a boolean or an object, controls the presence of additional properties. */
   additionalProperties?: Ces_Schema | undefined;
   /** Optional. Minimum number of the elements for Type.ARRAY. */
-  minItems?: string | undefined;
+  minItems?: bigint | undefined;
   /** Optional. Minimum value for Type.INTEGER and Type.NUMBER. */
   minimum?: number | undefined;
   /** Optional. Possible values of the element of primitive type with enum format. Examples: 1. We can define direction as : {type:STRING, format:enum, enum:["EAST", NORTH", "SOUTH", "WEST"]} 2. We can define apartment number as : {type:INTEGER, format:enum, enum:["101", "201", "301"]} */
@@ -2934,7 +2934,7 @@ export interface PullRequest {
   /** Required. The source branch (head) being merged. */
   sourceBranch?: string | undefined;
   /** Output only. The SCM-assigned pull request number (e.g., 123 on GitHub). */
-  pullRequestNumber?: string | undefined;
+  pullRequestNumber?: bigint | undefined;
   /** Identifier. The unique identifier of the pull request. Format: `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}` */
   name?: string | undefined;
   /** Optional. The state of the pull request. */
@@ -4394,11 +4394,11 @@ export interface GenerateAppResourceRequestQualityReportGenerationConfig {
 /** The instructions to be used to refine a part of the resource. The part of the resource can be specified with a start index, end index and a field mask. For example, if you want to refine a part of the agent instructions you can specify the index of the first character of the instructions, the index of the last character of the instructions and the field mask as "instructions". */
 export interface GenerateAppResourceRequestRefineInstructions {
   /** Required. The first character (inclusive) of the text to refine. */
-  startIndex?: string | undefined;
+  startIndex?: bigint | undefined;
   /** Required. The field of the resource being refined. Only one field is allowed per RefineInstructions. If refining agent instructions, the field mask should be "instructions". */
   fieldMask?: string | undefined;
   /** Required. The last character (inclusive) of the text to refine. */
-  endIndex?: string | undefined;
+  endIndex?: bigint | undefined;
   /** Required. The instructions to refine the resource. */
   instructions?: string | undefined;
 }
@@ -4882,7 +4882,7 @@ export interface Changelog {
   /** Output only. Description of the change. which typically captures the changed fields in the resource. */
   description?: string | undefined;
   /** Output only. The monotonically increasing sequence number of the changelog. */
-  sequenceNumber?: string | undefined;
+  sequenceNumber?: bigint | undefined;
   /** Output only. The type of the resource that was changed. */
   resourceType?: string | undefined;
   /** Output only. The dependent resources that were changed. */
@@ -6398,7 +6398,7 @@ export interface StreamChatAiAssistantRequest {
   /** Optional. Opaque onboarding context token returned by SessionService.GenerateOnboardingSuggestions. When set and still fresh, the server reuses the onboarding snapshot computed for the zero state instead of recomputing it for the first conversation turn. */
   contextToken?: string | undefined;
   /** Optional. Optional cursor to resume and replay events from an in-flight or completed turn. */
-  resumeFromSequenceNumber?: string | undefined;
+  resumeFromSequenceNumber?: bigint | undefined;
   /** Optional. Cloud Storage URIs for files uploaded by the user during this turn. Example: "gs://cxas-transient-uploads/uuid/prd.pdf" */
   attachedGcsUris?: StringList | undefined;
 }
@@ -6481,7 +6481,7 @@ export interface TurnCompletedEvent {
   /** Why the turn ended. */
   reason?: TurnCompletedEventReasonEnum | undefined;
   /** Sequence number of the last event the turn produced. A client whose cursor is lower missed content and should reload the session to see it. */
-  finalSequenceNumber?: string | undefined;
+  finalSequenceNumber?: bigint | undefined;
 }
 /** Structured clarification options the assistant asks the user to choose among, transduced server-side out of the model's turn (the option block is stripped from the streamed and persisted text). The console renders a keyboard-navigable option list docked above the composer. */
 export interface OptionQuestionsChunk {
@@ -6513,7 +6513,7 @@ export interface TurnResumeSnapshot {
   /** When the turn will be wound down if no client remains attached. */
   orphanDeadlineTime?: string | undefined;
   /** The position this snapshot represents. Live events follow with sequence_number strictly greater than this. When lower than the resume_from_sequence_number the client requested, flushed progress lags what the client already rendered: the client must discard its rendered content of this turn beyond this position before applying the snapshot. */
-  resolvedSequenceNumber?: string | undefined;
+  resolvedSequenceNumber?: bigint | undefined;
 }
 export type ArtifactChunkStateEnum =
   | "STATE_UNSPECIFIED"
@@ -6554,7 +6554,7 @@ export interface StreamChatAiAssistantResponse {
   /** Simple status update. */
   status?: Status | undefined;
   /** Optional. Monotonically increasing sequence number for this session turn. */
-  sequenceNumber?: string | undefined;
+  sequenceNumber?: bigint | undefined;
   /** Structured clarification options parsed out of the model turn. The console renders these as a selectable option list instead of raw text. */
   optionQuestionsChunk?: OptionQuestionsChunk | undefined;
   /** Tool call execution event. */
@@ -6750,10 +6750,11 @@ export interface RedactionOutcomeSurfaceOutcome {
   errorCode?: number | undefined;
 }
 export type RedactionOutcomeSurfaceOutcomeList = Array<RedactionOutcomeSurfaceOutcome>;
+export type LongMap = { [key: string]: bigint | undefined };
 /** Counts of content that Cloud DLP transformed, by info type. */
 export interface RedactionOutcomeFindings {
   /** Successful transformations per info type. Only info types in the CES default inspect configuration are named; all others are counted under `OTHER`, so customer-defined info type names are never recorded. */
-  counts?: StringMap | undefined;
+  counts?: LongMap | undefined;
 }
 /** A content-free summary of how Cloud DLP redacted one conversation turn: what was stored, and why. It holds enums, codes, counts and the names of the DLP templates used, never conversation content. The runtime records it on each stored turn (in the root span attributes, under `redaction`), and redaction test APIs return it for each turn they redact, so both report the same outcome. */
 export interface RedactionOutcome {
@@ -6774,7 +6775,7 @@ export interface RedactionOutcome {
   /** Successful transformations by info type. Not set when the request shape makes the counts unreliable, for example without cross-turn conversation redaction, where earlier turns are inspected again. */
   findings?: RedactionOutcomeFindings | undefined;
   /** The number of findings that Cloud DLP reported but left untransformed, for example because the de-identify template has no transformation for their info type. */
-  untransformedFindings?: string | undefined;
+  untransformedFindings?: bigint | undefined;
   /** Output only. [DLP](https://cloud.google.com/dlp/docs) de-identify template that chooses how to transform what is detected. Empty when the turn used the CES default transformation. Format: `projects/{project}/locations/{location}/deidentifyTemplates/{deidentify_template}` */
   deidentifyTemplate?: string | undefined;
 }
@@ -9863,7 +9864,7 @@ export const testRedactionProjectsLocationsApps: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2052, __c64, 4) as any as S.Schema<TestRedactionProjectsLocationsAppsRequest>,
-  output: __S(2059, __c64, 11) as any as S.Schema<TestRedactionResponse>,
+  output: __S(2060, __c64, 12) as any as S.Schema<TestRedactionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10217,7 +10218,7 @@ function __c8(j: number): any {
           prefixItems: S.optional(__S(256, __c8, 0)),
           required: S.optional(__S(4224, __c132, 0)),
           anyOf: S.optional(__S(256, __c8, 0)),
-          maxItems: S.optional(S.String),
+          maxItems: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           items: S.optional(__S(258, __c8, 2)),
           description: S.optional(S.String),
@@ -10226,7 +10227,7 @@ function __c8(j: number): any {
           uniqueItems: S.optional(S.Boolean),
           properties: S.optional(__S(257, __c8, 1)),
           additionalProperties: S.optional(__S(258, __c8, 2)),
-          minItems: S.optional(S.String),
+          minItems: S.optional(S.BigInt.pipe(T.BigIntString())),
           minimum: S.optional(S.Number),
           enum: S.optional(__S(4224, __c132, 0)),
           maximum: S.optional(S.Number),
@@ -11871,7 +11872,7 @@ function __c56(j: number): any {
           message: S.optional(S.String),
           confirmationResponse: S.optional(__S(1793, __c56, 1)),
           contextToken: S.optional(S.String),
-          resumeFromSequenceNumber: S.optional(S.String),
+          resumeFromSequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           attachedGcsUris: S.optional(__S(4224, __c132, 0)),
         }),
       ).annotate({ identifier: "StreamChatAiAssistantRequest" });
@@ -11950,7 +11951,7 @@ function __c56(j: number): any {
           touchedApps: S.optional(__S(4224, __c132, 0)),
           turnId: S.optional(S.String),
           reason: S.optional(S.String),
-          finalSequenceNumber: S.optional(S.String),
+          finalSequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TurnCompletedEvent" });
     case 13:
@@ -11976,7 +11977,7 @@ function __c56(j: number): any {
           events: S.optional(__S(1807, __c56, 15)),
           turnId: S.optional(S.String),
           orphanDeadlineTime: S.optional(S.String),
-          resolvedSequenceNumber: S.optional(S.String),
+          resolvedSequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TurnResumeSnapshot" });
     case 17:
@@ -12000,7 +12001,7 @@ function __c56(j: number): any {
           sessionCheckpoint: S.optional(__S(5760, __c180, 0)),
           toolResponse: S.optional(__S(2497, __c78, 1)),
           status: S.optional(__S(4320, __c135, 0)),
-          sequenceNumber: S.optional(S.String),
+          sequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           optionQuestionsChunk: S.optional(__S(1805, __c56, 13)),
           toolCall: S.optional(__S(2496, __c78, 0)),
           turnMetadata: S.optional(__S(1806, __c56, 14)),
@@ -12243,12 +12244,14 @@ function __c64(j: number): any {
     case 6:
       return S.Array(__S(2053, __c64, 5));
     case 7:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          counts: S.optional(__S(64, __c2, 0)),
+          counts: S.optional(__S(2055, __c64, 7)),
         }),
       ).annotate({ identifier: "RedactionOutcomeFindings" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
@@ -12258,25 +12261,25 @@ function __c64(j: number): any {
           surfaces: S.optional(__S(2054, __c64, 6)),
           valuesDropped: S.optional(S.Number),
           valuesCleared: S.optional(S.Number),
-          findings: S.optional(__S(2055, __c64, 7)),
-          untransformedFindings: S.optional(S.String),
+          findings: S.optional(__S(2056, __c64, 8)),
+          untransformedFindings: S.optional(S.BigInt.pipe(T.BigIntString())),
           deidentifyTemplate: S.optional(S.String),
         }),
       ).annotate({ identifier: "RedactionOutcome" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           messages: S.optional(__S(2534, __c79, 6)),
-          outcome: S.optional(__S(2056, __c64, 8)),
+          outcome: S.optional(__S(2057, __c64, 9)),
           dlpError: S.optional(__S(4320, __c135, 0)),
         }),
       ).annotate({ identifier: "TestRedactionResponseRedactedTurn" });
-    case 10:
-      return S.Array(__S(2057, __c64, 9));
     case 11:
+      return S.Array(__S(2058, __c64, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          redactedTurns: S.optional(__S(2058, __c64, 10)),
+          redactedTurns: S.optional(__S(2059, __c64, 11)),
         }),
       ).annotate({ identifier: "TestRedactionResponse" });
   }
@@ -13539,7 +13542,7 @@ function __c96(j: number): any {
           removeSourceBranch: S.optional(S.Boolean),
           url: S.optional(S.String),
           sourceBranch: S.optional(S.String),
-          pullRequestNumber: S.optional(S.String),
+          pullRequestNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           state: S.optional(S.String),
         }),
@@ -15191,9 +15194,9 @@ function __c153(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          startIndex: S.optional(S.String),
+          startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           fieldMask: S.optional(S.String),
-          endIndex: S.optional(S.String),
+          endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           instructions: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerateAppResourceRequestRefineInstructions" });
@@ -15762,7 +15765,7 @@ function __c171(j: number): any {
           createTime: S.optional(S.String),
           action: S.optional(S.String),
           description: S.optional(S.String),
-          sequenceNumber: S.optional(S.String),
+          sequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceType: S.optional(S.String),
           dependentResources: S.optional(__S(4288, __c134, 0)),
           resource: S.optional(S.String),

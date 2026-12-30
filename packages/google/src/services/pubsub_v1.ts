@@ -418,7 +418,7 @@ export interface CloudStorageConfig {
   /** Optional. The service account to use to write to Cloud Storage. The subscription creator or updater that specifies this field must have `iam.serviceAccounts.actAs` permission on the service account. If not specified, the Pub/Sub [service agent](https://cloud.google.com/iam/docs/service-agents), service-{project_number}@gcp-sa-pubsub.iam.gserviceaccount.com, is used. */
   serviceAccountEmail?: string | undefined;
   /** Optional. The maximum bytes that can be written to a Cloud Storage file before a new file is created. Min 1 KB, max 10 GiB. The max_bytes limit may be exceeded in cases where messages are larger than the limit. */
-  maxBytes?: string | undefined;
+  maxBytes?: bigint | undefined;
   /** Optional. If set, message data will be written to Cloud Storage in Avro format. */
   avroConfig?: AvroConfig | undefined;
   /** Optional. If set, message data will be written to Cloud Storage in text format. */
@@ -432,7 +432,7 @@ export interface CloudStorageConfig {
   /** Output only. An output-only field that indicates whether or not the subscription can receive messages. */
   state?: CloudStorageConfigStateEnum | (string & {}) | undefined;
   /** Optional. The maximum number of messages that can be written to a Cloud Storage file before a new file is created. Min 1000 messages. */
-  maxMessages?: string | undefined;
+  maxMessages?: bigint | undefined;
   /** Optional. User-provided suffix for Cloud Storage filename. See the [object naming requirements](https://cloud.google.com/storage/docs/objects#naming). Must not end in "/". */
   filenameSuffix?: string | undefined;
   /** Required. User-provided name for the Cloud Storage bucket. The bucket must be created by the user. The bucket name must be without any prefix like "gs://". See the [bucket naming requirements] (https://cloud.google.com/storage/docs/buckets#naming). */
@@ -2326,14 +2326,14 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceAccountEmail: S.optional(S.String),
-          maxBytes: S.optional(S.String),
+          maxBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           avroConfig: S.optional(__S(53, __c3, 5)),
           textConfig: S.optional(__S(832, __c52, 0)),
           filenameDatetimeFormat: S.optional(S.String),
           filenamePrefix: S.optional(S.String),
           maxDuration: S.optional(S.String),
           state: S.optional(S.String),
-          maxMessages: S.optional(S.String),
+          maxMessages: S.optional(S.BigInt.pipe(T.BigIntString())),
           filenameSuffix: S.optional(S.String),
           bucket: S.optional(S.String),
         }),

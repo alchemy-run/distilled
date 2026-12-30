@@ -142,7 +142,7 @@ export interface Repository {
   /** Output only. The time when the repository was last updated. */
   updateTime?: string | undefined;
   /** Output only. The size, in bytes, of all artifact storage in this repository. Repositories that are generally available or in public preview use this to calculate storage costs. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** The name of the repository, for example: `projects/p1/locations/us-central1/repositories/repo1`. For each location in a project, repository names must be unique. */
   name?: string | undefined;
   /** Optional. The format of packages that are stored in the repository. */
@@ -319,7 +319,7 @@ export interface File {
   /** Output only. The time when the File was created. */
   createTime?: string | undefined;
   /** The size of the File in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** The hashes of the file content. */
   hashes?: HashList | undefined;
 }
@@ -1226,7 +1226,7 @@ function __c8(j: number): any {
           owner: S.optional(S.String),
           name: S.optional(S.String),
           createTime: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           hashes: S.optional(__S(33, __c8, 1)),
         }),
       ).annotate({ identifier: "File" });
@@ -1624,7 +1624,7 @@ function __c27(j: number): any {
           satisfiesPzi: S.optional(S.Boolean),
           description: S.optional(S.String),
           updateTime: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           format: S.optional(S.String),
         }),

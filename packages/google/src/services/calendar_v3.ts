@@ -1060,7 +1060,7 @@ export interface QuickAddEventsRequest {
 }
 export interface Channel {
   /** Date and time of notification channel expiration, expressed as a Unix timestamp, in milliseconds. Optional. */
-  expiration?: string | undefined;
+  expiration?: bigint | undefined;
   /** The address where notifications are delivered for this channel. */
   address?: string | undefined;
   /** Additional parameters controlling delivery channel behavior. Optional. */
@@ -2977,7 +2977,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expiration: S.optional(S.String),
+          expiration: S.optional(S.BigInt.pipe(T.BigIntString())),
           address: S.optional(S.String),
           params: S.optional(__S(288, __c9, 0)),
           id: S.optional(S.String),

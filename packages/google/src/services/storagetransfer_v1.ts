@@ -154,7 +154,7 @@ export type AgentPoolStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "CREATED" | 
 /** Specifies a bandwidth limit for an agent pool. */
 export interface BandwidthLimit {
   /** Bandwidth rate in megabytes per second, distributed across all the agents in the pool. */
-  limitMbps?: string | undefined;
+  limitMbps?: bigint | undefined;
 }
 /** Represents an agent pool. */
 export interface AgentPool {
@@ -1481,7 +1481,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limitMbps: S.optional(S.String),
+          limitMbps: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BandwidthLimit" });
     case 1:

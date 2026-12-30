@@ -111,7 +111,7 @@ export interface ListFederatedCredentialsRequest {
   /** ID of the service account to list federated credentials for. To get the the service account ID make a [yandex.cloud.iam.v1.ServiceAccountService.List] request. */
   serviceAccountId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListFederatedCredentialsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListFederatedCredentialsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -319,7 +319,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceAccountId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -105,7 +105,7 @@ export interface EnableRoutingInstancesResponse {
 }
 export interface ListDisabledRoutingInstancesRequest {
   /** Maximum number of routing instances to scan per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token returned by the previous list request. */
   pageToken?: string | undefined;
   /** IDs of clouds to list disabled routing instances for. */
@@ -287,7 +287,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           cloudIds: S.optional(__S(9, __c2, 1).pipe(T.Query())),
           folderIds: S.optional(__S(9, __c2, 1).pipe(T.Query())),

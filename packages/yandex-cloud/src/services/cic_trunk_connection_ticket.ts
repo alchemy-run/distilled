@@ -66,7 +66,7 @@ export interface TrunkConnectionTicketSpecSinglePortDirectJoint {
 /** Structure for create and update requests that describes LAG allocation settings */
 export interface LagAllocationSettingsRequest {
   /** Size of LAG. Must be from 1 to 10 inclusively. */
-  lagSize?: string | undefined;
+  lagSize?: bigint | undefined;
 }
 export interface TrunkConnectionTicketSpecLagDirectJoint {
   /** Type of transceiver that the trunkConnection is deployed on. */
@@ -174,7 +174,7 @@ export interface ListTrunkConnectionTicketsRequest {
   /** ID of the folder to list TrunkConnectionTicket resources in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token returned by a previous list request. */
   pageToken?: string | undefined;
   /** Filter expression that filters resources listed in the response. */
@@ -350,7 +350,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lagSize: S.optional(S.String),
+          lagSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LagAllocationSettingsRequest" });
     case 3:
@@ -455,7 +455,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

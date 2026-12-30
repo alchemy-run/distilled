@@ -589,7 +589,7 @@ export interface RecognizeResponse {
   /** Sequential list of transcription results corresponding to sequential portions of audio. */
   results?: SpeechRecognitionResultList | undefined;
   /** The ID associated with the request. This is a unique ID specific only to the given request. */
-  requestId?: string | undefined;
+  requestId?: bigint | undefined;
   /** Whether request used legacy asr models (was not automatically migrated to use conformer models). */
   usingLegacyModels?: boolean | undefined;
 }
@@ -1238,7 +1238,7 @@ function __c11(j: number): any {
           totalBilledTime: S.optional(S.String),
           speechAdaptationInfo: S.optional(__S(178, __c11, 2)),
           results: S.optional(__S(184, __c11, 8)),
-          requestId: S.optional(S.String),
+          requestId: S.optional(S.BigInt.pipe(T.BigIntString())),
           usingLegacyModels: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RecognizeResponse" });

@@ -148,7 +148,7 @@ export interface GoogleAnalyticsLink {
   /** Output only. Name of the Google Analytics property the merchant is linked to. */
   property?: string | undefined;
   /** Required. Immutable. ID of the Google Analytics property the merchant is linked to. */
-  propertyId?: string | undefined;
+  propertyId?: bigint | undefined;
 }
 /** "Merchant Center Destination" sources can be used to send conversion events from an online store using a Google tag directly to a Merchant Center account where the source is created. */
 export interface MerchantCenterDestination {
@@ -414,7 +414,7 @@ function __c1(j: number): any {
         S.Struct({
           attributionSettings: S.optional(__S(10, __c1, 2)),
           property: S.optional(S.String),
-          propertyId: S.optional(S.String),
+          propertyId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAnalyticsLink" });
     case 4:

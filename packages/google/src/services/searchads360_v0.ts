@@ -142,7 +142,7 @@ export type GoogleAdsSearchads360V0Resources__CustomColumnRenderTypeEnum =
 /** A custom column. See Search Ads 360 custom column at https://support.google.com/sa360/answer/9633916 */
 export interface GoogleAdsSearchads360V0Resources__CustomColumn {
   /** Output only. ID of the custom column. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. User-defined name of the custom column. */
   name?: string | undefined;
   /** Immutable. The resource name of the custom column. Custom column resource names have the form: `customers/{customer_id}/customColumns/{custom_column_id}` */
@@ -344,7 +344,7 @@ export interface GoogleAdsSearchads360V0Resources_ListingGroupFilterDimension_Pr
     | GoogleAdsSearchads360V0Resources_ListingGroupFilterDimension_ProductBiddingCategoryLevelEnum
     | undefined;
   /** ID of the product bidding category. This ID is equivalent to the google_product_category ID as described in this article: https://support.google.com/merchants/answer/6324436 */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 /** Item id of a product offer. */
 export interface GoogleAdsSearchads360V0Resources_ListingGroupFilterDimension_ProductItemId {
@@ -428,7 +428,7 @@ export interface GoogleAdsSearchads360V0Resources__AssetGroupListingGroupFilter 
   /** Immutable. Resource name of the parent listing group subdivision. Null for the root listing group filter node. */
   parentListingGroupFilter?: string | undefined;
   /** Output only. The ID of the ListingGroupFilter. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 /** A gender view resource. Represents the view of a customer's performance metrics aggregated by gender. All statistics are aggregated at the ad group level. Note: While you can segment metrics by age range using `age_range_view` or by gender using `gender_view`, the Search Ads 360 API does not support segmenting metrics by both age range and gender simultaneously in a single query. Analyzing performance across both dimensions combined is not supported in the Search Ads 360 API. */
 export interface GoogleAdsSearchads360V0Resources__GenderView {
@@ -445,7 +445,7 @@ export type GoogleAdsSearchads360V0Resources__CustomerClientStatusEnum =
 /** A link between the given customer and a client customer. CustomerClients only exist for manager customers. All direct and indirect client customers are included, as well as the manager itself. */
 export interface GoogleAdsSearchads360V0Resources__CustomerClient {
   /** Output only. Distance between given customer and client. For self link, the level value will be 0. Read only. */
-  level?: string | undefined;
+  level?: bigint | undefined;
   /** Output only. The status of the client customer. Read only. */
   status?: GoogleAdsSearchads360V0Resources__CustomerClientStatusEnum | undefined;
   /** Output only. Specifies whether this is a hidden account. Read only. */
@@ -453,7 +453,7 @@ export interface GoogleAdsSearchads360V0Resources__CustomerClient {
   /** Output only. The resource name of the client-customer which is linked to the given customer. Read only. */
   clientCustomer?: string | undefined;
   /** Output only. The ID of the client customer. Read only. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The resource names of the labels owned by the requesting customer that are applied to the client customer. Label resource names have the form: `customers/{customer_id}/labels/{label_id}` */
   appliedLabels?: StringList | undefined;
   /** Output only. Identifies if the client is a test account. Read only. */
@@ -493,14 +493,14 @@ export interface GoogleAdsSearchads360V0Resources__AdGroupCriterionLabel {
   /** Immutable. The ad group criterion to which the label is attached. */
   adGroupCriterion?: string | undefined;
   /** Output only. The ID of the Customer which owns the label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
 }
 /** Represents a relationship between a campaign and an effective label. An effective label is a label inherited or directly assigned to this campaign. */
 export interface GoogleAdsSearchads360V0Resources__CampaignEffectiveLabel {
   /** Immutable. The campaign to which the effective label is attached. */
   campaign?: string | undefined;
   /** Output only. The ID of the Customer which owns the effective label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. Name of the resource. CampaignEffectivelabel resource names have the form: `customers/{owner_customer_id}/campaignEffectiveLabels/{campaign_id}~{label_id}` */
   resourceName?: string | undefined;
   /** Immutable. The effective label assigned to the campaign. */
@@ -509,7 +509,7 @@ export interface GoogleAdsSearchads360V0Resources__CampaignEffectiveLabel {
 /** A generic data container. */
 export interface GoogleAdsSearchads360V0Common__Value {
   /** An int64. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
   /** A boolean. */
   booleanValue?: boolean | undefined;
   /** A double. */
@@ -527,7 +527,7 @@ export interface GoogleAdsSearchads360V0Resources__AdGroupCriterionEffectiveLabe
   /** Immutable. The resource name of the ad group criterion effective label. Ad group criterion effective label resource names have the form: `customers/{owner_customer_id}/adGroupCriterionEffectiveLabels/{ad_group_id}~{criterion_id}~{label_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the Customer which owns the effective label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The ad group criterion to which the effective label is attached. */
   adGroupCriterion?: string | undefined;
 }
@@ -560,7 +560,7 @@ export interface GoogleAdsSearchads360V0Resources__ProductBiddingCategoryConstan
   /** Output only. Resource name of the parent product bidding category. */
   productBiddingCategoryConstantParent?: string | undefined;
   /** Output only. ID of the product bidding category. This ID is equivalent to the google_product_category ID as described in this article: https://support.google.com/merchants/answer/6324436. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Status of the product bidding category. */
   status?: GoogleAdsSearchads360V0Resources__ProductBiddingCategoryConstantStatusEnum | undefined;
   /** Output only. Two-letter upper-case country code of the product bidding category. */
@@ -571,7 +571,7 @@ export interface GoogleAdsSearchads360V0Resources__ProductBiddingCategoryConstan
 /** A relationship between an ad group ad and an effective label. An effective label is a label inherited or directly assigned to this ad group ad. */
 export interface GoogleAdsSearchads360V0Resources__AdGroupAdEffectiveLabel {
   /** Output only. The ID of the Customer which owns the effective label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The effective label assigned to the ad group ad. */
   label?: string | undefined;
   /** Immutable. The resource name of the ad group ad effective label. Ad group ad effective label resource names have the form: `customers/{owner_customer_id}/adGroupAdEffectiveLabels/{ad_group_id}~{ad_id}~{label_id}` */
@@ -594,7 +594,7 @@ export interface GoogleAdsSearchads360V0Common__LocationGroupInfo {
   /** Geo target constant(s) restricting the scope of the geographic area within the feed. Currently only one geo target constant is allowed. */
   geoTargetConstants?: StringList | undefined;
   /** Distance in units specifying the radius around targeted locations. This is required and must be set in CREATE operations. */
-  radius?: string | undefined;
+  radius?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources__CampaignCriterionTypeEnum =
   | "UNSPECIFIED"
@@ -754,7 +754,7 @@ export interface GoogleAdsSearchads360V0Resources__CampaignCriterion {
   /** Output only. The type of the criterion. */
   type?: GoogleAdsSearchads360V0Resources__CampaignCriterionTypeEnum | undefined;
   /** Output only. The ID of the criterion. This field is ignored during mutate. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Immutable. Webpage. */
   webpage?: GoogleAdsSearchads360V0Common__WebpageInfo | undefined;
   /** The status of the criterion. */
@@ -785,7 +785,7 @@ export interface GoogleAdsSearchads360V0Resources__AssetSet {
   /** Immutable. The resource name of the asset set. Asset set resource names have the form: `customers/{customer_id}/assetSets/{asset_set_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the asset set. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources__CustomerManagerLinkStatusEnum =
   | "UNSPECIFIED"
@@ -806,7 +806,7 @@ export interface GoogleAdsSearchads360V0Resources__CustomerManagerLink {
   /** Status of the link between the customer and the manager. */
   status?: GoogleAdsSearchads360V0Resources__CustomerManagerLinkStatusEnum | undefined;
   /** Output only. ID of the customer-manager link. This field is read only. */
-  managerLinkId?: string | undefined;
+  managerLinkId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources__ConversionAssetFieldTypeEnum =
   | "UNSPECIFIED"
@@ -863,7 +863,7 @@ export interface GoogleAdsSearchads360V0Resources__Conversion {
   /** Output only. The timestamp of the conversion event. */
   conversionDateTime?: string | undefined;
   /** Output only. The quantity of items recorded by the conversion, as determined by the qty url parameter. The advertiser is responsible for dynamically populating the parameter (such as number of items sold in the conversion), otherwise it defaults to 1. */
-  conversionQuantity?: string | undefined;
+  conversionQuantity?: bigint | undefined;
   /** Output only. The resource name of the conversion. Conversion resource names have the form: `customers/{customer_id}/conversions/{ad_group_id}~{criterion_id}~{ds_conversion_id}` */
   resourceName?: string | undefined;
   /** Output only. Asset field type of the conversion event. */
@@ -875,37 +875,37 @@ export interface GoogleAdsSearchads360V0Resources__Conversion {
   /** Output only. What the conversion is attributed to: Visit or Keyword+Ad. */
   attributionType?: GoogleAdsSearchads360V0Resources__ConversionAttributionTypeEnum | undefined;
   /** Output only. Ad ID. A value of 0 indicates that the ad is unattributed. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** Output only. The timestamp of the last time the conversion was modified. */
   conversionLastModifiedDateTime?: string | undefined;
   /** Output only. The original, unchanged revenue associated with the Floodlight event (in the currency of the current report), before Floodlight currency instruction modifications. */
-  floodlightOriginalRevenue?: string | undefined;
+  floodlightOriginalRevenue?: bigint | undefined;
   /** Output only. The timestamp of the visit that the conversion is attributed to. */
   conversionVisitDateTime?: string | undefined;
   /** Output only. The store in the Local Inventory Ad that was clicked on. This should match the store IDs used in your local products feed. */
   productStoreId?: string | undefined;
   /** Output only. The adjusted revenue in micros for the conversion event. This will always be in the currency of the serving account. */
-  conversionRevenueMicros?: string | undefined;
+  conversionRevenueMicros?: bigint | undefined;
   /** Output only. ID of the asset which was interacted with during the conversion event. */
-  assetId?: string | undefined;
+  assetId?: bigint | undefined;
   /** Output only. A unique string, for the visit that the conversion is attributed to, that is passed to the landing page as the click id URL parameter. */
   clickId?: string | undefined;
   /** Output only. The Search Ads 360 visit ID that the conversion is attributed to. */
-  visitId?: string | undefined;
+  visitId?: bigint | undefined;
   /** Output only. The ID of the product clicked on. */
   productId?: string | undefined;
   /** Output only. The Search Ads 360 inventory account ID containing the product that was clicked on. Search Ads 360 generates this ID when you link an inventory account in Search Ads 360. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Output only. The country (ISO-3166-format) registered for the inventory feed that contains the product clicked on. */
   productCountryCode?: string | undefined;
   /** Output only. The status of the conversion, either ENABLED or REMOVED.. */
   status?: GoogleAdsSearchads360V0Resources__ConversionStatusEnum | undefined;
   /** Output only. Search Ads 360 criterion ID. A value of 0 indicates that the criterion is unattributed. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Output only. For offline conversions, this is an ID provided by advertisers. If an advertiser doesn't specify such an ID, Search Ads 360 generates one. For online conversions, this is equal to the id column or the floodlight_order_id column depending on the advertiser's Floodlight instructions. */
   advertiserConversionId?: string | undefined;
   /** Output only. The ID of the conversion */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 /** Represents an ad group bid modifier. */
 export interface GoogleAdsSearchads360V0Resources__AdGroupBidModifier {
@@ -944,9 +944,9 @@ export interface GoogleAdsSearchads360V0Resources__DoubleClickCampaignManagerSet
   /** Output only. Time zone of the Campaign Manager network associated with this customer in IANA Time Zone Database format, such as America/New_York. */
   timeZone?: string | undefined;
   /** Output only. ID of the Campaign Manager advertiser associated with this customer. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Output only. ID of the Campaign Manager network associated with this customer. */
-  networkId?: string | undefined;
+  networkId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources__CustomerAccountStatusEnum =
   | "UNSPECIFIED"
@@ -970,13 +970,13 @@ export interface GoogleAdsSearchads360V0Resources__ConversionTrackingSetting {
     | GoogleAdsSearchads360V0Resources__ConversionTrackingSettingConversionTrackingStatusEnum
     | undefined;
   /** Output only. The conversion tracking id of the customer's manager. This is set when the customer is opted into cross-account conversion tracking, and it overrides conversion_tracking_id. */
-  crossAccountConversionTrackingId?: string | undefined;
+  crossAccountConversionTrackingId?: bigint | undefined;
   /** Output only. The conversion tracking id of the customer's manager. This is set when the customer is opted into conversion tracking, and it overrides conversion_tracking_id. This field can only be managed through the Google Ads UI. This field is read-only. */
-  googleAdsCrossAccountConversionTrackingId?: string | undefined;
+  googleAdsCrossAccountConversionTrackingId?: bigint | undefined;
   /** Output only. Whether the customer is opted-in for enhanced conversions for leads. If using cross-account conversion tracking, this value is inherited from the manager. This field is read-only. */
   enhancedConversionsForLeadsEnabled?: boolean | undefined;
   /** Output only. The conversion tracking id used for this account. This id doesn't indicate whether the customer uses conversion tracking (conversion_tracking_status does). This field is read-only. */
-  conversionTrackingId?: string | undefined;
+  conversionTrackingId?: bigint | undefined;
   /** Output only. Whether the customer has accepted customer data terms. If using cross-account conversion tracking, this value is inherited from the manager. This field is read-only. For more information, see https://support.google.com/adspolicy/answer/7475709. */
   acceptedCustomerDataTerms?: boolean | undefined;
   /** Output only. The resource name of the customer where conversions are created and managed. This field is read-only. */
@@ -1008,23 +1008,23 @@ export interface GoogleAdsSearchads360V0Resources__Customer {
   /** Output only. The timestamp when this customer was created. The timestamp is in the customer's time zone and in "yyyy-MM-dd HH:mm:ss" format. */
   creationTime?: string | undefined;
   /** Output only. The customer ID of the associate manager. A 0 value indicates that the customer has no SA360 associate manager. */
-  associateManagerId?: string | undefined;
+  associateManagerId?: bigint | undefined;
   /** Output only. The status of the customer. */
   status?: GoogleAdsSearchads360V0Resources__CustomerStatusEnum | undefined;
   /** Output only. The ID of the customer. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Optional, non-unique descriptive name of the customer. */
   descriptiveName?: string | undefined;
   /** Output only. The descriptive name of the manager. */
   managerDescriptiveName?: string | undefined;
   /** Output only. The customer ID of the manager. A 0 value indicates that the customer has no SA360 manager. */
-  managerId?: string | undefined;
+  managerId?: bigint | undefined;
   /** Output only. DoubleClick Campaign Manager (DCM) setting for a manager customer. */
   doubleClickCampaignManagerSetting?:
     | GoogleAdsSearchads360V0Resources__DoubleClickCampaignManagerSetting
     | undefined;
   /** Output only. The customer ID of the sub manager. A 0 value indicates that the customer has no sub SA360 manager. */
-  subManagerId?: string | undefined;
+  subManagerId?: bigint | undefined;
   /** The URL template for appending params to the final URL. */
   finalUrlSuffix?: string | undefined;
   /** Immutable. The currency in which the account operates. A subset of the currency codes from the ISO 4217 standard is supported. */
@@ -1108,7 +1108,7 @@ export interface GoogleAdsSearchads360V0Common__UnifiedCalloutAsset {
 /** A unified sitelink asset. */
 export interface GoogleAdsSearchads360V0Common__UnifiedSitelinkAsset {
   /** ID used for tracking clicks for the sitelink asset. This is a Yahoo! Japan only field. */
-  trackingId?: string | undefined;
+  trackingId?: bigint | undefined;
   /** Whether to show the sitelink asset in search user's time zone. Applies to Microsoft Ads. */
   useSearcherTimeZone?: boolean | undefined;
   /** Second line of the description for the sitelink. If set, the length should be between 1 and 35, inclusive, and description1 must also be set. */
@@ -1146,16 +1146,16 @@ export interface GoogleAdsSearchads360V0Common__ImageDimension {
   /** A URL that returns the image with this height and width. */
   url?: string | undefined;
   /** Height of the image. */
-  heightPixels?: string | undefined;
+  heightPixels?: bigint | undefined;
   /** Width of the image. */
-  widthPixels?: string | undefined;
+  widthPixels?: bigint | undefined;
 }
 /** An Image asset. */
 export interface GoogleAdsSearchads360V0Common__ImageAsset {
   /** MIME type of the image asset. */
   mimeType?: GoogleAdsSearchads360V0Common__ImageAssetMimeTypeEnum | undefined;
   /** File size of the image asset in bytes. */
-  fileSize?: string | undefined;
+  fileSize?: bigint | undefined;
   /** Metadata for this image at its original size. */
   fullSize?: GoogleAdsSearchads360V0Common__ImageDimension | undefined;
 }
@@ -1244,7 +1244,7 @@ export interface GoogleAdsSearchads360V0Common__BusinessProfileLocation {
   /** Advertiser specified label for the location on the Business Profile account. This is synced from the Business Profile account. */
   labels?: StringList | undefined;
   /** Listing ID of this Business Profile location. This is synced from the linked Business Profile account. */
-  listingId?: string | undefined;
+  listingId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Common__BusinessProfileLocationList =
   Array<GoogleAdsSearchads360V0Common__BusinessProfileLocation>;
@@ -1399,7 +1399,7 @@ export interface GoogleAdsSearchads360V0Resources__Asset {
   /** A list of mappings to be used for substituting URL custom parameter tags in the tracking_url_template, final_urls, and/or final_mobile_urls. */
   urlCustomParameters?: GoogleAdsSearchads360V0Common__CustomParameterList | undefined;
   /** Output only. The ID of the asset. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** A list of possible final URLs after all cross domain redirects. */
   finalUrls?: StringList | undefined;
 }
@@ -1414,7 +1414,7 @@ export interface GoogleAdsSearchads360V0Resources__LanguageConstant {
   /** Output only. The full name of the language in English, for example, "English (US)", "Spanish", etc. */
   name?: string | undefined;
   /** Output only. The ID of the language constant. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Common__ListingGroupInfoTypeEnum =
   | "UNSPECIFIED"
@@ -1451,7 +1451,7 @@ export type GoogleAdsSearchads360V0Resources__AdGroupCriterionEngineStatusEnum =
 /** Estimates for criterion bids at various positions. */
 export interface GoogleAdsSearchads360V0Resources_AdGroupCriterion_PositionEstimates {
   /** Output only. The estimate of the CPC bid required for ad to be displayed at the top of the first page of search results. */
-  topOfPageCpcMicros?: string | undefined;
+  topOfPageCpcMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources__AdGroupCriterionStatusEnum =
   | "UNSPECIFIED"
@@ -1508,11 +1508,11 @@ export type GoogleAdsSearchads360V0Resources__AdGroupCriterionTypeEnum =
 /** An ad group criterion. The ad_group_criterion report only returns criteria that were explicitly added to the ad group. */
 export interface GoogleAdsSearchads360V0Resources__AdGroupCriterion {
   /** The CPC (cost-per-click) bid. */
-  cpcBidMicros?: string | undefined;
+  cpcBidMicros?: bigint | undefined;
   /** Immutable. Whether to target (`false`) or exclude (`true`) the criterion. This field is immutable. To switch a criterion from positive to negative, remove then re-add it. */
   negative?: boolean | undefined;
   /** Output only. The effective CPC (cost-per-click) bid. */
-  effectiveCpcBidMicros?: string | undefined;
+  effectiveCpcBidMicros?: bigint | undefined;
   /** Output only. The resource names of labels attached to this ad group criterion. */
   labels?: StringList | undefined;
   /** Output only. ID of the ad group criterion in the external engine account. This field is for non-Google Ads account only, for example, Yahoo Japan, Microsoft, Baidu etc. For Google Ads entity, use "ad_group_criterion.criterion_id" instead. */
@@ -1538,7 +1538,7 @@ export interface GoogleAdsSearchads360V0Resources__AdGroupCriterion {
   /** Output only. The timestamp when this ad group criterion was created. The timestamp is in the customer's time zone and in "yyyy-MM-dd HH:mm:ss" format. */
   creationTime?: string | undefined;
   /** Output only. The ID of the criterion. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Output only. The datetime when this ad group criterion was last modified. The datetime is in the customer's time zone and in "yyyy-MM-dd HH:mm:ss.ssssss" format. */
   lastModifiedTime?: string | undefined;
   /** Output only. The resource names of effective labels attached to this ad group criterion. An effective label is a label inherited or directly assigned to this ad group criterion. */
@@ -1596,7 +1596,7 @@ export interface GoogleAdsSearchads360V0Resources__AssetGroup {
   /** Required. Name of the asset group. Required. It must have a minimum length of 1 and maximum length of 128. It must be unique under a campaign. */
   name?: string | undefined;
   /** Output only. The ID of the asset group. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** A list of final URLs after all cross domain redirects. In performance max, by default, the urls are eligible for expansion unless opted out. */
   finalUrls?: StringList | undefined;
   /** A list of final mobile URLs after all cross domain redirects. In performance max, by default, the urls are eligible for expansion unless opted out. */
@@ -1611,12 +1611,13 @@ export interface GoogleAdsSearchads360V0Resources__AdGroupLabel {
   /** Immutable. The ad group to which the label is attached. */
   adGroup?: string | undefined;
   /** Output only. The ID of the Customer which owns the label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The label assigned to the ad group. */
   label?: string | undefined;
   /** Immutable. The resource name of the ad group label. Ad group label resource names have the form: `customers/{owner_customer_id}/adGroupLabels/{ad_group_id}~{label_id}` */
   resourceName?: string | undefined;
 }
+export type LongList = Array<bigint>;
 export type GoogleAdsSearchads360V0Resources__ConversionCustomVariableStatusEnum =
   | "UNSPECIFIED"
   | "UNKNOWN"
@@ -1660,9 +1661,9 @@ export interface GoogleAdsSearchads360V0Resources_ConversionCustomVariable_Flood
 /** A conversion custom variable. See "About custom Floodlight metrics and dimensions in the new Search Ads 360" at https://support.google.com/sa360/answer/13567857 */
 export interface GoogleAdsSearchads360V0Resources__ConversionCustomVariable {
   /** Output only. The ID of the conversion custom variable. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The IDs of custom columns that use this conversion custom variable. */
-  customColumnIds?: StringList | undefined;
+  customColumnIds?: LongList | undefined;
   /** The status of the conversion custom variable for conversion event accrual. */
   status?: GoogleAdsSearchads360V0Resources__ConversionCustomVariableStatusEnum | undefined;
   /** Output only. Cardinality of the conversion custom variable. */
@@ -1763,7 +1764,7 @@ export interface GoogleAdsSearchads360V0Resources__AdGroup {
   /** The ad rotation mode of the ad group. */
   adRotationMode?: GoogleAdsSearchads360V0Resources__AdGroupAdRotationModeEnum | undefined;
   /** Output only. The ID of the ad group. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The Engine Status for ad group. */
   engineStatus?: GoogleAdsSearchads360V0Resources__AdGroupEngineStatusEnum | undefined;
   /** Output only. The datetime when this ad group was last modified. The datetime is in the customer's time zone and in "yyyy-MM-dd HH:mm:ss.ssssss" format. */
@@ -1771,7 +1772,7 @@ export interface GoogleAdsSearchads360V0Resources__AdGroup {
   /** URL template for appending params to Final URL. */
   finalUrlSuffix?: string | undefined;
   /** The maximum CPC (cost-per-click) bid. This field is used when the ad group's effective bidding strategy is Manual CPC. This field is not applicable and will be ignored if the ad group's campaign is using a portfolio bidding strategy. */
-  cpcBidMicros?: string | undefined;
+  cpcBidMicros?: bigint | undefined;
   /** Output only. Date when the ad group ends serving ads. By default, the ad group ends on the ad group's end date. If this field is set, then the ad group ends at the end of the specified date in the customer's time zone. This field is only available for Microsoft Advertising and Facebook gateway accounts. Format: YYYY-MM-DD Example: 2019-03-14 */
   endDate?: string | undefined;
   /** Output only. Date when this ad group starts serving ads. By default, the ad group starts now or the ad group's start date, whichever is later. If this field is set, then the ad group starts at the beginning of the specified date in the customer's time zone. This field is only available for Microsoft Advertising and Facebook gateway accounts. Format: YYYY-MM-DD Example: 2019-03-14 */
@@ -1809,7 +1810,7 @@ export interface GoogleAdsSearchads360V0Resources__GeoTargetConstant {
   /** Output only. Geo target constant target type. */
   targetType?: string | undefined;
   /** Output only. The ID of the geo target constant. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The ISO-3166-1 alpha-2 country code that is associated with the target. */
   countryCode?: string | undefined;
   /** Output only. Geo target constant status. */
@@ -1846,7 +1847,7 @@ export interface GoogleAdsSearchads360V0Resources__Audience {
   /** Required. Name of the audience. It should be unique across all audiences. It must have a minimum length of 1 and maximum length of 255. */
   name?: string | undefined;
   /** Output only. ID of the audience. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the audience. Audience names have the form: `customers/{customer_id}/audiences/{audience_id}` */
   resourceName?: string | undefined;
   /** Description of this audience. */
@@ -1900,7 +1901,7 @@ export interface GoogleAdsSearchads360V0Resources__CampaignBudget {
   /** The delivery method that determines the rate at which the campaign budget is spent. Defaults to STANDARD if unspecified in a create operation. */
   deliveryMethod?: GoogleAdsSearchads360V0Resources__CampaignBudgetDeliveryMethodEnum | undefined;
   /** The average daily amount to be spent by the campaign. This field is used when the CampaignBudget `period` is set to `DAILY`, which is the default. Amount is specified in micros in the account's local currency. One million micros is equivalent to one currency unit. The effective monthly spend is capped at 30.4 times this daily amount. This field is mutually exclusive with 'total_amount_micros'. Only one of 'amount_micros' or 'total_amount_micros' should be set. */
-  amountMicros?: string | undefined;
+  amountMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources__AdGroupAssetStatusEnum =
   | "UNSPECIFIED"
@@ -1978,7 +1979,7 @@ export interface GoogleAdsSearchads360V0Resources_ConversionAction_FloodlightSet
   /** Output only. String used to identify a Floodlight activity when reporting conversions. */
   activityTag?: string | undefined;
   /** Output only. ID of the Floodlight activity in DoubleClick Campaign Manager (DCM). */
-  activityId?: string | undefined;
+  activityId?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources__ConversionActionStatusEnum =
   | "UNSPECIFIED"
@@ -2044,9 +2045,9 @@ export interface GoogleAdsSearchads360V0Resources__ConversionAction {
   /** App ID for an app conversion action. */
   appId?: string | undefined;
   /** Output only. The ID of the conversion action. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The maximum number of days that may elapse between an interaction (for example, a click) and a conversion event. */
-  clickThroughLookbackWindowDays?: string | undefined;
+  clickThroughLookbackWindowDays?: bigint | undefined;
   /** Settings related to the value for conversion events associated with this conversion action. */
   valueSettings?: GoogleAdsSearchads360V0Resources_ConversionAction_ValueSettings | undefined;
   /** Immutable. The type of this conversion action. */
@@ -2106,7 +2107,7 @@ export type GoogleAdsSearchads360V0Resources__AccessibleBiddingStrategyTypeEnum 
 /** An automated bid strategy that sets bids to help get as many conversions as possible at the target cost-per-acquisition (CPA) you set. */
 export interface GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetCpa {
   /** Output only. Average CPA target. This target should be greater than or equal to minimum billable unit based on the currency for the account. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetImpressionShareLocationEnum =
   | "UNSPECIFIED"
@@ -2117,13 +2118,13 @@ export type GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetImp
 /** An automated bidding strategy that sets bids so that a certain percentage of search ads are shown at the top of the first page (or other targeted location). */
 export interface GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetImpressionShare {
   /** Output only. The highest CPC bid the automated bidding system is permitted to specify. This is a required field entered by the advertiser that sets the ceiling and specified in local micros. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** Output only. The targeted location on the search results page. */
   location?:
     | GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetImpressionShareLocationEnum
     | undefined;
   /** The chosen fraction of ads to be shown in the targeted location in micros. For example, 1% equals 10,000. */
-  locationFractionMicros?: string | undefined;
+  locationFractionMicros?: bigint | undefined;
 }
 /** An automated bidding strategy to help get the most conversion value for your campaigns while spending your budget. */
 export interface GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_MaximizeConversionValue {
@@ -2133,16 +2134,16 @@ export interface GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_Maxi
 /** An automated bidding strategy to help get the most conversions for your campaigns while spending your budget. */
 export interface GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_MaximizeConversions {
   /** Output only. The target cost per acquisition (CPA) option. This is the average amount that you would like to spend per acquisition. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
   /** Output only. The target cost per acquisition (CPA) option. This is the average amount that you would like to spend per acquisition. */
-  targetCpa?: string | undefined;
+  targetCpa?: bigint | undefined;
 }
 /** An automated bid strategy that sets your bids to help get as many clicks as possible within your budget. */
 export interface GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetSpend {
   /** Output only. The spend target under which to maximize clicks. A TargetSpend bidder will attempt to spend the smaller of this value or the natural throttling spend amount. If not specified, the budget is used as the spend target. This field is deprecated and should no longer be used. See https://ads-developers.googleblog.com/2020/05/reminder-about-sunset-creation-of.html for details. */
-  targetSpendMicros?: string | undefined;
+  targetSpendMicros?: bigint | undefined;
   /** Output only. Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
 }
 /** Represents a view of BiddingStrategies owned by and shared with the customer. In contrast to BiddingStrategy, this resource includes strategies owned by managers of the customer and shared with this customer - in addition to strategies owned by this customer. This resource does not provide metrics and only exposes a limited subset of the BiddingStrategy attributes. */
 export interface GoogleAdsSearchads360V0Resources__AccessibleBiddingStrategy {
@@ -2159,7 +2160,7 @@ export interface GoogleAdsSearchads360V0Resources__AccessibleBiddingStrategy {
     | GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetImpressionShare
     | undefined;
   /** Output only. The ID of the bidding strategy. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. An automated bidding strategy to help get the most conversion value for your campaigns while spending your budget. */
   maximizeConversionValue?:
     | GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_MaximizeConversionValue
@@ -2173,7 +2174,7 @@ export interface GoogleAdsSearchads360V0Resources__AccessibleBiddingStrategy {
   /** Output only. The resource name of the accessible bidding strategy. AccessibleBiddingStrategy resource names have the form: `customers/{customer_id}/accessibleBiddingStrategies/{bidding_strategy_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the Customer which owns the bidding strategy. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Output only. A bid strategy that sets your bids to help get as many clicks as possible within your budget. */
   targetSpend?: GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetSpend | undefined;
 }
@@ -2222,9 +2223,9 @@ export interface GoogleAdsSearchads360V0Resources__Visit {
   /** Output only. A unique string for each visit that is passed to the landing page as the click id URL parameter. */
   clickId?: string | undefined;
   /** Output only. Ad ID. A value of 0 indicates that the ad is unattributed. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** Output only. ID of the asset which was interacted with during the visit event. */
-  assetId?: string | undefined;
+  assetId?: bigint | undefined;
   /** Output only. The country (ISO-3166 format) registered for the inventory feed that contains the product clicked on. */
   productCountryCode?: string | undefined;
   /** Output only. The ID of the product clicked on. */
@@ -2232,17 +2233,17 @@ export interface GoogleAdsSearchads360V0Resources__Visit {
   /** Output only. The timestamp of the visit event. The timestamp is in the customer's time zone and in "yyyy-MM-dd HH:mm:ss" format. */
   visitDateTime?: string | undefined;
   /** Output only. Search Ads 360 keyword ID. A value of 0 indicates that the keyword is unattributed. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Output only. The language (ISO-639-1) that has been set for the Merchant Center feed containing data about the product. */
   productLanguageCode?: string | undefined;
   /** Output only. The resource name of the visit. Visit resource names have the form: `customers/{customer_id}/visits/{ad_group_id}~{criterion_id}~{ds_visit_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the visit. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Asset field type of the visit event. */
   assetFieldType?: GoogleAdsSearchads360V0Resources__VisitAssetFieldTypeEnum | undefined;
   /** Output only. The Search Ads 360 inventory account ID containing the product that was clicked on. Search Ads 360 generates this ID when you link an inventory account in Search Ads 360. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Output only. The sales channel of the product that was clicked on: Online or Local. */
   productChannel?: GoogleAdsSearchads360V0Resources__VisitProductChannelEnum | undefined;
 }
@@ -2255,7 +2256,7 @@ export interface GoogleAdsSearchads360V0Resources__CampaignLabel {
   /** Immutable. The campaign to which the label is attached. */
   campaign?: string | undefined;
   /** Output only. The ID of the Customer which owns the label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
 }
 /** A campaign audience view. Includes performance data from interests and remarketing lists for Display Network and YouTube Network ads, and remarketing lists for search ads (RLSA), aggregated by campaign and audience criterion. This view only includes audiences attached at the campaign level. */
 export interface GoogleAdsSearchads360V0Resources__CampaignAudienceView {
@@ -2565,7 +2566,7 @@ export interface GoogleAdsSearchads360V0Common__Segments {
   /** Bidding category (level 1) of the product. */
   productBiddingCategoryLevel1?: string | undefined;
   /** Integer value specifying the user rating of the vertical ads listing as a number from 1 to 5, where 5 is the best. The value will always be within this range. */
-  verticalAdsListingUserRating?: string | undefined;
+  verticalAdsListingUserRating?: bigint | undefined;
   /** Click type. */
   clickType?: GoogleAdsSearchads360V0Common__SegmentsClickTypeEnum | undefined;
   /** Keyword criterion. */
@@ -2583,7 +2584,7 @@ export interface GoogleAdsSearchads360V0Common__Segments {
   /** Resource name of the geo target constant that represents a city. */
   geoTargetCity?: string | undefined;
   /** The class of the hotel. Generally in the range of 1 to 5 stars, but fully customizable in the hotel feed. */
-  verticalAdsHotelClass?: string | undefined;
+  verticalAdsHotelClass?: bigint | undefined;
   /** Type (level 2) of the product sold. */
   productSoldTypeL2?: string | undefined;
   /** Month as represented by the date of the first day of a month. Formatted as yyyy-MM-dd. */
@@ -2599,7 +2600,7 @@ export interface GoogleAdsSearchads360V0Common__Segments {
   /** Custom attribute 0 of the product sold. */
   productSoldCustomAttribute0?: string | undefined;
   /** Merchant ID of the product. */
-  productMerchantId?: string | undefined;
+  productMerchantId?: bigint | undefined;
   /** Custom attribute 2 of the product sold. */
   productSoldCustomAttribute2?: string | undefined;
   /** Quarter as represented by the date of the first day of a quarter. Uses the calendar year for quarters, for example, the second quarter of 2018 starts on 2018-04-01. Formatted as yyyy-MM-dd. */
@@ -2653,7 +2654,7 @@ export interface GoogleAdsSearchads360V0Common__Segments {
   /** Channel of the product. */
   productChannel?: GoogleAdsSearchads360V0Common__SegmentsProductChannelEnum | undefined;
   /** A specific partner account within a Partner Center (for example, Hotel Center) that supplies inventory feed data for Vertical Ads. */
-  verticalAdsPartnerAccount?: string | undefined;
+  verticalAdsPartnerAccount?: bigint | undefined;
   /** Brand of the product. */
   productBrand?: string | undefined;
   /** The display names of participants in an event listing, like performers, speakers, or teams. */
@@ -2669,7 +2670,7 @@ export interface GoogleAdsSearchads360V0Common__Segments {
   /** Type (level 4) of the product. */
   productTypeL4?: string | undefined;
   /** Aggregator ID of the product. */
-  productAggregatorId?: string | undefined;
+  productAggregatorId?: bigint | undefined;
   /** Resource name of the ad group criterion that represents webpage criterion. */
   webpage?: string | undefined;
   /** Resource name of the geo target constant that represents a canton. */
@@ -2710,7 +2711,7 @@ export interface GoogleAdsSearchads360V0Resources__Label {
   /** The name of the label. This field is required and should not be empty when creating a new label. The length of this string should be between 1 and 80, inclusive. */
   name?: string | undefined;
   /** Output only. ID of the label. Read only. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** A type of label displaying text on a colored background. */
   textLabel?: GoogleAdsSearchads360V0Common__TextLabel | undefined;
   /** Immutable. Name of the resource. Label resource names have the form: `customers/{owner_customer_id}/labels/{label_id}` */
@@ -2739,36 +2740,36 @@ export interface GoogleAdsSearchads360V0Resources__UserLocationView {
   /** Output only. Indicates whether location was targeted or not. */
   targetingLocation?: boolean | undefined;
   /** Output only. Criterion Id for the country. */
-  countryCriterionId?: string | undefined;
+  countryCriterionId?: bigint | undefined;
   /** Output only. The resource name of the user location view. UserLocation view resource names have the form: `customers/{customer_id}/userLocationViews/{country_criterion_id}~{targeting_location}` */
   resourceName?: string | undefined;
 }
 /** An automated bid strategy that sets bids to help get as many conversions as possible at the target cost-per-acquisition (CPA) you set. */
 export interface GoogleAdsSearchads360V0Common__TargetCpa {
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. This should only be set for portfolio bid strategies. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** Average CPA target. This target should be greater than or equal to minimum billable unit based on the currency for the account. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
   /** Minimum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. This should only be set for portfolio bid strategies. */
-  cpcBidFloorMicros?: string | undefined;
+  cpcBidFloorMicros?: bigint | undefined;
 }
 /** An automated bidding strategy that raises bids for clicks that seem more likely to lead to a conversion and lowers them for clicks where they seem less likely. This bidding strategy is deprecated and cannot be created anymore. Use ManualCpc with enhanced_cpc_enabled set to true for equivalent functionality. */
 export interface GoogleAdsSearchads360V0Common__EnhancedCpc {}
 /** An automated bid strategy that sets your bids to help get as many clicks as possible within your budget. */
 export interface GoogleAdsSearchads360V0Common__TargetSpend {
   /** Deprecated: The spend target under which to maximize clicks. A TargetSpend bidder will attempt to spend the smaller of this value or the natural throttling spend amount. If not specified, the budget is used as the spend target. This field is deprecated and should no longer be used. See https://ads-developers.googleblog.com/2020/05/reminder-about-sunset-creation-of.html for details. */
-  targetSpendMicros?: string | undefined;
+  targetSpendMicros?: bigint | undefined;
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
 }
 /** An automated bidding strategy that helps you maximize revenue while averaging a specific target return on ad spend (ROAS). */
 export interface GoogleAdsSearchads360V0Common__TargetRoas {
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. This should only be set for portfolio bid strategies. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** Required. The chosen revenue (based on conversion data) per unit of spend. Value must be between 0.01 and 1000.0, inclusive. */
   targetRoas?: number | undefined;
   /** Minimum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. This should only be set for portfolio bid strategies. */
-  cpcBidFloorMicros?: string | undefined;
+  cpcBidFloorMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources__BiddingStrategyStatusEnum =
   | "UNSPECIFIED"
@@ -2778,11 +2779,11 @@ export type GoogleAdsSearchads360V0Resources__BiddingStrategyStatusEnum =
 /** An automated bidding strategy to help get the most conversion value for your campaigns while spending your budget. */
 export interface GoogleAdsSearchads360V0Common__MaximizeConversionValue {
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. Mutable for portfolio bidding strategies only. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** The target return on ad spend (ROAS) option. If set, the bid strategy will maximize revenue while averaging the target return on ad spend. If the target ROAS is high, the bid strategy may not be able to spend the full budget. If the target ROAS is not set, the bid strategy will aim to achieve the highest possible ROAS for the budget. */
   targetRoas?: number | undefined;
   /** Minimum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. Mutable for portfolio bidding strategies only. */
-  cpcBidFloorMicros?: string | undefined;
+  cpcBidFloorMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Resources__BiddingStrategyTypeEnum =
   | "UNSPECIFIED"
@@ -2807,7 +2808,7 @@ export type GoogleAdsSearchads360V0Resources__BiddingStrategyTypeEnum =
 /** An automated bidding strategy that sets bids based on the target fraction of auctions where the advertiser should outrank a specific competitor. This strategy is deprecated. */
 export interface GoogleAdsSearchads360V0Common__TargetOutrankShare {
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Common__TargetImpressionShareLocationEnum =
   | "UNSPECIFIED"
@@ -2818,20 +2819,20 @@ export type GoogleAdsSearchads360V0Common__TargetImpressionShareLocationEnum =
 /** An automated bidding strategy that sets bids so that a certain percentage of search ads are shown at the top of the first page (or other targeted location). */
 export interface GoogleAdsSearchads360V0Common__TargetImpressionShare {
   /** The highest CPC bid the automated bidding system is permitted to specify. This is a required field entered by the advertiser that sets the ceiling and specified in local micros. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** The chosen fraction of ads to be shown in the targeted location in micros. For example, 1% equals 10,000. */
-  locationFractionMicros?: string | undefined;
+  locationFractionMicros?: bigint | undefined;
   /** The targeted location on the search results page. */
   location?: GoogleAdsSearchads360V0Common__TargetImpressionShareLocationEnum | undefined;
 }
 /** An automated bidding strategy to help get the most conversions for your campaigns while spending your budget. */
 export interface GoogleAdsSearchads360V0Common__MaximizeConversions {
   /** The target cost-per-action (CPA) option. This is the average amount that you would like to spend per conversion action specified in micro units of the bidding strategy's currency. If set, the bid strategy will get as many conversions as possible at or below the target cost-per-action. If the target CPA is not set, the bid strategy will aim to achieve the lowest possible CPA given the budget. */
-  targetCpaMicros?: string | undefined;
+  targetCpaMicros?: bigint | undefined;
   /** Maximum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. Mutable for portfolio bidding strategies only. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** Minimum bid limit that can be set by the bid strategy. The limit applies to all keywords managed by the strategy. Mutable for portfolio bidding strategies only. */
-  cpcBidFloorMicros?: string | undefined;
+  cpcBidFloorMicros?: bigint | undefined;
 }
 /** A bidding strategy. */
 export interface GoogleAdsSearchads360V0Resources__BiddingStrategy {
@@ -2840,9 +2841,9 @@ export interface GoogleAdsSearchads360V0Resources__BiddingStrategy {
   /** Output only. The currency used by the bidding strategy (ISO 4217 three-letter code). For bidding strategies in manager customers, this is the currency set by the advertiser when creating the strategy. For serving customers, this is the customer's currency_code. Bidding strategy metrics are reported in this currency. This field is read-only. */
   effectiveCurrencyCode?: string | undefined;
   /** Output only. The number of campaigns attached to this bidding strategy. This field is read-only. */
-  campaignCount?: string | undefined;
+  campaignCount?: bigint | undefined;
   /** Output only. The number of non-removed campaigns attached to this bidding strategy. This field is read-only. */
-  nonRemovedCampaignCount?: string | undefined;
+  nonRemovedCampaignCount?: bigint | undefined;
   /** A bidding strategy that raises bids for clicks that seem more likely to lead to a conversion and lowers them for clicks where they seem less likely. */
   enhancedCpc?: GoogleAdsSearchads360V0Common__EnhancedCpc | undefined;
   /** The name of the bidding strategy. All bidding strategies within an account must be named distinctly. The length of this string should be between 1 and 255, inclusive, in UTF-8 bytes, (trimmed). */
@@ -2852,7 +2853,7 @@ export interface GoogleAdsSearchads360V0Resources__BiddingStrategy {
   /** Immutable. The resource name of the bidding strategy. Bidding strategy resource names have the form: `customers/{customer_id}/biddingStrategies/{bidding_strategy_id}` */
   resourceName?: string | undefined;
   /** Output only. The ID of the bidding strategy. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** A bidding strategy that helps you maximize revenue while averaging a specific target Return On Ad Spend (ROAS). */
   targetRoas?: GoogleAdsSearchads360V0Common__TargetRoas | undefined;
   /** Output only. The status of the bidding strategy. This field is read-only. */
@@ -2914,7 +2915,7 @@ export type GoogleAdsSearchads360V0Resources__CampaignStatusEnum =
 /** A bidding strategy where bids are a fraction of the advertised price for some good or service. */
 export interface GoogleAdsSearchads360V0Common__PercentCpc {
   /** Maximum bid limit that can be set by the bid strategy. This is an optional field entered by the advertiser and specified in local micros. Note: A zero value is interpreted in the same way as having bid_ceiling undefined. */
-  cpcBidCeilingMicros?: string | undefined;
+  cpcBidCeilingMicros?: bigint | undefined;
   /** Adjusts the bid for each auction upward or downward, depending on the likelihood of a conversion. Individual bids may exceed cpc_bid_ceiling_micros, but the average bid amount for a campaign should not. */
   enhancedCpcEnabled?: boolean | undefined;
 }
@@ -3067,7 +3068,7 @@ export interface GoogleAdsSearchads360V0Resources_Campaign_ShoppingSetting {
   /** Whether to include local products. */
   enableLocal?: boolean | undefined;
   /** Immutable. ID of the Merchant Center account. This field is required for create operations. This field is immutable for Shopping campaigns. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** Feed label of products to include in the campaign. Valid feed labels may contain a maximum of 20 characters including uppercase letters, numbers, hyphens, and underscores. If you previously used the deprecated `sales_country` in the two-letter country code (`XX`) format, the `feed_label` field should be used instead. For more information see the [feed label](https://support.google.com/merchants/answer/12453549) support article. */
   feedLabel?: string | undefined;
 }
@@ -3214,7 +3215,7 @@ export interface GoogleAdsSearchads360V0Resources__Campaign {
   /** The URL template for constructing a tracking URL. */
   trackingUrlTemplate?: string | undefined;
   /** Output only. The ID of the campaign. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Standard Target CPA bidding strategy that automatically sets bids to help get as many conversions as possible at the target cost-per-acquisition (CPA) you set. */
   targetCpa?: GoogleAdsSearchads360V0Common__TargetCpa | undefined;
   /** A bidding strategy that automatically optimizes cost per thousand impressions. */
@@ -3352,11 +3353,11 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
     | GoogleAdsSearchads360V0Common__MetricsHistoricalSearchPredictedCtrEnum
     | undefined;
   /** Number of clicks Google considers illegitimate and doesn't charge you for. */
-  invalidClicks?: string | undefined;
+  invalidClicks?: bigint | undefined;
   /** The estimated percent of times that your ad didn't show adjacent to the top organic search results due to a low budget. Note: Search budget lost top impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   searchBudgetLostTopImpressionShare?: number | undefined;
   /** Gross profit is the profit you made from orders attributed to your ads minus the cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales attributed to your ads minus cost of goods sold. Gross profit calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no cost of goods sold value. Gross profit for this order will only take into account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_gross_profit_micros`. */
-  grossProfitMicros?: string | undefined;
+  grossProfitMicros?: bigint | undefined;
   /** All cross-sell units sold is the total number of products sold as a result of advertising a different product. Includes the amount shown in the client_account_cross_sell_units_sold metric, plus cross-sell units sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
   allCrossSellUnitsSold?: number | undefined;
   /** The conversion custom metrics. */
@@ -3364,21 +3365,21 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** Number of order clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location. */
   allConversionsFromLocationAssetOrder?: number | undefined;
   /** Lead cost of goods sold (COGS) is the total cost of products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the cost of these goods is counted under lead cost of goods sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The lead cost of goods sold for this order is $3. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  leadCostOfGoodsSoldMicros?: string | undefined;
+  leadCostOfGoodsSoldMicros?: bigint | undefined;
   /** Search Ads 360 cost of goods sold (COGS) is the total cost of the products you sold in orders attributed to your ads. How it works: You can add a cost of goods sold value to every product in Merchant Center. If you report conversions with cart data, the products you sold are matched with their cost of goods sold value and this can be used to calculate the gross profit you made on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `cost_of_goods_sold_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  searchAds360CostOfGoodsSoldMicros?: string | undefined;
+  searchAds360CostOfGoodsSoldMicros?: bigint | undefined;
   /** The number of times people clicked a link to view a business's menu after clicking an ad. This metric applies to feed items only. */
   allConversionsFromMenu?: number | undefined;
   /** The value of all conversions. When this column is selected with date, the values in date column means the conversion date. Details for the `by_conversion_date` columns are available at [About the "All conversions" column](https://support.google.com/sa360/answer/9250611). */
   allConversionsValueByConversionDate?: number | undefined;
   /** Cross-sell revenue is the total amount you made from products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell revenue is the total value you made from cross-sell attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and the shirt is priced $20. The cross-sell revenue of this order is $20. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  crossSellRevenueMicros?: string | undefined;
+  crossSellRevenueMicros?: bigint | undefined;
   /** The percentage of your ad impressions that are shown adjacent to the top organic search results. */
   topImpressionPercentage?: number | undefined;
   /** The value of client account current model attributed conversions. This only includes conversion actions which include_in_client_account_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   clientAccountCurrentModelAttributedConversionsValue?: number | undefined;
   /** Number of general invalid clicks. These are a subset of your invalid clicks that are detected through routine means of filtration (such as known invalid data-center traffic, bots and spiders or other crawlers, irregular patterns, etc.). You're not charged for them, and they don't affect your account statistics. See [Filtering invalid traffic to ensure quality](https://support.google.com/campaignmanager/answer/6076504). */
-  generalInvalidClicks?: string | undefined;
+  generalInvalidClicks?: bigint | undefined;
   /** The estimated percentage of times that your ad was eligible to show on the Search Network but didn't because your budget was too low. Note: Search budget lost impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   searchBudgetLostImpressionShare?: number | undefined;
   /** The last date/time a conversion tag for this conversion action successfully fired and was seen by Google Ads. This firing event may not have been the result of an attributable conversion (for example, because the tag was fired from a browser that did not previously click an ad from an appropriate advertiser). The date/time is in the customer's time zone. In Search Ads 360, this only reflects Google Ads conversion tags, not Floodlight tags. */
@@ -3388,15 +3389,15 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** Number of order clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions. */
   clientAccountViewThroughConversionsFromLocationAssetOrder?: number | undefined;
   /** Average order value is the average revenue you made per order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average order value is the total revenue from your orders divided by the total number of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_average_order_value_micros`. */
-  averageOrderValueMicros?: string | undefined;
+  averageOrderValueMicros?: bigint | undefined;
   /** The total number of view-through conversions. These happen when a customer sees an image or rich media ad, then later completes a conversion on your site without interacting with (for example, clicking on) another ad. */
-  clientAccountViewThroughConversions?: string | undefined;
+  clientAccountViewThroughConversions?: bigint | undefined;
   /** The number of clicks your ad receives (Clicks) divided by the number of times your ad is shown (Impressions). */
   ctr?: number | undefined;
   /** The value of biddable conversion divided by the number of biddable conversions. Shows how much, on average, each of the biddable conversions is worth. */
   valuePerConversion?: number | undefined;
   /** Unique query intent cluster count for client account conversions. */
-  clientAccountConversionsUniqueQueryClusters?: string | undefined;
+  clientAccountConversionsUniqueQueryClusters?: bigint | undefined;
   /** The value of all conversions from interactions divided by the total number of interactions. */
   allConversionsFromInteractionsValuePerInteraction?: number | undefined;
   /** The percentage of mobile clicks that go to a mobile-friendly page. */
@@ -3414,7 +3415,7 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** The number of times people placed an order at a business after clicking an ad. This metric applies to feed items only. */
   allConversionsFromOrder?: number | undefined;
   /** All revenue is the total you made from orders attributed to your ads. Includes the amount from the revenue_micros metric, plus revenue from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allRevenueMicros?: string | undefined;
+  allRevenueMicros?: bigint | undefined;
   /** All gross profit margin is the percentage gross profit you made from orders attributed to your ads, after taking out the cost of goods sold (COGS). This value is between 0.0 and 1.0, where 1.0 means 100%. Includes the amount from the gross_profit_margin metric, plus gross profit margin across all conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
   allGrossProfitMargin?: number | undefined;
   /** An indication on how other advertisers' Shopping ads for similar products are performing based on the frequency with which people who see their ad click on it. */
@@ -3428,7 +3429,7 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** The sum of conversion values for the conversions included in the "conversions" field. This metric is useful only if you entered a value for your conversion actions. */
   conversionsValue?: number | undefined;
   /** All lead revenue is the total amount you made from products sold as a result of advertising the same product. Includes the amount shown in the client_account_lead_revenue_micros metric, plus lead revenue from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allLeadRevenueMicros?: string | undefined;
+  allLeadRevenueMicros?: bigint | undefined;
   /** Average cost-per-thousand impressions (CPM). This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
   averageCpm?: number | undefined;
   /** The number of cross-device conversions by conversion date. Details for the `by_conversion_date` columns are available at [About the "All conversions" column](https://support.google.com/sa360/answer/9250611) */
@@ -3436,9 +3437,9 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** The value of conversions from interactions divided by the number of ad interactions. This only includes conversion actions which `include_in_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   conversionsFromInteractionsValuePerInteraction?: number | undefined;
   /** Client account lead gross profit is the profit you made from products sold as a result of advertising the same product, minus cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the revenue you made from these sales minus the cost of goods sold is your lead gross profit. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and has a cost of goods sold value of $3. The lead gross profit of this order is $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountLeadGrossProfitMicros?: string | undefined;
+  clientAccountLeadGrossProfitMicros?: bigint | undefined;
   /** The historical quality score. */
-  historicalQualityScore?: string | undefined;
+  historicalQualityScore?: bigint | undefined;
   /** Biddable conversions value by conversion date divided by biddable conversions by conversion date. Shows how much, on average, each of the biddable conversions is worth (by conversion date). When this column is selected with date, the values in date column means the conversion date. */
   valuePerConversionsByConversionDate?: number | undefined;
   /** The value of biddable conversion divided by the total cost of conversion eligible interactions. */
@@ -3450,13 +3451,13 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** The estimated percentage of impressions on the Display Network that your ads didn't receive due to poor Ad Rank. Note: Content rank lost impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   contentRankLostImpressionShare?: number | undefined;
   /** Search Ads 360 average order value is the average revenue you made per order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average order value is the total revenue from your orders divided by the total number of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `average_order_value_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  searchAds360AverageOrderValueMicros?: string | undefined;
+  searchAds360AverageOrderValueMicros?: bigint | undefined;
   /** Number of other types of local action clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location. */
   allConversionsFromLocationAssetOtherEngagement?: number | undefined;
   /** Average conversion eligible cost per biddable conversion. */
   costPerConversion?: number | undefined;
   /** Lead gross profit is the profit you made from products sold as a result of advertising the same product, minus cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the revenue you made from these sales minus the cost of goods sold is your lead gross profit. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and has a cost of goods sold value of $3. The lead gross profit of this order is $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  leadGrossProfitMicros?: string | undefined;
+  leadGrossProfitMicros?: bigint | undefined;
   /** Number of phone calls received (`phone_calls`) divided by the number of times your phone number is shown (`phone_impressions`). */
   phoneThroughRate?: number | undefined;
   /** All units sold is the total number of products sold from orders attributed to your ads. Includes the amount from the units_sold metric, plus units sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
@@ -3472,9 +3473,9 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** An indication of how other advertisers are bidding on similar products. */
   benchmarkAverageMaxCpc?: number | undefined;
   /** All cross-sell cost of goods sold is the total cost of products sold as a result of advertising a different product. Includes the amount from the client_account_cross_sell_cost_of_goods_sold_micros metric, plus cross-sell cost of goods sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allCrossSellCostOfGoodsSoldMicros?: string | undefined;
+  allCrossSellCostOfGoodsSoldMicros?: bigint | undefined;
   /** Client account lead cost of goods sold (COGS) is the total cost of products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the cost of these goods is counted under lead cost of goods sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The lead cost of goods sold for this order is $3. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountLeadCostOfGoodsSoldMicros?: string | undefined;
+  clientAccountLeadCostOfGoodsSoldMicros?: bigint | undefined;
   /** Cross-sell units sold is the total number of products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell units sold is the total number of cross-sold products from all orders attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The cross-sell units sold in this order is 2. This metric is only available if you report conversions with cart data. */
   crossSellUnitsSold?: number | undefined;
   /** The estimated percentage of impressions on the Search Network that your ads didn't receive due to poor Ad Rank. Note: Search rank lost impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
@@ -3482,7 +3483,7 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** Search absolute top impression share is the percentage of your Search ad impressions that are shown in the most prominent Search position. */
   absoluteTopImpressionPercentage?: number | undefined;
   /** Unique query intent cluster count for clicks. */
-  clicksUniqueQueryClusters?: string | undefined;
+  clicksUniqueQueryClusters?: bigint | undefined;
   /** Number of menu link clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions. */
   clientAccountViewThroughConversionsFromLocationAssetMenu?: number | undefined;
   /** The sum of the value of cross-device conversions. */
@@ -3494,7 +3495,7 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** How often people interact with your ad after it is shown to them. This is the number of interactions divided by the number of times your ad is shown. */
   interactionRate?: number | undefined;
   /** Count of how often your ad has appeared on a search results page or website on the Google Network. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** The conversion value rule adjustment from all conversions in all conversion categories. */
   allValueAdjustment?: number | undefined;
   /** The total number of conversions. This includes all conversions regardless of the value of include_in_conversions_metric. When this column is selected with date, the values in date column means the conversion date. Details for the `by_conversion_date` columns are available at [About the "All conversions" column](https://support.google.com/sa360/answer/9250611). */
@@ -3502,19 +3503,19 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** The impressions you've received divided by the estimated number of impressions you were eligible to receive on the Search Network for search terms that matched your keywords exactly (or were close variants of your keyword), regardless of your keyword match types. Note: Search exact match impression share is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. */
   searchExactMatchImpressionShare?: number | undefined;
   /** Number of impressions in which the business location was shown or the location was used for targeting. This measure is coming from Asset based location. */
-  eligibleImpressionsFromLocationAssetStoreReach?: string | undefined;
+  eligibleImpressionsFromLocationAssetStoreReach?: bigint | undefined;
   /** The total number of conversions. This includes all conversions regardless of the value of include_in_conversions_metric. */
   allConversions?: number | undefined;
   /** Number of website URL clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions. */
   clientAccountViewThroughConversionsFromLocationAssetWebsite?: number | undefined;
   /** Client account cross-sell revenue is the total amount you made from products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell revenue is the total value you made from cross-sell attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and the shirt is priced $20. The cross-sell revenue of this order is $20. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountCrossSellRevenueMicros?: string | undefined;
+  clientAccountCrossSellRevenueMicros?: bigint | undefined;
   /** Search Ads 360 gross profit is the profit you made from orders attributed to your ads minus the cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales attributed to your ads minus cost of goods sold. Gross profit calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no cost of goods sold value. Gross profit for this order will only take into account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `gross_profit_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  searchAds360GrossProfitMicros?: string | undefined;
+  searchAds360GrossProfitMicros?: bigint | undefined;
   /** Unique query intent cluster count for impressions. */
-  impressionsUniqueQueryClusters?: string | undefined;
+  impressionsUniqueQueryClusters?: bigint | undefined;
   /** Number of offline phone calls. */
-  phoneCalls?: string | undefined;
+  phoneCalls?: bigint | undefined;
   /** All average cart size is the average number of products in each order attributed to your ads. Includes the amount from the average_cart_size metric, plus avg. cart size from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
   allAverageCartSize?: number | undefined;
   /** Number of call button clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location. */
@@ -3526,27 +3527,27 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** The percentage of ad clicks to Accelerated Mobile Pages (AMP) landing pages that reach a valid AMP page. */
   validAcceleratedMobilePagesClicksPercentage?: number | undefined;
   /** Client account cross-sell cost of goods sold (COGS) is the total cost of products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell cost of goods sold is the total cost of the products sold that weren't advertised. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cross-sell cost of goods sold for this order is $5. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountCrossSellCostOfGoodsSoldMicros?: string | undefined;
+  clientAccountCrossSellCostOfGoodsSoldMicros?: bigint | undefined;
   /** The raw event conversion metrics. */
   rawEventConversionMetrics?: GoogleAdsSearchads360V0Common__ValueList | undefined;
   /** The cost of ad interactions divided by current model attributed conversions. This only includes conversion actions which `include_in_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   costPerCurrentModelAttributedConversion?: number | undefined;
   /** All lead cost of goods sold is the total cost of products sold as a result of advertising the same product. Includes the amount shown in the client_account_lead_cost_of_goods_sold_micros metric, plus lead cost of goods sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allLeadCostOfGoodsSoldMicros?: string | undefined;
+  allLeadCostOfGoodsSoldMicros?: bigint | undefined;
   /** The estimated percentage of times your ad wasn't the very first ad among the top ads in the search results due to a low budget. Note: Search budget lost absolute top impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   searchBudgetLostAbsoluteTopImpressionShare?: number | undefined;
   /** Average biddable conversions (from interaction) per conversion eligible interaction. Shows how often, on average, an ad interaction leads to a biddable conversion. */
   conversionsFromInteractionsRate?: number | undefined;
   /** Number of offline phone impressions. */
-  phoneImpressions?: string | undefined;
+  phoneImpressions?: bigint | undefined;
   /** The sum of your cost-per-click (CPC) and cost-per-thousand impressions (CPM) costs during this period. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause) for more details. */
-  costMicros?: string | undefined;
+  costMicros?: bigint | undefined;
   /** Shows how your historic client account conversions data would look under the attribution model you've currently selected. This only includes conversion actions which include_in_client_account_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
   clientAccountCurrentModelAttributedConversions?: number | undefined;
   /** Client account cross-sell units sold is the total number of products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell units sold is the total number of cross-sold products from all orders attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The cross-sell units sold in this order is 2. This metric is only available if you report conversions with cart data. */
   clientAccountCrossSellUnitsSold?: number | undefined;
   /** Cost of goods sold (COGS) is the total cost of the products you sold in orders attributed to your ads. How it works: You can add a cost of goods sold value to every product in Merchant Center. If you report conversions with cart data, the products you sold are matched with their cost of goods sold value and this can be used to calculate the gross profit you made on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_cost_of_goods_sold_micros`. */
-  costOfGoodsSoldMicros?: string | undefined;
+  costOfGoodsSoldMicros?: bigint | undefined;
   /** The average Target ROAS, or unset if not available (for example, for campaigns that had traffic from portfolio bidding strategies or non-tROAS). */
   averageTargetRoas?: number | undefined;
   /** The average number of times a unique user saw your ad during the requested time period. This metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. Data is only available for the last 3 years. */
@@ -3566,9 +3567,9 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** The number estimating how often your ad didn't show adjacent to the top organic search results due to poor Ad Rank. Note: Search rank lost top impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001. */
   searchRankLostTopImpressionShare?: number | undefined;
   /** Client account lead revenue is the total amount you made from products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the total value you made from the sales of these products is shown under lead revenue. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and the shirt is priced $20. The lead revenue of this order is $10. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountLeadRevenueMicros?: string | undefined;
+  clientAccountLeadRevenueMicros?: bigint | undefined;
   /** Lead revenue is the total amount you made from products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the total value you made from the sales of these products is shown under lead revenue. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat is priced $10 and the shirt is priced $20. The lead revenue of this order is $10. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  leadRevenueMicros?: string | undefined;
+  leadRevenueMicros?: bigint | undefined;
   /** The date of the most recent conversion for this conversion action. The date is in the customer's time zone. */
   conversionLastConversionDate?: string | undefined;
   /** The number of conversions. This only includes conversion actions which include_in_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions. */
@@ -3580,37 +3581,37 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** Orders is the total number of purchase conversions you received attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. If a conversion is attributed to previous interactions with your ads (clicks for text or Shopping ads, views for video ads etc.) it's counted as an order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order on your website. Even though they bought 2 products, this would count as 1 order. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_orders`. */
   orders?: number | undefined;
   /** Revenue is the total amount you made from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Revenue is the total value of all the orders you received attributed to your ads, minus any discount. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_revenue_micros`. */
-  revenueMicros?: string | undefined;
+  revenueMicros?: bigint | undefined;
   /** Search Ads 360 average cart size is the average number of products in each order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average cart size is the total number of products sold divided by the total number of orders you received. Example: You received 2 orders, the first included 3 products and the second included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `average_cart_size`. */
   searchAds360AverageCartSize?: number | undefined;
   /** Units sold is the total number of products sold from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Units sold is the total number of products sold from all orders attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The units sold in this order is 3. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_units_sold`. */
   unitsSold?: number | undefined;
   /** A measure of how quickly your page loads after clicks on your mobile ads. The score is a range from 1 to 10, 10 being the fastest. */
-  speedScore?: string | undefined;
+  speedScore?: bigint | undefined;
   /** The conversion value rule adjustment from client account conversions in all conversion categories. */
   clientAccountValueAdjustment?: number | undefined;
   /** All gross profit is the total profit made from orders attributed to your ads minus the cost of goods sold (COGS). Includes the amount from the gross_profit_micros metric, plus gross profit from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allGrossProfitMicros?: string | undefined;
+  allGrossProfitMicros?: bigint | undefined;
   /** The number of clicks you've received on the Search Network divided by the estimated number of clicks you were eligible to receive. Note: Search click share is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. */
   searchClickShare?: number | undefined;
   /** The average Target CPA, or unset if not available (for example, for campaigns that had traffic from portfolio bidding strategies or non-tCPA). */
-  averageTargetCpaMicros?: string | undefined;
+  averageTargetCpaMicros?: bigint | undefined;
   /** Cross-sell gross profit is the profit you made from products sold as a result of advertising a different product, minus cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the purchase is a sold product. If these products don't match then this is considered cross-sell. Cross-sell gross profit is the revenue you made from cross-sell attributed to your ads minus the cost of the goods sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The shirt is priced $20 and has a cost of goods sold value of $5. The cross-sell gross profit of this order is $15 = $20 - $5. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  crossSellGrossProfitMicros?: string | undefined;
+  crossSellGrossProfitMicros?: bigint | undefined;
   /** Client account cross-sell gross profit is the profit you made from products sold as a result of advertising a different product, minus cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the purchase is a sold product. If these products don't match then this is considered cross-sell. Cross-sell gross profit is the revenue you made from cross-sell attributed to your ads minus the cost of the goods sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The shirt is priced $20 and has a cost of goods sold value of $5. The cross-sell gross profit of this order is $15 = $20 - $5. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  clientAccountCrossSellGrossProfitMicros?: string | undefined;
+  clientAccountCrossSellGrossProfitMicros?: bigint | undefined;
   /** Number of website URL clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location. */
   allConversionsFromLocationAssetWebsite?: number | undefined;
   /** All cross-sell revenue is the total amount you made from products sold as a result of advertising a different product. Includes the amount from the client_account_cross_sell_revenue_micros metric, plus cross-sell revenue from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allCrossSellRevenueMicros?: string | undefined;
+  allCrossSellRevenueMicros?: bigint | undefined;
   /** The percentage of clicks that have been filtered out of your total number of clicks (filtered + non-filtered clicks) due to being general invalid clicks. These are clicks Google considers illegitimate that are detected through routine means of filtration (that is, known invalid data-center traffic, bots and spiders or other crawlers, irregular patterns, etc). You're not charged for them, and they don't affect your account statistics. See [Filtering invalid traffic to ensure quality](https://support.google.com/campaignmanager/answer/6076504). */
   generalInvalidClickRate?: number | undefined;
   /** The average amount you pay per interaction. This amount is the total cost of your ads divided by the total number of interactions. */
   averageCost?: number | undefined;
   /** The number of clicks. */
-  clicks?: string | undefined;
+  clicks?: bigint | undefined;
   /** All cost of goods sold is the total cost of the products you sold in orders attributed to your ads. Includes the amount from the cost_of_goods_sold_micros metric, plus cost of goods sold from all conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allCostOfGoodsSoldMicros?: string | undefined;
+  allCostOfGoodsSoldMicros?: bigint | undefined;
   /** The value of all conversions divided by the number of all conversions. When this column is selected with date, the values in date column means the conversion date. Details for the `by_conversion_date` columns are available at [About the "All conversions" column](https://support.google.com/sa360/answer/9250611). */
   valuePerAllConversionsByConversionDate?: number | undefined;
   /** The impressions you've received on the Search Network divided by the estimated number of impressions you were eligible to receive. Note: Search impression share is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. */
@@ -3618,21 +3619,21 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
   /** Gross profit margin is the percentage gross profit you made from orders attributed to your ads, after taking out the cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. Gross profit margin is the gross profit you made divided by your total revenue and multiplied by 100%. Gross profit margin calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone bought a hat and a shirt in an order on your website. The hat is priced $10 and has a cost of goods sold value of $3. The shirt is priced $20 but has no cost of goods sold value. Gross profit margin for this order will only take into account the hat because it has a cost of goods sold value, so it's 70% = ($10 - $3)/$10 x 100%. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. */
   grossProfitMargin?: number | undefined;
   /** Cross-sell cost of goods sold (COGS) is the total cost of products sold as a result of advertising a different product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If these products don't match then this is considered cross-sell. Cross-sell cost of goods sold is the total cost of the products sold that weren't advertised. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cross-sell cost of goods sold for this order is $5. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  crossSellCostOfGoodsSoldMicros?: string | undefined;
+  crossSellCostOfGoodsSoldMicros?: bigint | undefined;
   /** The number of times that people were taken to a business's URL after clicking an ad. This metric applies to feed items only. */
   allConversionsFromStoreWebsite?: number | undefined;
   /** The number of interactions. An interaction is the main user action associated with an ad format-clicks for text and shopping ads, views for video ads, and so on. */
-  interactions?: string | undefined;
+  interactions?: bigint | undefined;
   /** The quality of historical landing page experience. */
   historicalLandingPageQualityScore?:
     | GoogleAdsSearchads360V0Common__MetricsHistoricalLandingPageQualityScoreEnum
     | undefined;
   /** Search Ads 360 revenue is the total amount you made from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Revenue is the total value of all the orders you received attributed to your ads, minus any discount. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `revenue_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause). */
-  searchAds360RevenueMicros?: string | undefined;
+  searchAds360RevenueMicros?: bigint | undefined;
   /** The amount of business visits attributed by the last click model. This metric only includes client account conversions. */
   clientAccountStoreVisitsLastClickModelAttributedConversions?: number | undefined;
   /** The number of unique users who saw your ad during the requested time period. This metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. Data is only available for the last 3 years. */
-  uniqueUsers?: string | undefined;
+  uniqueUsers?: bigint | undefined;
   /** Lead units sold is the total number of products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with before the purchase has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the total number of these products sold is shown under lead units sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The lead units sold in this order is 1. This metric is only available if you report conversions with cart data. */
   leadUnitsSold?: number | undefined;
   /** The value of all conversions divided by the number of all conversions. */
@@ -3658,11 +3659,11 @@ export interface GoogleAdsSearchads360V0Common__Metrics {
     | GoogleAdsSearchads360V0Common__MetricsInteractionEventTypesItemEnumList
     | undefined;
   /** All cross-sell gross profit is the profit you made from products sold as a result of advertising a different product, minus cost of goods sold (COGS). Includes the amount from the client_account_cross_sell_gross_profit_micros metric, plus cross-sell gross profit from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allCrossSellGrossProfitMicros?: string | undefined;
+  allCrossSellGrossProfitMicros?: bigint | undefined;
   /** All lead gross profit is the profit you made from products sold as a result of advertising the same product, minus cost of goods sold (COGS). Includes the amount from the client_account_lead_gross_profit_micros metric, plus lead gross profit from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allLeadGrossProfitMicros?: string | undefined;
+  allLeadGrossProfitMicros?: bigint | undefined;
   /** All average order value is the average revenue you made per order attributed to your ads. Includes the amount from the average_order_value metric, plus avg. order value from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions. */
-  allAverageOrderValueMicros?: string | undefined;
+  allAverageOrderValueMicros?: bigint | undefined;
   /** Estimated number of times people visited a business after clicking an ad. This metric applies to feed items only. */
   allConversionsFromStoreVisit?: number | undefined;
 }
@@ -3711,7 +3712,7 @@ export interface GoogleAdsSearchads360V0Common__SearchAds360ExpandedTextAdInfo {
   /** The second line of the ad's description. */
   description2?: string | undefined;
   /** The tracking id of the ad. */
-  adTrackingId?: string | undefined;
+  adTrackingId?: bigint | undefined;
   /** Text appended to the auto-generated visible URL with a delimiter. */
   path1?: string | undefined;
   /** The second headline of the ad. */
@@ -3734,7 +3735,7 @@ export interface GoogleAdsSearchads360V0Common__SearchAds360TextAdInfo {
   /** The second line of the ad's description. */
   description2?: string | undefined;
   /** The tracking id of the ad. */
-  adTrackingId?: string | undefined;
+  adTrackingId?: bigint | undefined;
 }
 /** An expanded dynamic search ad. */
 export interface GoogleAdsSearchads360V0Common__SearchAds360ExpandedDynamicSearchAdInfo {
@@ -3743,7 +3744,7 @@ export interface GoogleAdsSearchads360V0Common__SearchAds360ExpandedDynamicSearc
   /** The second line of the ad's description. */
   description2?: string | undefined;
   /** The tracking id of the ad. */
-  adTrackingId?: string | undefined;
+  adTrackingId?: bigint | undefined;
 }
 /** A text asset used inside an ad. */
 export interface GoogleAdsSearchads360V0Common__AdTextAsset {
@@ -3761,7 +3762,7 @@ export interface GoogleAdsSearchads360V0Common__SearchAds360ResponsiveSearchAdIn
   /** List of text assets for descriptions. When the ad serves the descriptions will be selected from this list. */
   descriptions?: GoogleAdsSearchads360V0Common__AdTextAssetList | undefined;
   /** The tracking id of the ad. */
-  adTrackingId?: string | undefined;
+  adTrackingId?: bigint | undefined;
   /** Text appended to path1 with a delimiter. */
   path2?: string | undefined;
 }
@@ -3834,7 +3835,7 @@ export interface GoogleAdsSearchads360V0Resources__Ad {
     | GoogleAdsSearchads360V0Common__SearchAds360ResponsiveSearchAdInfo
     | undefined;
   /** Output only. The ID of the ad. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The URL that appears in the ad description for some ad formats. */
   displayUrl?: string | undefined;
   /** A list of final app URLs that will be used on mobile if the user has the specific app installed. */
@@ -3996,7 +3997,7 @@ export interface GoogleAdsSearchads360V0Resources__DynamicSearchAdsSearchTermVie
 /** A relationship between an ad group ad and a label. */
 export interface GoogleAdsSearchads360V0Resources__AdGroupAdLabel {
   /** Output only. The ID of the Customer which owns the label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
   /** Immutable. The label assigned to the ad group ad. */
   label?: string | undefined;
   /** Immutable. The ad group ad to which the label is attached. */
@@ -4018,7 +4019,7 @@ export interface GoogleAdsSearchads360V0Resources__UserList {
   /** Output only. Type of this list. This field is read-only. */
   type?: GoogleAdsSearchads360V0Resources__UserListTypeEnum | undefined;
   /** Output only. Id of the user list. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Immutable. The resource name of the user list. User list resource names have the form: `customers/{customer_id}/userLists/{user_list_id}` */
   resourceName?: string | undefined;
   /** Name of this user list. Unique per user list, except in some cases where a user list of the same name has `access_reason` set to `SHARED`. */
@@ -4033,7 +4034,7 @@ export interface GoogleAdsSearchads360V0Resources__AdGroupEffectiveLabel {
   /** Immutable. The effective label assigned to the ad group. */
   label?: string | undefined;
   /** Output only. The ID of the Customer which owns the effective label. */
-  ownerCustomerId?: string | undefined;
+  ownerCustomerId?: bigint | undefined;
 }
 /** A returned row from the query. */
 export interface GoogleAdsSearchads360V0Services__SearchAds360Row {
@@ -4177,7 +4178,7 @@ export type GoogleAdsSearchads360V0Services__SearchAds360RowList =
 /** Message for conversion custom dimension header. */
 export interface GoogleAdsSearchads360V0Services__ConversionCustomDimensionHeader {
   /** The conversion custom dimension ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The user defined name of the conversion custom dimension. */
   name?: string | undefined;
 }
@@ -4186,7 +4187,7 @@ export type GoogleAdsSearchads360V0Services__ConversionCustomDimensionHeaderList
 /** Message for raw event conversion dimension header. */
 export interface GoogleAdsSearchads360V0Services__RawEventConversionDimensionHeader {
   /** The conversion custom variable ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The user defined name of the raw event dimension. */
   name?: string | undefined;
 }
@@ -4197,14 +4198,14 @@ export interface GoogleAdsSearchads360V0Services__RawEventConversionMetricHeader
   /** The user defined name of the raw event metric. */
   name?: string | undefined;
   /** The conversion custom variable ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type GoogleAdsSearchads360V0Services__RawEventConversionMetricHeaderList =
   Array<GoogleAdsSearchads360V0Services__RawEventConversionMetricHeader>;
 /** Message for custom column header. */
 export interface GoogleAdsSearchads360V0Services__CustomColumnHeader {
   /** The custom column ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The user defined name of the custom column. */
   name?: string | undefined;
   /** True when the custom column references metrics. */
@@ -4215,7 +4216,7 @@ export type GoogleAdsSearchads360V0Services__CustomColumnHeaderList =
 /** Message for conversion custom metric header. */
 export interface GoogleAdsSearchads360V0Services__ConversionCustomMetricHeader {
   /** The conversion custom metric ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The user defined name of the conversion custom metric. */
   name?: string | undefined;
 }
@@ -4232,7 +4233,7 @@ export interface GoogleAdsSearchads360V0Services__SearchSearchAds360Response {
   /** Summary row that contains summary of metrics in results. Summary of metrics means aggregation of metrics across all results, here aggregation could be sum, average, rate, etc. */
   summaryRow?: GoogleAdsSearchads360V0Services__SearchAds360Row | undefined;
   /** Total number of results that match the query ignoring the LIMIT clause. */
-  totalResultsCount?: string | undefined;
+  totalResultsCount?: bigint | undefined;
   /** The headers of the raw event conversion dimensions in the results. */
   rawEventConversionDimensionHeaders?:
     | GoogleAdsSearchads360V0Services__RawEventConversionDimensionHeaderList
@@ -4270,7 +4271,7 @@ export type GoogleAdsSearchads360V0Resources__SearchAds360FieldList =
 /** Response message for SearchAds360FieldService.SearchSearchAds360Fields. */
 export interface GoogleAdsSearchads360V0Services__SearchSearchAds360FieldsResponse {
   /** Total number of results that match the query ignoring the LIMIT clause. */
-  totalResultsCount?: string | undefined;
+  totalResultsCount?: bigint | undefined;
   /** Pagination token used to retrieve the next page of results. Pass the content of this string as the `page_token` attribute of the next request. `next_page_token` is not returned for the last page. */
   nextPageToken?: string | undefined;
   /** The list of fields that matched the query. */
@@ -4371,9 +4372,9 @@ export const searchCustomersSearchAds360: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(225, __c7, 1) as any as S.Schema<SearchCustomersSearchAds360Request>,
   output: __S(
-    373,
+    374,
     __c11,
-    21,
+    22,
   ) as any as S.Schema<GoogleAdsSearchads360V0Services__SearchSearchAds360Response>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4439,7 +4440,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           resourceName: S.optional(S.String),
           valueType: S.optional(S.String),
@@ -4607,7 +4608,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           level: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
@@ -4662,17 +4663,17 @@ function __c7(j: number): any {
           caseValue: S.optional(__S(233, __c7, 9)),
           resourceName: S.optional(S.String),
           parentListingGroupFilter: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AssetGroupListingGroupFilter" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          level: S.optional(S.String),
+          level: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           hidden: S.optional(S.Boolean),
           clientCustomer: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           appliedLabels: S.optional(__S(32, __c1, 0)),
           testAccount: S.optional(S.Boolean),
           timeZone: S.optional(S.String),
@@ -4696,14 +4697,14 @@ function __c7(j: number): any {
           label: S.optional(S.String),
           resourceName: S.optional(S.String),
           adGroupCriterion: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AdGroupCriterionLabel" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           campaign: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           label: S.optional(S.String),
         }),
@@ -4711,7 +4712,7 @@ function __c7(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
           booleanValue: S.optional(S.Boolean),
           doubleValue: S.optional(S.Number),
           stringValue: S.optional(S.String),
@@ -4725,7 +4726,7 @@ function __c7(j: number): any {
         S.Struct({
           label: S.optional(S.String),
           resourceName: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           adGroupCriterion: S.optional(S.String),
         }),
       ).annotate({
@@ -4738,7 +4739,7 @@ function __c7(j: number): any {
           level: S.optional(S.String),
           resourceName: S.optional(S.String),
           productBiddingCategoryConstantParent: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           countryCode: S.optional(S.String),
           localizedName: S.optional(S.String),
@@ -4749,7 +4750,7 @@ function __c7(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           label: S.optional(S.String),
           resourceName: S.optional(S.String),
           adGroupAd: S.optional(S.String),
@@ -4761,7 +4762,7 @@ function __c7(j: number): any {
           feedItemSets: S.optional(__S(32, __c1, 0)),
           radiusUnits: S.optional(S.String),
           geoTargetConstants: S.optional(__S(32, __c1, 0)),
-          radius: S.optional(S.String),
+          radius: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__LocationGroupInfo" });
     case 23:
@@ -4820,7 +4821,7 @@ function __c7(j: number): any {
           locationGroup: S.optional(__S(246, __c7, 22)),
           resourceName: S.optional(S.String),
           type: S.optional(S.String),
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           webpage: S.optional(__S(249, __c7, 25)),
           status: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
@@ -4843,7 +4844,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AssetSet" });
     case 1:
@@ -4853,7 +4854,7 @@ function __c8(j: number): any {
           startTime: S.optional(S.String),
           resourceName: S.optional(S.String),
           status: S.optional(S.String),
-          managerLinkId: S.optional(S.String),
+          managerLinkId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__CustomerManagerLink" });
     case 2:
@@ -4861,28 +4862,28 @@ function __c8(j: number): any {
         S.Struct({
           floodlightOrderId: S.optional(S.String),
           conversionDateTime: S.optional(S.String),
-          conversionQuantity: S.optional(S.String),
+          conversionQuantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           assetFieldType: S.optional(S.String),
           productLanguageCode: S.optional(S.String),
           productChannel: S.optional(S.String),
           attributionType: S.optional(S.String),
-          adId: S.optional(S.String),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversionLastModifiedDateTime: S.optional(S.String),
-          floodlightOriginalRevenue: S.optional(S.String),
+          floodlightOriginalRevenue: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversionVisitDateTime: S.optional(S.String),
           productStoreId: S.optional(S.String),
-          conversionRevenueMicros: S.optional(S.String),
-          assetId: S.optional(S.String),
+          conversionRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          assetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           clickId: S.optional(S.String),
-          visitId: S.optional(S.String),
+          visitId: S.optional(S.BigInt.pipe(T.BigIntString())),
           productId: S.optional(S.String),
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           productCountryCode: S.optional(S.String),
           status: S.optional(S.String),
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           advertiserConversionId: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__Conversion" });
     case 3:
@@ -4897,8 +4898,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timeZone: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          networkId: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          networkId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources__DoubleClickCampaignManagerSetting",
@@ -4907,10 +4908,10 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           conversionTrackingStatus: S.optional(S.String),
-          crossAccountConversionTrackingId: S.optional(S.String),
-          googleAdsCrossAccountConversionTrackingId: S.optional(S.String),
+          crossAccountConversionTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          googleAdsCrossAccountConversionTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           enhancedConversionsForLeadsEnabled: S.optional(S.Boolean),
-          conversionTrackingId: S.optional(S.String),
+          conversionTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           acceptedCustomerDataTerms: S.optional(S.Boolean),
           googleAdsConversionCustomer: S.optional(S.String),
         }),
@@ -4924,14 +4925,14 @@ function __c8(j: number): any {
           accountType: S.optional(S.String),
           associateManagerDescriptiveName: S.optional(S.String),
           creationTime: S.optional(S.String),
-          associateManagerId: S.optional(S.String),
+          associateManagerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           descriptiveName: S.optional(S.String),
           managerDescriptiveName: S.optional(S.String),
-          managerId: S.optional(S.String),
+          managerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           doubleClickCampaignManagerSetting: S.optional(__S(260, __c8, 4)),
-          subManagerId: S.optional(S.String),
+          subManagerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           finalUrlSuffix: S.optional(S.String),
           currencyCode: S.optional(S.String),
           accountStatus: S.optional(S.String),
@@ -4969,7 +4970,7 @@ function __c8(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          trackingId: S.optional(S.String),
+          trackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           useSearcherTimeZone: S.optional(S.Boolean),
           description2: S.optional(S.String),
           startDate: S.optional(S.String),
@@ -4984,15 +4985,15 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          heightPixels: S.optional(S.String),
-          widthPixels: S.optional(S.String),
+          heightPixels: S.optional(S.BigInt.pipe(T.BigIntString())),
+          widthPixels: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__ImageDimension" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           mimeType: S.optional(S.String),
-          fileSize: S.optional(S.String),
+          fileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           fullSize: S.optional(__S(267, __c8, 11)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__ImageAsset" });
@@ -5023,7 +5024,7 @@ function __c8(j: number): any {
         S.Struct({
           storeCode: S.optional(S.String),
           labels: S.optional(__S(32, __c1, 0)),
-          listingId: S.optional(S.String),
+          listingId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__BusinessProfileLocation" });
     case 16:
@@ -5110,7 +5111,7 @@ function __c8(j: number): any {
           creationTime: S.optional(S.String),
           finalUrlSuffix: S.optional(S.String),
           urlCustomParameters: S.optional(__S(281, __c8, 25)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           finalUrls: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__Asset" });
@@ -5121,13 +5122,13 @@ function __c8(j: number): any {
           targetable: S.optional(S.Boolean),
           code: S.optional(S.String),
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__LanguageConstant" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          topOfPageCpcMicros: S.optional(S.String),
+          topOfPageCpcMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources_AdGroupCriterion_PositionEstimates",
@@ -5141,9 +5142,9 @@ function __c8(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          cpcBidMicros: S.optional(S.String),
+          cpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           negative: S.optional(S.Boolean),
-          effectiveCpcBidMicros: S.optional(S.String),
+          effectiveCpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(32, __c1, 0)),
           engineId: S.optional(S.String),
           urlCustomParameters: S.optional(__S(281, __c8, 25)),
@@ -5155,7 +5156,7 @@ function __c8(j: number): any {
           location: S.optional(__S(252, __c7, 28)),
           positionEstimates: S.optional(__S(284, __c8, 28)),
           creationTime: S.optional(S.String),
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastModifiedTime: S.optional(S.String),
           effectiveLabels: S.optional(__S(32, __c1, 0)),
           finalUrls: S.optional(__S(32, __c1, 0)),
@@ -5180,7 +5181,7 @@ function __c8(j: number): any {
           adStrength: S.optional(S.String),
           path2: S.optional(S.String),
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           finalUrls: S.optional(__S(32, __c1, 0)),
           finalMobileUrls: S.optional(__S(32, __c1, 0)),
           campaign: S.optional(S.String),
@@ -5195,12 +5196,14 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adGroup: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           label: S.optional(S.String),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AdGroupLabel" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           floodlightVariableType: S.optional(S.String),
@@ -5210,47 +5213,47 @@ function __c9(j: number): any {
         identifier:
           "GoogleAdsSearchads360V0Resources_ConversionCustomVariable_FloodlightConversionCustomVariableInfo",
       });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          customColumnIds: S.optional(__S(32, __c1, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          customColumnIds: S.optional(__S(289, __c9, 1)),
           status: S.optional(S.String),
           cardinality: S.optional(S.String),
           family: S.optional(S.String),
           name: S.optional(S.String),
           ownerCustomer: S.optional(S.String),
-          floodlightConversionCustomVariableInfo: S.optional(__S(289, __c9, 1)),
+          floodlightConversionCustomVariableInfo: S.optional(__S(290, __c9, 2)),
           tag: S.optional(S.String),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__ConversionCustomVariable" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           bidOnly: S.optional(S.Boolean),
           targetingDimension: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetRestriction" });
-    case 4:
-      return S.Array(__S(291, __c9, 3));
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          targetRestrictions: S.optional(__S(292, __c9, 4)),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetingSetting" });
+      return S.Array(__S(292, __c9, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          targetingSetting: S.optional(__S(293, __c9, 5)),
+          targetRestrictions: S.optional(__S(293, __c9, 5)),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetingSetting" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          targetingSetting: S.optional(__S(294, __c9, 6)),
           engineId: S.optional(S.String),
           adRotationMode: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           engineStatus: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
           finalUrlSuffix: S.optional(S.String),
-          cpcBidMicros: S.optional(S.String),
+          cpcBidMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           endDate: S.optional(S.String),
           startDate: S.optional(S.String),
           effectiveLabels: S.optional(__S(32, __c1, 0)),
@@ -5264,20 +5267,20 @@ function __c9(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AdGroup" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
           canonicalName: S.optional(S.String),
           targetType: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           countryCode: S.optional(S.String),
           status: S.optional(S.String),
           parentGeoTarget: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__GeoTargetConstant" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           campaign: S.optional(S.String),
@@ -5286,16 +5289,16 @@ function __c9(j: number): any {
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__CampaignAsset" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__Audience" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           assetSet: S.optional(S.String),
@@ -5304,23 +5307,23 @@ function __c9(j: number): any {
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__CustomerAssetSet" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           portfolioGroupBiddingStrategy: S.optional(S.String),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__SearchAds360BiddingStrategy" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           period: S.optional(S.String),
           resourceName: S.optional(S.String),
           deliveryMethod: S.optional(S.String),
-          amountMicros: S.optional(S.String),
+          amountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__CampaignBudget" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           asset: S.optional(S.String),
@@ -5329,7 +5332,7 @@ function __c9(j: number): any {
           adGroup: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AdGroupAsset" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           defaultCurrencyCode: S.optional(S.String),
@@ -5337,17 +5340,17 @@ function __c9(j: number): any {
           defaultValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources_ConversionAction_ValueSettings" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           activityGroupTag: S.optional(S.String),
           activityTag: S.optional(S.String),
-          activityId: S.optional(S.String),
+          activityId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources_ConversionAction_FloodlightSettings",
       });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           dataDrivenModelStatus: S.optional(S.String),
@@ -5356,13 +5359,13 @@ function __c9(j: number): any {
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources_ConversionAction_AttributionModelSettings",
       });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           appId: S.optional(S.String),
-          id: S.optional(S.String),
-          clickThroughLookbackWindowDays: S.optional(S.String),
-          valueSettings: S.optional(__S(302, __c9, 14)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clickThroughLookbackWindowDays: S.optional(S.BigInt.pipe(T.BigIntString())),
+          valueSettings: S.optional(__S(303, __c9, 15)),
           type: S.optional(S.String),
           includeInConversionsMetric: S.optional(S.Boolean),
           resourceName: S.optional(S.String),
@@ -5370,14 +5373,14 @@ function __c9(j: number): any {
           creationTime: S.optional(S.String),
           primaryForGoal: S.optional(S.Boolean),
           includeInClientAccountConversionsMetric: S.optional(S.Boolean),
-          floodlightSettings: S.optional(__S(303, __c9, 15)),
+          floodlightSettings: S.optional(__S(304, __c9, 16)),
           status: S.optional(S.String),
-          attributionModelSettings: S.optional(__S(304, __c9, 16)),
+          attributionModelSettings: S.optional(__S(305, __c9, 17)),
           ownerCustomer: S.optional(S.String),
           category: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__ConversionAction" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           targetRoas: S.optional(S.Number),
@@ -5385,104 +5388,104 @@ function __c9(j: number): any {
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetRoas",
       });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          targetCpaMicros: S.optional(S.String),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetCpa",
       });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          cpcBidCeilingMicros: S.optional(S.String),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           location: S.optional(S.String),
-          locationFractionMicros: S.optional(S.String),
+          locationFractionMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
           "GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetImpressionShare",
       });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          targetCpaMicros: S.optional(S.String),
-          targetCpa: S.optional(S.String),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetCpa: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier:
           "GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_MaximizeConversions",
       });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          targetSpendMicros: S.optional(S.String),
-          cpcBidCeilingMicros: S.optional(S.String),
+          targetSpendMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources_AccessibleBiddingStrategy_TargetSpend",
       });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           ownerDescriptiveName: S.optional(S.String),
-          targetRoas: S.optional(__S(306, __c9, 18)),
+          targetRoas: S.optional(__S(307, __c9, 19)),
           type: S.optional(S.String),
-          targetCpa: S.optional(__S(307, __c9, 19)),
-          targetImpressionShare: S.optional(__S(308, __c9, 20)),
-          id: S.optional(S.String),
-          maximizeConversionValue: S.optional(__S(306, __c9, 18)),
-          maximizeConversions: S.optional(__S(309, __c9, 21)),
+          targetCpa: S.optional(__S(308, __c9, 20)),
+          targetImpressionShare: S.optional(__S(309, __c9, 21)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maximizeConversionValue: S.optional(__S(307, __c9, 19)),
+          maximizeConversions: S.optional(__S(310, __c9, 22)),
           name: S.optional(S.String),
           resourceName: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
-          targetSpend: S.optional(__S(310, __c9, 22)),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetSpend: S.optional(__S(311, __c9, 23)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AccessibleBiddingStrategy" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           productStoreId: S.optional(S.String),
           clickId: S.optional(S.String),
-          adId: S.optional(S.String),
-          assetId: S.optional(S.String),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          assetId: S.optional(S.BigInt.pipe(T.BigIntString())),
           productCountryCode: S.optional(S.String),
           productId: S.optional(S.String),
           visitDateTime: S.optional(S.String),
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           productLanguageCode: S.optional(S.String),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           assetFieldType: S.optional(S.String),
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           productChannel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__Visit" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.String),
           resourceName: S.optional(S.String),
           campaign: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__CampaignLabel" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           adGroupCriterion: S.optional(S.String),
           info: S.optional(__S(251, __c7, 27)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__Keyword" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           interactionOnThisAsset: S.optional(S.Boolean),
           asset: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__AssetInteractionTarget" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           conversionCustomDimensions: S.optional(__S(242, __c7, 18)),
@@ -5516,16 +5519,16 @@ function __c9(j: number): any {
           productBiddingCategoryLevel2: S.optional(S.String),
           productSoldBiddingCategoryLevel3: S.optional(S.String),
           productBiddingCategoryLevel1: S.optional(S.String),
-          verticalAdsListingUserRating: S.optional(S.String),
+          verticalAdsListingUserRating: S.optional(S.BigInt.pipe(T.BigIntString())),
           clickType: S.optional(S.String),
-          keyword: S.optional(__S(314, __c9, 26)),
+          keyword: S.optional(__S(315, __c9, 27)),
           conversionAction: S.optional(S.String),
           verticalAdsListingRegion: S.optional(S.String),
           adUsingVideo: S.optional(S.Boolean),
           adNetworkType: S.optional(S.String),
           productBiddingCategoryLevel5: S.optional(S.String),
           geoTargetCity: S.optional(S.String),
-          verticalAdsHotelClass: S.optional(S.String),
+          verticalAdsHotelClass: S.optional(S.BigInt.pipe(T.BigIntString())),
           productSoldTypeL2: S.optional(S.String),
           month: S.optional(S.String),
           productItemId: S.optional(S.String),
@@ -5533,7 +5536,7 @@ function __c9(j: number): any {
           slot: S.optional(S.String),
           productTypeL5: S.optional(S.String),
           productSoldCustomAttribute0: S.optional(S.String),
-          productMerchantId: S.optional(S.String),
+          productMerchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           productSoldCustomAttribute2: S.optional(S.String),
           quarter: S.optional(S.String),
           geoTargetPostalCode: S.optional(S.String),
@@ -5560,15 +5563,15 @@ function __c9(j: number): any {
           productCustomAttribute0: S.optional(S.String),
           hour: S.optional(S.Number),
           productChannel: S.optional(S.String),
-          verticalAdsPartnerAccount: S.optional(S.String),
+          verticalAdsPartnerAccount: S.optional(S.BigInt.pipe(T.BigIntString())),
           productBrand: S.optional(S.String),
           verticalAdsEventParticipantDisplayNames: S.optional(S.String),
           geoTargetProvince: S.optional(S.String),
-          assetInteractionTarget: S.optional(__S(315, __c9, 27)),
+          assetInteractionTarget: S.optional(__S(316, __c9, 28)),
           productStoreId: S.optional(S.String),
           productSoldBiddingCategoryLevel5: S.optional(S.String),
           productTypeL4: S.optional(S.String),
-          productAggregatorId: S.optional(S.String),
+          productAggregatorId: S.optional(S.BigInt.pipe(T.BigIntString())),
           webpage: S.optional(S.String),
           geoTargetCanton: S.optional(S.String),
           device: S.optional(S.String),
@@ -5582,24 +5585,28 @@ function __c9(j: number): any {
           productCustomAttribute2: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__Segments" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           backgroundColor: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TextLabel" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          id: S.optional(S.String),
-          textLabel: S.optional(__S(317, __c9, 29)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          textLabel: S.optional(__S(318, __c9, 30)),
           resourceName: S.optional(S.String),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__Label" });
-    case 31:
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           assetSet: S.optional(S.String),
@@ -5608,92 +5615,88 @@ function __c9(j: number): any {
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AssetSetAsset" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          targetingLocation: S.optional(S.Boolean),
-          countryCriterionId: S.optional(S.String),
-          resourceName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__UserLocationView" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cpcBidCeilingMicros: S.optional(S.String),
-          targetCpaMicros: S.optional(S.String),
-          cpcBidFloorMicros: S.optional(S.String),
+          targetingLocation: S.optional(S.Boolean),
+          countryCriterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          resourceName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__UserLocationView" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidFloorMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetCpa" });
-    case 2:
+    case 3:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "GoogleAdsSearchads360V0Common__EnhancedCpc",
       });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cpcBidCeilingMicros: S.optional(S.String),
-          targetRoas: S.optional(S.Number),
-          cpcBidFloorMicros: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetRoas" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cpcBidCeilingMicros: S.optional(S.String),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetRoas: S.optional(S.Number),
+          cpcBidFloorMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetOutrankShare" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetRoas" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cpcBidCeilingMicros: S.optional(S.String),
-          locationFractionMicros: S.optional(S.String),
-          location: S.optional(S.String),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetImpressionShare" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetOutrankShare" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          targetCpaMicros: S.optional(S.String),
-          cpcBidCeilingMicros: S.optional(S.String),
-          cpcBidFloorMicros: S.optional(S.String),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          locationFractionMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          location: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__MaximizeConversions" });
+      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__TargetImpressionShare" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          targetCpa: S.optional(__S(321, __c10, 1)),
+          targetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpcBidFloorMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GoogleAdsSearchads360V0Common__MaximizeConversions" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          targetCpa: S.optional(__S(322, __c10, 2)),
           effectiveCurrencyCode: S.optional(S.String),
-          campaignCount: S.optional(S.String),
-          nonRemovedCampaignCount: S.optional(S.String),
-          enhancedCpc: S.optional(__S(322, __c10, 2)),
+          campaignCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nonRemovedCampaignCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          enhancedCpc: S.optional(__S(323, __c10, 3)),
           name: S.optional(S.String),
-          targetSpend: S.optional(__S(310, __c9, 22)),
+          targetSpend: S.optional(__S(311, __c9, 23)),
           resourceName: S.optional(S.String),
-          id: S.optional(S.String),
-          targetRoas: S.optional(__S(323, __c10, 3)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetRoas: S.optional(__S(324, __c10, 4)),
           status: S.optional(S.String),
-          maximizeConversionValue: S.optional(__S(323, __c10, 3)),
+          maximizeConversionValue: S.optional(__S(324, __c10, 4)),
           type: S.optional(S.String),
-          targetOutrankShare: S.optional(__S(324, __c10, 4)),
+          targetOutrankShare: S.optional(__S(325, __c10, 5)),
           currencyCode: S.optional(S.String),
-          targetImpressionShare: S.optional(__S(325, __c10, 5)),
-          maximizeConversions: S.optional(__S(326, __c10, 6)),
+          targetImpressionShare: S.optional(__S(326, __c10, 6)),
+          maximizeConversions: S.optional(__S(327, __c10, 7)),
           auctionTimeBiddingEnabled: S.optional(S.Boolean),
           portfolioGroupEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__BiddingStrategy" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           negativeGeoTargetType: S.optional(S.String),
           positiveGeoTargetType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources_Campaign_GeoTargetTypeSetting" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           useSuppliedUrlsOnly: S.optional(S.Boolean),
@@ -5703,53 +5706,53 @@ function __c10(j: number): any {
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources_Campaign_DynamicSearchAdsSetting",
       });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          cpcBidCeilingMicros: S.optional(S.String),
+          cpcBidCeilingMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           enhancedCpcEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__PercentCpc" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           conversionActions: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources_Campaign_SelectiveOptimization" });
-    case 12:
-      return S.Array(S.String);
     case 13:
+      return S.Array(S.String);
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          optimizationGoalTypes: S.optional(__S(332, __c10, 12)),
+          optimizationGoalTypes: S.optional(__S(333, __c10, 13)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources_Campaign_OptimizationGoalSetting",
       });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           useVehicleInventory: S.optional(S.Boolean),
           salesCountry: S.optional(S.String),
           campaignPriority: S.optional(S.Number),
           enableLocal: S.optional(S.Boolean),
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           feedLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources_Campaign_ShoppingSetting" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           trackingUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources_Campaign_TrackingSetting" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           enhancedCpcEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__ManualCpc" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           targetGoogleSearch: S.optional(S.Boolean),
@@ -5758,67 +5761,67 @@ function __c10(j: number): any {
           targetPartnerSearchNetwork: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources_Campaign_NetworkSettings" });
-    case 18:
-      return S.Array(__S(322, __c10, 2));
     case 19:
+      return S.Array(__S(323, __c10, 3));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           optIn: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__RealTimeBiddingSetting" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          geoTargetTypeSetting: S.optional(__S(328, __c10, 8)),
+          geoTargetTypeSetting: S.optional(__S(329, __c10, 9)),
           finalUrlSuffix: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
-          dynamicSearchAdsSetting: S.optional(__S(329, __c10, 9)),
+          dynamicSearchAdsSetting: S.optional(__S(330, __c10, 10)),
           status: S.optional(S.String),
-          percentCpc: S.optional(__S(330, __c10, 10)),
+          percentCpc: S.optional(__S(331, __c10, 11)),
           adServingOptimizationStatus: S.optional(S.String),
-          maximizeConversions: S.optional(__S(326, __c10, 6)),
+          maximizeConversions: S.optional(__S(327, __c10, 7)),
           effectiveLabels: S.optional(__S(32, __c1, 0)),
           biddingStrategySystemStatus: S.optional(S.String),
           accessibleBiddingStrategy: S.optional(S.String),
-          maximizeConversionValue: S.optional(__S(323, __c10, 3)),
-          targetRoas: S.optional(__S(323, __c10, 3)),
-          selectiveOptimization: S.optional(__S(331, __c10, 11)),
+          maximizeConversionValue: S.optional(__S(324, __c10, 4)),
+          targetRoas: S.optional(__S(324, __c10, 4)),
+          selectiveOptimization: S.optional(__S(332, __c10, 12)),
           resourceName: S.optional(S.String),
           advertisingChannelSubType: S.optional(S.String),
           advertisingChannelType: S.optional(S.String),
           engineId: S.optional(S.String),
           biddingStrategyType: S.optional(S.String),
-          targetSpend: S.optional(__S(310, __c9, 22)),
-          optimizationGoalSetting: S.optional(__S(333, __c10, 13)),
+          targetSpend: S.optional(__S(311, __c9, 23)),
+          optimizationGoalSetting: S.optional(__S(334, __c10, 14)),
           endDate: S.optional(S.String),
           trackingUrlTemplate: S.optional(S.String),
-          id: S.optional(S.String),
-          targetCpa: S.optional(__S(321, __c10, 1)),
-          targetCpm: S.optional(__S(322, __c10, 2)),
-          feedTypes: S.optional(__S(332, __c10, 12)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          targetCpa: S.optional(__S(322, __c10, 2)),
+          targetCpm: S.optional(__S(323, __c10, 3)),
+          feedTypes: S.optional(__S(333, __c10, 13)),
           labels: S.optional(__S(32, __c1, 0)),
-          shoppingSetting: S.optional(__S(334, __c10, 14)),
-          trackingSetting: S.optional(__S(335, __c10, 15)),
-          manualCpc: S.optional(__S(336, __c10, 16)),
+          shoppingSetting: S.optional(__S(335, __c10, 15)),
+          trackingSetting: S.optional(__S(336, __c10, 16)),
+          manualCpc: S.optional(__S(337, __c10, 17)),
           urlCustomParameters: S.optional(__S(281, __c8, 25)),
-          excludedParentAssetFieldTypes: S.optional(__S(332, __c10, 12)),
+          excludedParentAssetFieldTypes: S.optional(__S(333, __c10, 13)),
           name: S.optional(S.String),
-          manualCpm: S.optional(__S(322, __c10, 2)),
-          manualCpa: S.optional(__S(322, __c10, 2)),
-          networkSettings: S.optional(__S(337, __c10, 17)),
-          frequencyCaps: S.optional(__S(338, __c10, 18)),
+          manualCpm: S.optional(__S(323, __c10, 3)),
+          manualCpa: S.optional(__S(323, __c10, 3)),
+          networkSettings: S.optional(__S(338, __c10, 18)),
+          frequencyCaps: S.optional(__S(339, __c10, 19)),
           campaignBudget: S.optional(S.String),
           servingStatus: S.optional(S.String),
           creationTime: S.optional(S.String),
           biddingStrategy: S.optional(S.String),
           createTime: S.optional(S.String),
           urlExpansionOptOut: S.optional(S.Boolean),
-          realTimeBiddingSetting: S.optional(__S(339, __c10, 19)),
-          targetImpressionShare: S.optional(__S(325, __c10, 5)),
+          realTimeBiddingSetting: S.optional(__S(340, __c10, 20)),
+          targetImpressionShare: S.optional(__S(326, __c10, 6)),
           startDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__Campaign" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           asset: S.optional(S.String),
@@ -5828,34 +5831,34 @@ function __c10(j: number): any {
           assetGroup: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AssetGroupAsset" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           costPerAllConversions: S.optional(S.Number),
           historicalSearchPredictedCtr: S.optional(S.String),
-          invalidClicks: S.optional(S.String),
+          invalidClicks: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchBudgetLostTopImpressionShare: S.optional(S.Number),
-          grossProfitMicros: S.optional(S.String),
+          grossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allCrossSellUnitsSold: S.optional(S.Number),
           conversionCustomMetrics: S.optional(__S(242, __c7, 18)),
           allConversionsFromLocationAssetOrder: S.optional(S.Number),
-          leadCostOfGoodsSoldMicros: S.optional(S.String),
-          searchAds360CostOfGoodsSoldMicros: S.optional(S.String),
+          leadCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          searchAds360CostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromMenu: S.optional(S.Number),
           allConversionsValueByConversionDate: S.optional(S.Number),
-          crossSellRevenueMicros: S.optional(S.String),
+          crossSellRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           topImpressionPercentage: S.optional(S.Number),
           clientAccountCurrentModelAttributedConversionsValue: S.optional(S.Number),
-          generalInvalidClicks: S.optional(S.String),
+          generalInvalidClicks: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchBudgetLostImpressionShare: S.optional(S.Number),
           conversionLastReceivedRequestDateTime: S.optional(S.String),
           allConversionsFromLocationAssetStoreVisits: S.optional(S.Number),
           clientAccountViewThroughConversionsFromLocationAssetOrder: S.optional(S.Number),
-          averageOrderValueMicros: S.optional(S.String),
-          clientAccountViewThroughConversions: S.optional(S.String),
+          averageOrderValueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clientAccountViewThroughConversions: S.optional(S.BigInt.pipe(T.BigIntString())),
           ctr: S.optional(S.Number),
           valuePerConversion: S.optional(S.Number),
-          clientAccountConversionsUniqueQueryClusters: S.optional(S.String),
+          clientAccountConversionsUniqueQueryClusters: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromInteractionsValuePerInteraction: S.optional(S.Number),
           mobileFriendlyClicksPercentage: S.optional(S.Number),
           contentImpressionShare: S.optional(S.Number),
@@ -5864,27 +5867,27 @@ function __c10(j: number): any {
           searchAbsoluteTopImpressionShare: S.optional(S.Number),
           invalidClickRate: S.optional(S.Number),
           allConversionsFromOrder: S.optional(S.Number),
-          allRevenueMicros: S.optional(S.String),
+          allRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allGrossProfitMargin: S.optional(S.Number),
           benchmarkCtr: S.optional(S.Number),
           clientAccountCurrentModelAttributedConversionsValuePerCost: S.optional(S.Number),
           clientAccountLeadUnitsSold: S.optional(S.Number),
           clientAccountConversionsValue: S.optional(S.Number),
           conversionsValue: S.optional(S.Number),
-          allLeadRevenueMicros: S.optional(S.String),
+          allLeadRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           averageCpm: S.optional(S.Number),
           crossDeviceConversionsByConversionDate: S.optional(S.Number),
           conversionsFromInteractionsValuePerInteraction: S.optional(S.Number),
-          clientAccountLeadGrossProfitMicros: S.optional(S.String),
-          historicalQualityScore: S.optional(S.String),
+          clientAccountLeadGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          historicalQualityScore: S.optional(S.BigInt.pipe(T.BigIntString())),
           valuePerConversionsByConversionDate: S.optional(S.Number),
           conversionsValuePerCost: S.optional(S.Number),
           historicalCreativeQualityScore: S.optional(S.String),
           contentRankLostImpressionShare: S.optional(S.Number),
-          searchAds360AverageOrderValueMicros: S.optional(S.String),
+          searchAds360AverageOrderValueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromLocationAssetOtherEngagement: S.optional(S.Number),
           costPerConversion: S.optional(S.Number),
-          leadGrossProfitMicros: S.optional(S.String),
+          leadGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           phoneThroughRate: S.optional(S.Number),
           allUnitsSold: S.optional(S.Number),
           searchTopImpressionShare: S.optional(S.Number),
@@ -5892,44 +5895,46 @@ function __c10(j: number): any {
           allConversionsFromDirections: S.optional(S.Number),
           allLeadUnitsSold: S.optional(S.Number),
           benchmarkAverageMaxCpc: S.optional(S.Number),
-          allCrossSellCostOfGoodsSoldMicros: S.optional(S.String),
-          clientAccountLeadCostOfGoodsSoldMicros: S.optional(S.String),
+          allCrossSellCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clientAccountLeadCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           crossSellUnitsSold: S.optional(S.Number),
           searchRankLostImpressionShare: S.optional(S.Number),
           absoluteTopImpressionPercentage: S.optional(S.Number),
-          clicksUniqueQueryClusters: S.optional(S.String),
+          clicksUniqueQueryClusters: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountViewThroughConversionsFromLocationAssetMenu: S.optional(S.Number),
           crossDeviceConversionsValue: S.optional(S.Number),
           visits: S.optional(S.Number),
           searchAds360Orders: S.optional(S.Number),
           interactionRate: S.optional(S.Number),
-          impressions: S.optional(S.String),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
           allValueAdjustment: S.optional(S.Number),
           allConversionsByConversionDate: S.optional(S.Number),
           searchExactMatchImpressionShare: S.optional(S.Number),
-          eligibleImpressionsFromLocationAssetStoreReach: S.optional(S.String),
+          eligibleImpressionsFromLocationAssetStoreReach: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
           allConversions: S.optional(S.Number),
           clientAccountViewThroughConversionsFromLocationAssetWebsite: S.optional(S.Number),
-          clientAccountCrossSellRevenueMicros: S.optional(S.String),
-          searchAds360GrossProfitMicros: S.optional(S.String),
-          impressionsUniqueQueryClusters: S.optional(S.String),
-          phoneCalls: S.optional(S.String),
+          clientAccountCrossSellRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          searchAds360GrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impressionsUniqueQueryClusters: S.optional(S.BigInt.pipe(T.BigIntString())),
+          phoneCalls: S.optional(S.BigInt.pipe(T.BigIntString())),
           allAverageCartSize: S.optional(S.Number),
           allConversionsFromLocationAssetClickToCall: S.optional(S.Number),
           crossDeviceConversionsValueByConversionDate: S.optional(S.Number),
           allConversionsValue: S.optional(S.Number),
           validAcceleratedMobilePagesClicksPercentage: S.optional(S.Number),
-          clientAccountCrossSellCostOfGoodsSoldMicros: S.optional(S.String),
+          clientAccountCrossSellCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           rawEventConversionMetrics: S.optional(__S(242, __c7, 18)),
           costPerCurrentModelAttributedConversion: S.optional(S.Number),
-          allLeadCostOfGoodsSoldMicros: S.optional(S.String),
+          allLeadCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchBudgetLostAbsoluteTopImpressionShare: S.optional(S.Number),
           conversionsFromInteractionsRate: S.optional(S.Number),
-          phoneImpressions: S.optional(S.String),
-          costMicros: S.optional(S.String),
+          phoneImpressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          costMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountCurrentModelAttributedConversions: S.optional(S.Number),
           clientAccountCrossSellUnitsSold: S.optional(S.Number),
-          costOfGoodsSoldMicros: S.optional(S.String),
+          costOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           averageTargetRoas: S.optional(S.Number),
           averageImpressionFrequencyPerUser: S.optional(S.Number),
           clientAccountViewThroughConversionsFromLocationAssetDirections: S.optional(S.Number),
@@ -5939,39 +5944,39 @@ function __c10(j: number): any {
           allConversionsFromOtherEngagement: S.optional(S.Number),
           allConversionsValuePerCost: S.optional(S.Number),
           searchRankLostTopImpressionShare: S.optional(S.Number),
-          clientAccountLeadRevenueMicros: S.optional(S.String),
-          leadRevenueMicros: S.optional(S.String),
+          clientAccountLeadRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          leadRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversionLastConversionDate: S.optional(S.String),
           conversions: S.optional(S.Number),
           allConversionsFromInteractionsRate: S.optional(S.Number),
           averageCpc: S.optional(S.Number),
           orders: S.optional(S.Number),
-          revenueMicros: S.optional(S.String),
+          revenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchAds360AverageCartSize: S.optional(S.Number),
           unitsSold: S.optional(S.Number),
-          speedScore: S.optional(S.String),
+          speedScore: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountValueAdjustment: S.optional(S.Number),
-          allGrossProfitMicros: S.optional(S.String),
+          allGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           searchClickShare: S.optional(S.Number),
-          averageTargetCpaMicros: S.optional(S.String),
-          crossSellGrossProfitMicros: S.optional(S.String),
-          clientAccountCrossSellGrossProfitMicros: S.optional(S.String),
+          averageTargetCpaMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          crossSellGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clientAccountCrossSellGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromLocationAssetWebsite: S.optional(S.Number),
-          allCrossSellRevenueMicros: S.optional(S.String),
+          allCrossSellRevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           generalInvalidClickRate: S.optional(S.Number),
           averageCost: S.optional(S.Number),
-          clicks: S.optional(S.String),
-          allCostOfGoodsSoldMicros: S.optional(S.String),
+          clicks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          allCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           valuePerAllConversionsByConversionDate: S.optional(S.Number),
           searchImpressionShare: S.optional(S.Number),
           grossProfitMargin: S.optional(S.Number),
-          crossSellCostOfGoodsSoldMicros: S.optional(S.String),
+          crossSellCostOfGoodsSoldMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromStoreWebsite: S.optional(S.Number),
-          interactions: S.optional(S.String),
+          interactions: S.optional(S.BigInt.pipe(T.BigIntString())),
           historicalLandingPageQualityScore: S.optional(S.String),
-          searchAds360RevenueMicros: S.optional(S.String),
+          searchAds360RevenueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientAccountStoreVisitsLastClickModelAttributedConversions: S.optional(S.Number),
-          uniqueUsers: S.optional(S.String),
+          uniqueUsers: S.optional(S.BigInt.pipe(T.BigIntString())),
           leadUnitsSold: S.optional(S.Number),
           valuePerAllConversions: S.optional(S.Number),
           allConversionsFromLocationAssetMenu: S.optional(S.Number),
@@ -5982,27 +5987,27 @@ function __c10(j: number): any {
           allConversionsFromClickToCall: S.optional(S.Number),
           searchRankLostAbsoluteTopImpressionShare: S.optional(S.Number),
           conversionsValueByConversionDate: S.optional(S.Number),
-          interactionEventTypes: S.optional(__S(332, __c10, 12)),
-          allCrossSellGrossProfitMicros: S.optional(S.String),
-          allLeadGrossProfitMicros: S.optional(S.String),
-          allAverageOrderValueMicros: S.optional(S.String),
+          interactionEventTypes: S.optional(__S(333, __c10, 13)),
+          allCrossSellGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          allLeadGrossProfitMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          allAverageOrderValueMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           allConversionsFromStoreVisit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__Metrics" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           path2: S.optional(S.String),
           headline: S.optional(S.String),
           description2: S.optional(S.String),
-          adTrackingId: S.optional(S.String),
+          adTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           path1: S.optional(S.String),
           headline2: S.optional(S.String),
           headline3: S.optional(S.String),
           description1: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__SearchAds360ExpandedTextAdInfo" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           displayUrl: S.optional(S.String),
@@ -6010,56 +6015,56 @@ function __c10(j: number): any {
           displayMobileUrl: S.optional(S.String),
           headline: S.optional(S.String),
           description2: S.optional(S.String),
-          adTrackingId: S.optional(S.String),
+          adTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__SearchAds360TextAdInfo" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           description1: S.optional(S.String),
           description2: S.optional(S.String),
-          adTrackingId: S.optional(S.String),
+          adTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Common__SearchAds360ExpandedDynamicSearchAdInfo",
       });
-    case 26:
-      return S.Array(__S(275, __c8, 19));
     case 27:
+      return S.Array(__S(275, __c8, 19));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           path1: S.optional(S.String),
-          headlines: S.optional(__S(346, __c10, 26)),
-          descriptions: S.optional(__S(346, __c10, 26)),
-          adTrackingId: S.optional(S.String),
+          headlines: S.optional(__S(347, __c10, 27)),
+          descriptions: S.optional(__S(347, __c10, 27)),
+          adTrackingId: S.optional(S.BigInt.pipe(T.BigIntString())),
           path2: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Common__SearchAds360ResponsiveSearchAdInfo",
       });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
           osType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__FinalAppUrl" });
-    case 29:
-      return S.Array(__S(348, __c10, 28));
     case 30:
+      return S.Array(__S(349, __c10, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           syntheticContentInfo: S.optional(__S(278, __c8, 22)),
           finalUrlSuffix: S.optional(S.String),
-          expandedTextAd: S.optional(__S(343, __c10, 23)),
-          textAd: S.optional(__S(344, __c10, 24)),
-          expandedDynamicSearchAd: S.optional(__S(345, __c10, 25)),
-          responsiveSearchAd: S.optional(__S(347, __c10, 27)),
-          id: S.optional(S.String),
+          expandedTextAd: S.optional(__S(344, __c10, 24)),
+          textAd: S.optional(__S(345, __c10, 25)),
+          expandedDynamicSearchAd: S.optional(__S(346, __c10, 26)),
+          responsiveSearchAd: S.optional(__S(348, __c10, 28)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayUrl: S.optional(S.String),
-          finalAppUrls: S.optional(__S(349, __c10, 29)),
+          finalAppUrls: S.optional(__S(350, __c10, 30)),
           finalUrls: S.optional(__S(32, __c1, 0)),
-          productAd: S.optional(__S(322, __c10, 2)),
+          productAd: S.optional(__S(323, __c10, 3)),
           trackingUrlTemplate: S.optional(S.String),
           finalMobileUrls: S.optional(__S(32, __c1, 0)),
           name: S.optional(S.String),
@@ -6067,25 +6072,25 @@ function __c10(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__Ad" });
-    case 31:
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           lastModifiedTime: S.optional(S.String),
           engineStatus: S.optional(S.String),
           status: S.optional(S.String),
           effectiveLabels: S.optional(__S(32, __c1, 0)),
-          ad: S.optional(__S(350, __c10, 30)),
+          ad: S.optional(__S(351, __c10, 31)),
           creationTime: S.optional(S.String),
           resourceName: S.optional(S.String),
           labels: S.optional(__S(32, __c1, 0)),
           engineId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AdGroupAd" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
@@ -6094,33 +6099,33 @@ function __c11(j: number): any {
           campaign: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__CampaignAssetSet" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           asset: S.optional(S.String),
           servedAssetFieldType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__AssetUsage" });
-    case 2:
-      return S.Array(__S(353, __c11, 1));
     case 3:
+      return S.Array(__S(354, __c11, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          assetCombinationServedAssets: S.optional(__S(354, __c11, 2)),
+          assetCombinationServedAssets: S.optional(__S(355, __c11, 3)),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources__AssetGroupAssetCombinationData",
       });
-    case 4:
-      return S.Array(__S(355, __c11, 3));
     case 5:
+      return S.Array(__S(356, __c11, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           resourceName: S.optional(S.String),
-          assetGroupTopCombinations: S.optional(__S(356, __c11, 4)),
+          assetGroupTopCombinations: S.optional(__S(357, __c11, 5)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AssetGroupTopCombinationView" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           adGroup: S.optional(S.String),
@@ -6129,21 +6134,21 @@ function __c11(j: number): any {
           assetSet: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AdGroupAssetSet" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Common__AudienceInfo" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           assetGroup: S.optional(S.String),
-          audience: S.optional(__S(359, __c11, 7)),
+          audience: S.optional(__S(360, __c11, 8)),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AssetGroupSignal" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           landingPage: S.optional(S.String),
@@ -6152,34 +6157,34 @@ function __c11(j: number): any {
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Resources__DynamicSearchAdsSearchTermView",
       });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           label: S.optional(S.String),
           adGroupAd: S.optional(S.String),
           resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AdGroupAdLabel" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           resourceName: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__UserList" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           adGroup: S.optional(S.String),
           resourceName: S.optional(S.String),
           label: S.optional(S.String),
-          ownerCustomerId: S.optional(S.String),
+          ownerCustomerId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Resources__AdGroupEffectiveLabel" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           webpageView: S.optional(__S(226, __c7, 2)),
@@ -6207,88 +6212,88 @@ function __c11(j: number): any {
           adGroupCriterion: S.optional(__S(286, __c8, 30)),
           assetGroup: S.optional(__S(287, __c8, 31)),
           adGroupLabel: S.optional(__S(288, __c9, 0)),
-          conversionCustomVariable: S.optional(__S(290, __c9, 2)),
-          adGroup: S.optional(__S(294, __c9, 6)),
-          geoTargetConstant: S.optional(__S(295, __c9, 7)),
-          campaignAsset: S.optional(__S(296, __c9, 8)),
+          conversionCustomVariable: S.optional(__S(291, __c9, 3)),
+          adGroup: S.optional(__S(295, __c9, 7)),
+          geoTargetConstant: S.optional(__S(296, __c9, 8)),
+          campaignAsset: S.optional(__S(297, __c9, 9)),
           shoppingPerformanceView: S.optional(__S(226, __c7, 2)),
-          audience: S.optional(__S(297, __c9, 9)),
+          audience: S.optional(__S(298, __c9, 10)),
           cartDataSalesView: S.optional(__S(226, __c7, 2)),
-          customerAssetSet: S.optional(__S(298, __c9, 10)),
-          searchAds360BiddingStrategy: S.optional(__S(299, __c9, 11)),
-          campaignBudget: S.optional(__S(300, __c9, 12)),
-          adGroupAsset: S.optional(__S(301, __c9, 13)),
-          conversionAction: S.optional(__S(305, __c9, 17)),
-          accessibleBiddingStrategy: S.optional(__S(311, __c9, 23)),
-          visit: S.optional(__S(312, __c9, 24)),
-          campaignLabel: S.optional(__S(313, __c9, 25)),
+          customerAssetSet: S.optional(__S(299, __c9, 11)),
+          searchAds360BiddingStrategy: S.optional(__S(300, __c9, 12)),
+          campaignBudget: S.optional(__S(301, __c9, 13)),
+          adGroupAsset: S.optional(__S(302, __c9, 14)),
+          conversionAction: S.optional(__S(306, __c9, 18)),
+          accessibleBiddingStrategy: S.optional(__S(312, __c9, 24)),
+          visit: S.optional(__S(313, __c9, 25)),
+          campaignLabel: S.optional(__S(314, __c9, 26)),
           campaignAudienceView: S.optional(__S(226, __c7, 2)),
-          segments: S.optional(__S(316, __c9, 28)),
-          label: S.optional(__S(318, __c9, 30)),
-          assetSetAsset: S.optional(__S(319, __c9, 31)),
-          userLocationView: S.optional(__S(320, __c10, 0)),
-          biddingStrategy: S.optional(__S(327, __c10, 7)),
-          campaign: S.optional(__S(340, __c10, 20)),
-          assetGroupAsset: S.optional(__S(341, __c10, 21)),
-          metrics: S.optional(__S(342, __c10, 22)),
+          segments: S.optional(__S(317, __c9, 29)),
+          label: S.optional(__S(319, __c9, 31)),
+          assetSetAsset: S.optional(__S(320, __c10, 0)),
+          userLocationView: S.optional(__S(321, __c10, 1)),
+          biddingStrategy: S.optional(__S(328, __c10, 8)),
+          campaign: S.optional(__S(341, __c10, 21)),
+          assetGroupAsset: S.optional(__S(342, __c10, 22)),
+          metrics: S.optional(__S(343, __c10, 23)),
           adGroupAudienceView: S.optional(__S(226, __c7, 2)),
           productGroupView: S.optional(__S(226, __c7, 2)),
-          adGroupAd: S.optional(__S(351, __c10, 31)),
-          campaignAssetSet: S.optional(__S(352, __c11, 0)),
-          assetGroupTopCombinationView: S.optional(__S(357, __c11, 5)),
-          adGroupAssetSet: S.optional(__S(358, __c11, 6)),
-          assetGroupSignal: S.optional(__S(360, __c11, 8)),
-          dynamicSearchAdsSearchTermView: S.optional(__S(361, __c11, 9)),
-          adGroupAdLabel: S.optional(__S(362, __c11, 10)),
-          userList: S.optional(__S(363, __c11, 11)),
-          adGroupEffectiveLabel: S.optional(__S(364, __c11, 12)),
+          adGroupAd: S.optional(__S(352, __c11, 0)),
+          campaignAssetSet: S.optional(__S(353, __c11, 1)),
+          assetGroupTopCombinationView: S.optional(__S(358, __c11, 6)),
+          adGroupAssetSet: S.optional(__S(359, __c11, 7)),
+          assetGroupSignal: S.optional(__S(361, __c11, 9)),
+          dynamicSearchAdsSearchTermView: S.optional(__S(362, __c11, 10)),
+          adGroupAdLabel: S.optional(__S(363, __c11, 11)),
+          userList: S.optional(__S(364, __c11, 12)),
+          adGroupEffectiveLabel: S.optional(__S(365, __c11, 13)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Services__SearchAds360Row" });
-    case 14:
-      return S.Array(__S(365, __c11, 13));
     case 15:
+      return S.Array(__S(366, __c11, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleAdsSearchads360V0Services__ConversionCustomDimensionHeader",
       });
-    case 16:
-      return S.Array(__S(367, __c11, 15));
     case 17:
+      return S.Array(__S(368, __c11, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Services__RawEventConversionMetricHeader" });
-    case 18:
-      return S.Array(__S(369, __c11, 17));
     case 19:
+      return S.Array(__S(370, __c11, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           referencesMetrics: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Services__CustomColumnHeader" });
-    case 20:
-      return S.Array(__S(371, __c11, 19));
     case 21:
+      return S.Array(__S(372, __c11, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(366, __c11, 14)),
-          conversionCustomDimensionHeaders: S.optional(__S(368, __c11, 16)),
-          summaryRow: S.optional(__S(365, __c11, 13)),
-          totalResultsCount: S.optional(S.String),
-          rawEventConversionDimensionHeaders: S.optional(__S(368, __c11, 16)),
-          rawEventConversionMetricHeaders: S.optional(__S(370, __c11, 18)),
+          results: S.optional(__S(367, __c11, 15)),
+          conversionCustomDimensionHeaders: S.optional(__S(369, __c11, 17)),
+          summaryRow: S.optional(__S(366, __c11, 14)),
+          totalResultsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rawEventConversionDimensionHeaders: S.optional(__S(369, __c11, 17)),
+          rawEventConversionMetricHeaders: S.optional(__S(371, __c11, 19)),
           nextPageToken: S.optional(S.String),
-          customColumnHeaders: S.optional(__S(372, __c11, 20)),
+          customColumnHeaders: S.optional(__S(373, __c11, 21)),
           fieldMask: S.optional(S.String),
-          conversionCustomMetricHeaders: S.optional(__S(368, __c11, 16)),
+          conversionCustomMetricHeaders: S.optional(__S(369, __c11, 17)),
         }),
       ).annotate({ identifier: "GoogleAdsSearchads360V0Services__SearchSearchAds360Response" });
   }
@@ -6325,7 +6330,7 @@ function __c12(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totalResultsCount: S.optional(S.String),
+          totalResultsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextPageToken: S.optional(S.String),
           results: S.optional(__S(386, __c12, 2)),
         }),

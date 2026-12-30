@@ -1046,7 +1046,7 @@ export interface GoogleAnalyticsAdminV1betaNumericValue {
   /** Double value */
   doubleValue?: number | undefined;
   /** Integer value */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
 }
 /** To express that the result needs to be between two numbers (inclusive). */
 export interface GoogleAnalyticsAdminV1betaAccessBetweenFilter {
@@ -1166,7 +1166,7 @@ export interface GoogleAnalyticsAdminV1betaRunAccessReportRequest {
   /** Specifies how rows are ordered in the response. */
   orderBys?: GoogleAnalyticsAdminV1betaAccessOrderByList | undefined;
   /** The number of rows to return. If unspecified, 10,000 rows are returned. The API returns a maximum of 100,000 rows per request, no matter how many you ask for. `limit` must be positive. The API may return fewer rows than the requested `limit`, if there aren't as many remaining rows as the `limit`. For instance, there are fewer than 300 possible values for the dimension `country`, so when reporting on only `country`, you can't get more than 300 rows, even if you set `limit` to a higher value. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** The metrics requested and displayed in the response. Requests are allowed up to 10 metrics. */
   metrics?: GoogleAnalyticsAdminV1betaAccessMetricList | undefined;
   /** Dimension filters let you restrict report response to specific dimension values which match the filter. For example, filtering on access records of a single user. To learn more, see [Fundamentals of Dimension Filters](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#dimension_filters) for examples. Metrics cannot be used in this filter. */
@@ -1180,7 +1180,7 @@ export interface GoogleAnalyticsAdminV1betaRunAccessReportRequest {
   /** Date ranges of access records to read. If multiple date ranges are requested, each response row will contain a zero based date range index. If two date ranges overlap, the access records for the overlapping days is included in the response rows for both date ranges. Requests are allowed up to 2 date ranges. */
   dateRanges?: GoogleAnalyticsAdminV1betaAccessDateRangeList | undefined;
   /** The row count of the start row. The first row is counted as row 0. If offset is unspecified, it is treated as 0. If offset is zero, then this method will return the first page of results with `limit` entries. To learn more about this pagination parameter, see [Pagination](https://developers.google.com/analytics/devguides/reporting/data/v1/basics#pagination). */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   /** The dimensions requested and displayed in the response. Requests are allowed up to 9 dimensions. */
   dimensions?: GoogleAnalyticsAdminV1betaAccessDimensionList | undefined;
 }
@@ -3986,7 +3986,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           doubleValue: S.optional(S.Number),
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1betaNumericValue" });
     case 3:
@@ -4078,14 +4078,14 @@ function __c59(j: number): any {
           metricFilter: S.optional(__S(1896, __c59, 8)),
           timeZone: S.optional(S.String),
           orderBys: S.optional(__S(1900, __c59, 12)),
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
           metrics: S.optional(__S(1901, __c59, 13)),
           dimensionFilter: S.optional(__S(1896, __c59, 8)),
           includeAllUsers: S.optional(S.Boolean),
           returnEntityQuota: S.optional(S.Boolean),
           expandGroups: S.optional(S.Boolean),
           dateRanges: S.optional(__S(1903, __c59, 15)),
-          offset: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
           dimensions: S.optional(__S(1905, __c59, 17)),
         }),
       ).annotate({ identifier: "GoogleAnalyticsAdminV1betaRunAccessReportRequest" });

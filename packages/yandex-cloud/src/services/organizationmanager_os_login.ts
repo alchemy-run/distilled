@@ -35,7 +35,7 @@ export interface CreateProfileRequest {
   /** must not contain . or end in ~ */
   login?: string | undefined;
   /** 1002 - 2^63 - 1 */
-  uid?: string | undefined;
+  uid?: bigint | undefined;
   homeDirectory?: string | undefined;
   shell?: string | undefined;
 }
@@ -100,7 +100,7 @@ export interface GetProfileResponse {
   organizationId: string;
   subjectId: string;
   login: string;
-  uid: string;
+  uid: bigint;
   isDefault: boolean;
   homeDirectory: string;
   shell: string;
@@ -121,7 +121,7 @@ export interface GetSettingsResponse {
 }
 export interface ListProfilesRequest {
   organizationId?: string | undefined;
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   pageToken?: string | undefined;
   /** A filter expression that filters profiles listed in the response. The expression must specify: 1. The field name. Currently you can use filtering by subject_id, uid or login. 2. An `=` operator. 3. The value in double quotes (`"`). E.g. login="example-login" */
   filter?: string | undefined;
@@ -131,7 +131,7 @@ export interface OsLoginProfile {
   organizationId: string;
   subjectId: string;
   login: string;
-  uid: string;
+  uid: bigint;
   isDefault: boolean;
   homeDirectory: string;
   shell: string;
@@ -169,7 +169,7 @@ export interface UpdateProfileRequest {
   /** must not contain . or end in ~ */
   login?: string | undefined;
   /** 1002 - 2^63 - 1 */
-  uid?: string | undefined;
+  uid?: bigint | undefined;
   homeDirectory?: string | undefined;
   shell?: string | undefined;
   updateMask?: string | undefined;
@@ -385,7 +385,7 @@ function __c0(j: number): any {
           organizationId: S.optional(S.String),
           subjectId: S.optional(S.String),
           login: S.optional(S.String),
-          uid: S.optional(S.String),
+          uid: S.optional(S.BigInt.pipe(T.BigIntString())),
           homeDirectory: S.optional(S.String),
           shell: S.optional(S.String),
         }).pipe(
@@ -470,7 +470,7 @@ function __c4(j: number): any {
           organizationId: S.String.pipe(S.withDecodingDefaultKey("")),
           subjectId: S.String.pipe(S.withDecodingDefaultKey("")),
           login: S.String.pipe(S.withDecodingDefaultKey("")),
-          uid: S.String.pipe(S.withDecodingDefaultKey("0")),
+          uid: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           isDefault: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           homeDirectory: S.String.pipe(S.withDecodingDefaultKey("")),
           shell: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -521,7 +521,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -568,7 +568,7 @@ function __c8(j: number): any {
         S.Struct({
           osLoginProfileId: S.String.pipe(T.Label()),
           login: S.optional(S.String),
-          uid: S.optional(S.String),
+          uid: S.optional(S.BigInt.pipe(T.BigIntString())),
           homeDirectory: S.optional(S.String),
           shell: S.optional(S.String),
           updateMask: S.optional(S.String),

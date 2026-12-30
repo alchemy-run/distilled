@@ -58,7 +58,7 @@ export type ManualLineParams = RTMPPushParams;
 export type AutoLineParams = RTMPPushParams;
 export interface StreamLineAudioSettingsAudioTrack {
   /** Audio track index (one-based). */
-  trackIndex?: string | undefined;
+  trackIndex?: bigint | undefined;
   /** Audio track label (e.g. "English"). */
   label?: string | undefined;
   /** Audio track language in ISO 639-2/T format (e.g. "eng"). @see https://www.loc.gov/standards/iso639-2/php/code_list.php */
@@ -72,7 +72,7 @@ export interface StreamLineAudioSettings {
 }
 export interface StreamLineProcessingSettingsInputTrack {
   /** Input audio track index (one-based). */
-  trackIndex?: string | undefined;
+  trackIndex?: bigint | undefined;
   /** Source track language represented as a three-letter code according to ISO 639-2/T. */
   srcLang?: string | undefined;
 }
@@ -359,7 +359,7 @@ export interface ListStreamLinesRequest {
   /** ID of the channel containing the stream lines to list. */
   channelId?: string | undefined;
   /** The maximum number of stream lines to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListStreamLinesResponse. */
   pageToken?: string | undefined;
   /** Specifies the ordering of results. Format is "<field> <order>" (e.g., "createdAt desc"). Default: "id asc". Supported fields: ["id", "title", "createdAt", "updatedAt"]. Both snake_case and camelCase field names are supported. */
@@ -728,7 +728,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          trackIndex: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          trackIndex: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           label: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           lang: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
@@ -744,7 +746,9 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          trackIndex: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          trackIndex: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           srcLang: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StreamLineProcessingSettingsInputTrack" });
@@ -959,7 +963,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channelId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

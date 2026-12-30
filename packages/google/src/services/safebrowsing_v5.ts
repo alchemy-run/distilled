@@ -91,11 +91,11 @@ export interface GoogleSecuritySafebrowsingV5RiceDeltaEncoded128Bit {
   /** The number of entries that are delta encoded in the encoded data. If only a single integer was encoded, this will be zero and the single value will be stored in `first_value`. */
   entriesCount?: number | undefined;
   /** The lower 64 bits of the first entry in the encoded data (hashes). If the field is empty, the lower 64 bits are all zero. */
-  firstValueLo?: string | undefined;
+  firstValueLo?: bigint | undefined;
   /** The encoded deltas that are encoded using the Golomb-Rice coder. */
   encodedData?: string | undefined;
   /** The upper 64 bits of the first entry in the encoded data (hashes). If the field is empty, the upper 64 bits are all zero. */
-  firstValueHi?: string | undefined;
+  firstValueHi?: bigint | undefined;
   /** The Golomb-Rice parameter. This parameter is guaranteed to be between 99 and 126, inclusive. */
   riceParameter?: number | undefined;
 }
@@ -149,7 +149,7 @@ export interface GoogleSecuritySafebrowsingV5RiceDeltaEncoded64Bit {
   /** The Golomb-Rice parameter. This parameter is guaranteed to be between 35 and 62, inclusive. */
   riceParameter?: number | undefined;
   /** The first entry in the encoded data (hashes), or, if only a single hash prefix was encoded, that entry's value. If the field is empty, the entry is zero. */
-  firstValue?: string | undefined;
+  firstValue?: bigint | undefined;
   /** The number of entries that are delta encoded in the encoded data. If only a single integer was encoded, this will be zero and the single value will be stored in `first_value`. */
   entriesCount?: number | undefined;
   /** The encoded deltas that are encoded using the Golomb-Rice coder. */
@@ -158,17 +158,17 @@ export interface GoogleSecuritySafebrowsingV5RiceDeltaEncoded64Bit {
 /** Same as `RiceDeltaEncoded32Bit` except this encodes 256-bit numbers. */
 export interface GoogleSecuritySafebrowsingV5RiceDeltaEncoded256Bit {
   /** The first 64 bits of the first entry in the encoded data (hashes). If the field is empty, the first 64 bits are all zero. */
-  firstValueFirstPart?: string | undefined;
+  firstValueFirstPart?: bigint | undefined;
   /** The 129 through 192th bits of the first entry in the encoded data (hashes). If the field is empty, the 129 through 192th bits are all zero. */
-  firstValueThirdPart?: string | undefined;
+  firstValueThirdPart?: bigint | undefined;
   /** The encoded deltas that are encoded using the Golomb-Rice coder. */
   encodedData?: string | undefined;
   /** The number of entries that are delta encoded in the encoded data. If only a single integer was encoded, this will be zero and the single value will be stored in `first_value`. */
   entriesCount?: number | undefined;
   /** The 65 through 128th bits of the first entry in the encoded data (hashes). If the field is empty, the 65 through 128th bits are all zero. */
-  firstValueSecondPart?: string | undefined;
+  firstValueSecondPart?: bigint | undefined;
   /** The last 64 bits of the first entry in the encoded data (hashes). If the field is empty, the last 64 bits are all zero. */
-  firstValueFourthPart?: string | undefined;
+  firstValueFourthPart?: bigint | undefined;
   /** The Golomb-Rice parameter. This parameter is guaranteed to be between 227 and 254, inclusive. */
   riceParameter?: number | undefined;
 }
@@ -427,9 +427,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           entriesCount: S.optional(S.Number),
-          firstValueLo: S.optional(S.String),
+          firstValueLo: S.optional(S.BigInt.pipe(T.BigIntString())),
           encodedData: S.optional(S.String),
-          firstValueHi: S.optional(S.String),
+          firstValueHi: S.optional(S.BigInt.pipe(T.BigIntString())),
           riceParameter: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV5RiceDeltaEncoded128Bit" });
@@ -455,7 +455,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           riceParameter: S.optional(S.Number),
-          firstValue: S.optional(S.String),
+          firstValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           entriesCount: S.optional(S.Number),
           encodedData: S.optional(S.String),
         }),
@@ -463,12 +463,12 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          firstValueFirstPart: S.optional(S.String),
-          firstValueThirdPart: S.optional(S.String),
+          firstValueFirstPart: S.optional(S.BigInt.pipe(T.BigIntString())),
+          firstValueThirdPart: S.optional(S.BigInt.pipe(T.BigIntString())),
           encodedData: S.optional(S.String),
           entriesCount: S.optional(S.Number),
-          firstValueSecondPart: S.optional(S.String),
-          firstValueFourthPart: S.optional(S.String),
+          firstValueSecondPart: S.optional(S.BigInt.pipe(T.BigIntString())),
+          firstValueFourthPart: S.optional(S.BigInt.pipe(T.BigIntString())),
           riceParameter: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV5RiceDeltaEncoded256Bit" });

@@ -41,33 +41,33 @@ export interface Resources {
 }
 export interface WebserverConfig {
   /** The number of webserver instances in the cluster. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Resources allocated to webserver instances. */
   resources?: Resources | undefined;
 }
 export interface SchedulerConfig {
   /** The number of scheduler instances in the cluster. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Resources allocated to scheduler instances. */
   resources?: Resources | undefined;
 }
 export interface DagProcessorConfig {
   /** The number of dag-processor instances in the cluster. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Resources allocated to dag-processor instances. */
   resources?: Resources | undefined;
 }
 export interface TriggererConfig {
   /** The number of triggerer instances in the cluster. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Resources allocated to triggerer instances. */
   resources?: Resources | undefined;
 }
 export interface WorkerConfig {
   /** The minimum number of worker instances in the cluster. */
-  minCount?: string | undefined;
+  minCount?: bigint | undefined;
   /** The maximum number of worker instances in the cluster. */
-  maxCount?: string | undefined;
+  maxCount?: bigint | undefined;
   /** Resources allocated to worker instances. */
   resources?: Resources | undefined;
 }
@@ -184,7 +184,7 @@ export type WeeklyMaintenanceWindowWeekDay =
 export interface WeeklyMaintenanceWindow {
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 export interface MaintenanceWindow {
   anytime?: LoggingConfigMoniumLoggingConfig | undefined;
@@ -392,7 +392,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -422,7 +422,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list Apache Airflow clusters in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -480,7 +480,7 @@ export interface ListOperationsRequest {
   /** ID of the Apache Airflow Cluster resource to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1035,15 +1035,15 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           resources: S.optional(__S(98, __c3, 2)),
         }),
       ).annotate({ identifier: "WebserverConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          minCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          maxCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           resources: S.optional(__S(98, __c3, 2)),
         }),
       ).annotate({ identifier: "WorkerConfig" });
@@ -1112,7 +1112,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
-          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 15:
@@ -1296,7 +1296,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1347,7 +1347,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1376,7 +1376,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

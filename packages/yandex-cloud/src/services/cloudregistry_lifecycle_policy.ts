@@ -45,17 +45,17 @@ export interface ChangeStateResponse {}
 /** Rule that keeps artifacts younger than specified age. */
 export interface KeepByAgeLifecycleRule {
   /** Keep artifacts younger than this number of days. */
-  youngerThanDays?: string | undefined;
+  youngerThanDays?: bigint | undefined;
 }
 /** Rule that keeps a specified number of recent versions. */
 export interface KeepByVersionLifecycleRule {
   /** Number of versions to keep. */
-  keepVersionsCount?: string | undefined;
+  keepVersionsCount?: bigint | undefined;
 }
 /** Condition for deletion based on version count. */
 export interface DeleteByVersionCondition {
   /** Delete when version count exceeds this number. */
-  versionsCountGreaterThan?: string | undefined;
+  versionsCountGreaterThan?: bigint | undefined;
 }
 /** Type of deletion for lifecycle rules. */
 export type DeleteLifecycleRuleKind =
@@ -66,7 +66,7 @@ export type DeleteLifecycleRuleKind =
 /** Rule that deletes artifacts based on specified conditions. */
 export interface DeleteLifecycleRule {
   /** Delete artifacts older than specified days. */
-  olderThanDays?: string | undefined;
+  olderThanDays?: bigint | undefined;
   /** Delete artifacts by version count condition. */
   versionCondition?: DeleteByVersionCondition | undefined;
   /** Always delete (use with caution). */
@@ -74,7 +74,7 @@ export interface DeleteLifecycleRule {
   /** Type of deletion. */
   type?: DeleteLifecycleRuleKind | undefined;
   /** Cooldown period in days before deletion. */
-  cooldownPeriodDays?: string | undefined;
+  cooldownPeriodDays?: bigint | undefined;
 }
 export type DockerFiltersTagStatus =
   | "TAG_STATUS_UNSPECIFIED"
@@ -194,9 +194,9 @@ export interface GetDryRunResultResponse {
   /** Time when the dry run started. */
   runAt?: string | undefined;
   /** Count of artifacts to be hard deleted. */
-  artifactsToHardDeleteCount: string;
+  artifactsToHardDeleteCount: bigint;
   /** Count of artifacts to be soft deleted. */
-  artifactsToSoftDeleteCount: string;
+  artifactsToSoftDeleteCount: bigint;
   /** ID of this dry run. Use it to get this result again later. */
   dryRunId: string;
   /** Copy of the policy rules at the time of the dry run. */
@@ -232,7 +232,7 @@ export interface ListDryRunArtifactsRequest {
   /** ID of the dry run. */
   dryRunId: string;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set page_token to the ListDryRunLifecyclePolicyArtifactsResponse.next_page_token returned by a previous list request. */
   pageToken?: string | undefined;
   /** Filter by artifact path. The expression must specify: 1. The field path 2. An operator: =, !=. 3. The value in double quotes. Examples: path = "pool/main/all" path != "pool/main/all" No regular expressions allowed. */
@@ -254,7 +254,7 @@ export interface AffectedArtifactTriggeredRule {
   /** Type of the rule that matched. */
   ruleType: LifecycleRuleType;
   /** Index of the rule in the policy rules snapshot (policy_snapshot) of this dry run. */
-  ruleIndex: string;
+  ruleIndex: bigint;
 }
 /** One artifact that a dry run would delete. */
 export interface AffectedArtifact {
@@ -278,7 +278,7 @@ export interface ListDryRunResultsRequest {
   /** ID of the lifecycle policy. */
   policyId?: string | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set page_token to the ListDryRunLifecyclePolicyResultsResponse.next_page_token returned by a previous list request. */
   pageToken?: string | undefined;
   /** Return dry run results run at this time or later. */
@@ -294,9 +294,9 @@ export interface DryRunLifecyclePolicyResponse {
   /** Time when the dry run started. */
   runAt?: string | undefined;
   /** Count of artifacts to be hard deleted. */
-  artifactsToHardDeleteCount: string;
+  artifactsToHardDeleteCount: bigint;
   /** Count of artifacts to be soft deleted. */
-  artifactsToSoftDeleteCount: string;
+  artifactsToSoftDeleteCount: bigint;
   /** ID of this dry run. Use it to get this result again later. */
   dryRunId: string;
   /** Copy of the policy rules at the time of the dry run. */
@@ -313,7 +313,7 @@ export interface ListLifecyclePolicyRequest {
   /** ID of the registry to list lifecycle policies in. */
   registryId?: string | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set page_token to the ListLifecyclePolicyResponse.next_page_token returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -690,31 +690,39 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          youngerThanDays: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          youngerThanDays: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "KeepByAgeLifecycleRule" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keepVersionsCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          keepVersionsCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "KeepByVersionLifecycleRule" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versionsCountGreaterThan: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          versionsCountGreaterThan: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "DeleteByVersionCondition" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          olderThanDays: S.optional(S.String),
+          olderThanDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           versionCondition: S.optional(__S(26, __c3, 2)),
           always: S.optional(S.Boolean),
           type: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("DELETE_LIFECYCLE_RULE_KIND_UNSPECIFIED"),
           ),
-          cooldownPeriodDays: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          cooldownPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "DeleteLifecycleRule" });
     case 4:
@@ -789,8 +797,12 @@ function __c6(j: number): any {
         S.Struct({
           policyId: S.String.pipe(S.withDecodingDefaultKey("")),
           runAt: S.optional(S.String),
-          artifactsToHardDeleteCount: S.String.pipe(S.withDecodingDefaultKey("0")),
-          artifactsToSoftDeleteCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          artifactsToHardDeleteCount: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          artifactsToSoftDeleteCount: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           dryRunId: S.String.pipe(S.withDecodingDefaultKey("")),
           policySnapshot: __S(31, __c3, 7).pipe(S.withDecodingDefaultKey([])),
         }),
@@ -839,7 +851,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dryRunId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pathFilter: S.optional(S.String.pipe(T.Query())),
           versionFilter: S.optional(S.String.pipe(T.Query())),
@@ -857,7 +869,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ruleType: S.String.pipe(S.withDecodingDefaultKey("LIFECYCLE_RULE_TYPE_UNSPECIFIED")),
-          ruleIndex: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ruleIndex: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AffectedArtifactTriggeredRule" });
     case 2:
@@ -886,7 +898,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policyId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           runAfter: S.optional(S.String.pipe(T.Query())),
           runBefore: S.optional(S.String.pipe(T.Query())),
@@ -917,7 +929,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           registryId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

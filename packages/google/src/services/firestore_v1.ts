@@ -265,7 +265,7 @@ export interface Value {
   /** Pointer to a variable defined elsewhere in a pipeline. Unlike `field_reference_value` which references a field within a document, this refers to a variable, defined in a separate namespace than the fields of a document. */
   variableReferenceValue?: string | undefined;
   /** An integer value. */
-  integerValue?: string | undefined;
+  integerValue?: bigint | undefined;
   /** A value that represents an unevaluated expression. **Requires:** * Not allowed to be used when writing documents. */
   functionValue?: Firestore_Function | undefined;
   /** A string value. In Standard edition databases: * The string, represented as UTF-8, must not exceed 1 MiB - 89 bytes. * Only the first 1,500 bytes of the UTF-8 representation are considered by queries. In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits. */
@@ -1146,11 +1146,11 @@ export interface GetProjectsLocationsBackupsRequest {
 /** Backup specific statistics. */
 export interface GoogleFirestoreAdminV1Stats {
   /** Output only. The total number of index entries contained in the backup. */
-  indexCount?: string | undefined;
+  indexCount?: bigint | undefined;
   /** Output only. Summation of the size of all documents and index entries in the backup, measured in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. The total number of documents contained in the backup. */
-  documentCount?: string | undefined;
+  documentCount?: bigint | undefined;
 }
 export type GoogleFirestoreAdminV1BackupStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1686,7 +1686,7 @@ export interface PartitionQueryRequest {
   /** The maximum number of partitions to return in this call, subject to `partition_count`. For example, if `partition_count` = 10 and `page_size` = 8, the first call to PartitionQuery will return up to 8 partitions and a `next_page_token` if more results exist. A second call to PartitionQuery will return up to 2 partitions, to complete the total of 10 specified in `partition_count`. */
   pageSize?: number | undefined;
   /** The desired maximum number of partition points. The partitions may be returned across multiple pages of results. The number must be positive. The actual number of partitions returned may be fewer. For example, this may be set to one fewer than the number of parallel queries to be run, or in running a data pipeline job, one fewer than the number of workers or compute instances available. */
-  partitionCount?: string | undefined;
+  partitionCount?: bigint | undefined;
   /** Reads documents as they were at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. */
   readTime?: string | undefined;
   /** The `next_page_token` value returned from a previous call to PartitionQuery that may be used to get an additional set of results. There are no ordering guarantees between sets of results. Thus, using multiple sets of results will require merging the different result sets. For example, two subsequent calls using a page_token may return: * cursor B, cursor M, cursor Q * cursor A, cursor U, cursor W To obtain a complete result set ordered with respect to the results of the query supplied to PartitionQuery, the results sets should be merged: cursor A, cursor B, cursor M, cursor Q, cursor U, cursor W */
@@ -1802,7 +1802,7 @@ export interface ExplainOptions {
 /** Count of documents that match the query. The `COUNT(*)` aggregation function operates on the entire document so it does not require a field reference. */
 export interface Count {
   /** Optional. Optional constraint on the maximum number of documents to count. This provides a way to set an upper bound on the number of documents to scan, limiting latency, and cost. Unspecified is interpreted as no bound. High-Level Example: ``` AGGREGATE COUNT_UP_TO(1000) OVER ( SELECT * FROM k ); ``` Requires: * Must be greater than zero when present. */
-  upTo?: string | undefined;
+  upTo?: bigint | undefined;
 }
 /** Sum of the values of the requested field. * Only numeric values will be aggregated. All non-numeric values including `NULL` are skipped. * If the aggregated values contain `NaN`, returns `NaN`. Infinity math follows IEEE-754 standards. * If the aggregated value set is empty, returns 0. * Returns a 64-bit integer if all aggregated numbers are integers and the sum result does not overflow. Otherwise, the result is returned as a double. Note that even if all the aggregated values are integers, the result is returned as a double if it cannot fit within a 64-bit signed integer. When this occurs, the returned value will lose precision. * When underflow occurs, floating-point aggregation is non-deterministic. This means that running the same query repeatedly without any changes to the underlying values could produce slightly different results each time. In those cases, values should be stored as integers over floating-point numbers. */
 export interface Sum {
@@ -1866,11 +1866,11 @@ export interface ExecutionStats {
   /** Total time to execute the query in the backend. */
   executionDuration?: string | undefined;
   /** Total number of results returned, including documents, projections, aggregation results, keys. */
-  resultsReturned?: string | undefined;
+  resultsReturned?: bigint | undefined;
   /** Debugging statistics from the execution of the query. Note that the debugging stats are subject to change as Firestore evolves. It could include: { "indexes_entries_scanned": "1000", "documents_scanned": "20", "billing_details" : { "documents_billable": "20", "index_entries_billable": "1000", "min_query_cost": "0" } } */
   debugStats?: DocumentMap | undefined;
   /** Total billable read operations. */
-  readOperations?: string | undefined;
+  readOperations?: bigint | undefined;
 }
 /** Explain metrics for the query. */
 export interface ExplainMetrics {
@@ -4191,9 +4191,9 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          indexCount: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
-          documentCount: S.optional(S.String),
+          indexCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          documentCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1Stats" });
     case 1:
@@ -4807,7 +4807,7 @@ function __c59(j: number): any {
           structuredQuery: S.optional(__S(782, __c48, 14)),
           requestOptions: S.optional(__S(1088, __c68, 0)),
           pageSize: S.optional(S.Number),
-          partitionCount: S.optional(S.String),
+          partitionCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           readTime: S.optional(S.String),
           pageToken: S.optional(S.String),
         }),
@@ -5010,7 +5010,7 @@ function __c65(j: number): any {
         S.Struct({
           pipelineValue: S.optional(__S(1043, __c65, 3)),
           variableReferenceValue: S.optional(S.String),
-          integerValue: S.optional(S.String),
+          integerValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           functionValue: S.optional(__S(1041, __c65, 1)),
           stringValue: S.optional(S.String),
           referenceValue: S.optional(S.String),
@@ -5171,7 +5171,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          upTo: S.optional(S.String),
+          upTo: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Count" });
     case 1:
@@ -5260,9 +5260,9 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           executionDuration: S.optional(S.String),
-          resultsReturned: S.optional(S.String),
+          resultsReturned: S.optional(S.BigInt.pipe(T.BigIntString())),
           debugStats: S.optional(__S(1296, __c81, 0)),
-          readOperations: S.optional(S.String),
+          readOperations: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ExecutionStats" });
     case 3:

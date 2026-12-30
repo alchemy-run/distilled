@@ -432,7 +432,7 @@ export interface RecognitionMetadata {
   /** Mime type of the original audio file. For example `audio/m4a`, `audio/x-alaw-basic`, `audio/mp3`, `audio/3gpp`. A list of possible audio mime types is maintained at http://www.iana.org/assignments/media-types/media-types.xhtml#audio */
   originalMimeType?: string | undefined;
   /** Obfuscated (privacy-protected) ID of the user, to identify number of unique users using the service. */
-  obfuscatedId?: string | undefined;
+  obfuscatedId?: bigint | undefined;
 }
 /** A single replacement configuration. */
 export interface Entry {
@@ -597,7 +597,7 @@ export interface RecognizeResponse {
   /** Whether request used legacy asr models (was not automatically migrated to use conformer models). */
   usingLegacyModels?: boolean | undefined;
   /** The ID associated with the request. This is a unique ID specific only to the given request. */
-  requestId?: string | undefined;
+  requestId?: bigint | undefined;
 }
 export type CreateProjectsLocationsCustomClassesError =
   | NotFound
@@ -1098,7 +1098,7 @@ function __c8(j: number): any {
           microphoneDistance: S.optional(S.String),
           recordingDeviceType: S.optional(S.String),
           originalMimeType: S.optional(S.String),
-          obfuscatedId: S.optional(S.String),
+          obfuscatedId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RecognitionMetadata" });
     case 7:
@@ -1260,7 +1260,7 @@ function __c11(j: number): any {
           results: S.optional(__S(184, __c11, 8)),
           totalBilledTime: S.optional(S.String),
           usingLegacyModels: S.optional(S.Boolean),
-          requestId: S.optional(S.String),
+          requestId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RecognizeResponse" });
   }

@@ -81,16 +81,17 @@ export interface ProductParameterDefinitionEnumConstraints {
   /** Allowed values of the enumeration parameter. */
   values: StringList;
 }
+export type LongList = Array<bigint>;
 /** Bounds, step and suggested values of an integer parameter. */
 export interface ProductParameterDefinitionIntegerConstraints {
   /** Minimum parameter value. */
-  min: string;
+  min: bigint;
   /** Maximum parameter value. */
-  max: string;
+  max: bigint;
   /** Step between parameter values. */
-  step: string;
+  step: bigint;
   /** Predefined integer values offered for selection. */
-  predefinedValues: StringList;
+  predefinedValues: LongList;
 }
 /** Bounds and step of a floating-point parameter. */
 export interface ProductParameterDefinitionFloatConstraints {
@@ -132,7 +133,7 @@ export interface ProductParameterDefinitionIntegerFormulaConstraints {
   /** JMESPath expression used to calculate the step. */
   jmespathExpressionStep: string;
   /** Predefined integer values offered for selection. */
-  predefinedValues: StringList;
+  predefinedValues: LongList;
 }
 /** An integer assignment to a calculation tag for the selected product SKUs. */
 export interface ProductParameterDefinitionIntegerMultipleConstraintsPresetValue {
@@ -141,7 +142,7 @@ export interface ProductParameterDefinitionIntegerMultipleConstraintsPresetValue
   /** IDs of product SKUs to which this parameter or assignment applies. An empty list selects all SKUs of the product. IDs refer to [Product.required_sku_ids] or [Product.optional_sku_ids]. */
   skuIdFilter: StringList;
   /** Integer value assigned to the calculation tag. */
-  value: string;
+  value: bigint;
   /** Unit used to enter and display the value. It is independent of the SKU consumption and pricing units. */
   inputUnit: string;
 }
@@ -249,7 +250,7 @@ export interface ListProductsRequest {
   /** Product tag names mapped to required values. A product must match all entries. An empty map disables tag filtering. Use [ProductPublicService.GetAvailableProductTags] to discover available values. */
   productTagFilters?: StringMap | undefined;
   /** Maximum number of products to return. Zero selects the default value of 100; the maximum value is 1000. Pagination is applied after all request filters and service availability rules. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token of the page to retrieve. To get the next page, use [ListProductsResponse.next_page_token] from the previous response and keep the other request parameters unchanged. */
   pageToken?: string | undefined;
 }
@@ -304,7 +305,7 @@ export const getFlavourTemplate: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<GetFlavourTemplateRequest>,
-  output: __S(82, __c2, 18) as any as S.Schema<GetFlavourTemplateResponse>,
+  output: __S(83, __c2, 19) as any as S.Schema<GetFlavourTemplateResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -431,15 +432,17 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "ProductParameterDefinitionEnumConstraints" });
     case 2:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          min: S.String.pipe(S.withDecodingDefaultKey("0")),
-          max: S.String.pipe(S.withDecodingDefaultKey("0")),
-          step: S.String.pipe(S.withDecodingDefaultKey("0")),
-          predefinedValues: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey([])),
+          min: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          max: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          step: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          predefinedValues: __S(66, __c2, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ProductParameterDefinitionIntegerConstraints" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           min: S.Number.pipe(S.withDecodingDefaultKey(0)),
@@ -447,77 +450,77 @@ function __c2(j: number): any {
           step: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "ProductParameterDefinitionFloatConstraints" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           defaultValue: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ProductParameterDefinitionBooleanConstraints" });
-    case 5:
-      return S.Array(__S(65, __c2, 1));
     case 6:
+      return S.Array(__S(65, __c2, 1));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          options: __S(69, __c2, 5).pipe(S.withDecodingDefaultKey([])),
+          options: __S(70, __c2, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ProductParameterDefinitionUsageQuantityConstraints" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           jmespathExpression: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ProductParameterDefinitionFormulaConstraints" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           jmespathExpressionMin: S.String.pipe(S.withDecodingDefaultKey("")),
           jmespathExpressionMax: S.String.pipe(S.withDecodingDefaultKey("")),
           jmespathExpressionStep: S.String.pipe(S.withDecodingDefaultKey("")),
-          predefinedValues: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey([])),
+          predefinedValues: __S(66, __c2, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ProductParameterDefinitionIntegerFormulaConstraints" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           tagName: S.String.pipe(S.withDecodingDefaultKey("")),
           skuIdFilter: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey([])),
-          value: S.String.pipe(S.withDecodingDefaultKey("0")),
+          value: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           inputUnit: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ProductParameterDefinitionIntegerMultipleConstraintsPresetValue" });
-    case 10:
-      return S.Array(__S(73, __c2, 9));
     case 11:
+      return S.Array(__S(74, __c2, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           translatedName: S.String.pipe(S.withDecodingDefaultKey("")),
-          values: __S(74, __c2, 10).pipe(S.withDecodingDefaultKey([])),
+          values: __S(75, __c2, 11).pipe(S.withDecodingDefaultKey([])),
           visibleWhen: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ProductParameterDefinitionIntegerMultipleConstraintsPreset" });
-    case 12:
-      return S.Array(__S(75, __c2, 11));
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          presets: __S(76, __c2, 12).pipe(S.withDecodingDefaultKey([])),
-        }),
-      ).annotate({ identifier: "ProductParameterDefinitionIntegerMultipleConstraints" });
+      return S.Array(__S(76, __c2, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
+          presets: __S(77, __c2, 13).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "ProductParameterDefinitionIntegerMultipleConstraints" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
           enumConstraints: S.optional(__S(65, __c2, 1)),
-          integerConstraints: S.optional(__S(66, __c2, 2)),
-          floatConstraints: S.optional(__S(67, __c2, 3)),
-          booleanConstraints: S.optional(__S(68, __c2, 4)),
-          usageQuantityConstraints: S.optional(__S(70, __c2, 6)),
-          formulaConstraints: S.optional(__S(71, __c2, 7)),
-          integerFormulaConstraints: S.optional(__S(72, __c2, 8)),
-          integerMultipleConstraints: S.optional(__S(77, __c2, 13)),
+          integerConstraints: S.optional(__S(67, __c2, 3)),
+          floatConstraints: S.optional(__S(68, __c2, 4)),
+          booleanConstraints: S.optional(__S(69, __c2, 5)),
+          usageQuantityConstraints: S.optional(__S(71, __c2, 7)),
+          formulaConstraints: S.optional(__S(72, __c2, 8)),
+          integerFormulaConstraints: S.optional(__S(73, __c2, 9)),
+          integerMultipleConstraints: S.optional(__S(78, __c2, 14)),
         }),
       ).annotate({ identifier: "ProductParameterDefinitionConstraint" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -527,7 +530,7 @@ function __c2(j: number): any {
           visible: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           skuIdFilter: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey([])),
           type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
-          constraint: S.optional(__S(78, __c2, 14)),
+          constraint: S.optional(__S(79, __c2, 15)),
           translationRu: S.String.pipe(S.withDecodingDefaultKey("")),
           translationEn: S.String.pipe(S.withDecodingDefaultKey("")),
           hintRu: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -535,18 +538,18 @@ function __c2(j: number): any {
           inputUnit: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ProductParameterDefinition" });
-    case 16:
-      return S.Array(__S(79, __c2, 15));
     case 17:
-      return S.suspend(() =>
-        S.Struct({
-          parameters: __S(80, __c2, 16).pipe(S.withDecodingDefaultKey([])),
-        }),
-      ).annotate({ identifier: "FlavourTemplate" });
+      return S.Array(__S(80, __c2, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          template: S.optional(__S(81, __c2, 17)),
+          parameters: __S(81, __c2, 17).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "FlavourTemplate" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          template: S.optional(__S(82, __c2, 18)),
         }),
       ).annotate({ identifier: "GetFlavourTemplateResponse" });
   }
@@ -597,7 +600,7 @@ function __c6(j: number): any {
         S.Struct({
           serviceIds: S.optional(__S(96, __c3, 0)),
           productTagFilters: S.optional(__S(32, __c1, 0)),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({

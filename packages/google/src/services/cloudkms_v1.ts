@@ -154,7 +154,7 @@ export interface ApproveSingleTenantHsmInstanceProposalResponse {}
 /** Request message for KeyManagementService.AsymmetricDecrypt. */
 export interface AsymmetricDecryptRequest {
   /** Optional. An optional CRC32C checksum of the AsymmetricDecryptRequest.ciphertext. If specified, KeyManagementService will verify the integrity of the received AsymmetricDecryptRequest.ciphertext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(AsymmetricDecryptRequest.ciphertext) is equal to AsymmetricDecryptRequest.ciphertext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  ciphertextCrc32c?: string | undefined;
+  ciphertextCrc32c?: bigint | undefined;
   /** Required. The data encrypted with the named CryptoKeyVersion's public key using OAEP. */
   ciphertext?: string | undefined;
 }
@@ -178,7 +178,7 @@ export interface AsymmetricDecryptResponse {
   /** The decrypted data originally encrypted with the matching public key. */
   plaintext?: Redacted.Redacted<string> | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned AsymmetricDecryptResponse.plaintext. An integrity check of AsymmetricDecryptResponse.plaintext can be performed by computing the CRC32C checksum of AsymmetricDecryptResponse.plaintext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  plaintextCrc32c?: string | undefined;
+  plaintextCrc32c?: bigint | undefined;
   /** Integrity verification field. A flag indicating whether AsymmetricDecryptRequest.ciphertext_crc32c was received by KeyManagementService and used for the integrity verification of the ciphertext. A false value of this field indicates either that AsymmetricDecryptRequest.ciphertext_crc32c was left unset or that it was not delivered to KeyManagementService. If you've set AsymmetricDecryptRequest.ciphertext_crc32c but this field is still false, discard the response and perform a limited number of retries. */
   verifiedCiphertextCrc32c?: boolean | undefined;
 }
@@ -196,13 +196,13 @@ export interface Digest {
 /** Request message for KeyManagementService.AsymmetricSign. */
 export interface AsymmetricSignRequest {
   /** Optional. An optional CRC32C checksum of the AsymmetricSignRequest.data. If specified, KeyManagementService will verify the integrity of the received AsymmetricSignRequest.data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(AsymmetricSignRequest.data) is equal to AsymmetricSignRequest.data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  dataCrc32c?: string | undefined;
+  dataCrc32c?: bigint | undefined;
   /** Optional. The data to sign. It can't be supplied if AsymmetricSignRequest.digest is supplied. */
   data?: string | undefined;
   /** Optional. The digest of the data to sign. The digest must be produced with the same digest algorithm as specified by the key version's algorithm. This field may not be supplied if AsymmetricSignRequest.data is supplied. */
   digest?: Digest | undefined;
   /** Optional. An optional CRC32C checksum of the AsymmetricSignRequest.digest. If specified, KeyManagementService will verify the integrity of the received AsymmetricSignRequest.digest using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(AsymmetricSignRequest.digest) is equal to AsymmetricSignRequest.digest_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  digestCrc32c?: string | undefined;
+  digestCrc32c?: bigint | undefined;
 }
 export interface AsymmetricSignProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsRequest extends AsymmetricSignRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -224,7 +224,7 @@ export interface AsymmetricSignResponse {
   /** Integrity verification field. A flag indicating whether AsymmetricSignRequest.digest_crc32c was received by KeyManagementService and used for the integrity verification of the digest. A false value of this field indicates either that AsymmetricSignRequest.digest_crc32c was left unset or that it was not delivered to KeyManagementService. If you've set AsymmetricSignRequest.digest_crc32c but this field is still false, discard the response and perform a limited number of retries. */
   verifiedDigestCrc32c?: boolean | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned AsymmetricSignResponse.signature. An integrity check of AsymmetricSignResponse.signature can be performed by computing the CRC32C checksum of AsymmetricSignResponse.signature and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  signatureCrc32c?: string | undefined;
+  signatureCrc32c?: bigint | undefined;
   /** The ProtectionLevel of the CryptoKeyVersion used for signing. */
   protectionLevel?: AsymmetricSignResponseProtectionLevelEnum | undefined;
   /** The resource name of the CryptoKeyVersion used for signing. Check this field to verify that the intended resource was used for signing. */
@@ -870,7 +870,7 @@ export interface DecapsulateRequest {
   /** Required. The ciphertext produced from encapsulation with the named CryptoKeyVersion public key(s). */
   ciphertext?: string | undefined;
   /** Optional. A CRC32C checksum of the DecapsulateRequest.ciphertext. If specified, KeyManagementService will verify the integrity of the received DecapsulateRequest.ciphertext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(DecapsulateRequest.ciphertext) is equal to DecapsulateRequest.ciphertext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  ciphertextCrc32c?: string | undefined;
+  ciphertextCrc32c?: bigint | undefined;
 }
 export interface DecapsulateProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsRequest extends DecapsulateRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -892,7 +892,7 @@ export interface DecapsulateResponse {
   /** The decapsulated shared_secret originally encapsulated with the matching public key. */
   sharedSecret?: Redacted.Redacted<string> | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned DecapsulateResponse.shared_secret. An integrity check of DecapsulateResponse.shared_secret can be performed by computing the CRC32C checksum of DecapsulateResponse.shared_secret and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: receiving this response message indicates that KeyManagementService is able to successfully decrypt the ciphertext. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  sharedSecretCrc32c?: string | undefined;
+  sharedSecretCrc32c?: bigint | undefined;
   /** The ProtectionLevel of the CryptoKeyVersion used in decapsulation. */
   protectionLevel?: DecapsulateResponseProtectionLevelEnum | undefined;
   /** The resource name of the CryptoKeyVersion used for decapsulation. Check this field to verify that the intended resource was used for decapsulation. */
@@ -901,9 +901,9 @@ export interface DecapsulateResponse {
 /** Request message for KeyManagementService.Decrypt. */
 export interface DecryptRequest {
   /** Optional. An optional CRC32C checksum of the DecryptRequest.additional_authenticated_data. If specified, KeyManagementService will verify the integrity of the received DecryptRequest.additional_authenticated_data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(DecryptRequest.additional_authenticated_data) is equal to DecryptRequest.additional_authenticated_data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  additionalAuthenticatedDataCrc32c?: string | undefined;
+  additionalAuthenticatedDataCrc32c?: bigint | undefined;
   /** Optional. An optional CRC32C checksum of the DecryptRequest.ciphertext. If specified, KeyManagementService will verify the integrity of the received DecryptRequest.ciphertext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(DecryptRequest.ciphertext) is equal to DecryptRequest.ciphertext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  ciphertextCrc32c?: string | undefined;
+  ciphertextCrc32c?: bigint | undefined;
   /** Optional. Optional data that must match the data originally supplied in EncryptRequest.additional_authenticated_data. */
   additionalAuthenticatedData?: string | undefined;
   /** Required. The encrypted data originally returned in EncryptResponse.ciphertext. */
@@ -925,7 +925,7 @@ export type DecryptResponseProtectionLevelEnum =
 /** Response message for KeyManagementService.Decrypt. */
 export interface DecryptResponse {
   /** Integrity verification field. A CRC32C checksum of the returned DecryptResponse.plaintext. An integrity check of DecryptResponse.plaintext can be performed by computing the CRC32C checksum of DecryptResponse.plaintext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: receiving this response message indicates that KeyManagementService is able to successfully decrypt the ciphertext. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  plaintextCrc32c?: string | undefined;
+  plaintextCrc32c?: bigint | undefined;
   /** The ProtectionLevel of the CryptoKeyVersion used in decryption. */
   protectionLevel?: DecryptResponseProtectionLevelEnum | undefined;
   /** Whether the Decryption was performed using the primary key version. */
@@ -972,9 +972,9 @@ export interface DestroyProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsRequ
 /** Request message for KeyManagementService.Encrypt. */
 export interface EncryptRequest {
   /** Optional. An optional CRC32C checksum of the EncryptRequest.plaintext. If specified, KeyManagementService will verify the integrity of the received EncryptRequest.plaintext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(EncryptRequest.plaintext) is equal to EncryptRequest.plaintext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  plaintextCrc32c?: string | undefined;
+  plaintextCrc32c?: bigint | undefined;
   /** Optional. An optional CRC32C checksum of the EncryptRequest.additional_authenticated_data. If specified, KeyManagementService will verify the integrity of the received EncryptRequest.additional_authenticated_data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(EncryptRequest.additional_authenticated_data) is equal to EncryptRequest.additional_authenticated_data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  additionalAuthenticatedDataCrc32c?: string | undefined;
+  additionalAuthenticatedDataCrc32c?: bigint | undefined;
   /** Required. The data to encrypt. Must be no larger than 64KiB. The maximum size depends on the key version's protection_level. For SOFTWARE, EXTERNAL, and EXTERNAL_VPC keys, the plaintext must be no larger than 64KiB. For HSM keys, the combined length of the plaintext and additional_authenticated_data fields must be no larger than 8KiB. */
   plaintext?: Redacted.Redacted<string> | undefined;
   /** Optional. Optional data that, if specified, must also be provided during decryption through DecryptRequest.additional_authenticated_data. The maximum size depends on the key version's protection_level. For SOFTWARE, EXTERNAL, and EXTERNAL_VPC keys the AAD must be no larger than 64KiB. For HSM keys, the combined length of the plaintext and additional_authenticated_data fields must be no larger than 8KiB. */
@@ -1006,7 +1006,7 @@ export interface EncryptResponse {
   /** The resource name of the CryptoKeyVersion used in encryption. Check this field to verify that the intended resource was used for encryption. */
   name?: string | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned EncryptResponse.ciphertext. An integrity check of EncryptResponse.ciphertext can be performed by computing the CRC32C checksum of EncryptResponse.ciphertext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  ciphertextCrc32c?: string | undefined;
+  ciphertextCrc32c?: bigint | undefined;
 }
 /** Request message for HsmManagement.ExecuteSingleTenantHsmInstanceProposal. */
 export type ExecuteSingleTenantHsmInstanceProposalRequest = RefreshSingleTenantHsmInstance;
@@ -1031,7 +1031,7 @@ export interface ExportTrustedKeyWrappedCryptoKeyVersionResponse {
   /** The wrapped key material. */
   wrappedKey?: string | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned ExportTrustedKeyWrappedCryptoKeyVersionResponse.wrapped_key. An integrity check of ExportTrustedKeyWrappedCryptoKeyVersionResponse.wrapped_key can be performed by computing the CRC32C checksum of ExportTrustedKeyWrappedCryptoKeyVersionResponse.wrapped_key and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  wrappedKeyCrc32c?: string | undefined;
+  wrappedKeyCrc32c?: bigint | undefined;
 }
 export type GenerateRandomBytesRequestProtectionLevelEnum =
   | "PROTECTION_LEVEL_UNSPECIFIED"
@@ -1058,7 +1058,7 @@ export interface GenerateRandomBytesResponse {
   /** The generated data. */
   data?: string | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned GenerateRandomBytesResponse.data. An integrity check of GenerateRandomBytesResponse.data can be performed by computing the CRC32C checksum of GenerateRandomBytesResponse.data and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  dataCrc32c?: string | undefined;
+  dataCrc32c?: bigint | undefined;
 }
 export interface GetAutokeyConfigFoldersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1480,7 +1480,7 @@ export type PublicKeyPublicKeyFormatEnum =
 /** Data with integrity verification field. */
 export interface ChecksummedData {
   /** Integrity verification field. A CRC32C checksum of the returned ChecksummedData.data. An integrity check of ChecksummedData.data can be performed by computing the CRC32C checksum of ChecksummedData.data and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed `2^32-1`, and can be safely downconverted to uint32 in languages that support this type. */
-  crc32cChecksum?: string | undefined;
+  crc32cChecksum?: bigint | undefined;
   /** Raw Data. */
   data?: string | undefined;
 }
@@ -1497,7 +1497,7 @@ export interface PublicKey {
   /** The public key, encoded in PEM format. For more information, see the [RFC 7468](https://tools.ietf.org/html/rfc7468) sections for [General Considerations](https://tools.ietf.org/html/rfc7468#section-2) and [Textual Encoding of Subject Public Key Info] (https://tools.ietf.org/html/rfc7468#section-13). */
   pem?: string | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned PublicKey.pem. An integrity check of PublicKey.pem can be performed by computing the CRC32C checksum of PublicKey.pem and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed `2^32-1`, and can be safely downconverted to uint32 in languages that support this type. */
-  pemCrc32c?: string | undefined;
+  pemCrc32c?: bigint | undefined;
   /** The name of the CryptoKeyVersion public key. Provided here for verification. */
   name?: string | undefined;
 }
@@ -1833,7 +1833,7 @@ export type RetiredResourceList = Array<RetiredResource>;
 /** Response message for KeyManagementService.ListRetiredResources. */
 export interface ListRetiredResourcesResponse {
   /** The total number of RetiredResources that matched the query. */
-  totalSize?: string | undefined;
+  totalSize?: bigint | undefined;
   /** A token to retrieve the next page of results. Pass this value in ListRetiredResourcesRequest.page_token to retrieve the next page of results. */
   nextPageToken?: string | undefined;
   /** The list of RetiredResources. */
@@ -1896,7 +1896,7 @@ export interface MacSignRequest {
   /** Required. The data to sign. The MAC tag is computed over this data field based on the specific algorithm. */
   data?: string | undefined;
   /** Optional. An optional CRC32C checksum of the MacSignRequest.data. If specified, KeyManagementService will verify the integrity of the received MacSignRequest.data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(MacSignRequest.data) is equal to MacSignRequest.data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  dataCrc32c?: string | undefined;
+  dataCrc32c?: bigint | undefined;
 }
 export interface MacSignProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsRequest extends MacSignRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1922,18 +1922,18 @@ export interface MacSignResponse {
   /** Integrity verification field. A flag indicating whether MacSignRequest.data_crc32c was received by KeyManagementService and used for the integrity verification of the data. A false value of this field indicates either that MacSignRequest.data_crc32c was left unset or that it was not delivered to KeyManagementService. If you've set MacSignRequest.data_crc32c but this field is still false, discard the response and perform a limited number of retries. */
   verifiedDataCrc32c?: boolean | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned MacSignResponse.mac. An integrity check of MacSignResponse.mac can be performed by computing the CRC32C checksum of MacSignResponse.mac and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  macCrc32c?: string | undefined;
+  macCrc32c?: bigint | undefined;
 }
 /** Request message for KeyManagementService.MacVerify. */
 export interface MacVerifyRequest {
   /** Required. The data used previously as a MacSignRequest.data to generate the MAC tag. */
   data?: string | undefined;
   /** Optional. An optional CRC32C checksum of the MacVerifyRequest.data. If specified, KeyManagementService will verify the integrity of the received MacVerifyRequest.data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(MacVerifyRequest.data) is equal to MacVerifyRequest.data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  dataCrc32c?: string | undefined;
+  dataCrc32c?: bigint | undefined;
   /** Required. The signature to verify. */
   mac?: string | undefined;
   /** Optional. An optional CRC32C checksum of the MacVerifyRequest.mac. If specified, KeyManagementService will verify the integrity of the received MacVerifyRequest.mac using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(MacVerifyRequest.mac) is equal to MacVerifyRequest.mac_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  macCrc32c?: string | undefined;
+  macCrc32c?: bigint | undefined;
 }
 export interface MacVerifyProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsRequest extends MacVerifyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1995,13 +1995,13 @@ export interface RawDecryptRequest {
   /** The length of the authentication tag that is appended to the end of the ciphertext. If unspecified (0), the default value for the key's algorithm will be used (for AES-GCM, the default value is 16). */
   tagLength?: number | undefined;
   /** Optional. An optional CRC32C checksum of the RawDecryptRequest.initialization_vector. If specified, KeyManagementService will verify the integrity of the received initialization_vector using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(initialization_vector) is equal to initialization_vector_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  initializationVectorCrc32c?: string | undefined;
+  initializationVectorCrc32c?: bigint | undefined;
   /** Optional. An optional CRC32C checksum of the RawDecryptRequest.ciphertext. If specified, KeyManagementService will verify the integrity of the received ciphertext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(ciphertext) is equal to ciphertext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  ciphertextCrc32c?: string | undefined;
+  ciphertextCrc32c?: bigint | undefined;
   /** Required. The encrypted data originally returned in RawEncryptResponse.ciphertext. */
   ciphertext?: string | undefined;
   /** Optional. An optional CRC32C checksum of the RawDecryptRequest.additional_authenticated_data. If specified, KeyManagementService will verify the integrity of the received additional_authenticated_data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(additional_authenticated_data) is equal to additional_authenticated_data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  additionalAuthenticatedDataCrc32c?: string | undefined;
+  additionalAuthenticatedDataCrc32c?: bigint | undefined;
   /** Required. The initialization vector (IV) used during encryption, which must match the data originally provided in RawEncryptResponse.initialization_vector. */
   initializationVector?: string | undefined;
   /** Optional. Optional data that must match the data originally supplied in RawEncryptRequest.additional_authenticated_data. */
@@ -2031,7 +2031,7 @@ export interface RawDecryptResponse {
   /** Integrity verification field. A flag indicating whether RawDecryptRequest.ciphertext_crc32c was received by KeyManagementService and used for the integrity verification of the ciphertext. A false value of this field indicates either that RawDecryptRequest.ciphertext_crc32c was left unset or that it was not delivered to KeyManagementService. If you've set RawDecryptRequest.ciphertext_crc32c but this field is still false, discard the response and perform a limited number of retries. */
   verifiedCiphertextCrc32c?: boolean | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned RawDecryptResponse.plaintext. An integrity check of plaintext can be performed by computing the CRC32C checksum of plaintext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: receiving this response message indicates that KeyManagementService is able to successfully decrypt the ciphertext. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  plaintextCrc32c?: string | undefined;
+  plaintextCrc32c?: bigint | undefined;
   /** The ProtectionLevel of the CryptoKeyVersion used in decryption. */
   protectionLevel?: RawDecryptResponseProtectionLevelEnum | undefined;
 }
@@ -2040,15 +2040,15 @@ export interface RawEncryptRequest {
   /** Required. The data to encrypt. Must be no larger than 64KiB. The maximum size depends on the key version's protection_level. For SOFTWARE keys, the plaintext must be no larger than 64KiB. For HSM keys, the combined length of the plaintext and additional_authenticated_data fields must be no larger than 8KiB. */
   plaintext?: Redacted.Redacted<string> | undefined;
   /** Optional. An optional CRC32C checksum of the RawEncryptRequest.additional_authenticated_data. If specified, KeyManagementService will verify the integrity of the received additional_authenticated_data using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(additional_authenticated_data) is equal to additional_authenticated_data_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  additionalAuthenticatedDataCrc32c?: string | undefined;
+  additionalAuthenticatedDataCrc32c?: bigint | undefined;
   /** Optional. Optional data that, if specified, must also be provided during decryption through RawDecryptRequest.additional_authenticated_data. This field may only be used in conjunction with an algorithm that accepts additional authenticated data (for example, AES-GCM). The maximum size depends on the key version's protection_level. For SOFTWARE keys, the plaintext must be no larger than 64KiB. For HSM keys, the combined length of the plaintext and additional_authenticated_data fields must be no larger than 8KiB. */
   additionalAuthenticatedData?: string | undefined;
   /** Optional. An optional CRC32C checksum of the RawEncryptRequest.initialization_vector. If specified, KeyManagementService will verify the integrity of the received initialization_vector using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(initialization_vector) is equal to initialization_vector_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  initializationVectorCrc32c?: string | undefined;
+  initializationVectorCrc32c?: bigint | undefined;
   /** Optional. A customer-supplied initialization vector that will be used for encryption. If it is not provided for AES-CBC and AES-CTR, one will be generated. It will be returned in RawEncryptResponse.initialization_vector. */
   initializationVector?: string | undefined;
   /** Optional. An optional CRC32C checksum of the RawEncryptRequest.plaintext. If specified, KeyManagementService will verify the integrity of the received plaintext using this checksum. KeyManagementService will report an error if the checksum verification fails. If you receive a checksum error, your client should verify that CRC32C(plaintext) is equal to plaintext_crc32c, and if so, perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  plaintextCrc32c?: string | undefined;
+  plaintextCrc32c?: bigint | undefined;
 }
 export interface RawEncryptProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsRequest extends RawEncryptRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2068,7 +2068,7 @@ export interface RawEncryptResponse {
   /** The length of the authentication tag that is appended to the end of the ciphertext. */
   tagLength?: number | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned RawEncryptResponse.initialization_vector. An integrity check of initialization_vector can be performed by computing the CRC32C checksum of initialization_vector and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  initializationVectorCrc32c?: string | undefined;
+  initializationVectorCrc32c?: bigint | undefined;
   /** The initialization vector (IV) generated by the service during encryption. This value must be stored and provided in RawDecryptRequest.initialization_vector at decryption time. */
   initializationVector?: string | undefined;
   /** Integrity verification field. A flag indicating whether RawEncryptRequest.plaintext_crc32c was received by KeyManagementService and used for the integrity verification of the plaintext. A false value of this field indicates either that RawEncryptRequest.plaintext_crc32c was left unset or that it was not delivered to KeyManagementService. If you've set RawEncryptRequest.plaintext_crc32c but this field is still false, discard the response and perform a limited number of retries. */
@@ -2082,7 +2082,7 @@ export interface RawEncryptResponse {
   /** The ProtectionLevel of the CryptoKeyVersion used in encryption. */
   protectionLevel?: RawEncryptResponseProtectionLevelEnum | undefined;
   /** Integrity verification field. A CRC32C checksum of the returned RawEncryptResponse.ciphertext. An integrity check of ciphertext can be performed by computing the CRC32C checksum of ciphertext and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed 2^32-1, and can be safely downconverted to uint32 in languages that support this type. */
-  ciphertextCrc32c?: string | undefined;
+  ciphertextCrc32c?: bigint | undefined;
   /** Integrity verification field. A flag indicating whether RawEncryptRequest.additional_authenticated_data_crc32c was received by KeyManagementService and used for the integrity verification of additional_authenticated_data. A false value of this field indicates either that // RawEncryptRequest.additional_authenticated_data_crc32c was left unset or that it was not delivered to KeyManagementService. If you've set RawEncryptRequest.additional_authenticated_data_crc32c but this field is still false, discard the response and perform a limited number of retries. */
   verifiedAdditionalAuthenticatedDataCrc32c?: boolean | undefined;
 }
@@ -4609,7 +4609,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ciphertext: S.optional(S.String),
-          ciphertextCrc32c: S.optional(S.String),
+          ciphertextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DecapsulateRequest" });
     case 1:
@@ -4635,7 +4635,7 @@ function __c13(j: number): any {
         S.Struct({
           verifiedCiphertextCrc32c: S.optional(S.Boolean),
           sharedSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sharedSecretCrc32c: S.optional(S.String),
+          sharedSecretCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           protectionLevel: S.optional(S.String),
           name: S.optional(S.String),
         }),
@@ -4647,8 +4647,8 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          additionalAuthenticatedDataCrc32c: S.optional(S.String),
-          ciphertextCrc32c: S.optional(S.String),
+          additionalAuthenticatedDataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ciphertextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           additionalAuthenticatedData: S.optional(S.String),
           ciphertext: S.optional(S.String),
         }),
@@ -4672,7 +4672,7 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          plaintextCrc32c: S.optional(S.String),
+          plaintextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           protectionLevel: S.optional(S.String),
           usedPrimary: S.optional(S.Boolean),
           plaintext: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -4775,8 +4775,8 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          plaintextCrc32c: S.optional(S.String),
-          additionalAuthenticatedDataCrc32c: S.optional(S.String),
+          plaintextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
+          additionalAuthenticatedDataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           plaintext: S.optional(S.String.pipe(T.SensitiveValue({}))),
           additionalAuthenticatedData: S.optional(S.String),
         }),
@@ -4805,7 +4805,7 @@ function __c20(j: number): any {
           protectionLevel: S.optional(S.String),
           ciphertext: S.optional(S.String),
           name: S.optional(S.String),
-          ciphertextCrc32c: S.optional(S.String),
+          ciphertextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "EncryptResponse" });
   }
@@ -4853,7 +4853,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           wrappedKey: S.optional(S.String),
-          wrappedKeyCrc32c: S.optional(S.String),
+          wrappedKeyCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ExportTrustedKeyWrappedCryptoKeyVersionResponse" });
   }
@@ -4891,7 +4891,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.String),
-          dataCrc32c: S.optional(S.String),
+          dataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GenerateRandomBytesResponse" });
   }
@@ -5469,7 +5469,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ciphertextCrc32c: S.optional(S.String),
+          ciphertextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           ciphertext: S.optional(S.String),
         }),
       ).annotate({ identifier: "AsymmetricDecryptRequest" });
@@ -5496,7 +5496,7 @@ function __c58(j: number): any {
         S.Struct({
           protectionLevel: S.optional(S.String),
           plaintext: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          plaintextCrc32c: S.optional(S.String),
+          plaintextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           verifiedCiphertextCrc32c: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AsymmetricDecryptResponse" });
@@ -5549,7 +5549,7 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          crc32cChecksum: S.optional(S.String),
+          crc32cChecksum: S.optional(S.BigInt.pipe(T.BigIntString())),
           data: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChecksummedData" });
@@ -5561,7 +5561,7 @@ function __c61(j: number): any {
           publicKeyFormat: S.optional(S.String),
           publicKey: S.optional(__S(489, __c61, 1)),
           pem: S.optional(S.String),
-          pemCrc32c: S.optional(S.String),
+          pemCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublicKey" });
@@ -5799,10 +5799,10 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataCrc32c: S.optional(S.String),
+          dataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           data: S.optional(S.String),
           digest: S.optional(__S(552, __c69, 0)),
-          digestCrc32c: S.optional(S.String),
+          digestCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AsymmetricSignRequest" });
     case 2:
@@ -5828,7 +5828,7 @@ function __c69(j: number): any {
         S.Struct({
           verifiedDataCrc32c: S.optional(S.Boolean),
           verifiedDigestCrc32c: S.optional(S.Boolean),
-          signatureCrc32c: S.optional(S.String),
+          signatureCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           protectionLevel: S.optional(S.String),
           name: S.optional(S.String),
           signature: S.optional(S.String),
@@ -5921,7 +5921,7 @@ function __c72(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.optional(S.String),
+          totalSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextPageToken: S.optional(S.String),
           retiredResources: S.optional(__S(577, __c72, 1)),
         }),
@@ -6019,7 +6019,7 @@ function __c75(j: number): any {
           protectionLevel: S.optional(S.String),
           name: S.optional(S.String),
           verifiedDataCrc32c: S.optional(S.Boolean),
-          macCrc32c: S.optional(S.String),
+          macCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MacSignResponse" });
   }
@@ -6030,9 +6030,9 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.String),
-          dataCrc32c: S.optional(S.String),
+          dataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           mac: S.optional(S.String),
-          macCrc32c: S.optional(S.String),
+          macCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MacVerifyRequest" });
     case 1:
@@ -6206,10 +6206,10 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tagLength: S.optional(S.Number),
-          initializationVectorCrc32c: S.optional(S.String),
-          ciphertextCrc32c: S.optional(S.String),
+          initializationVectorCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ciphertextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           ciphertext: S.optional(S.String),
-          additionalAuthenticatedDataCrc32c: S.optional(S.String),
+          additionalAuthenticatedDataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           initializationVector: S.optional(S.String),
           additionalAuthenticatedData: S.optional(S.String),
         }),
@@ -6239,7 +6239,7 @@ function __c83(j: number): any {
           verifiedAdditionalAuthenticatedDataCrc32c: S.optional(S.Boolean),
           plaintext: S.optional(S.String.pipe(T.SensitiveValue({}))),
           verifiedCiphertextCrc32c: S.optional(S.Boolean),
-          plaintextCrc32c: S.optional(S.String),
+          plaintextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           protectionLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "RawDecryptResponse" });
@@ -6251,11 +6251,11 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           plaintext: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          additionalAuthenticatedDataCrc32c: S.optional(S.String),
+          additionalAuthenticatedDataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           additionalAuthenticatedData: S.optional(S.String),
-          initializationVectorCrc32c: S.optional(S.String),
+          initializationVectorCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           initializationVector: S.optional(S.String),
-          plaintextCrc32c: S.optional(S.String),
+          plaintextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RawEncryptRequest" });
     case 1:
@@ -6280,14 +6280,14 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tagLength: S.optional(S.Number),
-          initializationVectorCrc32c: S.optional(S.String),
+          initializationVectorCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           initializationVector: S.optional(S.String),
           verifiedPlaintextCrc32c: S.optional(S.Boolean),
           verifiedInitializationVectorCrc32c: S.optional(S.Boolean),
           name: S.optional(S.String),
           ciphertext: S.optional(S.String),
           protectionLevel: S.optional(S.String),
-          ciphertextCrc32c: S.optional(S.String),
+          ciphertextCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
           verifiedAdditionalAuthenticatedDataCrc32c: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RawEncryptResponse" });

@@ -269,7 +269,7 @@ export type CloudSqlSettingsAvailabilityTypeEnum =
 /** Settings for creating a Cloud SQL database instance. */
 export interface CloudSqlSettings {
   /** The maximum size to which storage capacity can be automatically increased. The default value is 0, which specifies that there is no limit. */
-  storageAutoResizeLimit?: string | undefined;
+  storageAutoResizeLimit?: bigint | undefined;
   /** Output only. Indicates If this connection profile root password is stored. */
   rootPasswordSet?: boolean | undefined;
   /** The database flags passed to the Cloud SQL instance at startup. An object containing a list of "key": value pairs. Example: { "name": "wrench", "mass": "1.3kg", "count": "3" }. */
@@ -277,9 +277,9 @@ export interface CloudSqlSettings {
   /** The resource labels for a Cloud SQL instance to use to annotate any related underlying resources such as Compute Engine VMs. An object containing a list of "key": "value" pairs. Example: `{ "name": "wrench", "mass": "18kg", "count": "3" }`. */
   userLabels?: StringMap | undefined;
   /** The storage capacity available to the database, in GB. The minimum (and default) size is 10GB. */
-  dataDiskSizeGb?: string | undefined;
+  dataDiskSizeGb?: bigint | undefined;
   /** Optional. Provisioned number of I/O operations per second for the data disk. This field is only used for hyperdisk-balanced disk types. */
-  dataDiskProvisionedIops?: string | undefined;
+  dataDiskProvisionedIops?: bigint | undefined;
   /** Input only. Initial root password. */
   rootPassword?: Redacted.Redacted<string> | undefined;
   /** The KMS key name used for the csql instance. */
@@ -297,7 +297,7 @@ export interface CloudSqlSettings {
   /** The Database Migration Service source connection profile ID, in the format: `projects/my_project_name/locations/us-central1/connectionProfiles/connection_profile_ID` */
   sourceId?: string | undefined;
   /** Optional. Provisioned throughput measured in MiB per second for the data disk. This field is only used for hyperdisk-balanced disk types. */
-  dataDiskProvisionedThroughput?: string | undefined;
+  dataDiskProvisionedThroughput?: bigint | undefined;
   /** The Google Cloud Platform zone where your Cloud SQL database instance is located. */
   zone?: string | undefined;
   /** The Cloud SQL default instance level collation. */
@@ -803,9 +803,9 @@ export interface SourceNumericFilter {
 /** Filter for text-based data types like varchar. */
 export interface SourceTextFilter {
   /** Optional. The filter will match columns with length smaller than or equal to this number. */
-  sourceMaxLengthFilter?: string | undefined;
+  sourceMaxLengthFilter?: bigint | undefined;
   /** Optional. The filter will match columns with length greater than or equal to this number. */
-  sourceMinLengthFilter?: string | undefined;
+  sourceMinLengthFilter?: bigint | undefined;
 }
 /** Options to configure rule type MultiColumnDatatypeChange. The rule is used to change the data type and associated properties of multiple columns at once. The rule filter field can refer to one or more entities. The rule scope can be one of:Column. This rule requires additional filters to be specified beyond the basic rule filter field, which is the source data type, but the rule supports additional filtering capabilities such as the minimum and maximum field length. All additional filters which are specified are required to be met in order for the rule to be applied (logical AND between the fields). */
 export interface MultiColumnDatatypeChange {
@@ -826,7 +826,7 @@ export interface MultiColumnDatatypeChange {
   /** Required. New data type. */
   newDataType?: string | undefined;
   /** Optional. Column length - e.g. varchar (50) - if not specified and relevant uses the source column length. */
-  overrideLength?: string | undefined;
+  overrideLength?: bigint | undefined;
 }
 /** Options to configure rule type EntityMove. The rule is used to move an entity to a new schema. The rule filter field can refer to one or more entities. The rule scope can be one of: Table, Column, Constraint, Index, View, Function, Stored Procedure, Materialized View, Sequence, UDT */
 export interface EntityMove {
@@ -882,7 +882,7 @@ export interface IntComparisonFilter {
   /** Required. Relation between source value and compare value */
   valueComparison?: IntComparisonFilterValueComparisonEnum | (string & {}) | undefined;
   /** Required. Integer compare value to be used */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** Apply a hash function on the value. */
 export interface ApplyHash {
@@ -975,7 +975,7 @@ export interface SingleColumnChange {
   /** Optional. Custom engine specific features. */
   customFeatures?: DocumentMap | undefined;
   /** Optional. Column length - e.g. 50 as in varchar (50) - when relevant. */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** Optional. Column precision - e.g. 8 as in double (8,2) - when relevant. */
   precision?: number | undefined;
   /** Optional. Is the column a UDT (User-defined Type). */
@@ -1009,7 +1009,7 @@ export interface MappingRule {
   /** Optional. Rule to specify how multiple columns should be converted to a different data type. */
   multiColumnDataTypeChange?: MultiColumnDatatypeChange | undefined;
   /** Required. The order in which the rule is applied. Lower order rules are applied before higher value rules so they may end up being overridden. */
-  ruleOrder?: string | undefined;
+  ruleOrder?: bigint | undefined;
   /** Optional. Rule to specify how multiple entities should be relocated into a different schema. */
   entityMove?: EntityMove | undefined;
   /** Optional. Rule to specify how multiple tables should be converted with an additional rowid column. */
@@ -1159,7 +1159,7 @@ export interface OracleSourceConfig {
   /** Use Binary Log Parser. */
   binaryLogParser?: BinaryLogParser | undefined;
   /** Optional. The schema change number (SCN) to start CDC data migration from. */
-  cdcStartPosition?: string | undefined;
+  cdcStartPosition?: bigint | undefined;
   /** Optional. Maximum number of connections Database Migration Service will open to the source for full dump phase. */
   maxConcurrentFullDumpConnections?: number | undefined;
 }
@@ -1595,13 +1595,13 @@ export interface SequenceEntity {
   /** Maximum number for the sequence represented as bytes to accommodate large. numbers */
   maxValue?: string | undefined;
   /** Indicates number of entries to cache / precreate. */
-  cache?: string | undefined;
+  cache?: bigint | undefined;
   /** Minimum number for the sequence represented as bytes to accommodate large. numbers */
   minValue?: string | undefined;
   /** Indicates whether the sequence value should cycle through. */
   cycle?: boolean | undefined;
   /** Increment value for the sequence. */
-  increment?: string | undefined;
+  increment?: bigint | undefined;
   /** Custom engine specific features. */
   customFeatures?: DocumentMap | undefined;
   /** Start number for the sequence represented as bytes to accommodate large. numbers */
@@ -1734,7 +1734,7 @@ export interface ColumnEntity {
   /** Is the column nullable. */
   nullable?: boolean | undefined;
   /** Column length - e.g. varchar (50). */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** Column scale - when relevant. */
   scale?: number | undefined;
   /** Column precision - when relevant. */
@@ -2611,7 +2611,7 @@ export type MigrationJobObjectPhaseEnum =
 /** Metadata for heterogeneous migration jobs objects. */
 export interface HeterogeneousMetadata {
   /** The number of unsupported events. */
-  unsupportedEventsCount?: string | undefined;
+  unsupportedEventsCount?: bigint | undefined;
 }
 /** A specific Migration Job Object (e.g. a specifc DB Table) */
 export interface MigrationJobObject {
@@ -4949,8 +4949,8 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sourceMaxLengthFilter: S.optional(S.String),
-          sourceMinLengthFilter: S.optional(S.String),
+          sourceMaxLengthFilter: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sourceMinLengthFilter: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SourceTextFilter" });
     case 5:
@@ -4964,7 +4964,7 @@ function __c1(j: number): any {
           sourceDataTypeFilter: S.optional(S.String),
           overridePrecision: S.optional(S.Number),
           newDataType: S.optional(S.String),
-          overrideLength: S.optional(S.String),
+          overrideLength: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MultiColumnDatatypeChange" });
     case 6:
@@ -5009,7 +5009,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           valueComparison: S.optional(S.String),
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IntComparisonFilter" });
     case 13:
@@ -5075,7 +5075,7 @@ function __c1(j: number): any {
           nullable: S.optional(S.Boolean),
           comment: S.optional(S.String),
           customFeatures: S.optional(__S(1312, __c41, 0)),
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
           precision: S.optional(S.Number),
           udt: S.optional(S.Boolean),
           scale: S.optional(S.Number),
@@ -5099,7 +5099,7 @@ function __c1(j: number): any {
           filter: S.optional(__S(33, __c1, 1)),
           singleEntityRename: S.optional(__S(34, __c1, 2)),
           multiColumnDataTypeChange: S.optional(__S(37, __c1, 5)),
-          ruleOrder: S.optional(S.String),
+          ruleOrder: S.optional(S.BigInt.pipe(T.BigIntString())),
           entityMove: S.optional(__S(38, __c1, 6)),
           convertRowidColumn: S.optional(__S(39, __c1, 7)),
           multiEntityRename: S.optional(__S(40, __c1, 8)),
@@ -5214,7 +5214,7 @@ function __c5(j: number): any {
           skipFullDump: S.optional(S.Boolean),
           logMiner: S.optional(__S(1760, __c55, 0)),
           binaryLogParser: S.optional(__S(163, __c5, 3)),
-          cdcStartPosition: S.optional(S.String),
+          cdcStartPosition: S.optional(S.BigInt.pipe(T.BigIntString())),
           maxConcurrentFullDumpConnections: S.optional(S.Number),
         }),
       ).annotate({ identifier: "OracleSourceConfig" });
@@ -5650,10 +5650,10 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           maxValue: S.optional(S.String),
-          cache: S.optional(S.String),
+          cache: S.optional(S.BigInt.pipe(T.BigIntString())),
           minValue: S.optional(S.String),
           cycle: S.optional(S.Boolean),
-          increment: S.optional(S.String),
+          increment: S.optional(S.BigInt.pipe(T.BigIntString())),
           customFeatures: S.optional(__S(1312, __c41, 0)),
           startValue: S.optional(S.String),
         }),
@@ -5720,7 +5720,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nullable: S.optional(S.Boolean),
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
           scale: S.optional(S.Number),
           precision: S.optional(S.Number),
           udt: S.optional(S.Boolean),
@@ -6386,7 +6386,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          unsupportedEventsCount: S.optional(S.String),
+          unsupportedEventsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HeterogeneousMetadata" });
     case 1:
@@ -7538,12 +7538,12 @@ function __c87(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          storageAutoResizeLimit: S.optional(S.String),
+          storageAutoResizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           rootPasswordSet: S.optional(S.Boolean),
           databaseFlags: S.optional(__S(2816, __c88, 0)),
           userLabels: S.optional(__S(2816, __c88, 0)),
-          dataDiskSizeGb: S.optional(S.String),
-          dataDiskProvisionedIops: S.optional(S.String),
+          dataDiskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dataDiskProvisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
           rootPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           cmekKeyName: S.optional(S.String),
           activationPolicy: S.optional(S.String),
@@ -7552,7 +7552,7 @@ function __c87(j: number): any {
           databaseVersion: S.optional(S.String),
           edition: S.optional(S.String),
           sourceId: S.optional(S.String),
-          dataDiskProvisionedThroughput: S.optional(S.String),
+          dataDiskProvisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           zone: S.optional(S.String),
           collation: S.optional(S.String),
           secondaryZone: S.optional(S.String),

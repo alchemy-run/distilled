@@ -247,7 +247,7 @@ export interface ModifyPushConfigSubscriptionsRequest extends ModifyPushConfigRe
 /** A key-value pair applied to a given object. */
 export interface Label {
   /** An integer value. */
-  numValue?: string | undefined;
+  numValue?: bigint | undefined;
   /** The key of a label is a syntactically valid URL (as per RFC 1738) with the "scheme" and initial slashes omitted and with the additional restrictions noted below. Each key should be globally unique. The "host" portion is called the "namespace" and is not necessarily resolvable to a network endpoint. Instead, the namespace indicates what system or entity defines the semantics of the label. Namespaces do not restrict the set of objects to which a label may be associated. Keys are defined by the following grammar: key = hostname "/" kpath kpath = ksegment *[ "/" ksegment ] ksegment = alphadigit | *[ alphadigit | "-" | "_" | "." ] where "hostname" and "alphadigit" are defined as in RFC 1738. Example key: spanner.google.com/universe */
   key?: string | undefined;
   /** A string value. */
@@ -263,7 +263,7 @@ export interface PubsubMessage {
   /** Optional list of labels for this message. Keys in this collection must be unique. */
   label?: LabelList | undefined;
   /** The time at which the message was published. The time is milliseconds since the UNIX epoch. */
-  publishTime?: string | undefined;
+  publishTime?: bigint | undefined;
 }
 export type PubsubMessageList = Array<PubsubMessage>;
 /** Request for the PublishBatch method. */
@@ -793,7 +793,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          numValue: S.optional(S.String),
+          numValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           key: S.optional(S.String),
           strValue: S.optional(S.String),
         }),
@@ -806,7 +806,7 @@ function __c6(j: number): any {
           messageId: S.optional(S.String),
           data: S.optional(S.String),
           label: S.optional(__S(25, __c6, 1)),
-          publishTime: S.optional(S.String),
+          publishTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PubsubMessage" });
   }

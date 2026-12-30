@@ -40,7 +40,8 @@
  *   • method-keyed default 4xx errors as error shapes
  *     (`smithy.api#error` + `smithy.api#httpError` + matcher trait):
  *     GET/HEAD → NotFound, Forbidden; mutations add BadRequest, Conflict.
- *   • int64/uint64/byte/date-time stay strings; enums become named enum
+ *   • int64/uint64 (JSON strings) become `Long`; byte/date-time stay
+ *     strings; enums become named enum
  *     shapes (open string unions downstream); anonymous nested objects,
  *     arrays and additionalProperties maps become synthesized named shapes
  *     (lists/maps shared per element type).
@@ -102,6 +103,7 @@ interface PropertySchema {
 }
 
 interface ParameterSchema {
+  format?: string;
   type?: string;
   description?: string;
   required?: boolean;
@@ -345,6 +347,11 @@ const PRELUDE_BY_TYPE: Record<string, string> = {
   boolean: "smithy.api#Boolean",
 };
 
+const preludeOf = (type: string, format: string | undefined): string | undefined =>
+  type === "string" && (format === "int64" || format === "uint64")
+    ? "smithy.api#Long"
+    : PRELUDE_BY_TYPE[type];
+
 /** Discovery primitive type → smithy simple shape type (for named schemas). */
 const SIMPLE_SHAPE_BY_TYPE: Record<string, string> = {
   string: "string",
@@ -484,7 +491,7 @@ const convertDoc = (doc: DiscoveryDoc, retryOf: RetryLookup): object => {
       case "integer":
       case "number":
       case "boolean":
-        return PRELUDE_BY_TYPE[prop.type]!;
+        return preludeOf(prop.type, prop.format)!;
       case "array":
         return listFor(
           prop.items ? propTarget(prop.items, `${baseName}Item`) : "smithy.api#Document",
@@ -616,7 +623,7 @@ const convertDoc = (doc: DiscoveryDoc, retryOf: RetryLookup): object => {
       const primitive =
         param.enum && (param.type === "string" || param.type === undefined)
           ? enumFor(`${opLocal}${capitalize(safeIdentifier(paramName))}`, param.enum)
-          : (PRELUDE_BY_TYPE[param.type ?? "string"] ?? "smithy.api#String");
+          : (preludeOf(param.type ?? "string", param.format) ?? "smithy.api#String");
       const target = param.repeated ? listFor(primitive) : primitive;
       const traits: Record<string, any> = {};
       if (param.description) {

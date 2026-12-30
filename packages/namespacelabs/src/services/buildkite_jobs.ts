@@ -153,7 +153,7 @@ export interface Job {
   /** Unique Buildkite build ID. */
   buildId: string;
   /** Build number within the pipeline. */
-  buildNumber: string;
+  buildNumber: bigint;
   /** Slug of the Buildkite pipeline. */
   pipelineSlug: string;
   /** Label of the Buildkite job. */
@@ -240,7 +240,7 @@ function __c0(j: number): any {
           jobId: S.String.pipe(S.withDecodingDefaultKey("")),
           repository: S.String.pipe(S.withDecodingDefaultKey("")),
           buildId: S.String.pipe(S.withDecodingDefaultKey("")),
-          buildNumber: S.String.pipe(S.withDecodingDefaultKey("0")),
+          buildNumber: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           pipelineSlug: S.String.pipe(S.withDecodingDefaultKey("")),
           jobName: S.String.pipe(S.withDecodingDefaultKey("")),
           jobState: S.String.pipe(S.withDecodingDefaultKey("")),

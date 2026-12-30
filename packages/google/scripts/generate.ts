@@ -23,6 +23,7 @@ import { flattenStructurePayloads } from "@distilled.cloud/dev/codegen/flatten-p
 import { formatGenerated } from "@distilled.cloud/dev/codegen/format";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { lowerFirst } from "@distilled.cloud/dev/codegen/naming";
+import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 import * as Effect from "effect/Effect";
 
 const ERROR_MATCHERS_TRAIT = "com.gcp.protocols#errorMatchers";
@@ -48,6 +49,8 @@ const SIMPLE_SHAPES: Record<string, readonly [string, string]> = {
 
 /** GCP's provider spec for the shared smithy→SDK compiler. */
 const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
+  prelude: PROTO_PRELUDE,
+  tsPrelude: TS_PROTO_PRELUDE,
   // Op shapes carry a trailing-underscore suffix when a schema owns their
   // name (see scripts/convert.ts allocOp); strip it so the exported const
   // matches the v0 function name (`Tokeninfo_` → `tokeninfo`).

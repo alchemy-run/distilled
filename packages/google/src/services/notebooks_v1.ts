@@ -222,7 +222,7 @@ export interface SchedulerAcceleratorConfig {
   /** Type of this accelerator. */
   type?: SchedulerAcceleratorConfigTypeEnum | (string & {}) | undefined;
   /** Count of cores of this accelerator. */
-  coreCount?: string | undefined;
+  coreCount?: bigint | undefined;
 }
 /** Parameters used in Vertex AI JobType executions. */
 export interface VertexAIParameters {
@@ -320,7 +320,7 @@ export type GuestOsFeatureList = Array<GuestOsFeature>;
 /** An instance-attached disk resource. */
 export interface Disk {
   /** A zero-based index to this disk, where 0 is reserved for the boot disk. If you have many disks attached to an instance, each disk would have a unique index number. */
-  index?: string | undefined;
+  index?: bigint | undefined;
   /** A list of publicly visible licenses. Reserved for Google's use. A License represents billing and aggregate usage data for public and marketplace images. */
   licenses?: StringList | undefined;
   /** Indicates a unique device name of your choice that is reflected into the `/dev/disk/by-id/google-*` tree of a Linux operating system running within the instance. This name can be used to reference the device for mounting, resizing, and so on, from within the instance. If not specified, the server chooses a default device name to apply to this disk, in the form persistent-disk-x, where x is a number assigned by Google Compute Engine.This field is only applicable for persistent disks. */
@@ -332,7 +332,7 @@ export interface Disk {
   /** Type of the resource. Always compute#attachedDisk for attached disks. */
   kind?: string | undefined;
   /** Indicates the size of the disk in base-2 GB. */
-  diskSizeGb?: string | undefined;
+  diskSizeGb?: bigint | undefined;
   /** Indicates a valid partial or full URL to an existing Persistent Disk resource. */
   source?: string | undefined;
   /** Indicates whether the disk will be auto-deleted when the instance is deleted (but not when the disk is detached from the instance). */
@@ -367,7 +367,7 @@ export interface AcceleratorConfig {
   /** Type of this accelerator. */
   type?: AcceleratorConfigTypeEnum | (string & {}) | undefined;
   /** Count of cores of this accelerator. */
-  coreCount?: string | undefined;
+  coreCount?: bigint | undefined;
 }
 export type InstanceNicTypeEnum = "UNSPECIFIED_NIC_TYPE" | "VIRTIO_NET" | "GVNIC";
 export type InstanceDiskEncryptionEnum = "DISK_ENCRYPTION_UNSPECIFIED" | "GMEK" | "CMEK";
@@ -525,13 +525,13 @@ export interface Instance {
   /** Output only. Checks how feasible a migration from UmN to WbI is. */
   instanceMigrationEligibility?: InstanceMigrationEligibility | undefined;
   /** Input only. The size of the data disk in GB attached to this instance, up to a maximum of 64000 GB (64 TB). You can choose the size of the data disk based on how big your notebooks and data are. If not specified, this defaults to 100. */
-  dataDiskSizeGb?: string | undefined;
+  dataDiskSizeGb?: bigint | undefined;
   /** Input only. The type of the boot disk attached to this instance, defaults to standard persistent disk (`PD_STANDARD`). */
   bootDiskType?: InstanceBootDiskTypeEnum | (string & {}) | undefined;
   /** Optional. The optional reservation affinity. Setting this field will apply the specified [Zonal Compute Reservation](https://cloud.google.com/compute/docs/instances/reserving-zonal-resources) to this notebook instance. */
   reservationAffinity?: ReservationAffinity | undefined;
   /** Input only. The size of the boot disk in GB attached to this instance, up to a maximum of 64000 GB (64 TB). The minimum recommended value is 100 GB. If not specified, this defaults to 100. */
-  bootDiskSizeGb?: string | undefined;
+  bootDiskSizeGb?: bigint | undefined;
   /** Optional. Shielded VM configuration. [Images using supported Shielded VM features](https://cloud.google.com/compute/docs/instances/modifying-shielded-vm). */
   shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
   /** Optional. Flag to enable ip forwarding or not, default false/off. https://cloud.google.com/vpc/docs/using-routes#canipforward */
@@ -1025,7 +1025,7 @@ export type SetInstanceAcceleratorRequestTypeEnum =
 /** Request for setting instance accelerator. */
 export interface SetInstanceAcceleratorRequest {
   /** Required. Count of cores of this accelerator. Note that not all combinations of `type` and `core_count` are valid. See [GPUs on Compute Engine](https://cloud.google.com/compute/docs/gpus/#gpus-list) to find a valid combination. TPUs are not supported. */
-  coreCount?: string | undefined;
+  coreCount?: bigint | undefined;
   /** Required. Type of this accelerator. */
   type?: SetInstanceAcceleratorRequestTypeEnum | (string & {}) | undefined;
 }
@@ -2863,7 +2863,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          coreCount: S.optional(S.String),
+          coreCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetInstanceAcceleratorRequest" });
@@ -3324,7 +3324,7 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          coreCount: S.optional(S.String),
+          coreCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SchedulerAcceleratorConfig" });
   }
@@ -3420,13 +3420,13 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          index: S.optional(S.String),
+          index: S.optional(S.BigInt.pipe(T.BigIntString())),
           licenses: S.optional(__S(848, __c53, 0)),
           deviceName: S.optional(S.String),
           boot: S.optional(S.Boolean),
           type: S.optional(S.String),
           kind: S.optional(S.String),
-          diskSizeGb: S.optional(S.String),
+          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           source: S.optional(S.String),
           autoDelete: S.optional(S.Boolean),
           guestOsFeatures: S.optional(__S(865, __c54, 1)),
@@ -3502,10 +3502,10 @@ function __c54(j: number): any {
           creator: S.optional(S.String),
           serviceAccount: S.optional(S.String),
           instanceMigrationEligibility: S.optional(__S(871, __c54, 7)),
-          dataDiskSizeGb: S.optional(S.String),
+          dataDiskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           bootDiskType: S.optional(S.String),
           reservationAffinity: S.optional(__S(872, __c54, 8)),
-          bootDiskSizeGb: S.optional(S.String),
+          bootDiskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           shieldedInstanceConfig: S.optional(__S(880, __c55, 0)),
           canIpForward: S.optional(S.Boolean),
           state: S.optional(S.String),

@@ -357,7 +357,7 @@ export interface Money {
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
 }
 /** Compensation range. */
 export interface CompensationRange {
@@ -442,12 +442,13 @@ export interface ApplicationInfo {
   /** Optional but at least one of uris, emails or instruction must be specified. Use this URI field to direct an applicant to a website, for example to link to an online application form. The maximum number of allowed characters for each entry is 2,000. */
   uris?: StringList | undefined;
 }
+export type LongList = Array<bigint>;
 /** Custom attribute values that are either filterable or non-filterable. */
 export interface CustomAttribute {
   /** Optional but exactly one of string_values or long_values must be specified. This field is used to perform a string match (`CASE_SENSITIVE_MATCH` or `CASE_INSENSITIVE_MATCH`) search. For filterable `string_value`s, a maximum total number of 200 values is allowed, with each `string_value` has a byte size of no more than 500B. For unfilterable `string_values`, the maximum total byte size of unfilterable `string_values` is 50KB. Empty string is not allowed. */
   stringValues?: StringList | undefined;
   /** Optional but exactly one of string_values or long_values must be specified. This field is used to perform number range search. (`EQ`, `GT`, `GE`, `LE`, `LT`) over filterable `long_value`. Currently at most 1 long_values is supported. */
-  longValues?: StringList | undefined;
+  longValues?: LongList | undefined;
   /** Optional. If the `filterable` flag is true, the custom field values may be used for custom attribute filters JobQuery.custom_attribute_filter. If false, these values may not be used for custom attribute filters. Default is false. */
   filterable?: boolean | undefined;
 }
@@ -1242,7 +1243,7 @@ export const createProjectsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(641, __c20, 1) as any as S.Schema<CreateProjectsJobsRequest>,
-  output: __S(684, __c21, 12) as any as S.Schema<Job>,
+  output: __S(685, __c21, 13) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1319,7 +1320,7 @@ export const getProjectsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<GetProjectsJobsRequest>,
-  output: __S(684, __c21, 12) as any as S.Schema<Job>,
+  output: __S(685, __c21, 13) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1395,7 +1396,7 @@ export const patchProjectsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(193, __c6, 1) as any as S.Schema<PatchProjectsJobsRequest>,
-  output: __S(684, __c21, 12) as any as S.Schema<Job>,
+  output: __S(685, __c21, 13) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1535,7 +1536,7 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsJobsRequest" });
     case 1:
-      return S.Array(__S(684, __c21, 12));
+      return S.Array(__S(685, __c21, 13));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1574,7 +1575,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          job: S.optional(__S(684, __c21, 12)),
+          job: S.optional(__S(685, __c21, 13)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateJobRequest" });
@@ -1833,7 +1834,7 @@ function __c8(j: number): any {
           jobSummary: S.optional(S.String),
           commuteInfo: S.optional(__S(286, __c8, 30)),
           jobTitleSnippet: S.optional(S.String),
-          job: S.optional(__S(684, __c21, 12)),
+          job: S.optional(__S(685, __c21, 13)),
         }),
       ).annotate({ identifier: "MatchingJob" });
   }
@@ -1853,7 +1854,7 @@ function __c9(j: number): any {
           matchingJobs: S.optional(__S(288, __c9, 0)),
           totalSize: S.optional(S.Number),
           estimatedTotalSize: S.optional(S.Number),
-          locationFilters: S.optional(__S(681, __c21, 9)),
+          locationFilters: S.optional(__S(682, __c21, 10)),
         }),
       ).annotate({ identifier: "SearchJobsResponse" });
   }
@@ -2108,7 +2109,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          job: S.optional(__S(684, __c21, 12)),
+          job: S.optional(__S(685, __c21, 13)),
         }),
       ).annotate({ identifier: "CreateJobRequest" });
     case 1:
@@ -2136,7 +2137,7 @@ function __c21(j: number): any {
         S.Struct({
           currencyCode: S.optional(S.String),
           nanos: S.optional(S.Number),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Money" });
     case 1:
@@ -2178,32 +2179,34 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "ApplicationInfo" });
     case 7:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           stringValues: S.optional(__S(480, __c15, 0)),
-          longValues: S.optional(__S(480, __c15, 0)),
+          longValues: S.optional(__S(679, __c21, 7)),
           filterable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CustomAttribute" });
-    case 8:
-      return S.Record(S.String, __S(679, __c21, 7));
     case 9:
-      return S.Array(__S(610, __c19, 2));
+      return S.Record(S.String, __S(680, __c21, 8));
     case 10:
+      return S.Array(__S(610, __c19, 2));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           jobCategories: S.optional(__S(677, __c21, 5)),
-          locations: S.optional(__S(681, __c21, 9)),
+          locations: S.optional(__S(682, __c21, 10)),
         }),
       ).annotate({ identifier: "JobDerivedInfo" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           htmlSanitization: S.optional(S.String),
           disableStreetAddressResolution: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ProcessingOptions" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           responsibilities: S.optional(S.String),
@@ -2225,12 +2228,12 @@ function __c21(j: number): any {
           name: S.optional(S.String),
           applicationInfo: S.optional(__S(678, __c21, 6)),
           postingPublishTime: S.optional(S.String),
-          customAttributes: S.optional(__S(680, __c21, 8)),
+          customAttributes: S.optional(__S(681, __c21, 9)),
           degreeTypes: S.optional(__S(677, __c21, 5)),
           companyDisplayName: S.optional(S.String),
           jobStartTime: S.optional(S.String),
-          derivedInfo: S.optional(__S(682, __c21, 10)),
-          processingOptions: S.optional(__S(683, __c21, 11)),
+          derivedInfo: S.optional(__S(683, __c21, 11)),
+          processingOptions: S.optional(__S(684, __c21, 12)),
           incentives: S.optional(S.String),
           postingExpireTime: S.optional(S.String),
           promotionValue: S.optional(S.Number),

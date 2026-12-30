@@ -892,18 +892,19 @@ export type DatabaseSummaryResultStatusEnum =
   | "SUCCEEDED"
   | "FAILED"
   | "SKIPPED";
+export type LongMap = { [key: string]: bigint | undefined };
 /** Aggregated summary of results for all tables in a database. */
 export interface TableSummary {
   /** Output only. Number of tables with a specific migration result status. The key is the status name (e.g. SUCCEEDED, FAILED, SKIPPED, etc.). This is only set if the migration is not a dry run. */
-  resultCounts?: StringMap | undefined;
+  resultCounts?: LongMap | undefined;
   /** Output only. Partition migration summary across all Hive tables in the database.The total number of partitions discovered at the source. */
-  partitionDiscoveredCount?: string | undefined;
+  partitionDiscoveredCount?: bigint | undefined;
   /** Output only. Number of tables with a specific migration plan action. The key is the action name (e.g. CREATE, UPDATE, SKIP, etc.). */
-  planCounts?: StringMap | undefined;
+  planCounts?: LongMap | undefined;
   /** Output only. The total number of partitions successfully migrated at the target. */
-  partitionSuccessCount?: string | undefined;
+  partitionSuccessCount?: bigint | undefined;
   /** Output only. The total number of partitions that failed to migrate at the target. */
-  partitionFailedCount?: string | undefined;
+  partitionFailedCount?: bigint | undefined;
 }
 /** Summary of results for a specific database in a catalog. */
 export interface DatabaseSummary {
@@ -1949,7 +1950,7 @@ export const getProjectsLocationsServicesMigrationExecutions: API.OperationMetho
     __c28,
     0,
   ) as any as S.Schema<GetProjectsLocationsServicesMigrationExecutionsRequest>,
-  output: __S(938, __c29, 10) as any as S.Schema<MigrationExecution>,
+  output: __S(939, __c29, 11) as any as S.Schema<MigrationExecution>,
   errors: [NotFound, Forbidden, ServiceDisabled],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3257,62 +3258,64 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "HiveConfig" });
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          resultCounts: S.optional(__S(1824, __c57, 0)),
-          partitionDiscoveredCount: S.optional(S.String),
-          planCounts: S.optional(__S(1824, __c57, 0)),
-          partitionSuccessCount: S.optional(S.String),
-          partitionFailedCount: S.optional(S.String),
+          resultCounts: S.optional(__S(929, __c29, 1)),
+          partitionDiscoveredCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          planCounts: S.optional(__S(929, __c29, 1)),
+          partitionSuccessCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          partitionFailedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TableSummary" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           planAction: S.optional(S.String),
           resultStatus: S.optional(S.String),
-          tableSummary: S.optional(__S(929, __c29, 1)),
+          tableSummary: S.optional(__S(930, __c29, 2)),
           database: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseSummary" });
-    case 3:
-      return S.Array(__S(930, __c29, 2));
     case 4:
+      return S.Array(__S(931, __c29, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           catalog: S.optional(S.String),
-          databaseSummaries: S.optional(__S(931, __c29, 3)),
+          databaseSummaries: S.optional(__S(932, __c29, 4)),
           catalogType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CatalogSummary" });
-    case 5:
-      return S.Array(__S(932, __c29, 4));
     case 6:
+      return S.Array(__S(933, __c29, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.String),
           dryRun: S.optional(S.Boolean),
-          catalogSummaries: S.optional(__S(933, __c29, 5)),
+          catalogSummaries: S.optional(__S(934, __c29, 6)),
           service: S.optional(S.String),
           endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "MigrationSummary" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           reportPath: S.optional(S.String),
           state: S.optional(S.String),
-          migrationSummary: S.optional(__S(934, __c29, 6)),
+          migrationSummary: S.optional(__S(935, __c29, 7)),
         }),
       ).annotate({ identifier: "BackfillStatus" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           namespaces: S.optional(__S(96, __c3, 0)),
           catalog: S.optional(S.String),
         }),
       ).annotate({ identifier: "IcebergConfig" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           dryRun: S.optional(S.Boolean),
@@ -3320,17 +3323,17 @@ function __c29(j: number): any {
           reportPath: S.optional(S.String),
           mode: S.optional(S.String),
           hiveConfig: S.optional(__S(928, __c29, 0)),
-          backfillStatus: S.optional(__S(935, __c29, 7)),
-          icebergConfig: S.optional(__S(936, __c29, 8)),
+          backfillStatus: S.optional(__S(936, __c29, 8)),
+          icebergConfig: S.optional(__S(937, __c29, 9)),
         }),
       ).annotate({ identifier: "BigLakeMetastoreMigrationConfig" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           endTime: S.optional(S.String),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          biglakeMetastoreMigrationConfig: S.optional(__S(937, __c29, 9)),
+          biglakeMetastoreMigrationConfig: S.optional(__S(938, __c29, 10)),
           createTime: S.optional(S.String),
           phase: S.optional(S.String),
           stateMessage: S.optional(S.String),
@@ -3543,7 +3546,7 @@ function __c36(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsServicesMigrationExecutionsRequest" });
     case 1:
-      return S.Array(__S(938, __c29, 10));
+      return S.Array(__S(939, __c29, 11));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3877,7 +3880,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           migrationExecutionId: S.optional(S.String),
-          migrationExecution: S.optional(__S(938, __c29, 10)),
+          migrationExecution: S.optional(__S(939, __c29, 11)),
           requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "StartMigrationRequest" });

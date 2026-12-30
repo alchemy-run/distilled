@@ -182,9 +182,9 @@ export interface Empty {}
 /** Describes an RSA key that may be used in a Certificate issued from a CaPool. */
 export interface RsaKeyType {
   /** Optional. The maximum allowed RSA modulus size (inclusive), in bits. If this is not set, or if set to zero, the service will not enforce an explicit upper bound on RSA modulus sizes. */
-  maxModulusSize?: string | undefined;
+  maxModulusSize?: bigint | undefined;
   /** Optional. The minimum allowed RSA modulus size (inclusive), in bits. If this is not set, or if set to zero, the service-level min RSA modulus size will continue to apply. */
-  minModulusSize?: string | undefined;
+  minModulusSize?: bigint | undefined;
 }
 export type EcKeyTypeSignatureAlgorithmEnum =
   | "EC_SIGNATURE_ALGORITHM_UNSPECIFIED"
@@ -974,7 +974,7 @@ export interface CertificateRevocationList {
   /** Output only. The PEM-encoded X.509 CRL. */
   pemCrl?: string | undefined;
   /** Output only. The CRL sequence number that appears in pem_crl. */
-  sequenceNumber?: string | undefined;
+  sequenceNumber?: bigint | undefined;
   /** Output only. The time at which this CertificateRevocationList was created. */
   createTime?: string | undefined;
   /** Output only. The location where 'pem_crl' can be accessed. */
@@ -2744,7 +2744,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pemCrl: S.optional(S.String),
-          sequenceNumber: S.optional(S.String),
+          sequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
           accessUrl: S.optional(S.String),
           name: S.optional(S.String),
@@ -3466,8 +3466,8 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxModulusSize: S.optional(S.String),
-          minModulusSize: S.optional(S.String),
+          maxModulusSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minModulusSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RsaKeyType" });
     case 1:

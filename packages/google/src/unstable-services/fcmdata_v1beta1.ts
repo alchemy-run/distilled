@@ -142,13 +142,13 @@ export interface GoogleFirebaseFcmDataV1beta1Data {
     | GoogleFirebaseFcmDataV1beta1ProxyNotificationInsightPercents
     | undefined;
   /** Count of messages accepted by FCM intended for Android devices. The targeted device must have opted in to the collection of usage and diagnostic information. */
-  countMessagesAccepted?: string | undefined;
+  countMessagesAccepted?: bigint | undefined;
   /** Mutually exclusive breakdown of message delivery outcomes. */
   messageOutcomePercents?: GoogleFirebaseFcmDataV1beta1MessageOutcomePercents | undefined;
   /** Additional general insights about message delivery. */
   messageInsightPercents?: GoogleFirebaseFcmDataV1beta1MessageInsightPercents | undefined;
   /** Count of notifications accepted by FCM intended for Android devices. The targeted device must have opted in to the collection of usage and diagnostic information. */
-  countNotificationsAccepted?: string | undefined;
+  countNotificationsAccepted?: bigint | undefined;
 }
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface GoogleTypeDate {
@@ -265,10 +265,10 @@ function __c0(j: number): any {
         S.Struct({
           deliveryPerformancePercents: S.optional(__S(1, __c0, 1)),
           proxyNotificationInsightPercents: S.optional(__S(2, __c0, 2)),
-          countMessagesAccepted: S.optional(S.String),
+          countMessagesAccepted: S.optional(S.BigInt.pipe(T.BigIntString())),
           messageOutcomePercents: S.optional(__S(3, __c0, 3)),
           messageInsightPercents: S.optional(__S(4, __c0, 4)),
-          countNotificationsAccepted: S.optional(S.String),
+          countNotificationsAccepted: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleFirebaseFcmDataV1beta1Data" });
     case 6:

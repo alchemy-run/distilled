@@ -159,7 +159,7 @@ export interface AllowedConsumer {
   /** The project ID or number of the consumer project. Must be in the format: `projects/{project}`. */
   project?: string | undefined;
   /** Required. The connection limit for the consumer. Value must be greater than 0. */
-  connectionLimit?: string | undefined;
+  connectionLimit?: bigint | undefined;
 }
 export type AllowedConsumerList = Array<AllowedConsumer>;
 /** A consumer project or network that is denied to connect to the server via PSC. */
@@ -1271,7 +1271,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project: S.optional(S.String),
-          connectionLimit: S.optional(S.String),
+          connectionLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AllowedConsumer" });
     case 3:

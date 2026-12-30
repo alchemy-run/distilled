@@ -551,7 +551,7 @@ export interface GooglePrivacyDlpV2CloudStorageOptions {
   /** List of file type groups to include in the scan. If empty, all files are scanned and available data format processors are applied. In addition, the binary content of the selected files is always scanned as well. Images are scanned only as binary if the specified region does not support image inspection and no file_types were specified. Image inspection is restricted to 'global', 'us', 'asia', and 'europe'. */
   fileTypes?: GooglePrivacyDlpV2CloudStorageOptionsFileTypesItemEnumList | undefined;
   /** Max number of bytes to scan from a file. If a scanned file's size is bigger than this value then the rest of the bytes are omitted. Only one of `bytes_limit_per_file` and `bytes_limit_per_file_percent` can be specified. This field can't be set if de-identification is requested. For certain file types, setting this field has no effect. For more information, see [Limits on bytes scanned per file](https://docs.cloud.google.com/sensitive-data-protection/docs/supported-file-types#max-byte-size-per-file). */
-  bytesLimitPerFile?: string | undefined;
+  bytesLimitPerFile?: bigint | undefined;
   /** Limits the number of files to scan to this percentage of the input FileSet. Number of files scanned is rounded down. Must be between 0 and 100, inclusively. Both 0 and 100 means no limit. Defaults to 0. */
   filesLimitPercent?: number | undefined;
   /** The set of one or more files to scan. */
@@ -598,7 +598,7 @@ export interface GooglePrivacyDlpV2BigQueryOptions {
   /** How to sample the data. */
   sampleMethod?: GooglePrivacyDlpV2BigQueryOptionsSampleMethodEnum | (string & {}) | undefined;
   /** Max number of rows to scan. If the table has more rows than this value, the rest of the rows are omitted. If not set, or if set to 0, all rows will be scanned. Only one of rows_limit and rows_limit_percent can be specified. Cannot be used in conjunction with TimespanConfig. */
-  rowsLimit?: string | undefined;
+  rowsLimit?: bigint | undefined;
   /** References to fields excluded from scanning. This allows you to skip inspection of entire columns which you know have no findings. When inspecting a table, we recommend that you inspect all columns. Otherwise, findings might be affected because hints from excluded columns will not be used. */
   excludedFields?: GooglePrivacyDlpV2FieldIdList | undefined;
   /** Table fields that may uniquely identify a row within the table. When `actions.saveFindings.outputConfig.table` is specified, the values of columns specified here are available in the output table under `location.content_locations.record_location.record_key.id_values`. Nested fields such as `person.birthdate.year` are allowed. */
@@ -774,7 +774,7 @@ export interface GooglePrivacyDlpV2RequestedOptions {
 /** Statistics regarding a specific InfoType. */
 export interface GooglePrivacyDlpV2InfoTypeStats {
   /** Number of findings for this infoType. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The type of finding this stat is for. */
   infoType?: GooglePrivacyDlpV2InfoType | undefined;
 }
@@ -782,22 +782,22 @@ export type GooglePrivacyDlpV2InfoTypeStatsList = Array<GooglePrivacyDlpV2InfoTy
 /** Statistics related to processing hybrid inspect requests. */
 export interface GooglePrivacyDlpV2HybridInspectStatistics {
   /** The number of hybrid inspection requests processed within this job. */
-  processedCount?: string | undefined;
+  processedCount?: bigint | undefined;
   /** The number of hybrid inspection requests aborted because the job ran out of quota or was ended before they could be processed. */
-  abortedCount?: string | undefined;
+  abortedCount?: bigint | undefined;
   /** The number of hybrid requests currently being processed. Only populated when called via method `getDlpJob`. A burst of traffic may cause hybrid inspect requests to be enqueued. Processing will take place as quickly as possible, but resource limitations may impact how long a request is enqueued for. */
-  pendingCount?: string | undefined;
+  pendingCount?: bigint | undefined;
 }
 /** All Result fields are updated while the job is processing. */
 export interface GooglePrivacyDlpV2Result {
   /** Statistics of how many instances of each info type were found during inspect job. */
   infoTypeStats?: GooglePrivacyDlpV2InfoTypeStatsList | undefined;
   /** Estimate of the number of bytes to process. */
-  totalEstimatedBytes?: string | undefined;
+  totalEstimatedBytes?: bigint | undefined;
   /** Number of rows scanned after sampling and time filtering (applicable for row based stores such as BigQuery). */
-  numRowsProcessed?: string | undefined;
+  numRowsProcessed?: bigint | undefined;
   /** Total size in bytes that were processed. */
-  processedBytes?: string | undefined;
+  processedBytes?: bigint | undefined;
   /** Statistics related to the processing of hybrid inspect. */
   hybridStats?: GooglePrivacyDlpV2HybridInspectStatistics | undefined;
 }
@@ -979,7 +979,7 @@ export interface GooglePrivacyDlpV2Value {
   /** date */
   dateValue?: GoogleTypeDate | undefined;
   /** integer */
-  integerValue?: string | undefined;
+  integerValue?: bigint | undefined;
   /** day of week */
   dayOfWeekValue?: GooglePrivacyDlpV2ValueDayOfWeekValueEnum | (string & {}) | undefined;
   /** time of day */
@@ -995,22 +995,22 @@ export interface GooglePrivacyDlpV2KAnonymityEquivalenceClass {
   /** Set of values defining the equivalence class. One value per quasi-identifier column in the original KAnonymity metric message. The order is always the same as the original request. */
   quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
   /** Size of the equivalence class, for example number of rows with the above set of values. */
-  equivalenceClassSize?: string | undefined;
+  equivalenceClassSize?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2KAnonymityEquivalenceClassList =
   Array<GooglePrivacyDlpV2KAnonymityEquivalenceClass>;
 /** Histogram of k-anonymity equivalence classes. */
 export interface GooglePrivacyDlpV2KAnonymityHistogramBucket {
   /** Total number of equivalence classes in this bucket. */
-  bucketSize?: string | undefined;
+  bucketSize?: bigint | undefined;
   /** Sample of equivalence classes in this bucket. The total number of classes returned per bucket is capped at 20. */
   bucketValues?: GooglePrivacyDlpV2KAnonymityEquivalenceClassList | undefined;
   /** Upper bound on the size of the equivalence classes in this bucket. */
-  equivalenceClassSizeUpperBound?: string | undefined;
+  equivalenceClassSizeUpperBound?: bigint | undefined;
   /** Lower bound on the size of the equivalence classes in this bucket. */
-  equivalenceClassSizeLowerBound?: string | undefined;
+  equivalenceClassSizeLowerBound?: bigint | undefined;
   /** Total number of distinct equivalence classes in this bucket. */
-  bucketValueCount?: string | undefined;
+  bucketValueCount?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2KAnonymityHistogramBucketList =
   Array<GooglePrivacyDlpV2KAnonymityHistogramBucket>;
@@ -1037,9 +1037,9 @@ export interface GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucket {
   /** Sample of quasi-identifier tuple values in this bucket. The total number of classes returned per bucket is capped at 20. */
   bucketValues?: GooglePrivacyDlpV2DeltaPresenceEstimationQuasiIdValuesList | undefined;
   /** Total number of distinct quasi-identifier tuple values in this bucket. */
-  bucketValueCount?: string | undefined;
+  bucketValueCount?: bigint | undefined;
   /** Number of records within these probability bounds. */
-  bucketSize?: string | undefined;
+  bucketSize?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucketList =
   Array<GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucket>;
@@ -1053,7 +1053,7 @@ export interface GooglePrivacyDlpV2DeltaPresenceEstimationResult {
 /** A value of a field, including its frequency. */
 export interface GooglePrivacyDlpV2ValueFrequency {
   /** How many times the value is contained in the field. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** A value contained in the field in question. */
   value?: GooglePrivacyDlpV2Value | undefined;
 }
@@ -1063,26 +1063,26 @@ export interface GooglePrivacyDlpV2LDiversityEquivalenceClass {
   /** Estimated frequencies of top sensitive values. */
   topSensitiveValues?: GooglePrivacyDlpV2ValueFrequencyList | undefined;
   /** Number of distinct sensitive values in this equivalence class. */
-  numDistinctSensitiveValues?: string | undefined;
+  numDistinctSensitiveValues?: bigint | undefined;
   /** Quasi-identifier values defining the k-anonymity equivalence class. The order is always the same as the original request. */
   quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
   /** Size of the k-anonymity equivalence class. */
-  equivalenceClassSize?: string | undefined;
+  equivalenceClassSize?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2LDiversityEquivalenceClassList =
   Array<GooglePrivacyDlpV2LDiversityEquivalenceClass>;
 /** Histogram of l-diversity equivalence class sensitive value frequencies. */
 export interface GooglePrivacyDlpV2LDiversityHistogramBucket {
   /** Lower bound on the sensitive value frequencies of the equivalence classes in this bucket. */
-  sensitiveValueFrequencyLowerBound?: string | undefined;
+  sensitiveValueFrequencyLowerBound?: bigint | undefined;
   /** Sample of equivalence classes in this bucket. The total number of classes returned per bucket is capped at 20. */
   bucketValues?: GooglePrivacyDlpV2LDiversityEquivalenceClassList | undefined;
   /** Total number of equivalence classes in this bucket. */
-  bucketSize?: string | undefined;
+  bucketSize?: bigint | undefined;
   /** Total number of distinct equivalence classes in this bucket. */
-  bucketValueCount?: string | undefined;
+  bucketValueCount?: bigint | undefined;
   /** Upper bound on the sensitive value frequencies of the equivalence classes in this bucket. */
-  sensitiveValueFrequencyUpperBound?: string | undefined;
+  sensitiveValueFrequencyUpperBound?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2LDiversityHistogramBucketList =
   Array<GooglePrivacyDlpV2LDiversityHistogramBucket>;
@@ -1096,13 +1096,13 @@ export interface GooglePrivacyDlpV2LDiversityResult {
 /** Histogram of value frequencies in the column. */
 export interface GooglePrivacyDlpV2CategoricalStatsHistogramBucket {
   /** Total number of values in this bucket. */
-  bucketSize?: string | undefined;
+  bucketSize?: bigint | undefined;
   /** Upper bound on the value frequency of the values in this bucket. */
-  valueFrequencyUpperBound?: string | undefined;
+  valueFrequencyUpperBound?: bigint | undefined;
   /** Total number of distinct values in this bucket. */
-  bucketValueCount?: string | undefined;
+  bucketValueCount?: bigint | undefined;
   /** Lower bound on the value frequency of the values in this bucket. */
-  valueFrequencyLowerBound?: string | undefined;
+  valueFrequencyLowerBound?: bigint | undefined;
   /** Sample of value frequencies in this bucket. The total number of values returned per bucket is capped at 20. */
   bucketValues?: GooglePrivacyDlpV2ValueFrequencyList | undefined;
 }
@@ -1134,22 +1134,22 @@ export interface GooglePrivacyDlpV2KMapEstimationQuasiIdValues {
   /** The quasi-identifier values. */
   quasiIdsValues?: GooglePrivacyDlpV2ValueList | undefined;
   /** The estimated anonymity for these quasi-identifier values. */
-  estimatedAnonymity?: string | undefined;
+  estimatedAnonymity?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2KMapEstimationQuasiIdValuesList =
   Array<GooglePrivacyDlpV2KMapEstimationQuasiIdValues>;
 /** A KMapEstimationHistogramBucket message with the following values: min_anonymity: 3 max_anonymity: 5 frequency: 42 means that there are 42 records whose quasi-identifier values correspond to 3, 4 or 5 people in the overlying population. An important particular case is when min_anonymity = max_anonymity = 1: the frequency field then corresponds to the number of uniquely identifiable records. */
 export interface GooglePrivacyDlpV2KMapEstimationHistogramBucket {
   /** Total number of distinct quasi-identifier tuple values in this bucket. */
-  bucketValueCount?: string | undefined;
+  bucketValueCount?: bigint | undefined;
   /** Always positive. */
-  minAnonymity?: string | undefined;
+  minAnonymity?: bigint | undefined;
   /** Number of records within these anonymity bounds. */
-  bucketSize?: string | undefined;
+  bucketSize?: bigint | undefined;
   /** Sample of quasi-identifier tuple values in this bucket. The total number of classes returned per bucket is capped at 20. */
   bucketValues?: GooglePrivacyDlpV2KMapEstimationQuasiIdValuesList | undefined;
   /** Always greater than or equal to min_anonymity. */
-  maxAnonymity?: string | undefined;
+  maxAnonymity?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2KMapEstimationHistogramBucketList =
   Array<GooglePrivacyDlpV2KMapEstimationHistogramBucket>;
@@ -1191,11 +1191,11 @@ export interface GooglePrivacyDlpV2AnalyzeDataSourceRiskDetails {
 /** Summary of what was modified during a transformation. */
 export interface GooglePrivacyDlpV2DeidentifyDataSourceStats {
   /** Number of errors encountered while trying to apply transformations. */
-  transformationErrorCount?: string | undefined;
+  transformationErrorCount?: bigint | undefined;
   /** Total size in bytes that were transformed in some way. */
-  transformedBytes?: string | undefined;
+  transformedBytes?: bigint | undefined;
   /** Number of successfully applied transformations. */
-  transformationCount?: string | undefined;
+  transformationCount?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2TimePartConfigPartToExtractEnum =
   | "TIME_PART_UNSPECIFIED"
@@ -1742,9 +1742,9 @@ export interface CreateOrganizationsLocationsDeidentifyTemplatesRequest extends 
 /** The location to begin a discovery scan. Denotes an organization ID or folder ID within an organization. */
 export interface GooglePrivacyDlpV2DiscoveryStartingLocation {
   /** The ID of the folder within an organization to be scanned. */
-  folderId?: string | undefined;
+  folderId?: bigint | undefined;
   /** The ID of an organization to scan. */
-  organizationId?: string | undefined;
+  organizationId?: bigint | undefined;
 }
 /** Project and scan location information. Only set when the parent is an org. */
 export interface GooglePrivacyDlpV2OrgConfig {
@@ -2794,7 +2794,7 @@ export interface CreateOrganizationsLocationsStoredInfoTypesRequest extends Goog
 /** Summary statistics of a custom dictionary. */
 export interface GooglePrivacyDlpV2LargeCustomDictionaryStats {
   /** Approximate number of distinct phrases in the dictionary. */
-  approxNumPhrases?: string | undefined;
+  approxNumPhrases?: bigint | undefined;
 }
 /** Statistics for a StoredInfoType. */
 export interface GooglePrivacyDlpV2StoredInfoTypeStats {
@@ -2910,7 +2910,7 @@ export interface GooglePrivacyDlpV2InfoTypes {
 /** A info type based condition. */
 export interface GooglePrivacyDlpV2InfoTypeCondition {
   /** Optional. The minimum total number of findings of all matching info types required for this condition to evaluate to true. Defaults to 1 if unset. */
-  minCount?: string | undefined;
+  minCount?: bigint | undefined;
   /** match any of these info types. */
   infoTypes?: GooglePrivacyDlpV2InfoTypes | undefined;
   /** match any info types. */
@@ -3181,7 +3181,7 @@ export interface GooglePrivacyDlpV2SummaryResult {
   /** Outcome of the transformation. */
   code?: GooglePrivacyDlpV2SummaryResultCodeEnum | undefined;
   /** Number of transformations counted by this result. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2SummaryResultList = Array<GooglePrivacyDlpV2SummaryResult>;
 /** Summary of a single transformation. Only one of 'transformation', 'field_transformation', or 'record_suppress' will be set. */
@@ -3191,7 +3191,7 @@ export interface GooglePrivacyDlpV2TransformationSummary {
   /** Set if the transformation was limited to a specific FieldId. */
   field?: GooglePrivacyDlpV2FieldId | undefined;
   /** Total size in bytes that were transformed in some way. */
-  transformedBytes?: string | undefined;
+  transformedBytes?: bigint | undefined;
   /** Collection of all transformations that took place or had an error. */
   results?: GooglePrivacyDlpV2SummaryResultList | undefined;
   /** The specific suppression option these stats apply to. */
@@ -3208,7 +3208,7 @@ export interface GooglePrivacyDlpV2TransformationOverview {
   /** Transformations applied to the dataset. */
   transformationSummaries?: GooglePrivacyDlpV2TransformationSummaryList | undefined;
   /** Total size in bytes that were transformed in some way. */
-  transformedBytes?: string | undefined;
+  transformedBytes?: bigint | undefined;
 }
 /** Results of de-identifying a ContentItem. */
 export interface GooglePrivacyDlpV2DeidentifyContentResponse {
@@ -3583,9 +3583,9 @@ export type GooglePrivacyDlpV2DomainList = Array<GooglePrivacyDlpV2Domain>;
 /** The data that will be profiled. */
 export interface GooglePrivacyDlpV2DataProfileLocation {
   /** The ID of the folder within an organization to scan. */
-  folderId?: string | undefined;
+  folderId?: bigint | undefined;
   /** The ID of an organization to scan. */
-  organizationId?: string | undefined;
+  organizationId?: bigint | undefined;
 }
 /** Configuration for setting up a job to scan resources for profile generation. Only one data profile configuration may exist per organization, folder, or project. The generated data profiles are retained according to the [data retention policy] (https://docs.cloud.google.com/sensitive-data-protection/docs/data-profiles#retention). */
 export interface GooglePrivacyDlpV2DataProfileJobConfig {
@@ -3758,11 +3758,11 @@ export interface GooglePrivacyDlpV2ProjectDataProfile {
   /** The data risk level of this project. */
   dataRiskLevel?: GooglePrivacyDlpV2DataRiskLevel | undefined;
   /** The number of file store data profiles generated for this project. */
-  fileStoreDataProfileCount?: string | undefined;
+  fileStoreDataProfileCount?: bigint | undefined;
   /** The sensitivity score of this project. */
   sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
   /** The number of table data profiles generated for this project. */
-  tableDataProfileCount?: string | undefined;
+  tableDataProfileCount?: bigint | undefined;
   /** Success or error status of the last attempt to profile the project. */
   profileStatus?: GooglePrivacyDlpV2ProfileStatus | undefined;
   /** Project ID or account that was profiled. */
@@ -3804,7 +3804,7 @@ export interface GooglePrivacyDlpV2TableDataProfile {
   /** The sensitivity score of this table. */
   sensitivityScore?: GooglePrivacyDlpV2SensitivityScore | undefined;
   /** The size of the table when the profile was generated. */
-  tableSizeBytes?: string | undefined;
+  tableSizeBytes?: bigint | undefined;
   /** Resources related to this profile. */
   relatedResources?: GooglePrivacyDlpV2RelatedResourceList | undefined;
   /** The name of the schema containing the table, if the resource profiled is contained within a schema, as, for example, with Cloud SQL. */
@@ -3814,7 +3814,7 @@ export interface GooglePrivacyDlpV2TableDataProfile {
   /** How broadly a resource has been shared. */
   resourceVisibility?: GooglePrivacyDlpV2TableDataProfileResourceVisibilityEnum | undefined;
   /** Number of rows in the table when the profile was generated. This will not be populated for BigLake tables. */
-  rowCount?: string | undefined;
+  rowCount?: bigint | undefined;
   /** The snapshot of the configurations used to generate the profile. */
   configSnapshot?: GooglePrivacyDlpV2DataProfileConfigSnapshot | undefined;
   /** The last time the profile was generated. */
@@ -3854,7 +3854,7 @@ export interface GooglePrivacyDlpV2TableDataProfile {
   /** For resources that have multiple storage locations, these are those regions. This will always include the processing location. */
   dataStorageLocations?: StringList | undefined;
   /** The number of columns profiled in the table. */
-  scannedColumnCount?: string | undefined;
+  scannedColumnCount?: bigint | undefined;
   /** The resource name of the project data profile for this table. */
   projectDataProfile?: string | undefined;
   /** The infoTypes predicted from this table's data. */
@@ -3864,7 +3864,7 @@ export interface GooglePrivacyDlpV2TableDataProfile {
   /** How the table is encrypted. */
   encryptionStatus?: GooglePrivacyDlpV2TableDataProfileEncryptionStatusEnum | undefined;
   /** The number of columns skipped in the table because of an error. */
-  failedColumnCount?: string | undefined;
+  failedColumnCount?: bigint | undefined;
 }
 export interface GetOrganizationsStoredInfoTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3996,9 +3996,9 @@ export interface GooglePrivacyDlpV2HybridFindingDetails {
   /** Labels to represent user provided metadata about the data being inspected. If configured by the job, some key values may be required. The labels associated with `Finding`'s produced by hybrid inspection. Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?`. Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. No more than 10 labels can be associated with a given finding. Examples: * `"environment" : "production"` * `"pipeline" : "etl"` */
   labels?: StringMap | undefined;
   /** Offset in bytes of the line, from the beginning of the file, where the finding is located. Populate if the item being scanned is only part of a bigger item, such as a shard of a file and you want to track the absolute position of the finding. */
-  fileOffset?: string | undefined;
+  fileOffset?: bigint | undefined;
   /** Offset of the row for tables. Populate if the row(s) being scanned are part of a bigger dataset and you want to keep track of their absolute position. */
-  rowOffset?: string | undefined;
+  rowOffset?: bigint | undefined;
   /** If the container is a table, additional information to make findings meaningful such as the columns that are primary keys. If not known ahead of time, can also be set within each inspect hybrid call and the two will be merged. Note that identifying_fields will only be stored to BigQuery, and only if the BigQuery action has been included. */
   tableOptions?: GooglePrivacyDlpV2TableOptions | undefined;
   /** Details about the container where the content being inspected is from. */
@@ -4083,9 +4083,9 @@ export interface GooglePrivacyDlpV2QuoteInfo {
 /** Generic half-open interval [start, end) */
 export interface GooglePrivacyDlpV2Range {
   /** Index of the last character of the range (exclusive). */
-  end?: string | undefined;
+  end?: bigint | undefined;
   /** Index of the first character of the range (inclusive). */
-  start?: string | undefined;
+  start?: bigint | undefined;
 }
 /** Location within a batch of content. */
 export interface GooglePrivacyDlpV2BatchContentLocation {
@@ -4104,7 +4104,7 @@ export interface GooglePrivacyDlpV2ConversationLocation {
 /** A (kind, ID/name) pair used to construct a key path. If either name or ID is set, the element is complete. If neither is set, the element is incomplete. */
 export interface GooglePrivacyDlpV2PathElement {
   /** The auto-allocated ID of the entity. Never equal to zero. Values less than zero are discouraged and may not be supported in the future. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The kind of the entity. A kind matching regex `__.*__` is reserved/read-only. A kind must not contain more than 1500 bytes when UTF-8 encoded. Cannot be `""`. */
   kind?: string | undefined;
   /** The name of the entity. A name matching regex `__.*__` is reserved/read-only. A name must not be more than 1500 bytes when UTF-8 encoded. Cannot be `""`. */
@@ -4128,7 +4128,7 @@ export interface GooglePrivacyDlpV2BigQueryKey {
   /** Complete BigQuery table reference. */
   tableReference?: GooglePrivacyDlpV2BigQueryTable | undefined;
   /** Row number inferred at the time the table was scanned. This value is nondeterministic, cannot be queried, and may be null for inspection jobs. To locate findings within a table, specify `inspect_job.storage_config.big_query_options.identifying_fields` in `CreateDlpJobRequest`. */
-  rowNumber?: string | undefined;
+  rowNumber?: bigint | undefined;
 }
 /** Message for a unique key indicating a record that contains a finding. */
 export interface GooglePrivacyDlpV2RecordKey {
@@ -4142,7 +4142,7 @@ export interface GooglePrivacyDlpV2RecordKey {
 /** Location of a finding within a table. */
 export interface GooglePrivacyDlpV2TableLocation {
   /** The zero-based index of the row where the finding is located. Only populated for resources that have a natural ordering, not BigQuery. In BigQuery, to identify the row a finding came from, populate BigQueryOptions.identifying_fields with your primary key column names and when you store the findings the value of those columns will be stored inside of Finding. */
-  rowIndex?: string | undefined;
+  rowIndex?: bigint | undefined;
 }
 /** Location of a finding within a row or record. */
 export interface GooglePrivacyDlpV2RecordLocation {
@@ -4156,7 +4156,7 @@ export interface GooglePrivacyDlpV2RecordLocation {
 /** Location of a finding within a document. */
 export interface GooglePrivacyDlpV2DocumentLocation {
   /** Offset of the line, from the beginning of the file, where the finding is located. */
-  fileOffset?: string | undefined;
+  fileOffset?: bigint | undefined;
 }
 export type GooglePrivacyDlpV2MetadataLocationTypeEnum =
   | "METADATATYPE_UNSPECIFIED"
@@ -9269,8 +9269,8 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          folderId: S.optional(S.String),
-          organizationId: S.optional(S.String),
+          folderId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          organizationId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DiscoveryStartingLocation" });
     case 1:
@@ -10660,7 +10660,7 @@ function __c79(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          approxNumPhrases: S.optional(S.String),
+          approxNumPhrases: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2LargeCustomDictionaryStats" });
     case 5:
@@ -10997,7 +10997,7 @@ function __c94(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          minCount: S.optional(S.String),
+          minCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           infoTypes: S.optional(__S(3012, __c94, 4)),
           anyInfoType: S.optional(__S(4064, __c127, 0)),
         }),
@@ -11227,7 +11227,7 @@ function __c104(j: number): any {
         S.Struct({
           details: S.optional(S.String),
           code: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2SummaryResult" });
     case 1:
@@ -11237,7 +11237,7 @@ function __c104(j: number): any {
         S.Struct({
           fieldTransformations: S.optional(__S(4314, __c134, 26)),
           field: S.optional(__S(4096, __c128, 0)),
-          transformedBytes: S.optional(S.String),
+          transformedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           results: S.optional(__S(3329, __c104, 1)),
           recordSuppress: S.optional(__S(4315, __c134, 27)),
           transformation: S.optional(__S(4304, __c134, 16)),
@@ -11250,7 +11250,7 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           transformationSummaries: S.optional(__S(3331, __c104, 3)),
-          transformedBytes: S.optional(S.String),
+          transformedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2TransformationOverview" });
   }
@@ -11587,7 +11587,7 @@ function __c121(j: number): any {
           sampleMethod: S.optional(S.String),
           bytesLimitPerFilePercent: S.optional(S.Number),
           fileTypes: S.optional(__S(4544, __c142, 0)),
-          bytesLimitPerFile: S.optional(S.String),
+          bytesLimitPerFile: S.optional(S.BigInt.pipe(T.BigIntString())),
           filesLimitPercent: S.optional(S.Number),
           fileSet: S.optional(__S(3873, __c121, 1)),
         }),
@@ -11608,7 +11608,7 @@ function __c121(j: number): any {
           rowsLimitPercent: S.optional(S.Number),
           includedFields: S.optional(__S(4128, __c129, 0)),
           sampleMethod: S.optional(S.String),
-          rowsLimit: S.optional(S.String),
+          rowsLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           excludedFields: S.optional(__S(4128, __c129, 0)),
           identifyingFields: S.optional(__S(4128, __c129, 0)),
         }),
@@ -11747,7 +11747,7 @@ function __c125(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           infoType: S.optional(__S(4480, __c140, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2InfoTypeStats" });
@@ -11756,18 +11756,18 @@ function __c125(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          processedCount: S.optional(S.String),
-          abortedCount: S.optional(S.String),
-          pendingCount: S.optional(S.String),
+          processedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          abortedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pendingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2HybridInspectStatistics" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           infoTypeStats: S.optional(__S(4002, __c125, 2)),
-          totalEstimatedBytes: S.optional(S.String),
-          numRowsProcessed: S.optional(S.String),
-          processedBytes: S.optional(S.String),
+          totalEstimatedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numRowsProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          processedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           hybridStats: S.optional(__S(4003, __c125, 3)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Result" });
@@ -11889,7 +11889,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           quasiIdsValues: S.optional(__S(3968, __c124, 0)),
-          equivalenceClassSize: S.optional(S.String),
+          equivalenceClassSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityEquivalenceClass" });
     case 25:
@@ -11897,11 +11897,11 @@ function __c125(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          bucketSize: S.optional(S.String),
+          bucketSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketValues: S.optional(__S(4025, __c125, 25)),
-          equivalenceClassSizeUpperBound: S.optional(S.String),
-          equivalenceClassSizeLowerBound: S.optional(S.String),
-          bucketValueCount: S.optional(S.String),
+          equivalenceClassSizeUpperBound: S.optional(S.BigInt.pipe(T.BigIntString())),
+          equivalenceClassSizeLowerBound: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bucketValueCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2KAnonymityHistogramBucket" });
     case 27:
@@ -11927,8 +11927,8 @@ function __c125(j: number): any {
           minProbability: S.optional(S.Number),
           maxProbability: S.optional(S.Number),
           bucketValues: S.optional(__S(4030, __c125, 30)),
-          bucketValueCount: S.optional(S.String),
-          bucketSize: S.optional(S.String),
+          bucketValueCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bucketSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DeltaPresenceEstimationHistogramBucket" });
   }
@@ -11946,7 +11946,7 @@ function __c126(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           value: S.optional(__S(4192, __c131, 0)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2ValueFrequency" });
@@ -11956,9 +11956,9 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           topSensitiveValues: S.optional(__S(4035, __c126, 3)),
-          numDistinctSensitiveValues: S.optional(S.String),
+          numDistinctSensitiveValues: S.optional(S.BigInt.pipe(T.BigIntString())),
           quasiIdsValues: S.optional(__S(3968, __c124, 0)),
-          equivalenceClassSize: S.optional(S.String),
+          equivalenceClassSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2LDiversityEquivalenceClass" });
     case 5:
@@ -11966,11 +11966,11 @@ function __c126(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          sensitiveValueFrequencyLowerBound: S.optional(S.String),
+          sensitiveValueFrequencyLowerBound: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketValues: S.optional(__S(4037, __c126, 5)),
-          bucketSize: S.optional(S.String),
-          bucketValueCount: S.optional(S.String),
-          sensitiveValueFrequencyUpperBound: S.optional(S.String),
+          bucketSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bucketValueCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sensitiveValueFrequencyUpperBound: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2LDiversityHistogramBucket" });
     case 7:
@@ -11984,10 +11984,10 @@ function __c126(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          bucketSize: S.optional(S.String),
-          valueFrequencyUpperBound: S.optional(S.String),
-          bucketValueCount: S.optional(S.String),
-          valueFrequencyLowerBound: S.optional(S.String),
+          bucketSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          valueFrequencyUpperBound: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bucketValueCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          valueFrequencyLowerBound: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketValues: S.optional(__S(4035, __c126, 3)),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2CategoricalStatsHistogramBucket" });
@@ -12017,7 +12017,7 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           quasiIdsValues: S.optional(__S(3968, __c124, 0)),
-          estimatedAnonymity: S.optional(S.String),
+          estimatedAnonymity: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationQuasiIdValues" });
     case 15:
@@ -12025,11 +12025,11 @@ function __c126(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          bucketValueCount: S.optional(S.String),
-          minAnonymity: S.optional(S.String),
-          bucketSize: S.optional(S.String),
+          bucketValueCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minAnonymity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bucketSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketValues: S.optional(__S(4047, __c126, 15)),
-          maxAnonymity: S.optional(S.String),
+          maxAnonymity: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2KMapEstimationHistogramBucket" });
     case 17:
@@ -12065,9 +12065,9 @@ function __c126(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          transformationErrorCount: S.optional(S.String),
-          transformedBytes: S.optional(S.String),
-          transformationCount: S.optional(S.String),
+          transformationErrorCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          transformedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          transformationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DeidentifyDataSourceStats" });
     case 22:
@@ -12165,7 +12165,7 @@ function __c131(j: number): any {
           stringValue: S.optional(S.String),
           booleanValue: S.optional(S.Boolean),
           dateValue: S.optional(__S(4160, __c130, 0)),
-          integerValue: S.optional(S.String),
+          integerValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           dayOfWeekValue: S.optional(S.String),
           timeValue: S.optional(__S(4161, __c130, 1)),
           timestampValue: S.optional(S.String),
@@ -13372,9 +13372,9 @@ function __c183(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataRiskLevel: S.optional(__S(4416, __c138, 0)),
-          fileStoreDataProfileCount: S.optional(S.String),
+          fileStoreDataProfileCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           sensitivityScore: S.optional(__S(4416, __c138, 0)),
-          tableDataProfileCount: S.optional(S.String),
+          tableDataProfileCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           profileStatus: S.optional(__S(5472, __c171, 0)),
           projectId: S.optional(S.String),
           profileLastGenerated: S.optional(S.String),
@@ -13437,12 +13437,12 @@ function __c187(j: number): any {
           databaseId: S.optional(S.String),
           name: S.optional(S.String),
           sensitivityScore: S.optional(__S(4416, __c138, 0)),
-          tableSizeBytes: S.optional(S.String),
+          tableSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           relatedResources: S.optional(__S(5697, __c178, 1)),
           schemaId: S.optional(S.String),
           datasetLocation: S.optional(S.String),
           resourceVisibility: S.optional(S.String),
-          rowCount: S.optional(S.String),
+          rowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           configSnapshot: S.optional(__S(5701, __c178, 5)),
           profileLastGenerated: S.optional(S.String),
           dataRiskLevel: S.optional(__S(4416, __c138, 0)),
@@ -13462,12 +13462,12 @@ function __c187(j: number): any {
           resourceLabels: S.optional(__S(3840, __c120, 0)),
           cluster: S.optional(S.String),
           dataStorageLocations: S.optional(__S(4384, __c137, 0)),
-          scannedColumnCount: S.optional(S.String),
+          scannedColumnCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           projectDataProfile: S.optional(S.String),
           predictedInfoTypes: S.optional(__S(5984, __c187, 0)),
           fullResource: S.optional(S.String),
           encryptionStatus: S.optional(S.String),
-          failedColumnCount: S.optional(S.String),
+          failedColumnCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2TableDataProfile" });
   }
@@ -13764,8 +13764,8 @@ function __c209(j: number): any {
       return S.suspend(() =>
         S.Struct({
           labels: S.optional(__S(3840, __c120, 0)),
-          fileOffset: S.optional(S.String),
-          rowOffset: S.optional(S.String),
+          fileOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rowOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
           tableOptions: S.optional(__S(3904, __c122, 0)),
           containerDetails: S.optional(__S(6720, __c210, 0)),
         }),
@@ -13918,8 +13918,8 @@ function __c216(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.String),
-          start: S.optional(S.String),
+          end: S.optional(S.BigInt.pipe(T.BigIntString())),
+          start: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2Range" });
     case 4:
@@ -13938,7 +13938,7 @@ function __c216(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           name: S.optional(S.String),
         }),
@@ -13962,7 +13962,7 @@ function __c216(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tableReference: S.optional(__S(3808, __c119, 0)),
-          rowNumber: S.optional(S.String),
+          rowNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2BigQueryKey" });
     case 11:
@@ -13976,7 +13976,7 @@ function __c216(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          rowIndex: S.optional(S.String),
+          rowIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2TableLocation" });
     case 13:
@@ -13990,7 +13990,7 @@ function __c216(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          fileOffset: S.optional(S.String),
+          fileOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePrivacyDlpV2DocumentLocation" });
     case 15:

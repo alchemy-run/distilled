@@ -245,7 +245,7 @@ export interface ListStreamsRequest {
   /** ID of the channel containing the streams to list. */
   channelId?: string | undefined;
   /** The maximum number of streams to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListStreamsResponse. */
   pageToken?: string | undefined;
   /** Specifies the ordering of results. Format is "<field> <order>" (e.g., "startTime desc"). Default: "id asc". Supported fields: ["id", "title", "startTime", "finishTime", "createdAt", "updatedAt"]. Both snake_case and camelCase field names are supported. */
@@ -708,7 +708,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channelId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

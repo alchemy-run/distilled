@@ -150,7 +150,7 @@ export interface GetRecordSetResponse {
   /** Record type. */
   type: string;
   /** Time to live in seconds. */
-  ttl: string;
+  ttl: bigint;
   /** Data of the record set. */
   data: StringList;
   /** Description of the record set. */
@@ -160,7 +160,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -190,7 +190,7 @@ export interface ListDnsZonesRequest {
   /** ID of the folder to list DNS zones in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListDnsZonesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListDnsZonesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters DNS zones listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [DnsZone.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-dns-zone`. */
@@ -230,7 +230,7 @@ export interface ListOperationsRequest {
   /** ID of the DNS zone to list operations for. To get a DNS zone ID, make a [DnsZoneService.List] request. */
   dnsZoneId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListDnsZoneOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListDnsZoneOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters DNS zones listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [DnsZone.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-dns-zone`. */
@@ -268,7 +268,7 @@ export interface ListRecordSetsRequest {
   /** ID of the DNS zone to list record sets in. To get a DNS zone ID, make a [DnsZoneService.List] request. */
   dnsZoneId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListDnsZoneRecordSetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListDnsZoneRecordSetsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters record sets listed in the response. The expression consists of one or more conditions united by `AND` operator: `<condition1> [AND <condition2> [<...> AND <conditionN>]]`. Each condition has the form `<field> <operator> <value>`, where: 1. `<field>` is the field name. Currently you can use filtering only on the [RecordSet.name] and [RecordSet.type] fields. 2. `<operator>` is a logical operator, one of `=`, `!=`, `IN`, `NOT IN`. 3. `<value>` represents a value. 3.1. In case of single value condition (`=` or `!=`), the value is a string in double (`"`) or single (`'`) quotes. C-style escape sequences are supported (`\"` turns to `"`, `\'` to `'`, `\\` to backslash). 3.2. In case of a list of values condition (`IN` or `NOT IN`), the value is `(<string1>, <string2>, .., <stringN>)`, where `<string>` is a string in double (`"`) or single (`'`) quotes. Examples of a filter: `name="my-record-set"`, `type IN ("MX","A") AND name="works.on.my.machine."`. */
@@ -281,7 +281,7 @@ export interface RecordSet {
   /** Record type. */
   type?: string | undefined;
   /** Time to live in seconds. */
-  ttl?: string | undefined;
+  ttl?: bigint | undefined;
   /** Data of the record set. */
   data?: StringList | undefined;
   /** Description of the record set. */
@@ -1075,7 +1075,7 @@ function __c12(j: number): any {
         S.Struct({
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           type: S.String.pipe(S.withDecodingDefaultKey("")),
-          ttl: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           data: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
           description: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
@@ -1088,7 +1088,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1139,7 +1139,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1168,7 +1168,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dnsZoneId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1197,7 +1197,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dnsZoneId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1225,7 +1225,7 @@ function __c19(j: number): any {
         S.Struct({
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          ttl: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          ttl: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           data: S.optional(__S(8, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
           description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),

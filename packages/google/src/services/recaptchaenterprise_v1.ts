@@ -644,7 +644,7 @@ export interface GoogleCloudRecaptchaenterpriseV1TransactionDataUser {
   /** Optional. Whether the phone number has been verified to be accessible by the user (OTP or similar). */
   phoneVerified?: boolean | undefined;
   /** Optional. The epoch milliseconds of the user's account creation. */
-  creationMs?: string | undefined;
+  creationMs?: bigint | undefined;
   /** Optional. Whether the email has been verified to be accessible by the user (OTP or similar). */
   emailVerified?: boolean | undefined;
 }
@@ -668,7 +668,7 @@ export interface GoogleCloudRecaptchaenterpriseV1TransactionDataItem {
   /** Optional. The value per item that the user is paying, in the transaction currency, after discounts. */
   value?: number | undefined;
   /** Optional. The quantity of this item that is being purchased. */
-  quantity?: string | undefined;
+  quantity?: bigint | undefined;
   /** Optional. The full name of the item. */
   name?: string | undefined;
 }
@@ -1068,10 +1068,11 @@ export interface GetMetricsProjectsKeysRequest {
   /** Required. The name of the requested metrics, in the format `projects/{project}/keys/{key}/metrics`. */
   name: string;
 }
+export type LongMap = { [key: string]: bigint | undefined };
 /** Score distribution. */
 export interface GoogleCloudRecaptchaenterpriseV1ScoreDistribution {
   /** Map key is score value multiplied by 100. The scores are discrete values between [0, 1]. The maximum number of buckets is on order of a few dozen, but typically much lower (ie. 10). */
-  scoreBuckets?: StringMap | undefined;
+  scoreBuckets?: LongMap | undefined;
 }
 export type GoogleCloudRecaptchaenterpriseV1ScoreDistributionMap = {
   [key: string]: GoogleCloudRecaptchaenterpriseV1ScoreDistribution | undefined;
@@ -1088,13 +1089,13 @@ export type GoogleCloudRecaptchaenterpriseV1ScoreMetricsList =
 /** Metrics related to challenges. */
 export interface GoogleCloudRecaptchaenterpriseV1ChallengeMetrics {
   /** Count of submitted challenge solutions that were incorrect or otherwise deemed suspicious such that a subsequent challenge was triggered. */
-  failedCount?: string | undefined;
+  failedCount?: bigint | undefined;
   /** Count of nocaptchas (successful verification without a challenge) plus submitted challenge solutions that were correct and resulted in verification. */
-  passedCount?: string | undefined;
+  passedCount?: bigint | undefined;
   /** Count of reCAPTCHA checkboxes or badges rendered. This is mostly equivalent to a count of pageloads for pages that include reCAPTCHA. */
-  pageloadCount?: string | undefined;
+  pageloadCount?: bigint | undefined;
   /** Count of nocaptchas (successful verification without a challenge) issued. */
-  nocaptchaCount?: string | undefined;
+  nocaptchaCount?: bigint | undefined;
 }
 export type GoogleCloudRecaptchaenterpriseV1ChallengeMetricsList =
   Array<GoogleCloudRecaptchaenterpriseV1ChallengeMetrics>;
@@ -1416,10 +1417,10 @@ export const addIpOverrideProjectsKeys: API.OperationMethod<
   AddIpOverrideProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<AddIpOverrideProjectsKeysRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<AddIpOverrideProjectsKeysRequest>,
   output: __S(
-    864,
-    __c27,
+    832,
+    __c26,
     0,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1AddIpOverrideResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1443,10 +1444,10 @@ export const annotateProjectsAssessments: API.OperationMethod<
   AnnotateProjectsAssessmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(899, __c28, 3) as any as S.Schema<AnnotateProjectsAssessmentsRequest>,
+  input: __S(867, __c27, 3) as any as S.Schema<AnnotateProjectsAssessmentsRequest>,
   output: __S(
-    864,
-    __c27,
+    832,
+    __c26,
     0,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1471,8 +1472,8 @@ export const createProjectsAssessments: API.OperationMethod<
   CreateProjectsAssessmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1000, __c31, 8) as any as S.Schema<CreateProjectsAssessmentsRequest>,
-  output: __S(999, __c31, 7) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Assessment>,
+  input: __S(968, __c30, 8) as any as S.Schema<CreateProjectsAssessmentsRequest>,
+  output: __S(967, __c30, 7) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Assessment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InvalidSiteKey],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1495,8 +1496,8 @@ export const createProjectsFirewallpolicies: API.OperationMethod<
   CreateProjectsFirewallpoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<CreateProjectsFirewallpoliciesRequest>,
-  output: __S(1060, __c33, 4) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>,
+  input: __S(1056, __c33, 0) as any as S.Schema<CreateProjectsFirewallpoliciesRequest>,
+  output: __S(1028, __c32, 4) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, FirewallPolicyApiUnavailable],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1514,7 +1515,7 @@ export const createProjectsKeys: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectsKeysRequest>,
-  output: __S(73, __c2, 9) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Key>,
+  output: __S(42, __c1, 10) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Key>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1537,8 +1538,8 @@ export const deleteProjectsFirewallpolicies: API.OperationMethod<
   DeleteProjectsFirewallpoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<DeleteProjectsFirewallpoliciesRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteProjectsFirewallpoliciesRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, FirewallPolicyApiUnavailable],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1555,8 +1556,8 @@ export const deleteProjectsKeys: API.OperationMethod<
   DeleteProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<DeleteProjectsKeysRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(96, __c3, 0) as any as S.Schema<DeleteProjectsKeysRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1573,10 +1574,10 @@ export const getLegacySecretKeyProjectsKeys: API.OperationMethod<
   GetLegacySecretKeyProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetLegacySecretKeyProjectsKeysRequest>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetLegacySecretKeyProjectsKeysRequest>,
   output: __S(
-    161,
-    __c5,
+    129,
+    __c4,
     1,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponse>,
   errors: [NotFound, Forbidden],
@@ -1595,8 +1596,8 @@ export const getMetricsProjectsKeys: API.OperationMethod<
   GetMetricsProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetMetricsProjectsKeysRequest>,
-  output: __S(199, __c6, 7) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Metrics>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetMetricsProjectsKeysRequest>,
+  output: __S(168, __c5, 8) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Metrics>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1613,8 +1614,8 @@ export const getPolicyProjectsKeys: API.OperationMethod<
   GetPolicyProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetPolicyProjectsKeysRequest>,
-  output: __S(265, __c8, 9) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Policy>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetPolicyProjectsKeysRequest>,
+  output: __S(233, __c7, 9) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1635,8 +1636,8 @@ export const getProjectsFirewallpolicies: API.OperationMethod<
   GetProjectsFirewallpoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetProjectsFirewallpoliciesRequest>,
-  output: __S(1060, __c33, 4) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetProjectsFirewallpoliciesRequest>,
+  output: __S(1028, __c32, 4) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>,
   errors: [NotFound, Forbidden, FirewallPolicyApiUnavailable],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1653,8 +1654,8 @@ export const getProjectsKeys: API.OperationMethod<
   GetProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetProjectsKeysRequest>,
-  output: __S(73, __c2, 9) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Key>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetProjectsKeysRequest>,
+  output: __S(42, __c1, 10) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Key>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1672,10 +1673,10 @@ export const listIpOverridesProjectsKeys: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ListIpOverridesProjectsKeysRequest>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListIpOverridesProjectsKeysRequest>,
   output: __S(
-    354,
-    __c11,
+    322,
+    __c10,
     2,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse>,
   errors: [NotFound, Forbidden],
@@ -1700,10 +1701,10 @@ export const listProjectsFirewallpolicies: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<ListProjectsFirewallpoliciesRequest>,
+  input: __S(352, __c11, 0) as any as S.Schema<ListProjectsFirewallpoliciesRequest>,
   output: __S(
-    386,
-    __c12,
+    354,
+    __c11,
     2,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse>,
   errors: [NotFound, Forbidden, FirewallPolicyApiUnavailable],
@@ -1724,8 +1725,8 @@ export const listProjectsKeys: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudRecaptchaenterpriseV1ListKeysResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<ListProjectsKeysRequest>,
-  output: __S(418, __c13, 2) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1ListKeysResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<ListProjectsKeysRequest>,
+  output: __S(386, __c12, 2) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1ListKeysResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1744,10 +1745,10 @@ export const listProjectsRelatedaccountgroups: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<ListProjectsRelatedaccountgroupsRequest>,
+  input: __S(416, __c13, 0) as any as S.Schema<ListProjectsRelatedaccountgroupsRequest>,
   output: __S(
-    451,
-    __c14,
+    419,
+    __c13,
     3,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponse>,
   errors: [NotFound, Forbidden],
@@ -1768,10 +1769,10 @@ export const listProjectsRelatedaccountgroupsMemberships: API.PaginatedOperation
   GcpOpContext,
   GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<ListProjectsRelatedaccountgroupsMembershipsRequest>,
+  input: __S(448, __c14, 0) as any as S.Schema<ListProjectsRelatedaccountgroupsMembershipsRequest>,
   output: __S(
-    481,
-    __c15,
+    449,
+    __c14,
     1,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponse>,
   errors: [NotFound, Forbidden],
@@ -1791,8 +1792,8 @@ export const migrateProjectsKeys: API.OperationMethod<
   MigrateProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(545, __c17, 1) as any as S.Schema<MigrateProjectsKeysRequest>,
-  output: __S(73, __c2, 9) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Key>,
+  input: __S(513, __c16, 1) as any as S.Schema<MigrateProjectsKeysRequest>,
+  output: __S(42, __c1, 10) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Key>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1815,8 +1816,8 @@ export const patchProjectsFirewallpolicies: API.OperationMethod<
   PatchProjectsFirewallpoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<PatchProjectsFirewallpoliciesRequest>,
-  output: __S(1060, __c33, 4) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>,
+  input: __S(544, __c17, 0) as any as S.Schema<PatchProjectsFirewallpoliciesRequest>,
+  output: __S(1028, __c32, 4) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, FirewallPolicyApiUnavailable],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1833,8 +1834,8 @@ export const patchProjectsKeys: API.OperationMethod<
   PatchProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<PatchProjectsKeysRequest>,
-  output: __S(73, __c2, 9) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Key>,
+  input: __S(576, __c18, 0) as any as S.Schema<PatchProjectsKeysRequest>,
+  output: __S(42, __c1, 10) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Key>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1856,10 +1857,10 @@ export const removeIpOverrideProjectsKeys: API.OperationMethod<
   RemoveIpOverrideProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<RemoveIpOverrideProjectsKeysRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<RemoveIpOverrideProjectsKeysRequest>,
   output: __S(
-    864,
-    __c27,
+    832,
+    __c26,
     0,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1RemoveIpOverrideResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1884,10 +1885,10 @@ export const reorderProjectsFirewallpolicies: API.OperationMethod<
   ReorderProjectsFirewallpoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(673, __c21, 1) as any as S.Schema<ReorderProjectsFirewallpoliciesRequest>,
+  input: __S(641, __c20, 1) as any as S.Schema<ReorderProjectsFirewallpoliciesRequest>,
   output: __S(
-    864,
-    __c27,
+    832,
+    __c26,
     0,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1ReorderFirewallPoliciesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, FirewallPolicyApiUnavailable],
@@ -1911,10 +1912,10 @@ export const searchProjectsRelatedaccountgroupmemberships: API.OperationMethod<
   SearchProjectsRelatedaccountgroupmembershipsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(705, __c22, 1) as any as S.Schema<SearchProjectsRelatedaccountgroupmembershipsRequest>,
+  input: __S(673, __c21, 1) as any as S.Schema<SearchProjectsRelatedaccountgroupmembershipsRequest>,
   output: __S(
-    706,
-    __c22,
+    674,
+    __c21,
     2,
   ) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1938,8 +1939,8 @@ export const updatePolicyProjectsKeys: API.OperationMethod<
   UpdatePolicyProjectsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<UpdatePolicyProjectsKeysRequest>,
-  output: __S(265, __c8, 9) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Policy>,
+  input: __S(704, __c22, 0) as any as S.Schema<UpdatePolicyProjectsKeysRequest>,
+  output: __S(233, __c7, 9) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1954,7 +1955,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(73, __c2, 9),
+          __S(42, __c1, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -1972,24 +1973,18 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           scoreThreshold: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1WebKeySettingsActionSettings" });
     case 1:
-      return S.Record(S.String, __S(64, __c2, 0));
+      return S.Record(S.String, __S(32, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          defaultSettings: S.optional(__S(64, __c2, 0)),
-          actionSettings: S.optional(__S(65, __c2, 1)),
+          defaultSettings: S.optional(__S(32, __c1, 0)),
+          actionSettings: S.optional(__S(33, __c1, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSettings" });
     case 3:
@@ -1998,12 +1993,14 @@ function __c2(j: number): any {
           allowAllDomains: S.optional(S.Boolean),
           allowAmpTraffic: S.optional(S.Boolean),
           challengeSecurityPreference: S.optional(S.String),
-          challengeSettings: S.optional(__S(66, __c2, 2)),
+          challengeSettings: S.optional(__S(34, __c1, 2)),
           integrationType: S.optional(S.String),
-          allowedDomains: S.optional(__S(1024, __c32, 0)),
+          allowedDomains: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1WebKeySettings" });
     case 4:
+      return S.Record(S.String, S.String);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -2011,55 +2008,55 @@ function __c2(j: number): any {
           teamId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AppleDeveloperId" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          allowedBundleIds: S.optional(__S(1024, __c32, 0)),
-          appleDeveloperId: S.optional(__S(68, __c2, 4)),
+          allowedBundleIds: S.optional(__S(992, __c31, 0)),
+          appleDeveloperId: S.optional(__S(37, __c1, 5)),
           allowAllBundleIds: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1IOSKeySettings" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           wafService: S.optional(S.String),
           wafFeature: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1WafSettings" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           testingScore: S.optional(S.Number),
           testingChallenge: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TestingOptions" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           supportNonGoogleAppStoreDistribution: S.optional(S.Boolean),
           allowAllPackageNames: S.optional(S.Boolean),
-          allowedPackageNames: S.optional(__S(1024, __c32, 0)),
+          allowedPackageNames: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AndroidKeySettings" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          expressSettings: S.optional(__S(864, __c27, 0)),
-          webSettings: S.optional(__S(67, __c2, 3)),
+          expressSettings: S.optional(__S(832, __c26, 0)),
+          webSettings: S.optional(__S(35, __c1, 3)),
           createTime: S.optional(S.String),
-          universalSettings: S.optional(__S(864, __c27, 0)),
+          universalSettings: S.optional(__S(832, __c26, 0)),
           displayName: S.optional(S.String),
-          labels: S.optional(__S(32, __c1, 0)),
-          iosSettings: S.optional(__S(69, __c2, 5)),
-          wafSettings: S.optional(__S(70, __c2, 6)),
+          labels: S.optional(__S(36, __c1, 4)),
+          iosSettings: S.optional(__S(38, __c1, 6)),
+          wafSettings: S.optional(__S(39, __c1, 7)),
           name: S.optional(S.String),
-          testingOptions: S.optional(__S(71, __c2, 7)),
-          androidSettings: S.optional(__S(72, __c2, 8)),
+          testingOptions: S.optional(__S(40, __c1, 8)),
+          androidSettings: S.optional(__S(41, __c1, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Key" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2076,7 +2073,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteProjectsFirewallpoliciesRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2093,7 +2090,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteProjectsKeysRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2115,7 +2112,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2131,45 +2128,47 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "GetMetricsProjectsKeysRequest" });
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          scoreBuckets: S.optional(__S(32, __c1, 0)),
+          scoreBuckets: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ScoreDistribution" });
-    case 2:
-      return S.Record(S.String, __S(193, __c6, 1));
     case 3:
+      return S.Record(S.String, __S(162, __c5, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          overallMetrics: S.optional(__S(193, __c6, 1)),
-          actionMetrics: S.optional(__S(194, __c6, 2)),
+          overallMetrics: S.optional(__S(162, __c5, 2)),
+          actionMetrics: S.optional(__S(163, __c5, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ScoreMetrics" });
-    case 4:
-      return S.Array(__S(195, __c6, 3));
     case 5:
+      return S.Array(__S(164, __c5, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          failedCount: S.optional(S.String),
-          passedCount: S.optional(S.String),
-          pageloadCount: S.optional(S.String),
-          nocaptchaCount: S.optional(S.String),
+          failedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          passedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pageloadCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nocaptchaCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ChallengeMetrics" });
-    case 6:
-      return S.Array(__S(197, __c6, 5));
     case 7:
+      return S.Array(__S(166, __c5, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
-          scoreMetrics: S.optional(__S(196, __c6, 4)),
-          challengeMetrics: S.optional(__S(198, __c6, 6)),
+          scoreMetrics: S.optional(__S(165, __c5, 5)),
+          challengeMetrics: S.optional(__S(167, __c5, 7)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Metrics" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2186,7 +2185,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetPolicyProjectsKeysRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2196,18 +2195,18 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ProtectedEndpoint" });
     case 1:
-      return S.Array(__S(256, __c8, 0));
+      return S.Array(__S(224, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          protectedEndpoints: S.optional(__S(257, __c8, 1)),
+          protectedEndpoints: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ProtectedEndpointGroup" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          protectedEndpointGroup: S.optional(__S(258, __c8, 2)),
-          allowedDomains: S.optional(__S(1024, __c32, 0)),
+          protectedEndpointGroup: S.optional(__S(226, __c7, 2)),
+          allowedDomains: S.optional(__S(992, __c31, 0)),
           allowAllDomains: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ClientSettings" });
@@ -2221,32 +2220,32 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           condition: S.optional(S.String),
-          challenge: S.optional(__S(260, __c8, 4)),
-          noChallenge: S.optional(__S(864, __c27, 0)),
+          challenge: S.optional(__S(228, __c7, 4)),
+          noChallenge: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ChallengeRule" });
     case 6:
-      return S.Array(__S(261, __c8, 5));
+      return S.Array(__S(229, __c7, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          challengeRules: S.optional(__S(262, __c8, 6)),
-          actions: S.optional(__S(1024, __c32, 0)),
+          challengeRules: S.optional(__S(230, __c7, 6)),
+          actions: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ChallengeRuleGroup" });
     case 8:
-      return S.Array(__S(263, __c8, 7));
+      return S.Array(__S(231, __c7, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          clientSettings: S.optional(__S(259, __c8, 3)),
-          challengeRuleGroups: S.optional(__S(264, __c8, 8)),
+          clientSettings: S.optional(__S(227, __c7, 3)),
+          challengeRuleGroups: S.optional(__S(232, __c7, 8)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Policy" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2263,7 +2262,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetProjectsFirewallpoliciesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2280,7 +2279,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetProjectsKeysRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2298,17 +2297,17 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListIpOverridesProjectsKeysRequest" });
     case 1:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          ipOverrides: S.optional(__S(353, __c11, 1)),
+          ipOverrides: S.optional(__S(321, __c10, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2326,17 +2325,17 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsFirewallpoliciesRequest" });
     case 1:
-      return S.Array(__S(1060, __c33, 4));
+      return S.Array(__S(1028, __c32, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          firewallPolicies: S.optional(__S(385, __c12, 1)),
+          firewallPolicies: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2354,17 +2353,17 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsKeysRequest" });
     case 1:
-      return S.Array(__S(73, __c2, 9));
+      return S.Array(__S(42, __c1, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: S.optional(__S(417, __c13, 1)),
+          keys: S.optional(__S(385, __c12, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ListKeysResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2388,19 +2387,19 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1RelatedAccountGroup" });
     case 2:
-      return S.Array(__S(449, __c14, 1));
+      return S.Array(__S(417, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          relatedAccountGroups: S.optional(__S(450, __c14, 2)),
+          relatedAccountGroups: S.optional(__S(418, __c13, 2)),
         }),
       ).annotate({
         identifier: "GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponse",
       });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2420,7 +2419,7 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          relatedAccountGroupMemberships: S.optional(__S(513, __c16, 1)),
+          relatedAccountGroupMemberships: S.optional(__S(481, __c15, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({
@@ -2428,7 +2427,7 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2439,10 +2438,10 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership" });
     case 1:
-      return S.Array(__S(512, __c16, 0));
+      return S.Array(__S(480, __c15, 0));
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2453,7 +2452,7 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(544, __c17, 0),
+          __S(512, __c16, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2468,12 +2467,12 @@ function __c17(j: number): any {
       ).annotate({ identifier: "MigrateProjectsKeysRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1060, __c33, 4),
+          __S(1028, __c32, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -2489,12 +2488,12 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PatchProjectsFirewallpoliciesRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(73, __c2, 9),
+          __S(42, __c1, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2510,12 +2509,12 @@ function __c19(j: number): any {
       ).annotate({ identifier: "PatchProjectsKeysRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(832, __c26, 0),
+          __S(800, __c25, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2530,18 +2529,18 @@ function __c20(j: number): any {
       ).annotate({ identifier: "RemoveIpOverrideProjectsKeysRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(1024, __c32, 0)),
+          names: S.optional(__S(992, __c31, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1ReorderFirewallPoliciesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(672, __c21, 0),
+          __S(640, __c20, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2556,7 +2555,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ReorderProjectsFirewallpoliciesRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2572,7 +2571,7 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(704, __c22, 0),
+          __S(672, __c21, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -2589,19 +2588,19 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          relatedAccountGroupMemberships: S.optional(__S(513, __c16, 1)),
+          relatedAccountGroupMemberships: S.optional(__S(481, __c15, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse",
       });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(265, __c8, 9),
+          __S(233, __c7, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2617,12 +2616,12 @@ function __c23(j: number): any {
       ).annotate({ identifier: "UpdatePolicyProjectsKeysRequest" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(832, __c26, 0),
+          __S(800, __c25, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2637,7 +2636,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "AddIpOverrideProjectsKeysRequest" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2648,17 +2647,17 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1IpOverrideData" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipOverrideData: S.optional(__S(800, __c25, 0)),
+          ipOverrideData: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AddIpOverrideRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -2666,7 +2665,7 @@ function __c27(j: number): any {
       });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2687,9 +2686,9 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          phoneAuthenticationEvent: S.optional(__S(896, __c28, 0)),
-          transactionEvent: S.optional(__S(897, __c28, 1)),
-          reasons: S.optional(__S(928, __c29, 0)),
+          phoneAuthenticationEvent: S.optional(__S(864, __c27, 0)),
+          transactionEvent: S.optional(__S(865, __c27, 1)),
+          reasons: S.optional(__S(896, __c28, 0)),
           annotation: S.optional(S.String),
           hashedAccountId: S.optional(S.String),
           accountId: S.optional(S.String),
@@ -2698,7 +2697,7 @@ function __c28(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(898, __c28, 2),
+          __S(866, __c27, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -2713,13 +2712,13 @@ function __c28(j: number): any {
       ).annotate({ identifier: "AnnotateProjectsAssessmentsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2731,14 +2730,14 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cardLabels: S.optional(__S(928, __c29, 0)),
+          cardLabels: S.optional(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignals" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          userSignals: S.optional(__S(960, __c30, 0)),
-          cardSignals: S.optional(__S(961, __c30, 1)),
+          userSignals: S.optional(__S(928, __c29, 0)),
+          cardSignals: S.optional(__S(929, __c29, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FraudSignals" });
     case 3:
@@ -2767,14 +2766,14 @@ function __c30(j: number): any {
         identifier: "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentRiskReason",
       });
     case 6:
-      return S.Array(__S(965, __c30, 5));
+      return S.Array(__S(933, __c29, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          cardTestingVerdict: S.optional(__S(963, __c30, 3)),
-          behavioralTrustVerdict: S.optional(__S(964, __c30, 4)),
-          riskReasons: S.optional(__S(966, __c30, 6)),
-          stolenInstrumentVerdict: S.optional(__S(963, __c30, 3)),
+          cardTestingVerdict: S.optional(__S(931, __c29, 3)),
+          behavioralTrustVerdict: S.optional(__S(932, __c29, 4)),
+          riskReasons: S.optional(__S(934, __c29, 6)),
+          stolenInstrumentVerdict: S.optional(__S(931, __c29, 3)),
           transactionRisk: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessment" });
@@ -2788,20 +2787,20 @@ function __c30(j: number): any {
     case 9:
       return S.Record(S.String, S.Unknown);
     case 10:
-      return S.Array(__S(969, __c30, 9));
+      return S.Array(__S(937, __c29, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          details: S.optional(__S(970, __c30, 10)),
+          details: S.optional(__S(938, __c29, 10)),
           code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          firewallPolicy: S.optional(__S(1060, __c33, 4)),
-          error: S.optional(__S(971, __c30, 11)),
+          firewallPolicy: S.optional(__S(1028, __c32, 4)),
+          error: S.optional(__S(939, __c29, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessment" });
     case 13:
@@ -2817,7 +2816,7 @@ function __c30(j: number): any {
           hostname: S.optional(S.String),
           androidPackageName: S.optional(S.String),
           invalidReason: S.optional(S.String),
-          clientProperties: S.optional(__S(973, __c30, 13)),
+          clientProperties: S.optional(__S(941, __c29, 13)),
           iosBundleId: S.optional(S.String),
           createTime: S.optional(S.String),
           clientSignalsFailed: S.optional(S.Boolean),
@@ -2829,8 +2828,8 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           risk: S.optional(S.Number),
-          riskReasons: S.optional(__S(966, __c30, 6)),
-          trustReasons: S.optional(__S(966, __c30, 6)),
+          riskReasons: S.optional(__S(934, __c29, 6)),
+          trustReasons: S.optional(__S(934, __c29, 6)),
         }),
       ).annotate({
         identifier:
@@ -2839,8 +2838,8 @@ function __c30(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(928, __c29, 0)),
-          accountTakeoverVerdict: S.optional(__S(975, __c30, 15)),
+          labels: S.optional(__S(896, __c28, 0)),
+          accountTakeoverVerdict: S.optional(__S(943, __c29, 15)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessment" });
     case 17:
@@ -2853,20 +2852,20 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfo" });
     case 18:
-      return S.Array(__S(977, __c30, 17));
+      return S.Array(__S(945, __c29, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           latestVerificationResult: S.optional(S.String),
           username: S.optional(S.String),
           languageCode: S.optional(S.String),
-          endpoints: S.optional(__S(978, __c30, 18)),
+          endpoints: S.optional(__S(946, __c29, 18)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1AccountVerificationInfo" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          challengeRuleEvaluation: S.optional(__S(864, __c27, 0)),
+          challengeRuleEvaluation: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1PolicyEvaluation" });
     case 21:
@@ -2878,11 +2877,11 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1UserId" });
     case 22:
-      return S.Array(__S(981, __c30, 21));
+      return S.Array(__S(949, __c29, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          userIds: S.optional(__S(982, __c30, 22)),
+          userIds: S.optional(__S(950, __c29, 22)),
           accountId: S.optional(S.String),
           createAccountTime: S.optional(S.String),
         }),
@@ -2890,7 +2889,7 @@ function __c30(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(__S(1024, __c32, 0)),
+          address: S.optional(__S(992, __c31, 0)),
           recipient: S.optional(S.String),
           locality: S.optional(S.String),
           regionCode: S.optional(S.String),
@@ -2905,12 +2904,12 @@ function __c30(j: number): any {
           accountId: S.optional(S.String),
           email: S.optional(S.String),
           phoneVerified: S.optional(S.Boolean),
-          creationMs: S.optional(S.String),
+          creationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           emailVerified: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataUser" });
     case 26:
-      return S.Array(__S(985, __c30, 25));
+      return S.Array(__S(953, __c29, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
@@ -2925,28 +2924,28 @@ function __c30(j: number): any {
         S.Struct({
           merchantAccountId: S.optional(S.String),
           value: S.optional(S.Number),
-          quantity: S.optional(S.String),
+          quantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionDataItem" });
     case 29:
-      return S.Array(__S(988, __c30, 28));
+      return S.Array(__S(956, __c29, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          shippingAddress: S.optional(__S(984, __c30, 24)),
-          billingAddress: S.optional(__S(984, __c30, 24)),
+          shippingAddress: S.optional(__S(952, __c29, 24)),
+          billingAddress: S.optional(__S(952, __c29, 24)),
           value: S.optional(S.Number),
           transactionId: S.optional(S.String),
-          merchants: S.optional(__S(986, __c30, 26)),
-          gatewayInfo: S.optional(__S(987, __c30, 27)),
+          merchants: S.optional(__S(954, __c29, 26)),
+          gatewayInfo: S.optional(__S(955, __c29, 27)),
           cardBin: S.optional(S.String),
           cardLastFour: S.optional(S.String),
           paymentMethod: S.optional(S.String),
-          items: S.optional(__S(989, __c30, 29)),
+          items: S.optional(__S(957, __c29, 29)),
           currencyCode: S.optional(S.String),
           shippingValue: S.optional(S.Number),
-          user: S.optional(__S(985, __c30, 25)),
+          user: S.optional(__S(953, __c29, 25)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1TransactionData" });
     case 31:
@@ -2956,29 +2955,29 @@ function __c30(j: number): any {
           wafTokenAssessment: S.optional(S.Boolean),
           firewallPolicyEvaluation: S.optional(S.Boolean),
           hashedAccountId: S.optional(S.String),
-          headers: S.optional(__S(1024, __c32, 0)),
+          headers: S.optional(__S(992, __c31, 0)),
           requestedUri: S.optional(S.String),
-          userInfo: S.optional(__S(983, __c30, 23)),
+          userInfo: S.optional(__S(951, __c29, 23)),
           userIpAddress: S.optional(S.String),
           expectedAction: S.optional(S.String),
           siteKey: S.optional(S.String),
           fraudPrevention: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           express: S.optional(S.Boolean),
-          transactionData: S.optional(__S(990, __c30, 30)),
+          transactionData: S.optional(__S(958, __c29, 30)),
           ja4: S.optional(S.String),
           ja3: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Event" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           reencryptedUserCredentialsHash: S.optional(S.String),
-          encryptedLeakMatchPrefixes: S.optional(__S(1024, __c32, 0)),
+          encryptedLeakMatchPrefixes: S.optional(__S(992, __c31, 0)),
           encryptedUserCredentialsHash: S.optional(S.String),
           lookupHashPrefix: S.optional(S.String),
         }),
@@ -2986,14 +2985,14 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          reasons: S.optional(__S(928, __c29, 0)),
+          reasons: S.optional(__S(896, __c28, 0)),
           risk: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdict" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          smsTollFraudVerdict: S.optional(__S(993, __c31, 1)),
+          smsTollFraudVerdict: S.optional(__S(961, __c30, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1PhoneFraudAssessment" });
     case 3:
@@ -3005,47 +3004,47 @@ function __c31(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          verificationInfo: S.optional(__S(995, __c31, 3)),
+          verificationInfo: S.optional(__S(963, __c30, 3)),
           name: S.optional(S.String),
           botType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Bot" });
     case 5:
-      return S.Array(__S(996, __c31, 4));
+      return S.Array(__S(964, __c30, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          verifiedBots: S.optional(__S(997, __c31, 5)),
+          verifiedBots: S.optional(__S(965, __c30, 5)),
           challenge: S.optional(S.String),
           score: S.optional(S.Number),
-          reasons: S.optional(__S(928, __c29, 0)),
+          reasons: S.optional(__S(896, __c28, 0)),
           lastChallengeType: S.optional(S.String),
-          extendedVerdictReasons: S.optional(__S(1024, __c32, 0)),
-          detectedBots: S.optional(__S(997, __c31, 5)),
+          extendedVerdictReasons: S.optional(__S(992, __c31, 0)),
+          detectedBots: S.optional(__S(965, __c30, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1RiskAnalysis" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          fraudSignals: S.optional(__S(962, __c30, 2)),
-          fraudPreventionAssessment: S.optional(__S(967, __c30, 7)),
-          assessmentEnvironment: S.optional(__S(968, __c30, 8)),
-          firewallPolicyAssessment: S.optional(__S(972, __c30, 12)),
-          tokenProperties: S.optional(__S(974, __c30, 14)),
-          accountDefenderAssessment: S.optional(__S(976, __c30, 16)),
-          accountVerification: S.optional(__S(979, __c30, 19)),
-          policyEvaluation: S.optional(__S(980, __c30, 20)),
-          event: S.optional(__S(991, __c30, 31)),
-          privatePasswordLeakVerification: S.optional(__S(992, __c31, 0)),
+          fraudSignals: S.optional(__S(930, __c29, 2)),
+          fraudPreventionAssessment: S.optional(__S(935, __c29, 7)),
+          assessmentEnvironment: S.optional(__S(936, __c29, 8)),
+          firewallPolicyAssessment: S.optional(__S(940, __c29, 12)),
+          tokenProperties: S.optional(__S(942, __c29, 14)),
+          accountDefenderAssessment: S.optional(__S(944, __c29, 16)),
+          accountVerification: S.optional(__S(947, __c29, 19)),
+          policyEvaluation: S.optional(__S(948, __c29, 20)),
+          event: S.optional(__S(959, __c29, 31)),
+          privatePasswordLeakVerification: S.optional(__S(960, __c30, 0)),
           name: S.optional(S.String),
-          phoneFraudAssessment: S.optional(__S(994, __c31, 2)),
-          riskAnalysis: S.optional(__S(998, __c31, 6)),
+          phoneFraudAssessment: S.optional(__S(962, __c30, 2)),
+          riskAnalysis: S.optional(__S(966, __c30, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1Assessment" });
     case 8:
       return S.suspend(() =>
         S.Extend(
-          __S(999, __c31, 7),
+          __S(967, __c30, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -3060,13 +3059,13 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateProjectsAssessmentsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3084,20 +3083,20 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          setHeader: S.optional(__S(1056, __c33, 0)),
-          includeRecaptchaScript: S.optional(__S(864, __c27, 0)),
-          block: S.optional(__S(864, __c27, 0)),
-          substitute: S.optional(__S(1057, __c33, 1)),
-          redirect: S.optional(__S(864, __c27, 0)),
-          allow: S.optional(__S(864, __c27, 0)),
+          setHeader: S.optional(__S(1024, __c32, 0)),
+          includeRecaptchaScript: S.optional(__S(832, __c26, 0)),
+          block: S.optional(__S(832, __c26, 0)),
+          substitute: S.optional(__S(1025, __c32, 1)),
+          redirect: S.optional(__S(832, __c26, 0)),
+          allow: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FirewallAction" });
     case 3:
-      return S.Array(__S(1058, __c33, 2));
+      return S.Array(__S(1026, __c32, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(1059, __c33, 3)),
+          actions: S.optional(__S(1027, __c32, 3)),
           path: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
@@ -3106,12 +3105,12 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GoogleCloudRecaptchaenterpriseV1FirewallPolicy" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1060, __c33, 4),
+          __S(1028, __c32, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),

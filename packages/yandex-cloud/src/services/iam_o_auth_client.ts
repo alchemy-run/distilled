@@ -140,7 +140,7 @@ export interface GetOAuthClientResponse {
 }
 export interface ListOAuthClientsRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListOAuthClientsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListOAuthClientsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** ID of the folder to list oauth clients for To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -414,7 +414,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           folderId: S.optional(S.String.pipe(T.Query())),
         }).pipe(

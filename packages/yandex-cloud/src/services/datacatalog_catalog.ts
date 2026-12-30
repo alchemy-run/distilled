@@ -156,7 +156,7 @@ export interface ListCatalogsRequest {
   /** ID of the folder to list catalogs in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent list requests. if omitted, default value will be used */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the `next_page_token` returned by a previous list request. */
   pageToken?: string | undefined;
   /** Filter by name. Use this in case if it's necessary to find catalogs by name if empty - filter will be omited */
@@ -393,7 +393,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           namePatternOrId: S.optional(S.String.pipe(T.Query())),
         }).pipe(

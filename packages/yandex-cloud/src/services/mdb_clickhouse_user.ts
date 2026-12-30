@@ -162,7 +162,7 @@ export type UserSettingsJoinAlgorithmList = Array<UserSettingsJoinAlgorithm>;
 /** ClickHouse user settings. Supported settings are a subset of settings described in [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/). */
 export interface UserSettings {
   /** Restricts permissions for non-DDL queries. To restrict permissions for DDL queries, use **allow_ddl** instead. * **0** - no restrictions. * **1** - only read data queries are allowed. * **2** - read data and change settings queries are allowed. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/permissions-for-queries#readonly). */
-  readonly?: string | undefined;
+  readonly?: bigint | undefined;
   /** Allows or denies DDL queries (e.g., **CREATE**, **ALTER**, **RENAME**, etc). Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/permissions-for-queries#allow_ddl). */
   allowDdl?: boolean | undefined;
   /** Enables or disables introspection functions for query profiling. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#allow_introspection_functions). */
@@ -174,35 +174,35 @@ export interface UserSettings {
   /** Enables asynchronous connection creation and query sending while executing remote query. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/reference/settings/session-settings/async#async_query_sending_for_remote). */
   asyncQuerySendingForRemote?: boolean | undefined;
   /** Connection timeout in milliseconds. Default value: **10000** (10 seconds). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#connect_timeout). */
-  connectTimeout?: string | undefined;
+  connectTimeout?: bigint | undefined;
   /** The timeout in milliseconds for connecting to a remote server for a Distributed table engine. Applies only if the cluster uses sharding and replication. If unsuccessful, several attempts are made to connect to various replicas. Default value: **1000** (1 second). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#connect_timeout_with_failover_ms). */
-  connectTimeoutWithFailover?: string | undefined;
+  connectTimeoutWithFailover?: bigint | undefined;
   /** The timeout in milliseconds for connecting to a remote server for a Distributed table engine, for secure connections. Applies only if the cluster uses sharding and replication. If unsuccessful, several attempts are made to connect to various replicas. Default value: **1000** (1 second). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#connect_timeout_with_failover_secure_ms). */
-  connectTimeoutWithFailoverSecure?: string | undefined;
+  connectTimeoutWithFailoverSecure?: bigint | undefined;
   /** The maximum number of connection attempts with each replica for the Distributed table engine. Default value: **3**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#connections_with_failover_max_tries). */
-  connectionsWithFailoverMaxTries?: string | undefined;
+  connectionsWithFailoverMaxTries?: bigint | undefined;
   /** Receive timeout in milliseconds. Default value: **300000** (5 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#receive_timeout). */
-  receiveTimeout?: string | undefined;
+  receiveTimeout?: bigint | undefined;
   /** Send timeout in milliseconds. Default value: **300000** (5 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#send_timeout). */
-  sendTimeout?: string | undefined;
+  sendTimeout?: bigint | undefined;
   /** Timeout to close idle TCP connections after specified time has elapsed, in milliseconds. Default value: **3600000** (1 hour). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#idle_connection_timeout). */
-  idleConnectionTimeout?: string | undefined;
+  idleConnectionTimeout?: bigint | undefined;
   /** Checks that the speed is not too low after the specified time has elapsed, in milliseconds. It is checked that execution speed is not less that specified in **min_execution_speed** parameter. Default value: **60000** (1 minute). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#timeout_before_checking_execution_speed). */
-  timeoutBeforeCheckingExecutionSpeed?: string | undefined;
+  timeoutBeforeCheckingExecutionSpeed?: bigint | undefined;
   /** Enables or disables the quorum writes. If the value is less than **2**, then the quorum writes is disabled, otherwise it is enabled. When used, write quorum guarantees that ClickHouse has written data to the quorum of **insert_quorum** replicas with no errors until the **insert_quorum_timeout** expires. All replicas in the quorum are in the consistent state, meaning that they contain linearized data from the previous **INSERT** queries. Employ write quorum, if you need the guarantees that the written data would not be lost in case of one or more replicas failure. You can use **select_sequential_consistency** setting to read the data written with write quorum. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_quorum). */
-  insertQuorum?: string | undefined;
+  insertQuorum?: bigint | undefined;
   /** Quorum write timeout in milliseconds. If the write quorum is enabled in the cluster, this timeout expires and some data is not written to the **insert_quorum** replicas, then ClickHouse will abort the execution of **INSERT** query and return an error. In this case, the client must send the query again to write the data block into the same or another replica. Default value: **600000** (10 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_quorum_timeout). */
-  insertQuorumTimeout?: string | undefined;
+  insertQuorumTimeout?: bigint | undefined;
   /** Enables or disables parallelism for quorum **INSERT** queries. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_quorum_parallel). */
   insertQuorumParallel?: boolean | undefined;
   /** Determines the behavior of **SELECT** queries from replicated tables. If enabled, ClickHouse will terminate a query with error message in case the replica does not have a chunk written with the quorum and will not read the parts that have not yet been written with the quorum. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#select_sequential_consistency). */
   selectSequentialConsistency?: boolean | undefined;
   /** Wait mode for asynchronous actions in **ALTER** queries on replicated tables. * **0** - do not wait for replicas. * **1** - only wait for own execution. * **2** - wait for all replicas. Default value: **1**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#alter_sync). */
-  replicationAlterPartitionsSync?: string | undefined;
+  replicationAlterPartitionsSync?: bigint | undefined;
   /** Wait mode for lightweight **DELETE** queries on replicated tables. * **0** - do not wait for replicas. * **1** - only wait for own execution. * **2** - wait for all replicas. Default value: **2**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#lightweight_deletes_sync). */
-  lightweightDeletesSync?: string | undefined;
+  lightweightDeletesSync?: bigint | undefined;
   /** Max replica delay in milliseconds. If a replica lags more than the set value, this replica is not used and becomes a stale one. Default value: **300000** (5 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_replica_delay_for_distributed_queries). */
-  maxReplicaDelayForDistributedQueries?: string | undefined;
+  maxReplicaDelayForDistributedQueries?: bigint | undefined;
   /** Enables or disables query forcing to a stale replica in case the actual data is unavailable. If enabled, ClickHouse will choose the most up-to-date replica and force the query to use the data in this replica. This setting can be used when doing **SELECT** query from a distributed table that points to replicated tables. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#fallback_to_stale_replicas_for_distributed_queries). */
   fallbackToStaleReplicasForDistributedQueries?: boolean | undefined;
   /** Determines the behavior of distributed subqueries. Default value: **DISTRIBUTED_PRODUCT_MODE_DENY**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_product_mode). */
@@ -210,7 +210,7 @@ export interface UserSettings {
   /** Enables of disables memory saving mode when doing distributed aggregation. When ClickHouse works with a distributed query, external aggregation is done on remote servers. Enable this setting to achieve a smaller memory footprint on the server that sourced such a distributed query. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_aggregation_memory_efficient). */
   distributedAggregationMemoryEfficient?: boolean | undefined;
   /** Timeout for DDL queries, in milliseconds. Default value: **180000** (3 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_ddl_task_timeout). */
-  distributedDdlTaskTimeout?: string | undefined;
+  distributedDdlTaskTimeout?: bigint | undefined;
   /** Determines the format of distributed DDL query result. Default value: **DISTRIBUTED_DDL_OUTPUT_MODE_THROW_ONLY_ACTIVE** for versions 26.3 and higher, **DISTRIBUTED_DDL_OUTPUT_MODE_THROW** for versions 26.2 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_ddl_output_mode). */
   distributedDdlOutputMode?: UserSettingsDistributedDdlOutputMode | undefined;
   /** Enables or disables silent skipping of unavailable shards. A shard is considered unavailable if all its replicas are also unavailable. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#skip_unavailable_shards). */
@@ -218,7 +218,7 @@ export interface UserSettings {
   /** Enables or disables hedged requests logic for remote queries. It allows to establish many connections with different replicas for query. New connection is enabled in case existent connection(s) with replica(s) were not established within **hedged_connection_timeout** or no data was received within **receive_data_timeout**. Query uses the first connection which send non empty progress packet, other connections are cancelled. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#use_hedged_requests). */
   useHedgedRequests?: boolean | undefined;
   /** Connection timeout for establishing connection with replica for Hedged requests. Default value: **50**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#hedged_connection_timeout_ms). */
-  hedgedConnectionTimeoutMs?: string | undefined;
+  hedgedConnectionTimeoutMs?: bigint | undefined;
   /** Algorithm of replicas selection that is used for distributed query processing. Default value: **LOAD_BALANCING_HOSTNAME_LONGEST_COMMON_PREFIX** for versions 26.6 and higher, **LOAD_BALANCING_RANDOM** for versions 26.5 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#load_balancing). */
   loadBalancing?: UserSettingsLoadBalancing | undefined;
   /** Enable or disable preferable using the localhost replica when processing distributed queries. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#prefer_localhost_replica). */
@@ -226,41 +226,41 @@ export interface UserSettings {
   /** Enable or disable expression compilation to native code. If you execute a lot of queries that contain identical expressions, then enable this setting. As a result, such queries may be executed faster due to use of compiled expressions. Use this setting in combination with **min_count_to_compile_expression** setting. Default value: **true** for versions 25.5 and higher, **false** for versions 25.4 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#compile_expressions). */
   compileExpressions?: boolean | undefined;
   /** How many identical expressions ClickHouse has to encounter before they are compiled. For the **0** value compilation is synchronous: a query waits for expression compilation process to complete prior to continuing execution. It is recommended to set this value only for testing purposes. For all other values, compilation is asynchronous: the compilation process executes in a separate thread. When a compiled expression is ready, it will be used by ClickHouse for eligible queries, including the ones that are currently running. Default value: **3**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_count_to_compile_expression). */
-  minCountToCompileExpression?: string | undefined;
+  minCountToCompileExpression?: bigint | undefined;
   /** Sets the recommended maximum number of rows to include in a single block when loading data from tables. Blocks the size of **max_block_size** are not always loaded from the table: if ClickHouse determines that less data needs to be retrieved, a smaller block is processed. The block size should not be too small to avoid noticeable costs when processing each block. It should also not be too large to ensure that queries with a **LIMIT** clause execute quickly after processing the first block. When setting **max_block_size**, the goal should be to avoid consuming too much memory when extracting a large number of columns in multiple threads and to preserve at least some cache locality. Default value: **65409**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_block_size). */
-  maxBlockSize?: string | undefined;
+  maxBlockSize?: bigint | undefined;
   /** Limits the minimum number of rows in a block to be inserted in a table by **INSERT** query. Blocks that are smaller than the specified value, will be squashed together into the bigger blocks. If set to **0**, block squashing is disabled. Default value: **1048449**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_insert_block_size_rows). */
-  minInsertBlockSizeRows?: string | undefined;
+  minInsertBlockSizeRows?: bigint | undefined;
   /** Limits the minimum number of bytes in a block to be inserted in a table by **INSERT** query. Blocks that are smaller than the specified value, will be squashed together into the bigger blocks. If set to **0**, block squashing is disabled. Default value: **268402944**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_insert_block_size_bytes). */
-  minInsertBlockSizeBytes?: string | undefined;
+  minInsertBlockSizeBytes?: bigint | undefined;
   /** The size of blocks (in a count of rows) to form for insertion into a table. This setting only applies in cases when the server forms the blocks. For example, for an **INSERT** via the HTTP interface, the server parses the data format and forms blocks of the specified size. But when using clickhouse-client, the client parses the data itself, and the **max_insert_block_size** setting on the server does not affect the size of the inserted blocks. The setting also does not have a purpose when using **INSERT SELECT**, since data is inserted using the same blocks that are formed after **SELECT**. Default value: **1048449**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_insert_block_size). */
-  maxInsertBlockSize?: string | undefined;
+  maxInsertBlockSize?: bigint | undefined;
   /** When inserting data, ClickHouse calculates the number of partitions in the inserted block. If the number of partitions is more than **max_partitions_per_insert_block**, ClickHouse throws an exception. Default value: **100**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#settings-max_partitions_per_insert_block). */
-  maxPartitionsPerInsertBlock?: string | undefined;
+  maxPartitionsPerInsertBlock?: bigint | undefined;
   /** Limits the minimum number of bytes to enable unbuffered direct reads from disk (Direct I/O). If set to **0**, Direct I/O is disabled. By default, ClickHouse does not read data directly from disk, but relies on the filesystem and its cache instead. Such reading strategy is effective when the data volume is small. If the amount of the data to read is huge, it is more effective to read directly from the disk, bypassing the filesystem cache. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_bytes_to_use_direct_io). */
-  minBytesToUseDirectIo?: string | undefined;
+  minBytesToUseDirectIo?: bigint | undefined;
   /** Determines whether to use the cache of uncompressed blocks, or not. Using this cache can significantly reduce latency and increase the throughput when a huge amount of small queries is to be processed. Enable this setting for the users who instantiates small queries frequently. This setting has effect only for tables of the MergeTree family. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#use_uncompressed_cache). */
   useUncompressedCache?: boolean | undefined;
   /** Limits the maximum size in rows of the request that can use the cache of uncompressed data. The cache is not used for requests larger than the specified value. Use this setting in combination with **use_uncompressed_cache** setting. Default value: **1048576**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#merge_tree_max_rows_to_use_cache). */
-  mergeTreeMaxRowsToUseCache?: string | undefined;
+  mergeTreeMaxRowsToUseCache?: bigint | undefined;
   /** Limits the maximum size in bytes of the request that can use the cache of uncompressed data. The cache is not used for requests larger than the specified value. Use this setting in combination with **use_uncompressed_cache** setting. Default value: **2013265920** (1920 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#merge_tree_max_bytes_to_use_cache). */
-  mergeTreeMaxBytesToUseCache?: string | undefined;
+  mergeTreeMaxBytesToUseCache?: bigint | undefined;
   /** Limits the minimum number of rows to be read from a file to enable concurrent read. If the number of rows to be read exceeds this value, then ClickHouse will try to use a few threads to read from a file concurrently. This setting has effect only for tables of the MergeTree family. Default value: **163840**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#merge_tree_min_rows_for_concurrent_read). */
-  mergeTreeMinRowsForConcurrentRead?: string | undefined;
+  mergeTreeMinRowsForConcurrentRead?: bigint | undefined;
   /** Limits the number of bytes to be read from a file to enable concurrent read. If the number of bytes to be read exceeds this value, then ClickHouse will try to use a few threads to read from a file concurrently. This setting has effect only for tables of the MergeTree family. Default value: **251658240** (240 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#merge_tree_min_bytes_for_concurrent_read). */
-  mergeTreeMinBytesForConcurrentRead?: string | undefined;
+  mergeTreeMinBytesForConcurrentRead?: bigint | undefined;
   /** Sets the threshold of RAM consumption (in bytes) after that the temporary data, collected during the **GROUP BY** operation, should be flushed to disk to limit the RAM consumption. If set to **0**, **GROUP BY** in the external memory is disabled. By default, aggregation is done by employing hash table that resides in RAM. A query can result in aggregation of huge data volumes that can lead to memory exhaustion and abortion of the query (see the **max_memory_usage** setting). For such queries, you can use this setting to force ClickHouse to do flushing and complete aggregation successfully. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_before_external_group_by). */
-  maxBytesBeforeExternalGroupBy?: string | undefined;
+  maxBytesBeforeExternalGroupBy?: bigint | undefined;
   /** The ratio of available memory that is allowed for GROUP BY. Once reached, external memory is used for aggregation. For example, if set to 0.6, GROUP BY will allow using 60% of the available memory (to server/user/merges) at the beginning of the execution, after that, it will start using external aggregation. Default value: **0** for versions 24.12 and lower, **0.5** for versions 25.1 and higher. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_ratio_before_external_group_by). */
   maxBytesRatioBeforeExternalGroupBy?: number | undefined;
   /** The ratio of available memory that is allowed for ORDER BY. Once reached, external sort is used. For example, if set to 0.6, ORDER BY will allow using 60% of available memory (to server/user/merges) at the beginning of the execution, after that, it will start using external sort. Note, that max_bytes_before_external_sort is still respected, spilling to disk will be done only if the sorting block is bigger then max_bytes_before_external_sort. Default value: **0** for versions 24.12 and lower, **0.5** for versions 25.1 and higher. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_ratio_before_external_sort). */
   maxBytesRatioBeforeExternalSort?: number | undefined;
   /** Sets the threshold of RAM consumption (in bytes) after that the temporary data, collected during the **ORDER BY** operation, should be flushed to disk to limit the RAM consumption. If set to **0**, **ORDER BY** in the external memory is disabled. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_before_external_sort). */
-  maxBytesBeforeExternalSort?: string | undefined;
+  maxBytesBeforeExternalSort?: bigint | undefined;
   /** Sets the threshold of the number of keys, after that the two-level aggregation should be used. **0** means threshold is not set. Default value: **100000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#group_by_two_level_threshold). */
-  groupByTwoLevelThreshold?: string | undefined;
+  groupByTwoLevelThreshold?: bigint | undefined;
   /** Sets the threshold of the number of bytes, after that the two-level aggregation should be used. **0** means threshold is not set. Default value: **50000000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#group_by_two_level_threshold_bytes). */
-  groupByTwoLevelThresholdBytes?: string | undefined;
+  groupByTwoLevelThresholdBytes?: bigint | undefined;
   /** Enables or disables the deduplication check for materialized views that receive data from replicated tables. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#deduplicate_blocks_in_dependent_materialized_views). */
   deduplicateBlocksInDependentMaterializedViews?: boolean | undefined;
   /** Method of reading data from local filesystem. The LOCAL_FILESYSTEM_READ_METHOD_IO_URING is experimental and does not work for Log, TinyLog, StripeLog, File, Set and Join, and other tables with append-able files in presence of concurrent reads and writes. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#local_filesystem_read_method). */
@@ -268,117 +268,117 @@ export interface UserSettings {
   /** Method of reading data from remote filesystem. Default value: **REMOTE_FILESYSTEM_READ_METHOD_THREADPOOL**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#remote_filesystem_read_method). */
   remoteFilesystemReadMethod?: UserSettingsRemoteFilesystemReadMethod | undefined;
   /** Sets the priority of a query. * **0** - priorities are not used. * **1** - the highest priority. * and so on. The higher the number, the lower a query's priority. If ClickHouse is working with the high-priority queries, and a low-priority query enters, then the low-priority query is paused until higher-priority queries are completed. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#priority). */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Limits the maximum number of threads to process the request. If set to **0**, the number of threads is calculated automatically based on the number of available CPU cores. The setting applies to threads that perform the same stages of the query processing pipeline in parallel. It does not take threads that read data from remote servers into account. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_threads). */
-  maxThreads?: string | undefined;
+  maxThreads?: bigint | undefined;
   /** The maximum number of threads to execute the **INSERT SELECT** query. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_insert_threads). */
-  maxInsertThreads?: string | undefined;
+  maxInsertThreads?: bigint | undefined;
   /** Limits the maximum memory usage (in bytes) for processing of a single user's query on a single server. **0** means unlimited. This limitation is enforced for any user's single query on a single server. If you use **max_bytes_before_external_group_by** or **max_bytes_before_external_sort** setting, then it is recommended to set their values twice as low as **max_memory_usage** setting value. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_memory_usage). */
-  maxMemoryUsage?: string | undefined;
+  maxMemoryUsage?: bigint | undefined;
   /** Limits the maximum memory usage (in bytes) for processing of user's queries on a single server. **0** means unlimited. This limitation is enforced for all queries that belong to one user and run simultaneously on a single server. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_memory_usage_for_user). */
-  maxMemoryUsageForUser?: string | undefined;
+  maxMemoryUsageForUser?: bigint | undefined;
   /** It represents the soft memory limit when the hard limit is reached on the global level. This value is used to compute the overcommit ratio for the query. **0** means skip the query. Default value: **1073741824** (1 GiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_overcommit_ratio_denominator). */
-  memoryOvercommitRatioDenominator?: string | undefined;
+  memoryOvercommitRatioDenominator?: bigint | undefined;
   /** It represents the soft memory limit when the hard limit is reached on the user level. This value is used to compute the overcommit ratio for the user. **0** means skip the query. Default value: **1073741824** (1 GiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_overcommit_ratio_denominator_for_user). */
-  memoryOvercommitRatioDenominatorForUser?: string | undefined;
+  memoryOvercommitRatioDenominatorForUser?: bigint | undefined;
   /** Maximum time thread will wait for memory to be freed in the case of memory overcommit. If the timeout is reached and memory is not freed, an exception is thrown. Default value: **5000000** (5 seconds). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_usage_overcommit_max_wait_microseconds). */
-  memoryUsageOvercommitMaxWaitMicroseconds?: string | undefined;
+  memoryUsageOvercommitMaxWaitMicroseconds?: bigint | undefined;
   /** The maximum speed of data exchange over the network in bytes per second for a query. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_network_bandwidth). */
-  maxNetworkBandwidth?: string | undefined;
+  maxNetworkBandwidth?: bigint | undefined;
   /** The maximum speed of data exchange over the network in bytes per second for all concurrently running user queries. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_network_bandwidth_for_user). */
-  maxNetworkBandwidthForUser?: string | undefined;
+  maxNetworkBandwidthForUser?: bigint | undefined;
   /** Limits the data volume (in bytes) that is received or transmitted over the network when executing a query. This setting applies to every individual query. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_network_bytes). */
-  maxNetworkBytes?: string | undefined;
+  maxNetworkBytes?: bigint | undefined;
   /** The maximum speed of data exchange over the network in bytes per second for read. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_remote_read_network_bandwidth). */
-  maxRemoteReadNetworkBandwidth?: string | undefined;
+  maxRemoteReadNetworkBandwidth?: bigint | undefined;
   /** The maximum speed of data exchange over the network in bytes per second for write. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_remote_write_network_bandwidth). */
-  maxRemoteWriteNetworkBandwidth?: string | undefined;
+  maxRemoteWriteNetworkBandwidth?: bigint | undefined;
   /** The maximum amount of data consumed by temporary files on disk in bytes for all concurrently running queries. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#settings_max_temporary_data_on_disk_size_for_query). */
-  maxTemporaryDataOnDiskSizeForQuery?: string | undefined;
+  maxTemporaryDataOnDiskSizeForQuery?: bigint | undefined;
   /** The maximum amount of data consumed by temporary files on disk in bytes for all concurrently running user queries. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#settings_max_temporary_data_on_disk_size_for_user). */
-  maxTemporaryDataOnDiskSizeForUser?: string | undefined;
+  maxTemporaryDataOnDiskSizeForUser?: bigint | undefined;
   /** The maximum number of simultaneously processed queries per user. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_concurrent_queries_for_user). */
-  maxConcurrentQueriesForUser?: string | undefined;
+  maxConcurrentQueriesForUser?: bigint | undefined;
   /** Disables query execution if the index cannot be used by date. This setting has effect only for tables of the MergeTree family. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#force_index_by_date). */
   forceIndexByDate?: boolean | undefined;
   /** Disables query execution if indexing by the primary key cannot be used. This setting has effect only for tables of the MergeTree family. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#force_primary_key). */
   forcePrimaryKey?: boolean | undefined;
   /** Limits the maximum number of rows that can be read from a table when running a query. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#max-rows-to-read). */
-  maxRowsToRead?: string | undefined;
+  maxRowsToRead?: bigint | undefined;
   /** Limits the maximum number of bytes (uncompressed data) that can be read from a table when running a query. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#max-bytes-to-read). */
-  maxBytesToRead?: string | undefined;
+  maxBytesToRead?: bigint | undefined;
   /** Determines the behavior on exceeding limits while reading the data. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#read_overflow_mode). */
   readOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of unique keys received from aggregation. **0** means unlimited. This setting lets you limit RAM consumption when aggregating. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_to_group_by). */
-  maxRowsToGroupBy?: string | undefined;
+  maxRowsToGroupBy?: bigint | undefined;
   /** Determines the behavior on exceeding limits while doing aggregation. Default value: **GROUP_BY_OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#group_by_overflow_mode). */
   groupByOverflowMode?: UserSettingsGroupByOverflowMode | undefined;
   /** Limits the maximum number of rows that can be read from a table for sorting. **0** means unlimited. This setting lets you to limit RAM consumption when sorting Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_to_sort). */
-  maxRowsToSort?: string | undefined;
+  maxRowsToSort?: bigint | undefined;
   /** Limits the maximum number of bytes (uncompressed data) that can be read from a table for sorting. **0** means unlimited. This setting lets you to limit RAM consumption when sorting Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_to_sort). */
-  maxBytesToSort?: string | undefined;
+  maxBytesToSort?: bigint | undefined;
   /** Determines the behavior on exceeding limits while sorting. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#sort_overflow_mode). */
   sortOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the number of rows in the result. **0** means unlimited. This limitation is also checked for subqueries and parts of distributed queries that run on remote servers. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_result_rows). */
-  maxResultRows?: string | undefined;
+  maxResultRows?: bigint | undefined;
   /** Limits the result size in bytes (uncompressed data). **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_result_bytes). */
-  maxResultBytes?: string | undefined;
+  maxResultBytes?: bigint | undefined;
   /** Determines the behavior on exceeding limits while forming result. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#result_overflow_mode). */
   resultOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of different rows in the state, which is used for performing **DISTINCT**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_in_distinct). */
-  maxRowsInDistinct?: string | undefined;
+  maxRowsInDistinct?: bigint | undefined;
   /** Limits the maximum number of bytes (uncompressed data) in the state, which is used for performing **DISTINCT**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_in_distinct). */
-  maxBytesInDistinct?: string | undefined;
+  maxBytesInDistinct?: bigint | undefined;
   /** Determines the behavior on exceeding limits while performing **DISTINCT**. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distinct_overflow_mode). */
   distinctOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of rows that can be passed to a remote server or saved in a temporary table when using **GLOBAL IN|JOIN**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_to_transfer). */
-  maxRowsToTransfer?: string | undefined;
+  maxRowsToTransfer?: bigint | undefined;
   /** Limits the maximum number of bytes (uncompressed data) that can be passed to a remote server or saved in a temporary table when using **GLOBAL IN|JOIN**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_to_transfer). */
-  maxBytesToTransfer?: string | undefined;
+  maxBytesToTransfer?: bigint | undefined;
   /** Determines the behavior on exceeding limits while transfering data. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#transfer_overflow_mode). */
   transferOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum query execution time in milliseconds. **0** means unlimited. The timeout is checked and the query can stop only in designated places during data processing. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_execution_time). */
-  maxExecutionTime?: string | undefined;
+  maxExecutionTime?: bigint | undefined;
   /** Determines the behavior on exceeding limits of execution time. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#timeout_overflow_mode). */
   timeoutOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits on the maximum number of rows in the set resulting from the execution of the **IN** section. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_in_set). */
-  maxRowsInSet?: string | undefined;
+  maxRowsInSet?: bigint | undefined;
   /** Limits on the maximum number of bytes (uncompressed data) in the set resulting from the execution of the **IN** section. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_in_set). */
-  maxBytesInSet?: string | undefined;
+  maxBytesInSet?: bigint | undefined;
   /** Determines the behavior on exceeding max_rows_in_set or max_bytes_in_set limit. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#set_overflow_mode). */
   setOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of rows in the hash table that is used when joining tables. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_in_join). */
-  maxRowsInJoin?: string | undefined;
+  maxRowsInJoin?: bigint | undefined;
   /** Limits the maximum number of bytes in the hash table that is used when joining tables. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_in_join). */
-  maxBytesInJoin?: string | undefined;
+  maxBytesInJoin?: bigint | undefined;
   /** Determines the behavior on exceeding max_rows_in_join or max_bytes_in_join limit. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_overflow_mode). */
   joinOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of columns that can be read from a table in a single query. **0** means unlimited. If the query requires to read more columns to complete, then it will be aborted. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_columns_to_read). */
-  maxColumnsToRead?: string | undefined;
+  maxColumnsToRead?: bigint | undefined;
   /** Limits the maximum number of temporary columns that must be kept in RAM simultaneously when running a query, including constant columns. **0** means unlimited. If the query generates more than the specified number of temporary columns in memory as a result of intermediate calculation, then it will be aborted. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_temporary_columns). */
-  maxTemporaryColumns?: string | undefined;
+  maxTemporaryColumns?: bigint | undefined;
   /** Limits the maximum number of temporary columns that must be kept in RAM simultaneously when running a query, not including constant columns. **0** means unlimited. If the query generates more than the specified number of temporary columns in memory as a result of intermediate calculation, then it will be aborted. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_temporary_non_const_columns). */
-  maxTemporaryNonConstColumns?: string | undefined;
+  maxTemporaryNonConstColumns?: bigint | undefined;
   /** Limits the size of the part of a query that can be transferred to RAM for parsing with the SQL parser, in bytes. Data in the **VALUES** clause of **INSERT** queries is processed by a separate stream parser (that consumes O(1) RAM) and not affected by this restriction. Default value: **262144** (256 KiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_query_size). */
-  maxQuerySize?: string | undefined;
+  maxQuerySize?: bigint | undefined;
   /** Limits the maximum depth of query syntax tree. Executing a big and complex query may result in building a syntax tree of enormous depth. By using this setting, you can prohibit execution of over-sized or non-optimized queries for huge tables. Default value: **1000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_ast_depth). */
-  maxAstDepth?: string | undefined;
+  maxAstDepth?: bigint | undefined;
   /** Limits the maximum size of query syntax tree in number of nodes. Executing a big and complex query may result in building a syntax tree of enormous size. By using this setting, you can prohibit execution of over-sized or non-optimized queries for huge tables. Default value: **50000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_ast_elements). */
-  maxAstElements?: string | undefined;
+  maxAstElements?: bigint | undefined;
   /** Limits the maximum size of query syntax tree in number of nodes after expansion of aliases and the asterisk values. Executing a big and complex query may result in building a syntax tree of enormous size. By using this setting, you can prohibit execution of over-sized or non-optimized queries for huge tables. Default value: **500000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_expanded_ast_elements). */
-  maxExpandedAstElements?: string | undefined;
+  maxExpandedAstElements?: bigint | undefined;
   /** Limits maximum recursion depth in the recursive descent parser. Allows controlling the stack size. If set to **0**, recursion depth is unlimited. Default value: **1000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_parser_depth). */
-  maxParserDepth?: string | undefined;
+  maxParserDepth?: bigint | undefined;
   /** Minimal execution speed in rows per second. Checked on every data block when timeout_before_checking_execution_speed expires. If the execution speed is lower, an exception is thrown. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_execution_speed). */
-  minExecutionSpeed?: string | undefined;
+  minExecutionSpeed?: bigint | undefined;
   /** Minimal execution speed in bytes per second. Checked on every data block when timeout_before_checking_execution_speed expires. If the execution speed is lower, an exception is thrown. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_execution_speed_bytes). */
-  minExecutionSpeedBytes?: string | undefined;
+  minExecutionSpeedBytes?: bigint | undefined;
   /** Allows using statistics to optimize queries. Preferred over **allow_statistics_optimize** because of consistency with **use_primary_key** and **use_skip_indexes**. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/reference/settings/session-settings/use-statistics#use_statistics). */
   useStatistics?: boolean | undefined;
   /** Use statistics to filter out parts during query execution. When enabled, pruning in SELECT queries will use column statistics (e.g. MinMax statistics) to eliminate parts that cannot contain matching data before reading any data. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/reference/settings/session-settings/use-statistics#use_statistics_for_part_pruning). */
   useStatisticsForPartPruning?: boolean | undefined;
   /** The interval of refreshing statistics cache in seconds. If it is set to zero, the refreshing will be disabled. Default value: **0** for versions 25.11 and higher, **300** (5 minutes) for versions 26.2 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/ru/reference/settings/merge-tree-settings/refresh#refresh_statistics_interval). */
-  refreshStatisticsInterval?: string | undefined;
+  refreshStatisticsInterval?: bigint | undefined;
   /** Enables or disables SQL parser if the fast stream parser cannot parse the data. Enable this setting, if the data that you want to insert into a table contains SQL expressions. For example, the stream parser is unable to parse a value that contains **now()** expression; therefore an **INSERT** query for this value will fail and no data will be inserted into a table. With enabled SQL parser, this expression is parsed correctly: the **now()** expression will be parsed as SQL function, interpreted, and the current date and time will be inserted into the table as a result. This setting has effect only if you use [Values](https://clickhouse.com/docs/en/interfaces/formats/#data-format-values) format when inserting data. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#input_format_values_interpret_expressions). */
   inputFormatValuesInterpretExpressions?: boolean | undefined;
   /** Enables or disables replacing omitted input values with default values of the respective columns when performing **INSERT** queries. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#input_format_defaults_for_omitted_fields). */
@@ -414,27 +414,27 @@ export interface UserSettings {
   /** Allows data types without explicit modifiers **NULL** or **NOT NULL** in column definition will be Nullable. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#data_type_default_nullable). */
   dataTypeDefaultNullable?: boolean | undefined;
   /** HTTP connection timeout, in milliseconds. Default value: **1000** (1 second). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_connection_timeout). */
-  httpConnectionTimeout?: string | undefined;
+  httpConnectionTimeout?: bigint | undefined;
   /** HTTP receive timeout, in milliseconds. Default value: **30000** (30 seconds). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_receive_timeout). */
-  httpReceiveTimeout?: string | undefined;
+  httpReceiveTimeout?: bigint | undefined;
   /** HTTP send timeout, in milliseconds. Default value: **30000** (30 seconds). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_send_timeout). */
-  httpSendTimeout?: string | undefined;
+  httpSendTimeout?: bigint | undefined;
   /** Enables or disables data compression in HTTP responses. By default, ClickHouse stores data compressed. When executing a query, its result is uncompressed. Use this setting to command ClickHouse to compress the result when sending it via HTTP. Enable this setting and add the **Accept-Encoding: <compression method>** HTTP header in a HTTP request to force compression of HTTP response from ClickHouse. ClickHouse support the following compression methods: **gzip**, **br** and **deflate**. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#enable_http_compression). */
   enableHttpCompression?: boolean | undefined;
   /** Enables or disables progress notifications using **X-ClickHouse-Progress** HTTP header. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#send_progress_in_http_headers). */
   sendProgressInHttpHeaders?: boolean | undefined;
   /** Minimum interval between progress notifications with **X-ClickHouse-Progress** HTTP header, in milliseconds. Default value: **100**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_headers_progress_interval_ms). */
-  httpHeadersProgressInterval?: string | undefined;
+  httpHeadersProgressInterval?: bigint | undefined;
   /** Adds CORS header in HTTP responses. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#add_http_cors_header). */
   addHttpCorsHeader?: boolean | undefined;
   /** Cancels HTTP read-only queries (e.g. **SELECT**) when a client closes the connection without waiting for the response. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#cancel_http_readonly_queries_on_client_close). */
   cancelHttpReadonlyQueriesOnClientClose?: boolean | undefined;
   /** Limits the maximum number of HTTP GET redirect hops. If set to **0**, no hops is allowed. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_http_get_redirects). */
-  maxHttpGetRedirects?: string | undefined;
+  maxHttpGetRedirects?: bigint | undefined;
   /** Maximum length of field name in HTTP header. Default value: **4096** (4 KiB) for versions 26.4 and higher, **131072** (128 KiB) for versions 26.3 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_max_field_name_size). */
-  httpMaxFieldNameSize?: string | undefined;
+  httpMaxFieldNameSize?: bigint | undefined;
   /** Maximum length of field value in HTTP header. Default value: **131072**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_max_field_value_size). */
-  httpMaxFieldValueSize?: string | undefined;
+  httpMaxFieldValueSize?: bigint | undefined;
   /** Quota accounting mode. Default value: **QUOTA_MODE_DEFAULT**. */
   quotaMode?: UserSettingsQuotaMode | undefined;
   /** If enabled, data from **INSERT** query is stored in queue and later flushed to table in background. Default value: **true** for versions 26.3 and higher, **false** for versions 26.2 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#async_insert). */
@@ -442,11 +442,11 @@ export interface UserSettings {
   /** Enables or disables waiting for processing of asynchronous insertion. If enabled, server returns OK only after the data is inserted. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#wait_for_async_insert). */
   waitForAsyncInsert?: boolean | undefined;
   /** Timeout for waiting for processing asynchronous inserts, in seconds. Default value: **120** (2 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#wait_for_async_insert_timeout). */
-  waitForAsyncInsertTimeout?: string | undefined;
+  waitForAsyncInsertTimeout?: bigint | undefined;
   /** The maximum size of the unparsed data in bytes collected per query before being inserted. Default value: **10485760** (10 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#async_insert_max_data_size). */
-  asyncInsertMaxDataSize?: string | undefined;
+  asyncInsertMaxDataSize?: bigint | undefined;
   /** Maximum time to wait before dumping collected data per query since the first data appeared. Default value: **200**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#async_insert_busy_timeout_max_ms). */
-  asyncInsertBusyTimeout?: string | undefined;
+  asyncInsertBusyTimeout?: bigint | undefined;
   /** Enables of disables adaptive busy timeout for asynchronous inserts. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#async_insert_use_adaptive_busy_timeout). */
   asyncInsertUseAdaptiveBusyTimeout?: boolean | undefined;
   /** Enables or disables query threads logging to the the system.query_thread_log table. This setting has effect only when **log_queries** setting is enabled. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#log_query_threads). */
@@ -464,15 +464,15 @@ export interface UserSettings {
   /** If turned on, results of **SELECT** queries are stored in the query cache. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#enable_writes_to_query_cache). */
   enableWritesToQueryCache?: boolean | undefined;
   /** Minimum number of times a **SELECT** query must run before its result is stored in the query cache. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_min_query_runs). */
-  queryCacheMinQueryRuns?: string | undefined;
+  queryCacheMinQueryRuns?: bigint | undefined;
   /** Minimum duration in milliseconds a query needs to run for its result to be stored in the query cache. (-- api-linter: yc::1701::duration-required=disabled --) Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_min_query_duration). */
-  queryCacheMinQueryDuration?: string | undefined;
+  queryCacheMinQueryDuration?: bigint | undefined;
   /** After this time in seconds entries in the query cache become stale. Default value: **60** (1 minute). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_ttl). */
-  queryCacheTtl?: string | undefined;
+  queryCacheTtl?: bigint | undefined;
   /** The maximum number of query results the current user may store in the query cache. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_max_entries). */
-  queryCacheMaxEntries?: string | undefined;
+  queryCacheMaxEntries?: bigint | undefined;
   /** The maximum amount of memory (in bytes) the current user may allocate in the query cache. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_max_size_in_bytes). */
-  queryCacheMaxSizeInBytes?: string | undefined;
+  queryCacheMaxSizeInBytes?: bigint | undefined;
   /** A string which acts as a label for query cache entries. The same queries with different tags are considered different by the query cache. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_tag). */
   queryCacheTag?: string | undefined;
   /** If turned on, the result of **SELECT** queries cached in the query cache can be read by other users. It is not recommended to enable this setting due to security reasons. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_share_between_users). */
@@ -502,15 +502,15 @@ export interface UserSettings {
   /** Sets the data format of nested columns. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#flatten_nested). */
   flattenNested?: boolean | undefined;
   /** Sets the step of memory profiler. Whenever query memory usage becomes larger than every next step in number of bytes the memory profiler will collect the allocating stacktrace and will write it into trace_log. If set to **0**, memory profiler is disabled. Default value: **4194304**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_profiler_step). */
-  memoryProfilerStep?: string | undefined;
+  memoryProfilerStep?: bigint | undefined;
   /** Collect random allocations and deallocations and write them into system.trace_log with MemorySample trace_type. The probability is for every alloc/free regardless to the size of the allocation. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_profiler_sample_probability). */
   memoryProfilerSampleProbability?: number | undefined;
   /** Sets the maximum number of parallel threads for the **SELECT** query data read phase with the **FINAL** modifier. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_final_threads). */
-  maxFinalThreads?: string | undefined;
+  maxFinalThreads?: bigint | undefined;
   /** The maximum size of the buffer to read from the filesystem. Default value: **1048576** (1 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_read_buffer_size). */
-  maxReadBufferSize?: string | undefined;
+  maxReadBufferSize?: bigint | undefined;
   /** The setting sets the maximum number of retries for ClickHouse Keeper (or ZooKeeper) requests during insert into replicated MergeTree tables. Only Keeper requests which failed due to network error, Keeper session timeout or request timeout are considered for retries. Default value: **20**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_keeper_max_retries). */
-  insertKeeperMaxRetries?: string | undefined;
+  insertKeeperMaxRetries?: bigint | undefined;
   /** When executing DROP or DETACH TABLE in Atomic database, wait for table data to be finally dropped or detached. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#database_atomic_wait_for_drop_and_detach_synchronously). */
   databaseAtomicWaitForDropAndDetachSynchronously?: boolean | undefined;
   /** Enable or disable independent processing of partitions for **SELECT** queries with **FINAL**. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/guides/replacing-merge-tree#exploiting-partitions-with-replacingmergetree). */
@@ -534,26 +534,26 @@ export interface UserSettings {
   /** The setting is deprecated and has no effect. */
   compile?: boolean | undefined;
   /** The setting is deprecated and has no effect. */
-  minCountToCompile?: string | undefined;
+  minCountToCompile?: bigint | undefined;
   /** The setting is deprecated and has no effect. */
-  asyncInsertThreads?: string | undefined;
+  asyncInsertThreads?: bigint | undefined;
   /** The setting is deprecated and has no effect. */
-  asyncInsertStaleTimeout?: string | undefined;
+  asyncInsertStaleTimeout?: bigint | undefined;
 }
 /** ClickHouse quota representation. Each quota associated with an user and limits it resource usage for an interval. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/quotas/). */
 export interface UserQuota {
   /** Duration of interval for quota in milliseconds. (-- api-linter: yc::1701::duration-required=disabled --) */
-  intervalDuration?: string | undefined;
+  intervalDuration?: bigint | undefined;
   /** The total number of queries. **0** means unlimited. */
-  queries?: string | undefined;
+  queries?: bigint | undefined;
   /** The number of queries that threw exception. **0** means unlimited. */
-  errors?: string | undefined;
+  errors?: bigint | undefined;
   /** The total number of rows given as the result. **0** means unlimited. */
-  resultRows?: string | undefined;
+  resultRows?: bigint | undefined;
   /** The total number of source rows read from tables for running the query, on all remote servers. **0** means unlimited. */
-  readRows?: string | undefined;
+  readRows?: bigint | undefined;
   /** The total query execution time, in milliseconds (wall time). **0** means unlimited. */
-  executionTime?: string | undefined;
+  executionTime?: bigint | undefined;
 }
 export type UserQuotaList = Array<UserQuota>;
 /** User authentication method. */
@@ -736,7 +736,7 @@ export interface ListUsersRequest {
   /** ID of the cluster to list ClickHouse users in. To get the cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListUsersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListUsersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1061,62 +1061,62 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          readonly: S.optional(S.String),
+          readonly: S.optional(S.BigInt.pipe(T.BigIntString())),
           allowDdl: S.optional(S.Boolean),
           allowIntrospectionFunctions: S.optional(S.Boolean),
           allowReorderPrewhereConditions: S.optional(S.Boolean),
           asyncSocketForRemote: S.optional(S.Boolean),
           asyncQuerySendingForRemote: S.optional(S.Boolean),
-          connectTimeout: S.optional(S.String),
-          connectTimeoutWithFailover: S.optional(S.String),
-          connectTimeoutWithFailoverSecure: S.optional(S.String),
-          connectionsWithFailoverMaxTries: S.optional(S.String),
-          receiveTimeout: S.optional(S.String),
-          sendTimeout: S.optional(S.String),
-          idleConnectionTimeout: S.optional(S.String),
-          timeoutBeforeCheckingExecutionSpeed: S.optional(S.String),
-          insertQuorum: S.optional(S.String),
-          insertQuorumTimeout: S.optional(S.String),
+          connectTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          connectTimeoutWithFailover: S.optional(S.BigInt.pipe(T.BigIntString())),
+          connectTimeoutWithFailoverSecure: S.optional(S.BigInt.pipe(T.BigIntString())),
+          connectionsWithFailoverMaxTries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          receiveTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sendTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          idleConnectionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          timeoutBeforeCheckingExecutionSpeed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          insertQuorum: S.optional(S.BigInt.pipe(T.BigIntString())),
+          insertQuorumTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           insertQuorumParallel: S.optional(S.Boolean),
           selectSequentialConsistency: S.optional(S.Boolean),
-          replicationAlterPartitionsSync: S.optional(S.String),
-          lightweightDeletesSync: S.optional(S.String),
-          maxReplicaDelayForDistributedQueries: S.optional(S.String),
+          replicationAlterPartitionsSync: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lightweightDeletesSync: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxReplicaDelayForDistributedQueries: S.optional(S.BigInt.pipe(T.BigIntString())),
           fallbackToStaleReplicasForDistributedQueries: S.optional(S.Boolean),
           distributedProductMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("DISTRIBUTED_PRODUCT_MODE_UNSPECIFIED"),
           ),
           distributedAggregationMemoryEfficient: S.optional(S.Boolean),
-          distributedDdlTaskTimeout: S.optional(S.String),
+          distributedDdlTaskTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           distributedDdlOutputMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("DISTRIBUTED_DDL_OUTPUT_MODE_UNSPECIFIED"),
           ),
           skipUnavailableShards: S.optional(S.Boolean),
           useHedgedRequests: S.optional(S.Boolean),
-          hedgedConnectionTimeoutMs: S.optional(S.String),
+          hedgedConnectionTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           loadBalancing: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LOAD_BALANCING_UNSPECIFIED"),
           ),
           preferLocalhostReplica: S.optional(S.Boolean),
           compileExpressions: S.optional(S.Boolean),
-          minCountToCompileExpression: S.optional(S.String),
-          maxBlockSize: S.optional(S.String),
-          minInsertBlockSizeRows: S.optional(S.String),
-          minInsertBlockSizeBytes: S.optional(S.String),
-          maxInsertBlockSize: S.optional(S.String),
-          maxPartitionsPerInsertBlock: S.optional(S.String),
-          minBytesToUseDirectIo: S.optional(S.String),
+          minCountToCompileExpression: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBlockSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minInsertBlockSizeRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minInsertBlockSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxInsertBlockSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPartitionsPerInsertBlock: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minBytesToUseDirectIo: S.optional(S.BigInt.pipe(T.BigIntString())),
           useUncompressedCache: S.optional(S.Boolean),
-          mergeTreeMaxRowsToUseCache: S.optional(S.String),
-          mergeTreeMaxBytesToUseCache: S.optional(S.String),
-          mergeTreeMinRowsForConcurrentRead: S.optional(S.String),
-          mergeTreeMinBytesForConcurrentRead: S.optional(S.String),
-          maxBytesBeforeExternalGroupBy: S.optional(S.String),
+          mergeTreeMaxRowsToUseCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergeTreeMaxBytesToUseCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergeTreeMinRowsForConcurrentRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergeTreeMinBytesForConcurrentRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesBeforeExternalGroupBy: S.optional(S.BigInt.pipe(T.BigIntString())),
           maxBytesRatioBeforeExternalGroupBy: S.optional(S.Number),
           maxBytesRatioBeforeExternalSort: S.optional(S.Number),
-          maxBytesBeforeExternalSort: S.optional(S.String),
-          groupByTwoLevelThreshold: S.optional(S.String),
-          groupByTwoLevelThresholdBytes: S.optional(S.String),
+          maxBytesBeforeExternalSort: S.optional(S.BigInt.pipe(T.BigIntString())),
+          groupByTwoLevelThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          groupByTwoLevelThresholdBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           deduplicateBlocksInDependentMaterializedViews: S.optional(S.Boolean),
           localFilesystemReadMethod: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LOCAL_FILESYSTEM_READ_METHOD_UNSPECIFIED"),
@@ -1124,80 +1124,80 @@ function __c3(j: number): any {
           remoteFilesystemReadMethod: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("REMOTE_FILESYSTEM_READ_METHOD_UNSPECIFIED"),
           ),
-          priority: S.optional(S.String),
-          maxThreads: S.optional(S.String),
-          maxInsertThreads: S.optional(S.String),
-          maxMemoryUsage: S.optional(S.String),
-          maxMemoryUsageForUser: S.optional(S.String),
-          memoryOvercommitRatioDenominator: S.optional(S.String),
-          memoryOvercommitRatioDenominatorForUser: S.optional(S.String),
-          memoryUsageOvercommitMaxWaitMicroseconds: S.optional(S.String),
-          maxNetworkBandwidth: S.optional(S.String),
-          maxNetworkBandwidthForUser: S.optional(S.String),
-          maxNetworkBytes: S.optional(S.String),
-          maxRemoteReadNetworkBandwidth: S.optional(S.String),
-          maxRemoteWriteNetworkBandwidth: S.optional(S.String),
-          maxTemporaryDataOnDiskSizeForQuery: S.optional(S.String),
-          maxTemporaryDataOnDiskSizeForUser: S.optional(S.String),
-          maxConcurrentQueriesForUser: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxInsertThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxMemoryUsage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxMemoryUsageForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryOvercommitRatioDenominator: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryOvercommitRatioDenominatorForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryUsageOvercommitMaxWaitMicroseconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxNetworkBandwidth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxNetworkBandwidthForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxNetworkBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxRemoteReadNetworkBandwidth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxRemoteWriteNetworkBandwidth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTemporaryDataOnDiskSizeForQuery: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTemporaryDataOnDiskSizeForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConcurrentQueriesForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
           forceIndexByDate: S.optional(S.Boolean),
           forcePrimaryKey: S.optional(S.Boolean),
-          maxRowsToRead: S.optional(S.String),
-          maxBytesToRead: S.optional(S.String),
+          maxRowsToRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesToRead: S.optional(S.BigInt.pipe(T.BigIntString())),
           readOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsToGroupBy: S.optional(S.String),
+          maxRowsToGroupBy: S.optional(S.BigInt.pipe(T.BigIntString())),
           groupByOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("GROUP_BY_OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsToSort: S.optional(S.String),
-          maxBytesToSort: S.optional(S.String),
+          maxRowsToSort: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesToSort: S.optional(S.BigInt.pipe(T.BigIntString())),
           sortOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxResultRows: S.optional(S.String),
-          maxResultBytes: S.optional(S.String),
+          maxResultRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxResultBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           resultOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsInDistinct: S.optional(S.String),
-          maxBytesInDistinct: S.optional(S.String),
+          maxRowsInDistinct: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesInDistinct: S.optional(S.BigInt.pipe(T.BigIntString())),
           distinctOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsToTransfer: S.optional(S.String),
-          maxBytesToTransfer: S.optional(S.String),
+          maxRowsToTransfer: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesToTransfer: S.optional(S.BigInt.pipe(T.BigIntString())),
           transferOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxExecutionTime: S.optional(S.String),
+          maxExecutionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           timeoutOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsInSet: S.optional(S.String),
-          maxBytesInSet: S.optional(S.String),
+          maxRowsInSet: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesInSet: S.optional(S.BigInt.pipe(T.BigIntString())),
           setOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsInJoin: S.optional(S.String),
-          maxBytesInJoin: S.optional(S.String),
+          maxRowsInJoin: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesInJoin: S.optional(S.BigInt.pipe(T.BigIntString())),
           joinOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxColumnsToRead: S.optional(S.String),
-          maxTemporaryColumns: S.optional(S.String),
-          maxTemporaryNonConstColumns: S.optional(S.String),
-          maxQuerySize: S.optional(S.String),
-          maxAstDepth: S.optional(S.String),
-          maxAstElements: S.optional(S.String),
-          maxExpandedAstElements: S.optional(S.String),
-          maxParserDepth: S.optional(S.String),
-          minExecutionSpeed: S.optional(S.String),
-          minExecutionSpeedBytes: S.optional(S.String),
+          maxColumnsToRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTemporaryColumns: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTemporaryNonConstColumns: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxQuerySize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxAstDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxAstElements: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxExpandedAstElements: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxParserDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minExecutionSpeed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minExecutionSpeedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           useStatistics: S.optional(S.Boolean),
           useStatisticsForPartPruning: S.optional(S.Boolean),
-          refreshStatisticsInterval: S.optional(S.String),
+          refreshStatisticsInterval: S.optional(S.BigInt.pipe(T.BigIntString())),
           inputFormatValuesInterpretExpressions: S.optional(S.Boolean),
           inputFormatDefaultsForOmittedFields: S.optional(S.Boolean),
           inputFormatNullAsDefault: S.optional(S.Boolean),
@@ -1223,23 +1223,23 @@ function __c3(j: number): any {
           inputFormatImportNestedJson: S.optional(S.Boolean),
           formatAvroSchemaRegistryUrl: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           dataTypeDefaultNullable: S.optional(S.Boolean),
-          httpConnectionTimeout: S.optional(S.String),
-          httpReceiveTimeout: S.optional(S.String),
-          httpSendTimeout: S.optional(S.String),
+          httpConnectionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          httpReceiveTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          httpSendTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableHttpCompression: S.optional(S.Boolean),
           sendProgressInHttpHeaders: S.optional(S.Boolean),
-          httpHeadersProgressInterval: S.optional(S.String),
+          httpHeadersProgressInterval: S.optional(S.BigInt.pipe(T.BigIntString())),
           addHttpCorsHeader: S.optional(S.Boolean),
           cancelHttpReadonlyQueriesOnClientClose: S.optional(S.Boolean),
-          maxHttpGetRedirects: S.optional(S.String),
-          httpMaxFieldNameSize: S.optional(S.String),
-          httpMaxFieldValueSize: S.optional(S.String),
+          maxHttpGetRedirects: S.optional(S.BigInt.pipe(T.BigIntString())),
+          httpMaxFieldNameSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          httpMaxFieldValueSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           quotaMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("QUOTA_MODE_UNSPECIFIED")),
           asyncInsert: S.optional(S.Boolean),
           waitForAsyncInsert: S.optional(S.Boolean),
-          waitForAsyncInsertTimeout: S.optional(S.String),
-          asyncInsertMaxDataSize: S.optional(S.String),
-          asyncInsertBusyTimeout: S.optional(S.String),
+          waitForAsyncInsertTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asyncInsertMaxDataSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asyncInsertBusyTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           asyncInsertUseAdaptiveBusyTimeout: S.optional(S.Boolean),
           logQueryThreads: S.optional(S.Boolean),
           logQueryViews: S.optional(S.Boolean),
@@ -1248,11 +1248,11 @@ function __c3(j: number): any {
           useQueryCache: S.optional(S.Boolean),
           enableReadsFromQueryCache: S.optional(S.Boolean),
           enableWritesToQueryCache: S.optional(S.Boolean),
-          queryCacheMinQueryRuns: S.optional(S.String),
-          queryCacheMinQueryDuration: S.optional(S.String),
-          queryCacheTtl: S.optional(S.String),
-          queryCacheMaxEntries: S.optional(S.String),
-          queryCacheMaxSizeInBytes: S.optional(S.String),
+          queryCacheMinQueryRuns: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheMinQueryDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheTtl: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheMaxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheMaxSizeInBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryCacheTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           queryCacheShareBetweenUsers: S.optional(S.Boolean),
           queryCacheNondeterministicFunctionHandling: S.optional(S.String).pipe(
@@ -1272,11 +1272,11 @@ function __c3(j: number): any {
           anyJoinDistinctRightTableKeys: S.optional(S.Boolean),
           allowSuspiciousLowCardinalityTypes: S.optional(S.Boolean),
           flattenNested: S.optional(S.Boolean),
-          memoryProfilerStep: S.optional(S.String),
+          memoryProfilerStep: S.optional(S.BigInt.pipe(T.BigIntString())),
           memoryProfilerSampleProbability: S.optional(S.Number),
-          maxFinalThreads: S.optional(S.String),
-          maxReadBufferSize: S.optional(S.String),
-          insertKeeperMaxRetries: S.optional(S.String),
+          maxFinalThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxReadBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          insertKeeperMaxRetries: S.optional(S.BigInt.pipe(T.BigIntString())),
           databaseAtomicWaitForDropAndDetachSynchronously: S.optional(S.Boolean),
           doNotMergeAcrossPartitionsSelectFinal: S.optional(S.Boolean),
           ignoreMaterializedViewsWithDroppedTargetTable: S.optional(S.Boolean),
@@ -1288,20 +1288,20 @@ function __c3(j: number): any {
           compatibility: S.optional(S.String),
           materializeTtlAfterModify: S.optional(S.Boolean),
           compile: S.optional(S.Boolean),
-          minCountToCompile: S.optional(S.String),
-          asyncInsertThreads: S.optional(S.String),
-          asyncInsertStaleTimeout: S.optional(S.String),
+          minCountToCompile: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asyncInsertThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asyncInsertStaleTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          intervalDuration: S.optional(S.String),
-          queries: S.optional(S.String),
-          errors: S.optional(S.String),
-          resultRows: S.optional(S.String),
-          readRows: S.optional(S.String),
-          executionTime: S.optional(S.String),
+          intervalDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          errors: S.optional(S.BigInt.pipe(T.BigIntString())),
+          resultRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          readRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserQuota" });
     case 4:
@@ -1414,7 +1414,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

@@ -326,7 +326,7 @@ export interface StorageSource {
   /** Google Cloud Storage bucket containing the source (see [Bucket Name Requirements](https://cloud.google.com/storage/docs/bucket-naming#requirements)). */
   bucket?: string | undefined;
   /** Google Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** When the specified storage bucket is a 1st gen function uploard url bucket, this field should be set as the generated upload url for 1st gen deployment. */
   sourceUploadUrl?: string | undefined;
 }
@@ -1890,7 +1890,7 @@ function __c23(j: number): any {
         S.Struct({
           object: S.optional(S.String),
           bucket: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           sourceUploadUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "StorageSource" });

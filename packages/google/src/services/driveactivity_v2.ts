@@ -491,7 +491,7 @@ export interface TextList {
 /** Wrapper for Integer Field value. */
 export interface Integer {
   /** Integer value. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 export type SelectionList_ = Array<Selection>;
 /** Wrapper for SelectionList Field value. */
@@ -696,7 +696,7 @@ export const queryActivity: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<QueryActivityRequest>,
-  output: __S(56, __c1, 24) as any as S.Schema<QueryDriveActivityResponse>,
+  output: __S(57, __c1, 25) as any as S.Schema<QueryDriveActivityResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -958,14 +958,20 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "Selection" });
     case 2:
-      return S.Array(__S(33, __c1, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(34, __c1, 2)),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "Integer" });
+    case 3:
+      return S.Array(__S(33, __c1, 1));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(35, __c1, 3)),
         }),
       ).annotate({ identifier: "SelectionList" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           userList: S.optional(__S(32, __c1, 0)),
@@ -973,52 +979,52 @@ function __c1(j: number): any {
           date: S.optional(__S(30, __c0, 30)),
           user: S.optional(__S(30, __c0, 30)),
           textList: S.optional(__S(32, __c1, 0)),
-          integer: S.optional(__S(30, __c0, 30)),
-          selectionList: S.optional(__S(35, __c1, 3)),
+          integer: S.optional(__S(34, __c1, 2)),
+          selectionList: S.optional(__S(36, __c1, 4)),
           text: S.optional(__S(30, __c0, 30)),
         }),
       ).annotate({ identifier: "FieldValue" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          oldValue: S.optional(__S(36, __c1, 4)),
-          newValue: S.optional(__S(36, __c1, 4)),
+          oldValue: S.optional(__S(37, __c1, 5)),
+          newValue: S.optional(__S(37, __c1, 5)),
           fieldId: S.optional(S.String),
         }),
       ).annotate({ identifier: "FieldValueChange" });
-    case 6:
-      return S.Array(__S(37, __c1, 5));
     case 7:
-      return S.Array(S.String);
+      return S.Array(__S(38, __c1, 6));
     case 8:
+      return S.Array(S.String);
+    case 9:
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
           label: S.optional(S.String),
-          fieldChanges: S.optional(__S(38, __c1, 6)),
-          types: S.optional(__S(39, __c1, 7)),
+          fieldChanges: S.optional(__S(39, __c1, 7)),
+          types: S.optional(__S(40, __c1, 8)),
         }),
       ).annotate({ identifier: "AppliedLabelChangeDetail" });
-    case 9:
-      return S.Array(__S(40, __c1, 8));
     case 10:
+      return S.Array(__S(41, __c1, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          changes: S.optional(__S(41, __c1, 9)),
+          changes: S.optional(__S(42, __c1, 10)),
         }),
       ).annotate({ identifier: "AppliedLabelChange" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
           email: S.optional(S.String),
         }),
       ).annotate({ identifier: "Group" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          group: S.optional(__S(43, __c1, 11)),
+          group: S.optional(__S(44, __c1, 12)),
           role: S.optional(S.String),
           domain: S.optional(__S(6, __c0, 6)),
           allowDiscovery: S.optional(S.Boolean),
@@ -1026,31 +1032,31 @@ function __c1(j: number): any {
           anyone: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "Permission" });
-    case 13:
-      return S.Array(__S(44, __c1, 12));
     case 14:
+      return S.Array(__S(45, __c1, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          addedPermissions: S.optional(__S(45, __c1, 13)),
-          removedPermissions: S.optional(__S(45, __c1, 13)),
+          addedPermissions: S.optional(__S(46, __c1, 14)),
+          removedPermissions: S.optional(__S(46, __c1, 14)),
         }),
       ).annotate({ identifier: "PermissionChange" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           feature: S.optional(S.String),
           newRestriction: S.optional(S.String),
         }),
       ).annotate({ identifier: "RestrictionChange" });
-    case 16:
-      return S.Array(__S(47, __c1, 15));
     case 17:
+      return S.Array(__S(48, __c1, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          restrictionChanges: S.optional(__S(48, __c1, 16)),
+          restrictionChanges: S.optional(__S(49, __c1, 17)),
         }),
       ).annotate({ identifier: "SettingsChange" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           reference: S.optional(__S(4, __c0, 4)),
@@ -1062,42 +1068,42 @@ function __c1(j: number): any {
           dlpChange: S.optional(__S(4, __c0, 4)),
           delete: S.optional(__S(4, __c0, 4)),
           rename: S.optional(__S(29, __c0, 29)),
-          appliedLabelChange: S.optional(__S(42, __c1, 10)),
-          permissionChange: S.optional(__S(46, __c1, 14)),
-          settingsChange: S.optional(__S(49, __c1, 17)),
+          appliedLabelChange: S.optional(__S(43, __c1, 11)),
+          permissionChange: S.optional(__S(47, __c1, 15)),
+          settingsChange: S.optional(__S(50, __c1, 18)),
         }),
       ).annotate({ identifier: "ActionDetail" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
           actor: S.optional(__S(18, __c0, 18)),
-          detail: S.optional(__S(50, __c1, 18)),
+          detail: S.optional(__S(51, __c1, 19)),
           target: S.optional(__S(14, __c0, 14)),
           timeRange: S.optional(__S(16, __c0, 16)),
         }),
       ).annotate({ identifier: "Action" });
-    case 20:
-      return S.Array(__S(51, __c1, 19));
     case 21:
-      return S.Array(__S(18, __c0, 18));
+      return S.Array(__S(52, __c1, 20));
     case 22:
+      return S.Array(__S(18, __c0, 18));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           targets: S.optional(__S(15, __c0, 15)),
           timeRange: S.optional(__S(16, __c0, 16)),
-          actions: S.optional(__S(52, __c1, 20)),
+          actions: S.optional(__S(53, __c1, 21)),
           timestamp: S.optional(S.String),
-          primaryActionDetail: S.optional(__S(50, __c1, 18)),
-          actors: S.optional(__S(53, __c1, 21)),
+          primaryActionDetail: S.optional(__S(51, __c1, 19)),
+          actors: S.optional(__S(54, __c1, 22)),
         }),
       ).annotate({ identifier: "DriveActivity" });
-    case 23:
-      return S.Array(__S(54, __c1, 22));
     case 24:
+      return S.Array(__S(55, __c1, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          activities: S.optional(__S(55, __c1, 23)),
+          activities: S.optional(__S(56, __c1, 24)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryDriveActivityResponse" });

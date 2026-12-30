@@ -46,7 +46,7 @@ export interface EmbeddingEmbeddingsResponse {
   /** A repeated list of double values representing the embedding. */
   embedding: DoubleList;
   /** The number of tokens in the input text. */
-  numTokens: string;
+  numTokens: bigint;
 }
 export type EmbeddingEmbeddingsError = YandexCloudOpError;
 /** RPC method to obtain embeddings for input text data. */
@@ -90,7 +90,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           embedding: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
-          numTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
+          numTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "EmbeddingEmbeddingsResponse" });
   }

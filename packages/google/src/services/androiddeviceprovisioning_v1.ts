@@ -169,7 +169,7 @@ export interface DeviceIdentifier {
 /** A `DeviceReference` is an API abstraction that lets you supply a _device_ argument to a method using one of the following identifier types: * A numeric API resource ID. * Real-world hardware IDs, such as IMEI number, belonging to the manufactured device. Methods that operate on devices take a `DeviceReference` as a parameter type because it's more flexible for the caller. To learn more about device identifiers, read [Identifiers](https://developers.google.com/zero-touch/guides/identifiers). */
 export interface DeviceReference {
   /** The ID of the device. */
-  deviceId?: string | undefined;
+  deviceId?: bigint | undefined;
   /** The hardware IDs of the device. */
   deviceIdentifier?: DeviceIdentifier | undefined;
 }
@@ -203,7 +203,7 @@ export interface PartnerClaim {
   /** Required. The metadata to attach to the device at claim. */
   deviceMetadata?: DeviceMetadata | undefined;
   /** Optional. The ID of the configuration applied to the device section. */
-  configurationId?: string | undefined;
+  configurationId?: bigint | undefined;
   /** The Google Workspace customer ID. */
   googleWorkspaceCustomerId?: string | undefined;
   /** Required. Required. Device identifier of the device. */
@@ -213,9 +213,9 @@ export interface PartnerClaim {
   /** Required. The section type of the device's provisioning record. */
   sectionType?: PartnerClaimSectionTypeEnum | (string & {}) | undefined;
   /** The ID of the customer for whom the device is being claimed. */
-  customerId?: string | undefined;
+  customerId?: bigint | undefined;
   /** Optional. Must and can only be set when DeviceProvisioningSectionType is SECTION_TYPE_SIM_LOCK. The unique identifier of the SimLock profile. */
-  simlockProfileId?: string | undefined;
+  simlockProfileId?: bigint | undefined;
 }
 export type PartnerClaimList = Array<PartnerClaim>;
 /** Request to claim devices asynchronously in batch. Claiming a device adds the device to zero-touch enrollment and shows the device in the customer's view of the portal. */
@@ -227,7 +227,7 @@ export interface ClaimAsyncPartnersDevicesRequest extends ClaimDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
-  partnerId: string;
+  partnerId: bigint;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -262,11 +262,11 @@ export interface ClaimDeviceRequest {
   /** The Google Workspace customer ID. */
   googleWorkspaceCustomerId?: string | undefined;
   /** The ID of the customer for whom the device is being claimed. */
-  customerId?: string | undefined;
+  customerId?: bigint | undefined;
   /** Optional. The metadata to attach to the device. */
   deviceMetadata?: DeviceMetadata | undefined;
   /** Optional. Must and can only be set when DeviceProvisioningSectionType is SECTION_TYPE_SIM_LOCK. The unique identifier of the SimLock profile. */
-  simlockProfileId?: string | undefined;
+  simlockProfileId?: bigint | undefined;
   /** Required. The section type of the device's provisioning record. */
   sectionType?: ClaimDeviceRequestSectionTypeEnum | (string & {}) | undefined;
   /** Required. Required. The device identifier of the device to claim. */
@@ -274,20 +274,20 @@ export interface ClaimDeviceRequest {
   /** Optional. Must and can only be set for Chrome OS devices. */
   preProvisioningToken?: Redacted.Redacted<string> | undefined;
   /** Optional. The ID of the configuration applied to the device section. */
-  configurationId?: string | undefined;
+  configurationId?: bigint | undefined;
 }
 export interface ClaimPartnersDevicesRequest extends ClaimDeviceRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
-  partnerId: string;
+  partnerId: bigint;
 }
 /** Response message containing device id of the claim. */
 export interface ClaimDeviceResponse {
   /** The resource name of the device in the format `partners/[PARTNER_ID]/devices/[DEVICE_ID]`. */
   deviceName?: string | undefined;
   /** The device ID of the claimed device. */
-  deviceId?: string | undefined;
+  deviceId?: bigint | undefined;
 }
 /** A configuration collects the provisioning options for Android devices. Each configuration combines the following: * The EMM device policy controller (DPC) installed on the devices. * EMM policies enforced on the devices. * Metadata displayed on the device to help users during setup. Customers can add as many configurations as they need. However, zero-touch enrollment works best when a customer sets a default configuration that's applied to any new devices the organization purchases. */
 export interface Configuration {
@@ -302,7 +302,7 @@ export interface Configuration {
   /** Required. The email address that device users can contact to get help. Zero-touch enrollment shows this email address to device users before device provisioning. The value is validated on input. */
   contactEmail?: string | undefined;
   /** Output only. The ID of the configuration. Assigned by the server. */
-  configurationId?: string | undefined;
+  configurationId?: bigint | undefined;
   /** Required. The telephone number that device users can call, using another device, to get help. Zero-touch enrollment shows this number to device users before device provisioning. Accepts numerals, spaces, the plus sign, hyphens, and parentheses. */
   contactPhone?: string | undefined;
   /** Optional. The timeout before forcing factory reset the device if the device doesn't go through provisioning in the setup wizard, usually due to lack of network connectivity during setup wizard. Ranges from 0-6 hours, with 2 hours being the default if unset. */
@@ -336,7 +336,7 @@ export interface GoogleWorkspaceAccount {
 /** A reseller, vendor, or customer in the zero-touch reseller and customer APIs. */
 export interface Company {
   /** Output only. The ID of the company. Assigned by the server. */
-  companyId?: string | undefined;
+  companyId?: bigint | undefined;
   /** Required. The name of the company. For example _XYZ Corp_. Displayed to the company's employees in the zero-touch enrollment portal. */
   companyName?: string | undefined;
   /** Output only. Whether any user from the company has accepted the latest Terms of Service (ToS). See TermsStatus. */
@@ -374,7 +374,7 @@ export interface DeleteCustomersConfigurationsRequest {
 /** Request to find devices. */
 export interface FindDevicesByDeviceIdentifierRequest {
   /** Required. The maximum number of devices to show in a page of results. Must be between 1 and 100 inclusive. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** A token specifying which result page to return. */
   pageToken?: string | undefined;
   /** Required. Required. The device identifier to search for. If serial number is provided then case insensitive serial number matches are allowed. */
@@ -384,7 +384,7 @@ export interface FindByIdentifierPartnersDevicesRequest extends FindDevicesByDev
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
-  partnerId: string;
+  partnerId: bigint;
 }
 export type DeviceClaimAdditionalServiceEnum =
   | "ADDITIONAL_SERVICE_UNSPECIFIED"
@@ -396,13 +396,13 @@ export type DeviceClaimSectionTypeEnum =
 /** A record of a device claimed by a reseller for a customer. Devices claimed for zero-touch enrollment have a claim with the type `SECTION_TYPE_ZERO_TOUCH`. To learn more, read [Claim devices for customers](/zero-touch/guides/how-it-works#claim). */
 export interface DeviceClaim {
   /** The ID of the Customer that purchased the device. */
-  ownerCompanyId?: string | undefined;
+  ownerCompanyId?: bigint | undefined;
   /** The ID of the Google Workspace account that owns the Chrome OS device. */
   googleWorkspaceCustomerId?: string | undefined;
   /** The Additional service registered for the device. */
   additionalService?: DeviceClaimAdditionalServiceEnum | undefined;
   /** The ID of the reseller that claimed the device. */
-  resellerId?: string | undefined;
+  resellerId?: bigint | undefined;
   /** The timestamp when the device will exit 'vacation mode'. This value is present iff the device is in 'vacation mode'. */
   vacationModeExpireTime?: string | undefined;
   /** The timestamp when the device was put into 'vacation mode'. This value is present iff the device is in 'vacation mode'. */
@@ -424,7 +424,7 @@ export interface Device {
   /** Output only. The provisioning claims for a device. Devices claimed for zero-touch enrollment have a claim with the type `SECTION_TYPE_ZERO_TOUCH`. Call `partners.devices.unclaim` or `partners.devices.unclaimAsync` to remove the device from zero-touch enrollment. */
   claims?: DeviceClaimList | undefined;
   /** Output only. The ID of the device. Assigned by the server. */
-  deviceId?: string | undefined;
+  deviceId?: bigint | undefined;
 }
 export type DeviceList = Array<Device>;
 /** Response containing found devices. */
@@ -436,6 +436,7 @@ export interface FindDevicesByDeviceIdentifierResponse {
   /** The total count of items in the list irrespective of pagination. */
   totalSize?: number | undefined;
 }
+export type LongList = Array<bigint>;
 export type FindDevicesByOwnerRequestSectionTypeEnum =
   | "SECTION_TYPE_UNSPECIFIED"
   | "SECTION_TYPE_SIM_LOCK"
@@ -445,19 +446,19 @@ export interface FindDevicesByOwnerRequest {
   /** A token specifying which result page to return. */
   pageToken?: string | undefined;
   /** The list of customer IDs to search for. */
-  customerId?: StringList | undefined;
+  customerId?: LongList | undefined;
   /** Required. The section type of the device's provisioning record. */
   sectionType?: FindDevicesByOwnerRequestSectionTypeEnum | (string & {}) | undefined;
   /** The list of IDs of Google Workspace accounts to search for. */
   googleWorkspaceCustomerId?: StringList | undefined;
   /** Required. The maximum number of devices to show in a page of results. Must be between 1 and 100 inclusive. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
 }
 export interface FindByOwnerPartnersDevicesRequest extends FindDevicesByOwnerRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
-  partnerId: string;
+  partnerId: bigint;
 }
 /** Response containing found devices. */
 export interface FindDevicesByOwnerResponse {
@@ -501,7 +502,7 @@ export interface GetSimLockStatePartnersDevicesRequest extends GetDeviceSimLockS
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The ID of the partner. */
-  partnerId: string;
+  partnerId: bigint;
 }
 export type GetDeviceSimLockStateResponseSimLockStateEnum =
   | "SIM_LOCK_STATE_UNSPECIFIED"
@@ -544,7 +545,7 @@ export interface ListCustomersDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. The maximum number of devices to show in a page of results. If unset or `0`, defaults to `5000`. If a value greater than `10000` is specified, it will be coerced to `10000`. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** A token specifying which result page to return. */
   pageToken?: string | undefined;
   /** Required. The customer managing the devices. An API resource name in the format `customers/[CUSTOMER_ID]`. */
@@ -582,7 +583,7 @@ export interface ListPartnersCustomersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
-  partnerId: string;
+  partnerId: bigint;
   /** A token identifying a page of results returned by the server. */
   pageToken?: string | undefined;
   /** The maximum number of results to be returned. If not specified or 0, all the records are returned. */
@@ -644,9 +645,9 @@ export interface MetadataPartnersDevicesRequest extends UpdateDeviceMetadataRequ
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The owner of the newly set metadata. Set this to the partner ID. */
-  metadataOwnerId: string;
+  metadataOwnerId: bigint;
   /** Required. The ID of the device. */
-  deviceId: string;
+  deviceId: bigint;
 }
 export interface PatchCustomersConfigurationsRequest extends Omit<Configuration, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -676,7 +677,7 @@ export interface PartnerUnclaim {
   /** Required. Device identifier of the device. */
   deviceIdentifier?: DeviceIdentifier | undefined;
   /** Required. Device ID of the device. */
-  deviceId?: string | undefined;
+  deviceId?: bigint | undefined;
   /** Optional. The expiration time of the vacation unlock. */
   vacationModeExpireTime?: string | undefined;
   /** Optional. The duration of the vacation unlock starting from when the request is processed. (1 day is treated as 24 hours) */
@@ -694,7 +695,7 @@ export interface UnclaimAsyncPartnersDevicesRequest extends UnclaimDevicesReques
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The reseller partner ID. */
-  partnerId: string;
+  partnerId: bigint;
 }
 /** Request message for customer to unclaim a device. */
 export interface CustomerUnclaimDeviceRequest {
@@ -720,7 +721,7 @@ export interface UnclaimDeviceRequest {
   /** Required. The section type of the device's provisioning record. */
   sectionType?: UnclaimDeviceRequestSectionTypeEnum | (string & {}) | undefined;
   /** Required. The device ID returned by `ClaimDevice`. */
-  deviceId?: string | undefined;
+  deviceId?: bigint | undefined;
   /** The duration of the vacation unlock starting from when the request is processed. (1 day is treated as 24 hours) */
   vacationModeDays?: number | undefined;
 }
@@ -728,12 +729,12 @@ export interface UnclaimPartnersDevicesRequest extends UnclaimDeviceRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The ID of the reseller partner. */
-  partnerId: string;
+  partnerId: bigint;
 }
 /** Identifies metadata updates to one device. */
 export interface UpdateMetadataArguments {
   /** Required. Device ID of the device. */
-  deviceId?: string | undefined;
+  deviceId?: bigint | undefined;
   /** Required. Device identifier. */
   deviceIdentifier?: DeviceIdentifier | undefined;
   /** Required. The metadata to update. */
@@ -749,7 +750,7 @@ export interface UpdateMetadataAsyncPartnersDevicesRequest extends UpdateDeviceM
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The reseller partner ID. */
-  partnerId: string;
+  partnerId: bigint;
 }
 export type ApplyConfigurationCustomersDevicesError =
   | NotFound
@@ -922,8 +923,8 @@ export const findByOwnerPartnersDevices: API.OperationMethod<
   FindByOwnerPartnersDevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c4, 1) as any as S.Schema<FindByOwnerPartnersDevicesRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<FindDevicesByOwnerResponse>,
+  input: __S(18, __c4, 2) as any as S.Schema<FindByOwnerPartnersDevicesRequest>,
+  output: __S(19, __c4, 3) as any as S.Schema<FindDevicesByOwnerResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1359,7 +1360,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
         }),
@@ -1370,7 +1371,7 @@ function __c1(j: number): any {
           __S(4, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            partnerId: S.String.pipe(T.Label()),
+            partnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1395,10 +1396,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ownerCompanyId: S.optional(S.String),
+          ownerCompanyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           googleWorkspaceCustomerId: S.optional(S.String),
           additionalService: S.optional(S.String),
-          resellerId: S.optional(S.String),
+          resellerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           vacationModeExpireTime: S.optional(S.String),
           vacationModeStartTime: S.optional(S.String),
           sectionType: S.optional(S.String),
@@ -1414,7 +1415,7 @@ function __c2(j: number): any {
           deviceMetadata: S.optional(__S(129, __c32, 1)),
           name: S.optional(S.String),
           claims: S.optional(__S(9, __c2, 1)),
-          deviceId: S.optional(S.String),
+          deviceId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Device" });
   }
@@ -1428,22 +1429,24 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String),
-          customerId: S.optional(__S(148, __c37, 0)),
+          customerId: S.optional(__S(16, __c4, 0)),
           sectionType: S.optional(S.String),
           googleWorkspaceCustomerId: S.optional(__S(148, __c37, 0)),
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FindDevicesByOwnerRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(16, __c4, 0),
+          __S(17, __c4, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            partnerId: S.String.pipe(T.Label()),
+            partnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1453,7 +1456,7 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "FindByOwnerPartnersDevicesRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
@@ -1545,7 +1548,7 @@ function __c9(j: number): any {
           __S(36, __c9, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            partnerId: S.String.pipe(T.Label()),
+            partnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1625,7 +1628,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
@@ -1684,7 +1687,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          partnerId: S.String.pipe(T.Label()),
+          partnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -1773,8 +1776,8 @@ function __c18(j: number): any {
           __S(72, __c18, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            metadataOwnerId: S.String.pipe(T.Label()),
-            deviceId: S.String.pipe(T.Label()),
+            metadataOwnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            deviceId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1843,7 +1846,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
-          deviceId: S.optional(S.String),
+          deviceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           vacationModeExpireTime: S.optional(S.String),
           vacationModeDays: S.optional(S.Number),
           sectionType: S.optional(S.String),
@@ -1863,7 +1866,7 @@ function __c22(j: number): any {
           __S(90, __c22, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            partnerId: S.String.pipe(T.Label()),
+            partnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1903,7 +1906,7 @@ function __c24(j: number): any {
           vacationModeExpireTime: S.optional(S.String),
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
           sectionType: S.optional(S.String),
-          deviceId: S.optional(S.String),
+          deviceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           vacationModeDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UnclaimDeviceRequest" });
@@ -1913,7 +1916,7 @@ function __c24(j: number): any {
           __S(96, __c24, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            partnerId: S.String.pipe(T.Label()),
+            partnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1930,7 +1933,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.optional(S.String),
+          deviceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
           deviceMetadata: S.optional(__S(129, __c32, 1)),
         }),
@@ -1949,7 +1952,7 @@ function __c25(j: number): any {
           __S(102, __c25, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            partnerId: S.String.pipe(T.Label()),
+            partnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1999,7 +2002,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.optional(S.String),
+          deviceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
         }),
       ).annotate({ identifier: "DeviceReference" });
@@ -2029,13 +2032,13 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deviceMetadata: S.optional(__S(129, __c32, 1)),
-          configurationId: S.optional(S.String),
+          configurationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           googleWorkspaceCustomerId: S.optional(S.String),
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
           preProvisioningToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           sectionType: S.optional(S.String),
-          customerId: S.optional(S.String),
-          simlockProfileId: S.optional(S.String),
+          customerId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          simlockProfileId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PartnerClaim" });
     case 1:
@@ -2052,7 +2055,7 @@ function __c30(j: number): any {
           __S(122, __c30, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            partnerId: S.String.pipe(T.Label()),
+            partnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2108,13 +2111,13 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           googleWorkspaceCustomerId: S.optional(S.String),
-          customerId: S.optional(S.String),
+          customerId: S.optional(S.BigInt.pipe(T.BigIntString())),
           deviceMetadata: S.optional(__S(129, __c32, 1)),
-          simlockProfileId: S.optional(S.String),
+          simlockProfileId: S.optional(S.BigInt.pipe(T.BigIntString())),
           sectionType: S.optional(S.String),
           deviceIdentifier: S.optional(__S(116, __c29, 0)),
           preProvisioningToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          configurationId: S.optional(S.String),
+          configurationId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ClaimDeviceRequest" });
     case 1:
@@ -2123,7 +2126,7 @@ function __c33(j: number): any {
           __S(132, __c33, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            partnerId: S.String.pipe(T.Label()),
+            partnerId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2137,7 +2140,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deviceName: S.optional(S.String),
-          deviceId: S.optional(S.String),
+          deviceId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ClaimDeviceResponse" });
   }
@@ -2172,7 +2175,7 @@ function __c35(j: number): any {
           isDefault: S.optional(S.Boolean),
           name: S.optional(S.String),
           contactEmail: S.optional(S.String),
-          configurationId: S.optional(S.String),
+          configurationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           contactPhone: S.optional(S.String),
           forcedResetTime: S.optional(S.String),
           customMessage: S.optional(S.String),
@@ -2226,7 +2229,7 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          companyId: S.optional(S.String),
+          companyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           companyName: S.optional(S.String),
           termsStatus: S.optional(S.String),
           skipWelcomeEmail: S.optional(S.Boolean),

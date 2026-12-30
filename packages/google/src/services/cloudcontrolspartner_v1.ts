@@ -262,7 +262,7 @@ export interface Workload {
   /** Output only. Time the resource was created. */
   createTime?: string | undefined;
   /** Output only. Folder id this workload is associated with */
-  folderId?: string | undefined;
+  folderId?: bigint | undefined;
   /** Output only. The name of container folder of the assured workload */
   folder?: string | undefined;
   /** The Google Cloud location of the workload */
@@ -330,7 +330,7 @@ export interface Violation {
   /** Output only. Time of the event which fixed the Violation. If the violation is ACTIVE this will be empty. */
   resolveTime?: string | undefined;
   /** The folder_id of the violation */
-  folderId?: string | undefined;
+  folderId?: bigint | undefined;
   /** Output only. Description for the Violation. e.g. OrgPolicy gcp.resourceLocations has non compliant value. */
   description?: string | undefined;
   /** Identifier. Format: `organizations/{organization}/locations/{location}/customers/{customer}/workloads/{workload}/violations/{violation}` */
@@ -1254,7 +1254,7 @@ function __c13(j: number): any {
         S.Struct({
           keyManagementProjectId: S.optional(S.String),
           createTime: S.optional(S.String),
-          folderId: S.optional(S.String),
+          folderId: S.optional(S.BigInt.pipe(T.BigIntString())),
           folder: S.optional(S.String),
           location: S.optional(S.String),
           partner: S.optional(S.String),
@@ -1325,7 +1325,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resolveTime: S.optional(S.String),
-          folderId: S.optional(S.String),
+          folderId: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           name: S.optional(S.String),
           state: S.optional(S.String),

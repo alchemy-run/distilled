@@ -53,9 +53,9 @@ export interface RepackSpec {
   /** list of target objects this repack process is working with */
   targets?: RepackTargetList | undefined;
   /** pg_repack option; timeout to cancel other backends on conflict */
-  waitTimeout?: string | undefined;
+  waitTimeout?: bigint | undefined;
   /** pg_repack option; Use this many parallel jobs for each table */
-  jobs?: string | undefined;
+  jobs?: bigint | undefined;
 }
 export interface LaunchRepackRequest {
   /** Required. ID of the PostgreSQL cluster that Repack is running in. To get the cluster ID use a [ClusterService.List] request. */
@@ -72,7 +72,7 @@ export interface FinishedRepack {
   /** Which cluster this repack was launched in */
   clusterId: string;
   /** Exit code of this repack launch */
-  exitCode: string;
+  exitCode: bigint;
   /** UUID of launch, identifier of specific instance of launched repack */
   launchId: string;
 }
@@ -186,7 +186,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
-          exitCode: S.String.pipe(S.withDecodingDefaultKey("0")),
+          exitCode: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           launchId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "FinishedRepack" });
@@ -217,8 +217,10 @@ function __c1(j: number): any {
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("REPACK_TYPE_UNSPECIFIED")),
           dbname: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           targets: S.optional(__S(5, __c1, 1)).pipe(S.withDecodingDefaultKey([])),
-          waitTimeout: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          jobs: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          waitTimeout: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          jobs: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "RepackSpec" });
     case 3:

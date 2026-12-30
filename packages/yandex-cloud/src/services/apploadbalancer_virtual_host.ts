@@ -67,9 +67,9 @@ export interface HttpRouteMatch {
 /** Limit is a rate limit value settings. */
 export interface RateLimitLimit {
   /** PerSecond is a limit value specified with per second time unit. */
-  perSecond?: string | undefined;
+  perSecond?: bigint | undefined;
   /** PerMinute is a limit value specified with per minute time unit. */
-  perMinute?: string | undefined;
+  perMinute?: bigint | undefined;
 }
 /** RateLimit is a set of settings for global rate limiting. */
 export interface RateLimit {
@@ -120,7 +120,7 @@ export interface RedirectAction {
   /** URI host replacement. If not specified, the original host is used. */
   replaceHost?: string | undefined;
   /** URI host replacement. If not specified, the original host is used. */
-  replacePort?: string | undefined;
+  replacePort?: bigint | undefined;
   /** Replacement for the whole path. */
   replacePath?: string | undefined;
   /** Replacement for the path prefix matched by [StringMatch]. For instance, if [StringMatch.prefix_match] value is `/foo` and `replace_prefix` value is `/bar`, a request with `https://example.com/foobaz` URI is redirected to `https://example.com/barbaz`. For [StringMatch.exact_match], the whole path is replaced. */
@@ -138,7 +138,7 @@ export interface Payload {
 /** A direct response action resource. */
 export interface DirectResponseAction {
   /** HTTP status code to use in responses. */
-  status?: string | undefined;
+  status?: bigint | undefined;
   /** Response body. */
   body?: Payload | undefined;
 }
@@ -382,7 +382,7 @@ export interface ListVirtualHostsRequest {
   /** ID of the HTTP router to list virtual hosts in. To get the HTTP router ID, make a [HttpRouterService.List] request. */
   httpRouterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListVirtualHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListVirtualHostsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -749,8 +749,8 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          perSecond: S.optional(S.String),
-          perMinute: S.optional(S.String),
+          perSecond: S.optional(S.BigInt.pipe(T.BigIntString())),
+          perMinute: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RateLimitLimit" });
     case 6:
@@ -786,7 +786,9 @@ function __c2(j: number): any {
         S.Struct({
           replaceScheme: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           replaceHost: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          replacePort: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          replacePort: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           replacePath: S.optional(S.String),
           replacePrefix: S.optional(S.String),
           removeQuery: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
@@ -802,7 +804,7 @@ function __c2(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          status: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           body: S.optional(__S(74, __c2, 10)),
         }),
       ).annotate({ identifier: "DirectResponseAction" });
@@ -981,7 +983,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           httpRouterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

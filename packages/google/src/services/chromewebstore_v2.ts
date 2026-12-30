@@ -235,19 +235,19 @@ export interface RatingSummary {
   /** The rating of the item as shown on the store page, expressed as a double between 1 and 5. */
   rating?: number | undefined;
   /** The number of three star ratings. */
-  threeStarRatingCount?: string | undefined;
+  threeStarRatingCount?: bigint | undefined;
   /** The number of one star ratings. */
-  oneStarRatingCount?: string | undefined;
+  oneStarRatingCount?: bigint | undefined;
   /** The number of two star ratings. */
-  twoStarRatingCount?: string | undefined;
+  twoStarRatingCount?: bigint | undefined;
   /** The number of four star ratings. */
-  fourStarRatingCount?: string | undefined;
+  fourStarRatingCount?: bigint | undefined;
   /** The total number of ratings for the item. */
-  ratingCount?: string | undefined;
+  ratingCount?: bigint | undefined;
   /** The number of five star ratings. */
-  fiveStarRatingCount?: string | undefined;
+  fiveStarRatingCount?: bigint | undefined;
   /** The number of ratings with a non-empty review text. */
-  nonEmptyReviewCount?: string | undefined;
+  nonEmptyReviewCount?: bigint | undefined;
   /** Identifier. Item rating summary resource name Format: publishers/{publisher}/items/{item}/ratingSummary */
   name?: string | undefined;
 }
@@ -349,11 +349,11 @@ export interface Chromewebstore_Date {
 /** Represents the value of a single metric */
 export interface MetricValue {
   /** The value of the metric. */
-  value?: string | undefined;
+  value?: bigint | undefined;
   /** The name of the metric */
   metric?: string | undefined;
   /** The unique user count associated with the metric (if applicable). */
-  uniqueUserCount?: string | undefined;
+  uniqueUserCount?: bigint | undefined;
 }
 export type MetricValueList = Array<MetricValue>;
 /** A single row of metrics and dimension values. */
@@ -837,13 +837,13 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rating: S.optional(S.Number),
-          threeStarRatingCount: S.optional(S.String),
-          oneStarRatingCount: S.optional(S.String),
-          twoStarRatingCount: S.optional(S.String),
-          fourStarRatingCount: S.optional(S.String),
-          ratingCount: S.optional(S.String),
-          fiveStarRatingCount: S.optional(S.String),
-          nonEmptyReviewCount: S.optional(S.String),
+          threeStarRatingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          oneStarRatingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          twoStarRatingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fourStarRatingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ratingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fiveStarRatingCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nonEmptyReviewCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "RatingSummary" });
@@ -952,9 +952,9 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
           metric: S.optional(S.String),
-          uniqueUserCount: S.optional(S.String),
+          uniqueUserCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MetricValue" });
     case 4:

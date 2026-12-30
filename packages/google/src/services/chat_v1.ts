@@ -502,7 +502,7 @@ export interface GoogleAppsCardV1DateTimePicker {
   /** A data source that's unique to a Google Workspace host application, such as Gmail emails, Google Calendar events, or Google Chat messages. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
   hostAppDataSource?: HostAppDataSourceMarkup | undefined;
   /** The default value displayed in the widget, in milliseconds since [Unix epoch time](https://en.wikipedia.org/wiki/Unix_time). Specify the value based on the type of picker (`DateTimePickerType`): * `DATE_AND_TIME`: a calendar date and time in UTC. For example, to represent January 1, 2023 at 12:00 PM UTC, use `1672574400000`. * `DATE_ONLY`: a calendar date at 00:00:00 UTC. For example, to represent January 1, 2023, use `1672531200000`. * `TIME_ONLY`: a time in UTC. For example, to represent 12:00 PM, use `43200000` (or `12 * 60 * 60 * 1000`). */
-  valueMsEpoch?: string | undefined;
+  valueMsEpoch?: bigint | undefined;
   /** The number representing the time zone offset from UTC, in minutes. If set, the `value_ms_epoch` is displayed in the specified time zone. If unset, the value defaults to the user's time zone setting. Note: This field is in minutes, whereas user interaction event payloads typically provide time zone offsets in milliseconds (divide by `60000` to convert). */
   timezoneOffsetDate?: number | undefined;
 }
@@ -1089,7 +1089,7 @@ export type SlashCommandMetadataTypeEnum = "TYPE_UNSPECIFIED" | "ADD" | "INVOKE"
 /** Annotation metadata for slash commands (/). */
 export interface SlashCommandMetadata {
   /** The command ID of the invoked slash command. */
-  commandId?: string | undefined;
+  commandId?: bigint | undefined;
   /** The type of slash command. */
   type?: SlashCommandMetadataTypeEnum | (string & {}) | undefined;
   /** The Chat app whose command was invoked. */
@@ -1424,7 +1424,7 @@ export interface QuotedMessageMetadata {
 /** Metadata about a [slash command](https://developers.google.com/workspace/chat/commands) in Google Chat. */
 export interface SlashCommand {
   /** The ID of the slash command. */
-  commandId?: string | undefined;
+  commandId?: bigint | undefined;
 }
 /** Wrapper around the card body of the dialog. */
 export interface Dialog {
@@ -5069,7 +5069,7 @@ function __c46(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           hostAppDataSource: S.optional(__S(1472, __c46, 0)),
-          valueMsEpoch: S.optional(S.String),
+          valueMsEpoch: S.optional(S.BigInt.pipe(T.BigIntString())),
           timezoneOffsetDate: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleAppsCardV1DateTimePicker" });
@@ -5853,7 +5853,7 @@ function __c68(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          commandId: S.optional(S.String),
+          commandId: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           bot: S.optional(__S(1632, __c51, 0)),
           triggersDialog: S.optional(S.Boolean),
@@ -5976,7 +5976,7 @@ function __c68(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          commandId: S.optional(S.String),
+          commandId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SlashCommand" });
     case 26:

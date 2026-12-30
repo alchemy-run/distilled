@@ -116,47 +116,47 @@ export type ClickhouseConfigMergeTreeLightweightMutationProjectionMode =
 /** Settings for the MergeTree table engine family. */
 export interface ClickhouseConfigMergeTree {
   /** If the number of active parts in a single partition exceeds the **parts_to_delay_insert** value, an **INSERT** artificially slows down. Default value: **1000** for versions 25.1 and higher, **150** for versions 24.12 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#parts_to_delay_insert). */
-  partsToDelayInsert?: string | undefined;
+  partsToDelayInsert?: bigint | undefined;
   /** If the number of active parts in a single partition exceeds the **parts_to_throw_insert** value, an **INSERT** is interrupted with the error "Too many parts (N). Merges are processing significantly slower than inserts". Default value: **3000** for versions 25.1 and higher, **300** for versions 24.12 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#parts_to_throw_insert). */
-  partsToThrowInsert?: string | undefined;
+  partsToThrowInsert?: bigint | undefined;
   /** If the number of inactive parts in a single partition in the table exceeds the **inactive_parts_to_delay_insert** value, an **INSERT** is artificially slowed down. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#inactive_parts_to_delay_insert). */
-  inactivePartsToDelayInsert?: string | undefined;
+  inactivePartsToDelayInsert?: bigint | undefined;
   /** If the number of inactive parts in a single partition more than the **inactive_parts_to_throw_insert** value, **INSERT** is interrupted with an error. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#inactive_parts_to_throw_insert). */
-  inactivePartsToThrowInsert?: string | undefined;
+  inactivePartsToThrowInsert?: bigint | undefined;
   /** The "Too many parts" check according to **parts_to_delay_insert** and **parts_to_throw_insert** will be active only if the average part size (in the relevant partition) is not larger than the specified threshold. If it is larger than the specified threshold, **INSERT** queries will be neither delayed or rejected. This allows to have hundreds of terabytes in a single table on a single server if the parts are successfully merged to larger parts. This does not affect the thresholds on inactive parts or total parts. Default value: **1073741824** (1 GiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#max_avg_part_size_for_too_many_parts). */
-  maxAvgPartSizeForTooManyParts?: string | undefined;
+  maxAvgPartSizeForTooManyParts?: bigint | undefined;
   /** If the total number of active parts in all partitions of a table exceeds the **max_parts_in_total** value, an **INSERT** is interrupted with the error "Too many parts (N)". Default value: **20000** for versions 25.2 and higher, **100000** for versions 25.1 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#max_parts_in_total). */
-  maxPartsInTotal?: string | undefined;
+  maxPartsInTotal?: bigint | undefined;
   /** How many tasks of merging and mutating parts are allowed simultaneously in ReplicatedMergeTree queue. Default value: **32** for versions 25.8 and higher, **16** for versions 25.7 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#max_replicated_merges_in_queue). */
-  maxReplicatedMergesInQueue?: string | undefined;
+  maxReplicatedMergesInQueue?: bigint | undefined;
   /** When there is less than the specified number of free entries in pool (or replicated queue), start to lower maximum size of merge to process (or to put in queue). This is to allow small merges to process - not filling the pool with long running merges. Default value: **8**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#number_of_free_entries_in_pool_to_lower_max_size_of_merge). */
-  numberOfFreeEntriesInPoolToLowerMaxSizeOfMerge?: string | undefined;
+  numberOfFreeEntriesInPoolToLowerMaxSizeOfMerge?: bigint | undefined;
   /** When there is less than specified number of free entries in pool, do not execute part mutations. This is to leave free threads for regular merges and to avoid "Too many parts" errors. Default value: **20**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#number_of_free_entries_in_pool_to_execute_mutation). */
-  numberOfFreeEntriesInPoolToExecuteMutation?: string | undefined;
+  numberOfFreeEntriesInPoolToExecuteMutation?: bigint | undefined;
   /** When there is less than specified number of free entries in pool, do not execute optimizing entire partition in the background (this task generated when set min_age_to_force_merge_seconds and enable min_age_to_force_merge_on_partition_only). This is to leave free threads for regular merges and avoid "Too many parts". Default value: **25**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#number_of_free_entries_in_pool_to_execute_optimize_entire_partition). */
-  numberOfFreeEntriesInPoolToExecuteOptimizeEntirePartition?: string | undefined;
+  numberOfFreeEntriesInPoolToExecuteOptimizeEntirePartition?: bigint | undefined;
   /** The maximum total part size (in bytes) to be merged into one part, with the minimum available resources in the background pool. Default value: **1048576** (1 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#max_bytes_to_merge_at_min_space_in_pool). */
-  maxBytesToMergeAtMinSpaceInPool?: string | undefined;
+  maxBytesToMergeAtMinSpaceInPool?: bigint | undefined;
   /** The maximum total parts size (in bytes) to be merged into one part, if there are enough resources available. Corresponds roughly to the maximum possible part size created by an automatic background merge. **0** means merges will be disabled. Default value: **161061273600** (150 GiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#max_bytes_to_merge_at_max_space_in_pool). */
-  maxBytesToMergeAtMaxSpaceInPool?: string | undefined;
+  maxBytesToMergeAtMaxSpaceInPool?: bigint | undefined;
   /** Minimum number of bytes in a data part that can be stored in Wide format. Default value: **10485760** (10 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#min_bytes_for_wide_part). */
-  minBytesForWidePart?: string | undefined;
+  minBytesForWidePart?: bigint | undefined;
   /** Minimum number of rows in a data part that can be stored in Wide format. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#min_rows_for_wide_part). */
-  minRowsForWidePart?: string | undefined;
+  minRowsForWidePart?: bigint | undefined;
   /** Minimum period to clean old queue logs, blocks hashes and parts. Default value: **30**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#cleanup_delay_period). */
-  cleanupDelayPeriod?: string | undefined;
+  cleanupDelayPeriod?: bigint | undefined;
   /** Maximum period to clean old queue logs, blocks hashes and parts. Default value: **300** (5 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#max_cleanup_delay_period). */
-  maxCleanupDelayPeriod?: string | undefined;
+  maxCleanupDelayPeriod?: bigint | undefined;
   /** Minimum time to wait before trying to select parts to merge again after no parts were selected. A lower setting value will trigger selecting tasks in background_schedule_pool frequently which result in large amount of requests to Keeper in large-scale clusters. Default value: **5000** (5 seconds). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#merge_selecting_sleep_ms). */
-  mergeSelectingSleepMs?: string | undefined;
+  mergeSelectingSleepMs?: bigint | undefined;
   /** Maximum time to wait before trying to select parts to merge again after no parts were selected. A lower setting value will trigger selecting tasks in background_schedule_pool frequently which result in large amount of requests to Keeper in large-scale clusters. Default value: **60000** (1 minute). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#max_merge_selecting_sleep_ms). */
-  maxMergeSelectingSleepMs?: string | undefined;
+  maxMergeSelectingSleepMs?: bigint | undefined;
   /** Merge parts if every part in the range is older than the specified value. **0** means disabled. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#min_age_to_force_merge_seconds). */
-  minAgeToForceMergeSeconds?: string | undefined;
+  minAgeToForceMergeSeconds?: bigint | undefined;
   /** Whether **min_age_to_force_merge_seconds** should be applied only on the entire partition and not on subset. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#min_age_to_force_merge_on_partition_only). */
   minAgeToForceMergeOnPartitionOnly?: boolean | undefined;
   /** The number of rows that are read from the merged parts into memory. Default value: **8192**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#merge_max_block_size). */
-  mergeMaxBlockSize?: string | undefined;
+  mergeMaxBlockSize?: bigint | undefined;
   /** Determines the behavior of background merges for MergeTree tables with projections. Default value: **DEDUPLICATE_MERGE_PROJECTION_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#deduplicate_merge_projection_mode). */
   deduplicateMergeProjectionMode?:
     | ClickhouseConfigMergeTreeDeduplicateMergeProjectionMode
@@ -166,31 +166,31 @@ export interface ClickhouseConfigMergeTree {
     | ClickhouseConfigMergeTreeLightweightMutationProjectionMode
     | undefined;
   /** The number of most recently inserted blocks for which ClickHouse Keeper stores hash sums to check for duplicates. Default value: **10000** for versions 25.9 and higher, **1000** for versions 25.8 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#replicated_deduplication_window). */
-  replicatedDeduplicationWindow?: string | undefined;
+  replicatedDeduplicationWindow?: bigint | undefined;
   /** The number of seconds after which the hash sums of the inserted blocks are removed from ClickHouse Keeper. Default value: **3600** (1 hour) for versions 25.10 and higher, **604800** (7 days) for versions 25.9 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#replicated_deduplication_window_seconds). */
-  replicatedDeduplicationWindowSeconds?: string | undefined;
+  replicatedDeduplicationWindowSeconds?: bigint | undefined;
   /** The number of most recently async inserted blocks for which ClickHouse Keeper stores hash sums to check for duplicates. Default value: **10000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#replicated_deduplication_window_for_async_inserts). */
-  replicatedDeduplicationWindowForAsyncInserts?: string | undefined;
+  replicatedDeduplicationWindowForAsyncInserts?: bigint | undefined;
   /** The number of seconds after which the hash sums of the async inserts are removed from ClickHouse Keeper. Default value: **604800** (7 days). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#replicated_deduplication_window_seconds_for_async_inserts). */
-  replicatedDeduplicationWindowSecondsForAsyncInserts?: string | undefined;
+  replicatedDeduplicationWindowSecondsForAsyncInserts?: bigint | undefined;
   /** Do fsync for every inserted part. Significantly decreases performance of inserts, not recommended to use with wide parts. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#fsync_after_insert). */
   fsyncAfterInsert?: boolean | undefined;
   /** Do fsync for part directory after all part operations (writes, renames, etc.). Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#fsync_part_directory). */
   fsyncPartDirectory?: boolean | undefined;
   /** Minimal number of compressed bytes to do fsync for part after fetch. **0** means disabled. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#min_compressed_bytes_to_fsync_after_fetch). */
-  minCompressedBytesToFsyncAfterFetch?: string | undefined;
+  minCompressedBytesToFsyncAfterFetch?: bigint | undefined;
   /** Minimal number of compressed bytes to do fsync for part after merge. **0** means disabled. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#min_compressed_bytes_to_fsync_after_merge). */
-  minCompressedBytesToFsyncAfterMerge?: string | undefined;
+  minCompressedBytesToFsyncAfterMerge?: bigint | undefined;
   /** Minimal number of rows to do fsync for part after merge. **0** means disabled. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#min_rows_to_fsync_after_merge). */
-  minRowsToFsyncAfterMerge?: string | undefined;
+  minRowsToFsyncAfterMerge?: bigint | undefined;
   /** Controls whether data parts are fully dropped in MergeTree tables when all rows in that part have expired according to their **TTL** settings. * **true** - the entire part is dropped if all rows in that part have expired according to their **TTL** settings. * **false** - only the rows that have expired based on their **TTL** settings are removed. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#ttl_only_drop_parts). */
   ttlOnlyDropParts?: boolean | undefined;
   /** Minimum delay in seconds before repeating a merge with delete TTL. Default value: **14400** (4 hours). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#merge_with_ttl_timeout). */
-  mergeWithTtlTimeout?: string | undefined;
+  mergeWithTtlTimeout?: bigint | undefined;
   /** Minimum delay in seconds before repeating a merge with recompression TTL. Default value: **14400** (4 hours). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#merge_with_recompression_ttl_timeout). */
-  mergeWithRecompressionTtlTimeout?: string | undefined;
+  mergeWithRecompressionTtlTimeout?: bigint | undefined;
   /** When there is more than specified number of merges with TTL entries in pool, do not assign new merge with TTL. This is to leave free threads for regular merges and avoid "Too many parts" errors. Default value: **2**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#max_number_of_merges_with_ttl_in_pool). */
-  maxNumberOfMergesWithTtlInPool?: string | undefined;
+  maxNumberOfMergesWithTtlInPool?: bigint | undefined;
   /** Only recalculate ttl info when **MATERIALIZE TTL**. Default value: **true** for versions 25.2 and higher, **false** for versions 25.1 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#materialize_ttl_recalculate_only). */
   materializeTtlRecalculateOnly?: boolean | undefined;
   /** Enables the check at table creation, that the data type of a column for sampling or sampling expression is correct. The data type must be one of unsigned integer types: UInt8, UInt16, UInt32, UInt64. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#check_sample_column_is_correct). */
@@ -209,11 +209,11 @@ export interface ClickhouseConfigCompression {
   /** Compression method to use for the specified combination of **min_part_size** and **min_part_size_ratio**. */
   method?: ClickhouseConfigCompressionMethod | undefined;
   /** The minimum size of a data part. */
-  minPartSize?: string | undefined;
+  minPartSize?: bigint | undefined;
   /** The ratio of the data part size to the table size. */
   minPartSizeRatio?: number | undefined;
   /** Compression level. */
-  level?: string | undefined;
+  level?: bigint | undefined;
 }
 export type ClickhouseConfigCompressionList = Array<ClickhouseConfigCompression>;
 /** Numeric key. */
@@ -277,37 +277,37 @@ export interface ClickhouseConfigExternalDictionaryLayout {
   /** Layout type. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#ways-to-store-dictionaries-in-memory). */
   type?: ClickhouseConfigExternalDictionaryLayoutType | undefined;
   /** Number of cells in the cache. Rounded up to a power of two. Applicable only for **CACHE** and **COMPLEX_KEY_CACHE** layout types. Default value: **1000000000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#cache). */
-  sizeInCells?: string | undefined;
+  sizeInCells?: bigint | undefined;
   /** Allows to read expired keys. Applicable only for **CACHE** and **COMPLEX_KEY_CACHE** layout types. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#cache). */
   allowReadExpiredKeys?: boolean | undefined;
   /** Max size of update queue. Applicable only for **CACHE** and **COMPLEX_KEY_CACHE** layout types. Default value: **100000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#cache). */
-  maxUpdateQueueSize?: string | undefined;
+  maxUpdateQueueSize?: bigint | undefined;
   /** Max timeout in milliseconds for push update task into queue. Applicable only for **CACHE** and **COMPLEX_KEY_CACHE** layout types. Default value: **10**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#cache). */
-  updateQueuePushTimeoutMilliseconds?: string | undefined;
+  updateQueuePushTimeoutMilliseconds?: bigint | undefined;
   /** Max wait timeout in milliseconds for update task to complete. Applicable only for **CACHE** and **COMPLEX_KEY_CACHE** layout types. Default value: **60000** (1 minute). For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#cache). */
-  queryWaitTimeoutMilliseconds?: string | undefined;
+  queryWaitTimeoutMilliseconds?: bigint | undefined;
   /** Max threads for cache dictionary update. Applicable only for **CACHE** and **COMPLEX_KEY_CACHE** layout types. Default value: **4**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#cache). */
-  maxThreadsForUpdates?: string | undefined;
+  maxThreadsForUpdates?: bigint | undefined;
   /** Initial dictionary key size. Applicable only for **FLAT** layout type. Default value: **1024**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#flat). */
-  initialArraySize?: string | undefined;
+  initialArraySize?: bigint | undefined;
   /** Maximum dictionary key size. Applicable only for **FLAT** layout type. Default value: **500000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#flat). */
-  maxArraySize?: string | undefined;
+  maxArraySize?: bigint | undefined;
   /** Allows to retrieve key attribute using **dictGetString** function. Enabling this option increases memory usage. Applicable only for **IP_TRIE** layout type. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#ip_trie). */
   accessToKeyFromAttributes?: boolean | undefined;
   /** Elementary read block size in bytes. Recommended to match SSD page size. Applicable only for **SSD_CACHE** and **COMPLEX_KEY_SSD_CACHE** layout types. Default value: **4096**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/statements/create/dictionary/layouts/ssd-cache#ssd_cache). */
-  blockSize?: string | undefined;
+  blockSize?: bigint | undefined;
   /** Maximum cache file size in bytes. Applicable only for **SSD_CACHE** and **COMPLEX_KEY_SSD_CACHE** layout types. Default value: **4294967296**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/statements/create/dictionary/layouts/ssd-cache#ssd_cache). */
-  fileSize?: string | undefined;
+  fileSize?: bigint | undefined;
   /** RAM buffer size for reading from SSD in bytes. Applicable only for **SSD_CACHE** and **COMPLEX_KEY_SSD_CACHE** layout types. Default value: **65536**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/statements/create/dictionary/layouts/ssd-cache#ssd_cache). */
-  readBufferSize?: string | undefined;
+  readBufferSize?: bigint | undefined;
   /** RAM buffer size for writing to SSD in bytes. Applicable only for **SSD_CACHE** and **COMPLEX_KEY_SSD_CACHE** layout types. Default value: **4096**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/statements/create/dictionary/layouts/ssd-cache#ssd_cache). */
-  writeBufferSize?: string | undefined;
+  writeBufferSize?: bigint | undefined;
 }
 export interface ClickhouseConfigExternalDictionaryRange {
   /** Minimum dictionary lifetime. */
-  min?: string | undefined;
+  min?: bigint | undefined;
   /** Maximum dictionary lifetime. */
-  max?: string | undefined;
+  max?: bigint | undefined;
 }
 export interface ClickhouseConfigExternalDictionaryHttpSourceHeader {
   /** Header name. */
@@ -329,9 +329,9 @@ export interface ClickhouseConfigExternalDictionaryMysqlSourceReplica {
   /** MySQL host of the replica. */
   host?: string | undefined;
   /** The priority of the replica that ClickHouse takes into account when connecting. Replica with the highest priority should have this field set to the lowest number. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Port to use when connecting to the replica. If a port is not specified for a replica, ClickHouse uses the port specified for the source. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Name of the MySQL database user. If a user is not specified for a replica, ClickHouse uses the user specified for the source. */
   user?: string | undefined;
   /** Password of the MySQL database user. If a password is not specified for a replica, ClickHouse uses the password specified for the source. */
@@ -345,7 +345,7 @@ export interface ClickhouseConfigExternalDictionaryMysqlSource {
   /** Table name. */
   table?: string | undefined;
   /** Port to use when connecting to a replica of the dictionary source. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Name of the user for replicas of the dictionary source. */
   user?: string | undefined;
   /** Password of the user for replicas of the dictionary source. */
@@ -369,7 +369,7 @@ export interface ClickhouseConfigExternalDictionaryClickhouseSource {
   /** ClickHouse host. */
   host?: string | undefined;
   /** Port to use when connecting to the host. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Name of the ClickHouse database user. */
   user?: string | undefined;
   /** Password of the ClickHouse database user. */
@@ -387,7 +387,7 @@ export interface ClickhouseConfigExternalDictionaryMongodbSource {
   /** MongoDB host. */
   host?: string | undefined;
   /** Port to use when connecting to the host. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Name of the MongoDB database user. */
   user?: string | undefined;
   /** Password of the MongoDB database user. */
@@ -413,7 +413,7 @@ export interface ClickhouseConfigExternalDictionaryPostgresqlSource {
   /** PostgreSQL hosts. */
   hosts?: StringList | undefined;
   /** Port to use when connecting to the PostgreSQL hosts. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Name of the PostrgreSQL database user. */
   user?: string | undefined;
   /** Password of the PostrgreSQL database user. */
@@ -427,9 +427,9 @@ export interface ClickhouseConfigExternalDictionaryPostgresqlSourceV2Replica {
   /** PostgreSQL host of the replica. */
   host?: string | undefined;
   /** The priority of the replica. Lower values have higher priority. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Port to use when connecting to the replica. Inherits the source port when omitted. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** PostgreSQL user for the replica. Inherits the source user when omitted. */
   user?: string | undefined;
   /** PostgreSQL password for the replica. Inherits the source password when omitted. */
@@ -455,7 +455,7 @@ export interface ClickhouseConfigExternalDictionaryPostgresqlSourceV2 {
   /** PostgreSQL replicas used as dictionary sources. */
   replicas?: ClickhouseConfigExternalDictionaryPostgresqlSourceV2ReplicaList | undefined;
   /** Port to use when connecting to the PostgreSQL hosts. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Default PostgreSQL user for replicas. */
   user?: string | undefined;
   /** Password of the PostgreSQL database user. */
@@ -489,7 +489,7 @@ export interface ClickhouseConfigExternalDictionary {
   /** Layout determining how to store the dictionary in memory. For details, see https://clickhouse.com/docs/sql-reference/dictionaries#ways-to-store-dictionaries-in-memory. */
   layout?: ClickhouseConfigExternalDictionaryLayout | undefined;
   /** Fixed interval between dictionary updates. */
-  fixedLifetime?: string | undefined;
+  fixedLifetime?: bigint | undefined;
   /** Range of intervals between dictionary updates for ClickHouse to choose from. */
   lifetimeRange?: ClickhouseConfigExternalDictionaryRange | undefined;
   /** HTTP source for the dictionary. */
@@ -510,9 +510,9 @@ export interface ClickhouseConfigExternalDictionary {
 export type ClickhouseConfigExternalDictionaryList = Array<ClickhouseConfigExternalDictionary>;
 export interface ClickhouseConfigGraphiteRollupPatternRetention {
   /** The minimum age of the data in seconds. */
-  age?: string | undefined;
+  age?: bigint | undefined;
   /** Precision of determining the age of the data, in seconds. Should be a divisor for 86400 (seconds in a day). */
-  precision?: string | undefined;
+  precision?: bigint | undefined;
 }
 export type ClickhouseConfigGraphiteRollupPatternRetentionList =
   Array<ClickhouseConfigGraphiteRollupPatternRetention>;
@@ -607,17 +607,17 @@ export interface ClickhouseConfigKafka {
   /** Enable OpenSSL's builtin broker (server) certificate verification. Default value: **true**. */
   enableSslCertificateVerification?: boolean | undefined;
   /** Maximum allowed time between calls to consume messages for high-level consumers. If this interval is exceeded the consumer is considered failed and the group will rebalance in order to reassign the partitions to another consumer group member. Default value: **300000** (5 minutes). */
-  maxPollIntervalMs?: string | undefined;
+  maxPollIntervalMs?: bigint | undefined;
   /** Client group session and failure detection timeout. The consumer sends periodic heartbeats (heartbeat.interval.ms) to indicate its liveness to the broker. If no hearts are received by the broker for a group member within the session timeout, the broker will remove the consumer from the group and trigger a rebalance. Default value: **45000** (45 seconds). */
-  sessionTimeoutMs?: string | undefined;
+  sessionTimeoutMs?: bigint | undefined;
   /** Debug context to enable. */
   debug?: ClickhouseConfigKafkaDebug | undefined;
   /** Action to take when there is no initial offset in offset store or the desired offset is out of range. Default value: **AUTO_OFFSET_RESET_LARGEST**. */
   autoOffsetReset?: ClickhouseConfigKafkaAutoOffsetReset | undefined;
   /** Maximum Kafka protocol request message size. Default value: **1000000**. */
-  messageMaxBytes?: string | undefined;
+  messageMaxBytes?: bigint | undefined;
   /** Maximum size (in bytes) of all messages batched in one MessageSet, including protocol framing overhead. Default value: **1000000**. */
-  batchSize?: string | undefined;
+  batchSize?: bigint | undefined;
 }
 export interface ClickhouseConfigKafkaTopic {
   /** Kafka topic name. */
@@ -647,20 +647,20 @@ export type ClickhouseConfigQueryMaskingRuleList = Array<ClickhouseConfigQueryMa
 /** Query cache configuration. */
 export interface ClickhouseConfigQueryCache {
   /** The maximum cache size in bytes. Default value: **1073741824** (1 GiB). */
-  maxSizeInBytes?: string | undefined;
+  maxSizeInBytes?: bigint | undefined;
   /** The maximum number of **SELECT** query results stored in the cache. Default value: **1024**. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** The maximum size in bytes **SELECT** query results may have to be saved in the cache. Default value: **1048576** (1 MiB). */
-  maxEntrySizeInBytes?: string | undefined;
+  maxEntrySizeInBytes?: bigint | undefined;
   /** The maximum number of rows **SELECT** query results may have to be saved in the cache. Default value: **30000000**. */
-  maxEntrySizeInRows?: string | undefined;
+  maxEntrySizeInRows?: bigint | undefined;
 }
 /** JDBC bridge configuration for queries to external databases. */
 export interface ClickhouseConfigJdbcBridge {
   /** Host of jdbc bridge. */
   host?: string | undefined;
   /** Port of jdbc bridge. Default value: **9019**. */
-  port?: string | undefined;
+  port?: bigint | undefined;
 }
 /** ClickHouse macro. */
 export interface ClickhouseConfigMacro {
@@ -678,147 +678,147 @@ export interface ClickhouseConfigTls {
 /** ClickHouse configuration settings. Supported settings are a subset of settings described in [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings). */
 export interface ClickhouseConfig {
   /** Sets the number of threads performing background merges and mutations for MergeTree-engine tables. Default value: **16**. Change of the setting is applied with restart on value decrease and without restart on value increase. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#background_pool_size). */
-  backgroundPoolSize?: string | undefined;
+  backgroundPoolSize?: bigint | undefined;
   /** Sets a ratio between the number of threads and the number of background merges and mutations that can be executed concurrently. For example, if the ratio equals to **2** and **background_pool_size** is set to **16** then ClickHouse can execute **32** background merges concurrently. This is possible, because background operations could be suspended and postponed. This is needed to give small merges more execution priority. Default value: **2**. Change of the setting is applied with restart on value decrease and without restart on value increase. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#background_merges_mutations_concurrency_ratio). */
-  backgroundMergesMutationsConcurrencyRatio?: string | undefined;
+  backgroundMergesMutationsConcurrencyRatio?: bigint | undefined;
   /** The maximum number of threads that will be used for constantly executing some lightweight periodic operations for replicated tables, Kafka streaming, and DNS cache updates. Default value: **512**. Change of the setting is applied with restart on value decrease and without restart on value increase. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#background_schedule_pool_size). */
-  backgroundSchedulePoolSize?: string | undefined;
+  backgroundSchedulePoolSize?: bigint | undefined;
   /** The maximum number of threads that will be used for fetching data parts from another replica for MergeTree-engine tables in a background. Default value: **32** for versions 25.1 and higher, **16** for versions 24.12 and lower. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#background_fetches_pool_size). */
-  backgroundFetchesPoolSize?: string | undefined;
+  backgroundFetchesPoolSize?: bigint | undefined;
   /** The maximum number of threads that will be used for moving data parts to another disk or volume for MergeTree-engine tables in a background. Default value: **8**. Change of the setting is applied with restart on value decrease and without restart on value increase. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#background_move_pool_size). */
-  backgroundMovePoolSize?: string | undefined;
+  backgroundMovePoolSize?: bigint | undefined;
   /** The maximum number of threads that will be used for executing distributed sends. Default value: **16**. Change of the setting is applied with restart on value decrease and without restart on value increase. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#background_distributed_schedule_pool_size). */
-  backgroundDistributedSchedulePoolSize?: string | undefined;
+  backgroundDistributedSchedulePoolSize?: bigint | undefined;
   /** The maximum number of threads that will be used for performing flush operations for Buffer-engine tables in the background. Default value: **16**. Change of the setting is applied with restart on value decrease and without restart on value increase. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#background_buffer_flush_schedule_pool_size). */
-  backgroundBufferFlushSchedulePoolSize?: string | undefined;
+  backgroundBufferFlushSchedulePoolSize?: bigint | undefined;
   /** The maximum number of threads that will be used for executing background operations for message streaming. Default value: **16**. Change of the setting is applied with restart on value decrease and without restart on value increase. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#background_message_broker_schedule_pool_size). */
-  backgroundMessageBrokerSchedulePoolSize?: string | undefined;
+  backgroundMessageBrokerSchedulePoolSize?: bigint | undefined;
   /** The maximum number of threads that will be used for performing a variety of operations (mostly garbage collection) for MergeTree-engine tables in a background. Default value: **8**. Change of the setting is applied with restart on value decrease and without restart on value increase. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#background_common_pool_size). */
-  backgroundCommonPoolSize?: string | undefined;
+  backgroundCommonPoolSize?: bigint | undefined;
   /** The maximum number of threads that will be used for executing **BACKUP** and **RESTORE** requests. Default value: **64**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/reference/settings/server-settings/settings/max-backups#max_backups_io_thread_pool_size). */
-  maxBackupsIoThreadPoolSize?: string | undefined;
+  maxBackupsIoThreadPoolSize?: bigint | undefined;
   /** Lazy loading of dictionaries. If enabled, then each dictionary is loaded on the first use. Otherwise, the server loads all dictionaries at startup. Default value: **true** for versions 25.1 and higher, **false** for versions 24.12 and lower. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#dictionaries_lazy_load). */
   dictionariesLazyLoad?: boolean | undefined;
   /** Enables or disables wait for running queries finish before shutdown. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#shutdown_wait_unfinished_queries). */
   shutdownWaitUnfinishedQueries?: boolean | undefined;
   /** Delay in seconds to wait for unfinished queries before shutdown. Default value: **60** (1 minute). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#shutdown_wait_unfinished). */
-  shutdownWaitUnfinished?: string | undefined;
+  shutdownWaitUnfinished?: bigint | undefined;
   /** Logging level. */
   logLevel?: ClickhouseConfigLogLevel | undefined;
   /** The maximum size that query_log can grow to before old data will be removed. If set to **0**, automatic removal of query_log data based on size is disabled. Default value: **1073741824** (1 GiB). */
-  queryLogRetentionSize?: string | undefined;
+  queryLogRetentionSize?: bigint | undefined;
   /** The maximum time that query_log records will be retained before removal. If set to **0**, automatic removal of query_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  queryLogRetentionTime?: string | undefined;
+  queryLogRetentionTime?: bigint | undefined;
   /** Enables or disables query_thread_log system table. Default value: **true**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/query_thread_log). */
   queryThreadLogEnabled?: boolean | undefined;
   /** The maximum size that query_thread_log can grow to before old data will be removed. If set to **0**, automatic removal of query_thread_log data based on size is disabled. Default value: **536870912** (512 MiB). */
-  queryThreadLogRetentionSize?: string | undefined;
+  queryThreadLogRetentionSize?: bigint | undefined;
   /** The maximum time that query_thread_log records will be retained before removal. If set to **0**, automatic removal of query_thread_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  queryThreadLogRetentionTime?: string | undefined;
+  queryThreadLogRetentionTime?: bigint | undefined;
   /** The maximum size that part_log can grow to before old data will be removed. If set to **0**, automatic removal of part_log data based on size is disabled. Default value: **536870912** (512 MiB). */
-  partLogRetentionSize?: string | undefined;
+  partLogRetentionSize?: bigint | undefined;
   /** The maximum time that part_log records will be retained before removal. If set to **0**, automatic removal of part_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  partLogRetentionTime?: string | undefined;
+  partLogRetentionTime?: bigint | undefined;
   /** Enables or disables metric_log system table. Default value: **false** for versions 25.1 and higher, **true** for versions 24.12 and lower. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/metric_log). */
   metricLogEnabled?: boolean | undefined;
   /** The maximum size that metric_log can grow to before old data will be removed. If set to **0**, automatic removal of metric_log data based on size is disabled. Default value: **536870912** (512 MiB). */
-  metricLogRetentionSize?: string | undefined;
+  metricLogRetentionSize?: bigint | undefined;
   /** The maximum time that metric_log records will be retained before removal. If set to **0**, automatic removal of metric_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  metricLogRetentionTime?: string | undefined;
+  metricLogRetentionTime?: bigint | undefined;
   /** Enables or disables trace_log system table. Default value: **true** for versions 25.2 and higher, **false** for versions 25.1 and lower. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/trace_log). */
   traceLogEnabled?: boolean | undefined;
   /** The maximum size that trace_log can grow to before old data will be removed. If set to **0**, automatic removal of trace_log data based on size is disabled. Default value: **536870912** (512 MiB). */
-  traceLogRetentionSize?: string | undefined;
+  traceLogRetentionSize?: bigint | undefined;
   /** The maximum time that trace_log records will be retained before removal. If set to **0**, automatic removal of trace_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  traceLogRetentionTime?: string | undefined;
+  traceLogRetentionTime?: bigint | undefined;
   /** Enables or disables text_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/text_log). */
   textLogEnabled?: boolean | undefined;
   /** The maximum size that text_log can grow to before old data will be removed. If set to **0**, automatic removal of text_log data based on size is disabled. Default value: **536870912** (512 MiB). */
-  textLogRetentionSize?: string | undefined;
+  textLogRetentionSize?: bigint | undefined;
   /** The maximum time that text_log records will be retained before removal. If set to **0**, automatic removal of text_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  textLogRetentionTime?: string | undefined;
+  textLogRetentionTime?: bigint | undefined;
   /** Logging level for text_log system table. Default value: **TRACE**. Change of the setting is applied with restart. */
   textLogLevel?: ClickhouseConfigLogLevel | undefined;
   /** Enables or disables opentelemetry_span_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/opentelemetry_span_log). */
   opentelemetrySpanLogEnabled?: boolean | undefined;
   /** The maximum size that opentelemetry_span_log can grow to before old data will be removed. If set to **0**, automatic removal of opentelemetry_span_log data based on size is disabled. Default value: **0**. */
-  opentelemetrySpanLogRetentionSize?: string | undefined;
+  opentelemetrySpanLogRetentionSize?: bigint | undefined;
   /** The maximum time that opentelemetry_span_log records will be retained before removal. If set to **0**, automatic removal of opentelemetry_span_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  opentelemetrySpanLogRetentionTime?: string | undefined;
+  opentelemetrySpanLogRetentionTime?: bigint | undefined;
   /** Enables or disables query_views_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/query_views_log). */
   queryViewsLogEnabled?: boolean | undefined;
   /** The maximum size that query_views_log can grow to before old data will be removed. If set to **0**, automatic removal of query_views_log data based on size is disabled. Default value: **0**. */
-  queryViewsLogRetentionSize?: string | undefined;
+  queryViewsLogRetentionSize?: bigint | undefined;
   /** The maximum time that query_views_log records will be retained before removal. If set to **0**, automatic removal of query_views_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  queryViewsLogRetentionTime?: string | undefined;
+  queryViewsLogRetentionTime?: bigint | undefined;
   /** Enables or disables asynchronous_metric_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/asynchronous_metric_log). */
   asynchronousMetricLogEnabled?: boolean | undefined;
   /** The maximum size that asynchronous_metric_log can grow to before old data will be removed. If set to **0**, automatic removal of asynchronous_metric_log data based on size is disabled. Default value: **0**. */
-  asynchronousMetricLogRetentionSize?: string | undefined;
+  asynchronousMetricLogRetentionSize?: bigint | undefined;
   /** The maximum time that asynchronous_metric_log records will be retained before removal. If set to **0**, automatic removal of asynchronous_metric_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  asynchronousMetricLogRetentionTime?: string | undefined;
+  asynchronousMetricLogRetentionTime?: bigint | undefined;
   /** Enables or disables session_log system table. Default value: **true** for versions 25.3 and higher, **false** for versions 25.2 and lower. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/session_log). */
   sessionLogEnabled?: boolean | undefined;
   /** The maximum size that session_log can grow to before old data will be removed. If set to **0**, automatic removal of session_log data based on size is disabled. Default value: **536870912** (512 MiB) for versions 25.3 and higher, **0** for versions 25.2 and lower. */
-  sessionLogRetentionSize?: string | undefined;
+  sessionLogRetentionSize?: bigint | undefined;
   /** The maximum time that session_log records will be retained before removal. If set to **0**, automatic removal of session_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  sessionLogRetentionTime?: string | undefined;
+  sessionLogRetentionTime?: bigint | undefined;
   /** Enables or disables zookeeper_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/zookeeper_log). */
   zookeeperLogEnabled?: boolean | undefined;
   /** The maximum size that zookeeper_log can grow to before old data will be removed. If set to **0**, automatic removal of zookeeper_log data based on size is disabled. Default value: **0**. */
-  zookeeperLogRetentionSize?: string | undefined;
+  zookeeperLogRetentionSize?: bigint | undefined;
   /** The maximum time that zookeeper_log records will be retained before removal. If set to **0**, automatic removal of zookeeper_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  zookeeperLogRetentionTime?: string | undefined;
+  zookeeperLogRetentionTime?: bigint | undefined;
   /** Enables or disables asynchronous_insert_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/asynchronous_insert_log). */
   asynchronousInsertLogEnabled?: boolean | undefined;
   /** The maximum size that asynchronous_insert_log can grow to before old data will be removed. If set to **0**, automatic removal of asynchronous_insert_log data based on size is disabled. Default value: **0**. */
-  asynchronousInsertLogRetentionSize?: string | undefined;
+  asynchronousInsertLogRetentionSize?: bigint | undefined;
   /** The maximum time that asynchronous_insert_log records will be retained before removal. If set to **0**, automatic removal of asynchronous_insert_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  asynchronousInsertLogRetentionTime?: string | undefined;
+  asynchronousInsertLogRetentionTime?: bigint | undefined;
   /** Enables or disables processors_profile_log system table. Default value: **true** for versions 25.2 and higher, **false** for versions 25.1 and lower. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/processors_profile_log). */
   processorsProfileLogEnabled?: boolean | undefined;
   /** The maximum size that processors_profile_log can grow to before old data will be removed. If set to **0**, automatic removal of processors_profile_log data based on size is disabled. Default value: **0**. */
-  processorsProfileLogRetentionSize?: string | undefined;
+  processorsProfileLogRetentionSize?: bigint | undefined;
   /** The maximum time that processors_profile_log records will be retained before removal. If set to **0**, automatic removal of processors_profile_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  processorsProfileLogRetentionTime?: string | undefined;
+  processorsProfileLogRetentionTime?: bigint | undefined;
   /** Enables or disables error_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/error_log). */
   errorLogEnabled?: boolean | undefined;
   /** The maximum size that error_log can grow to before old data will be removed. If set to **0**, automatic removal of error_log data based on size is disabled. Default value: **0**. */
-  errorLogRetentionSize?: string | undefined;
+  errorLogRetentionSize?: bigint | undefined;
   /** The maximum time that error_log records will be retained before removal. If set to **0**, automatic removal of error_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  errorLogRetentionTime?: string | undefined;
+  errorLogRetentionTime?: bigint | undefined;
   /** Enables or disables query_metric_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/query_metric_log). */
   queryMetricLogEnabled?: boolean | undefined;
   /** The maximum size that query_metric_log can grow to before old data will be removed. If set to **0**, automatic removal of query_metric_log data based on size is disabled. Default value: **536870912** (512 MiB). */
-  queryMetricLogRetentionSize?: string | undefined;
+  queryMetricLogRetentionSize?: bigint | undefined;
   /** The maximum time that query_metric_log records will be retained before removal. If set to **0**, automatic removal of query_metric_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  queryMetricLogRetentionTime?: string | undefined;
+  queryMetricLogRetentionTime?: bigint | undefined;
   /** Enables or disables s3queue_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/s3queue_log). */
   s3queueLogEnabled?: boolean | undefined;
   /** The maximum size that s3queue_log can grow to before old data will be removed. If set to **0**, automatic removal of s3queue_log data based on size is disabled. Default value: **536870912** (512 MiB). */
-  s3queueLogRetentionSize?: string | undefined;
+  s3queueLogRetentionSize?: bigint | undefined;
   /** The maximum time that s3queue_log records will be retained before removal. If set to **0**, automatic removal of s3queue_log data based on time is disabled. Default value: **2592000000** (30 days). */
-  s3queueLogRetentionTime?: string | undefined;
+  s3queueLogRetentionTime?: bigint | undefined;
   /** The maximum time that automatically detached data parts with a non-empty reason will be retained before removal. The retention period starts when a data part is moved to the detached directory. If set to **0**, automatic removal of these data parts is disabled. Default value: **2592000000** (30 days). */
-  automaticallyDetachedDataPartsRetentionTime?: string | undefined;
+  automaticallyDetachedDataPartsRetentionTime?: bigint | undefined;
   /** The maximum time that manually detached data parts with an empty reason will be retained before removal. These data parts are detached using **ALTER TABLE DETACH PARTITION|PART**. The retention period starts when a data part is moved to the detached directory. If set to **0**, automatic removal of these data parts is disabled. Default value: **0**. */
-  manuallyDetachedDataPartsRetentionTime?: string | undefined;
+  manuallyDetachedDataPartsRetentionTime?: bigint | undefined;
   /** Access control settings. */
   accessControlImprovements?: ClickhouseConfigAccessControlImprovements | undefined;
   /** Maximum number of inbound connections. Default value: **4096**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#max_connections). */
-  maxConnections?: string | undefined;
+  maxConnections?: bigint | undefined;
   /** Maximum number of concurrently executed queries. Default value: **500**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#max_concurrent_queries). */
-  maxConcurrentQueries?: string | undefined;
+  maxConcurrentQueries?: bigint | undefined;
   /** Maximum size of the table that can be deleted using **DROP** or **TRUNCATE** query. Default value: **50000000000** (48828125 KiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#max_table_size_to_drop). */
-  maxTableSizeToDrop?: string | undefined;
+  maxTableSizeToDrop?: bigint | undefined;
   /** Maximum size of the partition that can be deleted using **DROP** or **TRUNCATE** query. Default value: **50000000000** (48828125 KiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#max_partition_size_to_drop). */
-  maxPartitionSizeToDrop?: string | undefined;
+  maxPartitionSizeToDrop?: bigint | undefined;
   /** The number of seconds that ClickHouse waits for incoming requests for HTTP protocol before closing the connection. Default value: **3** for versions 25.10 and higher, **30** for versions 25.9 and lower. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#keep_alive_timeout). */
-  keepAliveTimeout?: string | undefined;
+  keepAliveTimeout?: bigint | undefined;
   /** Cache size (in bytes) for uncompressed data used by table engines from the MergeTree family. **0** means disabled. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#uncompressed_cache_size). */
-  uncompressedCacheSize?: string | undefined;
+  uncompressedCacheSize?: bigint | undefined;
   /** Maximum size (in bytes) of the cache of "marks" used by MergeTree tables. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#mark_cache_size). */
-  markCacheSize?: string | undefined;
+  markCacheSize?: bigint | undefined;
   /** The server's time zone to be used in DateTime fields conversions. Specified as an IANA identifier. Default value: **Europe/Moscow**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#timezone). */
   timezone?: string | undefined;
   /** Enables or disables geobase. Default value: **false** for versions 25.8 and higher, **true** for versions 25.7 and lower. Change of the setting is applied with restart. */
@@ -830,21 +830,21 @@ export interface ClickhouseConfig {
   /** Default table path in ZooKeeper or ClickHouse Keeper when ReplicatedMergeTree engine arguments are omitted. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#default_replica_path). */
   defaultReplicaPath?: string | undefined;
   /** Whenever server memory usage becomes larger than every next step in number of bytes the memory profiler will collect the allocating stack trace. **0** means disabled memory profiler. Default value: **0**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#total_memory_profiler_step). */
-  totalMemoryProfilerStep?: string | undefined;
+  totalMemoryProfilerStep?: bigint | undefined;
   /** Allows to collect random allocations and de-allocations and writes them in the system.trace_log system table with trace_type equal to a MemorySample with the specified probability. Default value: **0**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#total_memory_tracker_sample_probability). */
   totalMemoryTrackerSampleProbability?: number | undefined;
   /** Maximum number of threads to parse and insert data in background. If set to **0**, asynchronous mode is disabled. Default value: **16**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#async_insert_threads). */
-  asyncInsertThreads?: string | undefined;
+  asyncInsertThreads?: bigint | undefined;
   /** The maximum number of threads to execute **BACKUP** requests. Default value: **16**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#backup_threads). */
-  backupThreads?: string | undefined;
+  backupThreads?: bigint | undefined;
   /** The maximum number of threads to execute **RESTORE** requests. Default value: **16**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#restore_threads). */
-  restoreThreads?: string | undefined;
+  restoreThreads?: bigint | undefined;
   /** Size of cache for vector similarity indexes, in bytes. **0** means disabled. Default value: **5368709120** (5 GiB). Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#vector_similarity_index_cache_size). */
-  vectorSimilarityIndexCacheSize?: string | undefined;
+  vectorSimilarityIndexCacheSize?: bigint | undefined;
   /** Size of cache for vector similarity indexes, in entries. **0** means disabled. Default value: **10000000**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#vector_similarity_index_cache_max_entries). */
-  vectorSimilarityIndexCacheMaxEntries?: string | undefined;
+  vectorSimilarityIndexCacheMaxEntries?: bigint | undefined;
   /** The maximum number of threads to use for building vector indexes. **0** means unlimited. Default value: **16**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#max_build_vector_similarity_index_thread_pool_size). */
-  maxBuildVectorSimilarityIndexThreadPoolSize?: string | undefined;
+  maxBuildVectorSimilarityIndexThreadPoolSize?: bigint | undefined;
   /** Settings for the MergeTree table engine family. Change of the settings of **merge_tree** is applied with restart. */
   mergeTree?: ClickhouseConfigMergeTree | undefined;
   /** Data compression settings for MergeTree engine tables. Change of the settings of **compression** is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#compression). */
@@ -876,23 +876,23 @@ export interface ClickhouseConfig {
   /** TLS configuration for outgoing connections from ClickHouse. Change of the settings of **tls** is applied with restart. */
   tls?: ClickhouseConfigTls | undefined;
   /** The interval in seconds before reloading built-in dictionaries. Default value: **3600**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#builtin_dictionaries_reload_interval). */
-  builtinDictionariesReloadInterval?: string | undefined;
+  builtinDictionariesReloadInterval?: bigint | undefined;
 }
 export interface Resources {
   /** ID of the preset for computational resources available to a host (CPU, memory etc.). All available presets are listed in the [documentation](/docs/managed-clickhouse/concepts/instance-types) */
   resourcePresetId?: string | undefined;
   /** Volume of the storage available to a host, in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Type of the storage environment for the host. Possible values: * network-hdd - network HDD drive, * network-ssd - network SSD drive, * local-ssd - local SSD storage. */
   diskTypeId?: string | undefined;
 }
 export interface DiskSizeAutoscaling {
   /** Amount of used storage for automatic disk scaling in the maintenance window, 0 means disabled, in percent. */
-  plannedUsageThreshold?: string | undefined;
+  plannedUsageThreshold?: bigint | undefined;
   /** Amount of used storage for immediately automatic disk scaling, 0 means disabled, in percent. */
-  emergencyUsageThreshold?: string | undefined;
+  emergencyUsageThreshold?: bigint | undefined;
   /** Limit on how large the storage for database instances can automatically grow, in bytes. */
-  diskSizeLimit?: string | undefined;
+  diskSizeLimit?: bigint | undefined;
 }
 export interface ShardConfigSpecClickhouse {
   /** ClickHouse settings for the shard. */
@@ -900,7 +900,7 @@ export interface ShardConfigSpecClickhouse {
   /** Computational resources for the shard. */
   resources?: Resources | undefined;
   /** Relative weight of the shard considered when writing data to the cluster. For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/operations/table_engines/distributed/). */
-  weight?: string | undefined;
+  weight?: bigint | undefined;
   /** Disk size autoscaling settings. */
   diskSizeAutoscaling?: DiskSizeAutoscaling | undefined;
 }
@@ -1134,7 +1134,7 @@ export type UserSettingsJoinAlgorithmList = Array<UserSettingsJoinAlgorithm>;
 /** ClickHouse user settings. Supported settings are a subset of settings described in [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/). */
 export interface UserSettings {
   /** Restricts permissions for non-DDL queries. To restrict permissions for DDL queries, use **allow_ddl** instead. * **0** - no restrictions. * **1** - only read data queries are allowed. * **2** - read data and change settings queries are allowed. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/permissions-for-queries#readonly). */
-  readonly?: string | undefined;
+  readonly?: bigint | undefined;
   /** Allows or denies DDL queries (e.g., **CREATE**, **ALTER**, **RENAME**, etc). Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/permissions-for-queries#allow_ddl). */
   allowDdl?: boolean | undefined;
   /** Enables or disables introspection functions for query profiling. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#allow_introspection_functions). */
@@ -1146,35 +1146,35 @@ export interface UserSettings {
   /** Enables asynchronous connection creation and query sending while executing remote query. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/reference/settings/session-settings/async#async_query_sending_for_remote). */
   asyncQuerySendingForRemote?: boolean | undefined;
   /** Connection timeout in milliseconds. Default value: **10000** (10 seconds). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#connect_timeout). */
-  connectTimeout?: string | undefined;
+  connectTimeout?: bigint | undefined;
   /** The timeout in milliseconds for connecting to a remote server for a Distributed table engine. Applies only if the cluster uses sharding and replication. If unsuccessful, several attempts are made to connect to various replicas. Default value: **1000** (1 second). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#connect_timeout_with_failover_ms). */
-  connectTimeoutWithFailover?: string | undefined;
+  connectTimeoutWithFailover?: bigint | undefined;
   /** The timeout in milliseconds for connecting to a remote server for a Distributed table engine, for secure connections. Applies only if the cluster uses sharding and replication. If unsuccessful, several attempts are made to connect to various replicas. Default value: **1000** (1 second). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#connect_timeout_with_failover_secure_ms). */
-  connectTimeoutWithFailoverSecure?: string | undefined;
+  connectTimeoutWithFailoverSecure?: bigint | undefined;
   /** The maximum number of connection attempts with each replica for the Distributed table engine. Default value: **3**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#connections_with_failover_max_tries). */
-  connectionsWithFailoverMaxTries?: string | undefined;
+  connectionsWithFailoverMaxTries?: bigint | undefined;
   /** Receive timeout in milliseconds. Default value: **300000** (5 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#receive_timeout). */
-  receiveTimeout?: string | undefined;
+  receiveTimeout?: bigint | undefined;
   /** Send timeout in milliseconds. Default value: **300000** (5 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#send_timeout). */
-  sendTimeout?: string | undefined;
+  sendTimeout?: bigint | undefined;
   /** Timeout to close idle TCP connections after specified time has elapsed, in milliseconds. Default value: **3600000** (1 hour). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#idle_connection_timeout). */
-  idleConnectionTimeout?: string | undefined;
+  idleConnectionTimeout?: bigint | undefined;
   /** Checks that the speed is not too low after the specified time has elapsed, in milliseconds. It is checked that execution speed is not less that specified in **min_execution_speed** parameter. Default value: **60000** (1 minute). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#timeout_before_checking_execution_speed). */
-  timeoutBeforeCheckingExecutionSpeed?: string | undefined;
+  timeoutBeforeCheckingExecutionSpeed?: bigint | undefined;
   /** Enables or disables the quorum writes. If the value is less than **2**, then the quorum writes is disabled, otherwise it is enabled. When used, write quorum guarantees that ClickHouse has written data to the quorum of **insert_quorum** replicas with no errors until the **insert_quorum_timeout** expires. All replicas in the quorum are in the consistent state, meaning that they contain linearized data from the previous **INSERT** queries. Employ write quorum, if you need the guarantees that the written data would not be lost in case of one or more replicas failure. You can use **select_sequential_consistency** setting to read the data written with write quorum. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_quorum). */
-  insertQuorum?: string | undefined;
+  insertQuorum?: bigint | undefined;
   /** Quorum write timeout in milliseconds. If the write quorum is enabled in the cluster, this timeout expires and some data is not written to the **insert_quorum** replicas, then ClickHouse will abort the execution of **INSERT** query and return an error. In this case, the client must send the query again to write the data block into the same or another replica. Default value: **600000** (10 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_quorum_timeout). */
-  insertQuorumTimeout?: string | undefined;
+  insertQuorumTimeout?: bigint | undefined;
   /** Enables or disables parallelism for quorum **INSERT** queries. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_quorum_parallel). */
   insertQuorumParallel?: boolean | undefined;
   /** Determines the behavior of **SELECT** queries from replicated tables. If enabled, ClickHouse will terminate a query with error message in case the replica does not have a chunk written with the quorum and will not read the parts that have not yet been written with the quorum. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#select_sequential_consistency). */
   selectSequentialConsistency?: boolean | undefined;
   /** Wait mode for asynchronous actions in **ALTER** queries on replicated tables. * **0** - do not wait for replicas. * **1** - only wait for own execution. * **2** - wait for all replicas. Default value: **1**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#alter_sync). */
-  replicationAlterPartitionsSync?: string | undefined;
+  replicationAlterPartitionsSync?: bigint | undefined;
   /** Wait mode for lightweight **DELETE** queries on replicated tables. * **0** - do not wait for replicas. * **1** - only wait for own execution. * **2** - wait for all replicas. Default value: **2**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#lightweight_deletes_sync). */
-  lightweightDeletesSync?: string | undefined;
+  lightweightDeletesSync?: bigint | undefined;
   /** Max replica delay in milliseconds. If a replica lags more than the set value, this replica is not used and becomes a stale one. Default value: **300000** (5 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_replica_delay_for_distributed_queries). */
-  maxReplicaDelayForDistributedQueries?: string | undefined;
+  maxReplicaDelayForDistributedQueries?: bigint | undefined;
   /** Enables or disables query forcing to a stale replica in case the actual data is unavailable. If enabled, ClickHouse will choose the most up-to-date replica and force the query to use the data in this replica. This setting can be used when doing **SELECT** query from a distributed table that points to replicated tables. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#fallback_to_stale_replicas_for_distributed_queries). */
   fallbackToStaleReplicasForDistributedQueries?: boolean | undefined;
   /** Determines the behavior of distributed subqueries. Default value: **DISTRIBUTED_PRODUCT_MODE_DENY**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_product_mode). */
@@ -1182,7 +1182,7 @@ export interface UserSettings {
   /** Enables of disables memory saving mode when doing distributed aggregation. When ClickHouse works with a distributed query, external aggregation is done on remote servers. Enable this setting to achieve a smaller memory footprint on the server that sourced such a distributed query. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_aggregation_memory_efficient). */
   distributedAggregationMemoryEfficient?: boolean | undefined;
   /** Timeout for DDL queries, in milliseconds. Default value: **180000** (3 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_ddl_task_timeout). */
-  distributedDdlTaskTimeout?: string | undefined;
+  distributedDdlTaskTimeout?: bigint | undefined;
   /** Determines the format of distributed DDL query result. Default value: **DISTRIBUTED_DDL_OUTPUT_MODE_THROW_ONLY_ACTIVE** for versions 26.3 and higher, **DISTRIBUTED_DDL_OUTPUT_MODE_THROW** for versions 26.2 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_ddl_output_mode). */
   distributedDdlOutputMode?: UserSettingsDistributedDdlOutputMode | undefined;
   /** Enables or disables silent skipping of unavailable shards. A shard is considered unavailable if all its replicas are also unavailable. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#skip_unavailable_shards). */
@@ -1190,7 +1190,7 @@ export interface UserSettings {
   /** Enables or disables hedged requests logic for remote queries. It allows to establish many connections with different replicas for query. New connection is enabled in case existent connection(s) with replica(s) were not established within **hedged_connection_timeout** or no data was received within **receive_data_timeout**. Query uses the first connection which send non empty progress packet, other connections are cancelled. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#use_hedged_requests). */
   useHedgedRequests?: boolean | undefined;
   /** Connection timeout for establishing connection with replica for Hedged requests. Default value: **50**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#hedged_connection_timeout_ms). */
-  hedgedConnectionTimeoutMs?: string | undefined;
+  hedgedConnectionTimeoutMs?: bigint | undefined;
   /** Algorithm of replicas selection that is used for distributed query processing. Default value: **LOAD_BALANCING_HOSTNAME_LONGEST_COMMON_PREFIX** for versions 26.6 and higher, **LOAD_BALANCING_RANDOM** for versions 26.5 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#load_balancing). */
   loadBalancing?: UserSettingsLoadBalancing | undefined;
   /** Enable or disable preferable using the localhost replica when processing distributed queries. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#prefer_localhost_replica). */
@@ -1198,41 +1198,41 @@ export interface UserSettings {
   /** Enable or disable expression compilation to native code. If you execute a lot of queries that contain identical expressions, then enable this setting. As a result, such queries may be executed faster due to use of compiled expressions. Use this setting in combination with **min_count_to_compile_expression** setting. Default value: **true** for versions 25.5 and higher, **false** for versions 25.4 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#compile_expressions). */
   compileExpressions?: boolean | undefined;
   /** How many identical expressions ClickHouse has to encounter before they are compiled. For the **0** value compilation is synchronous: a query waits for expression compilation process to complete prior to continuing execution. It is recommended to set this value only for testing purposes. For all other values, compilation is asynchronous: the compilation process executes in a separate thread. When a compiled expression is ready, it will be used by ClickHouse for eligible queries, including the ones that are currently running. Default value: **3**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_count_to_compile_expression). */
-  minCountToCompileExpression?: string | undefined;
+  minCountToCompileExpression?: bigint | undefined;
   /** Sets the recommended maximum number of rows to include in a single block when loading data from tables. Blocks the size of **max_block_size** are not always loaded from the table: if ClickHouse determines that less data needs to be retrieved, a smaller block is processed. The block size should not be too small to avoid noticeable costs when processing each block. It should also not be too large to ensure that queries with a **LIMIT** clause execute quickly after processing the first block. When setting **max_block_size**, the goal should be to avoid consuming too much memory when extracting a large number of columns in multiple threads and to preserve at least some cache locality. Default value: **65409**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_block_size). */
-  maxBlockSize?: string | undefined;
+  maxBlockSize?: bigint | undefined;
   /** Limits the minimum number of rows in a block to be inserted in a table by **INSERT** query. Blocks that are smaller than the specified value, will be squashed together into the bigger blocks. If set to **0**, block squashing is disabled. Default value: **1048449**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_insert_block_size_rows). */
-  minInsertBlockSizeRows?: string | undefined;
+  minInsertBlockSizeRows?: bigint | undefined;
   /** Limits the minimum number of bytes in a block to be inserted in a table by **INSERT** query. Blocks that are smaller than the specified value, will be squashed together into the bigger blocks. If set to **0**, block squashing is disabled. Default value: **268402944**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_insert_block_size_bytes). */
-  minInsertBlockSizeBytes?: string | undefined;
+  minInsertBlockSizeBytes?: bigint | undefined;
   /** The size of blocks (in a count of rows) to form for insertion into a table. This setting only applies in cases when the server forms the blocks. For example, for an **INSERT** via the HTTP interface, the server parses the data format and forms blocks of the specified size. But when using clickhouse-client, the client parses the data itself, and the **max_insert_block_size** setting on the server does not affect the size of the inserted blocks. The setting also does not have a purpose when using **INSERT SELECT**, since data is inserted using the same blocks that are formed after **SELECT**. Default value: **1048449**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_insert_block_size). */
-  maxInsertBlockSize?: string | undefined;
+  maxInsertBlockSize?: bigint | undefined;
   /** When inserting data, ClickHouse calculates the number of partitions in the inserted block. If the number of partitions is more than **max_partitions_per_insert_block**, ClickHouse throws an exception. Default value: **100**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#settings-max_partitions_per_insert_block). */
-  maxPartitionsPerInsertBlock?: string | undefined;
+  maxPartitionsPerInsertBlock?: bigint | undefined;
   /** Limits the minimum number of bytes to enable unbuffered direct reads from disk (Direct I/O). If set to **0**, Direct I/O is disabled. By default, ClickHouse does not read data directly from disk, but relies on the filesystem and its cache instead. Such reading strategy is effective when the data volume is small. If the amount of the data to read is huge, it is more effective to read directly from the disk, bypassing the filesystem cache. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_bytes_to_use_direct_io). */
-  minBytesToUseDirectIo?: string | undefined;
+  minBytesToUseDirectIo?: bigint | undefined;
   /** Determines whether to use the cache of uncompressed blocks, or not. Using this cache can significantly reduce latency and increase the throughput when a huge amount of small queries is to be processed. Enable this setting for the users who instantiates small queries frequently. This setting has effect only for tables of the MergeTree family. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#use_uncompressed_cache). */
   useUncompressedCache?: boolean | undefined;
   /** Limits the maximum size in rows of the request that can use the cache of uncompressed data. The cache is not used for requests larger than the specified value. Use this setting in combination with **use_uncompressed_cache** setting. Default value: **1048576**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#merge_tree_max_rows_to_use_cache). */
-  mergeTreeMaxRowsToUseCache?: string | undefined;
+  mergeTreeMaxRowsToUseCache?: bigint | undefined;
   /** Limits the maximum size in bytes of the request that can use the cache of uncompressed data. The cache is not used for requests larger than the specified value. Use this setting in combination with **use_uncompressed_cache** setting. Default value: **2013265920** (1920 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#merge_tree_max_bytes_to_use_cache). */
-  mergeTreeMaxBytesToUseCache?: string | undefined;
+  mergeTreeMaxBytesToUseCache?: bigint | undefined;
   /** Limits the minimum number of rows to be read from a file to enable concurrent read. If the number of rows to be read exceeds this value, then ClickHouse will try to use a few threads to read from a file concurrently. This setting has effect only for tables of the MergeTree family. Default value: **163840**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#merge_tree_min_rows_for_concurrent_read). */
-  mergeTreeMinRowsForConcurrentRead?: string | undefined;
+  mergeTreeMinRowsForConcurrentRead?: bigint | undefined;
   /** Limits the number of bytes to be read from a file to enable concurrent read. If the number of bytes to be read exceeds this value, then ClickHouse will try to use a few threads to read from a file concurrently. This setting has effect only for tables of the MergeTree family. Default value: **251658240** (240 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#merge_tree_min_bytes_for_concurrent_read). */
-  mergeTreeMinBytesForConcurrentRead?: string | undefined;
+  mergeTreeMinBytesForConcurrentRead?: bigint | undefined;
   /** Sets the threshold of RAM consumption (in bytes) after that the temporary data, collected during the **GROUP BY** operation, should be flushed to disk to limit the RAM consumption. If set to **0**, **GROUP BY** in the external memory is disabled. By default, aggregation is done by employing hash table that resides in RAM. A query can result in aggregation of huge data volumes that can lead to memory exhaustion and abortion of the query (see the **max_memory_usage** setting). For such queries, you can use this setting to force ClickHouse to do flushing and complete aggregation successfully. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_before_external_group_by). */
-  maxBytesBeforeExternalGroupBy?: string | undefined;
+  maxBytesBeforeExternalGroupBy?: bigint | undefined;
   /** The ratio of available memory that is allowed for GROUP BY. Once reached, external memory is used for aggregation. For example, if set to 0.6, GROUP BY will allow using 60% of the available memory (to server/user/merges) at the beginning of the execution, after that, it will start using external aggregation. Default value: **0** for versions 24.12 and lower, **0.5** for versions 25.1 and higher. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_ratio_before_external_group_by). */
   maxBytesRatioBeforeExternalGroupBy?: number | undefined;
   /** The ratio of available memory that is allowed for ORDER BY. Once reached, external sort is used. For example, if set to 0.6, ORDER BY will allow using 60% of available memory (to server/user/merges) at the beginning of the execution, after that, it will start using external sort. Note, that max_bytes_before_external_sort is still respected, spilling to disk will be done only if the sorting block is bigger then max_bytes_before_external_sort. Default value: **0** for versions 24.12 and lower, **0.5** for versions 25.1 and higher. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_ratio_before_external_sort). */
   maxBytesRatioBeforeExternalSort?: number | undefined;
   /** Sets the threshold of RAM consumption (in bytes) after that the temporary data, collected during the **ORDER BY** operation, should be flushed to disk to limit the RAM consumption. If set to **0**, **ORDER BY** in the external memory is disabled. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_before_external_sort). */
-  maxBytesBeforeExternalSort?: string | undefined;
+  maxBytesBeforeExternalSort?: bigint | undefined;
   /** Sets the threshold of the number of keys, after that the two-level aggregation should be used. **0** means threshold is not set. Default value: **100000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#group_by_two_level_threshold). */
-  groupByTwoLevelThreshold?: string | undefined;
+  groupByTwoLevelThreshold?: bigint | undefined;
   /** Sets the threshold of the number of bytes, after that the two-level aggregation should be used. **0** means threshold is not set. Default value: **50000000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#group_by_two_level_threshold_bytes). */
-  groupByTwoLevelThresholdBytes?: string | undefined;
+  groupByTwoLevelThresholdBytes?: bigint | undefined;
   /** Enables or disables the deduplication check for materialized views that receive data from replicated tables. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#deduplicate_blocks_in_dependent_materialized_views). */
   deduplicateBlocksInDependentMaterializedViews?: boolean | undefined;
   /** Method of reading data from local filesystem. The LOCAL_FILESYSTEM_READ_METHOD_IO_URING is experimental and does not work for Log, TinyLog, StripeLog, File, Set and Join, and other tables with append-able files in presence of concurrent reads and writes. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#local_filesystem_read_method). */
@@ -1240,117 +1240,117 @@ export interface UserSettings {
   /** Method of reading data from remote filesystem. Default value: **REMOTE_FILESYSTEM_READ_METHOD_THREADPOOL**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#remote_filesystem_read_method). */
   remoteFilesystemReadMethod?: UserSettingsRemoteFilesystemReadMethod | undefined;
   /** Sets the priority of a query. * **0** - priorities are not used. * **1** - the highest priority. * and so on. The higher the number, the lower a query's priority. If ClickHouse is working with the high-priority queries, and a low-priority query enters, then the low-priority query is paused until higher-priority queries are completed. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#priority). */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Limits the maximum number of threads to process the request. If set to **0**, the number of threads is calculated automatically based on the number of available CPU cores. The setting applies to threads that perform the same stages of the query processing pipeline in parallel. It does not take threads that read data from remote servers into account. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_threads). */
-  maxThreads?: string | undefined;
+  maxThreads?: bigint | undefined;
   /** The maximum number of threads to execute the **INSERT SELECT** query. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_insert_threads). */
-  maxInsertThreads?: string | undefined;
+  maxInsertThreads?: bigint | undefined;
   /** Limits the maximum memory usage (in bytes) for processing of a single user's query on a single server. **0** means unlimited. This limitation is enforced for any user's single query on a single server. If you use **max_bytes_before_external_group_by** or **max_bytes_before_external_sort** setting, then it is recommended to set their values twice as low as **max_memory_usage** setting value. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_memory_usage). */
-  maxMemoryUsage?: string | undefined;
+  maxMemoryUsage?: bigint | undefined;
   /** Limits the maximum memory usage (in bytes) for processing of user's queries on a single server. **0** means unlimited. This limitation is enforced for all queries that belong to one user and run simultaneously on a single server. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_memory_usage_for_user). */
-  maxMemoryUsageForUser?: string | undefined;
+  maxMemoryUsageForUser?: bigint | undefined;
   /** It represents the soft memory limit when the hard limit is reached on the global level. This value is used to compute the overcommit ratio for the query. **0** means skip the query. Default value: **1073741824** (1 GiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_overcommit_ratio_denominator). */
-  memoryOvercommitRatioDenominator?: string | undefined;
+  memoryOvercommitRatioDenominator?: bigint | undefined;
   /** It represents the soft memory limit when the hard limit is reached on the user level. This value is used to compute the overcommit ratio for the user. **0** means skip the query. Default value: **1073741824** (1 GiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_overcommit_ratio_denominator_for_user). */
-  memoryOvercommitRatioDenominatorForUser?: string | undefined;
+  memoryOvercommitRatioDenominatorForUser?: bigint | undefined;
   /** Maximum time thread will wait for memory to be freed in the case of memory overcommit. If the timeout is reached and memory is not freed, an exception is thrown. Default value: **5000000** (5 seconds). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_usage_overcommit_max_wait_microseconds). */
-  memoryUsageOvercommitMaxWaitMicroseconds?: string | undefined;
+  memoryUsageOvercommitMaxWaitMicroseconds?: bigint | undefined;
   /** The maximum speed of data exchange over the network in bytes per second for a query. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_network_bandwidth). */
-  maxNetworkBandwidth?: string | undefined;
+  maxNetworkBandwidth?: bigint | undefined;
   /** The maximum speed of data exchange over the network in bytes per second for all concurrently running user queries. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_network_bandwidth_for_user). */
-  maxNetworkBandwidthForUser?: string | undefined;
+  maxNetworkBandwidthForUser?: bigint | undefined;
   /** Limits the data volume (in bytes) that is received or transmitted over the network when executing a query. This setting applies to every individual query. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_network_bytes). */
-  maxNetworkBytes?: string | undefined;
+  maxNetworkBytes?: bigint | undefined;
   /** The maximum speed of data exchange over the network in bytes per second for read. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_remote_read_network_bandwidth). */
-  maxRemoteReadNetworkBandwidth?: string | undefined;
+  maxRemoteReadNetworkBandwidth?: bigint | undefined;
   /** The maximum speed of data exchange over the network in bytes per second for write. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_remote_write_network_bandwidth). */
-  maxRemoteWriteNetworkBandwidth?: string | undefined;
+  maxRemoteWriteNetworkBandwidth?: bigint | undefined;
   /** The maximum amount of data consumed by temporary files on disk in bytes for all concurrently running queries. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#settings_max_temporary_data_on_disk_size_for_query). */
-  maxTemporaryDataOnDiskSizeForQuery?: string | undefined;
+  maxTemporaryDataOnDiskSizeForQuery?: bigint | undefined;
   /** The maximum amount of data consumed by temporary files on disk in bytes for all concurrently running user queries. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#settings_max_temporary_data_on_disk_size_for_user). */
-  maxTemporaryDataOnDiskSizeForUser?: string | undefined;
+  maxTemporaryDataOnDiskSizeForUser?: bigint | undefined;
   /** The maximum number of simultaneously processed queries per user. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_concurrent_queries_for_user). */
-  maxConcurrentQueriesForUser?: string | undefined;
+  maxConcurrentQueriesForUser?: bigint | undefined;
   /** Disables query execution if the index cannot be used by date. This setting has effect only for tables of the MergeTree family. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#force_index_by_date). */
   forceIndexByDate?: boolean | undefined;
   /** Disables query execution if indexing by the primary key cannot be used. This setting has effect only for tables of the MergeTree family. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#force_primary_key). */
   forcePrimaryKey?: boolean | undefined;
   /** Limits the maximum number of rows that can be read from a table when running a query. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#max-rows-to-read). */
-  maxRowsToRead?: string | undefined;
+  maxRowsToRead?: bigint | undefined;
   /** Limits the maximum number of bytes (uncompressed data) that can be read from a table when running a query. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#max-bytes-to-read). */
-  maxBytesToRead?: string | undefined;
+  maxBytesToRead?: bigint | undefined;
   /** Determines the behavior on exceeding limits while reading the data. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#read_overflow_mode). */
   readOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of unique keys received from aggregation. **0** means unlimited. This setting lets you limit RAM consumption when aggregating. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_to_group_by). */
-  maxRowsToGroupBy?: string | undefined;
+  maxRowsToGroupBy?: bigint | undefined;
   /** Determines the behavior on exceeding limits while doing aggregation. Default value: **GROUP_BY_OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#group_by_overflow_mode). */
   groupByOverflowMode?: UserSettingsGroupByOverflowMode | undefined;
   /** Limits the maximum number of rows that can be read from a table for sorting. **0** means unlimited. This setting lets you to limit RAM consumption when sorting Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_to_sort). */
-  maxRowsToSort?: string | undefined;
+  maxRowsToSort?: bigint | undefined;
   /** Limits the maximum number of bytes (uncompressed data) that can be read from a table for sorting. **0** means unlimited. This setting lets you to limit RAM consumption when sorting Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_to_sort). */
-  maxBytesToSort?: string | undefined;
+  maxBytesToSort?: bigint | undefined;
   /** Determines the behavior on exceeding limits while sorting. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#sort_overflow_mode). */
   sortOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the number of rows in the result. **0** means unlimited. This limitation is also checked for subqueries and parts of distributed queries that run on remote servers. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_result_rows). */
-  maxResultRows?: string | undefined;
+  maxResultRows?: bigint | undefined;
   /** Limits the result size in bytes (uncompressed data). **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_result_bytes). */
-  maxResultBytes?: string | undefined;
+  maxResultBytes?: bigint | undefined;
   /** Determines the behavior on exceeding limits while forming result. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#result_overflow_mode). */
   resultOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of different rows in the state, which is used for performing **DISTINCT**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_in_distinct). */
-  maxRowsInDistinct?: string | undefined;
+  maxRowsInDistinct?: bigint | undefined;
   /** Limits the maximum number of bytes (uncompressed data) in the state, which is used for performing **DISTINCT**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_in_distinct). */
-  maxBytesInDistinct?: string | undefined;
+  maxBytesInDistinct?: bigint | undefined;
   /** Determines the behavior on exceeding limits while performing **DISTINCT**. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distinct_overflow_mode). */
   distinctOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of rows that can be passed to a remote server or saved in a temporary table when using **GLOBAL IN|JOIN**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_to_transfer). */
-  maxRowsToTransfer?: string | undefined;
+  maxRowsToTransfer?: bigint | undefined;
   /** Limits the maximum number of bytes (uncompressed data) that can be passed to a remote server or saved in a temporary table when using **GLOBAL IN|JOIN**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_to_transfer). */
-  maxBytesToTransfer?: string | undefined;
+  maxBytesToTransfer?: bigint | undefined;
   /** Determines the behavior on exceeding limits while transfering data. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#transfer_overflow_mode). */
   transferOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum query execution time in milliseconds. **0** means unlimited. The timeout is checked and the query can stop only in designated places during data processing. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_execution_time). */
-  maxExecutionTime?: string | undefined;
+  maxExecutionTime?: bigint | undefined;
   /** Determines the behavior on exceeding limits of execution time. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#timeout_overflow_mode). */
   timeoutOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits on the maximum number of rows in the set resulting from the execution of the **IN** section. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_in_set). */
-  maxRowsInSet?: string | undefined;
+  maxRowsInSet?: bigint | undefined;
   /** Limits on the maximum number of bytes (uncompressed data) in the set resulting from the execution of the **IN** section. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_in_set). */
-  maxBytesInSet?: string | undefined;
+  maxBytesInSet?: bigint | undefined;
   /** Determines the behavior on exceeding max_rows_in_set or max_bytes_in_set limit. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#set_overflow_mode). */
   setOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of rows in the hash table that is used when joining tables. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_in_join). */
-  maxRowsInJoin?: string | undefined;
+  maxRowsInJoin?: bigint | undefined;
   /** Limits the maximum number of bytes in the hash table that is used when joining tables. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_in_join). */
-  maxBytesInJoin?: string | undefined;
+  maxBytesInJoin?: bigint | undefined;
   /** Determines the behavior on exceeding max_rows_in_join or max_bytes_in_join limit. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_overflow_mode). */
   joinOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of columns that can be read from a table in a single query. **0** means unlimited. If the query requires to read more columns to complete, then it will be aborted. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_columns_to_read). */
-  maxColumnsToRead?: string | undefined;
+  maxColumnsToRead?: bigint | undefined;
   /** Limits the maximum number of temporary columns that must be kept in RAM simultaneously when running a query, including constant columns. **0** means unlimited. If the query generates more than the specified number of temporary columns in memory as a result of intermediate calculation, then it will be aborted. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_temporary_columns). */
-  maxTemporaryColumns?: string | undefined;
+  maxTemporaryColumns?: bigint | undefined;
   /** Limits the maximum number of temporary columns that must be kept in RAM simultaneously when running a query, not including constant columns. **0** means unlimited. If the query generates more than the specified number of temporary columns in memory as a result of intermediate calculation, then it will be aborted. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_temporary_non_const_columns). */
-  maxTemporaryNonConstColumns?: string | undefined;
+  maxTemporaryNonConstColumns?: bigint | undefined;
   /** Limits the size of the part of a query that can be transferred to RAM for parsing with the SQL parser, in bytes. Data in the **VALUES** clause of **INSERT** queries is processed by a separate stream parser (that consumes O(1) RAM) and not affected by this restriction. Default value: **262144** (256 KiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_query_size). */
-  maxQuerySize?: string | undefined;
+  maxQuerySize?: bigint | undefined;
   /** Limits the maximum depth of query syntax tree. Executing a big and complex query may result in building a syntax tree of enormous depth. By using this setting, you can prohibit execution of over-sized or non-optimized queries for huge tables. Default value: **1000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_ast_depth). */
-  maxAstDepth?: string | undefined;
+  maxAstDepth?: bigint | undefined;
   /** Limits the maximum size of query syntax tree in number of nodes. Executing a big and complex query may result in building a syntax tree of enormous size. By using this setting, you can prohibit execution of over-sized or non-optimized queries for huge tables. Default value: **50000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_ast_elements). */
-  maxAstElements?: string | undefined;
+  maxAstElements?: bigint | undefined;
   /** Limits the maximum size of query syntax tree in number of nodes after expansion of aliases and the asterisk values. Executing a big and complex query may result in building a syntax tree of enormous size. By using this setting, you can prohibit execution of over-sized or non-optimized queries for huge tables. Default value: **500000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_expanded_ast_elements). */
-  maxExpandedAstElements?: string | undefined;
+  maxExpandedAstElements?: bigint | undefined;
   /** Limits maximum recursion depth in the recursive descent parser. Allows controlling the stack size. If set to **0**, recursion depth is unlimited. Default value: **1000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_parser_depth). */
-  maxParserDepth?: string | undefined;
+  maxParserDepth?: bigint | undefined;
   /** Minimal execution speed in rows per second. Checked on every data block when timeout_before_checking_execution_speed expires. If the execution speed is lower, an exception is thrown. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_execution_speed). */
-  minExecutionSpeed?: string | undefined;
+  minExecutionSpeed?: bigint | undefined;
   /** Minimal execution speed in bytes per second. Checked on every data block when timeout_before_checking_execution_speed expires. If the execution speed is lower, an exception is thrown. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#min_execution_speed_bytes). */
-  minExecutionSpeedBytes?: string | undefined;
+  minExecutionSpeedBytes?: bigint | undefined;
   /** Allows using statistics to optimize queries. Preferred over **allow_statistics_optimize** because of consistency with **use_primary_key** and **use_skip_indexes**. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/reference/settings/session-settings/use-statistics#use_statistics). */
   useStatistics?: boolean | undefined;
   /** Use statistics to filter out parts during query execution. When enabled, pruning in SELECT queries will use column statistics (e.g. MinMax statistics) to eliminate parts that cannot contain matching data before reading any data. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/reference/settings/session-settings/use-statistics#use_statistics_for_part_pruning). */
   useStatisticsForPartPruning?: boolean | undefined;
   /** The interval of refreshing statistics cache in seconds. If it is set to zero, the refreshing will be disabled. Default value: **0** for versions 25.11 and higher, **300** (5 minutes) for versions 26.2 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/ru/reference/settings/merge-tree-settings/refresh#refresh_statistics_interval). */
-  refreshStatisticsInterval?: string | undefined;
+  refreshStatisticsInterval?: bigint | undefined;
   /** Enables or disables SQL parser if the fast stream parser cannot parse the data. Enable this setting, if the data that you want to insert into a table contains SQL expressions. For example, the stream parser is unable to parse a value that contains **now()** expression; therefore an **INSERT** query for this value will fail and no data will be inserted into a table. With enabled SQL parser, this expression is parsed correctly: the **now()** expression will be parsed as SQL function, interpreted, and the current date and time will be inserted into the table as a result. This setting has effect only if you use [Values](https://clickhouse.com/docs/en/interfaces/formats/#data-format-values) format when inserting data. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#input_format_values_interpret_expressions). */
   inputFormatValuesInterpretExpressions?: boolean | undefined;
   /** Enables or disables replacing omitted input values with default values of the respective columns when performing **INSERT** queries. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#input_format_defaults_for_omitted_fields). */
@@ -1386,27 +1386,27 @@ export interface UserSettings {
   /** Allows data types without explicit modifiers **NULL** or **NOT NULL** in column definition will be Nullable. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#data_type_default_nullable). */
   dataTypeDefaultNullable?: boolean | undefined;
   /** HTTP connection timeout, in milliseconds. Default value: **1000** (1 second). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_connection_timeout). */
-  httpConnectionTimeout?: string | undefined;
+  httpConnectionTimeout?: bigint | undefined;
   /** HTTP receive timeout, in milliseconds. Default value: **30000** (30 seconds). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_receive_timeout). */
-  httpReceiveTimeout?: string | undefined;
+  httpReceiveTimeout?: bigint | undefined;
   /** HTTP send timeout, in milliseconds. Default value: **30000** (30 seconds). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_send_timeout). */
-  httpSendTimeout?: string | undefined;
+  httpSendTimeout?: bigint | undefined;
   /** Enables or disables data compression in HTTP responses. By default, ClickHouse stores data compressed. When executing a query, its result is uncompressed. Use this setting to command ClickHouse to compress the result when sending it via HTTP. Enable this setting and add the **Accept-Encoding: <compression method>** HTTP header in a HTTP request to force compression of HTTP response from ClickHouse. ClickHouse support the following compression methods: **gzip**, **br** and **deflate**. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#enable_http_compression). */
   enableHttpCompression?: boolean | undefined;
   /** Enables or disables progress notifications using **X-ClickHouse-Progress** HTTP header. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#send_progress_in_http_headers). */
   sendProgressInHttpHeaders?: boolean | undefined;
   /** Minimum interval between progress notifications with **X-ClickHouse-Progress** HTTP header, in milliseconds. Default value: **100**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_headers_progress_interval_ms). */
-  httpHeadersProgressInterval?: string | undefined;
+  httpHeadersProgressInterval?: bigint | undefined;
   /** Adds CORS header in HTTP responses. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#add_http_cors_header). */
   addHttpCorsHeader?: boolean | undefined;
   /** Cancels HTTP read-only queries (e.g. **SELECT**) when a client closes the connection without waiting for the response. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#cancel_http_readonly_queries_on_client_close). */
   cancelHttpReadonlyQueriesOnClientClose?: boolean | undefined;
   /** Limits the maximum number of HTTP GET redirect hops. If set to **0**, no hops is allowed. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_http_get_redirects). */
-  maxHttpGetRedirects?: string | undefined;
+  maxHttpGetRedirects?: bigint | undefined;
   /** Maximum length of field name in HTTP header. Default value: **4096** (4 KiB) for versions 26.4 and higher, **131072** (128 KiB) for versions 26.3 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_max_field_name_size). */
-  httpMaxFieldNameSize?: string | undefined;
+  httpMaxFieldNameSize?: bigint | undefined;
   /** Maximum length of field value in HTTP header. Default value: **131072**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_max_field_value_size). */
-  httpMaxFieldValueSize?: string | undefined;
+  httpMaxFieldValueSize?: bigint | undefined;
   /** Quota accounting mode. Default value: **QUOTA_MODE_DEFAULT**. */
   quotaMode?: UserSettingsQuotaMode | undefined;
   /** If enabled, data from **INSERT** query is stored in queue and later flushed to table in background. Default value: **true** for versions 26.3 and higher, **false** for versions 26.2 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#async_insert). */
@@ -1414,11 +1414,11 @@ export interface UserSettings {
   /** Enables or disables waiting for processing of asynchronous insertion. If enabled, server returns OK only after the data is inserted. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#wait_for_async_insert). */
   waitForAsyncInsert?: boolean | undefined;
   /** Timeout for waiting for processing asynchronous inserts, in seconds. Default value: **120** (2 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#wait_for_async_insert_timeout). */
-  waitForAsyncInsertTimeout?: string | undefined;
+  waitForAsyncInsertTimeout?: bigint | undefined;
   /** The maximum size of the unparsed data in bytes collected per query before being inserted. Default value: **10485760** (10 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#async_insert_max_data_size). */
-  asyncInsertMaxDataSize?: string | undefined;
+  asyncInsertMaxDataSize?: bigint | undefined;
   /** Maximum time to wait before dumping collected data per query since the first data appeared. Default value: **200**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#async_insert_busy_timeout_max_ms). */
-  asyncInsertBusyTimeout?: string | undefined;
+  asyncInsertBusyTimeout?: bigint | undefined;
   /** Enables of disables adaptive busy timeout for asynchronous inserts. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#async_insert_use_adaptive_busy_timeout). */
   asyncInsertUseAdaptiveBusyTimeout?: boolean | undefined;
   /** Enables or disables query threads logging to the the system.query_thread_log table. This setting has effect only when **log_queries** setting is enabled. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#log_query_threads). */
@@ -1436,15 +1436,15 @@ export interface UserSettings {
   /** If turned on, results of **SELECT** queries are stored in the query cache. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#enable_writes_to_query_cache). */
   enableWritesToQueryCache?: boolean | undefined;
   /** Minimum number of times a **SELECT** query must run before its result is stored in the query cache. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_min_query_runs). */
-  queryCacheMinQueryRuns?: string | undefined;
+  queryCacheMinQueryRuns?: bigint | undefined;
   /** Minimum duration in milliseconds a query needs to run for its result to be stored in the query cache. (-- api-linter: yc::1701::duration-required=disabled --) Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_min_query_duration). */
-  queryCacheMinQueryDuration?: string | undefined;
+  queryCacheMinQueryDuration?: bigint | undefined;
   /** After this time in seconds entries in the query cache become stale. Default value: **60** (1 minute). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_ttl). */
-  queryCacheTtl?: string | undefined;
+  queryCacheTtl?: bigint | undefined;
   /** The maximum number of query results the current user may store in the query cache. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_max_entries). */
-  queryCacheMaxEntries?: string | undefined;
+  queryCacheMaxEntries?: bigint | undefined;
   /** The maximum amount of memory (in bytes) the current user may allocate in the query cache. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_max_size_in_bytes). */
-  queryCacheMaxSizeInBytes?: string | undefined;
+  queryCacheMaxSizeInBytes?: bigint | undefined;
   /** A string which acts as a label for query cache entries. The same queries with different tags are considered different by the query cache. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_tag). */
   queryCacheTag?: string | undefined;
   /** If turned on, the result of **SELECT** queries cached in the query cache can be read by other users. It is not recommended to enable this setting due to security reasons. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_share_between_users). */
@@ -1474,15 +1474,15 @@ export interface UserSettings {
   /** Sets the data format of nested columns. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#flatten_nested). */
   flattenNested?: boolean | undefined;
   /** Sets the step of memory profiler. Whenever query memory usage becomes larger than every next step in number of bytes the memory profiler will collect the allocating stacktrace and will write it into trace_log. If set to **0**, memory profiler is disabled. Default value: **4194304**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_profiler_step). */
-  memoryProfilerStep?: string | undefined;
+  memoryProfilerStep?: bigint | undefined;
   /** Collect random allocations and deallocations and write them into system.trace_log with MemorySample trace_type. The probability is for every alloc/free regardless to the size of the allocation. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#memory_profiler_sample_probability). */
   memoryProfilerSampleProbability?: number | undefined;
   /** Sets the maximum number of parallel threads for the **SELECT** query data read phase with the **FINAL** modifier. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_final_threads). */
-  maxFinalThreads?: string | undefined;
+  maxFinalThreads?: bigint | undefined;
   /** The maximum size of the buffer to read from the filesystem. Default value: **1048576** (1 MiB). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_read_buffer_size). */
-  maxReadBufferSize?: string | undefined;
+  maxReadBufferSize?: bigint | undefined;
   /** The setting sets the maximum number of retries for ClickHouse Keeper (or ZooKeeper) requests during insert into replicated MergeTree tables. Only Keeper requests which failed due to network error, Keeper session timeout or request timeout are considered for retries. Default value: **20**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#insert_keeper_max_retries). */
-  insertKeeperMaxRetries?: string | undefined;
+  insertKeeperMaxRetries?: bigint | undefined;
   /** When executing DROP or DETACH TABLE in Atomic database, wait for table data to be finally dropped or detached. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#database_atomic_wait_for_drop_and_detach_synchronously). */
   databaseAtomicWaitForDropAndDetachSynchronously?: boolean | undefined;
   /** Enable or disable independent processing of partitions for **SELECT** queries with **FINAL**. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/guides/replacing-merge-tree#exploiting-partitions-with-replacingmergetree). */
@@ -1506,11 +1506,11 @@ export interface UserSettings {
   /** The setting is deprecated and has no effect. */
   compile?: boolean | undefined;
   /** The setting is deprecated and has no effect. */
-  minCountToCompile?: string | undefined;
+  minCountToCompile?: bigint | undefined;
   /** The setting is deprecated and has no effect. */
-  asyncInsertThreads?: string | undefined;
+  asyncInsertThreads?: bigint | undefined;
   /** The setting is deprecated and has no effect. */
-  asyncInsertStaleTimeout?: string | undefined;
+  asyncInsertStaleTimeout?: bigint | undefined;
 }
 export interface ConfigSpecClickhouse {
   /** Configuration for a ClickHouse server. */
@@ -1561,11 +1561,11 @@ export interface CloudStorage {
   /** Enables or disables caching Object Storage data on file system. */
   dataCacheEnabled?: boolean | undefined;
   /** Limits the maximum size of Object Storage data cache. */
-  dataCacheMaxSize?: string | undefined;
+  dataCacheMaxSize?: bigint | undefined;
   /** Disables or enables merging date parts storing in Object Storage. */
   preferNotToMerge?: boolean | undefined;
   /** Maximum size of the Object Storage bucket used for hybrid storage. */
-  bucketMaxSize?: string | undefined;
+  bucketMaxSize?: bigint | undefined;
 }
 export interface PerformanceDiagnostics {
   /** Whether to use Performance Diagnostics service in cluster. */
@@ -1604,7 +1604,7 @@ export interface ConfigSpec {
   /** Whether cluster should use embedded Keeper instead of Zookeeper */
   embeddedKeeper?: boolean | undefined;
   /** Retain period of automatically created backup in days */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Configuration performance diagnostics */
   performanceDiagnostics?: PerformanceDiagnostics | undefined;
   /** Cluster-wide Connection Manager integration configuration */
@@ -1638,17 +1638,17 @@ export type PermissionList = Array<Permission>;
 /** ClickHouse quota representation. Each quota associated with an user and limits it resource usage for an interval. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/quotas/). */
 export interface UserQuota {
   /** Duration of interval for quota in milliseconds. (-- api-linter: yc::1701::duration-required=disabled --) */
-  intervalDuration?: string | undefined;
+  intervalDuration?: bigint | undefined;
   /** The total number of queries. **0** means unlimited. */
-  queries?: string | undefined;
+  queries?: bigint | undefined;
   /** The number of queries that threw exception. **0** means unlimited. */
-  errors?: string | undefined;
+  errors?: bigint | undefined;
   /** The total number of rows given as the result. **0** means unlimited. */
-  resultRows?: string | undefined;
+  resultRows?: bigint | undefined;
   /** The total number of source rows read from tables for running the query, on all remote servers. **0** means unlimited. */
-  readRows?: string | undefined;
+  readRows?: bigint | undefined;
   /** The total query execution time, in milliseconds (wall time). **0** means unlimited. */
-  executionTime?: string | undefined;
+  executionTime?: bigint | undefined;
 }
 export type UserQuotaList = Array<UserQuota>;
 /** User authentication method. */
@@ -1715,7 +1715,7 @@ export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 /** A maintenance window settings. */
 export interface MaintenanceWindow {
@@ -1846,7 +1846,7 @@ export interface ExternalShardReplica {
   /** Name (FQDN) or IP address of the external replica host. */
   host?: string | undefined;
   /** Port to connect to the external replica. If not specified, the default ClickHouse port is used. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Whether to use a secure (SSL/TLS) connection when connecting to the external replica. */
   secure?: boolean | undefined;
   /** Name of the user to authenticate with on the external replica. */
@@ -1854,14 +1854,14 @@ export interface ExternalShardReplica {
   /** Password of the user to authenticate with on the external replica. */
   password?: Redacted.Redacted<string> | undefined;
   /** Priority of the external replica for load balancing. The replica with the lowest priority value is preferred when establishing a connection. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
 }
 export type ExternalShardReplicaList = Array<ExternalShardReplica>;
 export interface ExternalShard {
   /** Name of the external shard. */
   name?: string | undefined;
   /** Relative weight of the external shard considered when writing data to the cluster. For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/operations/table_engines/distributed/). */
-  weight?: string | undefined;
+  weight?: bigint | undefined;
   /** List of replicas contained in the external shard. */
   replicas?: ExternalShardReplicaList | undefined;
 }
@@ -2084,7 +2084,7 @@ export interface ClusterConfig {
   /** Whether cluster should use embedded Keeper instead of Zookeeper. */
   embeddedKeeper?: boolean | undefined;
   /** Retain period of automatically created backup in days */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Configuration performance diagnostics */
   performanceDiagnostics?: PerformanceDiagnostics | undefined;
   /** Full version */
@@ -2164,7 +2164,7 @@ export interface ShardConfigClickhouse {
   /** Computational resources for a shard. */
   resources?: Resources | undefined;
   /** Relative weight of a shard considered when writing data to the cluster. For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/operations/table_engines/distributed/). */
-  weight?: string | undefined;
+  weight?: bigint | undefined;
   /** Disk size autoscaling settings. */
   diskSizeAutoscaling?: DiskSizeAutoscaling | undefined;
 }
@@ -2204,7 +2204,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -2234,7 +2234,7 @@ export interface ListBackupsRequest {
   /** ID of the ClickHouse cluster. To get the ClickHouse cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -2254,7 +2254,7 @@ export interface Backup {
   /** Time when the backup operation was started. */
   startedAt?: string | undefined;
   /** Size of backup in bytes. */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...). */
   type: BackupBackupType;
 }
@@ -2269,7 +2269,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list ClickHouse clusters in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -2329,7 +2329,7 @@ export interface ListExternalDictionariesRequest {
   /** ID of the cluster that the external dictionaries belong to. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterExternalDictionaryResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterExternalDictionaryResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -2343,7 +2343,7 @@ export interface ListHostsRequest {
   /** ID of the ClickHouse cluster. To get the ClickHouse cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -2415,7 +2415,7 @@ export interface ListLogsRequest {
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterLogsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterLogsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -2436,7 +2436,7 @@ export interface ListOperationsRequest {
   /** ID of the ClickHouse Cluster resource to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -2472,7 +2472,7 @@ export interface ListShardGroupsRequest {
   /** ID of the cluster that the shard group belongs to. To get the cluster ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterShardGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterShardGroupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -2499,7 +2499,7 @@ export interface ListShardsRequest {
   /** ID of the ClickHouse cluster to list shards in. To get the cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterShardsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. to get the next page of results, set [page_token] to the [ListClusterShardsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -2997,7 +2997,7 @@ export interface UpdateShardGroupSpecExternalShardReplica {
   /** Field mask that specifies which attributes of the existing replica should be updated. */
   updateMask?: string | undefined;
   /** Port to connect to the external replica. If not specified, the default ClickHouse port is used. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Whether to use a secure (SSL/TLS) connection when connecting to the external replica. */
   secure?: boolean | undefined;
   /** Name of the user to authenticate with on the external replica. */
@@ -3005,7 +3005,7 @@ export interface UpdateShardGroupSpecExternalShardReplica {
   /** Password of the user to authenticate with on the external replica. */
   password?: Redacted.Redacted<string> | undefined;
   /** Priority of the external replica for load balancing. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
 }
 export type UpdateShardGroupSpecExternalShardReplicaList =
   Array<UpdateShardGroupSpecExternalShardReplica>;
@@ -3015,7 +3015,7 @@ export interface UpdateShardGroupSpecExternalShard {
   /** Field mask that specifies which attributes of the existing external shard should be updated. */
   updateMask?: string | undefined;
   /** Relative weight of the external shard considered when writing data to the cluster. */
-  weight?: string | undefined;
+  weight?: bigint | undefined;
   /** Replicas of the external shard. */
   replicaSpecs?: UpdateShardGroupSpecExternalShardReplicaList | undefined;
 }
@@ -3941,7 +3941,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
@@ -3965,46 +3965,52 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          partsToDelayInsert: S.optional(S.String),
-          partsToThrowInsert: S.optional(S.String),
-          inactivePartsToDelayInsert: S.optional(S.String),
-          inactivePartsToThrowInsert: S.optional(S.String),
-          maxAvgPartSizeForTooManyParts: S.optional(S.String),
-          maxPartsInTotal: S.optional(S.String),
-          maxReplicatedMergesInQueue: S.optional(S.String),
-          numberOfFreeEntriesInPoolToLowerMaxSizeOfMerge: S.optional(S.String),
-          numberOfFreeEntriesInPoolToExecuteMutation: S.optional(S.String),
-          numberOfFreeEntriesInPoolToExecuteOptimizeEntirePartition: S.optional(S.String),
-          maxBytesToMergeAtMinSpaceInPool: S.optional(S.String),
-          maxBytesToMergeAtMaxSpaceInPool: S.optional(S.String),
-          minBytesForWidePart: S.optional(S.String),
-          minRowsForWidePart: S.optional(S.String),
-          cleanupDelayPeriod: S.optional(S.String),
-          maxCleanupDelayPeriod: S.optional(S.String),
-          mergeSelectingSleepMs: S.optional(S.String),
-          maxMergeSelectingSleepMs: S.optional(S.String),
-          minAgeToForceMergeSeconds: S.optional(S.String),
+          partsToDelayInsert: S.optional(S.BigInt.pipe(T.BigIntString())),
+          partsToThrowInsert: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inactivePartsToDelayInsert: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inactivePartsToThrowInsert: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxAvgPartSizeForTooManyParts: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPartsInTotal: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxReplicatedMergesInQueue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numberOfFreeEntriesInPoolToLowerMaxSizeOfMerge: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
+          numberOfFreeEntriesInPoolToExecuteMutation: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numberOfFreeEntriesInPoolToExecuteOptimizeEntirePartition: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
+          maxBytesToMergeAtMinSpaceInPool: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesToMergeAtMaxSpaceInPool: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minBytesForWidePart: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minRowsForWidePart: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cleanupDelayPeriod: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxCleanupDelayPeriod: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergeSelectingSleepMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxMergeSelectingSleepMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minAgeToForceMergeSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           minAgeToForceMergeOnPartitionOnly: S.optional(S.Boolean),
-          mergeMaxBlockSize: S.optional(S.String),
+          mergeMaxBlockSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           deduplicateMergeProjectionMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("DEDUPLICATE_MERGE_PROJECTION_MODE_UNSPECIFIED"),
           ),
           lightweightMutationProjectionMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LIGHTWEIGHT_MUTATION_PROJECTION_MODE_UNSPECIFIED"),
           ),
-          replicatedDeduplicationWindow: S.optional(S.String),
-          replicatedDeduplicationWindowSeconds: S.optional(S.String),
-          replicatedDeduplicationWindowForAsyncInserts: S.optional(S.String),
-          replicatedDeduplicationWindowSecondsForAsyncInserts: S.optional(S.String),
+          replicatedDeduplicationWindow: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicatedDeduplicationWindowSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicatedDeduplicationWindowForAsyncInserts: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicatedDeduplicationWindowSecondsForAsyncInserts: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
           fsyncAfterInsert: S.optional(S.Boolean),
           fsyncPartDirectory: S.optional(S.Boolean),
-          minCompressedBytesToFsyncAfterFetch: S.optional(S.String),
-          minCompressedBytesToFsyncAfterMerge: S.optional(S.String),
-          minRowsToFsyncAfterMerge: S.optional(S.String),
+          minCompressedBytesToFsyncAfterFetch: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minCompressedBytesToFsyncAfterMerge: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minRowsToFsyncAfterMerge: S.optional(S.BigInt.pipe(T.BigIntString())),
           ttlOnlyDropParts: S.optional(S.Boolean),
-          mergeWithTtlTimeout: S.optional(S.String),
-          mergeWithRecompressionTtlTimeout: S.optional(S.String),
-          maxNumberOfMergesWithTtlInPool: S.optional(S.String),
+          mergeWithTtlTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergeWithRecompressionTtlTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxNumberOfMergesWithTtlInPool: S.optional(S.BigInt.pipe(T.BigIntString())),
           materializeTtlRecalculateOnly: S.optional(S.Boolean),
           checkSampleColumnIsCorrect: S.optional(S.Boolean),
           allowRemoteFsZeroCopyReplication: S.optional(S.Boolean),
@@ -4014,9 +4020,11 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           method: S.optional(S.String).pipe(S.withDecodingDefaultKey("METHOD_UNSPECIFIED")),
-          minPartSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minPartSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           minPartSizeRatio: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
-          level: S.optional(S.String),
+          level: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ClickhouseConfigCompression" });
     case 3:
@@ -4024,8 +4032,10 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          age: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          precision: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          age: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          precision: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ClickhouseConfigGraphiteRollupPatternRetention" });
     case 5:
@@ -4067,14 +4077,14 @@ function __c6(j: number): any {
             S.withDecodingDefaultKey(""),
           ),
           enableSslCertificateVerification: S.optional(S.Boolean),
-          maxPollIntervalMs: S.optional(S.String),
-          sessionTimeoutMs: S.optional(S.String),
+          maxPollIntervalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sessionTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           debug: S.optional(S.String).pipe(S.withDecodingDefaultKey("DEBUG_UNSPECIFIED")),
           autoOffsetReset: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("AUTO_OFFSET_RESET_UNSPECIFIED"),
           ),
-          messageMaxBytes: S.optional(S.String),
-          batchSize: S.optional(S.String),
+          messageMaxBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          batchSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ClickhouseConfigKafka" });
     case 11:
@@ -4109,17 +4119,17 @@ function __c6(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          maxSizeInBytes: S.optional(S.String),
-          maxEntries: S.optional(S.String),
-          maxEntrySizeInBytes: S.optional(S.String),
-          maxEntrySizeInRows: S.optional(S.String),
+          maxSizeInBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxEntrySizeInBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxEntrySizeInRows: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ClickhouseConfigQueryCache" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ClickhouseConfigJdbcBridge" });
     case 18:
@@ -4131,92 +4141,92 @@ function __c6(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          backgroundPoolSize: S.optional(S.String),
-          backgroundMergesMutationsConcurrencyRatio: S.optional(S.String),
-          backgroundSchedulePoolSize: S.optional(S.String),
-          backgroundFetchesPoolSize: S.optional(S.String),
-          backgroundMovePoolSize: S.optional(S.String),
-          backgroundDistributedSchedulePoolSize: S.optional(S.String),
-          backgroundBufferFlushSchedulePoolSize: S.optional(S.String),
-          backgroundMessageBrokerSchedulePoolSize: S.optional(S.String),
-          backgroundCommonPoolSize: S.optional(S.String),
-          maxBackupsIoThreadPoolSize: S.optional(S.String),
+          backgroundPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backgroundMergesMutationsConcurrencyRatio: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backgroundSchedulePoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backgroundFetchesPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backgroundMovePoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backgroundDistributedSchedulePoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backgroundBufferFlushSchedulePoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backgroundMessageBrokerSchedulePoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backgroundCommonPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBackupsIoThreadPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           dictionariesLazyLoad: S.optional(S.Boolean),
           shutdownWaitUnfinishedQueries: S.optional(S.Boolean),
-          shutdownWaitUnfinished: S.optional(S.String),
+          shutdownWaitUnfinished: S.optional(S.BigInt.pipe(T.BigIntString())),
           logLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED")),
-          queryLogRetentionSize: S.optional(S.String),
-          queryLogRetentionTime: S.optional(S.String),
+          queryLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryThreadLogEnabled: S.optional(S.Boolean),
-          queryThreadLogRetentionSize: S.optional(S.String),
-          queryThreadLogRetentionTime: S.optional(S.String),
-          partLogRetentionSize: S.optional(S.String),
-          partLogRetentionTime: S.optional(S.String),
+          queryThreadLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryThreadLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          partLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          partLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           metricLogEnabled: S.optional(S.Boolean),
-          metricLogRetentionSize: S.optional(S.String),
-          metricLogRetentionTime: S.optional(S.String),
+          metricLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          metricLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           traceLogEnabled: S.optional(S.Boolean),
-          traceLogRetentionSize: S.optional(S.String),
-          traceLogRetentionTime: S.optional(S.String),
+          traceLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          traceLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           textLogEnabled: S.optional(S.Boolean),
-          textLogRetentionSize: S.optional(S.String),
-          textLogRetentionTime: S.optional(S.String),
+          textLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          textLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           textLogLevel: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
           ),
           opentelemetrySpanLogEnabled: S.optional(S.Boolean),
-          opentelemetrySpanLogRetentionSize: S.optional(S.String),
-          opentelemetrySpanLogRetentionTime: S.optional(S.String),
+          opentelemetrySpanLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          opentelemetrySpanLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryViewsLogEnabled: S.optional(S.Boolean),
-          queryViewsLogRetentionSize: S.optional(S.String),
-          queryViewsLogRetentionTime: S.optional(S.String),
+          queryViewsLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryViewsLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           asynchronousMetricLogEnabled: S.optional(S.Boolean),
-          asynchronousMetricLogRetentionSize: S.optional(S.String),
-          asynchronousMetricLogRetentionTime: S.optional(S.String),
+          asynchronousMetricLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asynchronousMetricLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           sessionLogEnabled: S.optional(S.Boolean),
-          sessionLogRetentionSize: S.optional(S.String),
-          sessionLogRetentionTime: S.optional(S.String),
+          sessionLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sessionLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           zookeeperLogEnabled: S.optional(S.Boolean),
-          zookeeperLogRetentionSize: S.optional(S.String),
-          zookeeperLogRetentionTime: S.optional(S.String),
+          zookeeperLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          zookeeperLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           asynchronousInsertLogEnabled: S.optional(S.Boolean),
-          asynchronousInsertLogRetentionSize: S.optional(S.String),
-          asynchronousInsertLogRetentionTime: S.optional(S.String),
+          asynchronousInsertLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asynchronousInsertLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           processorsProfileLogEnabled: S.optional(S.Boolean),
-          processorsProfileLogRetentionSize: S.optional(S.String),
-          processorsProfileLogRetentionTime: S.optional(S.String),
+          processorsProfileLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          processorsProfileLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           errorLogEnabled: S.optional(S.Boolean),
-          errorLogRetentionSize: S.optional(S.String),
-          errorLogRetentionTime: S.optional(S.String),
+          errorLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          errorLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryMetricLogEnabled: S.optional(S.Boolean),
-          queryMetricLogRetentionSize: S.optional(S.String),
-          queryMetricLogRetentionTime: S.optional(S.String),
+          queryMetricLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryMetricLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           s3queueLogEnabled: S.optional(S.Boolean),
-          s3queueLogRetentionSize: S.optional(S.String),
-          s3queueLogRetentionTime: S.optional(S.String),
-          automaticallyDetachedDataPartsRetentionTime: S.optional(S.String),
-          manuallyDetachedDataPartsRetentionTime: S.optional(S.String),
+          s3queueLogRetentionSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          s3queueLogRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          automaticallyDetachedDataPartsRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          manuallyDetachedDataPartsRetentionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           accessControlImprovements: S.optional(__S(192, __c6, 0)),
-          maxConnections: S.optional(S.String),
-          maxConcurrentQueries: S.optional(S.String),
-          maxTableSizeToDrop: S.optional(S.String),
-          maxPartitionSizeToDrop: S.optional(S.String),
-          keepAliveTimeout: S.optional(S.String),
-          uncompressedCacheSize: S.optional(S.String),
-          markCacheSize: S.optional(S.String),
+          maxConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConcurrentQueries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTableSizeToDrop: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPartitionSizeToDrop: S.optional(S.BigInt.pipe(T.BigIntString())),
+          keepAliveTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          uncompressedCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          markCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           geobaseEnabled: S.optional(S.Boolean),
           geobaseUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           defaultDatabase: S.optional(S.String),
           defaultReplicaPath: S.optional(S.String),
-          totalMemoryProfilerStep: S.optional(S.String),
+          totalMemoryProfilerStep: S.optional(S.BigInt.pipe(T.BigIntString())),
           totalMemoryTrackerSampleProbability: S.optional(S.Number),
-          asyncInsertThreads: S.optional(S.String),
-          backupThreads: S.optional(S.String),
-          restoreThreads: S.optional(S.String),
-          vectorSimilarityIndexCacheSize: S.optional(S.String),
-          vectorSimilarityIndexCacheMaxEntries: S.optional(S.String),
-          maxBuildVectorSimilarityIndexThreadPoolSize: S.optional(S.String),
+          asyncInsertThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backupThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          restoreThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          vectorSimilarityIndexCacheSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          vectorSimilarityIndexCacheMaxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBuildVectorSimilarityIndexThreadPoolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           mergeTree: S.optional(__S(193, __c6, 1)),
           compression: S.optional(__S(195, __c6, 3)).pipe(S.withDecodingDefaultKey([])),
           dictionaries: S.optional(__S(160, __c5, 0)).pipe(S.withDecodingDefaultKey([])),
@@ -4232,15 +4242,15 @@ function __c6(j: number): any {
           arrowflightProtocol: S.optional(S.Boolean),
           customMacros: S.optional(__S(296, __c9, 8)).pipe(S.withDecodingDefaultKey([])),
           tls: S.optional(__S(210, __c6, 18)),
-          builtinDictionariesReloadInterval: S.optional(S.String),
+          builtinDictionariesReloadInterval: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ClickhouseConfig" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String),
-          emergencyUsageThreshold: S.optional(S.String),
-          diskSizeLimit: S.optional(S.String),
+          plannedUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          emergencyUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
   }
@@ -4266,7 +4276,7 @@ function __c8(j: number): any {
         S.Struct({
           config: S.optional(__S(211, __c6, 19)),
           resources: S.optional(__S(128, __c4, 0)),
-          weight: S.optional(S.String),
+          weight: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskSizeAutoscaling: S.optional(__S(212, __c6, 20)),
         }),
       ).annotate({ identifier: "ShardConfigSpecClickhouse" });
@@ -4319,28 +4329,46 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
-          sizeInCells: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          allowReadExpiredKeys: S.optional(S.Boolean),
-          maxUpdateQueueSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          updateQueuePushTimeoutMilliseconds: S.optional(S.String).pipe(
+          sizeInCells: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
             S.withDecodingDefaultKey("0"),
           ),
-          queryWaitTimeoutMilliseconds: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxThreadsForUpdates: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          initialArraySize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxArraySize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          allowReadExpiredKeys: S.optional(S.Boolean),
+          maxUpdateQueueSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          updateQueuePushTimeoutMilliseconds: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          queryWaitTimeoutMilliseconds: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxThreadsForUpdates: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          initialArraySize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxArraySize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           accessToKeyFromAttributes: S.optional(S.Boolean),
-          blockSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          fileSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          readBufferSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          writeBufferSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          blockSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          fileSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          readBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          writeBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryLayout" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          min: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          max: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          min: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          max: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryRange" });
     case 7:
@@ -4364,8 +4392,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          priority: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
@@ -4379,7 +4407,7 @@ function __c9(j: number): any {
         S.Struct({
           db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           table: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
@@ -4397,7 +4425,7 @@ function __c9(j: number): any {
           db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           table: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
@@ -4412,7 +4440,7 @@ function __c9(j: number): any {
           db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           collection: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
@@ -4426,7 +4454,7 @@ function __c9(j: number): any {
           db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           table: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           hosts: S.optional(__S(320, __c10, 0)).pipe(S.withDecodingDefaultKey([])),
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
@@ -4441,7 +4469,7 @@ function __c9(j: number): any {
           db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           table: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           replicas: S.optional(__S(299, __c9, 11)).pipe(S.withDecodingDefaultKey([])),
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
@@ -4469,7 +4497,7 @@ function __c9(j: number): any {
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           structure: S.optional(__S(292, __c9, 4)),
           layout: S.optional(__S(293, __c9, 5)),
-          fixedLifetime: S.optional(S.String),
+          fixedLifetime: S.optional(S.BigInt.pipe(T.BigIntString())),
           lifetimeRange: S.optional(__S(294, __c9, 6)),
           httpSource: S.optional(__S(297, __c9, 9)),
           mysqlSource: S.optional(__S(300, __c9, 12)),
@@ -4586,7 +4614,7 @@ function __c15(j: number): any {
           sqlDatabaseManagement: S.optional(S.Boolean),
           sqlUserManagement: S.optional(S.Boolean),
           embeddedKeeper: S.optional(S.Boolean),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           performanceDiagnostics: S.optional(__S(1606, __c50, 6)),
           fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           connectionManager: S.optional(__S(1607, __c50, 7)),
@@ -4651,7 +4679,7 @@ function __c17(j: number): any {
         S.Struct({
           config: S.optional(__S(448, __c14, 0)),
           resources: S.optional(__S(128, __c4, 0)),
-          weight: S.optional(S.String),
+          weight: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskSizeAutoscaling: S.optional(__S(212, __c6, 20)),
         }),
       ).annotate({ identifier: "ShardConfigClickhouse" });
@@ -4710,7 +4738,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4761,7 +4789,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4781,7 +4809,7 @@ function __c23(j: number): any {
           sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           sourceShardNames: __S(320, __c10, 0).pipe(S.withDecodingDefaultKey([])),
           startedAt: S.optional(S.String),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Backup" });
@@ -4802,7 +4830,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4831,7 +4859,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4857,7 +4885,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4933,7 +4961,7 @@ function __c28(j: number): any {
           serviceType: S.optional(S.String.pipe(T.Query())),
           fromTime: S.optional(S.String.pipe(T.Query())),
           toTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4968,7 +4996,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4996,7 +5024,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5024,7 +5052,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5385,11 +5413,11 @@ function __c47(j: number): any {
         S.Struct({
           host: S.optional(S.String),
           updateMask: S.optional(S.String),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
           secure: S.optional(S.Boolean),
           user: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          priority: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UpdateShardGroupSpecExternalShardReplica" });
     case 1:
@@ -5399,7 +5427,7 @@ function __c47(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           updateMask: S.optional(S.String),
-          weight: S.optional(S.String),
+          weight: S.optional(S.BigInt.pipe(T.BigIntString())),
           replicaSpecs: S.optional(__S(1505, __c47, 1)),
         }),
       ).annotate({ identifier: "UpdateShardGroupSpecExternalShard" });
@@ -5456,12 +5484,12 @@ function __c48(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          intervalDuration: S.optional(S.String),
-          queries: S.optional(S.String),
-          errors: S.optional(S.String),
-          resultRows: S.optional(S.String),
-          readRows: S.optional(S.String),
-          executionTime: S.optional(S.String),
+          intervalDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          errors: S.optional(S.BigInt.pipe(T.BigIntString())),
+          resultRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          readRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserQuota" });
     case 5:
@@ -5546,62 +5574,62 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          readonly: S.optional(S.String),
+          readonly: S.optional(S.BigInt.pipe(T.BigIntString())),
           allowDdl: S.optional(S.Boolean),
           allowIntrospectionFunctions: S.optional(S.Boolean),
           allowReorderPrewhereConditions: S.optional(S.Boolean),
           asyncSocketForRemote: S.optional(S.Boolean),
           asyncQuerySendingForRemote: S.optional(S.Boolean),
-          connectTimeout: S.optional(S.String),
-          connectTimeoutWithFailover: S.optional(S.String),
-          connectTimeoutWithFailoverSecure: S.optional(S.String),
-          connectionsWithFailoverMaxTries: S.optional(S.String),
-          receiveTimeout: S.optional(S.String),
-          sendTimeout: S.optional(S.String),
-          idleConnectionTimeout: S.optional(S.String),
-          timeoutBeforeCheckingExecutionSpeed: S.optional(S.String),
-          insertQuorum: S.optional(S.String),
-          insertQuorumTimeout: S.optional(S.String),
+          connectTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          connectTimeoutWithFailover: S.optional(S.BigInt.pipe(T.BigIntString())),
+          connectTimeoutWithFailoverSecure: S.optional(S.BigInt.pipe(T.BigIntString())),
+          connectionsWithFailoverMaxTries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          receiveTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sendTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          idleConnectionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          timeoutBeforeCheckingExecutionSpeed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          insertQuorum: S.optional(S.BigInt.pipe(T.BigIntString())),
+          insertQuorumTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           insertQuorumParallel: S.optional(S.Boolean),
           selectSequentialConsistency: S.optional(S.Boolean),
-          replicationAlterPartitionsSync: S.optional(S.String),
-          lightweightDeletesSync: S.optional(S.String),
-          maxReplicaDelayForDistributedQueries: S.optional(S.String),
+          replicationAlterPartitionsSync: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lightweightDeletesSync: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxReplicaDelayForDistributedQueries: S.optional(S.BigInt.pipe(T.BigIntString())),
           fallbackToStaleReplicasForDistributedQueries: S.optional(S.Boolean),
           distributedProductMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("DISTRIBUTED_PRODUCT_MODE_UNSPECIFIED"),
           ),
           distributedAggregationMemoryEfficient: S.optional(S.Boolean),
-          distributedDdlTaskTimeout: S.optional(S.String),
+          distributedDdlTaskTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           distributedDdlOutputMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("DISTRIBUTED_DDL_OUTPUT_MODE_UNSPECIFIED"),
           ),
           skipUnavailableShards: S.optional(S.Boolean),
           useHedgedRequests: S.optional(S.Boolean),
-          hedgedConnectionTimeoutMs: S.optional(S.String),
+          hedgedConnectionTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           loadBalancing: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LOAD_BALANCING_UNSPECIFIED"),
           ),
           preferLocalhostReplica: S.optional(S.Boolean),
           compileExpressions: S.optional(S.Boolean),
-          minCountToCompileExpression: S.optional(S.String),
-          maxBlockSize: S.optional(S.String),
-          minInsertBlockSizeRows: S.optional(S.String),
-          minInsertBlockSizeBytes: S.optional(S.String),
-          maxInsertBlockSize: S.optional(S.String),
-          maxPartitionsPerInsertBlock: S.optional(S.String),
-          minBytesToUseDirectIo: S.optional(S.String),
+          minCountToCompileExpression: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBlockSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minInsertBlockSizeRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minInsertBlockSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxInsertBlockSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPartitionsPerInsertBlock: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minBytesToUseDirectIo: S.optional(S.BigInt.pipe(T.BigIntString())),
           useUncompressedCache: S.optional(S.Boolean),
-          mergeTreeMaxRowsToUseCache: S.optional(S.String),
-          mergeTreeMaxBytesToUseCache: S.optional(S.String),
-          mergeTreeMinRowsForConcurrentRead: S.optional(S.String),
-          mergeTreeMinBytesForConcurrentRead: S.optional(S.String),
-          maxBytesBeforeExternalGroupBy: S.optional(S.String),
+          mergeTreeMaxRowsToUseCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergeTreeMaxBytesToUseCache: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergeTreeMinRowsForConcurrentRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergeTreeMinBytesForConcurrentRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesBeforeExternalGroupBy: S.optional(S.BigInt.pipe(T.BigIntString())),
           maxBytesRatioBeforeExternalGroupBy: S.optional(S.Number),
           maxBytesRatioBeforeExternalSort: S.optional(S.Number),
-          maxBytesBeforeExternalSort: S.optional(S.String),
-          groupByTwoLevelThreshold: S.optional(S.String),
-          groupByTwoLevelThresholdBytes: S.optional(S.String),
+          maxBytesBeforeExternalSort: S.optional(S.BigInt.pipe(T.BigIntString())),
+          groupByTwoLevelThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          groupByTwoLevelThresholdBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           deduplicateBlocksInDependentMaterializedViews: S.optional(S.Boolean),
           localFilesystemReadMethod: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("LOCAL_FILESYSTEM_READ_METHOD_UNSPECIFIED"),
@@ -5609,80 +5637,80 @@ function __c50(j: number): any {
           remoteFilesystemReadMethod: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("REMOTE_FILESYSTEM_READ_METHOD_UNSPECIFIED"),
           ),
-          priority: S.optional(S.String),
-          maxThreads: S.optional(S.String),
-          maxInsertThreads: S.optional(S.String),
-          maxMemoryUsage: S.optional(S.String),
-          maxMemoryUsageForUser: S.optional(S.String),
-          memoryOvercommitRatioDenominator: S.optional(S.String),
-          memoryOvercommitRatioDenominatorForUser: S.optional(S.String),
-          memoryUsageOvercommitMaxWaitMicroseconds: S.optional(S.String),
-          maxNetworkBandwidth: S.optional(S.String),
-          maxNetworkBandwidthForUser: S.optional(S.String),
-          maxNetworkBytes: S.optional(S.String),
-          maxRemoteReadNetworkBandwidth: S.optional(S.String),
-          maxRemoteWriteNetworkBandwidth: S.optional(S.String),
-          maxTemporaryDataOnDiskSizeForQuery: S.optional(S.String),
-          maxTemporaryDataOnDiskSizeForUser: S.optional(S.String),
-          maxConcurrentQueriesForUser: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxInsertThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxMemoryUsage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxMemoryUsageForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryOvercommitRatioDenominator: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryOvercommitRatioDenominatorForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryUsageOvercommitMaxWaitMicroseconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxNetworkBandwidth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxNetworkBandwidthForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxNetworkBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxRemoteReadNetworkBandwidth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxRemoteWriteNetworkBandwidth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTemporaryDataOnDiskSizeForQuery: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTemporaryDataOnDiskSizeForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConcurrentQueriesForUser: S.optional(S.BigInt.pipe(T.BigIntString())),
           forceIndexByDate: S.optional(S.Boolean),
           forcePrimaryKey: S.optional(S.Boolean),
-          maxRowsToRead: S.optional(S.String),
-          maxBytesToRead: S.optional(S.String),
+          maxRowsToRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesToRead: S.optional(S.BigInt.pipe(T.BigIntString())),
           readOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsToGroupBy: S.optional(S.String),
+          maxRowsToGroupBy: S.optional(S.BigInt.pipe(T.BigIntString())),
           groupByOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("GROUP_BY_OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsToSort: S.optional(S.String),
-          maxBytesToSort: S.optional(S.String),
+          maxRowsToSort: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesToSort: S.optional(S.BigInt.pipe(T.BigIntString())),
           sortOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxResultRows: S.optional(S.String),
-          maxResultBytes: S.optional(S.String),
+          maxResultRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxResultBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           resultOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsInDistinct: S.optional(S.String),
-          maxBytesInDistinct: S.optional(S.String),
+          maxRowsInDistinct: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesInDistinct: S.optional(S.BigInt.pipe(T.BigIntString())),
           distinctOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsToTransfer: S.optional(S.String),
-          maxBytesToTransfer: S.optional(S.String),
+          maxRowsToTransfer: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesToTransfer: S.optional(S.BigInt.pipe(T.BigIntString())),
           transferOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxExecutionTime: S.optional(S.String),
+          maxExecutionTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           timeoutOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsInSet: S.optional(S.String),
-          maxBytesInSet: S.optional(S.String),
+          maxRowsInSet: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesInSet: S.optional(S.BigInt.pipe(T.BigIntString())),
           setOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxRowsInJoin: S.optional(S.String),
-          maxBytesInJoin: S.optional(S.String),
+          maxRowsInJoin: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBytesInJoin: S.optional(S.BigInt.pipe(T.BigIntString())),
           joinOverflowMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
           ),
-          maxColumnsToRead: S.optional(S.String),
-          maxTemporaryColumns: S.optional(S.String),
-          maxTemporaryNonConstColumns: S.optional(S.String),
-          maxQuerySize: S.optional(S.String),
-          maxAstDepth: S.optional(S.String),
-          maxAstElements: S.optional(S.String),
-          maxExpandedAstElements: S.optional(S.String),
-          maxParserDepth: S.optional(S.String),
-          minExecutionSpeed: S.optional(S.String),
-          minExecutionSpeedBytes: S.optional(S.String),
+          maxColumnsToRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTemporaryColumns: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTemporaryNonConstColumns: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxQuerySize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxAstDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxAstElements: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxExpandedAstElements: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxParserDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minExecutionSpeed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minExecutionSpeedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           useStatistics: S.optional(S.Boolean),
           useStatisticsForPartPruning: S.optional(S.Boolean),
-          refreshStatisticsInterval: S.optional(S.String),
+          refreshStatisticsInterval: S.optional(S.BigInt.pipe(T.BigIntString())),
           inputFormatValuesInterpretExpressions: S.optional(S.Boolean),
           inputFormatDefaultsForOmittedFields: S.optional(S.Boolean),
           inputFormatNullAsDefault: S.optional(S.Boolean),
@@ -5708,23 +5736,23 @@ function __c50(j: number): any {
           inputFormatImportNestedJson: S.optional(S.Boolean),
           formatAvroSchemaRegistryUrl: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           dataTypeDefaultNullable: S.optional(S.Boolean),
-          httpConnectionTimeout: S.optional(S.String),
-          httpReceiveTimeout: S.optional(S.String),
-          httpSendTimeout: S.optional(S.String),
+          httpConnectionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          httpReceiveTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          httpSendTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableHttpCompression: S.optional(S.Boolean),
           sendProgressInHttpHeaders: S.optional(S.Boolean),
-          httpHeadersProgressInterval: S.optional(S.String),
+          httpHeadersProgressInterval: S.optional(S.BigInt.pipe(T.BigIntString())),
           addHttpCorsHeader: S.optional(S.Boolean),
           cancelHttpReadonlyQueriesOnClientClose: S.optional(S.Boolean),
-          maxHttpGetRedirects: S.optional(S.String),
-          httpMaxFieldNameSize: S.optional(S.String),
-          httpMaxFieldValueSize: S.optional(S.String),
+          maxHttpGetRedirects: S.optional(S.BigInt.pipe(T.BigIntString())),
+          httpMaxFieldNameSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          httpMaxFieldValueSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           quotaMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("QUOTA_MODE_UNSPECIFIED")),
           asyncInsert: S.optional(S.Boolean),
           waitForAsyncInsert: S.optional(S.Boolean),
-          waitForAsyncInsertTimeout: S.optional(S.String),
-          asyncInsertMaxDataSize: S.optional(S.String),
-          asyncInsertBusyTimeout: S.optional(S.String),
+          waitForAsyncInsertTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asyncInsertMaxDataSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asyncInsertBusyTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           asyncInsertUseAdaptiveBusyTimeout: S.optional(S.Boolean),
           logQueryThreads: S.optional(S.Boolean),
           logQueryViews: S.optional(S.Boolean),
@@ -5733,11 +5761,11 @@ function __c50(j: number): any {
           useQueryCache: S.optional(S.Boolean),
           enableReadsFromQueryCache: S.optional(S.Boolean),
           enableWritesToQueryCache: S.optional(S.Boolean),
-          queryCacheMinQueryRuns: S.optional(S.String),
-          queryCacheMinQueryDuration: S.optional(S.String),
-          queryCacheTtl: S.optional(S.String),
-          queryCacheMaxEntries: S.optional(S.String),
-          queryCacheMaxSizeInBytes: S.optional(S.String),
+          queryCacheMinQueryRuns: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheMinQueryDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheTtl: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheMaxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queryCacheMaxSizeInBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryCacheTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           queryCacheShareBetweenUsers: S.optional(S.Boolean),
           queryCacheNondeterministicFunctionHandling: S.optional(S.String).pipe(
@@ -5757,11 +5785,11 @@ function __c50(j: number): any {
           anyJoinDistinctRightTableKeys: S.optional(S.Boolean),
           allowSuspiciousLowCardinalityTypes: S.optional(S.Boolean),
           flattenNested: S.optional(S.Boolean),
-          memoryProfilerStep: S.optional(S.String),
+          memoryProfilerStep: S.optional(S.BigInt.pipe(T.BigIntString())),
           memoryProfilerSampleProbability: S.optional(S.Number),
-          maxFinalThreads: S.optional(S.String),
-          maxReadBufferSize: S.optional(S.String),
-          insertKeeperMaxRetries: S.optional(S.String),
+          maxFinalThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxReadBufferSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          insertKeeperMaxRetries: S.optional(S.BigInt.pipe(T.BigIntString())),
           databaseAtomicWaitForDropAndDetachSynchronously: S.optional(S.Boolean),
           doNotMergeAcrossPartitionsSelectFinal: S.optional(S.Boolean),
           ignoreMaterializedViewsWithDroppedTargetTable: S.optional(S.Boolean),
@@ -5773,9 +5801,9 @@ function __c50(j: number): any {
           compatibility: S.optional(S.String),
           materializeTtlAfterModify: S.optional(S.Boolean),
           compile: S.optional(S.Boolean),
-          minCountToCompile: S.optional(S.String),
-          asyncInsertThreads: S.optional(S.String),
-          asyncInsertStaleTimeout: S.optional(S.String),
+          minCountToCompile: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asyncInsertThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
+          asyncInsertStaleTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserSettings" });
     case 2:
@@ -5811,9 +5839,9 @@ function __c50(j: number): any {
           enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           moveFactor: S.optional(S.Number),
           dataCacheEnabled: S.optional(S.Boolean),
-          dataCacheMaxSize: S.optional(S.String),
+          dataCacheMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           preferNotToMerge: S.optional(S.Boolean),
-          bucketMaxSize: S.optional(S.String),
+          bucketMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CloudStorage" });
     case 6:
@@ -5837,7 +5865,7 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
-          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 10:
@@ -5897,7 +5925,7 @@ function __c51(j: number): any {
           sqlUserManagement: S.optional(S.Boolean),
           adminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           embeddedKeeper: S.optional(S.Boolean),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           performanceDiagnostics: S.optional(__S(1606, __c50, 6)),
           connectionManager: S.optional(__S(1607, __c50, 7)),
         }),
@@ -5949,13 +5977,13 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
           secure: S.optional(S.Boolean),
           user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
             S.withDecodingDefaultKey(""),
           ),
-          priority: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ExternalShardReplica" });
     case 1:
@@ -5964,7 +5992,7 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          weight: S.optional(S.String),
+          weight: S.optional(S.BigInt.pipe(T.BigIntString())),
           replicas: S.optional(__S(1729, __c54, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ExternalShard" });

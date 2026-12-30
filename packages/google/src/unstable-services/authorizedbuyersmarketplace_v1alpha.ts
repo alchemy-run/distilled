@@ -118,7 +118,7 @@ export class NotFound
 /** Request to accept a proposal. Accepting a proposal implies acceptance of the publisher terms_and_conditions, if any. */
 export interface AcceptProposalRequest {
   /** The last known client revision number of the proposal. */
-  proposalRevision?: string | undefined;
+  proposalRevision?: bigint | undefined;
 }
 export interface AcceptBuyersProposalsRequest extends AcceptProposalRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -170,7 +170,7 @@ export type ProposalLastUpdaterOrCommentorRoleEnum =
 /** Represents a proposal in the Marketplace. A proposal is the unit of negotiation between a seller and a buyer. */
 export interface Proposal {
   /** Output only. The revision number for the proposal. Each update to the proposal or deal causes the proposal revision number to auto-increment. The buyer keeps track of the last revision number they know of and pass it in when making an update. If the head revision number on the server has since incremented, then an ABORTED error is returned during the update operation to let the buyer know that a subsequent update was made. */
-  proposalRevision?: string | undefined;
+  proposalRevision?: bigint | undefined;
   /** Output only. The terms and conditions associated with this proposal. Accepting a proposal implies acceptance of this field. This is created by the seller, the buyer can only view it. */
   termsAndConditions?: string | undefined;
   /** Output only. Refers to a Client. Format: `buyers/{buyerAccountId}/clients/{clientAccountid}` */
@@ -272,7 +272,7 @@ export interface ActivateBuyersDataSegmentsRequest {
 /** Represents an amount of money with its currency type. */
 export interface Money {
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
@@ -282,7 +282,7 @@ export type DataSegmentStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "INACTIVE" |
 /** Defines an identifier for a segment of inventory that can be targeted by curators or media planners in the deals or auction packages UI. Curation of inventory is done by curators on external platforms. -- Next ID: 9 -- */
 export interface DataSegment {
   /** Optional. The fee will be charged as a percentage of the impression cost, represented in millipercent. For example, 1% is represented as 1000. */
-  millipercentOfMediaFee?: string | undefined;
+  millipercentOfMediaFee?: bigint | undefined;
   /** Optional. A fixed fee charged per thousand impressions. Once set, the currency code cannot be changed. */
   cpmFee?: Money | undefined;
   /** Output only. The state of the data segment. */
@@ -332,9 +332,9 @@ export interface AdSize {
   /** The type of the ad slot size. */
   type?: AdSizeTypeEnum | (string & {}) | undefined;
   /** The height of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  height?: string | undefined;
+  height?: bigint | undefined;
   /** The width of the ad slot in pixels. This field will be present only when size type is `PIXEL`. */
-  width?: string | undefined;
+  width?: bigint | undefined;
 }
 export type AdSizeList = Array<AdSize>;
 export type PackageTargetingIncludedCreativeFormatEnum =
@@ -342,12 +342,13 @@ export type PackageTargetingIncludedCreativeFormatEnum =
   | "CREATIVE_FORMAT_DISPLAY"
   | "CREATIVE_FORMAT_VIDEO"
   | "CREATIVE_FORMAT_AUDIO";
+export type LongList = Array<bigint>;
 /** Generic targeting used for targeting dimensions that contains a list of included and excluded numeric IDs. This cannot be filtered using list filter syntax. */
 export interface CriteriaTargeting {
   /** A list of numeric IDs to be included. */
-  targetedCriteriaIds?: StringList | undefined;
+  targetedCriteriaIds?: LongList | undefined;
   /** A list of numeric IDs to be excluded. */
-  excludedCriteriaIds?: StringList | undefined;
+  excludedCriteriaIds?: LongList | undefined;
 }
 export type PackageTargetingIncludedDeviceTypesItemEnum =
   | "DEVICE_TYPE_UNSPECIFIED"
@@ -383,9 +384,9 @@ export type PackageVideoTargetingIncludedContentDeliveryMethodEnum =
 /** Represents the size of the video player that can be targeted. Both width and height are required to be set to non-zero values. */
 export interface VideoPlayerSizeTargeting {
   /** Required. The minimum width of the video player in pixels. */
-  minimumWidth?: string | undefined;
+  minimumWidth?: bigint | undefined;
   /** Required. The minimum height of the video player in pixels. */
-  minimumHeight?: string | undefined;
+  minimumHeight?: bigint | undefined;
 }
 export type PackageVideoTargetingIncludedMaximumAdDurationTargetingEnum =
   | "MAXIMUM_VIDEO_AD_DURATION_UNSPECIFIED"
@@ -452,7 +453,7 @@ export interface PackageVideoTargeting {
   /** Optional. The targeted video player size. If unset, inventory will be targeted regardless of video player size. */
   includedPlayerSizeTargeting?: VideoPlayerSizeTargeting | undefined;
   /** Optional. The targeted minimum predicted completion rate percentage. This value must be a multiple of 10 between 10 and 90 (inclusive). For example, 10 is valid, but 0, 15, and 100 are not. A value of 10 means that the configuration will only match adslots for which we predict at least 10% completion rate. An unset value indicates inventory will be targeted regardless of predicted completion rate. */
-  minimumPredictedCompletionRatePercentage?: string | undefined;
+  minimumPredictedCompletionRatePercentage?: bigint | undefined;
   /** Optional. The targeted maximum video ad duration. If unset, inventory will be targeted regardless of maximum video ad duration. */
   includedMaximumAdDurationTargeting?:
     | PackageVideoTargetingIncludedMaximumAdDurationTargetingEnum
@@ -498,7 +499,7 @@ export interface PackagePlacementTargeting {
   /** Optional. The list of targeted or excluded URLs. The domains should have the http/https stripped (for example, google.com), and can contain a max of 5 paths per url. */
   uriTargeting?: StringTargetingDimension | undefined;
   /** Optional. The list of targeted mobile app categories. */
-  includedMobileAppCategoryTargeting?: StringList | undefined;
+  includedMobileAppCategoryTargeting?: LongList | undefined;
   /** Optional. The list of targeted or excluded mobile application IDs that publishers own. Currently, only Android and Apple apps are supported. Android App ID, for example, com.google.android.apps.maps, can be found in Google Play Store URL. iOS App ID (which is a number) can be found at the end of iTunes store URL. First party mobile applications is either included or excluded. */
   mobileAppTargeting?: StringTargetingDimension | undefined;
 }
@@ -534,7 +535,7 @@ export interface PackageTargeting {
   /** Optional. The list of included device types to target. If empty, all device types are targeted. */
   includedDeviceTypes?: PackageTargetingIncludedDeviceTypesItemEnumList | undefined;
   /** Optional. The targeted minimum predicted viewability percentage. This value must be a multiple of 10 between 10 and 90 (inclusive). For example, 10 is valid, but 0, 15, and 100 are not. A value of 10 means that the configuration will only match adslots for which we predict at least 10% viewability. An unset value indicates inventory will be targeted regardless of predicted viewability. */
-  minimumPredictedViewabilityPercentage?: string | undefined;
+  minimumPredictedViewabilityPercentage?: bigint | undefined;
   /** Optional. The targeted native inventory types. If empty, inventory will be targeted regardless of native inventory type. */
   includedNativeInventoryTypes?:
     | PackageTargetingIncludedNativeInventoryTypesItemEnumList
@@ -568,7 +569,7 @@ export interface PackageTargeting {
     | PackageTargetingIncludedRestrictedCategoriesItemEnumList
     | undefined;
   /** Optional. The targeted minimum predicted click through rate, ranging in values [10, 10000] (0.01% - 10%). A value of 50 means that the configuration will only match adslots for which we predict at least 0.05% click through rate. An unset value indicates inventory will be targeted regardless of predicted click through rate. */
-  minimumPredictedClickThroughRatePercentageMillis?: string | undefined;
+  minimumPredictedClickThroughRatePercentageMillis?: bigint | undefined;
 }
 /** Represents a curated package of inventory created and managed by a Curator. */
 export interface CuratedPackage {
@@ -579,7 +580,7 @@ export interface CuratedPackage {
   /** Output only. The timestamp when the curated package was created. Can be used to filter the response of the curatedPackages.list method. */
   createTime?: string | undefined;
   /** Optional. The fee will be charged as a percentage of the impression cost, represented in millipercent. For example, 1% is represented as 1000. */
-  millipercentOfMediaFee?: string | undefined;
+  millipercentOfMediaFee?: bigint | undefined;
   /** Optional. The CPM fee charged by the curator to buyers using this curated package. Can be used to filter the response of the curatedPackages.list method. */
   feeCpm?: Money | undefined;
   /** Output only. The state of the curated package. Can be used to filter the response of the curatedPackages.list method. */
@@ -653,7 +654,7 @@ export interface CreativeRequirements {
     | (string & {})
     | undefined;
   /** Output only. The max duration of the video creative in milliseconds. only applicable for deals with video creatives. */
-  maxAdDurationMs?: string | undefined;
+  maxAdDurationMs?: bigint | undefined;
 }
 export type ProgrammaticGuaranteedTermsReservationTypeEnum =
   | "RESERVATION_TYPE_UNSPECIFIED"
@@ -672,15 +673,15 @@ export interface ProgrammaticGuaranteedTerms {
   /** The reservation type for a Programmatic Guaranteed deal. This indicates whether the number of impressions is fixed, or a percent of available impressions. If not specified, the default reservation type is STANDARD. */
   reservationType?: ProgrammaticGuaranteedTermsReservationTypeEnum | (string & {}) | undefined;
   /** Count of guaranteed looks. For CPD deals, buyer changes to guaranteed_looks will be ignored. */
-  guaranteedLooks?: string | undefined;
+  guaranteedLooks?: bigint | undefined;
   /** The lifetime impression cap for CPM Sponsorship deals. Deal will stop serving when cap is reached. */
-  impressionCap?: string | undefined;
+  impressionCap?: bigint | undefined;
   /** For sponsorship deals, this is the percentage of the seller's eligible impressions that the deal will serve until the cap is reached. Valid value is within range 0~100. */
-  percentShareOfVoice?: string | undefined;
+  percentShareOfVoice?: bigint | undefined;
   /** Fixed price for the deal. */
   fixedPrice?: Price | undefined;
   /** Daily minimum looks for CPD deal types. For CPD deals, buyer should negotiate on this field instead of guaranteed_looks. */
-  minimumDailyLooks?: string | undefined;
+  minimumDailyLooks?: bigint | undefined;
 }
 /** Pricing terms for Preferred Deals. */
 export interface PreferredDealTerms {
@@ -873,7 +874,7 @@ export interface MarketplaceTargeting {
   /** Output only. Geo criteria IDs to be included/excluded. */
   geoTargeting?: CriteriaTargeting | undefined;
   /** Output only. The sensitive content category label IDs excluded. Refer to this file https://storage.googleapis.com/adx-rtb-dictionaries/content-labels.txt for category IDs. */
-  excludedSensitiveCategoryIds?: StringList | undefined;
+  excludedSensitiveCategoryIds?: LongList | undefined;
   /** Buyer user list targeting information. User lists can be uploaded using https://developers.google.com/authorized-buyers/rtb/bulk-uploader. */
   userListTargeting?: CriteriaTargeting | undefined;
   /** Daypart targeting information. */
@@ -944,7 +945,7 @@ export interface Deal {
   /** Output only. Specifies the pacing set by the publisher. */
   deliveryControl?: DeliveryControl | undefined;
   /** Output only. The revision number for the proposal and is the same value as proposal.proposal_revision. Each update to deal causes the proposal revision number to auto-increment. The buyer keeps track of the last revision number they know of and pass it in when making an update. If the head revision number on the server has since incremented, then an ABORTED error is returned during the update operation to let the buyer know that a subsequent update was made. */
-  proposalRevision?: string | undefined;
+  proposalRevision?: bigint | undefined;
   /** Output only. The time when the deal was last updated. */
   updateTime?: string | undefined;
   /** Specifies the subset of inventory targeted by the deal. Can be updated by the buyer before the deal is finalized. */
@@ -997,13 +998,13 @@ export interface RtbMetrics {
   /** Must bid rate for current month. */
   mustBidRateCurrentMonth?: number | undefined;
   /** Ad impressions in last 7 days. */
-  adImpressions7Days?: string | undefined;
+  adImpressions7Days?: bigint | undefined;
   /** Bids in last 7 days. */
-  bids7Days?: string | undefined;
+  bids7Days?: bigint | undefined;
   /** Filtered bid rate in last 7 days, calculated by (filtered bids / bids). */
   filteredBidRate7Days?: number | undefined;
   /** Bid requests in last 7 days. */
-  bidRequests7Days?: string | undefined;
+  bidRequests7Days?: bigint | undefined;
 }
 /** A finalized deal is a snapshot of the deal when both buyer and seller accept the deal. The buyer or seller can update the deal after it's been finalized and renegotiate on the deal targeting, terms and other fields, while at the same time the finalized snapshot of the deal can still be retrieved using this API. The finalized deal contains a copy of the deal as it existed when most recently finalized, as well as fields related to deal serving such as pause/resume status, RTB metrics, and more. */
 export interface FinalizedDeal {
@@ -3524,7 +3525,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          proposalRevision: S.optional(S.String),
+          proposalRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AcceptProposalRequest" });
     case 1:
@@ -3575,7 +3576,7 @@ function __c37(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          proposalRevision: S.optional(S.String),
+          proposalRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
           termsAndConditions: S.optional(S.String),
           client: S.optional(S.String),
           dealType: S.optional(S.String),
@@ -3912,7 +3913,7 @@ function __c52(j: number): any {
           publisherProfile: S.optional(S.String),
           inventorySizeTargeting: S.optional(__S(2307, __c72, 3)),
           preferredDealTerms: S.optional(__S(2306, __c72, 2)),
-          geoTargeting: S.optional(__S(2178, __c68, 2)),
+          geoTargeting: S.optional(__S(2179, __c68, 3)),
         }),
       ).annotate({ identifier: "SendRfpRequest" });
     case 1:
@@ -4108,7 +4109,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          millipercentOfMediaFee: S.optional(S.String),
+          millipercentOfMediaFee: S.optional(S.BigInt.pipe(T.BigIntString())),
           cpmFee: S.optional(__S(2048, __c64, 0)),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -4124,7 +4125,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           currencyCode: S.optional(S.String),
           nanos: S.optional(S.Number),
         }),
@@ -4167,8 +4168,8 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          minimumWidth: S.optional(S.String),
-          minimumHeight: S.optional(S.String),
+          minimumWidth: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minimumHeight: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "VideoPlayerSizeTargeting" });
     case 3:
@@ -4183,7 +4184,7 @@ function __c66(j: number): any {
         S.Struct({
           includedContentDeliveryMethod: S.optional(S.String),
           includedPlayerSizeTargeting: S.optional(__S(2114, __c66, 2)),
-          minimumPredictedCompletionRatePercentage: S.optional(S.String),
+          minimumPredictedCompletionRatePercentage: S.optional(S.BigInt.pipe(T.BigIntString())),
           includedMaximumAdDurationTargeting: S.optional(S.String),
           includedMimeTypes: S.optional(__S(2208, __c69, 0)),
           includedPositionTypes: S.optional(__S(2208, __c69, 0)),
@@ -4210,7 +4211,7 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uriTargeting: S.optional(__S(2113, __c66, 1)),
-          includedMobileAppCategoryTargeting: S.optional(__S(2144, __c67, 0)),
+          includedMobileAppCategoryTargeting: S.optional(__S(2178, __c68, 2)),
           mobileAppTargeting: S.optional(__S(2113, __c66, 1)),
         }),
       ).annotate({ identifier: "PackagePlacementTargeting" });
@@ -4221,12 +4222,12 @@ function __c66(j: number): any {
           includedAcceleratedMobilePageType: S.optional(S.String),
           includedAdSizes: S.optional(__S(2177, __c68, 1)),
           includedCreativeFormat: S.optional(S.String),
-          geoTargeting: S.optional(__S(2178, __c68, 2)),
+          geoTargeting: S.optional(__S(2179, __c68, 3)),
           includedDeviceTypes: S.optional(__S(2208, __c69, 0)),
-          minimumPredictedViewabilityPercentage: S.optional(S.String),
+          minimumPredictedViewabilityPercentage: S.optional(S.BigInt.pipe(T.BigIntString())),
           includedNativeInventoryTypes: S.optional(__S(2208, __c69, 0)),
           languageTargeting: S.optional(__S(2113, __c66, 1)),
-          verticalTargeting: S.optional(__S(2178, __c68, 2)),
+          verticalTargeting: S.optional(__S(2179, __c68, 3)),
           publisherTargeting: S.optional(__S(2113, __c66, 1)),
           videoTargeting: S.optional(__S(2116, __c66, 4)),
           publisherProvidedSignalsTargeting: S.optional(__S(2118, __c66, 6)),
@@ -4236,7 +4237,9 @@ function __c66(j: number): any {
           placementTargeting: S.optional(__S(2119, __c66, 7)),
           includedAuthorizedSellerStatuses: S.optional(__S(2208, __c69, 0)),
           includedRestrictedCategories: S.optional(__S(2208, __c69, 0)),
-          minimumPredictedClickThroughRatePercentageMillis: S.optional(S.String),
+          minimumPredictedClickThroughRatePercentageMillis: S.optional(
+            S.BigInt.pipe(T.BigIntString()),
+          ),
         }),
       ).annotate({ identifier: "PackageTargeting" });
     case 9:
@@ -4245,7 +4248,7 @@ function __c66(j: number): any {
           floorPriceCpm: S.optional(__S(2048, __c64, 0)),
           description: S.optional(S.String),
           createTime: S.optional(S.String),
-          millipercentOfMediaFee: S.optional(S.String),
+          millipercentOfMediaFee: S.optional(S.BigInt.pipe(T.BigIntString())),
           feeCpm: S.optional(__S(2048, __c64, 0)),
           state: S.optional(S.String),
           accessSettings: S.optional(__S(2112, __c66, 0)),
@@ -4270,17 +4273,19 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          height: S.optional(S.String),
-          width: S.optional(S.String),
+          height: S.optional(S.BigInt.pipe(T.BigIntString())),
+          width: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AdSize" });
     case 1:
       return S.Array(__S(2176, __c68, 0));
     case 2:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          targetedCriteriaIds: S.optional(__S(2144, __c67, 0)),
-          excludedCriteriaIds: S.optional(__S(2144, __c67, 0)),
+          targetedCriteriaIds: S.optional(__S(2178, __c68, 2)),
+          excludedCriteriaIds: S.optional(__S(2178, __c68, 2)),
         }),
       ).annotate({ identifier: "CriteriaTargeting" });
   }
@@ -4343,11 +4348,11 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reservationType: S.optional(S.String),
-          guaranteedLooks: S.optional(S.String),
-          impressionCap: S.optional(S.String),
-          percentShareOfVoice: S.optional(S.String),
+          guaranteedLooks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          impressionCap: S.optional(S.BigInt.pipe(T.BigIntString())),
+          percentShareOfVoice: S.optional(S.BigInt.pipe(T.BigIntString())),
           fixedPrice: S.optional(__S(2304, __c72, 0)),
-          minimumDailyLooks: S.optional(S.String),
+          minimumDailyLooks: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ProgrammaticGuaranteedTerms" });
     case 2:
@@ -4375,7 +4380,7 @@ function __c73(j: number): any {
           creativePreApprovalPolicy: S.optional(S.String),
           creativeFormat: S.optional(S.String),
           creativeSafeFrameCompatibility: S.optional(S.String),
-          maxAdDurationMs: S.optional(S.String),
+          maxAdDurationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CreativeRequirements" });
     case 1:
@@ -4460,16 +4465,16 @@ function __c73(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          operatingSystemVersionCriteria: S.optional(__S(2178, __c68, 2)),
-          operatingSystemCriteria: S.optional(__S(2178, __c68, 2)),
+          operatingSystemVersionCriteria: S.optional(__S(2179, __c68, 3)),
+          operatingSystemCriteria: S.optional(__S(2179, __c68, 3)),
         }),
       ).annotate({ identifier: "OperatingSystemTargeting" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          deviceCapabilityTargeting: S.optional(__S(2178, __c68, 2)),
+          deviceCapabilityTargeting: S.optional(__S(2179, __c68, 3)),
           operatingSystemTargeting: S.optional(__S(2349, __c73, 13)),
-          deviceCategoryTargeting: S.optional(__S(2178, __c68, 2)),
+          deviceCategoryTargeting: S.optional(__S(2179, __c68, 3)),
         }),
       ).annotate({ identifier: "TechnologyTargeting" });
     case 15:
@@ -4482,10 +4487,10 @@ function __c73(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          verticalTargeting: S.optional(__S(2178, __c68, 2)),
-          geoTargeting: S.optional(__S(2178, __c68, 2)),
-          excludedSensitiveCategoryIds: S.optional(__S(2144, __c67, 0)),
-          userListTargeting: S.optional(__S(2178, __c68, 2)),
+          verticalTargeting: S.optional(__S(2179, __c68, 3)),
+          geoTargeting: S.optional(__S(2179, __c68, 3)),
+          excludedSensitiveCategoryIds: S.optional(__S(2178, __c68, 2)),
+          userListTargeting: S.optional(__S(2179, __c68, 3)),
           daypartTargeting: S.optional(__S(2343, __c73, 7)),
           inventorySizeTargeting: S.optional(__S(2307, __c72, 3)),
           inventoryTypeTargeting: S.optional(__S(2344, __c73, 8)),
@@ -4520,7 +4525,7 @@ function __c73(j: number): any {
           estimatedGrossSpend: S.optional(__S(2048, __c64, 0)),
           flightStartTime: S.optional(S.String),
           deliveryControl: S.optional(__S(2339, __c73, 3)),
-          proposalRevision: S.optional(S.String),
+          proposalRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           targeting: S.optional(__S(2352, __c73, 16)),
           privateAuctionTerms: S.optional(__S(2353, __c73, 17)),
@@ -4554,10 +4559,10 @@ function __c74(j: number): any {
         S.Struct({
           bidRate7Days: S.optional(S.Number),
           mustBidRateCurrentMonth: S.optional(S.Number),
-          adImpressions7Days: S.optional(S.String),
-          bids7Days: S.optional(S.String),
+          adImpressions7Days: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bids7Days: S.optional(S.BigInt.pipe(T.BigIntString())),
           filteredBidRate7Days: S.optional(S.Number),
-          bidRequests7Days: S.optional(S.String),
+          bidRequests7Days: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RtbMetrics" });
     case 2:

@@ -55,29 +55,19 @@ const SCALAR_TARGETS: Record<string, string> = {
   double: PRELUDE.Double,
   float: PRELUDE.Float,
   int32: PRELUDE.Integer,
-  int64: PRELUDE.String,
+  int64: PRELUDE.Long,
   uint32: PRELUDE.Integer,
-  uint64: PRELUDE.String,
+  uint64: PRELUDE.Long,
   sint32: PRELUDE.Integer,
-  sint64: PRELUDE.String,
+  sint64: PRELUDE.Long,
   fixed32: PRELUDE.Integer,
-  fixed64: PRELUDE.String,
+  fixed64: PRELUDE.Long,
   sfixed32: PRELUDE.Integer,
-  sfixed64: PRELUDE.String,
+  sfixed64: PRELUDE.Long,
   bool: PRELUDE.Boolean,
   string: PRELUDE.String,
   bytes: PRELUDE.Blob,
 };
-
-const INT64_TYPES: ReadonlySet<string> = new Set([
-  "int64",
-  "uint64",
-  "sint64",
-  "fixed64",
-  "sfixed64",
-  "google.protobuf.Int64Value",
-  "google.protobuf.UInt64Value",
-]);
 
 const WKT_TARGETS: Record<string, string> = {
   "google.protobuf.Timestamp": PRELUDE.Timestamp,
@@ -91,8 +81,8 @@ const WKT_TARGETS: Record<string, string> = {
   "google.protobuf.BytesValue": PRELUDE.Blob,
   "google.protobuf.Int32Value": PRELUDE.Integer,
   "google.protobuf.UInt32Value": PRELUDE.Integer,
-  "google.protobuf.Int64Value": PRELUDE.String,
-  "google.protobuf.UInt64Value": PRELUDE.String,
+  "google.protobuf.Int64Value": PRELUDE.Long,
+  "google.protobuf.UInt64Value": PRELUDE.Long,
   "google.protobuf.FloatValue": PRELUDE.Float,
   "google.protobuf.DoubleValue": PRELUDE.Double,
   "google.protobuf.FieldMask": PRELUDE.String,
@@ -217,8 +207,7 @@ export interface ProtoConvertOptions {
   /**
    * The SDK sends binary protobuf ({@link protoDescriptors}). Its codec fills
    * a missing field's default from the descriptors, so the generated schemas
-   * leave the defaults out. A 64-bit integer is a `Long`, which
-   * `GRPC_PRELUDE` types as a `bigint`.
+   * leave the defaults out.
    */
   readonly binary?: boolean;
   /**
@@ -964,12 +953,7 @@ type EmitCtx = {
   memo: Map<string, string>;
   listMemo: Map<string, string>;
   mapMemo: Map<string, string>;
-  binary: boolean;
 };
-
-/** The prelude shape of a scalar or well-known type, if `type` is one. */
-const preludeTarget = (ctx: EmitCtx, type: string): string | undefined =>
-  ctx.binary && INT64_TYPES.has(type) ? PRELUDE.Long : (SCALAR_TARGETS[type] ?? WKT_TARGETS[type]);
 
 const emitEnum = (ctx: EmitCtx, en: ProtoEnum): string => {
   const cached = ctx.memo.get(en.fullName);
@@ -1015,13 +999,13 @@ const emitType = (
   scope: string | undefined,
   asField: boolean,
 ): string => {
-  if (SCALAR_TARGETS[raw]) return preludeTarget(ctx, raw)!;
+  if (SCALAR_TARGETS[raw]) return SCALAR_TARGETS[raw]!;
   const resolved = resolveName(raw, ctx.pkg, scope, ctx.index);
-  if (SCALAR_TARGETS[resolved]) return preludeTarget(ctx, resolved)!;
+  if (SCALAR_TARGETS[resolved]) return SCALAR_TARGETS[resolved]!;
   if (resolved === "google.protobuf.Empty") {
     return asField ? emitEmptyStruct(ctx) : PRELUDE.Unit;
   }
-  if (WKT_TARGETS[resolved]) return preludeTarget(ctx, resolved)!;
+  if (WKT_TARGETS[resolved]) return WKT_TARGETS[resolved]!;
   const cached = ctx.memo.get(resolved);
   if (cached) return cached;
   const en = ctx.index.enums.get(resolved);
@@ -1170,7 +1154,7 @@ const copyIo = (
       type: "structure",
       members: {
         value: {
-          target: preludeTarget(ctx, typeName),
+          target: SCALAR_TARGETS[typeName],
           traits: { "smithy.api#required": {} },
         },
       },
@@ -1186,7 +1170,7 @@ const copyIo = (
       type: "structure",
       members: {
         value: {
-          target: preludeTarget(ctx, resolved),
+          target: WKT_TARGETS[resolved],
           traits: { "smithy.api#required": {} },
         },
       },
@@ -1252,7 +1236,6 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
     memo: new Map(),
     listMemo: new Map(),
     mapMemo: new Map(),
-    binary: options.binary === true,
   };
 
   const skipStreaming = options.skipStreaming ?? true;

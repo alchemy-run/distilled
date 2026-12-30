@@ -42,7 +42,7 @@ export interface InvokeFunctionOnce {
 /** Settings for retrying to invoke a function. */
 export interface RetrySettings {
   /** Maximum number of retries (extra invokes) before the action is considered failed. */
-  retryAttempts?: string | undefined;
+  retryAttempts?: bigint | undefined;
   /** Time in seconds to wait between individual retries. */
   interval?: string | undefined;
 }
@@ -117,7 +117,7 @@ export interface TriggerTimer {
 /** Settings for batch processing of messages in a queue. */
 export interface BatchSettings {
   /** Batch size. Trigger will send the batch of messages to the function when the number of messages in the queue reaches [size], or the [cutoff] time has passed. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Maximum wait time. Trigger will send the batch of messages to the function when the number of messages in the queue reaches [size], or the [cutoff] time has passed. */
   cutoff?: string | undefined;
 }
@@ -214,7 +214,7 @@ export interface TriggerContainerRegistry {
 export type StringList = Array<string>;
 export interface CloudLogsBatchSettings {
   /** Batch size. Trigger will send the batch of messages to the function when the number of messages in the log group reaches [size], or the [cutoff] time has passed. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Maximum wait time. Trigger will send the batch of messages to the function when the number of messages in the log group reaches [size], or the [cutoff] time has passed. */
   cutoff?: string | undefined;
 }
@@ -242,7 +242,7 @@ export type LogLevelLevel =
 export type LogLevelLevelList = Array<LogLevelLevel>;
 export interface LoggingBatchSettings {
   /** Batch size. Trigger will send the batch of messages to the associated function when the number of log events reaches this value, or the [cutoff] time has passed. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Maximum wait time. Trigger will send the batch of messages the time since the last batch exceeds the `cutoff` value, regardless of the amount of log events. */
   cutoff?: string | undefined;
 }
@@ -284,7 +284,7 @@ export interface BillingBudget {
 }
 export interface DataStreamBatchSettings {
   /** Batch size in bytes. Trigger will send the batch of messages to the associated function when size of log events reaches this value, or the [cutoff] time has passed. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Maximum wait time. Trigger will send the batch of messages the time since the last batch exceeds the `cutoff` value, regardless of the amount of log events. */
   cutoff?: string | undefined;
 }
@@ -444,7 +444,7 @@ export interface ListOperationsRequest {
   /** ID of the trigger to list operations for. */
   triggerId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `pageSize`, the service returns a [ListTriggerOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListTriggerOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Trigger.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-function`. */
@@ -482,7 +482,7 @@ export interface ListTriggersRequest {
   /** ID of the folder to list triggers in. To get a folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `pageSize`, the service returns a [ListTriggersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListTriggersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters triggers listed in the response. The expression must specify: 1. The field name. Currently filtering can only be applied to the [Trigger.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-trigger`. */
@@ -825,7 +825,9 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          retryAttempts: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          retryAttempts: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           interval: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetrySettings" });
@@ -888,7 +890,7 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           cutoff: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchSettings" });
@@ -1093,7 +1095,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           triggerId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1122,7 +1124,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

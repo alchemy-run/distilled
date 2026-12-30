@@ -68,14 +68,14 @@ export type Flavor = "FLAVOR_UNSPECIFIED" | "SMALL" | "MEDIUM" | "LARGE" | "TINY
 /** Parallel snapshot parameters */
 export interface ShardingUploadParams {
   /** Number of workers. */
-  jobCount?: string | undefined;
+  jobCount?: bigint | undefined;
   /** Number of threads. */
-  processCount?: string | undefined;
+  processCount?: bigint | undefined;
 }
 /** YC Runtime parameters for the transfer */
 export interface YcRuntime {
   /** Number of workers in parallel replication. */
-  jobCount?: string | undefined;
+  jobCount?: bigint | undefined;
   flavor?: Flavor | undefined;
   /** Parallel snapshot parameters */
   uploadShardParams?: ShardingUploadParams | undefined;
@@ -111,7 +111,7 @@ export interface IncrementalTable {
 export type IncrementalTableList = Array<IncrementalTable>;
 export interface RegularSnapshotSettingsRetryConfig {
   /** Number of attempts to retry regular snapshot in case of failure. Applicable only for cloud installation. */
-  maxAttempts?: string | undefined;
+  maxAttempts?: bigint | undefined;
 }
 /** Regular snapshot settings */
 export interface RegularSnapshotSettings {
@@ -122,7 +122,7 @@ export interface RegularSnapshotSettings {
   /** Use a cron expression to schedule transfer regular snapshots in UTC time. The used cron expression format is 5 columns specifying the execution time (minute, hour, day, month, day of the week), they can contain a numeric list separated by commas, a range of numbers separated by a hyphen, symbols * or /. only one of schedule or cron_expression should be set */
   cronExpression?: string | undefined;
   /** Wait for transaction completion time, in seconds Set load delay time to insure that current transactions on source are completed and thus full data is visible for snapshot. This may be useful if source cannot guarantee that cursor values grows monotonically - due to transaction race or well-known problem that serial id sequence does not actually guarantee the order */
-  incrementDelaySeconds?: string | undefined;
+  incrementDelaySeconds?: bigint | undefined;
   /** Regular snapshot retries, only for cloud installation */
   retryConfig?: RegularSnapshotSettingsRetryConfig | undefined;
 }
@@ -215,7 +215,7 @@ export interface SharderTransformer {
   /** List of included and excluded tables */
   tables?: TablesFilter | undefined;
   /** Number of shards */
-  shardsCount?: string | undefined;
+  shardsCount?: bigint | undefined;
 }
 /** A transfer splits the X table into multiple tables (X_1, X_2, ..., X_n) based on data. If a row was located in the X table before it was split, it is now in the X_i table, where i is determined by the column list and split string parameters. Example: If the column list has two columns, month of birth and gender, specified and the split string states @, information about an employee whose name is John and who was born on February 11, 1984, from the Employees table will get to a new table named Employees@February@male. */
 export interface TableSplitterTransformer {
@@ -370,7 +370,7 @@ export interface TLSMode {
 }
 export interface OnPremiseMysql {
   /** Port for the database connection */
-  port: string;
+  port: bigint;
   /** Identifier of the Yandex Cloud VPC subnetwork to user for accessing the database. If omitted, the server has to be accessible via Internet */
   subnetId: string;
   /** List of host names of the MySQL server. Exactly one host is expected */
@@ -437,7 +437,7 @@ export interface MysqlSource {
 }
 export interface OnPremisePostgres {
   /** PG port. Will be used if the cluster ID is not specified. */
-  port: string;
+  port: bigint;
   /** Identifier of the Yandex Cloud VPC subnetwork to user for accessing the database. If omitted, the server has to be accessible via Internet */
   subnetId: string;
   /** PG installation hosts */
@@ -505,7 +505,7 @@ export interface PostgresSource {
   /** List of tables which will not be transfered, formatted as `schemaname.tablename` If omitted or empty list is specified, all tables are replicated. Can contain schema_name.* patterns. */
   excludeTables: StringList;
   /** Maximum WAL size held by the replication slot (API - in bytes, terraform - in gigabytes); Exceeding this limit will result in a replication failure and deletion of the replication slot. Default is 50 gigabytes */
-  slotByteLagLimit: string;
+  slotByteLagLimit: bigint;
   /** Name of the database schema in which auxiliary tables needed for the transfer will be created (__consumer_keeper, __data_transfer_mole_finder). Empty `service_schema` implies schema `public` */
   serviceSchema: string;
   /** Will collapse pg_inherit table into one big table in replication process */
@@ -782,7 +782,7 @@ export interface DataTransformationOptions {
   /** Cloud function */
   cloudFunction: string;
   /** Number of retries */
-  numberOfRetries: string;
+  numberOfRetries: bigint;
   /** Buffer size for function. Maximum 4 GB. Use value with units, i.e. 10 B, 20 kB, 2.0 MB, 30 MB, 1.0 GB */
   bufferSize: string;
   /** Flush interval */
@@ -813,7 +813,7 @@ export interface OnPremiseMongo {
   /** Host names of the replica set */
   hosts: StringList;
   /** TCP Port number */
-  port: string;
+  port: bigint;
   /** Replica set name */
   replicaSet: string;
   /** TLS settings for the server connection. Empty implies plaintext connection */
@@ -869,8 +869,8 @@ export interface ClickhouseShard {
 export type ClickhouseShardList = Array<ClickhouseShard>;
 export interface OnPremiseClickhouse {
   shards: ClickhouseShardList;
-  httpPort: string;
-  nativePort: string;
+  httpPort: bigint;
+  nativePort: bigint;
   /** TLS settings for server connection. Disabled by default */
   tlsMode?: TLSMode | undefined;
 }
@@ -1117,6 +1117,7 @@ export interface MongoTarget {
   /** List of security groups that the transfer associated with this endpoint should use */
   securityGroups: StringList;
 }
+export type LongList = Array<bigint>;
 export type MetrikaStreamType =
   | "METRIKA_STREAM_TYPE_UNSPECIFIED"
   | "METRIKA_STREAM_TYPE_HITS"
@@ -1133,7 +1134,7 @@ export type MetrikaStreamList = Array<MetrikaStream>;
 /** Settings specific to the Yandex Metrika source endpoint */
 export interface MetrikaSource {
   /** Counter IDs */
-  counterIds: StringList;
+  counterIds: LongList;
   /** Authentication token */
   token?: Secret | undefined;
   /** Streams */
@@ -1232,7 +1233,7 @@ export interface ListTransfersRequest {
   /** Identifier of the folder containing the transfers to be listed. To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of transfers to be sent in the response message. If the folder contains more transfers than `page_size`, `next_page_token` will be included in the response message. Include it into the subsequent `ListTransfersRequest` to fetch the next page. Defaults to `100` if not specified. The maximum allowed value for this field is `1000`. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Opaque value identifying the transfers page to be fetched. Should be empty in the first `ListTransfersRequest`. Subsequent requests should have this field filled with the `next_page_token` from the previous `ListTransfersResponse`. */
   pageToken?: string | undefined;
 }
@@ -1386,7 +1387,7 @@ export const getTransfer: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<GetTransferRequest>,
-  output: __S(303, __c9, 15) as any as S.Schema<GetTransferResponse>,
+  output: __S(304, __c9, 16) as any as S.Schema<GetTransferResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -1520,14 +1521,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jobCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          processCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          jobCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          processCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "ShardingUploadParams" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jobCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          jobCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           flavor: S.optional(S.String).pipe(S.withDecodingDefaultKey("FLAVOR_UNSPECIFIED")),
           uploadShardParams: S.optional(__S(96, __c3, 0)),
         }),
@@ -1554,7 +1557,9 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          maxAttempts: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxAttempts: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "RegularSnapshotSettingsRetryConfig" });
     case 7:
@@ -1565,7 +1570,9 @@ function __c3(j: number): any {
           ),
           tables: S.optional(__S(101, __c3, 5)).pipe(S.withDecodingDefaultKey([])),
           cronExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          incrementDelaySeconds: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          incrementDelaySeconds: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           retryConfig: S.optional(__S(102, __c3, 6)),
         }),
       ).annotate({ identifier: "RegularSnapshotSettings" });
@@ -1664,7 +1671,9 @@ function __c3(j: number): any {
           columns: S.optional(__S(111, __c3, 15)),
           random: S.optional(__S(104, __c3, 8)),
           tables: S.optional(__S(107, __c3, 11)),
-          shardsCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          shardsCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "SharderTransformer" });
     case 24:
@@ -1781,7 +1790,7 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          port: S.String.pipe(S.withDecodingDefaultKey("0")),
+          port: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
           hosts: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
           tlsMode: S.optional(__S(225, __c7, 1)),
@@ -1872,7 +1881,7 @@ function __c7(j: number): any {
           password: S.optional(__S(229, __c7, 5).pipe(T.SensitiveValue({}))),
           includeTables: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
           excludeTables: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
-          slotByteLagLimit: S.String.pipe(S.withDecodingDefaultKey("0")),
+          slotByteLagLimit: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           serviceSchema: S.String.pipe(S.withDecodingDefaultKey("")),
           collapseInheritTable: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           objectTransferSettings: S.optional(__S(232, __c7, 8)),
@@ -2113,7 +2122,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cloudFunction: S.String.pipe(S.withDecodingDefaultKey("")),
-          numberOfRetries: S.String.pipe(S.withDecodingDefaultKey("0")),
+          numberOfRetries: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           bufferSize: S.String.pipe(S.withDecodingDefaultKey("")),
           bufferFlushInterval: S.String.pipe(S.withDecodingDefaultKey("")),
           invocationTimeout: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -2136,7 +2145,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hosts: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
-          port: S.String.pipe(S.withDecodingDefaultKey("0")),
+          port: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           replicaSet: S.String.pipe(S.withDecodingDefaultKey("")),
           tlsMode: S.optional(__S(225, __c7, 1)),
         }),
@@ -2198,8 +2207,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           shards: __S(272, __c8, 16).pipe(S.withDecodingDefaultKey([])),
-          httpPort: S.String.pipe(S.withDecodingDefaultKey("0")),
-          nativePort: S.String.pipe(S.withDecodingDefaultKey("0")),
+          httpPort: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          nativePort: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           tlsMode: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "OnPremiseClickhouse" });
@@ -2402,23 +2411,25 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "MongoTarget" });
     case 9:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           type: S.String.pipe(S.withDecodingDefaultKey("METRIKA_STREAM_TYPE_UNSPECIFIED")),
           columns: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MetrikaStream" });
-    case 10:
-      return S.Array(__S(297, __c9, 9));
     case 11:
+      return S.Array(__S(298, __c9, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          counterIds: __S(106, __c3, 10).pipe(S.withDecodingDefaultKey([])),
+          counterIds: __S(297, __c9, 9).pipe(S.withDecodingDefaultKey([])),
           token: S.optional(__S(229, __c7, 5)),
-          streams: __S(298, __c9, 10).pipe(S.withDecodingDefaultKey([])),
+          streams: __S(299, __c9, 11).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MetrikaSource" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           database: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -2436,7 +2447,7 @@ function __c9(j: number): any {
           ydbConnection: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "YDSTarget" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           mysqlSource: S.optional(__S(231, __c7, 7)),
@@ -2452,21 +2463,10 @@ function __c9(j: number): any {
           ydbTarget: S.optional(__S(288, __c9, 0)),
           kafkaTarget: S.optional(__S(295, __c9, 7)),
           mongoTarget: S.optional(__S(296, __c9, 8)),
-          metrikaSource: S.optional(__S(299, __c9, 11)),
-          ydsTarget: S.optional(__S(300, __c9, 12)),
+          metrikaSource: S.optional(__S(300, __c9, 12)),
+          ydsTarget: S.optional(__S(301, __c9, 13)),
         }),
       ).annotate({ identifier: "EndpointSettings" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(S.withDecodingDefaultKey("")),
-          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
-          name: S.String.pipe(S.withDecodingDefaultKey("")),
-          description: S.String.pipe(S.withDecodingDefaultKey("")),
-          labels: __S(99, __c3, 3).pipe(S.withDecodingDefaultKey({})),
-          settings: S.optional(__S(301, __c9, 13)),
-        }),
-      ).annotate({ identifier: "Endpoint" });
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -2475,8 +2475,19 @@ function __c9(j: number): any {
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           description: S.String.pipe(S.withDecodingDefaultKey("")),
           labels: __S(99, __c3, 3).pipe(S.withDecodingDefaultKey({})),
-          source: S.optional(__S(302, __c9, 14)),
-          target: S.optional(__S(302, __c9, 14)),
+          settings: S.optional(__S(302, __c9, 14)),
+        }),
+      ).annotate({ identifier: "Endpoint" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(99, __c3, 3).pipe(S.withDecodingDefaultKey({})),
+          source: S.optional(__S(303, __c9, 15)),
+          target: S.optional(__S(303, __c9, 15)),
           runtime: S.optional(__S(98, __c3, 2)),
           status: S.String.pipe(S.withDecodingDefaultKey("TRANSFER_STATUS_UNSPECIFIED")),
           type: S.String.pipe(S.withDecodingDefaultKey("TRANSFER_TYPE_UNSPECIFIED")),
@@ -2496,7 +2507,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2508,7 +2519,7 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListTransfersRequest" });
     case 1:
-      return S.Array(__S(303, __c9, 15));
+      return S.Array(__S(304, __c9, 16));
     case 2:
       return S.suspend(() =>
         S.Struct({

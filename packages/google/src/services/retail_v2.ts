@@ -525,7 +525,7 @@ export interface GoogleCloudRetailV2BatchUpdateGenerativeQuestionConfigsResponse
 /** Request message for CollectUserEvent method. */
 export interface GoogleCloudRetailV2CollectUserEventRequest {
   /** The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
-  ets?: string | undefined;
+  ets?: bigint | undefined;
   /** An arbitrary serialized JSON string that contains necessary information that can comprise a user event. When this field is specified, the user_event field will be ignored. Note: line-delimited JSON is not supported, a single JSON only. */
   rawJson?: string | undefined;
   /** The prebuilt rule name that can convert a specific type of raw_json. For example: "ga4_bq" rule for the GA4 user event schema. */
@@ -2289,7 +2289,7 @@ export type GoogleCloudRetailV2ExperimentInfoList = Array<GoogleCloudRetailV2Exp
 /** Information describing query expansion including whether expansion has occurred. */
 export interface GoogleCloudRetailV2SearchResponseQueryExpansionInfo {
   /** Number of pinned results. This field will only be set when expansion happens and SearchRequest.QueryExpansionSpec.pin_unexpanded_results is set to true. */
-  pinnedResultCount?: string | undefined;
+  pinnedResultCount?: bigint | undefined;
   /** Bool describing whether query expansion has occurred. */
   expandedQuery?: boolean | undefined;
 }
@@ -2356,7 +2356,7 @@ export interface GoogleCloudRetailV2SearchResponseFacetFacetValue {
   /** The minimum value in the FacetValue.interval. Only supported on numerical facets and returned if SearchRequest.FacetSpec.FacetKey.return_min_max is true. */
   minValue?: number | undefined;
   /** Number of items that have this facet value. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Text value of a facet, such as "Black" for facet "colorFamilies". */
   value?: string | undefined;
   /** Interval value for a facet, such as [10, 20) for facet "price". */
@@ -4420,7 +4420,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ets: S.optional(S.String),
+          ets: S.optional(S.BigInt.pipe(T.BigIntString())),
           rawJson: S.optional(S.String),
           prebuiltRule: S.optional(S.String),
           userEvent: S.optional(S.String),
@@ -6732,7 +6732,7 @@ function __c85(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          pinnedResultCount: S.optional(S.String),
+          pinnedResultCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           expandedQuery: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseQueryExpansionInfo" });
@@ -6773,7 +6773,7 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           minValue: S.optional(S.Number),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           value: S.optional(S.String),
           interval: S.optional(__S(1952, __c61, 0)),
           maxValue: S.optional(S.Number),

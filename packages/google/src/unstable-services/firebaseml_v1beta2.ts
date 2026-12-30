@@ -204,7 +204,7 @@ export type DownloadModelResponseModelFormatEnum = "MODEL_FORMAT_UNSPECIFIED" | 
 /** The response for downloading a model to device. */
 export interface DownloadModelResponse {
   /** Output only. The size of the file(s), if this information is available. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. A download URI for the model/zip file. */
   downloadUri?: string | undefined;
   /** Output only. The time that the download URI link expires. If the link has expired, the REST call must be repeated. */
@@ -523,7 +523,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           downloadUri: S.optional(S.String),
           expireTime: S.optional(S.String),
           modelFormat: S.optional(S.String),

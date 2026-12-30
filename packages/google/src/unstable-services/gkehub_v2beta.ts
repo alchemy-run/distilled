@@ -332,7 +332,7 @@ export interface ConfigManagementOciConfig {
   /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
   gcpServiceAccountEmail?: string | undefined;
   /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
+  syncWaitSecs?: bigint | undefined;
 }
 /** Git repo configuration for a single cluster. */
 export interface ConfigManagementGitConfig {
@@ -343,7 +343,7 @@ export interface ConfigManagementGitConfig {
   /** Optional. The Google Cloud Service Account Email used for auth when secret_type is `gcpserviceaccount`. Annotates the `RootSync` or `RepoSync` controller's Kubernetes Service Account. */
   gcpServiceAccountEmail?: string | undefined;
   /** Optional. Period in seconds between consecutive syncs. Default: 15. */
-  syncWaitSecs?: string | undefined;
+  syncWaitSecs?: bigint | undefined;
   /** Optional. The path within the Git repository that represents the top level of the repo to sync. Default: the root directory of the repository. */
   policyDir?: string | undefined;
   /** Optional. The branch of the repository to sync from. Default: master. */
@@ -393,7 +393,7 @@ export interface ConfigManagementPolicyController {
   /** Enable or disable mutation in policy controller. If true, mutation CRDs, webhook and controller deployment will be deployed to the cluster. */
   mutationEnabled?: boolean | undefined;
   /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
+  auditIntervalSeconds?: bigint | undefined;
   /** Output only. Last time this membership spec was updated. */
   updateTime?: string | undefined;
   /** Installs the default template library along with Policy Controller. */
@@ -533,7 +533,7 @@ export interface PolicyControllerPolicyControllerDeploymentConfig {
   /** Pod tolerations of node taints. */
   podTolerations?: PolicyControllerTolerationList | undefined;
   /** Pod replica count. */
-  replicaCount?: string | undefined;
+  replicaCount?: bigint | undefined;
   /** Container resource requirements. */
   containerResources?: PolicyControllerResourceRequirements | undefined;
   /** Pod affinity configuration. */
@@ -592,7 +592,7 @@ export interface PolicyControllerMonitoringConfig {
 /** Configuration for Policy Controller */
 export interface PolicyControllerHubConfig {
   /** The maximum number of audit violations to be stored in a constraint. If not set, the internal default (currently 20) will be used. */
-  constraintViolationLimit?: string | undefined;
+  constraintViolationLimit?: bigint | undefined;
   /** Enables the ability to mutate resources using Policy Controller. */
   mutationEnabled?: boolean | undefined;
   /** Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated. */
@@ -606,7 +606,7 @@ export interface PolicyControllerHubConfig {
   /** Monitoring specifies the configuration of monitoring. */
   monitoring?: PolicyControllerMonitoringConfig | undefined;
   /** Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether. */
-  auditIntervalSeconds?: string | undefined;
+  auditIntervalSeconds?: bigint | undefined;
   /** The set of namespaces that are excluded from Policy Controller checks. Namespaces do not need to currently exist on the cluster. */
   exemptableNamespaces?: StringList | undefined;
   /** Logs all denies and dry run failures. */
@@ -2164,7 +2164,7 @@ function __c11(j: number): any {
           policyDir: S.optional(S.String),
           secretType: S.optional(S.String),
           gcpServiceAccountEmail: S.optional(S.String),
-          syncWaitSecs: S.optional(S.String),
+          syncWaitSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConfigManagementOciConfig" });
     case 20:
@@ -2173,7 +2173,7 @@ function __c11(j: number): any {
           syncRepo: S.optional(S.String),
           httpsProxy: S.optional(S.String),
           gcpServiceAccountEmail: S.optional(S.String),
-          syncWaitSecs: S.optional(S.String),
+          syncWaitSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           policyDir: S.optional(S.String),
           syncBranch: S.optional(S.String),
           secretType: S.optional(S.String),
@@ -2207,7 +2207,7 @@ function __c11(j: number): any {
           exemptableNamespaces: S.optional(__S(320, __c10, 0)),
           logDeniesEnabled: S.optional(S.Boolean),
           mutationEnabled: S.optional(S.Boolean),
-          auditIntervalSeconds: S.optional(S.String),
+          auditIntervalSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           templateLibraryInstalled: S.optional(S.Boolean),
           enabled: S.optional(S.Boolean),
@@ -2302,7 +2302,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           podTolerations: S.optional(__S(385, __c12, 1)),
-          replicaCount: S.optional(S.String),
+          replicaCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           containerResources: S.optional(__S(387, __c12, 3)),
           podAffinity: S.optional(S.String),
           podAntiAffinity: S.optional(S.Boolean),
@@ -2334,14 +2334,14 @@ function __c12(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          constraintViolationLimit: S.optional(S.String),
+          constraintViolationLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           mutationEnabled: S.optional(S.Boolean),
           referentialRulesEnabled: S.optional(S.Boolean),
           deploymentConfigs: S.optional(__S(389, __c12, 5)),
           installSpec: S.optional(S.String),
           policyContent: S.optional(__S(393, __c12, 9)),
           monitoring: S.optional(__S(375, __c11, 23)),
-          auditIntervalSeconds: S.optional(S.String),
+          auditIntervalSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           exemptableNamespaces: S.optional(__S(320, __c10, 0)),
           logDeniesEnabled: S.optional(S.Boolean),
         }),

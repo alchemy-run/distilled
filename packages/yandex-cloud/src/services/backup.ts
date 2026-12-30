@@ -114,7 +114,7 @@ export interface BackupBackupAttributes {
 }
 export interface Volume {
   /** Free space in the volume. */
-  freeSpace: string;
+  freeSpace: bigint;
   /** If this field is true, it means that the volume is bootable. */
   isBootable: boolean;
   /** If this field is true, it means that the volume is a system volume. */
@@ -122,7 +122,7 @@ export interface Volume {
   /** Volume name. */
   name: string;
   /** Volume size. */
-  size: string;
+  size: bigint;
   /** Mount string ID. */
   mountStrid: string;
 }
@@ -133,7 +133,7 @@ export interface Disk {
   /** Disk name. */
   name: string;
   /** Disk size. */
-  size: string;
+  size: bigint;
   volumes: VolumeList;
 }
 export type DiskList = Array<Disk>;
@@ -149,13 +149,13 @@ export interface GetBackupResponse {
   createdAt?: string | undefined;
   lastSeenAt?: string | undefined;
   /** Backup size. */
-  size: string;
+  size: bigint;
   /** Deduplicated backup size. */
-  deduplicatedSize: string;
+  deduplicatedSize: bigint;
   /** Backed up data size. */
-  backedUpDataSize: string;
+  backedUpDataSize: bigint;
   /** Original data size. */
-  originalDataSize: string;
+  originalDataSize: bigint;
   attributes?: BackupBackupAttributes | undefined;
   /** Compute Cloud instance ID. */
   computeInstanceId: string;
@@ -205,15 +205,15 @@ export interface Archive {
   /** Archive attributes. */
   attributes?: ArchiveArchiveAttributes | undefined;
   /** Archive size. */
-  size: string;
+  size: bigint;
   /** Compressed data size. */
-  compressedDataSize: string;
+  compressedDataSize: bigint;
   /** Data size. */
-  dataSize: string;
+  dataSize: bigint;
   /** Original data size. */
-  originalDataSize: string;
+  originalDataSize: bigint;
   /** Logical size. */
-  logicalSize: string;
+  logicalSize: bigint;
   format: Format;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
@@ -289,7 +289,7 @@ export interface ListBackupsRequest {
   /** Type of resource. Could be compute VM or baremetal server. */
   type?: ResourceType | undefined;
   /** Number of results per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for the results page. Not allowed to use if listing is performed by specific policy ID. */
   pageToken?: string | undefined;
 }
@@ -303,13 +303,13 @@ export interface Backup {
   createdAt?: string | undefined;
   lastSeenAt?: string | undefined;
   /** Backup size. */
-  size: string;
+  size: bigint;
   /** Deduplicated backup size. */
-  deduplicatedSize: string;
+  deduplicatedSize: bigint;
   /** Backed up data size. */
-  backedUpDataSize: string;
+  backedUpDataSize: bigint;
   /** Original data size. */
-  originalDataSize: string;
+  originalDataSize: bigint;
   attributes?: BackupBackupAttributes | undefined;
   /** Compute Cloud instance ID. */
   computeInstanceId: string;
@@ -357,7 +357,7 @@ export interface BackupFile {
   /** Name of the directory / file. */
   name: string;
   /** Size in bytes of the item. */
-  size: string;
+  size: bigint;
   /** Actions that might be done on the object. */
   actions?: BackupFileActions | undefined;
   modifiedAt?: string | undefined;
@@ -631,11 +631,11 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          freeSpace: S.String.pipe(S.withDecodingDefaultKey("0")),
+          freeSpace: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           isBootable: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           isSystem: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           mountStrid: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Volume" });
@@ -646,7 +646,7 @@ function __c4(j: number): any {
         S.Struct({
           deviceModel: S.String.pipe(S.withDecodingDefaultKey("")),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           volumes: __S(34, __c4, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Disk" });
@@ -660,10 +660,10 @@ function __c4(j: number): any {
           archiveId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           lastSeenAt: S.optional(S.String),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
-          deduplicatedSize: S.String.pipe(S.withDecodingDefaultKey("0")),
-          backedUpDataSize: S.String.pipe(S.withDecodingDefaultKey("0")),
-          originalDataSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          deduplicatedSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          backedUpDataSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          originalDataSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           attributes: S.optional(__S(32, __c4, 0)),
           computeInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
           disks: __S(36, __c4, 4).pipe(S.withDecodingDefaultKey([])),
@@ -707,11 +707,11 @@ function __c5(j: number): any {
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           vaultId: S.String.pipe(S.withDecodingDefaultKey("")),
           attributes: S.optional(__S(41, __c5, 1)),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
-          compressedDataSize: S.String.pipe(S.withDecodingDefaultKey("0")),
-          dataSize: S.String.pipe(S.withDecodingDefaultKey("0")),
-          originalDataSize: S.String.pipe(S.withDecodingDefaultKey("0")),
-          logicalSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          compressedDataSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          dataSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          originalDataSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          logicalSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           format: S.String.pipe(S.withDecodingDefaultKey("FORMAT_UNSPECIFIED")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
@@ -780,7 +780,7 @@ function __c6(j: number): any {
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -834,7 +834,7 @@ function __c7(j: number): any {
           type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
           fullPath: S.String.pipe(S.withDecodingDefaultKey("")),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           actions: S.optional(__S(57, __c7, 1)),
           modifiedAt: S.optional(S.String),
         }),

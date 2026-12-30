@@ -89,7 +89,7 @@ export interface ListMaintenancesRequest {
   /** Resource ID of the target resource. */
   resourceId?: string | undefined;
   /** The maximum number of maintenances to return per response. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. Omitted on the first request. */
   pageToken?: string | undefined;
   /** By which field the listing should be ordered and in which direction, format is "created_at desc". The default sorting order is ascending. Supported fields: ["created_at", "start_scheduled_at", "started_at"]. */
@@ -306,7 +306,7 @@ function __c2(j: number): any {
           cloudId: S.optional(S.String.pipe(T.Query())),
           folderId: S.optional(S.String.pipe(T.Query())),
           resourceId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

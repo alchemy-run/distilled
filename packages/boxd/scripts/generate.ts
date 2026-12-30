@@ -14,7 +14,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
-import { GRPC_PRELUDE, TS_GRPC_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
+import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
@@ -27,8 +27,8 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const ERROR_MATCHERS_TRAIT = "com.boxd.protocols#errorMatchers";
 
 const spec: SdkSpec = {
-  prelude: GRPC_PRELUDE,
-  tsPrelude: TS_GRPC_PRELUDE,
+  prelude: PROTO_PRELUDE,
+  tsPrelude: TS_PROTO_PRELUDE,
 
   sourceNote: ".generated-specs (boxd api.proto → smithy)",
 

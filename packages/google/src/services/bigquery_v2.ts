@@ -167,7 +167,7 @@ export interface TableReference {
 /** Options related to model extraction. */
 export interface ModelExtractOptions {
   /** The 1-based ID of the trial to be exported from a hyperparameter tuning model. If not specified, the trial with id = [Model](https://cloud.google.com/bigquery/docs/reference/rest/v2/models#resource:-model).defaultTrialId is exported. This field is ignored for models not trained with hyperparameter tuning. */
-  trialId?: string | undefined;
+  trialId?: bigint | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 /** A set of key-value pairs representing the secure context. */
@@ -288,15 +288,15 @@ export interface TableFieldSchema {
   /** Optional. Definition of how values are generated for the field. Only valid for top-level schema fields (not nested fields). */
   generatedColumn?: GeneratedColumn | undefined;
   /** Optional. Precision (maximum number of total digits in base 10) and scale (maximum number of digits in the fractional part in base 10) constraints for values of this field for NUMERIC or BIGNUMERIC. It is invalid to set precision or scale if type != "NUMERIC" and != "BIGNUMERIC". If precision and scale are not specified, no value range constraint is imposed on this field insofar as values are permitted by the type. Values of this NUMERIC or BIGNUMERIC field must be in this range when: * Precision (P) and scale (S) are specified: [-10P-S + 10-S, 10P-S - 10-S] * Precision (P) is specified but not scale (and thus scale is interpreted to be equal to zero): [-10P + 1, 10P - 1]. Acceptable values for precision and scale if both are specified: * If type = "NUMERIC": 1 <= precision - scale <= 29 and 0 <= scale <= 9. * If type = "BIGNUMERIC": 1 <= precision - scale <= 38 and 0 <= scale <= 38. Acceptable values for precision if only precision is specified but not scale (and thus scale is interpreted to be equal to zero): * If type = "NUMERIC": 1 <= precision <= 29. * If type = "BIGNUMERIC": 1 <= precision <= 38. If scale is specified but not precision, then it is invalid. */
-  precision?: string | undefined;
+  precision?: bigint | undefined;
   /** Optional. Specifies data policies attached to this field, used for field-level access control. When set, this will be the source of truth for data policy information. */
   dataPolicyList?: DataPolicyList | undefined;
   /** Optional. Data policies attached to this field, used for field-level access control. */
   dataPolicies?: DataPolicyOptionList | undefined;
   /** Optional. See documentation for precision. */
-  scale?: string | undefined;
+  scale?: bigint | undefined;
   /** Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type. Possible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For TIMESTAMP type with picosecond precision) */
-  timestampPrecision?: string | undefined;
+  timestampPrecision?: bigint | undefined;
   /** Required. The field data type. Possible values include: * STRING * BYTES * INTEGER (or INT64) * FLOAT (or FLOAT64) * BOOLEAN (or BOOL) * TIMESTAMP * DATE * TIME * DATETIME * GEOGRAPHY * NUMERIC * BIGNUMERIC * JSON * RECORD (or STRUCT) * RANGE Use of RECORD/STRUCT indicates that the field contains a nested schema. */
   type?: string | undefined;
   /** Optional. Field collation can be set only when the type of field is STRING. The following values are supported: * 'und:ci': undetermined locale, case insensitive. * '': empty string. Default to case-sensitive behavior. */
@@ -304,7 +304,7 @@ export interface TableFieldSchema {
   /** Optional. The field mode. Possible values include NULLABLE, REQUIRED and REPEATED. The default value is NULLABLE. */
   mode?: string | undefined;
   /** Optional. Maximum length of values of this field for STRINGS or BYTES. If max_length is not specified, no maximum length constraint is imposed on this field. If type = "STRING", then max_length represents the maximum UTF-8 length of strings in this field. If type = "BYTES", then max_length represents the maximum number of bytes in this field. It is invalid to set this field if type != "STRING" and != "BYTES". */
-  maxLength?: string | undefined;
+  maxLength?: bigint | undefined;
   /** Optional. Specifies the rounding mode to be used when storing values of NUMERIC and BIGNUMERIC type. */
   roundingMode?: TableFieldSchemaRoundingModeEnum | (string & {}) | undefined;
   /** Required. The field name. The name must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_), and must start with a letter or underscore. The maximum length is 300 characters. */
@@ -351,17 +351,17 @@ export interface TimePartitioning {
   /** Required. The supported types are DAY, HOUR, MONTH, and YEAR, which will generate one partition per day, hour, month, and year, respectively. */
   type?: string | undefined;
   /** Optional. Number of milliseconds for which to keep the storage for a partition. A wrapper is used here because 0 is an invalid value. */
-  expirationMs?: string | undefined;
+  expirationMs?: bigint | undefined;
   /** If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. This field is deprecated; please set the field with the same name on the table itself instead. This field needs a wrapper because we want to output the default value, false, if the user explicitly set it. */
   requirePartitionFilter?: boolean | undefined;
 }
 export interface RangePartitioningRange {
   /** [Experimental] The end of range partitioning, exclusive. */
-  end?: string | undefined;
+  end?: bigint | undefined;
   /** [Experimental] The width of each interval. */
-  interval?: string | undefined;
+  interval?: bigint | undefined;
   /** [Experimental] The start of range partitioning, inclusive. */
-  start?: string | undefined;
+  start?: bigint | undefined;
 }
 export interface RangePartitioning {
   /** Required. The name of the column to partition the table on. It must be a top-level, INT64 column whose mode is NULLABLE or REQUIRED. */
@@ -623,7 +623,7 @@ export interface GoogleSheetsOptions {
   /** Optional. Range of a sheet to query from. Only used when non-empty. Typical format: sheet_name!top_left_cell_id:bottom_right_cell_id For example: sheet1!A1:B20 */
   range?: string | undefined;
   /** Optional. The number of rows at the top of a sheet that BigQuery will skip when reading the data. The default value is 0. This property is useful if you have header rows that should be skipped. When autodetect is on, the behavior is the following: * skipLeadingRows unspecified - Autodetect tries to detect headers in the first row. If they are not detected, the row is read as data. Otherwise data is read starting from the second row. * skipLeadingRows is 0 - Instructs autodetect that there are no headers and data should be read starting from the first row. * skipLeadingRows = N > 0 - Autodetect skips N-1 rows and tries to detect headers in row N. If headers are not detected, row N is just skipped. Otherwise row N is used to extract column names for the detected schema. */
-  skipLeadingRows?: string | undefined;
+  skipLeadingRows?: bigint | undefined;
 }
 /** Information related to a CSV data source. */
 export interface CsvOptions {
@@ -642,7 +642,7 @@ export interface CsvOptions {
   /** Optional. Indicates if BigQuery should accept rows that are missing trailing optional columns. If true, BigQuery treats missing trailing columns as null values. If false, records with missing trailing columns are treated as bad records, and if there are too many bad records, an invalid error is returned in the job result. The default value is false. */
   allowJaggedRows?: boolean | undefined;
   /** Optional. The number of rows at the top of a CSV file that BigQuery will skip when reading the data. The default value is 0. This property is useful if you have header rows in the file that should be skipped. When autodetect is on, the behavior is the following: * skipLeadingRows unspecified - Autodetect tries to detect headers in the first row. If they are not detected, the row is read as data. Otherwise data is read starting from the second row. * skipLeadingRows is 0 - Instructs autodetect that there are no headers and data should be read starting from the first row. * skipLeadingRows = N > 0 - Autodetect skips N-1 rows and tries to detect headers in row N. If headers are not detected, row N is just skipped. Otherwise row N is used to extract column names for the detected schema. */
-  skipLeadingRows?: string | undefined;
+  skipLeadingRows?: bigint | undefined;
   /** Optional. The separator character for fields in a CSV file. The separator is interpreted as a single byte. For files encoded in ISO-8859-1, any single character can be used as a separator. For files encoded in UTF-8, characters represented in decimal range 1-127 (U+0001-U+007F) can be used without any modification. UTF-8 characters encoded with multiple bytes (i.e. U+0080 and above) will have only the first byte used for separating fields. The remaining bytes will be treated as a part of the field. BigQuery also supports the escape sequence "\t" (U+0009) to specify a tab separator. The default value is comma (",", U+002C). */
   fieldDelimiter?: string | undefined;
   /** Optional. Indicates if the embedded ASCII control characters (the first 32 characters in the ASCII-table, from '\x00' to '\x1F') are preserved. */
@@ -785,9 +785,9 @@ export interface ScriptOptions {
   /** Determines which statement in the script represents the "key result", used to populate the schema and query results of the script job. Default is LAST. */
   keyResultStatement?: ScriptOptionsKeyResultStatementEnum | (string & {}) | undefined;
   /** Timeout period for each statement in a script. */
-  statementTimeoutMs?: string | undefined;
+  statementTimeoutMs?: bigint | undefined;
   /** Limit on the number of bytes billed per statement. Exceeding this budget results in an error. */
-  statementByteBudget?: string | undefined;
+  statementByteBudget?: bigint | undefined;
 }
 export type QueryParameterValueList = Array<QueryParameterValue>;
 /** Represents the value of a range. */
@@ -827,7 +827,7 @@ export interface QueryParameterType {
   /** Optional. The type of the array's elements, if this is an array. */
   arrayType?: QueryParameterType | undefined;
   /** Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type. Possible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For TIMESTAMP type with picosecond precision) */
-  timestampPrecision?: string | undefined;
+  timestampPrecision?: bigint | undefined;
   /** Optional. The element type of the range, if this is a range. */
   rangeElementType?: QueryParameterType | undefined;
 }
@@ -870,7 +870,7 @@ export interface JobConfigurationQuery {
   /** Optional. You can specify external table definitions, which operate as ephemeral tables that can be queried. These definitions are configured using a JSON map, where the string key represents the table identifier, and the value is the corresponding external data configuration object. */
   tableDefinitions?: ExternalDataConfigurationMap | undefined;
   /** Limits the bytes billed for this job. Queries that will have bytes billed beyond this limit will fail (without incurring a charge). If unspecified, this will be set to your project default. */
-  maximumBytesBilled?: string | undefined;
+  maximumBytesBilled?: bigint | undefined;
   /** Optional. Specifies whether the job is allowed to create new tables. The following values are supported: * CREATE_IF_NEEDED: If the table does not exist, BigQuery creates the table. * CREATE_NEVER: The table must already exist. If it does not, a 'notFound' error is returned in the job result. The default value is CREATE_IF_NEEDED. Creation, truncation and append actions occur as one atomic update upon job completion. */
   createDisposition?: string | undefined;
   /** Optional. Describes the table where the query results should be stored. This property must be set for large results that exceed the maximum response size. For queries that produce anonymous (cached) results, this field will be populated by BigQuery. */
@@ -908,7 +908,7 @@ export interface JobConfiguration {
   /** [Pick one] Configures an extract job. */
   extract?: JobConfigurationExtract | undefined;
   /** Optional. Job timeout in milliseconds relative to the job creation time. If this time limit is exceeded, BigQuery attempts to stop the job, but might not always succeed in canceling it before the job completes. For example, a job that takes more than 60 seconds to complete has a better chance of being stopped than a job that takes 10 seconds to complete. */
-  jobTimeoutMs?: string | undefined;
+  jobTimeoutMs?: bigint | undefined;
   /** The labels associated with this job. You can use these to organize and group your jobs. Label keys and values can be no longer than 63 characters, can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter and each label in the list must have a different key. */
   labels?: StringMap | undefined;
   /** [Pick one] Configures a load job. */
@@ -966,35 +966,36 @@ export interface SessionInfo {
 /** Summary of the state of query execution at a given time. */
 export interface QueryTimelineSample {
   /** Units of work that can be scheduled immediately. Providing additional slots for these units of work will accelerate the query, if no other query in the reservation needs additional slots. */
-  estimatedRunnableUnits?: string | undefined;
+  estimatedRunnableUnits?: bigint | undefined;
   /** Milliseconds elapsed since the start of query execution. */
-  elapsedMs?: string | undefined;
+  elapsedMs?: bigint | undefined;
   /** Total parallel units of work completed by this query. */
-  completedUnits?: string | undefined;
+  completedUnits?: bigint | undefined;
   /** Cumulative slot-ms consumed by the query. */
-  totalSlotMs?: string | undefined;
+  totalSlotMs?: bigint | undefined;
   /** Total number of active workers. This does not correspond directly to slot usage. This is the largest value observed since the last sample. */
-  activeUnits?: string | undefined;
+  activeUnits?: bigint | undefined;
   /** Total shuffle usage ratio in shuffle RAM per reservation of this query. This will be provided for reservation customers only. */
   shuffleRamUsageRatio?: number | undefined;
   /** Total units of work remaining for the query. This number can be revised (increased or decreased) while the query is running. */
-  pendingUnits?: string | undefined;
+  pendingUnits?: bigint | undefined;
 }
 export type QueryTimelineSampleList = Array<QueryTimelineSample>;
+export type LongList = Array<bigint>;
 /** Statistics for an extract job. */
 export interface JobStatistics4 {
   /** Output only. Number of user bytes extracted into the result. This is the byte count as computed by BigQuery for billing purposes and doesn't have any relationship with the number of actual result bytes extracted in the desired format. */
-  inputBytes?: string | undefined;
+  inputBytes?: bigint | undefined;
   /** Output only. Describes a timeline of job execution. */
   timeline?: QueryTimelineSampleList | undefined;
   /** Output only. Number of files per destination URI or URI pattern specified in the extract configuration. These values will be in the same order as the URIs specified in the 'destinationUris' field. */
-  destinationUriFileCounts?: StringList | undefined;
+  destinationUriFileCounts?: LongList | undefined;
 }
 export interface JobStatisticsReservationUsageItem {
   /** Reservation name or "unreserved" for on-demand resource usage and multi-statement queries. */
   name?: string | undefined;
   /** Total slot milliseconds used by the reservation for a particular job. */
-  slotMs?: string | undefined;
+  slotMs?: bigint | undefined;
 }
 export type JobStatisticsReservationUsageItemList = Array<JobStatisticsReservationUsageItem>;
 /** Statistics for a load job. */
@@ -1002,15 +1003,15 @@ export interface JobStatistics3 {
   /** Output only. Describes a timeline of job execution. */
   timeline?: QueryTimelineSampleList | undefined;
   /** Output only. Number of bytes of source data in a load job. */
-  inputFileBytes?: string | undefined;
+  inputFileBytes?: bigint | undefined;
   /** Output only. Number of rows imported in a load job. Note that while an import job is in the running state, this value may change. */
-  outputRows?: string | undefined;
+  outputRows?: bigint | undefined;
   /** Output only. The number of bad records encountered. Note that if the job has failed because of more bad records encountered than the maximum allowed in the load job configuration, then this number can be less than the total number of bad records present in the input data. */
-  badRecords?: string | undefined;
+  badRecords?: bigint | undefined;
   /** Output only. Number of source files in a load job. */
-  inputFiles?: string | undefined;
+  inputFiles?: bigint | undefined;
   /** Output only. Size of the loaded data in bytes. Note that while a load job is in the running state, this value may change. */
-  outputBytes?: string | undefined;
+  outputBytes?: bigint | undefined;
 }
 export type JobStatisticsEditionEnum =
   | "RESERVATION_EDITION_UNSPECIFIED"
@@ -1022,13 +1023,13 @@ export interface JobStatistics5 {
   /** Output only. Destination region for a cross-region copy job. Not set for in-region copy jobs. */
   remoteDestinationRegion?: string | undefined;
   /** Output only. Number of rows copied to the destination table. */
-  copiedRows?: string | undefined;
+  copiedRows?: bigint | undefined;
   /** Output only. Number of logical bytes copied to the destination table. */
-  copiedLogicalBytes?: string | undefined;
+  copiedLogicalBytes?: bigint | undefined;
 }
 export interface JobStatistics2ReservationUsageItem {
   /** Total slot milliseconds used by the reservation for a particular job. */
-  slotMs?: string | undefined;
+  slotMs?: bigint | undefined;
   /** Reservation name or "unreserved" for on-demand resource usage and multi-statement queries. */
   name?: string | undefined;
 }
@@ -1100,25 +1101,25 @@ export type TableChangeInsightList = Array<TableChangeInsight>;
 /** High cardinality join detailed information. */
 export interface HighCardinalityJoin {
   /** Output only. Count of left input rows. */
-  leftRows?: string | undefined;
+  leftRows?: bigint | undefined;
   /** Output only. Count of right input rows. */
-  rightRows?: string | undefined;
+  rightRows?: bigint | undefined;
   /** Output only. The index of the join operator in the ExplainQueryStep lists. */
   stepIndex?: number | undefined;
   /** Output only. Count of the output rows. */
-  outputRows?: string | undefined;
+  outputRows?: bigint | undefined;
 }
 export type HighCardinalityJoinList = Array<HighCardinalityJoin>;
 /** Details about source stages which produce skewed data. */
 export interface SkewSource {
   /** Output only. Stage id of the skew source stage. */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Output only. Median partition output size (in bytes) for this stage. */
-  outputBytesMedian?: string | undefined;
+  outputBytesMedian?: bigint | undefined;
   /** Output only. Max partition output size (in bytes) for this stage. */
-  outputBytesMax?: string | undefined;
+  outputBytesMax?: bigint | undefined;
   /** Output only. 95-th percentile of partition output size (in bytes) for this stage. */
-  outputBytesP95?: string | undefined;
+  outputBytesP95?: bigint | undefined;
 }
 export type SkewSourceList = Array<SkewSource>;
 /** Partition skew detailed information. */
@@ -1139,7 +1140,7 @@ export interface StagePerformanceStandaloneInsight {
   /** Output only. True if the stage has insufficient shuffle quota. */
   insufficientShuffleQuota?: boolean | undefined;
   /** Output only. The stage id that the insight mapped to. */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
 }
 export type StagePerformanceStandaloneInsightList = Array<StagePerformanceStandaloneInsight>;
 /** Details about the input data change insight. */
@@ -1152,7 +1153,7 @@ export interface StagePerformanceChangeInsight {
   /** Output only. Input data change insight of the query stage. */
   inputDataChange?: InputDataChange | undefined;
   /** Output only. The stage id that the insight mapped to. */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
 }
 export type StagePerformanceChangeInsightList = Array<StagePerformanceChangeInsight>;
 /** Performance insights for the job. */
@@ -1162,7 +1163,7 @@ export interface PerformanceInsights {
   /** Output only. Standalone query stage performance insights, for exploring potential improvements. */
   stagePerformanceStandaloneInsights?: StagePerformanceStandaloneInsightList | undefined;
   /** Output only. Average execution ms of previous runs. Indicates the job ran slow compared to previous executions. To find previous executions, use INFORMATION_SCHEMA tables and filter jobs with same query hash. */
-  avgPreviousExecutionMs?: string | undefined;
+  avgPreviousExecutionMs?: bigint | undefined;
   /** Output only. Query stage performance insights compared to previous runs, for diagnosing performance regression. */
   stagePerformanceChangeInsights?: StagePerformanceChangeInsightList | undefined;
 }
@@ -1174,9 +1175,9 @@ export type ObjectStorageStatsCloudProviderEnum =
 /** Storage and caching statistics for object storage. */
 export interface ObjectStorageStats {
   /** Total bytes read from the GCP Lakehouse-internal cache, avoiding an object storage read. */
-  cacheBytesRead?: string | undefined;
+  cacheBytesRead?: bigint | undefined;
   /** Total bytes read directly from the cloud provider's storage. */
-  objectStorageBytesRead?: string | undefined;
+  objectStorageBytesRead?: bigint | undefined;
   /** The cloud provider for this block of statistics. */
   cloudProvider?: ObjectStorageStatsCloudProviderEnum | (string & {}) | undefined;
 }
@@ -1184,11 +1185,11 @@ export type ObjectStorageStatsList = Array<ObjectStorageStats>;
 /** The column metadata index pruning statistics. */
 export interface PruningStats {
   /** The number of parallel inputs matched. */
-  postCmetaPruningParallelInputCount?: string | undefined;
+  postCmetaPruningParallelInputCount?: bigint | undefined;
   /** The number of parallel inputs scanned. */
-  preCmetaPruningParallelInputCount?: string | undefined;
+  preCmetaPruningParallelInputCount?: bigint | undefined;
   /** The number of partitions matched. */
-  postCmetaPruningPartitionCount?: string | undefined;
+  postCmetaPruningPartitionCount?: bigint | undefined;
 }
 export type TableMetadataCacheUsageUnusedReasonEnum =
   | "UNUSED_REASON_UNSPECIFIED"
@@ -1219,21 +1220,21 @@ export interface MetadataCacheStatistics {
 /** Provides cost optimization statistics for a GenAi function call. */
 export interface GenAiFunctionCostOptimizationStats {
   /** Number of rows inferred via cost optimized workflow. */
-  numCostOptimizedRows?: string | undefined;
+  numCostOptimizedRows?: bigint | undefined;
   /** System generated message to provide insights into cost optimization state. */
   message?: string | undefined;
 }
 /** Provides error statistics for a GenAi function call. */
 export interface GenAiFunctionErrorStats {
   /** Number of failed rows processed by the function */
-  numFailedRows?: string | undefined;
+  numFailedRows?: bigint | undefined;
   /** A list of unique errors at function level (up to 5, truncated to 100 chars). */
   errors?: StringList | undefined;
 }
 /** Provides cache statistics for a GenAi function call. */
 export interface GenAiFunctionCacheStats {
   /** Number of rows served from cache. */
-  numCacheHitRows?: string | undefined;
+  numCacheHitRows?: bigint | undefined;
 }
 /** Provides statistics for each Ai function call within a query. */
 export interface GenAiFunctionStats {
@@ -1242,7 +1243,7 @@ export interface GenAiFunctionStats {
   /** Error stats for the function. */
   errorStats?: GenAiFunctionErrorStats | undefined;
   /** Number of rows processed by this GenAi function. This includes all cost_optimized, llm_inferred and failed_rows. */
-  numProcessedRows?: string | undefined;
+  numProcessedRows?: bigint | undefined;
   /** Cache stats for the function. */
   cacheStats?: GenAiFunctionCacheStats | undefined;
   /** Name of the function. */
@@ -1268,7 +1269,7 @@ export interface ModalityTokenCount {
   /** The modality associated with this token count. */
   modality?: ModalityTokenCountModalityEnum | (string & {}) | undefined;
   /** Number of tokens. */
-  tokenCount?: string | undefined;
+  tokenCount?: bigint | undefined;
 }
 export type ModalityTokenCountList = Array<ModalityTokenCount>;
 export type EndpointGenAiStatsTrafficTypeEnum =
@@ -1278,7 +1279,7 @@ export type EndpointGenAiStatsTrafficTypeEnum =
 /** GenAi stats for a single model endpoint and traffic type. */
 export interface EndpointGenAiStats {
   /** Total number of tokens present in thoughts output. */
-  thoughtsTokenCount?: string | undefined;
+  thoughtsTokenCount?: bigint | undefined;
   /** List of modalities that were returned in the response. There will be one ModalityTokenCount per modality and hence candidates_tokens_details will be at most size N where N is the number of supported modalities. */
   candidatesTokensDetails?: ModalityTokenCountList | undefined;
   /** Traffic type. This shows whether a request consumes Pay-As-You-Go or Provisioned Throughput quota. */
@@ -1322,37 +1323,37 @@ export type ExplainQueryStepList = Array<ExplainQueryStep>;
 /** A single stage of query execution. */
 export interface ExplainQueryStage {
   /** Milliseconds the average shard spent on CPU-bound tasks. */
-  computeMsAvg?: string | undefined;
+  computeMsAvg?: bigint | undefined;
   /** Stage end time represented as milliseconds since the epoch. */
-  endMs?: string | undefined;
+  endMs?: bigint | undefined;
   /** Milliseconds the average shard spent waiting to be scheduled. */
-  waitMsAvg?: string | undefined;
+  waitMsAvg?: bigint | undefined;
   /** Relative amount of time the slowest shard spent on CPU-bound tasks. */
   computeRatioMax?: number | undefined;
   /** Relative amount of time the slowest shard spent waiting to be scheduled. */
   waitRatioMax?: number | undefined;
   /** Milliseconds the average shard spent on writing output. */
-  writeMsAvg?: string | undefined;
+  writeMsAvg?: bigint | undefined;
   /** Stage start time represented as milliseconds since the epoch. */
-  startMs?: string | undefined;
+  startMs?: bigint | undefined;
   /** Relative amount of time the slowest shard spent on writing output. */
   writeRatioMax?: number | undefined;
   /** Number of parallel input segments to be processed */
-  parallelInputs?: string | undefined;
+  parallelInputs?: bigint | undefined;
   /** Number of records written by the stage. */
-  recordsWritten?: string | undefined;
+  recordsWritten?: bigint | undefined;
   /** Number of parallel input segments completed. */
-  completedParallelInputs?: string | undefined;
+  completedParallelInputs?: bigint | undefined;
   /** Slot-milliseconds used by the stage. */
-  slotMs?: string | undefined;
+  slotMs?: bigint | undefined;
   /** Milliseconds the slowest shard spent waiting to be scheduled. */
-  waitMsMax?: string | undefined;
+  waitMsMax?: bigint | undefined;
   /** Relative amount of time the average shard spent reading input. */
   readRatioAvg?: number | undefined;
   /** Total number of bytes written to shuffle and spilled to disk. */
-  shuffleOutputBytesSpilled?: string | undefined;
+  shuffleOutputBytesSpilled?: bigint | undefined;
   /** Milliseconds the slowest shard spent on CPU-bound tasks. */
-  computeMsMax?: string | undefined;
+  computeMsMax?: bigint | undefined;
   /** Human-readable name for the stage. */
   name?: string | undefined;
   /** Output only. Compute mode for this stage. */
@@ -1360,25 +1361,25 @@ export interface ExplainQueryStage {
   /** Relative amount of time the average shard spent on writing output. */
   writeRatioAvg?: number | undefined;
   /** Milliseconds the average shard spent reading input. */
-  readMsAvg?: string | undefined;
+  readMsAvg?: bigint | undefined;
   /** Milliseconds the slowest shard spent on writing output. */
-  writeMsMax?: string | undefined;
+  writeMsMax?: bigint | undefined;
   /** Number of records read into the stage. */
-  recordsRead?: string | undefined;
+  recordsRead?: bigint | undefined;
   /** IDs for stages that are inputs to this stage. */
-  inputStages?: StringList | undefined;
+  inputStages?: LongList | undefined;
   /** Milliseconds the slowest shard spent reading input. */
-  readMsMax?: string | undefined;
+  readMsMax?: bigint | undefined;
   /** Relative amount of time the average shard spent on CPU-bound tasks. */
   computeRatioAvg?: number | undefined;
   /** Unique ID for the stage within the plan. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Relative amount of time the average shard spent waiting to be scheduled. */
   waitRatioAvg?: number | undefined;
   /** List of operations within the stage in dependency order (approximately chronological). */
   steps?: ExplainQueryStepList | undefined;
   /** Total number of bytes written to shuffle. */
-  shuffleOutputBytes?: string | undefined;
+  shuffleOutputBytes?: bigint | undefined;
   /** Current status for this stage. */
   status?: string | undefined;
   /** Relative amount of time the slowest shard spent reading input. */
@@ -1402,11 +1403,11 @@ export interface DmlStatistics {
     | (string & {})
     | undefined;
   /** Output only. Number of updated Rows. Populated by DML UPDATE and MERGE statements. */
-  updatedRowCount?: string | undefined;
+  updatedRowCount?: bigint | undefined;
   /** Output only. Number of inserted Rows. Populated by DML INSERT and MERGE statements */
-  insertedRowCount?: string | undefined;
+  insertedRowCount?: bigint | undefined;
   /** Output only. Number of deleted Rows. populated by DML DELETE, MERGE and TRUNCATE statements. */
-  deletedRowCount?: string | undefined;
+  deletedRowCount?: bigint | undefined;
   /** Output only. DML mode used. */
   dmlMode?: DmlStatisticsDmlModeEnum | (string & {}) | undefined;
 }
@@ -1414,7 +1415,7 @@ export interface BigQueryModelTraining {
   /** Deprecated. */
   currentIteration?: number | undefined;
   /** Deprecated. */
-  expectedTotalIterations?: string | undefined;
+  expectedTotalIterations?: bigint | undefined;
 }
 export type StoredColumnsUnusedReasonCodeEnum =
   | "CODE_UNSPECIFIED"
@@ -1509,7 +1510,7 @@ export type MaterializedViewRejectedReasonEnum =
 /** A materialized view considered for a query job. */
 export interface MaterializedView {
   /** If present, specifies a best-effort estimation of the bytes saved by using the materialized view rather than its base tables. */
-  estimatedBytesSaved?: string | undefined;
+  estimatedBytesSaved?: bigint | undefined;
   /** Whether the materialized view is chosen for the query. A materialized view can be chosen to rewrite multiple parts of the same query. If a materialized view is chosen to rewrite any part of the query, then this field is true, even if the materialized view was not chosen to rewrite others parts. */
   chosen?: boolean | undefined;
   /** If present, specifies the reason why the materialized view was not chosen for the query. */
@@ -1536,17 +1537,17 @@ export type RoutineReferenceList = Array<RoutineReference>;
 /** Statistics for a LOAD query. */
 export interface LoadQueryStatistics {
   /** Output only. Number of rows imported in a LOAD query. Note that while a LOAD query is in the running state, this value may change. */
-  outputRows?: string | undefined;
+  outputRows?: bigint | undefined;
   /** Output only. Size of the loaded data in bytes. Note that while a LOAD query is in the running state, this value may change. */
-  outputBytes?: string | undefined;
+  outputBytes?: bigint | undefined;
   /** Output only. This field is deprecated. The number of bytes of source data copied over the network for a `LOAD` query. `transferred_bytes` has the canonical value for physical transferred bytes, which is used for BigQuery Omni billing. */
-  bytesTransferred?: string | undefined;
+  bytesTransferred?: bigint | undefined;
   /** Output only. Number of bytes of source data in a LOAD query. */
-  inputFileBytes?: string | undefined;
+  inputFileBytes?: bigint | undefined;
   /** Output only. The number of bad records encountered while processing a LOAD query. Note that if the job has failed because of more bad records encountered than the maximum allowed in the load job configuration, then this number can be less than the total number of bad records present in the input data. */
-  badRecords?: string | undefined;
+  badRecords?: bigint | undefined;
   /** Output only. Number of source files in a LOAD query. */
-  inputFiles?: string | undefined;
+  inputFiles?: bigint | undefined;
 }
 /** Statistics for a search indexing job. Populated as part of JobStatistics2. */
 export interface SearchIndexingStats {
@@ -1584,7 +1585,7 @@ export interface IncrementalResultStats {
   /** Output only. The time at which the last incremental result was written. Does not include the final result written after query completion. */
   lastIncrementalRowTime?: string | undefined;
   /** Output only. Number of rows that were in the latest result set before query completion. */
-  incrementalRowCount?: string | undefined;
+  incrementalRowCount?: bigint | undefined;
 }
 /** The external service cost is a portion of the total cost, these costs are not additive with total_bytes_billed. Moreover, this field only track external service costs that will show up as BigQuery costs (e.g. training BigQuery ML job with google cloud CAIP or Automl Tables services), not other costs which may be accrued by running the query (e.g. reading from Bigtable or Cloud Storage). The external service costs with different billing sku (e.g. CAIP job is charged based on VM usage) are converted to BigQuery billed_bytes and slot_ms with equivalent amount of US dollars. Services may not directly correlate to these metrics, but these are the equivalents for billing purposes. Output only. */
 export interface ExternalServiceCost {
@@ -1593,13 +1594,13 @@ export interface ExternalServiceCost {
   /** External service name. */
   externalService?: string | undefined;
   /** External service cost in terms of bigquery slot milliseconds. */
-  slotMs?: string | undefined;
+  slotMs?: bigint | undefined;
   /** External service cost in terms of bigquery bytes billed. */
-  bytesBilled?: string | undefined;
+  bytesBilled?: bigint | undefined;
   /** External service cost in terms of bigquery bytes processed. */
-  bytesProcessed?: string | undefined;
+  bytesProcessed?: bigint | undefined;
   /** Non-preemptable reserved slots used for external job. For example, reserved slots for Cloua AI Platform job are the VM usages converted to BigQuery slot with equivalent mount of price. */
-  reservedSlotCount?: string | undefined;
+  reservedSlotCount?: bigint | undefined;
 }
 export type ExternalServiceCostList = Array<ExternalServiceCost>;
 /** Spark job logs can be filtered by these fields in Cloud Logging. */
@@ -1627,9 +1628,9 @@ export interface SparkStatistics {
 /** Statistics for the EXPORT DATA statement as part of Query Job. EXTRACT JOB statistics are populated in JobStatistics4. */
 export interface ExportDataStatistics {
   /** [Alpha] Number of destination rows generated in case of EXPORT DATA statement only. */
-  rowCount?: string | undefined;
+  rowCount?: bigint | undefined;
   /** Number of destination files generated in case of EXPORT DATA statement only. */
-  fileCount?: string | undefined;
+  fileCount?: bigint | undefined;
 }
 /** Query optimization information for a QUERY job. */
 export interface QueryInfo {
@@ -1646,11 +1647,11 @@ export interface IndexPruningStats {
   /** The index id. */
   indexId?: string | undefined;
   /** The number of parallel inputs after index pruning. */
-  postIndexPruningParallelInputCount?: string | undefined;
+  postIndexPruningParallelInputCount?: bigint | undefined;
   /** The base table reference. */
   baseTable?: TableReference | undefined;
   /** The number of parallel inputs before index pruning. */
-  preIndexPruningParallelInputCount?: string | undefined;
+  preIndexPruningParallelInputCount?: bigint | undefined;
 }
 export type IndexPruningStatsList = Array<IndexPruningStats>;
 /** Statistics for a search query. Populated as part of JobStatistics2. */
@@ -1702,15 +1703,15 @@ export interface BinaryConfusionMatrix {
   /** The equally weighted average of recall and precision. */
   f1Score?: number | undefined;
   /** Number of true samples predicted as false. */
-  trueNegatives?: string | undefined;
+  trueNegatives?: bigint | undefined;
   /** Number of false samples predicted as false. */
-  falseNegatives?: string | undefined;
+  falseNegatives?: bigint | undefined;
   /** Number of true samples predicted as true. */
-  truePositives?: string | undefined;
+  truePositives?: bigint | undefined;
   /** Threshold value used when computing each of the following metric. */
   positiveClassThreshold?: number | undefined;
   /** Number of false samples predicted as true. */
-  falsePositives?: string | undefined;
+  falsePositives?: bigint | undefined;
   /** The fraction of actual positive predictions that had positive actual labels. */
   precision?: number | undefined;
   /** The fraction of predictions given the correct label. */
@@ -1746,11 +1747,11 @@ export type BooleanList = Array<boolean>;
 /** Arima order, can be used for both non-seasonal and seasonal parts. */
 export interface ArimaOrder {
   /** Order of the autoregressive part. */
-  p?: string | undefined;
+  p?: bigint | undefined;
   /** Order of the differencing part. */
-  d?: string | undefined;
+  d?: bigint | undefined;
   /** Order of the moving-average part. */
-  q?: string | undefined;
+  q?: bigint | undefined;
 }
 export type ArimaOrderList = Array<ArimaOrder>;
 /** ARIMA model fitting metrics. */
@@ -1826,7 +1827,7 @@ export interface RankingMetrics {
 /** Represents the count of a single category within the cluster. */
 export interface CategoryCount {
   /** The count of training samples matching the category within the cluster. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The name of category. */
   category?: string | undefined;
 }
@@ -1849,11 +1850,11 @@ export type FeatureValueList = Array<FeatureValue>;
 /** Message containing the information about one cluster. */
 export interface Cluster {
   /** Centroid id. */
-  centroidId?: string | undefined;
+  centroidId?: bigint | undefined;
   /** Values of highly variant features for this cluster. */
   featureValues?: FeatureValueList | undefined;
   /** Count of training data rows that were assigned to this cluster. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type ClusterList = Array<Cluster>;
 /** Evaluation metrics for clustering models. */
@@ -1868,7 +1869,7 @@ export interface ClusteringMetrics {
 /** A single entry in the confusion matrix. */
 export interface Entry {
   /** Number of items being predicted as this label. */
-  itemCount?: string | undefined;
+  itemCount?: bigint | undefined;
   /** The predicted label. For confidence_threshold > 0, we will also add an entry indicating the number of items under the confidence threshold. */
   predictedLabel?: string | undefined;
 }
@@ -2147,7 +2148,7 @@ export type TrainingOptionsDartNormalizeTypeEnum =
 /** Options used in model training. */
 export interface TrainingOptions {
   /** Minimum sum of instance weight needed in a child for boosted tree models. */
-  minTreeChildWeight?: string | undefined;
+  minTreeChildWeight?: bigint | undefined;
   /** The forecast limit upper bound that was used during ARIMA model training with limits. */
   forecastLimitUpperBound?: number | undefined;
   /** A list of geographical regions that are used for time series modeling. */
@@ -2155,7 +2156,7 @@ export interface TrainingOptions {
   /** Include drift when fitting an ARIMA model. */
   includeDrift?: boolean | undefined;
   /** Maximum depth of a tree for boosted tree models. */
-  maxTreeDepth?: string | undefined;
+  maxTreeDepth?: bigint | undefined;
   /** Name of the instance weight column for training data. This column isn't be used as a feature. */
   instanceWeightColumn?: string | undefined;
   /** User column specified for matrix factorization models. */
@@ -2171,9 +2172,9 @@ export interface TrainingOptions {
   /** If true, scale the feature values by dividing the feature standard deviation. Currently only apply to PCA. */
   scaleFeatures?: boolean | undefined;
   /** The minimum number of time points in a time series that are used in modeling the trend component of the time series. If you use this option you must also set the `timeSeriesLengthFraction` option. This training option ensures that enough time points are available when you use `timeSeriesLengthFraction` in trend modeling. This is particularly important when forecasting multiple time series in a single query using `timeSeriesIdColumn`. If the total number of time points is less than the `minTimeSeriesLength` value, then the query uses all available time points. */
-  minTimeSeriesLength?: string | undefined;
+  minTimeSeriesLength?: bigint | undefined;
   /** The maximum number of time points in a time series that can be used in modeling the trend component of the time series. Don't use this option with the `timeSeriesLengthFraction` or `minTimeSeriesLength` options. */
-  maxTimeSeriesLength?: string | undefined;
+  maxTimeSeriesLength?: bigint | undefined;
   /** Distance type for clustering models. */
   distanceType?: TrainingOptionsDistanceTypeEnum | (string & {}) | undefined;
   /** Whether to standardize numerical features. Default to true. */
@@ -2189,7 +2190,7 @@ export interface TrainingOptions {
   /** Google Cloud Storage URI from which the model was imported. Only applicable for imported models. */
   modelUri?: string | undefined;
   /** Number of clusters for clustering models. */
-  numClusters?: string | undefined;
+  numClusters?: bigint | undefined;
   /** The geographical region based on which the holidays are considered in time series modeling. If a valid value is specified, then holiday effects modeling is enabled. */
   holidayRegion?: TrainingOptionsHolidayRegionEnum | (string & {}) | undefined;
   /** Name of input label columns in training data. */
@@ -2207,13 +2208,13 @@ export interface TrainingOptions {
   /** Column to be designated as time series data for ARIMA model. */
   timeSeriesDataColumn?: string | undefined;
   /** Number of principal components to keep in the PCA model. Must be <= the number of features. */
-  numPrincipalComponents?: string | undefined;
+  numPrincipalComponents?: bigint | undefined;
   /** Categorical feature encoding method. */
   categoryEncodingMethod?: TrainingOptionsCategoryEncodingMethodEnum | (string & {}) | undefined;
   /** Num factors specified for matrix factorization models. */
-  numFactors?: string | undefined;
+  numFactors?: bigint | undefined;
   /** The min value of the sum of non-seasonal p and q. */
-  autoArimaMinOrder?: string | undefined;
+  autoArimaMinOrder?: bigint | undefined;
   /** Subsample fraction of the training data to grow tree to prevent overfitting for boosted tree models. */
   subsample?: number | undefined;
   /** Whether the model should include intercept during model training. */
@@ -2229,13 +2230,13 @@ export interface TrainingOptions {
   /** Whether to use approximate feature contribution method in XGBoost model explanation for global explain. */
   approxGlobalFeatureContrib?: boolean | undefined;
   /** The maximum number of iterations in training. Used only for iterative training algorithms. */
-  maxIterations?: string | undefined;
+  maxIterations?: bigint | undefined;
   /** Corresponds to the label values of a reservation resource used by Vertex AI. This must be the full resource name of the reservation or reservation block. */
   reservationAffinityValues?: StringList | undefined;
   /** Number of trials to run this hyperparameter tuning job. */
-  numTrials?: string | undefined;
+  numTrials?: bigint | undefined;
   /** The number of periods ahead that need to be forecasted. */
-  horizon?: string | undefined;
+  horizon?: bigint | undefined;
   /** Item column specified for matrix factorization models. */
   itemColumn?: string | undefined;
   /** Whether or not p-value test should be computed for this model. Only available for linear and logistic regression models. */
@@ -2267,7 +2268,7 @@ export interface TrainingOptions {
   /** Dropout probability for dnn models. */
   dropout?: number | undefined;
   /** Number of paths for the sampled Shapley explain method. */
-  sampledShapleyNumPaths?: string | undefined;
+  sampledShapleyNumPaths?: bigint | undefined;
   /** Optional. Names of the columns to slice on. Applies to contribution analysis models. */
   dimensionIdColumns?: StringList | undefined;
   /** The data frequency of a time series. */
@@ -2279,7 +2280,7 @@ export interface TrainingOptions {
   /** The name of a Vertex model garden publisher model. Format is `publishers/{publisher}/models/{model}@{optional_version_id}`. */
   modelGardenModelName?: string | undefined;
   /** The maximum number of machine replicas that will be deployed on an endpoint. The default value is equal to min_replica_count. */
-  maxReplicaCount?: string | undefined;
+  maxReplicaCount?: bigint | undefined;
   /** The fraction of evaluation data over the whole input data. The rest of data will be used as training data. The format should be double. Accurate to two decimal places. Default value is 0.2. */
   dataSplitEvalFraction?: number | undefined;
   /** Whether to calculate class weights automatically based on the popularity of each label. */
@@ -2303,11 +2304,11 @@ export interface TrainingOptions {
   /** The minimum ratio of cumulative explained variance that needs to be given by the PCA model. */
   pcaExplainedVarianceRatio?: number | undefined;
   /** Hidden units for dnn models. */
-  hiddenUnits?: StringList | undefined;
+  hiddenUnits?: LongList | undefined;
   /** The strategy to determine learn rate for the current iteration. */
   learnRateStrategy?: TrainingOptionsLearnRateStrategyEnum | (string & {}) | undefined;
   /** Batch size for dnn models. */
-  batchSize?: string | undefined;
+  batchSize?: bigint | undefined;
   /** Specifies the reservation affinity type used to configure a Vertex AI resource. The default value is `NO_RESERVATION`. */
   reservationAffinityType?: TrainingOptionsReservationAffinityTypeEnum | (string & {}) | undefined;
   /** Whether to stop early when the loss doesn't improve significantly any more (compared to min_relative_progress). Used only for iterative training algorithms. */
@@ -2315,7 +2316,7 @@ export interface TrainingOptions {
   /** If true, clean spikes and dips in the input time series. */
   cleanSpikesAndDips?: boolean | undefined;
   /** Smoothing window size for the trend component. When a positive value is specified, a center moving average smoothing is applied on the history trend. When the smoothing window is out of the boundary at the beginning or the end of the trend, the first element or the last element is padded to fill the smoothing window before the average is applied. */
-  trendSmoothingWindowSize?: string | undefined;
+  trendSmoothingWindowSize?: bigint | undefined;
   /** The target evaluation metrics to optimize the hyperparameters for. */
   hparamTuningObjectives?: TrainingOptionsHparamTuningObjectivesItemEnumList | undefined;
   /** User-selected XGBoost versions for training of XGBoost models. */
@@ -2329,26 +2330,26 @@ export interface TrainingOptions {
   /** The solver for PCA. */
   pcaSolver?: TrainingOptionsPcaSolverEnum | (string & {}) | undefined;
   /** Number of integral steps for the integrated gradients explain method. */
-  integratedGradientsNumSteps?: string | undefined;
+  integratedGradientsNumSteps?: bigint | undefined;
   /** The minimum number of machine replicas that will be always deployed on an endpoint. This value must be greater than or equal to 1. The default value is 1. */
-  minReplicaCount?: string | undefined;
+  minReplicaCount?: bigint | undefined;
   /** Learning rate in training. Used only for iterative training algorithms. */
   learnRate?: number | undefined;
   /** The id of a Hugging Face model. For example, `google/gemma-2-2b-it`. */
   huggingFaceModelId?: string | undefined;
   /** The max value of the sum of non-seasonal p and q. */
-  autoArimaMaxOrder?: string | undefined;
+  autoArimaMaxOrder?: bigint | undefined;
   /** The method used to initialize the centroids for kmeans algorithm. */
   kmeansInitializationMethod?:
     | TrainingOptionsKmeansInitializationMethodEnum
     | (string & {})
     | undefined;
   /** Number of parallel trees constructed during each iteration for boosted tree models. */
-  numParallelTree?: string | undefined;
+  numParallelTree?: bigint | undefined;
   /** The version aliases to apply in Vertex AI model registry. Always overwrite if the version aliases exists in a existing model. */
   vertexAiModelVersionAliases?: StringList | undefined;
   /** Maximum number of trials to run in parallel. */
-  maxParallelTrials?: string | undefined;
+  maxParallelTrials?: bigint | undefined;
   /** Type of normalization algorithm for boosted tree models using dart booster. */
   dartNormalizeType?: TrainingOptionsDartNormalizeTypeEnum | (string & {}) | undefined;
 }
@@ -2369,15 +2370,15 @@ export interface HparamTuningTrial {
   /** The hyperprameters selected for this trial. */
   hparams?: TrainingOptions | undefined;
   /** Ending time of the trial. */
-  endTimeMs?: string | undefined;
+  endTimeMs?: bigint | undefined;
   /** 1-based index of the trial. */
-  trialId?: string | undefined;
+  trialId?: bigint | undefined;
   /** Loss computed on the eval data at the end of trial. */
   evalLoss?: number | undefined;
   /** Loss computed on the training data at the end of trial. */
   trainingLoss?: number | undefined;
   /** Starting time of the trial. */
-  startTimeMs?: string | undefined;
+  startTimeMs?: bigint | undefined;
   /** Hyperparameter tuning evaluation metrics of this trial calculated on the eval data. Unlike evaluation_metrics, only the fields corresponding to the hparam_tuning_objectives are set. */
   hparamTuningEvaluationMetrics?: EvaluationMetrics | undefined;
   /** The status of the trial. */
@@ -2483,9 +2484,9 @@ export interface ArimaResult {
 /** Information about a single cluster for clustering model. */
 export interface ClusterInfo {
   /** Cluster size, the total number of points assigned to the cluster. */
-  clusterSize?: string | undefined;
+  clusterSize?: bigint | undefined;
   /** Centroid id. */
-  centroidId?: string | undefined;
+  centroidId?: bigint | undefined;
   /** Cluster radius, the average distance from centroid to each point assigned to the cluster. */
   clusterRadius?: number | undefined;
 }
@@ -2497,7 +2498,7 @@ export interface PrincipalComponentInfo {
   /** The explained_variance is pre-ordered in the descending order to compute the cumulative explained variance ratio. */
   cumulativeExplainedVarianceRatio?: number | undefined;
   /** Id of the principal component. */
-  principalComponentId?: string | undefined;
+  principalComponentId?: bigint | undefined;
   /** Explained variance by this principal component, which is simply the eigenvalue. */
   explainedVariance?: number | undefined;
 }
@@ -2505,7 +2506,7 @@ export type PrincipalComponentInfoList = Array<PrincipalComponentInfo>;
 /** Information about a single iteration of the training run. */
 export interface IterationResult {
   /** Time taken to run the iteration in milliseconds. */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
   /** Arima result. */
   arimaResult?: ArimaResult | undefined;
   /** Learn rate used for this iteration. */
@@ -2527,7 +2528,7 @@ export interface MlStatistics {
   /** Output only. Trials of a [hyperparameter tuning job](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) sorted by trial_id. */
   hparamTrials?: HparamTuningTrialList | undefined;
   /** Output only. Maximum number of iterations specified as max_iterations in the 'CREATE MODEL' query. The actual number of iterations may be less than this number due to early stop. */
-  maxIterations?: string | undefined;
+  maxIterations?: bigint | undefined;
   /** Output only. The type of the model that is being trained. */
   modelType?: MlStatisticsModelTypeEnum | (string & {}) | undefined;
   /** Output only. Training type of the job. */
@@ -2540,7 +2541,7 @@ export interface JobStatistics2 {
   /** Output only. Job resource usage breakdown by reservation. This field reported misleading information and will no longer be populated. */
   reservationUsage?: JobStatistics2ReservationUsageItemList | undefined;
   /** Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. */
-  numDmlAffectedRows?: string | undefined;
+  numDmlAffectedRows?: bigint | undefined;
   /** Output only. BI Engine specific Statistics. */
   biEngineStatistics?: BiEngineStatistics | undefined;
   /** Output only. The DDL target row access policy. Present only for CREATE/DROP ROW ACCESS POLICY queries. */
@@ -2550,7 +2551,7 @@ export interface JobStatistics2 {
   /** Output only. Storage and caching statistics per cloud provider for queries over object storage. */
   objectStorageStats?: ObjectStorageStatsList | undefined;
   /** Output only. The number of row access policies affected by a DDL statement. Present only for DROP ALL ROW ACCESS POLICIES queries. */
-  ddlAffectedRowAccessPolicyCount?: string | undefined;
+  ddlAffectedRowAccessPolicyCount?: bigint | undefined;
   /** Output only. Statistics of metadata cache usage in a query for BigLake tables. */
   metadataCacheStatistics?: MetadataCacheStatistics | undefined;
   /** Output only. Referenced table for DCL statement. */
@@ -2562,11 +2563,11 @@ export interface JobStatistics2 {
   /** Output only. Statistics related to GenAI usage in the query. */
   genAiStats?: GenAiStats | undefined;
   /** Output only. The original estimate of bytes processed for the job. */
-  estimatedBytesProcessed?: string | undefined;
+  estimatedBytesProcessed?: bigint | undefined;
   /** Output only. Describes a timeline of job execution. */
   timeline?: QueryTimelineSampleList | undefined;
   /** Output only. If the project is configured to use on-demand pricing, then this field contains the total bytes billed for the job. If the project is configured to use flat-rate pricing, then you are not billed for bytes and this field is informational only. */
-  totalBytesBilled?: string | undefined;
+  totalBytesBilled?: bigint | undefined;
   /** Output only. Vector Search indexing specific statistics. */
   vectorSearchIndexingStats?: VectorSearchIndexingStats | undefined;
   /** Output only. Describes execution plan for the query. */
@@ -2584,13 +2585,13 @@ export interface JobStatistics2 {
   /** Output only. GoogleSQL only: list of undeclared query parameters detected during a dry run validation. */
   undeclaredQueryParameters?: QueryParameterList | undefined;
   /** Output only. Slot-milliseconds for the job. */
-  totalSlotMs?: string | undefined;
+  totalSlotMs?: bigint | undefined;
   /** Output only. Referenced logical views for the job. */
   referencedLogicalViews?: TableReferenceList | undefined;
   /** Output only. The schema of the results. Present only for successful dry run of non-legacy SQL queries. */
   schema?: TableSchema | undefined;
   /** Output only. Total bytes transferred for BigQuery Omni queries from the remote cloud back to Google Cloud. This tracks data movement over Google-managed connections (like query results). It doesn't include input data read from the external data lake (for example, S3) because that data stays within the remote cloud. */
-  transferredBytes?: string | undefined;
+  transferredBytes?: bigint | undefined;
   /** Output only. Statistics of materialized views of a query job. */
   materializedViewStatistics?: MaterializedViewStatistics | undefined;
   /** Output only. Referenced dataset for DCL statement. */
@@ -2598,7 +2599,7 @@ export interface JobStatistics2 {
   /** Output only. Referenced routines for the job. */
   referencedRoutines?: RoutineReferenceList | undefined;
   /** Output only. Total slot milliseconds for the job that ran on external services and billed on the services SKU. This field is only populated for jobs that have external service costs, and is the total of the usage for costs whose billing method is `"SERVICES_SKU"`. */
-  totalServicesSkuSlotMs?: string | undefined;
+  totalServicesSkuSlotMs?: bigint | undefined;
   /** Output only. [Beta] The DDL target routine. Present only for CREATE/DROP FUNCTION/PROCEDURE queries. */
   ddlTargetRoutine?: RoutineReference | undefined;
   /** Output only. Statistics for a LOAD query. */
@@ -2612,7 +2613,7 @@ export interface JobStatistics2 {
   /** Output only. Job cost breakdown as bigquery internal cost and external service costs. */
   externalServiceCosts?: ExternalServiceCostList | undefined;
   /** Output only. Total bytes processed for the job. */
-  totalBytesProcessed?: string | undefined;
+  totalBytesProcessed?: bigint | undefined;
   /** Output only. Statistics of a Spark procedure job. */
   sparkStatistics?: SparkStatistics | undefined;
   /** Output only. Referenced view for DCL statement. */
@@ -2626,13 +2627,13 @@ export interface JobStatistics2 {
   /** Output only. Stats for EXPORT DATA statement. */
   exportDataStatistics?: ExportDataStatistics | undefined;
   /** Output only. Total number of partitions processed from all partitioned tables referenced in the job. */
-  totalPartitionsProcessed?: string | undefined;
+  totalPartitionsProcessed?: bigint | undefined;
   /** Output only. The DDL target table. Present only for CREATE/DROP TABLE/VIEW and DROP ALL ROW ACCESS POLICIES queries. */
   ddlTargetTable?: TableReference | undefined;
   /** Output only. Referenced tables for the job. */
   referencedTables?: TableReferenceList | undefined;
   /** Deprecated. */
-  modelTrainingExpectedTotalIteration?: string | undefined;
+  modelTrainingExpectedTotalIteration?: bigint | undefined;
   /** Output only. Query optimization information for a QUERY job. */
   queryInfo?: QueryInfo | undefined;
   /** Output only. For dry-run jobs, totalBytesProcessed is an estimate and this field specifies the accuracy of the estimate. Possible values can be: UNKNOWN: accuracy of the estimate is unknown. PRECISE: estimate is precise. LOWER_BOUND: estimate is lower bound of what the query would cost. UPPER_BOUND: estimate is upper bound of what the query would cost. */
@@ -2682,9 +2683,9 @@ export interface DataMaskingStatistics {
 /** Statistics for a single job execution. */
 export interface JobStatistics {
   /** Output only. End time of this job, in milliseconds since the epoch. This field will be present whenever a job is in the DONE state. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
   /** Output only. Creation time of this job, in milliseconds since the epoch. This field will be present on all jobs. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** Output only. Statistics for row-level security. Present only for query and extract jobs. */
   rowLevelSecurityStatistics?: RowLevelSecurityStatistics | undefined;
   /** Output only. Information of the session if this job is part of one. */
@@ -2696,11 +2697,11 @@ export interface JobStatistics {
   /** Output only. The reservation group path of the reservation assigned to this job. This field has a limit of 10 nested reservation groups. This is to maintain consistency between reservations info schema and jobs info schema. The first reservation group is the root reservation group and the last is the leaf or lowest level reservation group. */
   reservationGroupPath?: StringList | undefined;
   /** Output only. The duration in milliseconds of the execution of the final attempt of this job, as BigQuery may internally re-attempt to execute the job. */
-  finalExecutionDurationMs?: string | undefined;
+  finalExecutionDurationMs?: bigint | undefined;
   /** Output only. Statistics for a load job. */
   load?: JobStatistics3 | undefined;
   /** Output only. Start time of this job, in milliseconds since the epoch. This field will be present when the job transitions from the PENDING state to either RUNNING or DONE. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
   /** Output only. Name of edition corresponding to the reservation for this job at the time of this update. */
   edition?: JobStatisticsEditionEnum | (string & {}) | undefined;
   /** Output only. Statistics for a copy job. */
@@ -2722,11 +2723,11 @@ export interface JobStatistics {
   /** Output only. If this is a child job, specifies the job ID of the parent. */
   parentJobId?: string | undefined;
   /** Output only. Slot-milliseconds for the job. */
-  totalSlotMs?: string | undefined;
+  totalSlotMs?: bigint | undefined;
   /** Output only. Total bytes processed for the job. */
-  totalBytesProcessed?: string | undefined;
+  totalBytesProcessed?: bigint | undefined;
   /** Output only. Number of child jobs executed. */
-  numChildJobs?: string | undefined;
+  numChildJobs?: bigint | undefined;
   /** Output only. [TrustedTester] Job progress (0.0 -> 1.0) for LOAD and EXTRACT jobs. */
   completionRatio?: number | undefined;
   /** Output only. The list of remote regions from which a global query accesses data. This field is populated only for parent global query jobs in the primary execution region. It is empty for child global query jobs and single-region queries. For more information, see [Global queries](https://cloud.google.com/bigquery/docs/global-queries). */
@@ -2990,7 +2991,7 @@ export interface Dataset {
   /** Optional. An array of objects that define dataset access for one or more entities. You can set this property when inserting or updating a dataset in order to control who is allowed to access the data. If unspecified at dataset creation time, BigQuery adds default dataset access for the following entities: access.specialGroup: projectReaders; access.role: READER; access.specialGroup: projectWriters; access.role: WRITER; access.specialGroup: projectOwners; access.role: OWNER; access.userByEmail: [dataset creator email]; access.role: OWNER; If you patch a dataset, then this field is overwritten by the patched dataset's access field. To add entities, you must supply the entire existing access array in addition to any new entities that you want to add. */
   access?: DatasetAccessItemList | undefined;
   /** Output only. The time when this dataset was created, in milliseconds since the epoch. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** Optional. Output only. Restriction config for all tables and dataset. If set, restrict certain accesses on the dataset and all its tables based on the config. See [Data egress](https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress) for more details. */
   restrictions?: RestrictionConfig | undefined;
   /** Output only. Reserved for future use. */
@@ -3020,9 +3021,9 @@ export interface Dataset {
   /** Output only. The resource type. */
   kind?: string | undefined;
   /** This default partition expiration, expressed in milliseconds. When new time-partitioned tables are created in a dataset where this property is set, the table will inherit this value, propagated as the `TimePartitioning.expirationMs` property on the new table. If you set `TimePartitioning.expirationMs` explicitly when creating a table, the `defaultPartitionExpirationMs` of the containing dataset is ignored. When creating a partitioned table, if `defaultPartitionExpirationMs` is set, the `defaultTableExpirationMs` value is ignored and the table will not be inherit a table expiration deadline. */
-  defaultPartitionExpirationMs?: string | undefined;
+  defaultPartitionExpirationMs?: bigint | undefined;
   /** Optional. The default lifetime of all tables in the dataset, in milliseconds. The minimum lifetime value is 3600000 milliseconds (one hour). To clear an existing default expiration with a PATCH request, set to 0. Once this property is set, all newly-created tables in the dataset will have an expirationTime property set to the creation time plus the value in this property, and changing the value will only affect new tables, not existing ones. When the expirationTime for a given table is reached, that table will be deleted automatically. If a table's expirationTime is modified or removed before the table expires, or if you provide an explicit expirationTime when creating a table, that value takes precedence over the default expiration time indicated by this property. */
-  defaultTableExpirationMs?: string | undefined;
+  defaultTableExpirationMs?: bigint | undefined;
   /** The geographic location where the dataset should reside. See https://cloud.google.com/bigquery/docs/locations for supported locations. */
   location?: string | undefined;
   /** Output only. The origin of the dataset, one of: * (Unset) - Native BigQuery Dataset * BIGLAKE - Dataset is backed by a namespace stored natively in Biglake */
@@ -3030,11 +3031,11 @@ export interface Dataset {
   /** Optional. The [tags](https://cloud.google.com/bigquery/docs/tags) attached to this dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for example "123456789012/environment" where 123456789012 is the ID of the parent organization or project resource for this tag key. Tag value is expected to be the short name, for example "Production". See [Tag definitions](https://cloud.google.com/iam/docs/tags-access-control#definitions) for more details. */
   resourceTags?: StringMap | undefined;
   /** Output only. The date when this dataset was last modified, in milliseconds since the epoch. */
-  lastModifiedTime?: string | undefined;
+  lastModifiedTime?: bigint | undefined;
   /** Optional. The source dataset reference when the dataset is of type LINKED. For all other dataset types it is not set. This field cannot be updated once it is set. Any attempt to update this field using Update and Patch API Operations will be ignored. */
   linkedDatasetSource?: LinkedDatasetSource | undefined;
   /** Optional. Defines the time travel window in hours. The value can be from 48 to 168 hours (2 to 7 days). The default value is 168 hours if this is not set. */
-  maxTimeTravelHours?: string | undefined;
+  maxTimeTravelHours?: bigint | undefined;
   /** Output only. A hash of the resource. */
   etag?: string | undefined;
   /** Output only. Reserved for future use. */
@@ -3149,7 +3150,7 @@ export interface RemoteModelInfo {
   /** Output only. The remote service type for remote model. */
   remoteServiceType?: RemoteModelInfoRemoteServiceTypeEnum | (string & {}) | undefined;
   /** Output only. Max number of rows in each batch sent to the remote service. If unset, the number of rows in each batch is set dynamically. */
-  maxBatchingRows?: string | undefined;
+  maxBatchingRows?: bigint | undefined;
   /** Output only. Fully qualified name of the user-provided connection object of the remote model. Format: ```"projects/{project_id}/locations/{location_id}/connections/{connection_id}"``` */
   connection?: string | undefined;
   /** Output only. The name of the speech recognizer to use for speech recognition. The expected format is `projects/{project}/locations/{location}/recognizers/{recognizer}`. Customers can specify this field at model creation. If not specified, a default recognizer `projects/{model project}/locations/global/recognizers/_` will be used. See more details at [recognizers](https://cloud.google.com/speech-to-text/v2/docs/reference/rest/v2/projects.locations.recognizers) */
@@ -3205,20 +3206,20 @@ export interface TrainingRun {
   /** Output only. Data split result of the training run. Only set when the input data is actually split. */
   dataSplitResult?: DataSplitResult | undefined;
   /** Output only. The start time of this training run, in milliseconds since epoch. */
-  trainingStartTime?: string | undefined;
+  trainingStartTime?: bigint | undefined;
 }
 export type TrainingRunList = Array<TrainingRun>;
 /** Discrete candidates of an int hyperparameter. */
 export interface IntCandidates {
   /** Candidates for the int parameter in increasing order. */
-  candidates?: StringList | undefined;
+  candidates?: LongList | undefined;
 }
 /** Range of an int hyperparameter. */
 export interface IntRange {
   /** Min value of the int parameter. */
-  min?: string | undefined;
+  min?: bigint | undefined;
   /** Max value of the int parameter. */
-  max?: string | undefined;
+  max?: bigint | undefined;
 }
 /** Search space for an int hyperparameter. */
 export interface IntHparamSearchSpace {
@@ -3254,7 +3255,7 @@ export interface StringHparamSearchSpace {
 /** An array of int. */
 export interface IntArray {
   /** Elements in the int array. */
-  elements?: StringList | undefined;
+  elements?: LongList | undefined;
 }
 export type IntArrayList = Array<IntArray>;
 /** Search space for int array. */
@@ -3350,7 +3351,7 @@ export interface Model {
   /** Required. Unique identifier for this model. */
   modelReference?: ModelReference | undefined;
   /** Output only. For single-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, it only contains the best trial. For multi-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, it contains all Pareto optimal trials sorted by trial_id. */
-  optimalTrialIds?: StringList | undefined;
+  optimalTrialIds?: LongList | undefined;
   /** Output only. Remote model info */
   remoteModelInfo?: RemoteModelInfo | undefined;
   /** Output only. Trials of a [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) model sorted by trial_id. */
@@ -3370,13 +3371,13 @@ export interface Model {
   /** Optional. A user-friendly description of this model. */
   description?: string | undefined;
   /** Output only. The time when this model was last modified, in millisecs since the epoch. */
-  lastModifiedTime?: string | undefined;
+  lastModifiedTime?: bigint | undefined;
   /** Output only. This field will be populated if a TRANSFORM clause was used to train a model. TRANSFORM clause (if used) takes feature_columns as input and outputs transform_columns. transform_columns then are used to train the model. */
   transformColumns?: TransformColumnList | undefined;
   /** Output only. The time when this model was created, in millisecs since the epoch. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** The best trial_id across all training runs. */
-  bestTrialId?: string | undefined;
+  bestTrialId?: bigint | undefined;
   /** Output only. Input feature columns for the model inference. If the model is trained with TRANSFORM clause, these are the input of the TRANSFORM clause. */
   featureColumns?: StandardSqlFieldList | undefined;
   /** Output only. A hash of this resource. */
@@ -3386,9 +3387,9 @@ export interface Model {
   /** Output only. Label columns that were used to train this model. The output of the model will have a "predicted_" prefix to these columns. */
   labelColumns?: StandardSqlFieldList | undefined;
   /** Output only. The default trial_id to use in TVFs when the trial_id is not passed in. For single-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, this is the best trial ID. For multi-objective [hyperparameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview) models, this is the smallest trial ID among all Pareto optimal trials. */
-  defaultTrialId?: string | undefined;
+  defaultTrialId?: bigint | undefined;
   /** Optional. The time when this model expires, in milliseconds since the epoch. If not present, the model will persist indefinitely. Expired models will be deleted and their storage reclaimed. The defaultTableExpirationMs property of the encapsulating dataset can be used to set a default expirationTime on newly created models. */
-  expirationTime?: string | undefined;
+  expirationTime?: bigint | undefined;
 }
 export type GetQueryResultsJobsFormatOptions_timestampOutputFormatEnum =
   | "TIMESTAMP_OUTPUT_FORMAT_UNSPECIFIED"
@@ -3401,7 +3402,7 @@ export interface GetQueryResultsJobsRequest {
   /** Page token, returned by a previous call, to request the next page of results. */
   pageToken?: string | undefined;
   /** Zero-based index of the starting row. */
-  startIndex?: string | undefined;
+  startIndex?: bigint | undefined;
   /** Optional. Output timestamp as usec int64. Default is false. */
   "formatOptions.useInt64Timestamp"?: boolean | undefined;
   /** Maximum number of results to read. */
@@ -3442,11 +3443,11 @@ export interface GetQueryResultsResponse {
   /** An object with as many results as can be contained within the maximum permitted reply size. To get any additional rows, you can call GetQueryResults and specify the jobReference returned above. Present only when the query completes successfully. The REST-based representation of this data leverages a series of JSON f,v objects for indicating fields and values. */
   rows?: TableRowList | undefined;
   /** The total number of rows in the complete query result set, which can be more than the number of rows in this single page of results. Present only when the query completes successfully. */
-  totalRows?: string | undefined;
+  totalRows?: bigint | undefined;
   /** Whether the query result was fetched from the query cache. */
   cacheHit?: boolean | undefined;
   /** The total number of bytes processed for this query. */
-  totalBytesProcessed?: string | undefined;
+  totalBytesProcessed?: bigint | undefined;
   /** Whether the query has completed or not. If rows or totalRows are present, this will always be true. If this is false, totalRows will not be available. */
   jobComplete?: boolean | undefined;
   /** A token used for paging results. When this token is non-empty, it indicates additional results are available. */
@@ -3454,7 +3455,7 @@ export interface GetQueryResultsResponse {
   /** Reference to the BigQuery Job that was created to run the query. This field will be present even if the original request timed out, in which case GetQueryResults can be used to read the results once the query has completed. Since this API only returns the first page of results, subsequent pages can be fetched via the same mechanism (GetQueryResults). */
   jobReference?: JobReference | undefined;
   /** Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. */
-  numDmlAffectedRows?: string | undefined;
+  numDmlAffectedRows?: bigint | undefined;
 }
 export interface GetRoutinesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3471,7 +3472,7 @@ export interface GetRoutinesRequest {
 /** Options for a remote user-defined function. */
 export interface RemoteFunctionOptions {
   /** Max number of rows in each batch sent to the remote service. If absent or if 0, BigQuery dynamically decides the number of rows in a batch. */
-  maxBatchingRows?: string | undefined;
+  maxBatchingRows?: bigint | undefined;
   /** Endpoint of the user-provided remote service, e.g. ```https://us-east1-my_gcf_project.cloudfunctions.net/remote_add``` */
   endpoint?: string | undefined;
   /** User-defined context as a set of key/value pairs, which will be sent as function invocation context together with batched arguments in the requests to the remote service. The total number of bytes of keys and values must be less than 8KB. */
@@ -3526,7 +3527,7 @@ export interface RoutineBuildStatus {
   /** Output only. The time taken for the image build. Populated only after the build succeeds or fails. */
   buildDuration?: string | undefined;
   /** Output only. The size of the image in bytes. Populated only after the build succeeds. */
-  imageSizeBytes?: string | undefined;
+  imageSizeBytes?: bigint | undefined;
   /** Output only. The time when the build state was updated last. */
   buildStateUpdateTime?: string | undefined;
   /** Output only. A result object that will be present only if the build has failed. */
@@ -3561,9 +3562,9 @@ export interface ExternalRuntimeOptions {
   /** Optional. List of volume mounts for the Python UDF container that executes the managed function. */
   volumeMounts?: ExternalVolumeMountList | undefined;
   /** Optional. Maximum number of rows in each batch sent to the external runtime. If absent or if 0, BigQuery dynamically decides the number of rows in a batch. */
-  maxBatchingRows?: string | undefined;
+  maxBatchingRows?: bigint | undefined;
   /** Optional. Maximum number of requests that a Python UDF instance can handle concurrently. If absent or if `0`, the default concurrency value is used. For more information, see [Configure container limits for Python UDFs](https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits). */
-  containerRequestConcurrency?: string | undefined;
+  containerRequestConcurrency?: bigint | undefined;
   /** Optional. Amount of memory provisioned for a Python UDF container instance. Format: {number}{unit} where unit is one of "M", "G", "Mi" and "Gi" (e.g. 1G, 512Mi). If not specified, the default value is 512Mi. For more information, see [Configure container limits for Python UDFs](https://cloud.google.com/bigquery/docs/user-defined-functions-python#configure-container-limits) */
   containerMemory?: string | undefined;
 }
@@ -3622,7 +3623,7 @@ export interface Routine {
   /** Required. The body of the routine. For functions, this is the expression in the AS clause. If `language = "SQL"`, it is the substring inside (but excluding) the parentheses. For example, for the function created with the following statement: `CREATE FUNCTION JoinLines(x string, y string) as (concat(x, "\n", y))` The definition_body is `concat(x, "\n", y)` (\n is not replaced with linebreak). If `language="JAVASCRIPT"`, it is the evaluated string in the AS clause. For example, for the function created with the following statement: `CREATE FUNCTION f() RETURNS STRING LANGUAGE js AS 'return "\n";\n'` The definition_body is `return "\n";\n` Note that both \n are replaced with linebreaks. If `definition_body` references another routine, then that routine must be fully qualified with its project ID. */
   definitionBody?: string | undefined;
   /** Output only. The time when this routine was created, in milliseconds since the epoch. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** Optional. Remote function specific options. */
   remoteFunctionOptions?: RemoteFunctionOptions | undefined;
   /** Output only. A hash of this resource. */
@@ -3652,7 +3653,7 @@ export interface Routine {
   /** Required. Reference describing the ID of this routine. */
   routineReference?: RoutineReference | undefined;
   /** Output only. The time when this routine was last modified, in milliseconds since the epoch. */
-  lastModifiedTime?: string | undefined;
+  lastModifiedTime?: bigint | undefined;
   /** Optional. Defaults to "SQL" if remote_function_options field is absent, not set otherwise. */
   language?: RoutineLanguageEnum | (string & {}) | undefined;
   /** Optional. Options for the Python UDF. [Preview](https://cloud.google.com/products/#product-launch-stages) */
@@ -3785,7 +3786,7 @@ export interface AggregationThresholdPolicy {
   /** Optional. The privacy unit column(s) associated with this policy. For now, only one column per data source object (table, view) is allowed as a privacy unit column. Representing as a repeated field in metadata for extensibility to multiple columns in future. Duplicates and Repeated struct fields are not allowed. For nested fields, use dot notation ("outer.inner") */
   privacyUnitColumns?: StringList | undefined;
   /** Optional. The threshold for the "aggregation threshold" policy. */
-  threshold?: string | undefined;
+  threshold?: bigint | undefined;
 }
 /** Represents privacy policy associated with "differential privacy" method. */
 export interface DifferentialPrivacyPolicy {
@@ -3796,7 +3797,7 @@ export interface DifferentialPrivacyPolicy {
   /** Optional. The privacy unit column associated with this policy. Differential privacy policies can only have one privacy unit column per data source object (table, view). */
   privacyUnitColumn?: string | undefined;
   /** Optional. The maximum groups contributed value that is used per query. Represents the maximum number of groups to which each protected entity can contribute. Changing this value does not improve or worsen privacy. The best value for accuracy and utility depends on the query and data. */
-  maxGroupsContributed?: string | undefined;
+  maxGroupsContributed?: bigint | undefined;
   /** Optional. The total epsilon budget for all queries against the privacy-protected view. Each subscriber query against this view charges the amount of epsilon they request in their query. If there is sufficient budget, then the subscriber query attempts to complete. It might still fail due to other reasons, in which case the charge is refunded. If there is insufficient budget the query is rejected. There might be multiple charge attempts if a single query references multiple views. In this case there must be sufficient budget for all charges or the query is rejected and charges are refunded in best effort. The budget does not have a refresh policy and can only be updated via ALTER VIEW or circumvented by creating a new view that can be queried with a fresh budget. */
   epsilonBudget?: number | undefined;
   /** Output only. The delta budget remaining. If budget is exhausted, no more queries are allowed. Note that the budget for queries that are in progress is deducted before the query executes. If the query fails or is cancelled then the budget is refunded. In this case the amount of budget remaining can increase. */
@@ -3868,13 +3869,13 @@ export interface BigLakeConfiguration {
 /** Definition and configuration of a materialized view. */
 export interface MaterializedViewDefinition {
   /** Optional. The maximum frequency at which this materialized view will be refreshed. The default value is "1800000" (30 minutes). */
-  refreshIntervalMs?: string | undefined;
+  refreshIntervalMs?: bigint | undefined;
   /** Required. A query whose results are persisted. */
   query?: string | undefined;
   /** [Optional] Max staleness of data that could be returned when materizlized view is queried (formatted as Google SQL Interval type). */
   maxStaleness?: string | undefined;
   /** Output only. The time when this materialized view was last refreshed, in milliseconds since the epoch. */
-  lastRefreshTime?: string | undefined;
+  lastRefreshTime?: bigint | undefined;
   /** Optional. Enable automatic refresh of the materialized view when the base table is updated. The default value is "true". */
   enableRefresh?: boolean | undefined;
   /** Optional. This option declares the intention to construct a materialized view that isn't refreshed incrementally. Non-incremental materialized views support an expanded range of SQL queries. The `allow_non_incremental_definition` option can't be changed after the materialized view is created. */
@@ -3887,7 +3888,7 @@ export interface ModelDefinitionModelOptions {
   lossType?: string | undefined;
 }
 export interface BqmlTrainingRunTrainingOptions {
-  maxIteration?: string | undefined;
+  maxIteration?: bigint | undefined;
   l2Reg?: number | undefined;
   l1Reg?: number | undefined;
   earlyStop?: boolean | undefined;
@@ -3901,7 +3902,7 @@ export interface BqmlIterationResult {
   /** Deprecated. */
   learnRate?: number | undefined;
   /** Deprecated. */
-  durationMs?: string | undefined;
+  durationMs?: bigint | undefined;
   /** Deprecated. */
   evalLoss?: number | undefined;
   /** Deprecated. */
@@ -3961,11 +3962,11 @@ export interface TableConstraints {
 }
 export interface Streamingbuffer {
   /** Output only. Contains the timestamp of the oldest entry in the streaming buffer, in milliseconds since the epoch, if the streaming buffer is available. */
-  oldestEntryTime?: string | undefined;
+  oldestEntryTime?: bigint | undefined;
   /** Output only. A lower-bound estimate of the number of bytes currently in the streaming buffer. */
-  estimatedBytes?: string | undefined;
+  estimatedBytes?: bigint | undefined;
   /** Output only. A lower-bound estimate of the number of rows currently in the streaming buffer. */
-  estimatedRows?: string | undefined;
+  estimatedRows?: bigint | undefined;
 }
 /** Information about base table and clone time of a table clone. */
 export interface CloneDefinition {
@@ -3998,23 +3999,23 @@ export interface TableReplicationInfo {
   /** Optional. Output only. Replication error that will permanently stopped table replication. */
   replicationError?: ErrorProto | undefined;
   /** Optional. Output only. If source is a materialized view, this field signifies the last refresh time of the source. */
-  replicatedSourceLastRefreshTime?: string | undefined;
+  replicatedSourceLastRefreshTime?: bigint | undefined;
   /** Optional. Specifies the interval at which the source table is polled for updates. It's Optional. If not specified, default replication interval would be applied. */
-  replicationIntervalMs?: string | undefined;
+  replicationIntervalMs?: bigint | undefined;
   /** Optional. Output only. Replication status of configured replication. */
   replicationStatus?: TableReplicationInfoReplicationStatusEnum | (string & {}) | undefined;
 }
 export interface Table {
   /** Output only. The number of logical bytes in the table that are considered "long-term storage". */
-  numLongTermBytes?: string | undefined;
+  numLongTermBytes?: bigint | undefined;
   /** Output only. The number of rows of data in this table, excluding any data in the streaming buffer. */
-  numRows?: string | undefined;
+  numRows?: bigint | undefined;
   /** Output only. An opaque ID uniquely identifying the table. */
   id?: string | undefined;
   /** Optional. The partition information for all table formats, including managed partitioned tables, hive partitioned tables, iceberg partitioned, and metastore partitioned tables. This field is only populated for metastore partitioned tables. For other table formats, this is an output only field. */
   partitionDefinition?: PartitioningDefinition | undefined;
   /** Output only. Number of physical bytes used by time travel storage (deleted or changed data). This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numTimeTravelPhysicalBytes?: string | undefined;
+  numTimeTravelPhysicalBytes?: bigint | undefined;
   /** Optional. Options defining open source compatible table. */
   externalCatalogTableOptions?: ExternalCatalogTableOptions | undefined;
   /** Optional. Output only. Restriction config for table. If set, restrict certain accesses on the table based on the config. See [Data egress](https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress) for more details. */
@@ -4026,9 +4027,9 @@ export interface Table {
   /** Optional. The view definition. */
   view?: ViewDefinition | undefined;
   /** Output only. The time when this table was last modified, in milliseconds since the epoch. */
-  lastModifiedTime?: string | undefined;
+  lastModifiedTime?: bigint | undefined;
   /** Output only. Number of logical bytes that are more than 90 days old. */
-  numLongTermLogicalBytes?: string | undefined;
+  numLongTermLogicalBytes?: bigint | undefined;
   /** Optional. The maximum staleness of data that could be returned when the table (or stale MV) is queried. Staleness encoded as a string encoding of sql IntervalValue type. */
   maxStaleness?: string | undefined;
   /** Optional. Describes the data format, location, and other properties of a table stored outside of BigQuery. By defining these properties, the data source can then be queried as if it were a standard BigQuery table. */
@@ -4038,11 +4039,11 @@ export interface Table {
   /** Optional. A user-friendly description of this table. */
   description?: string | undefined;
   /** Output only. Total number of logical bytes in the table or materialized view. */
-  numTotalLogicalBytes?: string | undefined;
+  numTotalLogicalBytes?: bigint | undefined;
   /** Output only. The materialized view status. */
   materializedViewStatus?: MaterializedViewStatus | undefined;
   /** Output only. The size of this table in logical bytes, excluding any data in the streaming buffer. */
-  numBytes?: string | undefined;
+  numBytes?: bigint | undefined;
   /** Output only. Contains information about the snapshot. This value is set via snapshot creation. */
   snapshotDefinition?: SnapshotDefinition | undefined;
   /** Optional. Specifies the configuration of a BigQuery table for Apache Iceberg. */
@@ -4054,23 +4055,23 @@ export interface Table {
   /** Optional. A descriptive name for this table. */
   friendlyName?: string | undefined;
   /** Output only. Number of physical bytes more than 90 days old. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numLongTermPhysicalBytes?: string | undefined;
+  numLongTermPhysicalBytes?: bigint | undefined;
   /** Output only. Describes the table type. The following values are supported: * `TABLE`: A normal BigQuery table. * `VIEW`: A virtual table defined by a SQL query. * `EXTERNAL`: A table that references data stored in an external storage system, such as Google Cloud Storage. * `MATERIALIZED_VIEW`: A precomputed view defined by a SQL query. * `SNAPSHOT`: An immutable BigQuery table that preserves the contents of a base table at a particular time. See additional information on [table snapshots](https://cloud.google.com/bigquery/docs/table-snapshots-intro). The default value is `TABLE`. */
   type?: string | undefined;
   /** Output only. The number of partitions present in the table or materialized view. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numPartitions?: string | undefined;
+  numPartitions?: bigint | undefined;
   /** Custom encryption configuration (e.g., Cloud KMS keys). */
   encryptionConfiguration?: EncryptionConfiguration | undefined;
   /** Output only. The geographic location where the table resides. This value is inherited from the dataset. */
   location?: string | undefined;
   /** Output only. Number of logical bytes that are less than 90 days old. */
-  numActiveLogicalBytes?: string | undefined;
+  numActiveLogicalBytes?: bigint | undefined;
   /** Optional. The materialized view definition. */
   materializedView?: MaterializedViewDefinition | undefined;
   /** Output only. The time when this table was created, in milliseconds since the epoch. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** Output only. Number of physical bytes used by current live data storage. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numCurrentPhysicalBytes?: string | undefined;
+  numCurrentPhysicalBytes?: bigint | undefined;
   /** Optional. If set, overrides the default managed table type configured in the dataset. */
   managedTableType?: TableManagedTableTypeEnum | (string & {}) | undefined;
   /** Required. Reference describing the ID of this table. */
@@ -4086,9 +4087,9 @@ export interface Table {
   /** Output only. Contains information about the clone. This value is set via the clone operation. */
   cloneDefinition?: CloneDefinition | undefined;
   /** Output only. The physical size of this table in bytes. This includes storage used for time travel. */
-  numPhysicalBytes?: string | undefined;
+  numPhysicalBytes?: bigint | undefined;
   /** Optional. The time when this table expires, in milliseconds since the epoch. If not present, the table will persist indefinitely. Expired tables will be deleted and their storage reclaimed. The defaultTableExpirationMs property of the encapsulating dataset can be used to set a default expirationTime on newly created tables. */
-  expirationTime?: string | undefined;
+  expirationTime?: bigint | undefined;
   /** Optional. Defines the default rounding mode specification of new decimal fields (NUMERIC OR BIGNUMERIC) in the table. During table creation or update, if a decimal field is added to this table without an explicit rounding mode specified, then the field inherits the table default rounding mode. Changing this field doesn't affect existing fields. */
   defaultRoundingMode?: TableDefaultRoundingModeEnum | (string & {}) | undefined;
   /** Output only. A hash of this resource. */
@@ -4096,7 +4097,7 @@ export interface Table {
   /** [Optional] The tags associated with this table. Tag keys are globally unique. See additional information on [tags](https://cloud.google.com/iam/docs/tags-access-control#definitions). An object containing a list of "key": value pairs. The key is the namespaced friendly name of the tag key, e.g. "12345/environment" where 12345 is parent id. The value is the friendly short name of the tag value, e.g. "production". */
   resourceTags?: StringMap | undefined;
   /** Output only. The physical size of this table in bytes. This also includes storage used for time travel. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numTotalPhysicalBytes?: string | undefined;
+  numTotalPhysicalBytes?: bigint | undefined;
   /** The type of resource ID. */
   kind?: string | undefined;
   /** Output only. Contains the resource identity token of the view that users can use to include in their policy bindings for authorization. This should be set only for views. */
@@ -4104,7 +4105,7 @@ export interface Table {
   /** If specified, configures range partitioning for this table. */
   rangePartitioning?: RangePartitioning | undefined;
   /** Output only. Number of physical bytes less than 90 days old. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. */
-  numActivePhysicalBytes?: string | undefined;
+  numActivePhysicalBytes?: bigint | undefined;
   /** Optional. Output only. Table references of all replicas currently active on the table. */
   replicas?: TableReferenceList | undefined;
   /** Optional. Table replication info for table created `AS REPLICA` DDL like: `CREATE MATERIALIZED VIEW mv1 AS REPLICA OF src_mv` */
@@ -4260,7 +4261,7 @@ export interface ListJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Min value for job creation time, in milliseconds since the POSIX epoch. If set, only jobs created after or at this timestamp are returned. */
-  minCreationTime?: string | undefined;
+  minCreationTime?: bigint | undefined;
   /** If set, show only child jobs of the specified parent. Otherwise, show all top-level jobs. */
   parentJobId?: string | undefined;
   /** Page token, returned by a previous call, to request the next page of results. */
@@ -4270,7 +4271,7 @@ export interface ListJobsRequest {
   /** Whether to display jobs owned by all users in the project. Default False. */
   allUsers?: boolean | undefined;
   /** Max value for job creation time, in milliseconds since the POSIX epoch. If set, only jobs created before or at this timestamp are returned. */
-  maxCreationTime?: string | undefined;
+  maxCreationTime?: bigint | undefined;
   /** Project ID of the jobs to list. */
   projectId: string;
   /** Restrict information returned to a set of selected fields */
@@ -4353,7 +4354,7 @@ export interface ProjectListProjectsItem {
   /** The resource type. */
   kind?: string | undefined;
   /** The numeric ID of this project. */
-  numericId?: string | undefined;
+  numericId?: bigint | undefined;
   /** A unique reference to this project. */
   projectReference?: ProjectReference | undefined;
   /** A descriptive name for this project. A wrapper is used here because friendlyName can be set to the empty string. */
@@ -4447,7 +4448,7 @@ export interface ListTabledataRequest {
   /** Subset of fields to return, supports select into sub fields. Example: selected_fields = "a,e.d.f"; */
   selectedFields?: string | undefined;
   /** Start row index of the table. */
-  startIndex?: string | undefined;
+  startIndex?: bigint | undefined;
 }
 export interface TableDataList {
   /** A hash of this page of results. */
@@ -4455,7 +4456,7 @@ export interface TableDataList {
   /** Rows of results. */
   rows?: TableRowList | undefined;
   /** Total rows of the entire table. In order to show default value 0 we have to present it as string. */
-  totalRows?: string | undefined;
+  totalRows?: bigint | undefined;
   /** The resource type of the response. */
   kind?: string | undefined;
   /** A token used for paging results. Providing this token instead of the startIndex parameter can help you retrieve stable results when an underlying table is changing. */
@@ -4499,13 +4500,13 @@ export interface TableListTablesItem {
   /** The range partitioning for this table. */
   rangePartitioning?: RangePartitioning | undefined;
   /** Output only. The time when this table was created, in milliseconds since the epoch. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** Optional. If set to true, queries including this table must specify a partition filter. This filter is used for partition elimination. */
   requirePartitionFilter?: boolean | undefined;
   /** The type of table. */
   type?: string | undefined;
   /** The time when this table expires, in milliseconds since the epoch. If not present, the table will persist indefinitely. Expired tables will be deleted and their storage reclaimed. */
-  expirationTime?: string | undefined;
+  expirationTime?: bigint | undefined;
 }
 export type TableListTablesItemList = Array<TableListTablesItem>;
 /** Partial projection of the metadata for a given table in a list response. */
@@ -4624,11 +4625,11 @@ export interface QueryRequest {
   /** GoogleSQL only. Set to POSITIONAL to use positional (?) query parameters or to NAMED to use named (@myparam) query parameters in this query. */
   parameterMode?: string | undefined;
   /** Optional. Limits the bytes billed for this query. Queries with bytes billed above this limit will fail (without incurring a charge). If unspecified, the project default is used. */
-  maximumBytesBilled?: string | undefined;
+  maximumBytesBilled?: bigint | undefined;
   /** This property is deprecated. */
   preserveNulls?: boolean | undefined;
   /** Optional. Job timeout in milliseconds. If this time limit is exceeded, BigQuery will attempt to stop a longer job, but may not always succeed in canceling it before the job completes. For example, a job that takes more than 60 seconds to complete has a better chance of being stopped than a job that takes 10 seconds to complete. This timeout applies to the query even if a job does not need to be created. */
-  jobTimeoutMs?: string | undefined;
+  jobTimeoutMs?: bigint | undefined;
   /** Optional. A target limit on the rate of slot consumption by this query. If set to a value > 0, BigQuery will attempt to limit the rate of slot consumption by this query to keep it below the configured limit, even if the query is eligible for more slots based on fair scheduling. The unused slots will be available for other jobs and queries to use. Note: This feature is not yet generally available. */
   maxSlots?: number | undefined;
   /** Optional. This is only supported for SELECT query. If set, the query is allowed to write results incrementally to the temporary result table. This may incur a performance penalty. This option cannot be used with Legacy SQL. This feature is not yet available. */
@@ -4676,9 +4677,9 @@ export interface ArrowSchema {
 }
 export interface QueryResponse {
   /** The total number of rows in the complete query result set, which can be more than the number of rows in this single page of results. */
-  totalRows?: string | undefined;
+  totalRows?: bigint | undefined;
   /** Output only. If the project is configured to use on-demand pricing, then this field contains the total bytes billed for the job. If the project is configured to use flat-rate pricing, then you are not billed for bytes and this field is informational only. */
-  totalBytesBilled?: string | undefined;
+  totalBytesBilled?: bigint | undefined;
   /** An object with as many results as can be contained within the maximum permitted reply size. To get any additional rows, you can call GetQueryResults and specify the jobReference returned above. */
   rows?: TableRowList | undefined;
   /** Reference to the Job that was created to run the query. This field will be present even if the original request timed out, in which case GetQueryResults can be used to read the results once the query has completed. Since this API only returns the first page of results, subsequent pages can be fetched via the same mechanism (GetQueryResults). If job_creation_mode was set to `JOB_CREATION_OPTIONAL` and the query completes without creating a job, this field will be empty. */
@@ -4696,9 +4697,9 @@ export interface QueryResponse {
   /** Output only. Detailed statistics for DML statements INSERT, UPDATE, DELETE, MERGE or TRUNCATE. */
   dmlStats?: DmlStatistics | undefined;
   /** Output only. Number of slot ms the user is actually billed for. */
-  totalSlotMs?: string | undefined;
+  totalSlotMs?: bigint | undefined;
   /** Output only. End time of this query, in milliseconds since the epoch. This field will be present whenever a query job is in the DONE state. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
   /** The resource type. */
   kind?: string | undefined;
   /** Output only. Information of the session if this job is part of one. */
@@ -4710,13 +4711,13 @@ export interface QueryResponse {
   /** A token used for paging results. A non-empty token indicates that additional results are available. To see additional results, query the [`jobs.getQueryResults`](https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults) method. For more information, see [Paging through table data](https://cloud.google.com/bigquery/docs/paging-results). */
   pageToken?: string | undefined;
   /** Output only. Creation time of this query, in milliseconds since the epoch. This field will be present on all queries. */
-  creationTime?: string | undefined;
+  creationTime?: bigint | undefined;
   /** Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. */
-  numDmlAffectedRows?: string | undefined;
+  numDmlAffectedRows?: bigint | undefined;
   /** Output only. The number of rows out of `total_rows` returned in this response. [Preview](https://cloud.google.com/products/#product-launch-stages) */
-  pageRowCount?: string | undefined;
+  pageRowCount?: bigint | undefined;
   /** The total number of bytes processed for this query. If this query was a dry run, this is the number of bytes that would be processed if the query were run. */
-  totalBytesProcessed?: string | undefined;
+  totalBytesProcessed?: bigint | undefined;
   /** Auto-generated ID for the query. */
   queryId?: string | undefined;
   /** Output only. Arrow schema */
@@ -4724,7 +4725,7 @@ export interface QueryResponse {
   /** Optional. The reason why a Job was created. Only relevant when a job_reference is present in the response. If job_reference is not present it will always be unset. */
   jobCreationReason?: JobCreationReason | undefined;
   /** Output only. Start time of this query, in milliseconds since the epoch. This field will be present when the query job transitions from the PENDING state to either RUNNING or DONE. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
@@ -5087,7 +5088,7 @@ export type GetModelsError = NotFound | Forbidden | GcpOpError;
 export const getModels: API.OperationMethod<GetModelsRequest, Model, GetModelsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(416, __c13, 0) as any as S.Schema<GetModelsRequest>,
-    output: __S(468, __c14, 20) as any as S.Schema<Model>,
+    output: __S(469, __c14, 21) as any as S.Schema<Model>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -5480,7 +5481,7 @@ export const patchModels: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<PatchModelsRequest>,
-  output: __S(468, __c14, 20) as any as S.Schema<Model>,
+  output: __S(469, __c14, 21) as any as S.Schema<Model>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5903,7 +5904,7 @@ function __c6(j: number): any {
           description: S.optional(S.String),
           externalCatalogDatasetOptions: S.optional(__S(193, __c6, 1)),
           access: S.optional(__S(196, __c6, 4)),
-          creationTime: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           restrictions: S.optional(__S(128, __c4, 0)),
           satisfiesPzi: S.optional(S.Boolean),
           id: S.optional(S.String),
@@ -5918,14 +5919,14 @@ function __c6(j: number): any {
           defaultEncryptionConfiguration: S.optional(__S(1920, __c60, 0)),
           labels: S.optional(__S(1856, __c58, 0)),
           kind: S.optional(S.String),
-          defaultPartitionExpirationMs: S.optional(S.String),
-          defaultTableExpirationMs: S.optional(S.String),
+          defaultPartitionExpirationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          defaultTableExpirationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           location: S.optional(S.String),
           catalogSource: S.optional(S.String),
           resourceTags: S.optional(__S(1856, __c58, 0)),
-          lastModifiedTime: S.optional(S.String),
+          lastModifiedTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           linkedDatasetSource: S.optional(__S(200, __c6, 8)),
-          maxTimeTravelHours: S.optional(S.String),
+          maxTimeTravelHours: S.optional(S.BigInt.pipe(T.BigIntString())),
           etag: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
           tags: S.optional(__S(202, __c6, 10)),
@@ -6097,7 +6098,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           remoteServiceType: S.optional(S.String),
-          maxBatchingRows: S.optional(S.String),
+          maxBatchingRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           connection: S.optional(S.String),
           speechRecognizer: S.optional(S.String),
           endpoint: S.optional(S.String),
@@ -6135,14 +6136,14 @@ function __c14(j: number): any {
         S.Struct({
           vertexAiModelVersion: S.optional(S.String),
           classLevelGlobalExplanations: S.optional(__S(452, __c14, 4)),
-          results: S.optional(__S(2157, __c67, 13)),
-          trainingOptions: S.optional(__S(2145, __c67, 1)),
+          results: S.optional(__S(2158, __c67, 14)),
+          trainingOptions: S.optional(__S(2146, __c67, 2)),
           modelLevelGlobalExplanation: S.optional(__S(451, __c14, 3)),
           vertexAiModelId: S.optional(S.String),
           startTime: S.optional(S.String),
-          evaluationMetrics: S.optional(__S(2143, __c66, 31)),
+          evaluationMetrics: S.optional(__S(2144, __c67, 0)),
           dataSplitResult: S.optional(__S(453, __c14, 5)),
-          trainingStartTime: S.optional(S.String),
+          trainingStartTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TrainingRun" });
     case 7:
@@ -6150,14 +6151,14 @@ function __c14(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          candidates: S.optional(__S(1376, __c43, 0)),
+          candidates: S.optional(__S(2113, __c66, 1)),
         }),
       ).annotate({ identifier: "IntCandidates" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          min: S.optional(S.String),
-          max: S.optional(S.String),
+          min: S.optional(S.BigInt.pipe(T.BigIntString())),
+          max: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IntRange" });
     case 10:
@@ -6190,18 +6191,24 @@ function __c14(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1376, __c43, 0)),
+          candidates: S.optional(__S(1376, __c43, 0)),
         }),
-      ).annotate({ identifier: "IntArray" });
+      ).annotate({ identifier: "StringHparamSearchSpace" });
     case 15:
-      return S.Array(__S(462, __c14, 14));
-    case 16:
       return S.suspend(() =>
         S.Struct({
-          candidates: S.optional(__S(463, __c14, 15)),
+          elements: S.optional(__S(2113, __c66, 1)),
+        }),
+      ).annotate({ identifier: "IntArray" });
+    case 16:
+      return S.Array(__S(463, __c14, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          candidates: S.optional(__S(464, __c14, 16)),
         }),
       ).annotate({ identifier: "IntArrayHparamSearchSpace" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           batchSize: S.optional(__S(458, __c14, 10)),
@@ -6210,12 +6217,12 @@ function __c14(j: number): any {
           colsampleBytree: S.optional(__S(461, __c14, 13)),
           numClusters: S.optional(__S(458, __c14, 10)),
           learnRate: S.optional(__S(461, __c14, 13)),
-          dartNormalizeType: S.optional(__S(456, __c14, 8)),
+          dartNormalizeType: S.optional(__S(462, __c14, 14)),
           numParallelTree: S.optional(__S(458, __c14, 10)),
-          activationFn: S.optional(__S(456, __c14, 8)),
-          treeMethod: S.optional(__S(456, __c14, 8)),
-          optimizer: S.optional(__S(456, __c14, 8)),
-          boosterType: S.optional(__S(456, __c14, 8)),
+          activationFn: S.optional(__S(462, __c14, 14)),
+          treeMethod: S.optional(__S(462, __c14, 14)),
+          optimizer: S.optional(__S(462, __c14, 14)),
+          boosterType: S.optional(__S(462, __c14, 14)),
           colsampleBynode: S.optional(__S(461, __c14, 13)),
           numFactors: S.optional(__S(458, __c14, 10)),
           dropout: S.optional(__S(461, __c14, 13)),
@@ -6225,10 +6232,10 @@ function __c14(j: number): any {
           minSplitLoss: S.optional(__S(461, __c14, 13)),
           minTreeChildWeight: S.optional(__S(458, __c14, 10)),
           l2Reg: S.optional(__S(461, __c14, 13)),
-          hiddenUnits: S.optional(__S(464, __c14, 16)),
+          hiddenUnits: S.optional(__S(465, __c14, 17)),
         }),
       ).annotate({ identifier: "HparamSearchSpaces" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -6236,32 +6243,32 @@ function __c14(j: number): any {
           transformSql: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransformColumn" });
-    case 19:
-      return S.Array(__S(466, __c14, 18));
     case 20:
+      return S.Array(__S(467, __c14, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           modelReference: S.optional(__S(2112, __c66, 0)),
-          optimalTrialIds: S.optional(__S(1376, __c43, 0)),
+          optimalTrialIds: S.optional(__S(2113, __c66, 1)),
           remoteModelInfo: S.optional(__S(448, __c14, 0)),
-          hparamTrials: S.optional(__S(2147, __c67, 3)),
+          hparamTrials: S.optional(__S(2148, __c67, 4)),
           trainingRuns: S.optional(__S(455, __c14, 7)),
           friendlyName: S.optional(S.String),
           encryptionConfiguration: S.optional(__S(1920, __c60, 0)),
-          hparamSearchSpaces: S.optional(__S(465, __c14, 17)),
+          hparamSearchSpaces: S.optional(__S(466, __c14, 18)),
           location: S.optional(S.String),
           modelType: S.optional(S.String),
           description: S.optional(S.String),
-          lastModifiedTime: S.optional(S.String),
-          transformColumns: S.optional(__S(467, __c14, 19)),
-          creationTime: S.optional(S.String),
-          bestTrialId: S.optional(S.String),
+          lastModifiedTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          transformColumns: S.optional(__S(468, __c14, 20)),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bestTrialId: S.optional(S.BigInt.pipe(T.BigIntString())),
           featureColumns: S.optional(__S(2049, __c64, 1)),
           etag: S.optional(S.String),
           labels: S.optional(__S(1856, __c58, 0)),
           labelColumns: S.optional(__S(2049, __c64, 1)),
-          defaultTrialId: S.optional(S.String),
-          expirationTime: S.optional(S.String),
+          defaultTrialId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          expirationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Model" });
   }
@@ -6273,7 +6280,7 @@ function __c15(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          startIndex: S.optional(S.String.pipe(T.Query())),
+          startIndex: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           "formatOptions.useInt64Timestamp": S.optional(S.Boolean.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           timeoutMs: S.optional(S.Number.pipe(T.Query())),
@@ -6297,13 +6304,13 @@ function __c15(j: number): any {
           schema: S.optional(__S(2219, __c69, 11)),
           etag: S.optional(S.String),
           rows: S.optional(__S(515, __c16, 3)),
-          totalRows: S.optional(S.String),
+          totalRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           cacheHit: S.optional(S.Boolean),
-          totalBytesProcessed: S.optional(S.String),
+          totalBytesProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
           jobComplete: S.optional(S.Boolean),
           pageToken: S.optional(S.String),
           jobReference: S.optional(__S(2272, __c71, 0)),
-          numDmlAffectedRows: S.optional(S.String),
+          numDmlAffectedRows: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GetQueryResultsResponse" });
   }
@@ -6353,7 +6360,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxBatchingRows: S.optional(S.String),
+          maxBatchingRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           endpoint: S.optional(S.String),
           userDefinedContext: S.optional(__S(1856, __c58, 0)),
           connection: S.optional(S.String),
@@ -6388,7 +6395,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           buildDuration: S.optional(S.String),
-          imageSizeBytes: S.optional(S.String),
+          imageSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           buildStateUpdateTime: S.optional(S.String),
           errorResult: S.optional(__S(2176, __c68, 0)),
           buildState: S.optional(S.String),
@@ -6417,8 +6424,8 @@ function __c18(j: number): any {
           runtimeConnection: S.optional(S.String),
           containerCpu: S.optional(S.Number),
           volumeMounts: S.optional(__S(583, __c18, 7)),
-          maxBatchingRows: S.optional(S.String),
-          containerRequestConcurrency: S.optional(S.String),
+          maxBatchingRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          containerRequestConcurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
           containerMemory: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalRuntimeOptions" });
@@ -6449,7 +6456,7 @@ function __c18(j: number): any {
         S.Struct({
           returnType: S.optional(__S(2051, __c64, 3)),
           definitionBody: S.optional(S.String),
-          creationTime: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           remoteFunctionOptions: S.optional(__S(576, __c18, 0)),
           etag: S.optional(S.String),
           sparkOptions: S.optional(__S(577, __c18, 1)),
@@ -6464,7 +6471,7 @@ function __c18(j: number): any {
           dataGovernanceType: S.optional(S.String),
           arguments: S.optional(__S(586, __c18, 10)),
           routineReference: S.optional(__S(1984, __c62, 0)),
-          lastModifiedTime: S.optional(S.String),
+          lastModifiedTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           language: S.optional(S.String),
           pythonOptions: S.optional(__S(587, __c18, 11)),
           routineType: S.optional(S.String),
@@ -6565,7 +6572,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           privacyUnitColumns: S.optional(__S(1376, __c43, 0)),
-          threshold: S.optional(S.String),
+          threshold: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AggregationThresholdPolicy" });
     case 2:
@@ -6574,7 +6581,7 @@ function __c23(j: number): any {
           maxEpsilonPerQuery: S.optional(S.Number),
           deltaBudget: S.optional(S.Number),
           privacyUnitColumn: S.optional(S.String),
-          maxGroupsContributed: S.optional(S.String),
+          maxGroupsContributed: S.optional(S.BigInt.pipe(T.BigIntString())),
           epsilonBudget: S.optional(S.Number),
           deltaBudgetRemaining: S.optional(S.Number),
           deltaPerQuery: S.optional(S.Number),
@@ -6680,10 +6687,10 @@ function __c24(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          refreshIntervalMs: S.optional(S.String),
+          refreshIntervalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           query: S.optional(S.String),
           maxStaleness: S.optional(S.String),
-          lastRefreshTime: S.optional(S.String),
+          lastRefreshTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           enableRefresh: S.optional(S.Boolean),
           allowNonIncrementalDefinition: S.optional(S.Boolean),
         }),
@@ -6699,7 +6706,7 @@ function __c24(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          maxIteration: S.optional(S.String),
+          maxIteration: S.optional(S.BigInt.pipe(T.BigIntString())),
           l2Reg: S.optional(S.Number),
           l1Reg: S.optional(S.Number),
           earlyStop: S.optional(S.Boolean),
@@ -6714,7 +6721,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           learnRate: S.optional(S.Number),
-          durationMs: S.optional(S.String),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           evalLoss: S.optional(S.Number),
           trainingLoss: S.optional(S.Number),
           index: S.optional(S.Number),
@@ -6775,9 +6782,9 @@ function __c24(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          oldestEntryTime: S.optional(S.String),
-          estimatedBytes: S.optional(S.String),
-          estimatedRows: S.optional(S.String),
+          oldestEntryTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          estimatedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          estimatedRows: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Streamingbuffer" });
     case 27:
@@ -6799,47 +6806,47 @@ function __c24(j: number): any {
         S.Struct({
           sourceTable: S.optional(__S(1888, __c59, 0)),
           replicationError: S.optional(__S(2176, __c68, 0)),
-          replicatedSourceLastRefreshTime: S.optional(S.String),
-          replicationIntervalMs: S.optional(S.String),
+          replicatedSourceLastRefreshTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          replicationIntervalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           replicationStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "TableReplicationInfo" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          numLongTermBytes: S.optional(S.String),
-          numRows: S.optional(S.String),
+          numLongTermBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           id: S.optional(S.String),
           partitionDefinition: S.optional(__S(770, __c24, 2)),
-          numTimeTravelPhysicalBytes: S.optional(S.String),
+          numTimeTravelPhysicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           externalCatalogTableOptions: S.optional(__S(773, __c24, 5)),
           restrictions: S.optional(__S(128, __c4, 0)),
           clustering: S.optional(__S(2339, __c73, 3)),
           requirePartitionFilter: S.optional(S.Boolean),
           view: S.optional(__S(776, __c24, 8)),
-          lastModifiedTime: S.optional(S.String),
-          numLongTermLogicalBytes: S.optional(S.String),
+          lastModifiedTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numLongTermLogicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           maxStaleness: S.optional(S.String),
           externalDataConfiguration: S.optional(__S(2383, __c74, 15)),
           defaultCollation: S.optional(S.String),
           description: S.optional(S.String),
-          numTotalLogicalBytes: S.optional(S.String),
+          numTotalLogicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           materializedViewStatus: S.optional(__S(777, __c24, 9)),
-          numBytes: S.optional(S.String),
+          numBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           snapshotDefinition: S.optional(__S(778, __c24, 10)),
           biglakeConfiguration: S.optional(__S(779, __c24, 11)),
           timePartitioning: S.optional(__S(2336, __c73, 0)),
           schema: S.optional(__S(2219, __c69, 11)),
           friendlyName: S.optional(S.String),
-          numLongTermPhysicalBytes: S.optional(S.String),
+          numLongTermPhysicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
-          numPartitions: S.optional(S.String),
+          numPartitions: S.optional(S.BigInt.pipe(T.BigIntString())),
           encryptionConfiguration: S.optional(__S(1920, __c60, 0)),
           location: S.optional(S.String),
-          numActiveLogicalBytes: S.optional(S.String),
+          numActiveLogicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           materializedView: S.optional(__S(780, __c24, 12)),
-          creationTime: S.optional(S.String),
-          numCurrentPhysicalBytes: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numCurrentPhysicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           managedTableType: S.optional(S.String),
           tableReference: S.optional(__S(1888, __c59, 0)),
           model: S.optional(__S(787, __c24, 19)),
@@ -6847,16 +6854,16 @@ function __c24(j: number): any {
           streamingBuffer: S.optional(__S(794, __c24, 26)),
           labels: S.optional(__S(1856, __c58, 0)),
           cloneDefinition: S.optional(__S(795, __c24, 27)),
-          numPhysicalBytes: S.optional(S.String),
-          expirationTime: S.optional(S.String),
+          numPhysicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          expirationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultRoundingMode: S.optional(S.String),
           etag: S.optional(S.String),
           resourceTags: S.optional(__S(1856, __c58, 0)),
-          numTotalPhysicalBytes: S.optional(S.String),
+          numTotalPhysicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           policyMember: S.optional(__S(796, __c24, 28)),
           rangePartitioning: S.optional(__S(2338, __c73, 2)),
-          numActivePhysicalBytes: S.optional(S.String),
+          numActivePhysicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           replicas: S.optional(__S(2370, __c74, 2)),
           tableReplicationInfo: S.optional(__S(797, __c24, 29)),
           selfLink: S.optional(S.String),
@@ -7089,12 +7096,12 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          minCreationTime: S.optional(S.String.pipe(T.Query())),
+          minCreationTime: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           parentJobId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           stateFilter: S.optional(__S(1952, __c61, 0).pipe(T.Query())),
           allUsers: S.optional(S.Boolean.pipe(T.Query())),
-          maxCreationTime: S.optional(S.String.pipe(T.Query())),
+          maxCreationTime: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
           projection: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -7154,7 +7161,7 @@ function __c33(j: number): any {
         ),
       ).annotate({ identifier: "ListModelsRequest" });
     case 1:
-      return S.Array(__S(468, __c14, 20));
+      return S.Array(__S(469, __c14, 21));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7191,7 +7198,7 @@ function __c34(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           kind: S.optional(S.String),
-          numericId: S.optional(S.String),
+          numericId: S.optional(S.BigInt.pipe(T.BigIntString())),
           projectReference: S.optional(__S(1089, __c34, 1)),
           friendlyName: S.optional(S.String),
         }),
@@ -7285,7 +7292,7 @@ function __c37(j: number): any {
           datasetId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           selectedFields: S.optional(S.String.pipe(T.Query())),
-          startIndex: S.optional(S.String.pipe(T.Query())),
+          startIndex: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7299,7 +7306,7 @@ function __c37(j: number): any {
         S.Struct({
           etag: S.optional(S.String),
           rows: S.optional(__S(515, __c16, 3)),
-          totalRows: S.optional(S.String),
+          totalRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           pageToken: S.optional(S.String),
         }),
@@ -7343,10 +7350,10 @@ function __c38(j: number): any {
           labels: S.optional(__S(1856, __c58, 0)),
           view: S.optional(__S(1217, __c38, 1)),
           rangePartitioning: S.optional(__S(2338, __c73, 2)),
-          creationTime: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           requirePartitionFilter: S.optional(S.Boolean),
           type: S.optional(S.String),
-          expirationTime: S.optional(S.String),
+          expirationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TableListTablesItem" });
     case 3:
@@ -7391,7 +7398,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(468, __c14, 20),
+          __S(469, __c14, 21),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             datasetId: S.String.pipe(T.Label()),
@@ -7504,9 +7511,9 @@ function __c45(j: number): any {
           location: S.optional(S.String),
           jobCreationMode: S.optional(S.String),
           parameterMode: S.optional(S.String),
-          maximumBytesBilled: S.optional(S.String),
+          maximumBytesBilled: S.optional(S.BigInt.pipe(T.BigIntString())),
           preserveNulls: S.optional(S.Boolean),
-          jobTimeoutMs: S.optional(S.String),
+          jobTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           maxSlots: S.optional(S.Number),
           writeIncrementalResults: S.optional(S.Boolean),
           dryRun: S.optional(S.Boolean),
@@ -7554,8 +7561,8 @@ function __c45(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          totalRows: S.optional(S.String),
-          totalBytesBilled: S.optional(S.String),
+          totalRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalBytesBilled: S.optional(S.BigInt.pipe(T.BigIntString())),
           rows: S.optional(__S(515, __c16, 3)),
           jobReference: S.optional(__S(2272, __c71, 0)),
           cacheHit: S.optional(S.Boolean),
@@ -7564,21 +7571,21 @@ function __c45(j: number): any {
           arrowRecordBatch: S.optional(__S(1444, __c45, 4)),
           statementType: S.optional(S.String),
           dmlStats: S.optional(__S(2542, __c79, 14)),
-          totalSlotMs: S.optional(S.String),
-          endTime: S.optional(S.String),
+          totalSlotMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           sessionInfo: S.optional(__S(2541, __c79, 13)),
           location: S.optional(S.String),
           jobComplete: S.optional(S.Boolean),
           pageToken: S.optional(S.String),
-          creationTime: S.optional(S.String),
-          numDmlAffectedRows: S.optional(S.String),
-          pageRowCount: S.optional(S.String),
-          totalBytesProcessed: S.optional(S.String),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numDmlAffectedRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pageRowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalBytesProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryId: S.optional(S.String),
           arrowSchema: S.optional(__S(1445, __c45, 5)),
           jobCreationReason: S.optional(__S(2560, __c80, 0)),
-          startTime: S.optional(S.String),
+          startTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "QueryResponse" });
   }
@@ -7927,12 +7934,14 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "ModelReference" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           totalExplainedVarianceRatio: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DimensionalityReductionMetrics" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           rSquared: S.optional(S.Number),
@@ -7942,7 +7951,7 @@ function __c66(j: number): any {
           meanAbsoluteError: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RegressionMetrics" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           precision: S.optional(S.Number),
@@ -7954,44 +7963,44 @@ function __c66(j: number): any {
           logLoss: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AggregateClassificationMetrics" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           f1Score: S.optional(S.Number),
-          trueNegatives: S.optional(S.String),
-          falseNegatives: S.optional(S.String),
-          truePositives: S.optional(S.String),
+          trueNegatives: S.optional(S.BigInt.pipe(T.BigIntString())),
+          falseNegatives: S.optional(S.BigInt.pipe(T.BigIntString())),
+          truePositives: S.optional(S.BigInt.pipe(T.BigIntString())),
           positiveClassThreshold: S.optional(S.Number),
-          falsePositives: S.optional(S.String),
+          falsePositives: S.optional(S.BigInt.pipe(T.BigIntString())),
           precision: S.optional(S.Number),
           accuracy: S.optional(S.Number),
           recall: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BinaryConfusionMatrix" });
-    case 5:
-      return S.Array(__S(2116, __c66, 4));
     case 6:
+      return S.Array(__S(2117, __c66, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           positiveLabel: S.optional(S.String),
-          aggregateClassificationMetrics: S.optional(__S(2115, __c66, 3)),
-          binaryConfusionMatrixList: S.optional(__S(2117, __c66, 5)),
+          aggregateClassificationMetrics: S.optional(__S(2116, __c66, 4)),
+          binaryConfusionMatrixList: S.optional(__S(2118, __c66, 6)),
           negativeLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "BinaryClassificationMetrics" });
-    case 7:
-      return S.Array(S.Boolean);
     case 8:
+      return S.Array(S.Boolean);
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          p: S.optional(S.String),
-          d: S.optional(S.String),
-          q: S.optional(S.String),
+          p: S.optional(S.BigInt.pipe(T.BigIntString())),
+          d: S.optional(S.BigInt.pipe(T.BigIntString())),
+          q: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ArimaOrder" });
-    case 9:
-      return S.Array(__S(2120, __c66, 8));
     case 10:
+      return S.Array(__S(2121, __c66, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           aic: S.optional(S.Number),
@@ -7999,36 +8008,36 @@ function __c66(j: number): any {
           logLikelihood: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ArimaFittingMetrics" });
-    case 11:
-      return S.Array(__S(2122, __c66, 10));
     case 12:
+      return S.Array(__S(2123, __c66, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           seasonalPeriods: S.optional(__S(1952, __c61, 0)),
           hasSpikesAndDips: S.optional(S.Boolean),
           hasHolidayEffect: S.optional(S.Boolean),
-          nonSeasonalOrder: S.optional(__S(2120, __c66, 8)),
+          nonSeasonalOrder: S.optional(__S(2121, __c66, 9)),
           timeSeriesId: S.optional(S.String),
           hasStepChanges: S.optional(S.Boolean),
-          arimaFittingMetrics: S.optional(__S(2122, __c66, 10)),
+          arimaFittingMetrics: S.optional(__S(2123, __c66, 11)),
           timeSeriesIds: S.optional(__S(1376, __c43, 0)),
           hasDrift: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ArimaSingleModelForecastingMetrics" });
-    case 13:
-      return S.Array(__S(2124, __c66, 12));
     case 14:
+      return S.Array(__S(2125, __c66, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           seasonalPeriods: S.optional(__S(1952, __c61, 0)),
-          hasDrift: S.optional(__S(2119, __c66, 7)),
+          hasDrift: S.optional(__S(2120, __c66, 8)),
           timeSeriesId: S.optional(__S(1376, __c43, 0)),
-          nonSeasonalOrder: S.optional(__S(2121, __c66, 9)),
-          arimaFittingMetrics: S.optional(__S(2123, __c66, 11)),
-          arimaSingleModelForecastingMetrics: S.optional(__S(2125, __c66, 13)),
+          nonSeasonalOrder: S.optional(__S(2122, __c66, 10)),
+          arimaFittingMetrics: S.optional(__S(2124, __c66, 12)),
+          arimaSingleModelForecastingMetrics: S.optional(__S(2126, __c66, 14)),
         }),
       ).annotate({ identifier: "ArimaForecastingMetrics" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           normalizedDiscountedCumulativeGain: S.optional(S.Number),
@@ -8037,118 +8046,118 @@ function __c66(j: number): any {
           meanAveragePrecision: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RankingMetrics" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           category: S.optional(S.String),
         }),
       ).annotate({ identifier: "CategoryCount" });
-    case 17:
-      return S.Array(__S(2128, __c66, 16));
     case 18:
-      return S.suspend(() =>
-        S.Struct({
-          categoryCounts: S.optional(__S(2129, __c66, 17)),
-        }),
-      ).annotate({ identifier: "CategoricalValue" });
+      return S.Array(__S(2129, __c66, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
+          categoryCounts: S.optional(__S(2130, __c66, 18)),
+        }),
+      ).annotate({ identifier: "CategoricalValue" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           numericalValue: S.optional(S.Number),
-          categoricalValue: S.optional(__S(2130, __c66, 18)),
+          categoricalValue: S.optional(__S(2131, __c66, 19)),
           featureColumn: S.optional(S.String),
         }),
       ).annotate({ identifier: "FeatureValue" });
-    case 20:
-      return S.Array(__S(2131, __c66, 19));
     case 21:
+      return S.Array(__S(2132, __c66, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          centroidId: S.optional(S.String),
-          featureValues: S.optional(__S(2132, __c66, 20)),
-          count: S.optional(S.String),
+          centroidId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          featureValues: S.optional(__S(2133, __c66, 21)),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Cluster" });
-    case 22:
-      return S.Array(__S(2133, __c66, 21));
     case 23:
-      return S.suspend(() =>
-        S.Struct({
-          meanSquaredDistance: S.optional(S.Number),
-          clusters: S.optional(__S(2134, __c66, 22)),
-          daviesBouldinIndex: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ClusteringMetrics" });
+      return S.Array(__S(2134, __c66, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          itemCount: S.optional(S.String),
+          meanSquaredDistance: S.optional(S.Number),
+          clusters: S.optional(__S(2135, __c66, 23)),
+          daviesBouldinIndex: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ClusteringMetrics" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          itemCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           predictedLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "Entry" });
-    case 25:
-      return S.Array(__S(2136, __c66, 24));
     case 26:
+      return S.Array(__S(2137, __c66, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(2137, __c66, 25)),
+          entries: S.optional(__S(2138, __c66, 26)),
           actualLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "Row" });
-    case 27:
-      return S.Array(__S(2138, __c66, 26));
     case 28:
+      return S.Array(__S(2139, __c66, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           confidenceThreshold: S.optional(S.Number),
-          rows: S.optional(__S(2139, __c66, 27)),
+          rows: S.optional(__S(2140, __c66, 28)),
         }),
       ).annotate({ identifier: "ConfusionMatrix" });
-    case 29:
-      return S.Array(__S(2140, __c66, 28));
     case 30:
-      return S.suspend(() =>
-        S.Struct({
-          aggregateClassificationMetrics: S.optional(__S(2115, __c66, 3)),
-          confusionMatrixList: S.optional(__S(2141, __c66, 29)),
-        }),
-      ).annotate({ identifier: "MultiClassClassificationMetrics" });
+      return S.Array(__S(2141, __c66, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          dimensionalityReductionMetrics: S.optional(__S(2113, __c66, 1)),
-          regressionMetrics: S.optional(__S(2114, __c66, 2)),
-          binaryClassificationMetrics: S.optional(__S(2118, __c66, 6)),
-          arimaForecastingMetrics: S.optional(__S(2126, __c66, 14)),
-          rankingMetrics: S.optional(__S(2127, __c66, 15)),
-          clusteringMetrics: S.optional(__S(2135, __c66, 23)),
-          multiClassClassificationMetrics: S.optional(__S(2142, __c66, 30)),
+          aggregateClassificationMetrics: S.optional(__S(2116, __c66, 4)),
+          confusionMatrixList: S.optional(__S(2142, __c66, 30)),
         }),
-      ).annotate({ identifier: "EvaluationMetrics" });
+      ).annotate({ identifier: "MultiClassClassificationMetrics" });
   }
 }
 function __c67(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Number);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          minTreeChildWeight: S.optional(S.String),
+          dimensionalityReductionMetrics: S.optional(__S(2114, __c66, 2)),
+          regressionMetrics: S.optional(__S(2115, __c66, 3)),
+          binaryClassificationMetrics: S.optional(__S(2119, __c66, 7)),
+          arimaForecastingMetrics: S.optional(__S(2127, __c66, 15)),
+          rankingMetrics: S.optional(__S(2128, __c66, 16)),
+          clusteringMetrics: S.optional(__S(2136, __c66, 24)),
+          multiClassClassificationMetrics: S.optional(__S(2143, __c66, 31)),
+        }),
+      ).annotate({ identifier: "EvaluationMetrics" });
+    case 1:
+      return S.Record(S.String, S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          minTreeChildWeight: S.optional(S.BigInt.pipe(T.BigIntString())),
           forecastLimitUpperBound: S.optional(S.Number),
           holidayRegions: S.optional(__S(1952, __c61, 0)),
           includeDrift: S.optional(S.Boolean),
-          maxTreeDepth: S.optional(S.String),
+          maxTreeDepth: S.optional(S.BigInt.pipe(T.BigIntString())),
           instanceWeightColumn: S.optional(S.String),
           userColumn: S.optional(S.String),
           minRelativeProgress: S.optional(S.Number),
           l2Regularization: S.optional(S.Number),
           treeMethod: S.optional(S.String),
-          nonSeasonalOrder: S.optional(__S(2120, __c66, 8)),
+          nonSeasonalOrder: S.optional(__S(2121, __c66, 9)),
           scaleFeatures: S.optional(S.Boolean),
-          minTimeSeriesLength: S.optional(S.String),
-          maxTimeSeriesLength: S.optional(S.String),
+          minTimeSeriesLength: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxTimeSeriesLength: S.optional(S.BigInt.pipe(T.BigIntString())),
           distanceType: S.optional(S.String),
           standardizeFeatures: S.optional(S.Boolean),
           kmeansInitializationColumn: S.optional(S.String),
@@ -8156,7 +8165,7 @@ function __c67(j: number): any {
           l1Regularization: S.optional(S.Number),
           colsampleBynode: S.optional(S.Number),
           modelUri: S.optional(S.String),
-          numClusters: S.optional(S.String),
+          numClusters: S.optional(S.BigInt.pipe(T.BigIntString())),
           holidayRegion: S.optional(S.String),
           inputLabelColumns: S.optional(__S(1376, __c43, 0)),
           colorSpace: S.optional(S.String),
@@ -8165,10 +8174,10 @@ function __c67(j: number): any {
           enableGlobalExplain: S.optional(S.Boolean),
           feedbackType: S.optional(S.String),
           timeSeriesDataColumn: S.optional(S.String),
-          numPrincipalComponents: S.optional(S.String),
+          numPrincipalComponents: S.optional(S.BigInt.pipe(T.BigIntString())),
           categoryEncodingMethod: S.optional(S.String),
-          numFactors: S.optional(S.String),
-          autoArimaMinOrder: S.optional(S.String),
+          numFactors: S.optional(S.BigInt.pipe(T.BigIntString())),
+          autoArimaMinOrder: S.optional(S.BigInt.pipe(T.BigIntString())),
           subsample: S.optional(S.Number),
           fitIntercept: S.optional(S.Boolean),
           decomposeTimeSeries: S.optional(S.Boolean),
@@ -8176,10 +8185,10 @@ function __c67(j: number): any {
           colsampleBylevel: S.optional(S.Number),
           endpointIdleTtl: S.optional(S.String),
           approxGlobalFeatureContrib: S.optional(S.Boolean),
-          maxIterations: S.optional(S.String),
+          maxIterations: S.optional(S.BigInt.pipe(T.BigIntString())),
           reservationAffinityValues: S.optional(__S(1376, __c43, 0)),
-          numTrials: S.optional(S.String),
-          horizon: S.optional(S.String),
+          numTrials: S.optional(S.BigInt.pipe(T.BigIntString())),
+          horizon: S.optional(S.BigInt.pipe(T.BigIntString())),
           itemColumn: S.optional(S.String),
           calculatePValues: S.optional(S.Boolean),
           optimizationStrategy: S.optional(S.String),
@@ -8195,13 +8204,13 @@ function __c67(j: number): any {
           activationFn: S.optional(S.String),
           contributionMetric: S.optional(S.String),
           dropout: S.optional(S.Number),
-          sampledShapleyNumPaths: S.optional(S.String),
+          sampledShapleyNumPaths: S.optional(S.BigInt.pipe(T.BigIntString())),
           dimensionIdColumns: S.optional(__S(1376, __c43, 0)),
           dataFrequency: S.optional(S.String),
           l1RegActivation: S.optional(S.Number),
           lossType: S.optional(S.String),
           modelGardenModelName: S.optional(S.String),
-          maxReplicaCount: S.optional(S.String),
+          maxReplicaCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           dataSplitEvalFraction: S.optional(S.Number),
           autoClassWeights: S.optional(S.Boolean),
           walsAlpha: S.optional(S.Number),
@@ -8211,51 +8220,51 @@ function __c67(j: number): any {
           timeSeriesIdColumn: S.optional(S.String),
           budgetHours: S.optional(S.Number),
           isTestColumn: S.optional(S.String),
-          labelClassWeights: S.optional(__S(2144, __c67, 0)),
+          labelClassWeights: S.optional(__S(2145, __c67, 1)),
           pcaExplainedVarianceRatio: S.optional(S.Number),
-          hiddenUnits: S.optional(__S(1376, __c43, 0)),
+          hiddenUnits: S.optional(__S(2113, __c66, 1)),
           learnRateStrategy: S.optional(S.String),
-          batchSize: S.optional(S.String),
+          batchSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           reservationAffinityType: S.optional(S.String),
           earlyStop: S.optional(S.Boolean),
           cleanSpikesAndDips: S.optional(S.Boolean),
-          trendSmoothingWindowSize: S.optional(S.String),
+          trendSmoothingWindowSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           hparamTuningObjectives: S.optional(__S(1952, __c61, 0)),
           xgboostVersion: S.optional(S.String),
           colsampleBytree: S.optional(S.Number),
           optimizer: S.optional(S.String),
           machineType: S.optional(S.String),
           pcaSolver: S.optional(S.String),
-          integratedGradientsNumSteps: S.optional(S.String),
-          minReplicaCount: S.optional(S.String),
+          integratedGradientsNumSteps: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minReplicaCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           learnRate: S.optional(S.Number),
           huggingFaceModelId: S.optional(S.String),
-          autoArimaMaxOrder: S.optional(S.String),
+          autoArimaMaxOrder: S.optional(S.BigInt.pipe(T.BigIntString())),
           kmeansInitializationMethod: S.optional(S.String),
-          numParallelTree: S.optional(S.String),
+          numParallelTree: S.optional(S.BigInt.pipe(T.BigIntString())),
           vertexAiModelVersionAliases: S.optional(__S(1376, __c43, 0)),
-          maxParallelTrials: S.optional(S.String),
+          maxParallelTrials: S.optional(S.BigInt.pipe(T.BigIntString())),
           dartNormalizeType: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrainingOptions" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          evaluationMetrics: S.optional(__S(2143, __c66, 31)),
+          evaluationMetrics: S.optional(__S(2144, __c67, 0)),
           errorMessage: S.optional(S.String),
-          hparams: S.optional(__S(2145, __c67, 1)),
-          endTimeMs: S.optional(S.String),
-          trialId: S.optional(S.String),
+          hparams: S.optional(__S(2146, __c67, 2)),
+          endTimeMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          trialId: S.optional(S.BigInt.pipe(T.BigIntString())),
           evalLoss: S.optional(S.Number),
           trainingLoss: S.optional(S.Number),
-          startTimeMs: S.optional(S.String),
-          hparamTuningEvaluationMetrics: S.optional(__S(2143, __c66, 31)),
+          startTimeMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          hparamTuningEvaluationMetrics: S.optional(__S(2144, __c67, 0)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "HparamTuningTrial" });
-    case 3:
-      return S.Array(__S(2146, __c67, 2));
     case 4:
+      return S.Array(__S(2147, __c67, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           autoRegressiveCoefficients: S.optional(__S(2080, __c65, 0)),
@@ -8263,66 +8272,66 @@ function __c67(j: number): any {
           interceptCoefficient: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ArimaCoefficients" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           hasDrift: S.optional(S.Boolean),
           timeSeriesId: S.optional(S.String),
-          nonSeasonalOrder: S.optional(__S(2120, __c66, 8)),
+          nonSeasonalOrder: S.optional(__S(2121, __c66, 9)),
           seasonalPeriods: S.optional(__S(1952, __c61, 0)),
           hasStepChanges: S.optional(S.Boolean),
           timeSeriesIds: S.optional(__S(1376, __c43, 0)),
-          arimaCoefficients: S.optional(__S(2148, __c67, 4)),
+          arimaCoefficients: S.optional(__S(2149, __c67, 5)),
           hasHolidayEffect: S.optional(S.Boolean),
           hasSpikesAndDips: S.optional(S.Boolean),
-          arimaFittingMetrics: S.optional(__S(2122, __c66, 10)),
+          arimaFittingMetrics: S.optional(__S(2123, __c66, 11)),
         }),
       ).annotate({ identifier: "ArimaModelInfo" });
-    case 6:
-      return S.Array(__S(2149, __c67, 5));
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          arimaModelInfo: S.optional(__S(2150, __c67, 6)),
-          seasonalPeriods: S.optional(__S(1952, __c61, 0)),
-        }),
-      ).annotate({ identifier: "ArimaResult" });
+      return S.Array(__S(2150, __c67, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          clusterSize: S.optional(S.String),
-          centroidId: S.optional(S.String),
+          arimaModelInfo: S.optional(__S(2151, __c67, 7)),
+          seasonalPeriods: S.optional(__S(1952, __c61, 0)),
+        }),
+      ).annotate({ identifier: "ArimaResult" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          clusterSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          centroidId: S.optional(S.BigInt.pipe(T.BigIntString())),
           clusterRadius: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClusterInfo" });
-    case 9:
-      return S.Array(__S(2152, __c67, 8));
     case 10:
+      return S.Array(__S(2153, __c67, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           explainedVarianceRatio: S.optional(S.Number),
           cumulativeExplainedVarianceRatio: S.optional(S.Number),
-          principalComponentId: S.optional(S.String),
+          principalComponentId: S.optional(S.BigInt.pipe(T.BigIntString())),
           explainedVariance: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PrincipalComponentInfo" });
-    case 11:
-      return S.Array(__S(2154, __c67, 10));
     case 12:
+      return S.Array(__S(2155, __c67, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          durationMs: S.optional(S.String),
-          arimaResult: S.optional(__S(2151, __c67, 7)),
+          durationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          arimaResult: S.optional(__S(2152, __c67, 8)),
           learnRate: S.optional(S.Number),
           evalLoss: S.optional(S.Number),
-          clusterInfos: S.optional(__S(2153, __c67, 9)),
+          clusterInfos: S.optional(__S(2154, __c67, 10)),
           trainingLoss: S.optional(S.Number),
-          principalComponentInfos: S.optional(__S(2155, __c67, 11)),
+          principalComponentInfos: S.optional(__S(2156, __c67, 12)),
           index: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IterationResult" });
-    case 13:
-      return S.Array(__S(2156, __c67, 12));
+    case 14:
+      return S.Array(__S(2157, __c67, 13));
   }
 }
 function __c68(j: number): any {
@@ -8402,15 +8411,15 @@ function __c69(j: number): any {
           defaultValueExpression: S.optional(S.String),
           rangeElementType: S.optional(__S(2211, __c69, 3)),
           generatedColumn: S.optional(__S(2213, __c69, 5)),
-          precision: S.optional(S.String),
+          precision: S.optional(S.BigInt.pipe(T.BigIntString())),
           dataPolicyList: S.optional(__S(2216, __c69, 8)),
           dataPolicies: S.optional(__S(2215, __c69, 7)),
-          scale: S.optional(S.String),
-          timestampPrecision: S.optional(S.String),
+          scale: S.optional(S.BigInt.pipe(T.BigIntString())),
+          timestampPrecision: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           collation: S.optional(S.String),
           mode: S.optional(S.String),
-          maxLength: S.optional(S.String),
+          maxLength: S.optional(S.BigInt.pipe(T.BigIntString())),
           roundingMode: S.optional(S.String),
           name: S.optional(S.String),
           foreignTypeDefinition: S.optional(S.String),
@@ -8467,16 +8476,16 @@ function __c73(j: number): any {
         S.Struct({
           field: S.optional(S.String),
           type: S.optional(S.String),
-          expirationMs: S.optional(S.String),
+          expirationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           requirePartitionFilter: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TimePartitioning" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.String),
-          interval: S.optional(S.String),
-          start: S.optional(S.String),
+          end: S.optional(S.BigInt.pipe(T.BigIntString())),
+          interval: S.optional(S.BigInt.pipe(T.BigIntString())),
+          start: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RangePartitioningRange" });
     case 2:
@@ -8528,7 +8537,7 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           range: S.optional(S.String),
-          skipLeadingRows: S.optional(S.String),
+          skipLeadingRows: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleSheetsOptions" });
     case 6:
@@ -8541,7 +8550,7 @@ function __c74(j: number): any {
           sourceColumnMatch: S.optional(S.String),
           allowQuotedNewlines: S.optional(S.Boolean),
           allowJaggedRows: S.optional(S.Boolean),
-          skipLeadingRows: S.optional(S.String),
+          skipLeadingRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           fieldDelimiter: S.optional(S.String),
           preserveAsciiControlCharacters: S.optional(S.Boolean),
         }),
@@ -8660,7 +8669,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          trialId: S.optional(S.String),
+          trialId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ModelExtractOptions" });
     case 1:
@@ -8768,8 +8777,8 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           keyResultStatement: S.optional(S.String),
-          statementTimeoutMs: S.optional(S.String),
-          statementByteBudget: S.optional(S.String),
+          statementTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          statementByteBudget: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ScriptOptions" });
     case 9:
@@ -8788,7 +8797,7 @@ function __c76(j: number): any {
           systemVariables: S.optional(__S(2438, __c76, 6)),
           createSession: S.optional(S.Boolean),
           tableDefinitions: S.optional(__S(2439, __c76, 7)),
-          maximumBytesBilled: S.optional(S.String),
+          maximumBytesBilled: S.optional(S.BigInt.pipe(T.BigIntString())),
           createDisposition: S.optional(S.String),
           destinationTable: S.optional(__S(1888, __c59, 0)),
           allowLargeResults: S.optional(S.Boolean),
@@ -8811,7 +8820,7 @@ function __c76(j: number): any {
         S.Struct({
           jobType: S.optional(S.String),
           extract: S.optional(__S(2433, __c76, 1)),
-          jobTimeoutMs: S.optional(S.String),
+          jobTimeoutMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(1856, __c58, 0)),
           load: S.optional(__S(2435, __c76, 3)),
           maxSlots: S.optional(S.Number),
@@ -8838,13 +8847,13 @@ function __c76(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          estimatedRunnableUnits: S.optional(S.String),
-          elapsedMs: S.optional(S.String),
-          completedUnits: S.optional(S.String),
-          totalSlotMs: S.optional(S.String),
-          activeUnits: S.optional(S.String),
+          estimatedRunnableUnits: S.optional(S.BigInt.pipe(T.BigIntString())),
+          elapsedMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          completedUnits: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalSlotMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          activeUnits: S.optional(S.BigInt.pipe(T.BigIntString())),
           shuffleRamUsageRatio: S.optional(S.Number),
-          pendingUnits: S.optional(S.String),
+          pendingUnits: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "QueryTimelineSample" });
     case 14:
@@ -8852,16 +8861,16 @@ function __c76(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          inputBytes: S.optional(S.String),
+          inputBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           timeline: S.optional(__S(2446, __c76, 14)),
-          destinationUriFileCounts: S.optional(__S(1376, __c43, 0)),
+          destinationUriFileCounts: S.optional(__S(2113, __c66, 1)),
         }),
       ).annotate({ identifier: "JobStatistics4" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          slotMs: S.optional(S.String),
+          slotMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "JobStatisticsReservationUsageItem" });
     case 17:
@@ -8870,25 +8879,25 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timeline: S.optional(__S(2446, __c76, 14)),
-          inputFileBytes: S.optional(S.String),
-          outputRows: S.optional(S.String),
-          badRecords: S.optional(S.String),
-          inputFiles: S.optional(S.String),
-          outputBytes: S.optional(S.String),
+          inputFileBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          outputRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          badRecords: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inputFiles: S.optional(S.BigInt.pipe(T.BigIntString())),
+          outputBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "JobStatistics3" });
     case 19:
       return S.suspend(() =>
         S.Struct({
           remoteDestinationRegion: S.optional(S.String),
-          copiedRows: S.optional(S.String),
-          copiedLogicalBytes: S.optional(S.String),
+          copiedRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          copiedLogicalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "JobStatistics5" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          slotMs: S.optional(S.String),
+          slotMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobStatistics2ReservationUsageItem" });
@@ -8931,10 +8940,10 @@ function __c76(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          leftRows: S.optional(S.String),
-          rightRows: S.optional(S.String),
+          leftRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rightRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           stepIndex: S.optional(S.Number),
-          outputRows: S.optional(S.String),
+          outputRows: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HighCardinalityJoin" });
     case 29:
@@ -8942,10 +8951,10 @@ function __c76(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          stageId: S.optional(S.String),
-          outputBytesMedian: S.optional(S.String),
-          outputBytesMax: S.optional(S.String),
-          outputBytesP95: S.optional(S.String),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          outputBytesMedian: S.optional(S.BigInt.pipe(T.BigIntString())),
+          outputBytesMax: S.optional(S.BigInt.pipe(T.BigIntString())),
+          outputBytesP95: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SkewSource" });
     case 31:
@@ -8968,7 +8977,7 @@ function __c77(j: number): any {
           slotContention: S.optional(S.Boolean),
           partitionSkew: S.optional(__S(2464, __c77, 0)),
           insufficientShuffleQuota: S.optional(S.Boolean),
-          stageId: S.optional(S.String),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StagePerformanceStandaloneInsight" });
     case 2:
@@ -8983,7 +8992,7 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inputDataChange: S.optional(__S(2467, __c77, 3)),
-          stageId: S.optional(S.String),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StagePerformanceChangeInsight" });
     case 5:
@@ -8993,15 +9002,15 @@ function __c77(j: number): any {
         S.Struct({
           tableChangeInsights: S.optional(__S(2459, __c76, 27)),
           stagePerformanceStandaloneInsights: S.optional(__S(2466, __c77, 2)),
-          avgPreviousExecutionMs: S.optional(S.String),
+          avgPreviousExecutionMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           stagePerformanceChangeInsights: S.optional(__S(2469, __c77, 5)),
         }),
       ).annotate({ identifier: "PerformanceInsights" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          cacheBytesRead: S.optional(S.String),
-          objectStorageBytesRead: S.optional(S.String),
+          cacheBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectStorageBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
           cloudProvider: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObjectStorageStats" });
@@ -9010,9 +9019,9 @@ function __c77(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          postCmetaPruningParallelInputCount: S.optional(S.String),
-          preCmetaPruningParallelInputCount: S.optional(S.String),
-          postCmetaPruningPartitionCount: S.optional(S.String),
+          postCmetaPruningParallelInputCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          preCmetaPruningParallelInputCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          postCmetaPruningPartitionCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PruningStats" });
     case 10:
@@ -9037,21 +9046,21 @@ function __c77(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          numCostOptimizedRows: S.optional(S.String),
+          numCostOptimizedRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenAiFunctionCostOptimizationStats" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          numFailedRows: S.optional(S.String),
+          numFailedRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           errors: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "GenAiFunctionErrorStats" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          numCacheHitRows: S.optional(S.String),
+          numCacheHitRows: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GenAiFunctionCacheStats" });
     case 16:
@@ -9059,7 +9068,7 @@ function __c77(j: number): any {
         S.Struct({
           costOptimizationStats: S.optional(__S(2477, __c77, 13)),
           errorStats: S.optional(__S(2478, __c77, 14)),
-          numProcessedRows: S.optional(S.String),
+          numProcessedRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           cacheStats: S.optional(__S(2479, __c77, 15)),
           functionName: S.optional(S.String),
           prompt: S.optional(S.String),
@@ -9077,7 +9086,7 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           modality: S.optional(S.String),
-          tokenCount: S.optional(S.String),
+          tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ModalityTokenCount" });
     case 20:
@@ -9085,7 +9094,7 @@ function __c77(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          thoughtsTokenCount: S.optional(S.String),
+          thoughtsTokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           candidatesTokensDetails: S.optional(__S(2484, __c77, 20)),
           trafficType: S.optional(S.String),
           cacheTokensDetails: S.optional(__S(2484, __c77, 20)),
@@ -9122,35 +9131,35 @@ function __c77(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          computeMsAvg: S.optional(S.String),
-          endMs: S.optional(S.String),
-          waitMsAvg: S.optional(S.String),
+          computeMsAvg: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          waitMsAvg: S.optional(S.BigInt.pipe(T.BigIntString())),
           computeRatioMax: S.optional(S.Number),
           waitRatioMax: S.optional(S.Number),
-          writeMsAvg: S.optional(S.String),
-          startMs: S.optional(S.String),
+          writeMsAvg: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           writeRatioMax: S.optional(S.Number),
-          parallelInputs: S.optional(S.String),
-          recordsWritten: S.optional(S.String),
-          completedParallelInputs: S.optional(S.String),
-          slotMs: S.optional(S.String),
-          waitMsMax: S.optional(S.String),
+          parallelInputs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recordsWritten: S.optional(S.BigInt.pipe(T.BigIntString())),
+          completedParallelInputs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          slotMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          waitMsMax: S.optional(S.BigInt.pipe(T.BigIntString())),
           readRatioAvg: S.optional(S.Number),
-          shuffleOutputBytesSpilled: S.optional(S.String),
-          computeMsMax: S.optional(S.String),
+          shuffleOutputBytesSpilled: S.optional(S.BigInt.pipe(T.BigIntString())),
+          computeMsMax: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           computeMode: S.optional(S.String),
           writeRatioAvg: S.optional(S.Number),
-          readMsAvg: S.optional(S.String),
-          writeMsMax: S.optional(S.String),
-          recordsRead: S.optional(S.String),
-          inputStages: S.optional(__S(1376, __c43, 0)),
-          readMsMax: S.optional(S.String),
+          readMsAvg: S.optional(S.BigInt.pipe(T.BigIntString())),
+          writeMsMax: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recordsRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inputStages: S.optional(__S(2113, __c66, 1)),
+          readMsMax: S.optional(S.BigInt.pipe(T.BigIntString())),
           computeRatioAvg: S.optional(S.Number),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           waitRatioAvg: S.optional(S.Number),
           steps: S.optional(__S(2490, __c77, 26)),
-          shuffleOutputBytes: S.optional(S.String),
+          shuffleOutputBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           readRatioMax: S.optional(S.Number),
         }),
@@ -9161,7 +9170,7 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currentIteration: S.optional(S.Number),
-          expectedTotalIterations: S.optional(S.String),
+          expectedTotalIterations: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BigQueryModelTraining" });
     case 30:
@@ -9210,7 +9219,7 @@ function __c78(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          estimatedBytesSaved: S.optional(S.String),
+          estimatedBytesSaved: S.optional(S.BigInt.pipe(T.BigIntString())),
           chosen: S.optional(S.Boolean),
           rejectedReason: S.optional(S.String),
           tableReference: S.optional(__S(1888, __c59, 0)),
@@ -9229,12 +9238,12 @@ function __c78(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          outputRows: S.optional(S.String),
-          outputBytes: S.optional(S.String),
-          bytesTransferred: S.optional(S.String),
-          inputFileBytes: S.optional(S.String),
-          badRecords: S.optional(S.String),
-          inputFiles: S.optional(S.String),
+          outputRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          outputBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesTransferred: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inputFileBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          badRecords: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inputFiles: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LoadQueryStatistics" });
     case 10:
@@ -9256,7 +9265,7 @@ function __c78(j: number): any {
           disabledReasonDetails: S.optional(S.String),
           firstIncrementalRowTime: S.optional(S.String),
           lastIncrementalRowTime: S.optional(S.String),
-          incrementalRowCount: S.optional(S.String),
+          incrementalRowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IncrementalResultStats" });
     case 13:
@@ -9264,10 +9273,10 @@ function __c78(j: number): any {
         S.Struct({
           billingMethod: S.optional(S.String),
           externalService: S.optional(S.String),
-          slotMs: S.optional(S.String),
-          bytesBilled: S.optional(S.String),
-          bytesProcessed: S.optional(S.String),
-          reservedSlotCount: S.optional(S.String),
+          slotMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesBilled: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          reservedSlotCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ExternalServiceCost" });
     case 14:
@@ -9293,8 +9302,8 @@ function __c78(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          rowCount: S.optional(S.String),
-          fileCount: S.optional(S.String),
+          rowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fileCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ExportDataStatistics" });
     case 18:
@@ -9307,9 +9316,9 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           indexId: S.optional(S.String),
-          postIndexPruningParallelInputCount: S.optional(S.String),
+          postIndexPruningParallelInputCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           baseTable: S.optional(__S(1888, __c59, 0)),
-          preIndexPruningParallelInputCount: S.optional(S.String),
+          preIndexPruningParallelInputCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IndexPruningStats" });
     case 20:
@@ -9325,31 +9334,31 @@ function __c78(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          hparamTrials: S.optional(__S(2147, __c67, 3)),
-          maxIterations: S.optional(S.String),
+          hparamTrials: S.optional(__S(2148, __c67, 4)),
+          maxIterations: S.optional(S.BigInt.pipe(T.BigIntString())),
           modelType: S.optional(S.String),
           trainingType: S.optional(S.String),
-          iterationResults: S.optional(__S(2157, __c67, 13)),
+          iterationResults: S.optional(__S(2158, __c67, 14)),
         }),
       ).annotate({ identifier: "MlStatistics" });
     case 23:
       return S.suspend(() =>
         S.Struct({
           reservationUsage: S.optional(__S(2453, __c76, 21)),
-          numDmlAffectedRows: S.optional(S.String),
+          numDmlAffectedRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           biEngineStatistics: S.optional(__S(2456, __c76, 24)),
           ddlTargetRowAccessPolicy: S.optional(__S(2304, __c72, 0)),
           performanceInsights: S.optional(__S(2470, __c77, 6)),
           objectStorageStats: S.optional(__S(2472, __c77, 8)),
-          ddlAffectedRowAccessPolicyCount: S.optional(S.String),
+          ddlAffectedRowAccessPolicyCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           metadataCacheStatistics: S.optional(__S(2476, __c77, 12)),
           dclTargetTable: S.optional(__S(1888, __c59, 0)),
           ddlOperationPerformed: S.optional(S.String),
           modelTrainingCurrentIteration: S.optional(S.Number),
           genAiStats: S.optional(__S(2487, __c77, 23)),
-          estimatedBytesProcessed: S.optional(S.String),
+          estimatedBytesProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
           timeline: S.optional(__S(2446, __c76, 14)),
-          totalBytesBilled: S.optional(S.String),
+          totalBytesBilled: S.optional(S.BigInt.pipe(T.BigIntString())),
           vectorSearchIndexingStats: S.optional(__S(2488, __c77, 24)),
           queryPlan: S.optional(__S(2492, __c77, 28)),
           statementType: S.optional(S.String),
@@ -9358,31 +9367,31 @@ function __c78(j: number): any {
           modelTraining: S.optional(__S(2493, __c77, 29)),
           vectorSearchStatistics: S.optional(__S(2500, __c78, 4)),
           undeclaredQueryParameters: S.optional(__S(2540, __c79, 12)),
-          totalSlotMs: S.optional(S.String),
+          totalSlotMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           referencedLogicalViews: S.optional(__S(2370, __c74, 2)),
           schema: S.optional(__S(2219, __c69, 11)),
-          transferredBytes: S.optional(S.String),
+          transferredBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           materializedViewStatistics: S.optional(__S(2503, __c78, 7)),
           dclTargetDataset: S.optional(__S(2016, __c63, 0)),
           referencedRoutines: S.optional(__S(2504, __c78, 8)),
-          totalServicesSkuSlotMs: S.optional(S.String),
+          totalServicesSkuSlotMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           ddlTargetRoutine: S.optional(__S(1984, __c62, 0)),
           loadQueryStatistics: S.optional(__S(2505, __c78, 9)),
           searchIndexingStats: S.optional(__S(2488, __c77, 24)),
           referencedPropertyGraphs: S.optional(__S(2507, __c78, 11)),
           incrementalResultStats: S.optional(__S(2508, __c78, 12)),
           externalServiceCosts: S.optional(__S(2510, __c78, 14)),
-          totalBytesProcessed: S.optional(S.String),
+          totalBytesProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
           sparkStatistics: S.optional(__S(2512, __c78, 16)),
           dclTargetView: S.optional(__S(1888, __c59, 0)),
           cacheHit: S.optional(S.Boolean),
           ddlTargetDataset: S.optional(__S(2016, __c63, 0)),
           ddlDestinationTable: S.optional(__S(1888, __c59, 0)),
           exportDataStatistics: S.optional(__S(2513, __c78, 17)),
-          totalPartitionsProcessed: S.optional(S.String),
+          totalPartitionsProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
           ddlTargetTable: S.optional(__S(1888, __c59, 0)),
           referencedTables: S.optional(__S(2370, __c74, 2)),
-          modelTrainingExpectedTotalIteration: S.optional(S.String),
+          modelTrainingExpectedTotalIteration: S.optional(S.BigInt.pipe(T.BigIntString())),
           queryInfo: S.optional(__S(2514, __c78, 18)),
           totalBytesProcessedAccuracy: S.optional(S.String),
           searchStatistics: S.optional(__S(2517, __c78, 21)),
@@ -9424,16 +9433,16 @@ function __c78(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          creationTime: S.optional(S.String),
+          endTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          creationTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           rowLevelSecurityStatistics: S.optional(__S(2444, __c76, 12)),
           sessionInfo: S.optional(__S(2541, __c79, 13)),
           extract: S.optional(__S(2447, __c76, 15)),
           reservationUsage: S.optional(__S(2449, __c76, 17)),
           reservationGroupPath: S.optional(__S(1376, __c43, 0)),
-          finalExecutionDurationMs: S.optional(S.String),
+          finalExecutionDurationMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           load: S.optional(__S(2450, __c76, 18)),
-          startTime: S.optional(S.String),
+          startTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           edition: S.optional(S.String),
           copy: S.optional(__S(2451, __c76, 19)),
           query: S.optional(__S(2519, __c78, 23)),
@@ -9444,9 +9453,9 @@ function __c78(j: number): any {
           quotaDeferments: S.optional(__S(1376, __c43, 0)),
           dataMaskingStatistics: S.optional(__S(2524, __c78, 28)),
           parentJobId: S.optional(S.String),
-          totalSlotMs: S.optional(S.String),
-          totalBytesProcessed: S.optional(S.String),
-          numChildJobs: S.optional(S.String),
+          totalSlotMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalBytesProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numChildJobs: S.optional(S.BigInt.pipe(T.BigIntString())),
           completionRatio: S.optional(S.Number),
           globalQueryRemoteRegions: S.optional(__S(1376, __c43, 0)),
         }),
@@ -9511,7 +9520,7 @@ function __c79(j: number): any {
           structTypes: S.optional(__S(2537, __c79, 9)),
           type: S.optional(S.String),
           arrayType: S.optional(__S(2538, __c79, 10)),
-          timestampPrecision: S.optional(S.String),
+          timestampPrecision: S.optional(S.BigInt.pipe(T.BigIntString())),
           rangeElementType: S.optional(__S(2538, __c79, 10)),
         }),
       ).annotate({ identifier: "QueryParameterType" });
@@ -9535,9 +9544,9 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fineGrainedDmlUnusedReason: S.optional(S.String),
-          updatedRowCount: S.optional(S.String),
-          insertedRowCount: S.optional(S.String),
-          deletedRowCount: S.optional(S.String),
+          updatedRowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          insertedRowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          deletedRowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           dmlMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "DmlStatistics" });

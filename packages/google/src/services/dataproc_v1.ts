@@ -137,7 +137,7 @@ export interface TaskResourceRequest {
 export type TaskResourceRequestMap = { [key: string]: TaskResourceRequest | undefined };
 /** Resources used per executor used by the application. */
 export interface ExecutorResourceRequest {
-  amount?: string | undefined;
+  amount?: bigint | undefined;
   vendor?: string | undefined;
   resourceName?: string | undefined;
   discoveryScript?: string | undefined;
@@ -184,11 +184,11 @@ export interface AccessJobProjectsLocationsBatchesSparkApplicationsRequest {
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
   /** Required. Job ID to fetch data for. */
-  jobId?: string | undefined;
+  jobId?: bigint | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 export type IntegerList = Array<number>;
 export type IntegerMap = { [key: string]: number | undefined };
 export type JobDataStatusEnum =
@@ -202,14 +202,14 @@ export interface JobData {
   numActiveStages?: number | undefined;
   numActiveTasks?: number | undefined;
   numTasks?: number | undefined;
-  stageIds?: StringList | undefined;
+  stageIds?: LongList | undefined;
   skippedStages?: IntegerList | undefined;
   killTasksSummary?: IntegerMap | undefined;
   completionTime?: string | undefined;
   submissionTime?: string | undefined;
   numFailedTasks?: number | undefined;
   status?: JobDataStatusEnum | (string & {}) | undefined;
-  sqlExecutionId?: string | undefined;
+  sqlExecutionId?: bigint | undefined;
   numSkippedTasks?: number | undefined;
   numKilledTasks?: number | undefined;
   name?: string | undefined;
@@ -219,7 +219,7 @@ export interface JobData {
   description?: string | undefined;
   numCompletedStages?: number | undefined;
   numCompletedIndices?: number | undefined;
-  jobId?: string | undefined;
+  jobId?: bigint | undefined;
   numFailedStages?: number | undefined;
 }
 /** Details of a particular job associated with Spark Application */
@@ -233,7 +233,7 @@ export interface AccessJobProjectsLocationsSessionsSparkApplicationsRequest {
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
   /** Required. Job ID to fetch data for. */
-  jobId?: string | undefined;
+  jobId?: bigint | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
@@ -288,7 +288,7 @@ export interface AccessNativeSqlQueryProjectsLocationsBatchesSparkApplicationsRe
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
   /** Required. Execution ID */
-  executionId?: string | undefined;
+  executionId?: bigint | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
@@ -309,7 +309,7 @@ export interface NativeSqlExecutionUiData {
   /** Optional. Fallback node to reason. */
   fallbackNodeToReason?: FallbackReasonList | undefined;
   /** Required. Execution ID of the Native SQL Execution. */
-  executionId?: string | undefined;
+  executionId?: bigint | undefined;
   /** Optional. Description of the fallback. */
   fallbackDescription?: string | undefined;
   /** Optional. Number of nodes fallen back to Spark. */
@@ -324,7 +324,7 @@ export interface AccessNativeSqlQueryProjectsLocationsSessionsSparkApplicationsR
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Execution ID */
-  executionId?: string | undefined;
+  executionId?: bigint | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
@@ -345,7 +345,7 @@ export interface AccessProjectsLocationsBatchesSparkApplicationsRequest {
 }
 /** Specific attempt of an application. */
 export interface ApplicationAttemptInfo {
-  durationMillis?: string | undefined;
+  durationMillis?: bigint | undefined;
   /** Output only. The event log path for the application attempt. */
   eventLogPath?: string | undefined;
   appSparkVersion?: string | undefined;
@@ -403,20 +403,20 @@ export interface AccessSqlPlanProjectsLocationsBatchesSparkApplicationsRequest {
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
   /** Required. Execution ID */
-  executionId?: string | undefined;
+  executionId?: bigint | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
 /** Represents a directed edge in the spark plan tree from child to parent. */
 export interface SparkPlanGraphEdge {
-  toId?: string | undefined;
-  fromId?: string | undefined;
+  toId?: bigint | undefined;
+  fromId?: bigint | undefined;
 }
 export type SparkPlanGraphEdgeList = Array<SparkPlanGraphEdge>;
 /** Metrics related to SQL execution. */
 export interface SqlPlanMetric {
   name?: string | undefined;
-  accumulatorId?: string | undefined;
+  accumulatorId?: bigint | undefined;
   metricType?: string | undefined;
 }
 export type SqlPlanMetricList = Array<SqlPlanMetric>;
@@ -424,7 +424,7 @@ export type SqlPlanMetricList = Array<SqlPlanMetric>;
 export interface SparkPlanGraphCluster {
   nodes?: SparkPlanGraphNodeWrapperList | undefined;
   desc?: string | undefined;
-  sparkPlanGraphClusterId?: string | undefined;
+  sparkPlanGraphClusterId?: bigint | undefined;
   /** Optional. Additional metadata for the spark plan graph cluster. */
   metadata?: StringMap | undefined;
   metrics?: SqlPlanMetricList | undefined;
@@ -433,7 +433,7 @@ export interface SparkPlanGraphCluster {
 /** Represents a node in the spark plan tree. */
 export interface SparkPlanGraphNode {
   desc?: string | undefined;
-  sparkPlanGraphNodeId?: string | undefined;
+  sparkPlanGraphNodeId?: bigint | undefined;
   name?: string | undefined;
   metrics?: SqlPlanMetricList | undefined;
   /** Optional. Additional metadata for the spark plan graph cluster. */
@@ -449,7 +449,7 @@ export type SparkPlanGraphNodeWrapperList = Array<SparkPlanGraphNodeWrapper>;
 export interface SparkPlanGraph {
   edges?: SparkPlanGraphEdgeList | undefined;
   nodes?: SparkPlanGraphNodeWrapperList | undefined;
-  executionId?: string | undefined;
+  executionId?: bigint | undefined;
 }
 /** SparkPlanGraph for a Spark Application execution limited to maximum 10000 clusters. */
 export interface AccessSparkApplicationSqlSparkPlanGraphResponse {
@@ -460,7 +460,7 @@ export interface AccessSqlPlanProjectsLocationsSessionsSparkApplicationsRequest 
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Execution ID */
-  executionId?: string | undefined;
+  executionId?: bigint | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
   /** Required. Parent (Session) resource reference. */
@@ -483,7 +483,7 @@ export interface AccessSqlQueryProjectsLocationsBatchesSparkApplicationsRequest 
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
   /** Required. Execution ID */
-  executionId?: string | undefined;
+  executionId?: bigint | undefined;
 }
 export type SqlExecutionUiDataJobsValueEnum =
   | "JOB_EXECUTION_STATUS_UNSPECIFIED"
@@ -496,13 +496,13 @@ export type SqlExecutionUiDataJobsValueEnumMap = {
 };
 /** SQL Execution Data */
 export interface SqlExecutionUiData {
-  stages?: StringList | undefined;
-  executionId?: string | undefined;
+  stages?: LongList | undefined;
+  executionId?: bigint | undefined;
   submissionTime?: string | undefined;
   metricValuesIsNull?: boolean | undefined;
   metricValues?: StringMap | undefined;
   description?: string | undefined;
-  rootExecutionId?: string | undefined;
+  rootExecutionId?: bigint | undefined;
   metrics?: SqlPlanMetricList | undefined;
   completionTime?: string | undefined;
   errorMessage?: string | undefined;
@@ -528,7 +528,7 @@ export interface AccessSqlQueryProjectsLocationsSessionsSparkApplicationsRequest
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
   /** Required. Execution ID */
-  executionId?: string | undefined;
+  executionId?: bigint | undefined;
 }
 /** Details of a query for a Spark Application */
 export interface AccessSessionSparkApplicationSqlQueryResponse {
@@ -539,7 +539,7 @@ export interface AccessStageAttemptProjectsLocationsBatchesSparkApplicationsRequ
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
   summaryMetricsMask?: string | undefined;
   /** Required. Stage Attempt ID */
@@ -549,6 +549,7 @@ export interface AccessStageAttemptProjectsLocationsBatchesSparkApplicationsRequ
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
 }
+export type LongMap = { [key: string]: bigint | undefined };
 export type StageDataStatusEnum =
   | "STAGE_STATUS_UNSPECIFIED"
   | "STAGE_STATUS_ACTIVE"
@@ -557,90 +558,90 @@ export type StageDataStatusEnum =
   | "STAGE_STATUS_PENDING"
   | "STAGE_STATUS_SKIPPED";
 export interface ExecutorMetrics {
-  metrics?: StringMap | undefined;
+  metrics?: LongMap | undefined;
 }
 export interface AccumulableInfo {
   update?: string | undefined;
-  accumullableInfoId?: string | undefined;
+  accumullableInfoId?: bigint | undefined;
   name?: string | undefined;
   value?: string | undefined;
 }
 export type AccumulableInfoList = Array<AccumulableInfo>;
 /** Shuffle data written by task. */
 export interface ShuffleWriteMetrics {
-  writeTimeNanos?: string | undefined;
-  bytesWritten?: string | undefined;
-  recordsWritten?: string | undefined;
+  writeTimeNanos?: bigint | undefined;
+  bytesWritten?: bigint | undefined;
+  recordsWritten?: bigint | undefined;
 }
 export interface ShufflePushReadMetrics {
-  remoteMergedChunksFetched?: string | undefined;
-  mergedFetchFallbackCount?: string | undefined;
-  localMergedBlocksFetched?: string | undefined;
-  remoteMergedReqsDuration?: string | undefined;
-  localMergedChunksFetched?: string | undefined;
-  localMergedBytesRead?: string | undefined;
-  remoteMergedBytesRead?: string | undefined;
-  corruptMergedBlockChunks?: string | undefined;
-  remoteMergedBlocksFetched?: string | undefined;
+  remoteMergedChunksFetched?: bigint | undefined;
+  mergedFetchFallbackCount?: bigint | undefined;
+  localMergedBlocksFetched?: bigint | undefined;
+  remoteMergedReqsDuration?: bigint | undefined;
+  localMergedChunksFetched?: bigint | undefined;
+  localMergedBytesRead?: bigint | undefined;
+  remoteMergedBytesRead?: bigint | undefined;
+  corruptMergedBlockChunks?: bigint | undefined;
+  remoteMergedBlocksFetched?: bigint | undefined;
 }
 /** Shuffle data read by the task. */
 export interface ShuffleReadMetrics {
-  remoteBytesReadToDisk?: string | undefined;
-  recordsRead?: string | undefined;
-  remoteBlocksFetched?: string | undefined;
-  fetchWaitTimeMillis?: string | undefined;
-  remoteBytesRead?: string | undefined;
-  localBlocksFetched?: string | undefined;
-  localBytesRead?: string | undefined;
+  remoteBytesReadToDisk?: bigint | undefined;
+  recordsRead?: bigint | undefined;
+  remoteBlocksFetched?: bigint | undefined;
+  fetchWaitTimeMillis?: bigint | undefined;
+  remoteBytesRead?: bigint | undefined;
+  localBlocksFetched?: bigint | undefined;
+  localBytesRead?: bigint | undefined;
   shufflePushReadMetrics?: ShufflePushReadMetrics | undefined;
-  remoteReqsDuration?: string | undefined;
+  remoteReqsDuration?: bigint | undefined;
 }
 /** Metrics about the data written by the task. */
 export interface OutputMetrics {
-  recordsWritten?: string | undefined;
-  bytesWritten?: string | undefined;
+  recordsWritten?: bigint | undefined;
+  bytesWritten?: bigint | undefined;
 }
 /** Metrics about the input data read by the task. */
 export interface InputMetrics {
-  bytesRead?: string | undefined;
-  recordsRead?: string | undefined;
+  bytesRead?: bigint | undefined;
+  recordsRead?: bigint | undefined;
 }
 /** Executor Task Metrics */
 export interface TaskMetrics {
-  jvmGcTimeMillis?: string | undefined;
-  executorDeserializeTimeMillis?: string | undefined;
-  resultSize?: string | undefined;
+  jvmGcTimeMillis?: bigint | undefined;
+  executorDeserializeTimeMillis?: bigint | undefined;
+  resultSize?: bigint | undefined;
   shuffleWriteMetrics?: ShuffleWriteMetrics | undefined;
-  peakExecutionMemoryBytes?: string | undefined;
-  executorDeserializeCpuTimeNanos?: string | undefined;
-  executorRunTimeMillis?: string | undefined;
+  peakExecutionMemoryBytes?: bigint | undefined;
+  executorDeserializeCpuTimeNanos?: bigint | undefined;
+  executorRunTimeMillis?: bigint | undefined;
   shuffleReadMetrics?: ShuffleReadMetrics | undefined;
-  diskBytesSpilled?: string | undefined;
-  executorCpuTimeNanos?: string | undefined;
+  diskBytesSpilled?: bigint | undefined;
+  executorCpuTimeNanos?: bigint | undefined;
   outputMetrics?: OutputMetrics | undefined;
   inputMetrics?: InputMetrics | undefined;
-  resultSerializationTimeMillis?: string | undefined;
-  memoryBytesSpilled?: string | undefined;
+  resultSerializationTimeMillis?: bigint | undefined;
+  memoryBytesSpilled?: bigint | undefined;
 }
 /** Data corresponding to tasks created by spark. */
 export interface TaskData {
-  schedulerDelayMillis?: string | undefined;
+  schedulerDelayMillis?: bigint | undefined;
   launchTime?: string | undefined;
   attempt?: number | undefined;
   executorId?: string | undefined;
   hasMetrics?: boolean | undefined;
   index?: number | undefined;
   host?: string | undefined;
-  taskId?: string | undefined;
-  gettingResultTimeMillis?: string | undefined;
+  taskId?: bigint | undefined;
+  gettingResultTimeMillis?: bigint | undefined;
   stageAttemptId?: number | undefined;
   executorLogs?: StringMap | undefined;
   partitionId?: number | undefined;
   speculative?: boolean | undefined;
-  durationMillis?: string | undefined;
+  durationMillis?: bigint | undefined;
   taskLocality?: string | undefined;
   resultFetchStart?: string | undefined;
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   accumulatorUpdates?: AccumulableInfoList | undefined;
   taskMetrics?: TaskMetrics | undefined;
   errorMessage?: string | undefined;
@@ -674,81 +675,81 @@ export interface ExecutorMetricsDistributions {
 /** Executor resources consumed by a stage. */
 export interface ExecutorStageSummary {
   executorId?: string | undefined;
-  shuffleWrite?: string | undefined;
-  taskTimeMillis?: string | undefined;
-  inputBytes?: string | undefined;
+  shuffleWrite?: bigint | undefined;
+  taskTimeMillis?: bigint | undefined;
+  inputBytes?: bigint | undefined;
   peakMemoryMetrics?: ExecutorMetrics | undefined;
   failedTasks?: number | undefined;
-  shuffleWriteRecords?: string | undefined;
-  diskBytesSpilled?: string | undefined;
-  shuffleReadRecords?: string | undefined;
-  outputRecords?: string | undefined;
-  memoryBytesSpilled?: string | undefined;
+  shuffleWriteRecords?: bigint | undefined;
+  diskBytesSpilled?: bigint | undefined;
+  shuffleReadRecords?: bigint | undefined;
+  outputRecords?: bigint | undefined;
+  memoryBytesSpilled?: bigint | undefined;
   killedTasks?: number | undefined;
   succeededTasks?: number | undefined;
-  shuffleRead?: string | undefined;
-  stageId?: string | undefined;
-  outputBytes?: string | undefined;
+  shuffleRead?: bigint | undefined;
+  stageId?: bigint | undefined;
+  outputBytes?: bigint | undefined;
   stageAttemptId?: number | undefined;
   isExcludedForStage?: boolean | undefined;
-  inputRecords?: string | undefined;
+  inputRecords?: bigint | undefined;
 }
 export type ExecutorStageSummaryMap = { [key: string]: ExecutorStageSummary | undefined };
 /** Metrics about the input read by the stage. */
 export type StageInputMetrics = InputMetrics;
 /** Shuffle data written for the stage. */
 export interface StageShuffleWriteMetrics {
-  recordsWritten?: string | undefined;
-  bytesWritten?: string | undefined;
-  writeTimeNanos?: string | undefined;
+  recordsWritten?: bigint | undefined;
+  bytesWritten?: bigint | undefined;
+  writeTimeNanos?: bigint | undefined;
 }
 /** Metrics about the output written by the stage. */
 export type StageOutputMetrics = OutputMetrics;
 export interface StageShufflePushReadMetrics {
-  remoteMergedBytesRead?: string | undefined;
-  corruptMergedBlockChunks?: string | undefined;
-  remoteMergedBlocksFetched?: string | undefined;
-  localMergedBytesRead?: string | undefined;
-  localMergedChunksFetched?: string | undefined;
-  mergedFetchFallbackCount?: string | undefined;
-  localMergedBlocksFetched?: string | undefined;
-  remoteMergedReqsDuration?: string | undefined;
-  remoteMergedChunksFetched?: string | undefined;
+  remoteMergedBytesRead?: bigint | undefined;
+  corruptMergedBlockChunks?: bigint | undefined;
+  remoteMergedBlocksFetched?: bigint | undefined;
+  localMergedBytesRead?: bigint | undefined;
+  localMergedChunksFetched?: bigint | undefined;
+  mergedFetchFallbackCount?: bigint | undefined;
+  localMergedBlocksFetched?: bigint | undefined;
+  remoteMergedReqsDuration?: bigint | undefined;
+  remoteMergedChunksFetched?: bigint | undefined;
 }
 /** Shuffle data read for the stage. */
 export interface StageShuffleReadMetrics {
-  remoteBytesRead?: string | undefined;
-  localBytesRead?: string | undefined;
-  fetchWaitTimeMillis?: string | undefined;
-  remoteBytesReadToDisk?: string | undefined;
-  remoteBlocksFetched?: string | undefined;
-  localBlocksFetched?: string | undefined;
-  recordsRead?: string | undefined;
+  remoteBytesRead?: bigint | undefined;
+  localBytesRead?: bigint | undefined;
+  fetchWaitTimeMillis?: bigint | undefined;
+  remoteBytesReadToDisk?: bigint | undefined;
+  remoteBlocksFetched?: bigint | undefined;
+  localBlocksFetched?: bigint | undefined;
+  recordsRead?: bigint | undefined;
   stageShufflePushReadMetrics?: StageShufflePushReadMetrics | undefined;
-  remoteReqsDuration?: string | undefined;
-  bytesRead?: string | undefined;
+  remoteReqsDuration?: bigint | undefined;
+  bytesRead?: bigint | undefined;
 }
 /** Stage Level Aggregated Metrics */
 export interface StageMetrics {
   stageInputMetrics?: InputMetrics | undefined;
-  peakExecutionMemoryBytes?: string | undefined;
-  diskBytesSpilled?: string | undefined;
-  resultSize?: string | undefined;
-  executorCpuTimeNanos?: string | undefined;
-  executorDeserializeTimeMillis?: string | undefined;
+  peakExecutionMemoryBytes?: bigint | undefined;
+  diskBytesSpilled?: bigint | undefined;
+  resultSize?: bigint | undefined;
+  executorCpuTimeNanos?: bigint | undefined;
+  executorDeserializeTimeMillis?: bigint | undefined;
   stageShuffleWriteMetrics?: StageShuffleWriteMetrics | undefined;
-  jvmGcTimeMillis?: string | undefined;
-  executorDeserializeCpuTimeNanos?: string | undefined;
-  executorRunTimeMillis?: string | undefined;
+  jvmGcTimeMillis?: bigint | undefined;
+  executorDeserializeCpuTimeNanos?: bigint | undefined;
+  executorRunTimeMillis?: bigint | undefined;
   stageOutputMetrics?: OutputMetrics | undefined;
-  resultSerializationTimeMillis?: string | undefined;
+  resultSerializationTimeMillis?: bigint | undefined;
   stageShuffleReadMetrics?: StageShuffleReadMetrics | undefined;
-  memoryBytesSpilled?: string | undefined;
+  memoryBytesSpilled?: bigint | undefined;
 }
 /** Details of the speculation task when speculative execution is enabled. */
 export interface SpeculationStageSummary {
   numKilledTasks?: number | undefined;
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   numCompletedTasks?: number | undefined;
   numActiveTasks?: number | undefined;
   numFailedTasks?: number | undefined;
@@ -757,13 +758,13 @@ export interface SpeculationStageSummary {
 }
 /** Quantile metrics data related to Tasks. Units can be seconds, bytes, milliseconds, etc depending on the message type. */
 export interface Quantiles {
-  sum?: string | undefined;
-  percentile75?: string | undefined;
-  minimum?: string | undefined;
-  count?: string | undefined;
-  percentile25?: string | undefined;
-  maximum?: string | undefined;
-  percentile50?: string | undefined;
+  sum?: bigint | undefined;
+  percentile75?: bigint | undefined;
+  minimum?: bigint | undefined;
+  count?: bigint | undefined;
+  percentile25?: bigint | undefined;
+  maximum?: bigint | undefined;
+  percentile50?: bigint | undefined;
 }
 export interface InputQuantileMetrics {
   bytesRead?: Quantiles | undefined;
@@ -824,12 +825,12 @@ export interface TaskQuantileMetrics {
 export interface StageData {
   stageAttemptId?: number | undefined;
   submissionTime?: string | undefined;
-  rddIds?: StringList | undefined;
+  rddIds?: LongList | undefined;
   numKilledTasks?: number | undefined;
   numCompleteTasks?: number | undefined;
   name?: string | undefined;
   resourceProfileId?: number | undefined;
-  locality?: StringMap | undefined;
+  locality?: LongMap | undefined;
   status?: StageDataStatusEnum | (string & {}) | undefined;
   peakExecutorMetrics?: ExecutorMetrics | undefined;
   tasks?: TaskDataMap | undefined;
@@ -840,7 +841,7 @@ export interface StageData {
   numFailedTasks?: number | undefined;
   executorSummary?: ExecutorStageSummaryMap | undefined;
   details?: string | undefined;
-  jobIds?: StringList | undefined;
+  jobIds?: LongList | undefined;
   description?: string | undefined;
   firstTaskLaunchedTime?: string | undefined;
   stageMetrics?: StageMetrics | undefined;
@@ -848,10 +849,10 @@ export interface StageData {
   killedTasksSummary?: IntegerMap | undefined;
   speculationSummary?: SpeculationStageSummary | undefined;
   numActiveTasks?: number | undefined;
-  parentStageIds?: StringList | undefined;
+  parentStageIds?: LongList | undefined;
   schedulingPool?: string | undefined;
   numCompletedIndices?: number | undefined;
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Summary metrics fields. These are included in response only if present in summary_metrics_mask field in request */
   taskQuantileMetrics?: TaskQuantileMetrics | undefined;
   failureReason?: string | undefined;
@@ -866,7 +867,7 @@ export interface AccessStageAttemptProjectsLocationsSessionsSparkApplicationsReq
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
   /** Required. Stage Attempt ID */
@@ -887,7 +888,7 @@ export interface AccessStageRddGraphProjectsLocationsBatchesSparkApplicationsReq
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
   /** Required. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
@@ -929,7 +930,7 @@ export interface RddOperationGraph {
   outgoingEdges?: RddOperationEdgeList | undefined;
   incomingEdges?: RddOperationEdgeList | undefined;
   rootCluster?: RddOperationCluster | undefined;
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
 }
 /** RDD operation graph for a Spark Application Stage limited to maximum 10000 clusters. */
 export interface AccessSparkApplicationStageRddOperationGraphResponse {
@@ -940,7 +941,7 @@ export interface AccessStageRddGraphProjectsLocationsSessionsSparkApplicationsRe
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
   /** Required. Parent (Session) resource reference. */
@@ -1010,6 +1011,7 @@ export interface CancelProjectsRegionsJobsRequest {
   /** Request body */
   body?: CancelJobRequest | undefined;
 }
+export type StringList = Array<string>;
 export type LoggingConfigDriverLogLevelsValueEnum =
   | "LEVEL_UNSPECIFIED"
   | "ALL"
@@ -1095,13 +1097,13 @@ export interface YarnApplication {
   /** Required. The numerical progress of the application, from 1 to 100. */
   progress?: number | undefined;
   /** Optional. The cumulative memory usage of the application for a job, measured in mb-seconds. */
-  memoryMbSeconds?: string | undefined;
+  memoryMbSeconds?: bigint | undefined;
   /** Required. The application state. */
   state?: YarnApplicationStateEnum | (string & {}) | undefined;
   /** Optional. The HTTP URL of the ApplicationMaster, HistoryServer, or TimelineServer that provides application-specific information. The URL uses the internal hostname, and requires a proxy server for resolution and, possibly, access. */
   trackingUrl?: string | undefined;
   /** Optional. The cumulative CPU time consumed by the application for a job, measured in vcore-seconds. */
-  vcoreSeconds?: string | undefined;
+  vcoreSeconds?: bigint | undefined;
 }
 export type YarnApplicationList = Array<YarnApplication>;
 /** A Dataproc job for running Apache Pig (https://pig.apache.org/) queries on YARN. */
@@ -1342,7 +1344,7 @@ export interface ComputeTuningConfigProjectsLocationsBatchesSparkApplicationsReq
   /** Required. Spark semantic query ID. */
   semanticQueryId?: string | undefined;
   /** Required. Spark execution ID for the query. */
-  executionId?: string | undefined;
+  executionId?: bigint | undefined;
   /** Required. Parent (Batch) resource reference. */
   parent?: string | undefined;
   /** Required. The fully qualified name of the spark application to retrieve autotuning configuration for in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
@@ -1428,25 +1430,25 @@ export interface CreateProjectsLocationsAutoscalingPoliciesRequest extends Autos
 /** The usage snapshot represents the resources consumed by a workload at a specified time. */
 export interface UsageSnapshot {
   /** Optional. Milli (one-thousandth) accelerator for A100-40 accelerators. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  milliAcceleratorA10040?: string | undefined;
+  milliAcceleratorA10040?: bigint | undefined;
   /** Optional. Milli (one-thousandth) accelerator. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) Deprecated: This field is only used in runtime versions below 3.0. */
-  milliAccelerator?: string | undefined;
+  milliAccelerator?: bigint | undefined;
   /** Optional. Shuffle Storage in gigabytes (GB) charged at premium tier. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  shuffleStorageGbPremium?: string | undefined;
+  shuffleStorageGbPremium?: bigint | undefined;
   /** Optional. Shuffle Storage in gigabytes (GB). (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  shuffleStorageGb?: string | undefined;
+  shuffleStorageGb?: bigint | undefined;
   /** Optional. Milli (one-thousandth) accelerator for L4 accelerators. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  milliAcceleratorL4?: string | undefined;
+  milliAcceleratorL4?: bigint | undefined;
   /** Optional. The timestamp of the usage snapshot. */
   snapshotTime?: string | undefined;
   /** Optional. Accelerator type being used, if any Deprecated: This field is only used in runtime versions below 3.0. */
   acceleratorType?: string | undefined;
   /** Optional. Milli (one-thousandth) Dataproc Compute Units (DCUs) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliDcu?: string | undefined;
+  milliDcu?: bigint | undefined;
   /** Optional. Milli (one-thousandth) Dataproc Compute Units (DCUs) charged at premium tier (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliDcuPremium?: string | undefined;
+  milliDcuPremium?: bigint | undefined;
   /** Optional. Milli (one-thousandth) accelerator for A100-80 accelerators. (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)) */
-  milliAcceleratorA10080?: string | undefined;
+  milliAcceleratorA10080?: bigint | undefined;
 }
 export type CohortInfoCohortSourceEnum = "COHORT_SOURCE_UNSPECIFIED" | "USER_PROVIDED" | "AIRFLOW";
 /** Information about the cohort that the workload belongs to. */
@@ -1474,21 +1476,21 @@ export interface PropertiesInfo {
 /** Usage metrics represent approximate total resources consumed by a workload. */
 export interface UsageMetrics {
   /** Optional. A100-40 accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliAcceleratorSecondsA10040?: string | undefined;
+  milliAcceleratorSecondsA10040?: bigint | undefined;
   /** Optional. L4 accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliAcceleratorSecondsL4?: string | undefined;
+  milliAcceleratorSecondsL4?: bigint | undefined;
   /** Optional. Accelerator type being used, if any Deprecated: This field is only used in runtime versions below 3.0. */
   acceleratorType?: string | undefined;
   /** Optional. Shuffle storage usage in (GB x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  shuffleStorageGbSeconds?: string | undefined;
+  shuffleStorageGbSeconds?: bigint | undefined;
   /** Optional. DCU (Dataproc Compute Units) usage in (milliDCU x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliDcuSeconds?: string | undefined;
+  milliDcuSeconds?: bigint | undefined;
   /** Optional. The timestamp of the usage metrics. */
   updateTime?: string | undefined;
   /** Optional. A100-80 accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). */
-  milliAcceleratorSecondsA10080?: string | undefined;
+  milliAcceleratorSecondsA10080?: bigint | undefined;
   /** Optional. Accelerator usage in (milliAccelerator x seconds) (see Dataproc Serverless pricing (https://cloud.google.com/dataproc-serverless/pricing)). Deprecated: This field is only used in runtime versions below 3.0. */
-  milliAcceleratorSeconds?: string | undefined;
+  milliAcceleratorSeconds?: bigint | undefined;
 }
 /** Runtime information about workload execution. */
 export interface RuntimeInfo {
@@ -1976,7 +1978,7 @@ export interface GkeNodePoolAcceleratorConfig {
   /** The accelerator type resource namename (see GPUs on Compute Engine). */
   acceleratorType?: string | undefined;
   /** The number of accelerator cards exposed to an instance. */
-  acceleratorCount?: string | undefined;
+  acceleratorCount?: bigint | undefined;
   /** Size of partitions to create on the GPU. Valid values are described in the NVIDIA mig user guide (https://docs.nvidia.com/datacenter/tesla/mig-user-guide/#partitioning). */
   gpuPartitionSize?: string | undefined;
 }
@@ -2104,9 +2106,9 @@ export type AttachedDiskConfigDiskTypeEnum =
 /** Specifies the config of attached disk options for single VM instance. */
 export interface AttachedDiskConfig {
   /** Optional. Indicates how many IOPS to provision for the attached disk. This sets the number of I/O operations per second that the disk can handle. See https://cloud.google.com/compute/docs/disks/hyperdisks#hyperdisk-features */
-  provisionedIops?: string | undefined;
+  provisionedIops?: bigint | undefined;
   /** Optional. Indicates how much throughput to provision for the attached disk. This sets the number of throughput mb per second that the disk can handle. See https://cloud.google.com/compute/docs/disks/hyperdisks#hyperdisk-features */
-  provisionedThroughput?: string | undefined;
+  provisionedThroughput?: bigint | undefined;
   /** Optional. Attached disk type. Currently only supports Hyperdisks. See https://cloud.google.com/compute/docs/disks/hyperdisks. Note: Hyperdisk Balanced High Availability is not supported.Allowed values are: hyperdisk-balanced hyperdisk-extreme hyperdisk-ml hyperdisk-throughput */
   type?: string | undefined;
   /** Optional. Deprecated: Use type instead. */
@@ -2118,7 +2120,7 @@ export type AttachedDiskConfigList = Array<AttachedDiskConfig>;
 /** Specifies the config of boot disk and attached disk options for a group of VM instances. */
 export interface DiskConfig {
   /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput mb per second that the disk can handle. Values must be greater than or equal to 1. This field is supported only if boot_disk_type is hyperdisk-balanced. */
-  bootDiskProvisionedThroughput?: string | undefined;
+  bootDiskProvisionedThroughput?: bigint | undefined;
   /** Optional. Type of the boot disk (default is pd-standard). Valid values: pd-balanced (Persistent Disk Balanced Solid State Drive), pd-ssd (Persistent Disk Solid State Drive), or pd-standard (Persistent Disk Hard Disk Drive). See Disk types (https://cloud.google.com/compute/docs/disks#disk-types). */
   bootDiskType?: string | undefined;
   /** Optional. A list of attached disk configs for a group of VM instances. */
@@ -2128,7 +2130,7 @@ export interface DiskConfig {
   /** Optional. Size in GB of the boot disk (default is 500GB). */
   bootDiskSizeGb?: number | undefined;
   /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. This field is supported only if boot_disk_type is hyperdisk-balanced. */
-  bootDiskProvisionedIops?: string | undefined;
+  bootDiskProvisionedIops?: bigint | undefined;
   /** Optional. Interface type of local SSDs (default is scsi). Valid values: scsi (Small Computer System Interface), nvme (Non-Volatile Memory Express). See local SSD performance (https://cloud.google.com/compute/docs/disks/local-ssd#performance). */
   localSsdInterface?: string | undefined;
 }
@@ -2616,9 +2618,9 @@ export interface VirtualClusterConfig {
 /** Contains cluster daemon metrics, such as HDFS and YARN stats.Beta Feature: This report is available for testing purposes only. It may be changed before final release. */
 export interface ClusterMetrics {
   /** YARN metrics. */
-  yarnMetrics?: StringMap | undefined;
+  yarnMetrics?: LongMap | undefined;
   /** The HDFS metrics. */
-  hdfsMetrics?: StringMap | undefined;
+  hdfsMetrics?: LongMap | undefined;
 }
 /** Describes the identifying information, config, and status of a cluster */
 export interface Cluster {
@@ -3374,10 +3376,10 @@ export interface ResourceInformation {
 }
 export type ResourceInformationMap = { [key: string]: ResourceInformation | undefined };
 export interface MemoryMetrics {
-  totalOffHeapStorageMemory?: string | undefined;
-  usedOnHeapStorageMemory?: string | undefined;
-  totalOnHeapStorageMemory?: string | undefined;
-  usedOffHeapStorageMemory?: string | undefined;
+  totalOffHeapStorageMemory?: bigint | undefined;
+  usedOnHeapStorageMemory?: bigint | undefined;
+  totalOnHeapStorageMemory?: bigint | undefined;
+  usedOffHeapStorageMemory?: bigint | undefined;
 }
 /** Details about executors used by the application. */
 export interface ExecutorSummary {
@@ -3386,29 +3388,29 @@ export interface ExecutorSummary {
   maxTasks?: number | undefined;
   executorId?: string | undefined;
   hostPort?: string | undefined;
-  totalShuffleRead?: string | undefined;
-  memoryUsed?: string | undefined;
-  totalInputBytes?: string | undefined;
+  totalShuffleRead?: bigint | undefined;
+  memoryUsed?: bigint | undefined;
+  totalInputBytes?: bigint | undefined;
   totalTasks?: number | undefined;
   removeTime?: string | undefined;
   isActive?: boolean | undefined;
-  maxMemory?: string | undefined;
+  maxMemory?: bigint | undefined;
   completedTasks?: number | undefined;
   rddBlocks?: number | undefined;
   isExcluded?: boolean | undefined;
-  totalGcTimeMillis?: string | undefined;
+  totalGcTimeMillis?: bigint | undefined;
   activeTasks?: number | undefined;
-  excludedInStages?: StringList | undefined;
+  excludedInStages?: LongList | undefined;
   peakMemoryMetrics?: ExecutorMetrics | undefined;
   addTime?: string | undefined;
   failedTasks?: number | undefined;
-  diskUsed?: string | undefined;
+  diskUsed?: bigint | undefined;
   totalCores?: number | undefined;
-  totalShuffleWrite?: string | undefined;
+  totalShuffleWrite?: bigint | undefined;
   executorLogs?: StringMap | undefined;
   memoryMetrics?: MemoryMetrics | undefined;
   attributes?: StringMap | undefined;
-  totalDurationMillis?: string | undefined;
+  totalDurationMillis?: bigint | undefined;
   removeReason?: string | undefined;
 }
 export type ExecutorSummaryList = Array<ExecutorSummary>;
@@ -3459,7 +3461,7 @@ export interface SearchExecutorStageSummaryProjectsLocationsBatchesSparkApplicat
   /** Optional. Maximum number of executors to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Required. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
 }
@@ -3477,7 +3479,7 @@ export interface SearchExecutorStageSummaryProjectsLocationsSessionsSparkApplica
   /** Optional. Maximum number of executors to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Required. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Required. Stage Attempt ID */
   stageAttemptId?: number | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
@@ -3537,7 +3539,7 @@ export interface SearchJobsProjectsLocationsSessionsSparkApplicationsRequest {
   /** Optional. Maximum number of jobs to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Optional. List of Job IDs to filter by if provided. */
-  jobIds?: StringList | undefined;
+  jobIds?: LongList | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
   /** Required. Parent (Session) resource reference. */
@@ -3725,7 +3727,7 @@ export interface SearchStageAttemptsProjectsLocationsBatchesSparkApplicationsReq
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Stage ID for which attempts are to be fetched */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Optional. A page token received from a previous SearchSparkApplicationStageAttempts call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of stage attempts (paging based on stage_attempt_id) to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
@@ -3753,7 +3755,7 @@ export interface SearchStageAttemptsProjectsLocationsSessionsSparkApplicationsRe
   /** Optional. Maximum number of stage attempts (paging based on stage_attempt_id) to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Required. Stage ID for which attempts are to be fetched */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
   /** Required. Parent (Session) resource reference. */
@@ -3790,7 +3792,7 @@ export interface SearchStageAttemptTasksProjectsLocationsBatchesSparkApplication
   /** Optional. Maximum number of tasks to return in each response. The service may return fewer than this. The default page size is 10; the maximum page size is 100. */
   pageSize?: number | undefined;
   /** Optional. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Optional. A page token received from a previous ListSparkApplicationStageAttemptTasks call. Provide this token to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. Stage Attempt ID */
@@ -3817,7 +3819,7 @@ export interface SearchStageAttemptTasksProjectsLocationsSessionsSparkApplicatio
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Optional. Stage Attempt ID */
   stageAttemptId?: number | undefined;
   /** Optional. Sort the tasks by runtime. */
@@ -3891,7 +3893,7 @@ export interface SearchStagesProjectsLocationsSessionsSparkApplicationsRequest {
   /** Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field */
   summaryMetricsMask?: string | undefined;
   /** Optional. List of Stage IDs to filter by if provided. */
-  stageIds?: StringList | undefined;
+  stageIds?: LongList | undefined;
   /** Optional. List only stages in the given state. */
   stageStatus?:
     | SearchStagesProjectsLocationsSessionsSparkApplicationsStageStatusEnum
@@ -4025,23 +4027,23 @@ export interface SummarizeExecutorsProjectsLocationsBatchesSparkApplicationsRequ
 }
 /** Consolidated summary about executors used by the application. */
 export interface ConsolidatedExecutorSummary {
-  memoryUsed?: string | undefined;
-  maxMemory?: string | undefined;
-  totalGcTimeMillis?: string | undefined;
+  memoryUsed?: bigint | undefined;
+  maxMemory?: bigint | undefined;
+  totalGcTimeMillis?: bigint | undefined;
   count?: number | undefined;
   rddBlocks?: number | undefined;
   activeTasks?: number | undefined;
-  totalInputBytes?: string | undefined;
+  totalInputBytes?: bigint | undefined;
   isExcluded?: number | undefined;
   memoryMetrics?: MemoryMetrics | undefined;
-  totalShuffleRead?: string | undefined;
-  totalDurationMillis?: string | undefined;
-  totalShuffleWrite?: string | undefined;
+  totalShuffleRead?: bigint | undefined;
+  totalDurationMillis?: bigint | undefined;
+  totalShuffleWrite?: bigint | undefined;
   totalCores?: number | undefined;
   totalTasks?: number | undefined;
   failedTasks?: number | undefined;
   completedTasks?: number | undefined;
-  diskUsed?: string | undefined;
+  diskUsed?: bigint | undefined;
 }
 /** Consolidated summary of executors for a Spark Application. */
 export interface SummarizeSparkApplicationExecutorsResponse {
@@ -4109,7 +4111,7 @@ export interface SummarizeJobsProjectsLocationsSessionsSparkApplicationsRequest 
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
   /** Optional. List of Job IDs to filter by if provided. */
-  jobIds?: StringList | undefined;
+  jobIds?: LongList | undefined;
 }
 /** Summary of a Spark Application jobs. */
 export interface SummarizeSessionSparkApplicationJobsResponse {
@@ -4124,7 +4126,7 @@ export interface SummarizeStageAttemptTasksProjectsLocationsBatchesSparkApplicat
   /** Required. The fully qualified name of the batch to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID" */
   name: string;
   /** Required. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Required. Stage Attempt ID */
   stageAttemptId?: number | undefined;
 }
@@ -4138,7 +4140,7 @@ export interface StageAttemptTasksSummary {
   numTasks?: number | undefined;
   numPendingTasks?: number | undefined;
   numRunningTasks?: number | undefined;
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
 }
 /** Summary of tasks for a Spark Application stage attempt. */
 export interface SummarizeSparkApplicationStageAttemptTasksResponse {
@@ -4153,7 +4155,7 @@ export interface SummarizeStageAttemptTasksProjectsLocationsSessionsSparkApplica
   /** Required. Stage Attempt ID */
   stageAttemptId?: number | undefined;
   /** Required. Stage ID */
-  stageId?: string | undefined;
+  stageId?: bigint | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
 }
@@ -4190,7 +4192,7 @@ export interface SummarizeStagesProjectsLocationsSessionsSparkApplicationsReques
   /** Required. The fully qualified name of the session to retrieve in the format "projects/PROJECT_ID/locations/DATAPROC_REGION/sessions/SESSION_ID/sparkApplications/APPLICATION_ID" */
   name: string;
   /** Optional. List of Stage IDs to filter by if provided. */
-  stageIds?: StringList | undefined;
+  stageIds?: LongList | undefined;
   /** Required. Parent (Session) resource reference. */
   parent?: string | undefined;
 }
@@ -4300,8 +4302,8 @@ export interface UpdateProjectsRegionsWorkflowTemplatesRequest extends Omit<
 }
 /** Information about RDD partitions. */
 export interface RddPartitionInfo {
-  memoryUsed?: string | undefined;
-  diskUsed?: string | undefined;
+  memoryUsed?: bigint | undefined;
+  diskUsed?: bigint | undefined;
   storageLevel?: string | undefined;
   blockName?: string | undefined;
   executors?: StringList | undefined;
@@ -4309,23 +4311,23 @@ export interface RddPartitionInfo {
 export type RddPartitionInfoList = Array<RddPartitionInfo>;
 /** Details about RDD usage. */
 export interface RddDataDistribution {
-  memoryRemaining?: string | undefined;
-  offHeapMemoryUsed?: string | undefined;
-  offHeapMemoryRemaining?: string | undefined;
+  memoryRemaining?: bigint | undefined;
+  offHeapMemoryUsed?: bigint | undefined;
+  offHeapMemoryRemaining?: bigint | undefined;
   address?: string | undefined;
-  onHeapMemoryUsed?: string | undefined;
-  diskUsed?: string | undefined;
-  onHeapMemoryRemaining?: string | undefined;
-  memoryUsed?: string | undefined;
+  onHeapMemoryUsed?: bigint | undefined;
+  diskUsed?: bigint | undefined;
+  onHeapMemoryRemaining?: bigint | undefined;
+  memoryUsed?: bigint | undefined;
 }
 export type RddDataDistributionList = Array<RddDataDistribution>;
 /** Overall data about RDD storage. */
 export interface RddStorageInfo {
   name?: string | undefined;
   storageLevel?: string | undefined;
-  diskUsed?: string | undefined;
+  diskUsed?: bigint | undefined;
   rddStorageId?: number | undefined;
-  memoryUsed?: string | undefined;
+  memoryUsed?: bigint | undefined;
   partitions?: RddPartitionInfoList | undefined;
   numCachedPartitions?: number | undefined;
   numPartitions?: number | undefined;
@@ -4333,21 +4335,21 @@ export interface RddStorageInfo {
 }
 export interface StateOperatorProgress {
   operatorName?: string | undefined;
-  commitTimeMs?: string | undefined;
-  memoryUsedBytes?: string | undefined;
-  numRowsRemoved?: string | undefined;
-  allRemovalsTimeMs?: string | undefined;
-  numStateStoreInstances?: string | undefined;
-  numRowsDroppedByWatermark?: string | undefined;
-  customMetrics?: StringMap | undefined;
-  allUpdatesTimeMs?: string | undefined;
-  numShufflePartitions?: string | undefined;
-  numRowsTotal?: string | undefined;
-  numRowsUpdated?: string | undefined;
+  commitTimeMs?: bigint | undefined;
+  memoryUsedBytes?: bigint | undefined;
+  numRowsRemoved?: bigint | undefined;
+  allRemovalsTimeMs?: bigint | undefined;
+  numStateStoreInstances?: bigint | undefined;
+  numRowsDroppedByWatermark?: bigint | undefined;
+  customMetrics?: LongMap | undefined;
+  allUpdatesTimeMs?: bigint | undefined;
+  numShufflePartitions?: bigint | undefined;
+  numRowsTotal?: bigint | undefined;
+  numRowsUpdated?: bigint | undefined;
 }
 export type StateOperatorProgressList = Array<StateOperatorProgress>;
 export interface SinkProgress {
-  numOutputRows?: string | undefined;
+  numOutputRows?: bigint | undefined;
   description?: string | undefined;
   metrics?: StringMap | undefined;
 }
@@ -4357,19 +4359,19 @@ export interface SourceProgress {
   inputRowsPerSecond?: number | undefined;
   endOffset?: string | undefined;
   latestOffset?: string | undefined;
-  numInputRows?: string | undefined;
+  numInputRows?: bigint | undefined;
   description?: string | undefined;
   startOffset?: string | undefined;
 }
 export type SourceProgressList = Array<SourceProgress>;
 export interface StreamingQueryProgress {
-  batchDuration?: string | undefined;
+  batchDuration?: bigint | undefined;
   observedMetrics?: StringMap | undefined;
   streamingQueryProgressId?: string | undefined;
   eventTime?: StringMap | undefined;
-  durationMillis?: StringMap | undefined;
+  durationMillis?: LongMap | undefined;
   timestamp?: string | undefined;
-  batchId?: string | undefined;
+  batchId?: bigint | undefined;
   stateOperators?: StateOperatorProgressList | undefined;
   runId?: string | undefined;
   name?: string | undefined;
@@ -4380,11 +4382,11 @@ export interface StreamingQueryProgress {
 export interface StreamBlockData {
   executorId?: string | undefined;
   useMemory?: boolean | undefined;
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   storageLevel?: string | undefined;
   hostPort?: string | undefined;
   name?: string | undefined;
-  memSize?: string | undefined;
+  memSize?: bigint | undefined;
   deserialized?: boolean | undefined;
   useDisk?: boolean | undefined;
 }
@@ -4404,9 +4406,9 @@ export interface SparkConnectExecutionInfo {
   /** Optional. Tags associated with the Spark session. */
   sparkSessionTags?: StringList | undefined;
   /** Timestamp when the execution finished. */
-  finishTimestamp?: string | undefined;
+  finishTimestamp?: bigint | undefined;
   /** Timestamp when the execution was closed. */
-  closeTimestamp?: string | undefined;
+  closeTimestamp?: bigint | undefined;
   /** Detailed information about the execution. */
   detail?: string | undefined;
   /** Output only. Current state of the execution. */
@@ -4418,7 +4420,7 @@ export interface SparkConnectExecutionInfo {
   /** Required. Session ID, ties the execution to a specific Spark Connect session. */
   sessionId?: string | undefined;
   /** Timestamp when the execution started. */
-  startTimestamp?: string | undefined;
+  startTimestamp?: bigint | undefined;
   /** statement of the execution. */
   statement?: string | undefined;
   /** Optional. List of sql execution ids associated with the execution. */
@@ -4433,7 +4435,7 @@ export interface AppSummary {
 /** Pool Data */
 export interface PoolData {
   name?: string | undefined;
-  stageIds?: StringList | undefined;
+  stageIds?: LongList | undefined;
 }
 /** Process Summary */
 export interface ProcessSummary {
@@ -4452,21 +4454,21 @@ export interface SparkConnectSessionInfo {
   /** Required. Session ID of the session. */
   sessionId?: string | undefined;
   /** Timestamp when the session finished. */
-  finishTimestamp?: string | undefined;
+  finishTimestamp?: bigint | undefined;
   /** Timestamp when the session started. */
-  startTimestamp?: string | undefined;
+  startTimestamp?: bigint | undefined;
   /** Optional. Total number of executions in the session. */
-  totalExecution?: string | undefined;
+  totalExecution?: bigint | undefined;
 }
 /** Streaming */
 export interface StreamingQueryData {
   runId?: string | undefined;
-  startTimestamp?: string | undefined;
+  startTimestamp?: bigint | undefined;
   exception?: string | undefined;
   name?: string | undefined;
   isActive?: boolean | undefined;
   streamingQueryId?: string | undefined;
-  endTimestamp?: string | undefined;
+  endTimestamp?: bigint | undefined;
 }
 /** Outer message that contains the data obtained from spark listener, packaged with information that is required to process it. */
 export interface SparkWrapperObject {
@@ -4544,11 +4546,11 @@ export const accessEnvironmentInfoProjectsLocationsBatchesSparkApplications: API
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3744,
-    __c117,
+    3808,
+    __c119,
     0,
   ) as any as S.Schema<AccessEnvironmentInfoProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(3776, __c118, 0) as any as S.Schema<AccessSparkApplicationEnvironmentInfoResponse>,
+  output: __S(3840, __c120, 0) as any as S.Schema<AccessSparkApplicationEnvironmentInfoResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4569,13 +4571,13 @@ export const accessEnvironmentInfoProjectsLocationsSessionsSparkApplications: AP
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4256,
-    __c133,
+    4320,
+    __c135,
     0,
   ) as any as S.Schema<AccessEnvironmentInfoProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(
-    3776,
-    __c118,
+    3840,
+    __c120,
     0,
   ) as any as S.Schema<AccessSessionSparkApplicationEnvironmentInfoResponse>,
   errors: [NotFound, Forbidden],
@@ -4598,11 +4600,11 @@ export const accessJobProjectsLocationsBatchesSparkApplications: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4608,
-    __c144,
+    4672,
+    __c146,
     0,
   ) as any as S.Schema<AccessJobProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(4640, __c145, 0) as any as S.Schema<AccessSparkApplicationJobResponse>,
+  output: __S(4704, __c147, 0) as any as S.Schema<AccessSparkApplicationJobResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4623,11 +4625,11 @@ export const accessJobProjectsLocationsSessionsSparkApplications: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5088,
-    __c159,
+    5152,
+    __c161,
     0,
   ) as any as S.Schema<AccessJobProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(4640, __c145, 0) as any as S.Schema<AccessSessionSparkApplicationJobResponse>,
+  output: __S(4704, __c147, 0) as any as S.Schema<AccessSessionSparkApplicationJobResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4648,11 +4650,11 @@ export const accessNativeBuildInfoProjectsLocationsBatchesSparkApplications: API
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5568,
-    __c174,
+    5632,
+    __c176,
     0,
   ) as any as S.Schema<AccessNativeBuildInfoProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(5569, __c174, 1) as any as S.Schema<AccessSparkApplicationNativeBuildInfoResponse>,
+  output: __S(5633, __c176, 1) as any as S.Schema<AccessSparkApplicationNativeBuildInfoResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4673,13 +4675,13 @@ export const accessNativeBuildInfoProjectsLocationsSessionsSparkApplications: AP
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6048,
-    __c189,
+    6112,
+    __c191,
     0,
   ) as any as S.Schema<AccessNativeBuildInfoProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(
-    6049,
-    __c189,
+    6113,
+    __c191,
     1,
   ) as any as S.Schema<AccessSessionSparkApplicationNativeBuildInfoResponse>,
   errors: [NotFound, Forbidden],
@@ -4931,8 +4933,8 @@ export const accessStageAttemptProjectsLocationsSessionsSparkApplications: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2432,
-    __c76,
+    2464,
+    __c77,
     0,
   ) as any as S.Schema<AccessStageAttemptProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(2272, __c71, 0) as any as S.Schema<AccessSessionSparkApplicationStageAttemptResponse>,
@@ -4956,13 +4958,13 @@ export const accessStageRddGraphProjectsLocationsBatchesSparkApplications: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2464,
-    __c77,
+    2496,
+    __c78,
     0,
   ) as any as S.Schema<AccessStageRddGraphProjectsLocationsBatchesSparkApplicationsRequest>,
   output: __S(
-    2496,
-    __c78,
+    2528,
+    __c79,
     0,
   ) as any as S.Schema<AccessSparkApplicationStageRddOperationGraphResponse>,
   errors: [NotFound, Forbidden],
@@ -4985,13 +4987,13 @@ export const accessStageRddGraphProjectsLocationsSessionsSparkApplications: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2560,
-    __c80,
+    2592,
+    __c81,
     0,
   ) as any as S.Schema<AccessStageRddGraphProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(
-    2496,
-    __c78,
+    2528,
+    __c79,
     0,
   ) as any as S.Schema<AccessSessionSparkApplicationStageRddOperationGraphResponse>,
   errors: [NotFound, Forbidden],
@@ -5015,8 +5017,8 @@ export const analyzeProjectsLocationsBatches: API.OperationMethod<
   AnalyzeProjectsLocationsBatchesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2593, __c81, 1) as any as S.Schema<AnalyzeProjectsLocationsBatchesRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(2625, __c82, 1) as any as S.Schema<AnalyzeProjectsLocationsBatchesRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5038,8 +5040,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(2688, __c84, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5061,8 +5063,8 @@ export const cancelProjectsRegionsJobs: API.OperationMethod<
   CancelProjectsRegionsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<CancelProjectsRegionsJobsRequest>,
-  output: __S(2791, __c87, 7) as any as S.Schema<Job>,
+  input: __S(2752, __c86, 0) as any as S.Schema<CancelProjectsRegionsJobsRequest>,
+  output: __S(2855, __c89, 7) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5084,8 +5086,8 @@ export const cancelProjectsRegionsOperations: API.OperationMethod<
   CancelProjectsRegionsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<CancelProjectsRegionsOperationsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(2880, __c90, 0) as any as S.Schema<CancelProjectsRegionsOperationsRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5106,11 +5108,11 @@ export const computeTuningConfigProjectsLocationsBatchesSparkApplications: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2848,
-    __c89,
+    2912,
+    __c91,
     0,
   ) as any as S.Schema<ComputeTuningConfigProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(2849, __c89, 1) as any as S.Schema<ComputeTuningConfigResponse>,
+  output: __S(2913, __c91, 1) as any as S.Schema<ComputeTuningConfigResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5132,8 +5134,8 @@ export const createProjectsLocationsAutoscalingPolicies: API.OperationMethod<
   CreateProjectsLocationsAutoscalingPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<CreateProjectsLocationsAutoscalingPoliciesRequest>,
-  output: __S(2916, __c91, 4) as any as S.Schema<AutoscalingPolicy>,
+  input: __S(2944, __c92, 0) as any as S.Schema<CreateProjectsLocationsAutoscalingPoliciesRequest>,
+  output: __S(2980, __c93, 4) as any as S.Schema<AutoscalingPolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5156,8 +5158,8 @@ export const createProjectsLocationsBatches: API.OperationMethod<
   CreateProjectsLocationsBatchesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<CreateProjectsLocationsBatchesRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(3008, __c94, 0) as any as S.Schema<CreateProjectsLocationsBatchesRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5179,8 +5181,8 @@ export const createProjectsLocationsSessions: API.OperationMethod<
   CreateProjectsLocationsSessionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<CreateProjectsLocationsSessionsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(3200, __c100, 0) as any as S.Schema<CreateProjectsLocationsSessionsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5202,8 +5204,8 @@ export const createProjectsLocationsSessionTemplates: API.OperationMethod<
   CreateProjectsLocationsSessionTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<CreateProjectsLocationsSessionTemplatesRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<SessionTemplate>,
+  input: __S(3296, __c103, 0) as any as S.Schema<CreateProjectsLocationsSessionTemplatesRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<SessionTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5225,8 +5227,8 @@ export const createProjectsLocationsWorkflowTemplates: API.OperationMethod<
   CreateProjectsLocationsWorkflowTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<CreateProjectsLocationsWorkflowTemplatesRequest>,
-  output: __S(3435, __c107, 11) as any as S.Schema<WorkflowTemplate>,
+  input: __S(3360, __c105, 0) as any as S.Schema<CreateProjectsLocationsWorkflowTemplatesRequest>,
+  output: __S(3499, __c109, 11) as any as S.Schema<WorkflowTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5248,8 +5250,8 @@ export const createProjectsRegionsAutoscalingPolicies: API.OperationMethod<
   CreateProjectsRegionsAutoscalingPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<CreateProjectsRegionsAutoscalingPoliciesRequest>,
-  output: __S(2916, __c91, 4) as any as S.Schema<AutoscalingPolicy>,
+  input: __S(3520, __c110, 0) as any as S.Schema<CreateProjectsRegionsAutoscalingPoliciesRequest>,
+  output: __S(2980, __c93, 4) as any as S.Schema<AutoscalingPolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5272,8 +5274,8 @@ export const createProjectsRegionsClusters: API.OperationMethod<
   CreateProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<CreateProjectsRegionsClustersRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(3552, __c111, 0) as any as S.Schema<CreateProjectsRegionsClustersRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5295,8 +5297,8 @@ export const createProjectsRegionsClustersNodeGroups: API.OperationMethod<
   CreateProjectsRegionsClustersNodeGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<CreateProjectsRegionsClustersNodeGroupsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(3616, __c113, 0) as any as S.Schema<CreateProjectsRegionsClustersNodeGroupsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5318,8 +5320,8 @@ export const createProjectsRegionsWorkflowTemplates: API.OperationMethod<
   CreateProjectsRegionsWorkflowTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<CreateProjectsRegionsWorkflowTemplatesRequest>,
-  output: __S(3435, __c107, 11) as any as S.Schema<WorkflowTemplate>,
+  input: __S(3648, __c114, 0) as any as S.Schema<CreateProjectsRegionsWorkflowTemplatesRequest>,
+  output: __S(3499, __c109, 11) as any as S.Schema<WorkflowTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5341,8 +5343,8 @@ export const deleteProjectsLocationsAutoscalingPolicies: API.OperationMethod<
   DeleteProjectsLocationsAutoscalingPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<DeleteProjectsLocationsAutoscalingPoliciesRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(3680, __c115, 0) as any as S.Schema<DeleteProjectsLocationsAutoscalingPoliciesRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5365,8 +5367,8 @@ export const deleteProjectsLocationsBatches: API.OperationMethod<
   DeleteProjectsLocationsBatchesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<DeleteProjectsLocationsBatchesRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(3712, __c116, 0) as any as S.Schema<DeleteProjectsLocationsBatchesRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5388,8 +5390,8 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(3744, __c117, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5411,8 +5413,8 @@ export const deleteProjectsLocationsSessions: API.OperationMethod<
   DeleteProjectsLocationsSessionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<DeleteProjectsLocationsSessionsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(3776, __c118, 0) as any as S.Schema<DeleteProjectsLocationsSessionsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5434,8 +5436,8 @@ export const deleteProjectsLocationsSessionTemplates: API.OperationMethod<
   DeleteProjectsLocationsSessionTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<DeleteProjectsLocationsSessionTemplatesRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(3936, __c123, 0) as any as S.Schema<DeleteProjectsLocationsSessionTemplatesRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5457,8 +5459,8 @@ export const deleteProjectsLocationsWorkflowTemplates: API.OperationMethod<
   DeleteProjectsLocationsWorkflowTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<DeleteProjectsLocationsWorkflowTemplatesRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(3968, __c124, 0) as any as S.Schema<DeleteProjectsLocationsWorkflowTemplatesRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5480,8 +5482,8 @@ export const deleteProjectsRegionsAutoscalingPolicies: API.OperationMethod<
   DeleteProjectsRegionsAutoscalingPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<DeleteProjectsRegionsAutoscalingPoliciesRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(4000, __c125, 0) as any as S.Schema<DeleteProjectsRegionsAutoscalingPoliciesRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5504,8 +5506,8 @@ export const deleteProjectsRegionsClusters: API.OperationMethod<
   DeleteProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<DeleteProjectsRegionsClustersRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(4032, __c126, 0) as any as S.Schema<DeleteProjectsRegionsClustersRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5527,8 +5529,8 @@ export const deleteProjectsRegionsJobs: API.OperationMethod<
   DeleteProjectsRegionsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<DeleteProjectsRegionsJobsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(4064, __c127, 0) as any as S.Schema<DeleteProjectsRegionsJobsRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5550,8 +5552,8 @@ export const deleteProjectsRegionsOperations: API.OperationMethod<
   DeleteProjectsRegionsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<DeleteProjectsRegionsOperationsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(4096, __c128, 0) as any as S.Schema<DeleteProjectsRegionsOperationsRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5573,8 +5575,8 @@ export const deleteProjectsRegionsWorkflowTemplates: API.OperationMethod<
   DeleteProjectsRegionsWorkflowTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<DeleteProjectsRegionsWorkflowTemplatesRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<Empty>,
+  input: __S(4128, __c129, 0) as any as S.Schema<DeleteProjectsRegionsWorkflowTemplatesRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5596,8 +5598,8 @@ export const diagnoseProjectsRegionsClusters: API.OperationMethod<
   DiagnoseProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4098, __c128, 2) as any as S.Schema<DiagnoseProjectsRegionsClustersRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(4162, __c130, 2) as any as S.Schema<DiagnoseProjectsRegionsClustersRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5620,11 +5622,11 @@ export const getIamPolicyProjectsLocationsAutoscalingPolicies: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4128,
-    __c129,
+    4192,
+    __c131,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsAutoscalingPoliciesRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5647,11 +5649,11 @@ export const getIamPolicyProjectsLocationsWorkflowTemplates: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4224,
-    __c132,
+    4288,
+    __c134,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsWorkflowTemplatesRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5674,11 +5676,11 @@ export const getIamPolicyProjectsRegionsAutoscalingPolicies: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4288,
-    __c134,
+    4352,
+    __c136,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsRegionsAutoscalingPoliciesRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5700,8 +5702,8 @@ export const getIamPolicyProjectsRegionsClusters: API.OperationMethod<
   GetIamPolicyProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<GetIamPolicyProjectsRegionsClustersRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  input: __S(4384, __c137, 0) as any as S.Schema<GetIamPolicyProjectsRegionsClustersRequest>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5723,8 +5725,8 @@ export const getIamPolicyProjectsRegionsJobs: API.OperationMethod<
   GetIamPolicyProjectsRegionsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetIamPolicyProjectsRegionsJobsRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  input: __S(4416, __c138, 0) as any as S.Schema<GetIamPolicyProjectsRegionsJobsRequest>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5746,8 +5748,8 @@ export const getIamPolicyProjectsRegionsOperations: API.OperationMethod<
   GetIamPolicyProjectsRegionsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetIamPolicyProjectsRegionsOperationsRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  input: __S(4448, __c139, 0) as any as S.Schema<GetIamPolicyProjectsRegionsOperationsRequest>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5770,11 +5772,11 @@ export const getIamPolicyProjectsRegionsWorkflowTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4416,
-    __c138,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsRegionsWorkflowTemplatesRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5791,8 +5793,8 @@ export const getProjectsLocationsAutoscalingPolicies: API.OperationMethod<
   GetProjectsLocationsAutoscalingPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<GetProjectsLocationsAutoscalingPoliciesRequest>,
-  output: __S(2916, __c91, 4) as any as S.Schema<AutoscalingPolicy>,
+  input: __S(4512, __c141, 0) as any as S.Schema<GetProjectsLocationsAutoscalingPoliciesRequest>,
+  output: __S(2980, __c93, 4) as any as S.Schema<AutoscalingPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5809,8 +5811,8 @@ export const getProjectsLocationsBatches: API.OperationMethod<
   GetProjectsLocationsBatchesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<GetProjectsLocationsBatchesRequest>,
-  output: __S(3111, __c97, 7) as any as S.Schema<Batch>,
+  input: __S(4544, __c142, 0) as any as S.Schema<GetProjectsLocationsBatchesRequest>,
+  output: __S(3175, __c99, 7) as any as S.Schema<Batch>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5827,8 +5829,8 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(4576, __c143, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5845,8 +5847,8 @@ export const getProjectsLocationsSessions: API.OperationMethod<
   GetProjectsLocationsSessionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<GetProjectsLocationsSessionsRequest>,
-  output: __S(3202, __c100, 2) as any as S.Schema<Session>,
+  input: __S(4608, __c144, 0) as any as S.Schema<GetProjectsLocationsSessionsRequest>,
+  output: __S(3266, __c102, 2) as any as S.Schema<Session>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5863,8 +5865,8 @@ export const getProjectsLocationsSessionTemplates: API.OperationMethod<
   GetProjectsLocationsSessionTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<GetProjectsLocationsSessionTemplatesRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<SessionTemplate>,
+  input: __S(4640, __c145, 0) as any as S.Schema<GetProjectsLocationsSessionTemplatesRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<SessionTemplate>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5881,8 +5883,8 @@ export const getProjectsLocationsWorkflowTemplates: API.OperationMethod<
   GetProjectsLocationsWorkflowTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<GetProjectsLocationsWorkflowTemplatesRequest>,
-  output: __S(3435, __c107, 11) as any as S.Schema<WorkflowTemplate>,
+  input: __S(4832, __c151, 0) as any as S.Schema<GetProjectsLocationsWorkflowTemplatesRequest>,
+  output: __S(3499, __c109, 11) as any as S.Schema<WorkflowTemplate>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5899,8 +5901,8 @@ export const getProjectsRegionsAutoscalingPolicies: API.OperationMethod<
   GetProjectsRegionsAutoscalingPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<GetProjectsRegionsAutoscalingPoliciesRequest>,
-  output: __S(2916, __c91, 4) as any as S.Schema<AutoscalingPolicy>,
+  input: __S(4864, __c152, 0) as any as S.Schema<GetProjectsRegionsAutoscalingPoliciesRequest>,
+  output: __S(2980, __c93, 4) as any as S.Schema<AutoscalingPolicy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5917,8 +5919,8 @@ export const getProjectsRegionsClusters: API.OperationMethod<
   GetProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<GetProjectsRegionsClustersRequest>,
-  output: __S(3527, __c110, 7) as any as S.Schema<Cluster>,
+  input: __S(4896, __c153, 0) as any as S.Schema<GetProjectsRegionsClustersRequest>,
+  output: __S(3591, __c112, 7) as any as S.Schema<Cluster>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5935,8 +5937,8 @@ export const getProjectsRegionsClustersNodeGroups: API.OperationMethod<
   GetProjectsRegionsClustersNodeGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<GetProjectsRegionsClustersNodeGroupsRequest>,
-  output: __S(3344, __c104, 16) as any as S.Schema<NodeGroup>,
+  input: __S(4928, __c154, 0) as any as S.Schema<GetProjectsRegionsClustersNodeGroupsRequest>,
+  output: __S(3408, __c106, 16) as any as S.Schema<NodeGroup>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5953,8 +5955,8 @@ export const getProjectsRegionsJobs: API.OperationMethod<
   GetProjectsRegionsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<GetProjectsRegionsJobsRequest>,
-  output: __S(2791, __c87, 7) as any as S.Schema<Job>,
+  input: __S(4960, __c155, 0) as any as S.Schema<GetProjectsRegionsJobsRequest>,
+  output: __S(2855, __c89, 7) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5971,8 +5973,8 @@ export const getProjectsRegionsOperations: API.OperationMethod<
   GetProjectsRegionsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<GetProjectsRegionsOperationsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(4992, __c156, 0) as any as S.Schema<GetProjectsRegionsOperationsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5989,8 +5991,8 @@ export const getProjectsRegionsWorkflowTemplates: API.OperationMethod<
   GetProjectsRegionsWorkflowTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<GetProjectsRegionsWorkflowTemplatesRequest>,
-  output: __S(3435, __c107, 11) as any as S.Schema<WorkflowTemplate>,
+  input: __S(5024, __c157, 0) as any as S.Schema<GetProjectsRegionsWorkflowTemplatesRequest>,
+  output: __S(3499, __c109, 11) as any as S.Schema<WorkflowTemplate>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6012,8 +6014,8 @@ export const injectCredentialsProjectsRegionsClusters: API.OperationMethod<
   InjectCredentialsProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4993, __c156, 1) as any as S.Schema<InjectCredentialsProjectsRegionsClustersRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(5057, __c158, 1) as any as S.Schema<InjectCredentialsProjectsRegionsClustersRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6036,11 +6038,11 @@ export const instantiateInlineProjectsLocationsWorkflowTemplates: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5024,
-    __c157,
+    5088,
+    __c159,
     0,
   ) as any as S.Schema<InstantiateInlineProjectsLocationsWorkflowTemplatesRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6063,11 +6065,11 @@ export const instantiateInlineProjectsRegionsWorkflowTemplates: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5056,
-    __c158,
+    5120,
+    __c160,
     0,
   ) as any as S.Schema<InstantiateInlineProjectsRegionsWorkflowTemplatesRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6090,11 +6092,11 @@ export const instantiateProjectsLocationsWorkflowTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5120,
-    __c160,
+    5184,
+    __c162,
     0,
   ) as any as S.Schema<InstantiateProjectsLocationsWorkflowTemplatesRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6117,11 +6119,11 @@ export const instantiateProjectsRegionsWorkflowTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5184,
-    __c162,
+    5248,
+    __c164,
     0,
   ) as any as S.Schema<InstantiateProjectsRegionsWorkflowTemplatesRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6139,8 +6141,8 @@ export const listProjectsLocationsAutoscalingPolicies: API.PaginatedOperationMet
   GcpOpContext,
   ListAutoscalingPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<ListProjectsLocationsAutoscalingPoliciesRequest>,
-  output: __S(5249, __c164, 1) as any as S.Schema<ListAutoscalingPoliciesResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<ListProjectsLocationsAutoscalingPoliciesRequest>,
+  output: __S(5313, __c166, 1) as any as S.Schema<ListAutoscalingPoliciesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6159,8 +6161,8 @@ export const listProjectsLocationsBatches: API.PaginatedOperationMethod<
   GcpOpContext,
   ListBatchesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<ListProjectsLocationsBatchesRequest>,
-  output: __S(5282, __c165, 2) as any as S.Schema<ListBatchesResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<ListProjectsLocationsBatchesRequest>,
+  output: __S(5346, __c167, 2) as any as S.Schema<ListBatchesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6179,8 +6181,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(5345, __c167, 1) as any as S.Schema<ListOperationsResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6199,8 +6201,8 @@ export const listProjectsLocationsSessions: API.PaginatedOperationMethod<
   GcpOpContext,
   ListSessionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<ListProjectsLocationsSessionsRequest>,
-  output: __S(5378, __c168, 2) as any as S.Schema<ListSessionsResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<ListProjectsLocationsSessionsRequest>,
+  output: __S(5442, __c170, 2) as any as S.Schema<ListSessionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6219,8 +6221,8 @@ export const listProjectsLocationsSessionTemplates: API.PaginatedOperationMethod
   GcpOpContext,
   ListSessionTemplatesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<ListProjectsLocationsSessionTemplatesRequest>,
-  output: __S(5410, __c169, 2) as any as S.Schema<ListSessionTemplatesResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<ListProjectsLocationsSessionTemplatesRequest>,
+  output: __S(5474, __c171, 2) as any as S.Schema<ListSessionTemplatesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6239,8 +6241,8 @@ export const listProjectsLocationsWorkflowTemplates: API.PaginatedOperationMetho
   GcpOpContext,
   ListWorkflowTemplatesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<ListProjectsLocationsWorkflowTemplatesRequest>,
-  output: __S(5473, __c171, 1) as any as S.Schema<ListWorkflowTemplatesResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<ListProjectsLocationsWorkflowTemplatesRequest>,
+  output: __S(5537, __c173, 1) as any as S.Schema<ListWorkflowTemplatesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6259,8 +6261,8 @@ export const listProjectsRegionsAutoscalingPolicies: API.PaginatedOperationMetho
   GcpOpContext,
   ListAutoscalingPoliciesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<ListProjectsRegionsAutoscalingPoliciesRequest>,
-  output: __S(5249, __c164, 1) as any as S.Schema<ListAutoscalingPoliciesResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<ListProjectsRegionsAutoscalingPoliciesRequest>,
+  output: __S(5313, __c166, 1) as any as S.Schema<ListAutoscalingPoliciesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6279,8 +6281,8 @@ export const listProjectsRegionsClusters: API.PaginatedOperationMethod<
   GcpOpContext,
   ListClustersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<ListProjectsRegionsClustersRequest>,
-  output: __S(5538, __c173, 2) as any as S.Schema<ListClustersResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<ListProjectsRegionsClustersRequest>,
+  output: __S(5602, __c175, 2) as any as S.Schema<ListClustersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6299,8 +6301,8 @@ export const listProjectsRegionsJobs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListJobsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<ListProjectsRegionsJobsRequest>,
-  output: __S(5634, __c176, 2) as any as S.Schema<ListJobsResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<ListProjectsRegionsJobsRequest>,
+  output: __S(5698, __c178, 2) as any as S.Schema<ListJobsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6319,8 +6321,8 @@ export const listProjectsRegionsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<ListProjectsRegionsOperationsRequest>,
-  output: __S(5345, __c167, 1) as any as S.Schema<ListOperationsResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<ListProjectsRegionsOperationsRequest>,
+  output: __S(5409, __c169, 1) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6339,8 +6341,8 @@ export const listProjectsRegionsWorkflowTemplates: API.PaginatedOperationMethod<
   GcpOpContext,
   ListWorkflowTemplatesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<ListProjectsRegionsWorkflowTemplatesRequest>,
-  output: __S(5473, __c171, 1) as any as S.Schema<ListWorkflowTemplatesResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<ListProjectsRegionsWorkflowTemplatesRequest>,
+  output: __S(5537, __c173, 1) as any as S.Schema<ListWorkflowTemplatesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6363,8 +6365,8 @@ export const patchProjectsLocationsSessionTemplates: API.OperationMethod<
   PatchProjectsLocationsSessionTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<PatchProjectsLocationsSessionTemplatesRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<SessionTemplate>,
+  input: __S(5792, __c181, 0) as any as S.Schema<PatchProjectsLocationsSessionTemplatesRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<SessionTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6386,8 +6388,8 @@ export const patchProjectsRegionsClusters: API.OperationMethod<
   PatchProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<PatchProjectsRegionsClustersRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(5824, __c182, 0) as any as S.Schema<PatchProjectsRegionsClustersRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6409,8 +6411,8 @@ export const patchProjectsRegionsJobs: API.OperationMethod<
   PatchProjectsRegionsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<PatchProjectsRegionsJobsRequest>,
-  output: __S(2791, __c87, 7) as any as S.Schema<Job>,
+  input: __S(5856, __c183, 0) as any as S.Schema<PatchProjectsRegionsJobsRequest>,
+  output: __S(2855, __c89, 7) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6432,8 +6434,8 @@ export const repairProjectsRegionsClusters: API.OperationMethod<
   RepairProjectsRegionsClustersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5828, __c182, 4) as any as S.Schema<RepairProjectsRegionsClustersRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(5892, __c184, 4) as any as S.Schema<RepairProjectsRegionsClustersRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6455,8 +6457,8 @@ export const repairProjectsRegionsClustersNodeGroups: API.OperationMethod<
   RepairProjectsRegionsClustersNodeGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5857, __c183, 1) as any as S.Schema<RepairProjectsRegionsClustersNodeGroupsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(5921, __c185, 1) as any as S.Schema<RepairProjectsRegionsClustersNodeGroupsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6478,8 +6480,8 @@ export const resizeProjectsRegionsClustersNodeGroups: API.OperationMethod<
   ResizeProjectsRegionsClustersNodeGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5889, __c184, 1) as any as S.Schema<ResizeProjectsRegionsClustersNodeGroupsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  input: __S(5953, __c186, 1) as any as S.Schema<ResizeProjectsRegionsClustersNodeGroupsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6501,11 +6503,11 @@ export const searchExecutorsProjectsLocationsBatchesSparkApplications: API.Pagin
   SearchSparkApplicationExecutorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    5920,
-    __c185,
+    5984,
+    __c187,
     0,
   ) as any as S.Schema<SearchExecutorsProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(5953, __c186, 1) as any as S.Schema<SearchSparkApplicationExecutorsResponse>,
+  output: __S(6017, __c188, 1) as any as S.Schema<SearchSparkApplicationExecutorsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6528,11 +6530,11 @@ export const searchExecutorsProjectsLocationsSessionsSparkApplications: API.Pagi
   SearchSessionSparkApplicationExecutorsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6080,
-    __c190,
+    6144,
+    __c192,
     0,
   ) as any as S.Schema<SearchExecutorsProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(5953, __c186, 1) as any as S.Schema<SearchSessionSparkApplicationExecutorsResponse>,
+  output: __S(6017, __c188, 1) as any as S.Schema<SearchSessionSparkApplicationExecutorsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6555,13 +6557,13 @@ export const searchExecutorStageSummaryProjectsLocationsBatchesSparkApplications
   SearchSparkApplicationExecutorStageSummaryResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6112,
-    __c191,
+    6176,
+    __c193,
     0,
   ) as any as S.Schema<SearchExecutorStageSummaryProjectsLocationsBatchesSparkApplicationsRequest>,
   output: __S(
-    6145,
-    __c192,
+    6209,
+    __c194,
     1,
   ) as any as S.Schema<SearchSparkApplicationExecutorStageSummaryResponse>,
   errors: [NotFound, Forbidden],
@@ -6586,13 +6588,13 @@ export const searchExecutorStageSummaryProjectsLocationsSessionsSparkApplication
   SearchSessionSparkApplicationExecutorStageSummaryResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6176,
-    __c193,
+    6240,
+    __c195,
     0,
   ) as any as S.Schema<SearchExecutorStageSummaryProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(
-    6145,
-    __c192,
+    6209,
+    __c194,
     1,
   ) as any as S.Schema<SearchSessionSparkApplicationExecutorStageSummaryResponse>,
   errors: [NotFound, Forbidden],
@@ -6617,11 +6619,11 @@ export const searchJobsProjectsLocationsBatchesSparkApplications: API.PaginatedO
   SearchSparkApplicationJobsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6208,
-    __c194,
+    6272,
+    __c196,
     0,
   ) as any as S.Schema<SearchJobsProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(6209, __c194, 1) as any as S.Schema<SearchSparkApplicationJobsResponse>,
+  output: __S(6273, __c196, 1) as any as S.Schema<SearchSparkApplicationJobsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6644,11 +6646,11 @@ export const searchJobsProjectsLocationsSessionsSparkApplications: API.Paginated
   SearchSessionSparkApplicationJobsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6272,
-    __c196,
+    6336,
+    __c198,
     0,
   ) as any as S.Schema<SearchJobsProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(6273, __c196, 1) as any as S.Schema<SearchSessionSparkApplicationJobsResponse>,
+  output: __S(6337, __c198, 1) as any as S.Schema<SearchSessionSparkApplicationJobsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6671,11 +6673,11 @@ export const searchNativeSqlQueriesProjectsLocationsBatchesSparkApplications: AP
   SearchSparkApplicationNativeSqlQueriesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6304,
-    __c197,
+    6368,
+    __c199,
     0,
   ) as any as S.Schema<SearchNativeSqlQueriesProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(6305, __c197, 1) as any as S.Schema<SearchSparkApplicationNativeSqlQueriesResponse>,
+  output: __S(6369, __c199, 1) as any as S.Schema<SearchSparkApplicationNativeSqlQueriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6698,13 +6700,13 @@ export const searchNativeSqlQueriesProjectsLocationsSessionsSparkApplications: A
   SearchSessionSparkApplicationNativeSqlQueriesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6368,
-    __c199,
+    6432,
+    __c201,
     0,
   ) as any as S.Schema<SearchNativeSqlQueriesProjectsLocationsSessionsSparkApplicationsRequest>,
   output: __S(
-    6369,
-    __c199,
+    6433,
+    __c201,
     1,
   ) as any as S.Schema<SearchSessionSparkApplicationNativeSqlQueriesResponse>,
   errors: [NotFound, Forbidden],
@@ -6729,11 +6731,11 @@ export const searchProjectsLocationsBatchesSparkApplications: API.PaginatedOpera
   SearchSparkApplicationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6400,
-    __c200,
+    6464,
+    __c202,
     0,
   ) as any as S.Schema<SearchProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(6401, __c200, 1) as any as S.Schema<SearchSparkApplicationsResponse>,
+  output: __S(6465, __c202, 1) as any as S.Schema<SearchSparkApplicationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6756,11 +6758,11 @@ export const searchProjectsLocationsSessionsSparkApplications: API.PaginatedOper
   SearchSessionSparkApplicationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6464,
-    __c202,
+    6528,
+    __c204,
     0,
   ) as any as S.Schema<SearchProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(6465, __c202, 1) as any as S.Schema<SearchSessionSparkApplicationsResponse>,
+  output: __S(6529, __c204, 1) as any as S.Schema<SearchSessionSparkApplicationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6783,11 +6785,11 @@ export const searchSqlQueriesProjectsLocationsBatchesSparkApplications: API.Pagi
   SearchSparkApplicationSqlQueriesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    6496,
-    __c203,
+    6560,
+    __c205,
     0,
   ) as any as S.Schema<SearchSqlQueriesProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(6529, __c204, 1) as any as S.Schema<SearchSparkApplicationSqlQueriesResponse>,
+  output: __S(6593, __c206, 1) as any as S.Schema<SearchSparkApplicationSqlQueriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6814,7 +6816,7 @@ export const searchSqlQueriesProjectsLocationsSessionsSparkApplications: API.Pag
     __c3,
     0,
   ) as any as S.Schema<SearchSqlQueriesProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(6529, __c204, 1) as any as S.Schema<SearchSessionSparkApplicationSqlQueriesResponse>,
+  output: __S(6593, __c206, 1) as any as S.Schema<SearchSessionSparkApplicationSqlQueriesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7008,7 +7010,7 @@ export const setIamPolicyProjectsLocationsAutoscalingPolicies: API.OperationMeth
     __c13,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsAutoscalingPoliciesRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7035,7 +7037,7 @@ export const setIamPolicyProjectsLocationsWorkflowTemplates: API.OperationMethod
     __c15,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsWorkflowTemplatesRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7062,7 +7064,7 @@ export const setIamPolicyProjectsRegionsAutoscalingPolicies: API.OperationMethod
     __c16,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsRegionsAutoscalingPoliciesRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7085,7 +7087,7 @@ export const setIamPolicyProjectsRegionsClusters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<SetIamPolicyProjectsRegionsClustersRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7108,7 +7110,7 @@ export const setIamPolicyProjectsRegionsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<SetIamPolicyProjectsRegionsJobsRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7131,7 +7133,7 @@ export const setIamPolicyProjectsRegionsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<SetIamPolicyProjectsRegionsOperationsRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7154,7 +7156,7 @@ export const setIamPolicyProjectsRegionsWorkflowTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<SetIamPolicyProjectsRegionsWorkflowTemplatesRequest>,
-  output: __S(4195, __c131, 3) as any as S.Schema<Policy>,
+  output: __S(4259, __c133, 3) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7177,7 +7179,7 @@ export const startProjectsRegionsClusters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(705, __c22, 1) as any as S.Schema<StartProjectsRegionsClustersRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7200,7 +7202,7 @@ export const stopProjectsRegionsClusters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(737, __c23, 1) as any as S.Schema<StopProjectsRegionsClustersRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7223,7 +7225,7 @@ export const submitAsOperationProjectsRegionsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<SubmitAsOperationProjectsRegionsJobsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7246,7 +7248,7 @@ export const submitProjectsRegionsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<SubmitProjectsRegionsJobsRequest>,
-  output: __S(2791, __c87, 7) as any as S.Schema<Job>,
+  output: __S(2855, __c89, 7) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7477,7 +7479,7 @@ export const terminateProjectsLocationsSessions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1377, __c43, 1) as any as S.Schema<TerminateProjectsLocationsSessionsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<Operation>,
+  output: __S(2659, __c83, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7677,7 +7679,7 @@ export const updateProjectsLocationsAutoscalingPolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<UpdateProjectsLocationsAutoscalingPoliciesRequest>,
-  output: __S(2916, __c91, 4) as any as S.Schema<AutoscalingPolicy>,
+  output: __S(2980, __c93, 4) as any as S.Schema<AutoscalingPolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7700,7 +7702,7 @@ export const updateProjectsLocationsWorkflowTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<UpdateProjectsLocationsWorkflowTemplatesRequest>,
-  output: __S(3435, __c107, 11) as any as S.Schema<WorkflowTemplate>,
+  output: __S(3499, __c109, 11) as any as S.Schema<WorkflowTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7723,7 +7725,7 @@ export const updateProjectsRegionsAutoscalingPolicies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<UpdateProjectsRegionsAutoscalingPoliciesRequest>,
-  output: __S(2916, __c91, 4) as any as S.Schema<AutoscalingPolicy>,
+  output: __S(2980, __c93, 4) as any as S.Schema<AutoscalingPolicy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7746,7 +7748,7 @@ export const updateProjectsRegionsWorkflowTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<UpdateProjectsRegionsWorkflowTemplatesRequest>,
-  output: __S(3435, __c107, 11) as any as S.Schema<WorkflowTemplate>,
+  output: __S(3499, __c109, 11) as any as S.Schema<WorkflowTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7773,7 +7775,7 @@ export const writeProjectsLocationsBatchesSparkApplications: API.OperationMethod
     __c57,
     1,
   ) as any as S.Schema<WriteProjectsLocationsBatchesSparkApplicationsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<WriteSparkApplicationContextResponse>,
+  output: __S(2720, __c85, 0) as any as S.Schema<WriteSparkApplicationContextResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7800,7 +7802,7 @@ export const writeProjectsLocationsSessionsSparkApplications: API.OperationMetho
     __c59,
     1,
   ) as any as S.Schema<WriteProjectsLocationsSessionsSparkApplicationsRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<WriteSessionSparkApplicationContextResponse>,
+  output: __S(2720, __c85, 0) as any as S.Schema<WriteSessionSparkApplicationContextResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7817,7 +7819,7 @@ function __c0(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          executionId: S.optional(S.String.pipe(T.Query())),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7858,7 +7860,7 @@ function __c2(j: number): any {
           numNativeNodes: S.optional(S.Number),
           description: S.optional(S.String),
           fallbackNodeToReason: S.optional(__S(65, __c2, 1)),
-          executionId: S.optional(S.String),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           fallbackDescription: S.optional(S.String),
           numFallbackNodes: S.optional(S.Number),
         }),
@@ -7872,7 +7874,7 @@ function __c3(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          operationIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          operationIds: S.optional(__S(2784, __c87, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           planDescription: S.optional(S.Boolean.pipe(T.Query())),
@@ -7896,7 +7898,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
@@ -7939,7 +7941,7 @@ function __c7(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
           summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
@@ -7965,7 +7967,7 @@ function __c8(j: number): any {
           sortRuntime: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -8000,7 +8002,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
           sortRuntime: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -8064,7 +8066,7 @@ function __c12(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
-          stageIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          stageIds: S.optional(__S(4736, __c148, 0).pipe(T.Query())),
           stageStatus: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -8111,7 +8113,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(4195, __c131, 3)),
+          policy: S.optional(__S(4259, __c133, 3)),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
   }
@@ -8162,7 +8164,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          executionId: S.optional(S.String.pipe(T.Query())),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -8342,7 +8344,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
-          job: S.optional(__S(2791, __c87, 7)),
+          job: S.optional(__S(2855, __c89, 7)),
         }),
       ).annotate({ identifier: "SubmitJobRequest" });
   }
@@ -8402,23 +8404,23 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memoryUsed: S.optional(S.String),
-          maxMemory: S.optional(S.String),
-          totalGcTimeMillis: S.optional(S.String),
+          memoryUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxMemory: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalGcTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           count: S.optional(S.Number),
           rddBlocks: S.optional(S.Number),
           activeTasks: S.optional(S.Number),
-          totalInputBytes: S.optional(S.String),
+          totalInputBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           isExcluded: S.optional(S.Number),
-          memoryMetrics: S.optional(__S(5984, __c187, 0)),
-          totalShuffleRead: S.optional(S.String),
-          totalDurationMillis: S.optional(S.String),
-          totalShuffleWrite: S.optional(S.String),
+          memoryMetrics: S.optional(__S(6048, __c189, 0)),
+          totalShuffleRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalDurationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalShuffleWrite: S.optional(S.BigInt.pipe(T.BigIntString())),
           totalCores: S.optional(S.Number),
           totalTasks: S.optional(S.Number),
           failedTasks: S.optional(S.Number),
           completedTasks: S.optional(S.Number),
-          diskUsed: S.optional(S.String),
+          diskUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConsolidatedExecutorSummary" });
   }
@@ -8485,7 +8487,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          durationMillis: S.optional(S.String),
+          durationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           eventLogPath: S.optional(S.String),
           appSparkVersion: S.optional(S.String),
           attemptId: S.optional(S.String),
@@ -8565,7 +8567,7 @@ function __c36(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
-          jobIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          jobIds: S.optional(__S(4736, __c148, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8584,7 +8586,7 @@ function __c37(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8611,7 +8613,7 @@ function __c38(j: number): any {
           numTasks: S.optional(S.Number),
           numPendingTasks: S.optional(S.Number),
           numRunningTasks: S.optional(S.Number),
-          stageId: S.optional(S.String),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StageAttemptTasksSummary" });
     case 1:
@@ -8630,7 +8632,7 @@ function __c39(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8690,7 +8692,7 @@ function __c42(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          stageIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          stageIds: S.optional(__S(4736, __c148, 0).pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8755,7 +8757,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(4672, __c146, 0)),
+          permissions: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "TestIamPermissionsRequest" });
   }
@@ -8903,7 +8905,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2916, __c91, 4),
+          __S(2980, __c93, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8919,7 +8921,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3435, __c107, 11),
+          __S(3499, __c109, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8935,7 +8937,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2916, __c91, 4),
+          __S(2980, __c93, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8951,7 +8953,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3435, __c107, 11),
+          __S(3499, __c109, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8994,11 +8996,11 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memoryUsed: S.optional(S.String),
-          diskUsed: S.optional(S.String),
+          memoryUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
           storageLevel: S.optional(S.String),
           blockName: S.optional(S.String),
-          executors: S.optional(__S(4672, __c146, 0)),
+          executors: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "RddPartitionInfo" });
     case 1:
@@ -9006,14 +9008,14 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          memoryRemaining: S.optional(S.String),
-          offHeapMemoryUsed: S.optional(S.String),
-          offHeapMemoryRemaining: S.optional(S.String),
+          memoryRemaining: S.optional(S.BigInt.pipe(T.BigIntString())),
+          offHeapMemoryUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          offHeapMemoryRemaining: S.optional(S.BigInt.pipe(T.BigIntString())),
           address: S.optional(S.String),
-          onHeapMemoryUsed: S.optional(S.String),
-          diskUsed: S.optional(S.String),
-          onHeapMemoryRemaining: S.optional(S.String),
-          memoryUsed: S.optional(S.String),
+          onHeapMemoryUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          onHeapMemoryRemaining: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RddDataDistribution" });
     case 3:
@@ -9023,9 +9025,9 @@ function __c58(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           storageLevel: S.optional(S.String),
-          diskUsed: S.optional(S.String),
+          diskUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
           rddStorageId: S.optional(S.Number),
-          memoryUsed: S.optional(S.String),
+          memoryUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
           partitions: S.optional(__S(1857, __c58, 1)),
           numCachedPartitions: S.optional(S.Number),
           numPartitions: S.optional(S.Number),
@@ -9036,17 +9038,17 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operatorName: S.optional(S.String),
-          commitTimeMs: S.optional(S.String),
-          memoryUsedBytes: S.optional(S.String),
-          numRowsRemoved: S.optional(S.String),
-          allRemovalsTimeMs: S.optional(S.String),
-          numStateStoreInstances: S.optional(S.String),
-          numRowsDroppedByWatermark: S.optional(S.String),
-          customMetrics: S.optional(__S(3840, __c120, 0)),
-          allUpdatesTimeMs: S.optional(S.String),
-          numShufflePartitions: S.optional(S.String),
-          numRowsTotal: S.optional(S.String),
-          numRowsUpdated: S.optional(S.String),
+          commitTimeMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryUsedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numRowsRemoved: S.optional(S.BigInt.pipe(T.BigIntString())),
+          allRemovalsTimeMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numStateStoreInstances: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numRowsDroppedByWatermark: S.optional(S.BigInt.pipe(T.BigIntString())),
+          customMetrics: S.optional(__S(2368, __c74, 0)),
+          allUpdatesTimeMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numShufflePartitions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numRowsTotal: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numRowsUpdated: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StateOperatorProgress" });
     case 6:
@@ -9054,20 +9056,20 @@ function __c58(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          numOutputRows: S.optional(S.String),
+          numOutputRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
-          metrics: S.optional(__S(3840, __c120, 0)),
+          metrics: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "SinkProgress" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(3840, __c120, 0)),
+          metrics: S.optional(__S(3904, __c122, 0)),
           processedRowsPerSecond: S.optional(S.Number),
           inputRowsPerSecond: S.optional(S.Number),
           endOffset: S.optional(S.String),
           latestOffset: S.optional(S.String),
-          numInputRows: S.optional(S.String),
+          numInputRows: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           startOffset: S.optional(S.String),
         }),
@@ -9077,13 +9079,13 @@ function __c58(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          batchDuration: S.optional(S.String),
-          observedMetrics: S.optional(__S(3840, __c120, 0)),
+          batchDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          observedMetrics: S.optional(__S(3904, __c122, 0)),
           streamingQueryProgressId: S.optional(S.String),
-          eventTime: S.optional(__S(3840, __c120, 0)),
-          durationMillis: S.optional(__S(3840, __c120, 0)),
+          eventTime: S.optional(__S(3904, __c122, 0)),
+          durationMillis: S.optional(__S(2368, __c74, 0)),
           timestamp: S.optional(S.String),
-          batchId: S.optional(S.String),
+          batchId: S.optional(S.BigInt.pipe(T.BigIntString())),
           stateOperators: S.optional(__S(1862, __c58, 6)),
           runId: S.optional(S.String),
           name: S.optional(S.String),
@@ -9096,11 +9098,11 @@ function __c58(j: number): any {
         S.Struct({
           executorId: S.optional(S.String),
           useMemory: S.optional(S.Boolean),
-          diskSize: S.optional(S.String),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           storageLevel: S.optional(S.String),
           hostPort: S.optional(S.String),
           name: S.optional(S.String),
-          memSize: S.optional(S.String),
+          memSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           deserialized: S.optional(S.Boolean),
           useDisk: S.optional(S.Boolean),
         }),
@@ -9109,18 +9111,18 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.optional(S.String),
-          sparkSessionTags: S.optional(__S(4672, __c146, 0)),
-          finishTimestamp: S.optional(S.String),
-          closeTimestamp: S.optional(S.String),
+          sparkSessionTags: S.optional(__S(2784, __c87, 0)),
+          finishTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          closeTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           detail: S.optional(S.String),
           state: S.optional(S.String),
           jobTag: S.optional(S.String),
           operationId: S.optional(S.String),
           sessionId: S.optional(S.String),
-          startTimestamp: S.optional(S.String),
+          startTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           statement: S.optional(S.String),
-          sqlExecIds: S.optional(__S(4672, __c146, 0)),
-          jobIds: S.optional(__S(4672, __c146, 0)),
+          sqlExecIds: S.optional(__S(2784, __c87, 0)),
+          jobIds: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "SparkConnectExecutionInfo" });
     case 13:
@@ -9134,7 +9136,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          stageIds: S.optional(__S(4672, __c146, 0)),
+          stageIds: S.optional(__S(4736, __c148, 0)),
         }),
       ).annotate({ identifier: "PoolData" });
     case 15:
@@ -9142,7 +9144,7 @@ function __c58(j: number): any {
         S.Struct({
           processId: S.optional(S.String),
           removeTime: S.optional(S.String),
-          processLogs: S.optional(__S(3840, __c120, 0)),
+          processLogs: S.optional(__S(3904, __c122, 0)),
           hostPort: S.optional(S.String),
           isActive: S.optional(S.Boolean),
           totalCores: S.optional(S.Number),
@@ -9154,50 +9156,50 @@ function __c58(j: number): any {
         S.Struct({
           userId: S.optional(S.String),
           sessionId: S.optional(S.String),
-          finishTimestamp: S.optional(S.String),
-          startTimestamp: S.optional(S.String),
-          totalExecution: S.optional(S.String),
+          finishTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalExecution: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SparkConnectSessionInfo" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           runId: S.optional(S.String),
-          startTimestamp: S.optional(S.String),
+          startTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           exception: S.optional(S.String),
           name: S.optional(S.String),
           isActive: S.optional(S.Boolean),
           streamingQueryId: S.optional(S.String),
-          endTimestamp: S.optional(S.String),
+          endTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StreamingQueryData" });
     case 18:
       return S.suspend(() =>
         S.Struct({
           taskData: S.optional(__S(2312, __c72, 8)),
-          resourceProfileInfo: S.optional(__S(3813, __c119, 5)),
+          resourceProfileInfo: S.optional(__S(3877, __c121, 5)),
           sqlExecutionUiData: S.optional(__S(2176, __c68, 0)),
-          executorStageSummary: S.optional(__S(2400, __c75, 0)),
+          executorStageSummary: S.optional(__S(2432, __c76, 0)),
           rddStorageInfo: S.optional(__S(1860, __c58, 4)),
           streamingQueryProgress: S.optional(__S(1866, __c58, 10)),
-          applicationEnvironmentInfo: S.optional(__S(3815, __c119, 7)),
+          applicationEnvironmentInfo: S.optional(__S(3879, __c121, 7)),
           applicationInfo: S.optional(__S(1056, __c33, 0)),
           streamBlockData: S.optional(__S(1867, __c58, 11)),
           sparkConnectExecutionInfo: S.optional(__S(1868, __c58, 12)),
           speculationStageSummary: S.optional(__S(2345, __c73, 9)),
-          rddOperationGraph: S.optional(__S(2534, __c79, 6)),
+          rddOperationGraph: S.optional(__S(2566, __c80, 6)),
           appSummary: S.optional(__S(1869, __c58, 13)),
           applicationId: S.optional(S.String),
           poolData: S.optional(__S(1870, __c58, 14)),
           eventTimestamp: S.optional(S.String),
-          executorSummary: S.optional(__S(6018, __c188, 2)),
+          executorSummary: S.optional(__S(6082, __c190, 2)),
           processSummary: S.optional(__S(1871, __c58, 15)),
           sparkConnectSessionInfo: S.optional(__S(1872, __c58, 16)),
           sparkPlanGraph: S.optional(__S(1990, __c62, 6)),
-          nativeBuildInfoUiData: S.optional(__S(5602, __c175, 2)),
+          nativeBuildInfoUiData: S.optional(__S(5666, __c177, 2)),
           stageData: S.optional(__S(2353, __c73, 17)),
           streamingQueryData: S.optional(__S(1873, __c58, 17)),
-          jobData: S.optional(__S(4736, __c148, 0)),
+          jobData: S.optional(__S(4800, __c150, 0)),
           nativeSqlExecutionUiData: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "SparkWrapperObject" });
@@ -9239,7 +9241,7 @@ function __c60(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          executionId: S.optional(S.String.pipe(T.Query())),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9266,8 +9268,8 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          toId: S.optional(S.String),
-          fromId: S.optional(S.String),
+          toId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fromId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SparkPlanGraphEdge" });
     case 1:
@@ -9277,8 +9279,8 @@ function __c62(j: number): any {
         S.Struct({
           nodes: S.optional(S.suspend(() => __S(1989, __c62, 5))),
           desc: S.optional(S.String),
-          sparkPlanGraphClusterId: S.optional(S.String),
-          metadata: S.optional(__S(3840, __c120, 0)),
+          sparkPlanGraphClusterId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          metadata: S.optional(__S(3904, __c122, 0)),
           metrics: S.optional(__S(2017, __c63, 1)),
           name: S.optional(S.String),
         }),
@@ -9287,10 +9289,10 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           desc: S.optional(S.String),
-          sparkPlanGraphNodeId: S.optional(S.String),
+          sparkPlanGraphNodeId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           metrics: S.optional(__S(2017, __c63, 1)),
-          metadata: S.optional(__S(3840, __c120, 0)),
+          metadata: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "SparkPlanGraphNode" });
     case 4:
@@ -9307,7 +9309,7 @@ function __c62(j: number): any {
         S.Struct({
           edges: S.optional(__S(1985, __c62, 1)),
           nodes: S.optional(__S(1989, __c62, 5)),
-          executionId: S.optional(S.String),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SparkPlanGraph" });
   }
@@ -9318,7 +9320,7 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          accumulatorId: S.optional(S.String),
+          accumulatorId: S.optional(S.BigInt.pipe(T.BigIntString())),
           metricType: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlPlanMetric" });
@@ -9332,7 +9334,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          executionId: S.optional(S.String.pipe(T.Query())),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -9355,7 +9357,7 @@ function __c65(j: number): any {
           parent: S.optional(S.String.pipe(T.Query())),
           details: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          executionId: S.optional(S.String.pipe(T.Query())),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9387,19 +9389,19 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stages: S.optional(__S(4672, __c146, 0)),
-          executionId: S.optional(S.String),
+          stages: S.optional(__S(4736, __c148, 0)),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           submissionTime: S.optional(S.String),
           metricValuesIsNull: S.optional(S.Boolean),
-          metricValues: S.optional(__S(3840, __c120, 0)),
+          metricValues: S.optional(__S(3904, __c122, 0)),
           description: S.optional(S.String),
-          rootExecutionId: S.optional(S.String),
+          rootExecutionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           metrics: S.optional(__S(2017, __c63, 1)),
           completionTime: S.optional(S.String),
           errorMessage: S.optional(S.String),
           details: S.optional(S.String),
           jobs: S.optional(__S(2144, __c67, 0)),
-          modifiedConfigs: S.optional(__S(3840, __c120, 0)),
+          modifiedConfigs: S.optional(__S(3904, __c122, 0)),
           physicalPlanDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlExecutionUiData" });
@@ -9415,7 +9417,7 @@ function __c69(j: number): any {
           details: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
-          executionId: S.optional(S.String.pipe(T.Query())),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9432,7 +9434,7 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           summaryMetricsMask: S.optional(S.String.pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -9465,7 +9467,7 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           update: S.optional(S.String),
-          accumullableInfoId: S.optional(S.String),
+          accumullableInfoId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           value: S.optional(S.String),
         }),
@@ -9475,92 +9477,92 @@ function __c72(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          writeTimeNanos: S.optional(S.String),
-          bytesWritten: S.optional(S.String),
-          recordsWritten: S.optional(S.String),
+          writeTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesWritten: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recordsWritten: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ShuffleWriteMetrics" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          remoteMergedChunksFetched: S.optional(S.String),
-          mergedFetchFallbackCount: S.optional(S.String),
-          localMergedBlocksFetched: S.optional(S.String),
-          remoteMergedReqsDuration: S.optional(S.String),
-          localMergedChunksFetched: S.optional(S.String),
-          localMergedBytesRead: S.optional(S.String),
-          remoteMergedBytesRead: S.optional(S.String),
-          corruptMergedBlockChunks: S.optional(S.String),
-          remoteMergedBlocksFetched: S.optional(S.String),
+          remoteMergedChunksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergedFetchFallbackCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localMergedBlocksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteMergedReqsDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localMergedChunksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localMergedBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteMergedBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          corruptMergedBlockChunks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteMergedBlocksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ShufflePushReadMetrics" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          remoteBytesReadToDisk: S.optional(S.String),
-          recordsRead: S.optional(S.String),
-          remoteBlocksFetched: S.optional(S.String),
-          fetchWaitTimeMillis: S.optional(S.String),
-          remoteBytesRead: S.optional(S.String),
-          localBlocksFetched: S.optional(S.String),
-          localBytesRead: S.optional(S.String),
+          remoteBytesReadToDisk: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recordsRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteBlocksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fetchWaitTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localBlocksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
           shufflePushReadMetrics: S.optional(__S(2307, __c72, 3)),
-          remoteReqsDuration: S.optional(S.String),
+          remoteReqsDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ShuffleReadMetrics" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          recordsWritten: S.optional(S.String),
-          bytesWritten: S.optional(S.String),
+          recordsWritten: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesWritten: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "OutputMetrics" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          bytesRead: S.optional(S.String),
-          recordsRead: S.optional(S.String),
+          bytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recordsRead: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "InputMetrics" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          jvmGcTimeMillis: S.optional(S.String),
-          executorDeserializeTimeMillis: S.optional(S.String),
-          resultSize: S.optional(S.String),
+          jvmGcTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executorDeserializeTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          resultSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           shuffleWriteMetrics: S.optional(__S(2306, __c72, 2)),
-          peakExecutionMemoryBytes: S.optional(S.String),
-          executorDeserializeCpuTimeNanos: S.optional(S.String),
-          executorRunTimeMillis: S.optional(S.String),
+          peakExecutionMemoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executorDeserializeCpuTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executorRunTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           shuffleReadMetrics: S.optional(__S(2308, __c72, 4)),
-          diskBytesSpilled: S.optional(S.String),
-          executorCpuTimeNanos: S.optional(S.String),
+          diskBytesSpilled: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executorCpuTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
           outputMetrics: S.optional(__S(2309, __c72, 5)),
           inputMetrics: S.optional(__S(2310, __c72, 6)),
-          resultSerializationTimeMillis: S.optional(S.String),
-          memoryBytesSpilled: S.optional(S.String),
+          resultSerializationTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryBytesSpilled: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TaskMetrics" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          schedulerDelayMillis: S.optional(S.String),
+          schedulerDelayMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           launchTime: S.optional(S.String),
           attempt: S.optional(S.Number),
           executorId: S.optional(S.String),
           hasMetrics: S.optional(S.Boolean),
           index: S.optional(S.Number),
           host: S.optional(S.String),
-          taskId: S.optional(S.String),
-          gettingResultTimeMillis: S.optional(S.String),
+          taskId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gettingResultTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           stageAttemptId: S.optional(S.Number),
-          executorLogs: S.optional(__S(3840, __c120, 0)),
+          executorLogs: S.optional(__S(3904, __c122, 0)),
           partitionId: S.optional(S.Number),
           speculative: S.optional(S.Boolean),
-          durationMillis: S.optional(S.String),
+          durationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           taskLocality: S.optional(S.String),
           resultFetchStart: S.optional(S.String),
-          stageId: S.optional(S.String),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString())),
           accumulatorUpdates: S.optional(__S(2305, __c72, 1)),
           taskMetrics: S.optional(__S(2311, __c72, 7)),
           errorMessage: S.optional(S.String),
@@ -9574,98 +9576,98 @@ function __c73(j: number): any {
     case 0:
       return S.Record(S.String, __S(2312, __c72, 8));
     case 1:
-      return S.Array(__S(2368, __c74, 0));
+      return S.Array(__S(2400, __c75, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          quantiles: S.optional(__S(4704, __c147, 0)),
+          quantiles: S.optional(__S(4768, __c149, 0)),
           executorMetrics: S.optional(__S(2337, __c73, 1)),
         }),
       ).annotate({ identifier: "ExecutorPeakMetricsDistributions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          quantiles: S.optional(__S(4704, __c147, 0)),
-          diskBytesSpilled: S.optional(__S(4704, __c147, 0)),
+          quantiles: S.optional(__S(4768, __c149, 0)),
+          diskBytesSpilled: S.optional(__S(4768, __c149, 0)),
           peakMemoryMetrics: S.optional(__S(2338, __c73, 2)),
-          outputRecords: S.optional(__S(4704, __c147, 0)),
-          succeededTasks: S.optional(__S(4704, __c147, 0)),
-          outputBytes: S.optional(__S(4704, __c147, 0)),
-          shuffleRead: S.optional(__S(4704, __c147, 0)),
-          memoryBytesSpilled: S.optional(__S(4704, __c147, 0)),
-          inputRecords: S.optional(__S(4704, __c147, 0)),
-          shuffleReadRecords: S.optional(__S(4704, __c147, 0)),
-          killedTasks: S.optional(__S(4704, __c147, 0)),
-          shuffleWrite: S.optional(__S(4704, __c147, 0)),
-          taskTimeMillis: S.optional(__S(4704, __c147, 0)),
-          failedTasks: S.optional(__S(4704, __c147, 0)),
-          inputBytes: S.optional(__S(4704, __c147, 0)),
-          shuffleWriteRecords: S.optional(__S(4704, __c147, 0)),
+          outputRecords: S.optional(__S(4768, __c149, 0)),
+          succeededTasks: S.optional(__S(4768, __c149, 0)),
+          outputBytes: S.optional(__S(4768, __c149, 0)),
+          shuffleRead: S.optional(__S(4768, __c149, 0)),
+          memoryBytesSpilled: S.optional(__S(4768, __c149, 0)),
+          inputRecords: S.optional(__S(4768, __c149, 0)),
+          shuffleReadRecords: S.optional(__S(4768, __c149, 0)),
+          killedTasks: S.optional(__S(4768, __c149, 0)),
+          shuffleWrite: S.optional(__S(4768, __c149, 0)),
+          taskTimeMillis: S.optional(__S(4768, __c149, 0)),
+          failedTasks: S.optional(__S(4768, __c149, 0)),
+          inputBytes: S.optional(__S(4768, __c149, 0)),
+          shuffleWriteRecords: S.optional(__S(4768, __c149, 0)),
         }),
       ).annotate({ identifier: "ExecutorMetricsDistributions" });
     case 4:
-      return S.Record(S.String, __S(2400, __c75, 0));
+      return S.Record(S.String, __S(2432, __c76, 0));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          recordsWritten: S.optional(S.String),
-          bytesWritten: S.optional(S.String),
-          writeTimeNanos: S.optional(S.String),
+          recordsWritten: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesWritten: S.optional(S.BigInt.pipe(T.BigIntString())),
+          writeTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StageShuffleWriteMetrics" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          remoteMergedBytesRead: S.optional(S.String),
-          corruptMergedBlockChunks: S.optional(S.String),
-          remoteMergedBlocksFetched: S.optional(S.String),
-          localMergedBytesRead: S.optional(S.String),
-          localMergedChunksFetched: S.optional(S.String),
-          mergedFetchFallbackCount: S.optional(S.String),
-          localMergedBlocksFetched: S.optional(S.String),
-          remoteMergedReqsDuration: S.optional(S.String),
-          remoteMergedChunksFetched: S.optional(S.String),
+          remoteMergedBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          corruptMergedBlockChunks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteMergedBlocksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localMergedBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localMergedChunksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          mergedFetchFallbackCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localMergedBlocksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteMergedReqsDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteMergedChunksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StageShufflePushReadMetrics" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          remoteBytesRead: S.optional(S.String),
-          localBytesRead: S.optional(S.String),
-          fetchWaitTimeMillis: S.optional(S.String),
-          remoteBytesReadToDisk: S.optional(S.String),
-          remoteBlocksFetched: S.optional(S.String),
-          localBlocksFetched: S.optional(S.String),
-          recordsRead: S.optional(S.String),
+          remoteBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localBytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fetchWaitTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteBytesReadToDisk: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remoteBlocksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          localBlocksFetched: S.optional(S.BigInt.pipe(T.BigIntString())),
+          recordsRead: S.optional(S.BigInt.pipe(T.BigIntString())),
           stageShufflePushReadMetrics: S.optional(__S(2342, __c73, 6)),
-          remoteReqsDuration: S.optional(S.String),
-          bytesRead: S.optional(S.String),
+          remoteReqsDuration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesRead: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StageShuffleReadMetrics" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           stageInputMetrics: S.optional(__S(2310, __c72, 6)),
-          peakExecutionMemoryBytes: S.optional(S.String),
-          diskBytesSpilled: S.optional(S.String),
-          resultSize: S.optional(S.String),
-          executorCpuTimeNanos: S.optional(S.String),
-          executorDeserializeTimeMillis: S.optional(S.String),
+          peakExecutionMemoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskBytesSpilled: S.optional(S.BigInt.pipe(T.BigIntString())),
+          resultSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executorCpuTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executorDeserializeTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           stageShuffleWriteMetrics: S.optional(__S(2341, __c73, 5)),
-          jvmGcTimeMillis: S.optional(S.String),
-          executorDeserializeCpuTimeNanos: S.optional(S.String),
-          executorRunTimeMillis: S.optional(S.String),
+          jvmGcTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executorDeserializeCpuTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executorRunTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           stageOutputMetrics: S.optional(__S(2309, __c72, 5)),
-          resultSerializationTimeMillis: S.optional(S.String),
+          resultSerializationTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           stageShuffleReadMetrics: S.optional(__S(2343, __c73, 7)),
-          memoryBytesSpilled: S.optional(S.String),
+          memoryBytesSpilled: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StageMetrics" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           numKilledTasks: S.optional(S.Number),
-          stageId: S.optional(S.String),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString())),
           numCompletedTasks: S.optional(S.Number),
           numActiveTasks: S.optional(S.Number),
           numFailedTasks: S.optional(S.Number),
@@ -9676,13 +9678,13 @@ function __c73(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          sum: S.optional(S.String),
-          percentile75: S.optional(S.String),
-          minimum: S.optional(S.String),
-          count: S.optional(S.String),
-          percentile25: S.optional(S.String),
-          maximum: S.optional(S.String),
-          percentile50: S.optional(S.String),
+          sum: S.optional(S.BigInt.pipe(T.BigIntString())),
+          percentile75: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minimum: S.optional(S.BigInt.pipe(T.BigIntString())),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          percentile25: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maximum: S.optional(S.BigInt.pipe(T.BigIntString())),
+          percentile50: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Quantiles" });
     case 11:
@@ -9763,14 +9765,14 @@ function __c73(j: number): any {
         S.Struct({
           stageAttemptId: S.optional(S.Number),
           submissionTime: S.optional(S.String),
-          rddIds: S.optional(__S(4672, __c146, 0)),
+          rddIds: S.optional(__S(4736, __c148, 0)),
           numKilledTasks: S.optional(S.Number),
           numCompleteTasks: S.optional(S.Number),
           name: S.optional(S.String),
           resourceProfileId: S.optional(S.Number),
-          locality: S.optional(__S(3840, __c120, 0)),
+          locality: S.optional(__S(2368, __c74, 0)),
           status: S.optional(S.String),
-          peakExecutorMetrics: S.optional(__S(2368, __c74, 0)),
+          peakExecutorMetrics: S.optional(__S(2400, __c75, 0)),
           tasks: S.optional(__S(2336, __c73, 0)),
           numTasks: S.optional(S.Number),
           completionTime: S.optional(S.String),
@@ -9779,18 +9781,18 @@ function __c73(j: number): any {
           numFailedTasks: S.optional(S.Number),
           executorSummary: S.optional(__S(2340, __c73, 4)),
           details: S.optional(S.String),
-          jobIds: S.optional(__S(4672, __c146, 0)),
+          jobIds: S.optional(__S(4736, __c148, 0)),
           description: S.optional(S.String),
           firstTaskLaunchedTime: S.optional(S.String),
           stageMetrics: S.optional(__S(2344, __c73, 8)),
           shuffleMergersCount: S.optional(S.Number),
-          killedTasksSummary: S.optional(__S(4705, __c147, 1)),
+          killedTasksSummary: S.optional(__S(4769, __c149, 1)),
           speculationSummary: S.optional(__S(2345, __c73, 9)),
           numActiveTasks: S.optional(S.Number),
-          parentStageIds: S.optional(__S(4672, __c146, 0)),
+          parentStageIds: S.optional(__S(4736, __c148, 0)),
           schedulingPool: S.optional(S.String),
           numCompletedIndices: S.optional(S.Number),
-          stageId: S.optional(S.String),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString())),
           taskQuantileMetrics: S.optional(__S(2352, __c73, 16)),
           failureReason: S.optional(S.String),
           accumulatorUpdates: S.optional(__S(2305, __c72, 1)),
@@ -9801,11 +9803,7 @@ function __c73(j: number): any {
 function __c74(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          metrics: S.optional(__S(3840, __c120, 0)),
-        }),
-      ).annotate({ identifier: "ExecutorMetrics" });
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
   }
 }
 function __c75(j: number): any {
@@ -9813,27 +9811,9 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          executorId: S.optional(S.String),
-          shuffleWrite: S.optional(S.String),
-          taskTimeMillis: S.optional(S.String),
-          inputBytes: S.optional(S.String),
-          peakMemoryMetrics: S.optional(__S(2368, __c74, 0)),
-          failedTasks: S.optional(S.Number),
-          shuffleWriteRecords: S.optional(S.String),
-          diskBytesSpilled: S.optional(S.String),
-          shuffleReadRecords: S.optional(S.String),
-          outputRecords: S.optional(S.String),
-          memoryBytesSpilled: S.optional(S.String),
-          killedTasks: S.optional(S.Number),
-          succeededTasks: S.optional(S.Number),
-          shuffleRead: S.optional(S.String),
-          stageId: S.optional(S.String),
-          outputBytes: S.optional(S.String),
-          stageAttemptId: S.optional(S.Number),
-          isExcludedForStage: S.optional(S.Boolean),
-          inputRecords: S.optional(S.String),
+          metrics: S.optional(__S(2368, __c74, 0)),
         }),
-      ).annotate({ identifier: "ExecutorStageSummary" });
+      ).annotate({ identifier: "ExecutorMetrics" });
   }
 }
 function __c76(j: number): any {
@@ -9841,8 +9821,36 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          executorId: S.optional(S.String),
+          shuffleWrite: S.optional(S.BigInt.pipe(T.BigIntString())),
+          taskTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inputBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          peakMemoryMetrics: S.optional(__S(2400, __c75, 0)),
+          failedTasks: S.optional(S.Number),
+          shuffleWriteRecords: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskBytesSpilled: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shuffleReadRecords: S.optional(S.BigInt.pipe(T.BigIntString())),
+          outputRecords: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryBytesSpilled: S.optional(S.BigInt.pipe(T.BigIntString())),
+          killedTasks: S.optional(S.Number),
+          succeededTasks: S.optional(S.Number),
+          shuffleRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          outputBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          stageAttemptId: S.optional(S.Number),
+          isExcludedForStage: S.optional(S.Boolean),
+          inputRecords: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "ExecutorStageSummary" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -9859,14 +9867,14 @@ function __c76(j: number): any {
       });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9880,17 +9888,17 @@ function __c77(j: number): any {
       });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rddOperationGraph: S.optional(__S(2534, __c79, 6)),
+          rddOperationGraph: S.optional(__S(2566, __c80, 6)),
         }),
       ).annotate({ identifier: "AccessSparkApplicationStageRddOperationGraphResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9900,7 +9908,7 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "RddOperationEdge" });
     case 1:
-      return S.Array(__S(2528, __c79, 0));
+      return S.Array(__S(2560, __c80, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9913,37 +9921,37 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "RddOperationNode" });
     case 3:
-      return S.Array(__S(2530, __c79, 2));
+      return S.Array(__S(2562, __c80, 2));
     case 4:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2533, __c79, 5)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2565, __c80, 5)));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          childNodes: S.optional(__S(2531, __c79, 3)),
+          childNodes: S.optional(__S(2563, __c80, 3)),
           rddClusterId: S.optional(S.String),
           name: S.optional(S.String),
-          childClusters: S.optional(__S(2532, __c79, 4)),
+          childClusters: S.optional(__S(2564, __c80, 4)),
         }),
       ).annotate({ identifier: "RddOperationCluster" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          edges: S.optional(__S(2529, __c79, 1)),
-          outgoingEdges: S.optional(__S(2529, __c79, 1)),
-          incomingEdges: S.optional(__S(2529, __c79, 1)),
-          rootCluster: S.optional(__S(2533, __c79, 5)),
-          stageId: S.optional(S.String),
+          edges: S.optional(__S(2561, __c80, 1)),
+          outgoingEdges: S.optional(__S(2561, __c80, 1)),
+          incomingEdges: S.optional(__S(2561, __c80, 1)),
+          rootCluster: S.optional(__S(2565, __c80, 5)),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RddOperationGraph" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -9958,7 +9966,7 @@ function __c80(j: number): any {
       });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9970,7 +9978,7 @@ function __c81(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2592, __c81, 0),
+          __S(2624, __c82, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -9985,33 +9993,33 @@ function __c81(j: number): any {
       ).annotate({ identifier: "AnalyzeProjectsLocationsBatchesRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
-      return S.Array(__S(2624, __c82, 0));
+      return S.Array(__S(2656, __c83, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
           code: S.optional(S.Number),
-          details: S.optional(__S(2625, __c82, 1)),
+          details: S.optional(__S(2657, __c83, 1)),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           done: S.optional(S.Boolean),
-          response: S.optional(__S(2624, __c82, 0)),
-          metadata: S.optional(__S(2624, __c82, 0)),
-          error: S.optional(__S(2626, __c82, 2)),
+          response: S.optional(__S(2656, __c83, 0)),
+          metadata: S.optional(__S(2656, __c83, 0)),
+          error: S.optional(__S(2658, __c83, 2)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10028,13 +10036,13 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "Empty" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10043,7 +10051,7 @@ function __c85(j: number): any {
           jobId: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
-          body: S.optional(__S(2688, __c84, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2720, __c85, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10054,7 +10062,13 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CancelProjectsRegionsJobsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10065,12 +10079,12 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(4672, __c146, 0)),
-          loggingConfig: S.optional(__S(2752, __c86, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          properties: S.optional(__S(3840, __c120, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          fileUris: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(2784, __c87, 0)),
+          loggingConfig: S.optional(__S(2816, __c88, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
+          archiveUris: S.optional(__S(2784, __c87, 0)),
+          fileUris: S.optional(__S(2784, __c87, 0)),
           mainJarFileUri: S.optional(S.String),
           mainClass: S.optional(S.String),
         }),
@@ -10078,31 +10092,31 @@ function __c86(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          queries: S.optional(__S(4672, __c146, 0)),
+          queries: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "QueryList" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          loggingConfig: S.optional(__S(2752, __c86, 0)),
+          loggingConfig: S.optional(__S(2816, __c88, 0)),
           continueOnFailure: S.optional(S.Boolean),
-          properties: S.optional(__S(3840, __c120, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
           queryFileUri: S.optional(S.String),
-          clientTags: S.optional(__S(4672, __c146, 0)),
-          queryList: S.optional(__S(2754, __c86, 2)),
+          clientTags: S.optional(__S(2784, __c87, 0)),
+          queryList: S.optional(__S(2818, __c88, 2)),
           outputFormat: S.optional(S.String),
         }),
       ).annotate({ identifier: "TrinoJob" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          scriptVariables: S.optional(__S(3840, __c120, 0)),
+          scriptVariables: S.optional(__S(3904, __c122, 0)),
           continueOnFailure: S.optional(S.Boolean),
-          loggingConfig: S.optional(__S(2752, __c86, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          loggingConfig: S.optional(__S(2816, __c88, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
           queryFileUri: S.optional(S.String),
-          properties: S.optional(__S(3840, __c120, 0)),
-          queryList: S.optional(__S(2754, __c86, 2)),
+          properties: S.optional(__S(3904, __c122, 0)),
+          queryList: S.optional(__S(2818, __c88, 2)),
         }),
       ).annotate({ identifier: "PigJob" });
     case 5:
@@ -10115,96 +10129,96 @@ function __c86(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          fileUris: S.optional(__S(4672, __c146, 0)),
-          loggingConfig: S.optional(__S(2752, __c86, 0)),
-          properties: S.optional(__S(3840, __c120, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
+          fileUris: S.optional(__S(2784, __c87, 0)),
+          loggingConfig: S.optional(__S(2816, __c88, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
+          archiveUris: S.optional(__S(2784, __c87, 0)),
           mainRFileUri: S.optional(S.String),
-          args: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "SparkRJob" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          loggingConfig: S.optional(__S(2752, __c86, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          args: S.optional(__S(4672, __c146, 0)),
-          properties: S.optional(__S(3840, __c120, 0)),
+          loggingConfig: S.optional(__S(2816, __c88, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
+          args: S.optional(__S(2784, __c87, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
           mainJarFileUri: S.optional(S.String),
           mainClass: S.optional(S.String),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          fileUris: S.optional(__S(4672, __c146, 0)),
+          archiveUris: S.optional(__S(2784, __c87, 0)),
+          fileUris: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "SparkJob" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           queryFileUri: S.optional(S.String),
-          clientTags: S.optional(__S(4672, __c146, 0)),
-          loggingConfig: S.optional(__S(2752, __c86, 0)),
+          clientTags: S.optional(__S(2784, __c87, 0)),
+          loggingConfig: S.optional(__S(2816, __c88, 0)),
           outputFormat: S.optional(S.String),
-          queryList: S.optional(__S(2754, __c86, 2)),
-          properties: S.optional(__S(3840, __c120, 0)),
+          queryList: S.optional(__S(2818, __c88, 2)),
+          properties: S.optional(__S(3904, __c122, 0)),
           continueOnFailure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PrestoJob" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(2784, __c87, 0)),
           savepointUri: S.optional(S.String),
-          properties: S.optional(__S(3840, __c120, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
           mainClass: S.optional(S.String),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          loggingConfig: S.optional(__S(2752, __c86, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
+          loggingConfig: S.optional(__S(2816, __c88, 0)),
           mainJarFileUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "FlinkJob" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          properties: S.optional(__S(3840, __c120, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
           mainPythonFileUri: S.optional(S.String),
-          fileUris: S.optional(__S(4672, __c146, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          loggingConfig: S.optional(__S(2752, __c86, 0)),
-          pythonFileUris: S.optional(__S(4672, __c146, 0)),
-          args: S.optional(__S(4672, __c146, 0)),
+          fileUris: S.optional(__S(2784, __c87, 0)),
+          archiveUris: S.optional(__S(2784, __c87, 0)),
+          loggingConfig: S.optional(__S(2816, __c88, 0)),
+          pythonFileUris: S.optional(__S(2784, __c87, 0)),
+          args: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "PySparkJob" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          scriptVariables: S.optional(__S(3840, __c120, 0)),
-          properties: S.optional(__S(3840, __c120, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          scriptVariables: S.optional(__S(3904, __c122, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
           queryFileUri: S.optional(S.String),
           continueOnFailure: S.optional(S.Boolean),
-          queryList: S.optional(__S(2754, __c86, 2)),
+          queryList: S.optional(__S(2818, __c88, 2)),
         }),
       ).annotate({ identifier: "HiveJob" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          loggingConfig: S.optional(__S(2752, __c86, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
+          loggingConfig: S.optional(__S(2816, __c88, 0)),
           queryFileUri: S.optional(S.String),
-          properties: S.optional(__S(3840, __c120, 0)),
-          scriptVariables: S.optional(__S(3840, __c120, 0)),
-          queryList: S.optional(__S(2754, __c86, 2)),
+          properties: S.optional(__S(3904, __c122, 0)),
+          scriptVariables: S.optional(__S(3904, __c122, 0)),
+          queryList: S.optional(__S(2818, __c88, 2)),
         }),
       ).annotate({ identifier: "SparkSqlJob" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           clusterName: S.optional(S.String),
           clusterUuid: S.optional(S.String),
-          clusterLabels: S.optional(__S(3840, __c120, 0)),
+          clusterLabels: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "JobPlacement" });
     case 1:
@@ -10212,14 +10226,14 @@ function __c87(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           progress: S.optional(S.Number),
-          memoryMbSeconds: S.optional(S.String),
+          memoryMbSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           trackingUrl: S.optional(S.String),
-          vcoreSeconds: S.optional(S.String),
+          vcoreSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "YarnApplication" });
     case 2:
-      return S.Array(__S(2785, __c87, 1));
+      return S.Array(__S(2849, __c89, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10244,37 +10258,37 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "JobStatus" });
     case 6:
-      return S.Array(__S(2789, __c87, 5));
+      return S.Array(__S(2853, __c89, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           driverControlFilesUri: S.optional(S.String),
-          hadoopJob: S.optional(__S(2753, __c86, 1)),
-          trinoJob: S.optional(__S(2755, __c86, 3)),
+          hadoopJob: S.optional(__S(2817, __c88, 1)),
+          trinoJob: S.optional(__S(2819, __c88, 3)),
           driverOutputResourceUri: S.optional(S.String),
-          placement: S.optional(__S(2784, __c87, 0)),
+          placement: S.optional(__S(2848, __c89, 0)),
           done: S.optional(S.Boolean),
-          yarnApplications: S.optional(__S(2786, __c87, 2)),
-          pigJob: S.optional(__S(2756, __c86, 4)),
-          driverSchedulingConfig: S.optional(__S(2787, __c87, 3)),
+          yarnApplications: S.optional(__S(2850, __c89, 2)),
+          pigJob: S.optional(__S(2820, __c88, 4)),
+          driverSchedulingConfig: S.optional(__S(2851, __c89, 3)),
           jobUuid: S.optional(S.String),
-          reference: S.optional(__S(2788, __c87, 4)),
-          scheduling: S.optional(__S(2757, __c86, 5)),
-          sparkRJob: S.optional(__S(2758, __c86, 6)),
-          sparkJob: S.optional(__S(2759, __c86, 7)),
-          prestoJob: S.optional(__S(2760, __c86, 8)),
-          flinkJob: S.optional(__S(2761, __c86, 9)),
-          labels: S.optional(__S(3840, __c120, 0)),
-          pysparkJob: S.optional(__S(2762, __c86, 10)),
-          hiveJob: S.optional(__S(2763, __c86, 11)),
-          sparkSqlJob: S.optional(__S(2764, __c86, 12)),
-          status: S.optional(__S(2789, __c87, 5)),
-          statusHistory: S.optional(__S(2790, __c87, 6)),
+          reference: S.optional(__S(2852, __c89, 4)),
+          scheduling: S.optional(__S(2821, __c88, 5)),
+          sparkRJob: S.optional(__S(2822, __c88, 6)),
+          sparkJob: S.optional(__S(2823, __c88, 7)),
+          prestoJob: S.optional(__S(2824, __c88, 8)),
+          flinkJob: S.optional(__S(2825, __c88, 9)),
+          labels: S.optional(__S(3904, __c122, 0)),
+          pysparkJob: S.optional(__S(2826, __c88, 10)),
+          hiveJob: S.optional(__S(2827, __c88, 11)),
+          sparkSqlJob: S.optional(__S(2828, __c88, 12)),
+          status: S.optional(__S(2853, __c89, 5)),
+          statusHistory: S.optional(__S(2854, __c89, 6)),
         }),
       ).annotate({ identifier: "Job" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10291,14 +10305,14 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CancelProjectsRegionsOperationsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           semanticQueryId: S.optional(S.String.pipe(T.Query())),
-          executionId: S.optional(S.String.pipe(T.Query())),
+          executionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -10314,17 +10328,17 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          recommendedProperties: S.optional(__S(3840, __c120, 0)),
+          recommendedProperties: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "ComputeTuningConfigResponse" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2916, __c91, 4),
+          __S(2980, __c93, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10339,7 +10353,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAutoscalingPoliciesRequest" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10373,9 +10387,9 @@ function __c91(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          yarnConfig: S.optional(__S(2913, __c91, 1)),
+          yarnConfig: S.optional(__S(2977, __c93, 1)),
           cooldownPeriod: S.optional(S.String),
-          sparkStandaloneConfig: S.optional(__S(2914, __c91, 2)),
+          sparkStandaloneConfig: S.optional(__S(2978, __c93, 2)),
         }),
       ).annotate({ identifier: "BasicAutoscalingAlgorithm" });
     case 4:
@@ -10383,21 +10397,21 @@ function __c91(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           clusterType: S.optional(S.String),
-          secondaryWorkerConfig: S.optional(__S(2912, __c91, 0)),
+          secondaryWorkerConfig: S.optional(__S(2976, __c93, 0)),
           name: S.optional(S.String),
-          workerConfig: S.optional(__S(2912, __c91, 0)),
-          labels: S.optional(__S(3840, __c120, 0)),
-          basicAlgorithm: S.optional(__S(2915, __c91, 3)),
+          workerConfig: S.optional(__S(2976, __c93, 0)),
+          labels: S.optional(__S(3904, __c122, 0)),
+          basicAlgorithm: S.optional(__S(2979, __c93, 3)),
         }),
       ).annotate({ identifier: "AutoscalingPolicy" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3111, __c97, 7),
+          __S(3175, __c99, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             batchId: S.optional(S.String.pipe(T.Query())),
@@ -10414,13 +10428,13 @@ function __c92(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsBatchesRequest" });
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10430,7 +10444,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "SparkHistoryServerConfig" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10441,24 +10455,24 @@ function __c95(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pypiRepositoryConfig: S.optional(__S(3040, __c95, 0)),
+          pypiRepositoryConfig: S.optional(__S(3104, __c97, 0)),
         }),
       ).annotate({ identifier: "RepositoryConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scenarios: S.optional(__S(2976, __c93, 0)),
+          scenarios: S.optional(__S(3040, __c95, 0)),
         }),
       ).annotate({ identifier: "AutotuningConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           containerImage: S.optional(S.String),
-          repositoryConfig: S.optional(__S(3041, __c95, 1)),
-          autotuningConfig: S.optional(__S(3042, __c95, 2)),
+          repositoryConfig: S.optional(__S(3105, __c97, 1)),
+          autotuningConfig: S.optional(__S(3106, __c97, 2)),
           version: S.optional(S.String),
           cohort: S.optional(S.String),
-          properties: S.optional(__S(3840, __c120, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "RuntimeConfig" });
     case 4:
@@ -10472,11 +10486,11 @@ function __c95(j: number): any {
         S.Struct({
           kmsKey: S.optional(S.String),
           idleTtl: S.optional(S.String),
-          resourceManagerTags: S.optional(__S(3840, __c120, 0)),
+          resourceManagerTags: S.optional(__S(3904, __c122, 0)),
           serviceAccount: S.optional(S.String),
           stagingBucket: S.optional(S.String),
-          authenticationConfig: S.optional(__S(3044, __c95, 4)),
-          networkTags: S.optional(__S(4672, __c146, 0)),
+          authenticationConfig: S.optional(__S(3108, __c97, 4)),
+          networkTags: S.optional(__S(2784, __c87, 0)),
           subnetworkUri: S.optional(S.String),
           networkUri: S.optional(S.String),
           ttl: S.optional(S.String),
@@ -10485,34 +10499,34 @@ function __c95(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          sparkHistoryServerConfig: S.optional(__S(3008, __c94, 0)),
+          sparkHistoryServerConfig: S.optional(__S(3072, __c96, 0)),
           metastoreService: S.optional(S.String),
         }),
       ).annotate({ identifier: "PeripheralsConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          executionConfig: S.optional(__S(3045, __c95, 5)),
-          peripheralsConfig: S.optional(__S(3046, __c95, 6)),
+          executionConfig: S.optional(__S(3109, __c97, 5)),
+          peripheralsConfig: S.optional(__S(3110, __c97, 6)),
         }),
       ).annotate({ identifier: "EnvironmentConfig" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          milliAcceleratorA10040: S.optional(S.String),
-          milliAccelerator: S.optional(S.String),
-          shuffleStorageGbPremium: S.optional(S.String),
-          shuffleStorageGb: S.optional(S.String),
-          milliAcceleratorL4: S.optional(S.String),
+          milliAcceleratorA10040: S.optional(S.BigInt.pipe(T.BigIntString())),
+          milliAccelerator: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shuffleStorageGbPremium: S.optional(S.BigInt.pipe(T.BigIntString())),
+          shuffleStorageGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          milliAcceleratorL4: S.optional(S.BigInt.pipe(T.BigIntString())),
           snapshotTime: S.optional(S.String),
           acceleratorType: S.optional(S.String),
-          milliDcu: S.optional(S.String),
-          milliDcuPremium: S.optional(S.String),
-          milliAcceleratorA10080: S.optional(S.String),
+          milliDcu: S.optional(S.BigInt.pipe(T.BigIntString())),
+          milliDcuPremium: S.optional(S.BigInt.pipe(T.BigIntString())),
+          milliAcceleratorA10080: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UsageSnapshot" });
     case 1:
@@ -10531,79 +10545,79 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "ValueInfo" });
     case 3:
-      return S.Record(S.String, __S(3074, __c96, 2));
+      return S.Record(S.String, __S(3138, __c98, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          autotuningProperties: S.optional(__S(3075, __c96, 3)),
+          autotuningProperties: S.optional(__S(3139, __c98, 3)),
         }),
       ).annotate({ identifier: "PropertiesInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          milliAcceleratorSecondsA10040: S.optional(S.String),
-          milliAcceleratorSecondsL4: S.optional(S.String),
+          milliAcceleratorSecondsA10040: S.optional(S.BigInt.pipe(T.BigIntString())),
+          milliAcceleratorSecondsL4: S.optional(S.BigInt.pipe(T.BigIntString())),
           acceleratorType: S.optional(S.String),
-          shuffleStorageGbSeconds: S.optional(S.String),
-          milliDcuSeconds: S.optional(S.String),
+          shuffleStorageGbSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          milliDcuSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
-          milliAcceleratorSecondsA10080: S.optional(S.String),
-          milliAcceleratorSeconds: S.optional(S.String),
+          milliAcceleratorSecondsA10080: S.optional(S.BigInt.pipe(T.BigIntString())),
+          milliAcceleratorSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UsageMetrics" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          currentUsage: S.optional(__S(3072, __c96, 0)),
-          endpoints: S.optional(__S(3840, __c120, 0)),
-          cohortInfo: S.optional(__S(3073, __c96, 1)),
+          currentUsage: S.optional(__S(3136, __c98, 0)),
+          endpoints: S.optional(__S(3904, __c122, 0)),
+          cohortInfo: S.optional(__S(3137, __c98, 1)),
           outputUri: S.optional(S.String),
-          propertiesInfo: S.optional(__S(3076, __c96, 4)),
-          approximateUsage: S.optional(__S(3077, __c96, 5)),
+          propertiesInfo: S.optional(__S(3140, __c98, 4)),
+          approximateUsage: S.optional(__S(3141, __c98, 5)),
           diagnosticOutputUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "RuntimeInfo" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          queryVariables: S.optional(__S(3840, __c120, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          queryVariables: S.optional(__S(3904, __c122, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
           queryFileUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "SparkSqlBatch" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          params: S.optional(__S(3840, __c120, 0)),
+          params: S.optional(__S(3904, __c122, 0)),
           notebookFileUri: S.optional(S.String),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          fileUris: S.optional(__S(4672, __c146, 0)),
-          pythonFileUris: S.optional(__S(4672, __c146, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          archiveUris: S.optional(__S(2784, __c87, 0)),
+          fileUris: S.optional(__S(2784, __c87, 0)),
+          pythonFileUris: S.optional(__S(2784, __c87, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "PySparkNotebookBatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
-          pythonFileUris: S.optional(__S(4672, __c146, 0)),
-          archiveUris: S.optional(__S(4672, __c146, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
+          pythonFileUris: S.optional(__S(2784, __c87, 0)),
+          archiveUris: S.optional(__S(2784, __c87, 0)),
           mainPythonFileUri: S.optional(S.String),
-          fileUris: S.optional(__S(4672, __c146, 0)),
-          args: S.optional(__S(4672, __c146, 0)),
+          fileUris: S.optional(__S(2784, __c87, 0)),
+          args: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "PySparkBatch" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          fileUris: S.optional(__S(4672, __c146, 0)),
+          archiveUris: S.optional(__S(2784, __c87, 0)),
+          fileUris: S.optional(__S(2784, __c87, 0)),
           mainRFileUri: S.optional(S.String),
-          args: S.optional(__S(4672, __c146, 0)),
+          args: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "SparkRBatch" });
     case 4:
@@ -10615,14 +10629,14 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "StateHistory" });
     case 5:
-      return S.Array(__S(3108, __c97, 4));
+      return S.Array(__S(3172, __c99, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          archiveUris: S.optional(__S(4672, __c146, 0)),
-          args: S.optional(__S(4672, __c146, 0)),
-          fileUris: S.optional(__S(4672, __c146, 0)),
-          jarFileUris: S.optional(__S(4672, __c146, 0)),
+          archiveUris: S.optional(__S(2784, __c87, 0)),
+          args: S.optional(__S(2784, __c87, 0)),
+          fileUris: S.optional(__S(2784, __c87, 0)),
+          jarFileUris: S.optional(__S(2784, __c87, 0)),
           mainClass: S.optional(S.String),
           mainJarFileUri: S.optional(S.String),
         }),
@@ -10630,34 +10644,34 @@ function __c97(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          runtimeInfo: S.optional(__S(3078, __c96, 6)),
+          runtimeInfo: S.optional(__S(3142, __c98, 6)),
           uuid: S.optional(S.String),
           stateTime: S.optional(S.String),
-          sparkSqlBatch: S.optional(__S(3104, __c97, 0)),
-          pysparkNotebookBatch: S.optional(__S(3105, __c97, 1)),
-          pysparkBatch: S.optional(__S(3106, __c97, 2)),
+          sparkSqlBatch: S.optional(__S(3168, __c99, 0)),
+          pysparkNotebookBatch: S.optional(__S(3169, __c99, 1)),
+          pysparkBatch: S.optional(__S(3170, __c99, 2)),
           name: S.optional(S.String),
-          sparkRBatch: S.optional(__S(3107, __c97, 3)),
-          runtimeConfig: S.optional(__S(3043, __c95, 3)),
-          stateHistory: S.optional(__S(3109, __c97, 5)),
+          sparkRBatch: S.optional(__S(3171, __c99, 3)),
+          runtimeConfig: S.optional(__S(3107, __c97, 3)),
+          stateHistory: S.optional(__S(3173, __c99, 5)),
           state: S.optional(S.String),
           operation: S.optional(S.String),
-          environmentConfig: S.optional(__S(3047, __c95, 7)),
+          environmentConfig: S.optional(__S(3111, __c97, 7)),
           creator: S.optional(S.String),
           createTime: S.optional(S.String),
-          sparkBatch: S.optional(__S(3110, __c97, 6)),
-          labels: S.optional(__S(3840, __c120, 0)),
+          sparkBatch: S.optional(__S(3174, __c99, 6)),
+          labels: S.optional(__S(3904, __c122, 0)),
           stateMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "Batch" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3202, __c100, 2),
+          __S(3266, __c102, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10674,7 +10688,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSessionsRequest" });
   }
 }
-function __c99(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10685,7 +10699,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "JupyterConfig" });
   }
 }
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10696,36 +10710,36 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "SessionStateHistory" });
     case 1:
-      return S.Array(__S(3200, __c100, 0));
+      return S.Array(__S(3264, __c102, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           uuid: S.optional(S.String),
-          labels: S.optional(__S(3840, __c120, 0)),
+          labels: S.optional(__S(3904, __c122, 0)),
           user: S.optional(S.String),
-          runtimeInfo: S.optional(__S(3078, __c96, 6)),
+          runtimeInfo: S.optional(__S(3142, __c98, 6)),
           creator: S.optional(S.String),
-          stateHistory: S.optional(__S(3201, __c100, 1)),
+          stateHistory: S.optional(__S(3265, __c102, 1)),
           name: S.optional(S.String),
-          runtimeConfig: S.optional(__S(3043, __c95, 3)),
+          runtimeConfig: S.optional(__S(3107, __c97, 3)),
           createTime: S.optional(S.String),
           state: S.optional(S.String),
           stateTime: S.optional(S.String),
-          environmentConfig: S.optional(__S(3047, __c95, 7)),
+          environmentConfig: S.optional(__S(3111, __c97, 7)),
           stateMessage: S.optional(S.String),
-          jupyterSession: S.optional(__S(3168, __c99, 0)),
-          sparkConnectSession: S.optional(__S(2688, __c84, 0)),
+          jupyterSession: S.optional(__S(3232, __c101, 0)),
+          sparkConnectSession: S.optional(__S(2720, __c85, 0)),
           sessionTemplate: S.optional(S.String),
         }),
       ).annotate({ identifier: "Session" });
   }
 }
-function __c101(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3264, __c102, 0),
+          __S(3328, __c104, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10740,33 +10754,33 @@ function __c101(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSessionTemplatesRequest" });
   }
 }
-function __c102(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(3840, __c120, 0)),
+          labels: S.optional(__S(3904, __c122, 0)),
           updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
           description: S.optional(S.String),
           uuid: S.optional(S.String),
-          sparkConnectSession: S.optional(__S(2688, __c84, 0)),
+          sparkConnectSession: S.optional(__S(2720, __c85, 0)),
           creator: S.optional(S.String),
-          jupyterSession: S.optional(__S(3168, __c99, 0)),
-          runtimeConfig: S.optional(__S(3043, __c95, 3)),
-          environmentConfig: S.optional(__S(3047, __c95, 7)),
+          jupyterSession: S.optional(__S(3232, __c101, 0)),
+          runtimeConfig: S.optional(__S(3107, __c97, 3)),
+          environmentConfig: S.optional(__S(3111, __c97, 7)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SessionTemplate" });
   }
 }
-function __c103(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3435, __c107, 11),
+          __S(3499, __c109, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10781,7 +10795,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsWorkflowTemplatesRequest" });
   }
 }
-function __c104(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10793,7 +10807,7 @@ function __c104(j: number): any {
         }),
       ).annotate({ identifier: "InstanceReference" });
     case 1:
-      return S.Array(__S(3328, __c104, 0));
+      return S.Array(__S(3392, __c106, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10823,48 +10837,48 @@ function __c104(j: number): any {
         }),
       ).annotate({ identifier: "InstanceSelectionResult" });
     case 6:
-      return S.Array(__S(3333, __c104, 5));
+      return S.Array(__S(3397, __c106, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          provisionedIops: S.optional(S.String),
-          provisionedThroughput: S.optional(S.String),
+          provisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
+          provisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           diskType: S.optional(S.String),
           diskSizeGb: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AttachedDiskConfig" });
     case 8:
-      return S.Array(__S(3335, __c104, 7));
+      return S.Array(__S(3399, __c106, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          bootDiskProvisionedThroughput: S.optional(S.String),
+          bootDiskProvisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           bootDiskType: S.optional(S.String),
-          attachedDiskConfigs: S.optional(__S(3336, __c104, 8)),
+          attachedDiskConfigs: S.optional(__S(3400, __c106, 8)),
           numLocalSsds: S.optional(S.Number),
           bootDiskSizeGb: S.optional(S.Number),
-          bootDiskProvisionedIops: S.optional(S.String),
+          bootDiskProvisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
           localSsdInterface: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiskConfig" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          machineTypes: S.optional(__S(4672, __c146, 0)),
-          diskConfig: S.optional(__S(3337, __c104, 9)),
+          machineTypes: S.optional(__S(2784, __c87, 0)),
+          diskConfig: S.optional(__S(3401, __c106, 9)),
           rank: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InstanceSelection" });
     case 11:
-      return S.Array(__S(3338, __c104, 10));
+      return S.Array(__S(3402, __c106, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          instanceMachineTypes: S.optional(__S(3840, __c120, 0)),
-          provisioningModelMix: S.optional(__S(3332, __c104, 4)),
-          instanceSelectionResults: S.optional(__S(3334, __c104, 6)),
-          instanceSelectionList: S.optional(__S(3339, __c104, 11)),
+          instanceMachineTypes: S.optional(__S(3904, __c122, 0)),
+          provisioningModelMix: S.optional(__S(3396, __c106, 4)),
+          instanceSelectionResults: S.optional(__S(3398, __c106, 6)),
+          instanceSelectionList: S.optional(__S(3403, __c106, 11)),
         }),
       ).annotate({ identifier: "InstanceFlexibilityPolicy" });
     case 13:
@@ -10875,38 +10889,38 @@ function __c104(j: number): any {
         }),
       ).annotate({ identifier: "AcceleratorConfig" });
     case 14:
-      return S.Array(__S(3341, __c104, 13));
+      return S.Array(__S(3405, __c106, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           minCpuPlatform: S.optional(S.String),
           imageUri: S.optional(S.String),
           isPreemptible: S.optional(S.Boolean),
-          instanceReferences: S.optional(__S(3329, __c104, 1)),
+          instanceReferences: S.optional(__S(3393, __c106, 1)),
           minNumInstances: S.optional(S.Number),
-          managedGroupConfig: S.optional(__S(3330, __c104, 2)),
-          startupConfig: S.optional(__S(3331, __c104, 3)),
-          instanceFlexibilityPolicy: S.optional(__S(3340, __c104, 12)),
+          managedGroupConfig: S.optional(__S(3394, __c106, 2)),
+          startupConfig: S.optional(__S(3395, __c106, 3)),
+          instanceFlexibilityPolicy: S.optional(__S(3404, __c106, 12)),
           preemptibility: S.optional(S.String),
-          diskConfig: S.optional(__S(3337, __c104, 9)),
+          diskConfig: S.optional(__S(3401, __c106, 9)),
           machineTypeUri: S.optional(S.String),
           numInstances: S.optional(S.Number),
-          instanceNames: S.optional(__S(4672, __c146, 0)),
-          accelerators: S.optional(__S(3342, __c104, 14)),
+          instanceNames: S.optional(__S(2784, __c87, 0)),
+          accelerators: S.optional(__S(3406, __c106, 14)),
         }),
       ).annotate({ identifier: "InstanceGroupConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          nodeGroupConfig: S.optional(__S(3343, __c104, 15)),
+          nodeGroupConfig: S.optional(__S(3407, __c106, 15)),
           name: S.optional(S.String),
-          roles: S.optional(__S(2976, __c93, 0)),
-          labels: S.optional(__S(3840, __c120, 0)),
+          roles: S.optional(__S(3040, __c95, 0)),
+          labels: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "NodeGroup" });
   }
 }
-function __c105(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10919,7 +10933,7 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enableHttpPortAccess: S.optional(S.Boolean),
-          httpPorts: S.optional(__S(3840, __c120, 0)),
+          httpPorts: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "EndpointConfig" });
     case 2:
@@ -10949,12 +10963,12 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           acceleratorType: S.optional(S.String),
-          acceleratorCount: S.optional(S.String),
+          acceleratorCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpuPartitionSize: S.optional(S.String),
         }),
       ).annotate({ identifier: "GkeNodePoolAcceleratorConfig" });
     case 6:
-      return S.Array(__S(3365, __c105, 5));
+      return S.Array(__S(3429, __c107, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -10965,32 +10979,32 @@ function __c105(j: number): any {
           bootDiskKmsKey: S.optional(S.String),
           localSsdCount: S.optional(S.Number),
           machineType: S.optional(S.String),
-          accelerators: S.optional(__S(3366, __c105, 6)),
+          accelerators: S.optional(__S(3430, __c107, 6)),
         }),
       ).annotate({ identifier: "GkeNodeConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          autoscaling: S.optional(__S(3364, __c105, 4)),
-          locations: S.optional(__S(4672, __c146, 0)),
-          config: S.optional(__S(3367, __c105, 7)),
+          autoscaling: S.optional(__S(3428, __c107, 4)),
+          locations: S.optional(__S(2784, __c87, 0)),
+          config: S.optional(__S(3431, __c107, 7)),
         }),
       ).annotate({ identifier: "GkeNodePoolConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          roles: S.optional(__S(2976, __c93, 0)),
+          roles: S.optional(__S(3040, __c95, 0)),
           nodePool: S.optional(S.String),
-          nodePoolConfig: S.optional(__S(3368, __c105, 8)),
+          nodePoolConfig: S.optional(__S(3432, __c107, 8)),
         }),
       ).annotate({ identifier: "GkeNodePoolTarget" });
     case 10:
-      return S.Array(__S(3369, __c105, 9));
+      return S.Array(__S(3433, __c107, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          namespacedGkeDeploymentTarget: S.optional(__S(3363, __c105, 3)),
-          nodePoolTarget: S.optional(__S(3370, __c105, 10)),
+          namespacedGkeDeploymentTarget: S.optional(__S(3427, __c107, 3)),
+          nodePoolTarget: S.optional(__S(3434, __c107, 10)),
           gkeClusterTarget: S.optional(S.String),
         }),
       ).annotate({ identifier: "GkeClusterConfig" });
@@ -11016,11 +11030,11 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nodeGroupId: S.optional(S.String),
-          nodeGroup: S.optional(__S(3344, __c104, 16)),
+          nodeGroup: S.optional(__S(3408, __c106, 16)),
         }),
       ).annotate({ identifier: "AuxiliaryNodeGroup" });
     case 15:
-      return S.Array(__S(3374, __c105, 14));
+      return S.Array(__S(3438, __c107, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -11040,7 +11054,7 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           consumeReservationType: S.optional(S.String),
-          values: S.optional(__S(4672, __c146, 0)),
+          values: S.optional(__S(2784, __c87, 0)),
           key: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReservationAffinity" });
@@ -11066,20 +11080,20 @@ function __c105(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountScopes: S.optional(__S(4672, __c146, 0)),
-          shieldedInstanceConfig: S.optional(__S(3377, __c105, 17)),
-          resourceManagerTags: S.optional(__S(3840, __c120, 0)),
-          reservationAffinity: S.optional(__S(3378, __c105, 18)),
-          confidentialInstanceConfig: S.optional(__S(3379, __c105, 19)),
+          serviceAccountScopes: S.optional(__S(2784, __c87, 0)),
+          shieldedInstanceConfig: S.optional(__S(3441, __c107, 17)),
+          resourceManagerTags: S.optional(__S(3904, __c122, 0)),
+          reservationAffinity: S.optional(__S(3442, __c107, 18)),
+          confidentialInstanceConfig: S.optional(__S(3443, __c107, 19)),
           networkUri: S.optional(S.String),
           subnetworkUri: S.optional(S.String),
           zoneUri: S.optional(S.String),
-          tags: S.optional(__S(4672, __c146, 0)),
-          autoZoneExcludeZoneUris: S.optional(__S(4672, __c146, 0)),
-          multiZoneConfig: S.optional(__S(3380, __c105, 20)),
-          metadata: S.optional(__S(3840, __c120, 0)),
+          tags: S.optional(__S(2784, __c87, 0)),
+          autoZoneExcludeZoneUris: S.optional(__S(2784, __c87, 0)),
+          multiZoneConfig: S.optional(__S(3444, __c107, 20)),
+          metadata: S.optional(__S(3904, __c122, 0)),
           privateIpv6GoogleAccess: S.optional(S.String),
-          nodeGroupAffinity: S.optional(__S(3381, __c105, 21)),
+          nodeGroupAffinity: S.optional(__S(3445, __c107, 21)),
           serviceAccount: S.optional(S.String),
           internalIpOnly: S.optional(S.Boolean),
         }),
@@ -11114,22 +11128,22 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enableSsh: S.optional(S.Boolean),
-          userServiceAccountMapping: S.optional(__S(3840, __c120, 0)),
+          userServiceAccountMapping: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "IdentityConfig" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          kerberosConfig: S.optional(__S(3384, __c105, 24)),
-          identityConfig: S.optional(__S(3385, __c105, 25)),
+          kerberosConfig: S.optional(__S(3448, __c107, 24)),
+          identityConfig: S.optional(__S(3449, __c107, 25)),
         }),
       ).annotate({ identifier: "SecurityConfig" });
     case 27:
       return S.suspend(() =>
         S.Struct({
           imageVersion: S.optional(S.String),
-          properties: S.optional(__S(3840, __c120, 0)),
-          optionalComponents: S.optional(__S(2976, __c93, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
+          optionalComponents: S.optional(__S(3040, __c95, 0)),
         }),
       ).annotate({ identifier: "SoftwareConfig" });
     case 28:
@@ -11140,81 +11154,81 @@ function __c105(j: number): any {
         }),
       ).annotate({ identifier: "NodeInitializationAction" });
     case 29:
-      return S.Array(__S(3388, __c105, 28));
+      return S.Array(__S(3452, __c107, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
           metricSource: S.optional(S.String),
-          metricOverrides: S.optional(__S(4672, __c146, 0)),
+          metricOverrides: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "Metric" });
     case 31:
-      return S.Array(__S(3390, __c105, 30));
+      return S.Array(__S(3454, __c107, 30));
   }
 }
-function __c106(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(3391, __c105, 31)),
+          metrics: S.optional(__S(3455, __c107, 31)),
         }),
       ).annotate({ identifier: "DataprocMetricConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schedulingConfig: S.optional(__S(3360, __c105, 0)),
+          schedulingConfig: S.optional(__S(3424, __c107, 0)),
           tempBucket: S.optional(S.String),
-          endpointConfig: S.optional(__S(3361, __c105, 1)),
-          secondaryWorkerFlexibleConfig: S.optional(__S(3362, __c105, 2)),
-          gkeClusterConfig: S.optional(__S(3371, __c105, 11)),
-          autoscalingConfig: S.optional(__S(3372, __c105, 12)),
+          endpointConfig: S.optional(__S(3425, __c107, 1)),
+          secondaryWorkerFlexibleConfig: S.optional(__S(3426, __c107, 2)),
+          gkeClusterConfig: S.optional(__S(3435, __c107, 11)),
+          autoscalingConfig: S.optional(__S(3436, __c107, 12)),
           clusterTier: S.optional(S.String),
-          lifecycleConfig: S.optional(__S(3373, __c105, 13)),
-          workerConfig: S.optional(__S(3343, __c104, 15)),
-          auxiliaryNodeGroups: S.optional(__S(3375, __c105, 15)),
+          lifecycleConfig: S.optional(__S(3437, __c107, 13)),
+          workerConfig: S.optional(__S(3407, __c106, 15)),
+          auxiliaryNodeGroups: S.optional(__S(3439, __c107, 15)),
           diagnosticBucket: S.optional(S.String),
-          encryptionConfig: S.optional(__S(3376, __c105, 16)),
-          secondaryWorkerConfig: S.optional(__S(3343, __c104, 15)),
-          gceClusterConfig: S.optional(__S(3382, __c105, 22)),
-          metastoreConfig: S.optional(__S(3383, __c105, 23)),
-          securityConfig: S.optional(__S(3386, __c105, 26)),
-          workerFlexibleConfig: S.optional(__S(3362, __c105, 2)),
+          encryptionConfig: S.optional(__S(3440, __c107, 16)),
+          secondaryWorkerConfig: S.optional(__S(3407, __c106, 15)),
+          gceClusterConfig: S.optional(__S(3446, __c107, 22)),
+          metastoreConfig: S.optional(__S(3447, __c107, 23)),
+          securityConfig: S.optional(__S(3450, __c107, 26)),
+          workerFlexibleConfig: S.optional(__S(3426, __c107, 2)),
           configBucket: S.optional(S.String),
-          masterConfig: S.optional(__S(3343, __c104, 15)),
+          masterConfig: S.optional(__S(3407, __c106, 15)),
           clusterType: S.optional(S.String),
-          masterFlexibleConfig: S.optional(__S(3362, __c105, 2)),
+          masterFlexibleConfig: S.optional(__S(3426, __c107, 2)),
           engine: S.optional(S.String),
-          softwareConfig: S.optional(__S(3387, __c105, 27)),
-          initializationActions: S.optional(__S(3389, __c105, 29)),
-          dataprocMetricConfig: S.optional(__S(3392, __c106, 0)),
+          softwareConfig: S.optional(__S(3451, __c107, 27)),
+          initializationActions: S.optional(__S(3453, __c107, 29)),
+          dataprocMetricConfig: S.optional(__S(3456, __c108, 0)),
         }),
       ).annotate({ identifier: "ClusterConfig" });
   }
 }
-function __c107(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pigJob: S.optional(__S(2756, __c86, 4)),
-          trinoJob: S.optional(__S(2755, __c86, 3)),
-          prestoJob: S.optional(__S(2760, __c86, 8)),
+          pigJob: S.optional(__S(2820, __c88, 4)),
+          trinoJob: S.optional(__S(2819, __c88, 3)),
+          prestoJob: S.optional(__S(2824, __c88, 8)),
           stepId: S.optional(S.String),
-          sparkRJob: S.optional(__S(2758, __c86, 6)),
-          scheduling: S.optional(__S(2757, __c86, 5)),
-          pysparkJob: S.optional(__S(2762, __c86, 10)),
-          hiveJob: S.optional(__S(2763, __c86, 11)),
-          sparkSqlJob: S.optional(__S(2764, __c86, 12)),
-          flinkJob: S.optional(__S(2761, __c86, 9)),
-          labels: S.optional(__S(3840, __c120, 0)),
-          prerequisiteStepIds: S.optional(__S(4672, __c146, 0)),
-          hadoopJob: S.optional(__S(2753, __c86, 1)),
-          sparkJob: S.optional(__S(2759, __c86, 7)),
+          sparkRJob: S.optional(__S(2822, __c88, 6)),
+          scheduling: S.optional(__S(2821, __c88, 5)),
+          pysparkJob: S.optional(__S(2826, __c88, 10)),
+          hiveJob: S.optional(__S(2827, __c88, 11)),
+          sparkSqlJob: S.optional(__S(2828, __c88, 12)),
+          flinkJob: S.optional(__S(2825, __c88, 9)),
+          labels: S.optional(__S(3904, __c122, 0)),
+          prerequisiteStepIds: S.optional(__S(2784, __c87, 0)),
+          hadoopJob: S.optional(__S(2817, __c88, 1)),
+          sparkJob: S.optional(__S(2823, __c88, 7)),
         }),
       ).annotate({ identifier: "OrderedJob" });
     case 1:
-      return S.Array(__S(3424, __c107, 0));
+      return S.Array(__S(3488, __c109, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11224,38 +11238,38 @@ function __c107(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          regexes: S.optional(__S(4672, __c146, 0)),
+          regexes: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "RegexValidation" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(4672, __c146, 0)),
+          values: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "ValueValidation" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          regex: S.optional(__S(3427, __c107, 3)),
-          values: S.optional(__S(3428, __c107, 4)),
+          regex: S.optional(__S(3491, __c109, 3)),
+          values: S.optional(__S(3492, __c109, 4)),
         }),
       ).annotate({ identifier: "ParameterValidation" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(4672, __c146, 0)),
+          fields: S.optional(__S(2784, __c87, 0)),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          validation: S.optional(__S(3429, __c107, 5)),
+          validation: S.optional(__S(3493, __c109, 5)),
         }),
       ).annotate({ identifier: "TemplateParameter" });
     case 7:
-      return S.Array(__S(3430, __c107, 6));
+      return S.Array(__S(3494, __c109, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(3393, __c106, 1)),
-          labels: S.optional(__S(3840, __c120, 0)),
+          config: S.optional(__S(3457, __c108, 1)),
+          labels: S.optional(__S(3904, __c122, 0)),
           clusterName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedCluster" });
@@ -11263,26 +11277,26 @@ function __c107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zone: S.optional(S.String),
-          clusterLabels: S.optional(__S(3840, __c120, 0)),
+          clusterLabels: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "ClusterSelector" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          managedCluster: S.optional(__S(3432, __c107, 8)),
-          clusterSelector: S.optional(__S(3433, __c107, 9)),
+          managedCluster: S.optional(__S(3496, __c109, 8)),
+          clusterSelector: S.optional(__S(3497, __c109, 9)),
         }),
       ).annotate({ identifier: "WorkflowTemplatePlacement" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
-          jobs: S.optional(__S(3425, __c107, 1)),
+          jobs: S.optional(__S(3489, __c109, 1)),
           createTime: S.optional(S.String),
-          encryptionConfig: S.optional(__S(3426, __c107, 2)),
-          parameters: S.optional(__S(3431, __c107, 7)),
-          labels: S.optional(__S(3840, __c120, 0)),
-          placement: S.optional(__S(3434, __c107, 10)),
+          encryptionConfig: S.optional(__S(3490, __c109, 2)),
+          parameters: S.optional(__S(3495, __c109, 7)),
+          labels: S.optional(__S(3904, __c122, 0)),
+          placement: S.optional(__S(3498, __c109, 10)),
           dagTimeout: S.optional(S.String),
           id: S.optional(S.String),
           version: S.optional(S.Number),
@@ -11291,12 +11305,12 @@ function __c107(j: number): any {
       ).annotate({ identifier: "WorkflowTemplate" });
   }
 }
-function __c108(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2916, __c91, 4),
+          __S(2980, __c93, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -11311,12 +11325,12 @@ function __c108(j: number): any {
       ).annotate({ identifier: "CreateProjectsRegionsAutoscalingPoliciesRequest" });
   }
 }
-function __c109(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3527, __c110, 7),
+          __S(3591, __c112, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
@@ -11334,7 +11348,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "CreateProjectsRegionsClustersRequest" });
   }
 }
-function __c110(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11346,66 +11360,66 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "ClusterStatus" });
     case 1:
-      return S.Array(__S(3520, __c110, 0));
+      return S.Array(__S(3584, __c112, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sparkHistoryServerConfig: S.optional(__S(3008, __c94, 0)),
-          metastoreConfig: S.optional(__S(3383, __c105, 23)),
+          sparkHistoryServerConfig: S.optional(__S(3072, __c96, 0)),
+          metastoreConfig: S.optional(__S(3447, __c107, 23)),
         }),
       ).annotate({ identifier: "AuxiliaryServicesConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          componentVersion: S.optional(__S(3840, __c120, 0)),
-          properties: S.optional(__S(3840, __c120, 0)),
+          componentVersion: S.optional(__S(3904, __c122, 0)),
+          properties: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "KubernetesSoftwareConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           kubernetesNamespace: S.optional(S.String),
-          gkeClusterConfig: S.optional(__S(3371, __c105, 11)),
-          kubernetesSoftwareConfig: S.optional(__S(3523, __c110, 3)),
+          gkeClusterConfig: S.optional(__S(3435, __c107, 11)),
+          kubernetesSoftwareConfig: S.optional(__S(3587, __c112, 3)),
         }),
       ).annotate({ identifier: "KubernetesClusterConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          auxiliaryServicesConfig: S.optional(__S(3522, __c110, 2)),
+          auxiliaryServicesConfig: S.optional(__S(3586, __c112, 2)),
           stagingBucket: S.optional(S.String),
-          kubernetesClusterConfig: S.optional(__S(3524, __c110, 4)),
+          kubernetesClusterConfig: S.optional(__S(3588, __c112, 4)),
         }),
       ).annotate({ identifier: "VirtualClusterConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          yarnMetrics: S.optional(__S(3840, __c120, 0)),
-          hdfsMetrics: S.optional(__S(3840, __c120, 0)),
+          yarnMetrics: S.optional(__S(2368, __c74, 0)),
+          hdfsMetrics: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "ClusterMetrics" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(3393, __c106, 1)),
+          config: S.optional(__S(3457, __c108, 1)),
           projectId: S.optional(S.String),
-          status: S.optional(__S(3520, __c110, 0)),
-          statusHistory: S.optional(__S(3521, __c110, 1)),
+          status: S.optional(__S(3584, __c112, 0)),
+          statusHistory: S.optional(__S(3585, __c112, 1)),
           clusterName: S.optional(S.String),
-          labels: S.optional(__S(3840, __c120, 0)),
-          virtualClusterConfig: S.optional(__S(3525, __c110, 5)),
+          labels: S.optional(__S(3904, __c122, 0)),
+          virtualClusterConfig: S.optional(__S(3589, __c112, 5)),
           clusterUuid: S.optional(S.String),
-          metrics: S.optional(__S(3526, __c110, 6)),
+          metrics: S.optional(__S(3590, __c112, 6)),
         }),
       ).annotate({ identifier: "Cluster" });
   }
 }
-function __c111(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3344, __c104, 16),
+          __S(3408, __c106, 16),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parentOperationId: S.optional(S.String.pipe(T.Query())),
@@ -11423,12 +11437,12 @@ function __c111(j: number): any {
       ).annotate({ identifier: "CreateProjectsRegionsClustersNodeGroupsRequest" });
   }
 }
-function __c112(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3435, __c107, 11),
+          __S(3499, __c109, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -11441,40 +11455,6 @@ function __c112(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateProjectsRegionsWorkflowTemplatesRequest" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://dataproc.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsAutoscalingPoliciesRequest" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1/{+name}",
-            baseUrl: "https://dataproc.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsBatchesRequest" });
   }
 }
 function __c115(j: number): any {
@@ -11491,10 +11471,44 @@ function __c115(j: number): any {
             baseUrl: "https://dataproc.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsOperationsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsAutoscalingPoliciesRequest" });
   }
 }
 function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1/{+name}",
+            baseUrl: "https://dataproc.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsBatchesRequest" });
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1/{+name}",
+            baseUrl: "https://dataproc.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsOperationsRequest" });
+  }
+}
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11512,7 +11526,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsSessionsRequest" });
   }
 }
-function __c117(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11532,17 +11546,17 @@ function __c117(j: number): any {
       });
   }
 }
-function __c118(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          applicationEnvironmentInfo: S.optional(__S(3815, __c119, 7)),
+          applicationEnvironmentInfo: S.optional(__S(3879, __c121, 7)),
         }),
       ).annotate({ identifier: "AccessSparkApplicationEnvironmentInfoResponse" });
   }
 }
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11560,49 +11574,49 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "TaskResourceRequest" });
     case 2:
-      return S.Record(S.String, __S(3809, __c119, 1));
+      return S.Record(S.String, __S(3873, __c121, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(S.String),
+          amount: S.optional(S.BigInt.pipe(T.BigIntString())),
           vendor: S.optional(S.String),
           resourceName: S.optional(S.String),
           discoveryScript: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutorResourceRequest" });
     case 4:
-      return S.Record(S.String, __S(3811, __c119, 3));
+      return S.Record(S.String, __S(3875, __c121, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          taskResources: S.optional(__S(3810, __c119, 2)),
-          executorResources: S.optional(__S(3812, __c119, 4)),
+          taskResources: S.optional(__S(3874, __c121, 2)),
+          executorResources: S.optional(__S(3876, __c121, 4)),
           resourceProfileId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ResourceProfileInfo" });
     case 6:
-      return S.Array(__S(3813, __c119, 5));
+      return S.Array(__S(3877, __c121, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          classpathEntries: S.optional(__S(3840, __c120, 0)),
-          runtime: S.optional(__S(3808, __c119, 0)),
-          metricsProperties: S.optional(__S(3840, __c120, 0)),
-          sparkProperties: S.optional(__S(3840, __c120, 0)),
-          hadoopProperties: S.optional(__S(3840, __c120, 0)),
-          systemProperties: S.optional(__S(3840, __c120, 0)),
-          resourceProfiles: S.optional(__S(3814, __c119, 6)),
+          classpathEntries: S.optional(__S(3904, __c122, 0)),
+          runtime: S.optional(__S(3872, __c121, 0)),
+          metricsProperties: S.optional(__S(3904, __c122, 0)),
+          sparkProperties: S.optional(__S(3904, __c122, 0)),
+          hadoopProperties: S.optional(__S(3904, __c122, 0)),
+          systemProperties: S.optional(__S(3904, __c122, 0)),
+          resourceProfiles: S.optional(__S(3878, __c121, 6)),
         }),
       ).annotate({ identifier: "ApplicationEnvironmentInfo" });
   }
 }
-function __c120(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c121(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11619,7 +11633,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsSessionTemplatesRequest" });
   }
 }
-function __c122(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11637,7 +11651,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsWorkflowTemplatesRequest" });
   }
 }
-function __c123(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11654,7 +11668,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "DeleteProjectsRegionsAutoscalingPoliciesRequest" });
   }
 }
-function __c124(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11676,7 +11690,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "DeleteProjectsRegionsClustersRequest" });
   }
 }
-function __c125(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11695,7 +11709,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "DeleteProjectsRegionsJobsRequest" });
   }
 }
-function __c126(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11712,7 +11726,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DeleteProjectsRegionsOperationsRequest" });
   }
 }
-function __c127(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11730,7 +11744,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DeleteProjectsRegionsWorkflowTemplatesRequest" });
   }
 }
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11742,19 +11756,19 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          diagnosisInterval: S.optional(__S(4096, __c128, 0)),
+          diagnosisInterval: S.optional(__S(4160, __c130, 0)),
           tarballAccess: S.optional(S.String),
           tarballGcsDir: S.optional(S.String),
           yarnApplicationId: S.optional(S.String),
           job: S.optional(S.String),
-          yarnApplicationIds: S.optional(__S(4672, __c146, 0)),
-          jobs: S.optional(__S(4672, __c146, 0)),
+          yarnApplicationIds: S.optional(__S(2784, __c87, 0)),
+          jobs: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "DiagnoseClusterRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4097, __c128, 1),
+          __S(4161, __c130, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
@@ -11771,12 +11785,12 @@ function __c128(j: number): any {
       ).annotate({ identifier: "DiagnoseProjectsRegionsClustersRequest" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4161, __c130, 1),
+          __S(4225, __c132, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11791,7 +11805,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsAutoscalingPoliciesRequest" });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11802,12 +11816,12 @@ function __c130(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(4160, __c130, 0)),
+          options: S.optional(__S(4224, __c132, 0)),
         }),
       ).annotate({ identifier: "GetIamPolicyRequest" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11822,28 +11836,28 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           role: S.optional(S.String),
-          members: S.optional(__S(4672, __c146, 0)),
-          condition: S.optional(__S(4192, __c131, 0)),
+          members: S.optional(__S(2784, __c87, 0)),
+          condition: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
-      return S.Array(__S(4193, __c131, 1));
+      return S.Array(__S(4257, __c133, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(4194, __c131, 2)),
+          bindings: S.optional(__S(4258, __c133, 2)),
           version: S.optional(S.Number),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
   }
 }
-function __c132(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4161, __c130, 1),
+          __S(4225, __c132, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11858,7 +11872,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsWorkflowTemplatesRequest" });
   }
 }
-function __c133(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11878,12 +11892,12 @@ function __c133(j: number): any {
       });
   }
 }
-function __c134(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4161, __c130, 1),
+          __S(4225, __c132, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11898,12 +11912,12 @@ function __c134(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsRegionsAutoscalingPoliciesRequest" });
   }
 }
-function __c135(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4161, __c130, 1),
+          __S(4225, __c132, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11918,12 +11932,12 @@ function __c135(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsRegionsClustersRequest" });
   }
 }
-function __c136(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4161, __c130, 1),
+          __S(4225, __c132, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11938,12 +11952,12 @@ function __c136(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsRegionsJobsRequest" });
   }
 }
-function __c137(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4161, __c130, 1),
+          __S(4225, __c132, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11958,12 +11972,12 @@ function __c137(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsRegionsOperationsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4161, __c130, 1),
+          __S(4225, __c132, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -11978,7 +11992,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsRegionsWorkflowTemplatesRequest" });
   }
 }
-function __c139(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11991,7 +12005,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAutoscalingPoliciesRequest" });
   }
 }
-function __c140(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12004,7 +12018,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsBatchesRequest" });
   }
 }
-function __c141(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12017,7 +12031,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
   }
 }
-function __c142(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12030,7 +12044,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsSessionsRequest" });
   }
 }
-function __c143(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12043,14 +12057,14 @@ function __c143(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsSessionTemplatesRequest" });
   }
 }
-function __c144(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          jobId: S.optional(S.String.pipe(T.Query())),
+          jobId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12062,23 +12076,23 @@ function __c144(j: number): any {
       ).annotate({ identifier: "AccessJobProjectsLocationsBatchesSparkApplicationsRequest" });
   }
 }
-function __c145(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jobData: S.optional(__S(4736, __c148, 0)),
+          jobData: S.optional(__S(4800, __c150, 0)),
         }),
       ).annotate({ identifier: "AccessSparkApplicationJobResponse" });
   }
 }
-function __c146(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
   }
 }
-function __c147(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -12086,7 +12100,7 @@ function __c147(j: number): any {
       return S.Record(S.String, S.Number);
   }
 }
-function __c148(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12094,14 +12108,14 @@ function __c148(j: number): any {
           numActiveStages: S.optional(S.Number),
           numActiveTasks: S.optional(S.Number),
           numTasks: S.optional(S.Number),
-          stageIds: S.optional(__S(4672, __c146, 0)),
-          skippedStages: S.optional(__S(4704, __c147, 0)),
-          killTasksSummary: S.optional(__S(4705, __c147, 1)),
+          stageIds: S.optional(__S(4736, __c148, 0)),
+          skippedStages: S.optional(__S(4768, __c149, 0)),
+          killTasksSummary: S.optional(__S(4769, __c149, 1)),
           completionTime: S.optional(S.String),
           submissionTime: S.optional(S.String),
           numFailedTasks: S.optional(S.Number),
           status: S.optional(S.String),
-          sqlExecutionId: S.optional(S.String),
+          sqlExecutionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           numSkippedTasks: S.optional(S.Number),
           numKilledTasks: S.optional(S.Number),
           name: S.optional(S.String),
@@ -12111,13 +12125,13 @@ function __c148(j: number): any {
           description: S.optional(S.String),
           numCompletedStages: S.optional(S.Number),
           numCompletedIndices: S.optional(S.Number),
-          jobId: S.optional(S.String),
+          jobId: S.optional(S.BigInt.pipe(T.BigIntString())),
           numFailedStages: S.optional(S.Number),
         }),
       ).annotate({ identifier: "JobData" });
   }
 }
-function __c149(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12131,7 +12145,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsWorkflowTemplatesRequest" });
   }
 }
-function __c150(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12144,7 +12158,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "GetProjectsRegionsAutoscalingPoliciesRequest" });
   }
 }
-function __c151(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12163,7 +12177,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "GetProjectsRegionsClustersRequest" });
   }
 }
-function __c152(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12176,7 +12190,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "GetProjectsRegionsClustersNodeGroupsRequest" });
   }
 }
-function __c153(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12195,7 +12209,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "GetProjectsRegionsJobsRequest" });
   }
 }
-function __c154(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12208,7 +12222,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "GetProjectsRegionsOperationsRequest" });
   }
 }
-function __c155(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12222,7 +12236,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "GetProjectsRegionsWorkflowTemplatesRequest" });
   }
 }
-function __c156(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12234,7 +12248,7 @@ function __c156(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4992, __c156, 0),
+          __S(5056, __c158, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             region: S.String.pipe(T.Label()),
@@ -12251,12 +12265,12 @@ function __c156(j: number): any {
       ).annotate({ identifier: "InjectCredentialsProjectsRegionsClustersRequest" });
   }
 }
-function __c157(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3435, __c107, 11),
+          __S(3499, __c109, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12272,12 +12286,12 @@ function __c157(j: number): any {
       ).annotate({ identifier: "InstantiateInlineProjectsLocationsWorkflowTemplatesRequest" });
   }
 }
-function __c158(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3435, __c107, 11),
+          __S(3499, __c109, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12293,14 +12307,14 @@ function __c158(j: number): any {
       ).annotate({ identifier: "InstantiateInlineProjectsRegionsWorkflowTemplatesRequest" });
   }
 }
-function __c159(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
-          jobId: S.optional(S.String.pipe(T.Query())),
+          jobId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12312,12 +12326,12 @@ function __c159(j: number): any {
       ).annotate({ identifier: "AccessJobProjectsLocationsSessionsSparkApplicationsRequest" });
   }
 }
-function __c160(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5152, __c161, 0),
+          __S(5216, __c163, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -12332,24 +12346,24 @@ function __c160(j: number): any {
       ).annotate({ identifier: "InstantiateProjectsLocationsWorkflowTemplatesRequest" });
   }
 }
-function __c161(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(3840, __c120, 0)),
+          parameters: S.optional(__S(3904, __c122, 0)),
           requestId: S.optional(S.String),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InstantiateWorkflowTemplateRequest" });
   }
 }
-function __c162(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5152, __c161, 0),
+          __S(5216, __c163, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -12364,7 +12378,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "InstantiateProjectsRegionsWorkflowTemplatesRequest" });
   }
 }
-function __c163(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12383,20 +12397,20 @@ function __c163(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsAutoscalingPoliciesRequest" });
   }
 }
-function __c164(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2916, __c91, 4));
+      return S.Array(__S(2980, __c93, 4));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          policies: S.optional(__S(5248, __c164, 0)),
+          policies: S.optional(__S(5312, __c166, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAutoscalingPoliciesResponse" });
   }
 }
-function __c165(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12416,18 +12430,18 @@ function __c165(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsBatchesRequest" });
     case 1:
-      return S.Array(__S(3111, __c97, 7));
+      return S.Array(__S(3175, __c99, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(4672, __c146, 0)),
+          unreachable: S.optional(__S(2784, __c87, 0)),
           nextPageToken: S.optional(S.String),
-          batches: S.optional(__S(5281, __c165, 1)),
+          batches: S.optional(__S(5345, __c167, 1)),
         }),
       ).annotate({ identifier: "ListBatchesResponse" });
   }
 }
-function __c166(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12444,21 +12458,21 @@ function __c166(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsOperationsRequest" });
   }
 }
-function __c167(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2627, __c82, 3));
+      return S.Array(__S(2659, __c83, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(4672, __c146, 0)),
+          unreachable: S.optional(__S(2784, __c87, 0)),
           nextPageToken: S.optional(S.String),
-          operations: S.optional(__S(5344, __c167, 0)),
+          operations: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12477,17 +12491,17 @@ function __c168(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsSessionsRequest" });
     case 1:
-      return S.Array(__S(3202, __c100, 2));
+      return S.Array(__S(3266, __c102, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessions: S.optional(__S(5377, __c168, 1)),
+          sessions: S.optional(__S(5441, __c170, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }
 }
-function __c169(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12506,17 +12520,17 @@ function __c169(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsSessionTemplatesRequest" });
     case 1:
-      return S.Array(__S(3264, __c102, 0));
+      return S.Array(__S(3328, __c104, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          sessionTemplates: S.optional(__S(5409, __c169, 1)),
+          sessionTemplates: S.optional(__S(5473, __c171, 1)),
         }),
       ).annotate({ identifier: "ListSessionTemplatesResponse" });
   }
 }
-function __c170(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12535,21 +12549,21 @@ function __c170(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsWorkflowTemplatesRequest" });
   }
 }
-function __c171(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3435, __c107, 11));
+      return S.Array(__S(3499, __c109, 11));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(4672, __c146, 0)),
+          unreachable: S.optional(__S(2784, __c87, 0)),
           nextPageToken: S.optional(S.String),
-          templates: S.optional(__S(5472, __c171, 0)),
+          templates: S.optional(__S(5536, __c173, 0)),
         }),
       ).annotate({ identifier: "ListWorkflowTemplatesResponse" });
   }
 }
-function __c172(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12568,7 +12582,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "ListProjectsRegionsAutoscalingPoliciesRequest" });
   }
 }
-function __c173(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12588,17 +12602,17 @@ function __c173(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsRegionsClustersRequest" });
     case 1:
-      return S.Array(__S(3527, __c110, 7));
+      return S.Array(__S(3591, __c112, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          clusters: S.optional(__S(5537, __c173, 1)),
+          clusters: S.optional(__S(5601, __c175, 1)),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
 }
-function __c174(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12619,12 +12633,12 @@ function __c174(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          buildInfo: S.optional(__S(5602, __c175, 2)),
+          buildInfo: S.optional(__S(5666, __c177, 2)),
         }),
       ).annotate({ identifier: "AccessSparkApplicationNativeBuildInfoResponse" });
   }
 }
-function __c175(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12634,17 +12648,17 @@ function __c175(j: number): any {
         }),
       ).annotate({ identifier: "BuildInfo" });
     case 1:
-      return S.Array(__S(5600, __c175, 0));
+      return S.Array(__S(5664, __c177, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           buildClass: S.optional(S.String),
-          buildInfo: S.optional(__S(5601, __c175, 1)),
+          buildInfo: S.optional(__S(5665, __c177, 1)),
         }),
       ).annotate({ identifier: "NativeBuildInfoUiData" });
   }
 }
-function __c176(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12666,18 +12680,18 @@ function __c176(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsRegionsJobsRequest" });
     case 1:
-      return S.Array(__S(2791, __c87, 7));
+      return S.Array(__S(2855, __c89, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobs: S.optional(__S(5633, __c176, 1)),
+          jobs: S.optional(__S(5697, __c178, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(4672, __c146, 0)),
+          unreachable: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
 }
-function __c177(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12694,7 +12708,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "ListProjectsRegionsOperationsRequest" });
   }
 }
-function __c178(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12713,12 +12727,12 @@ function __c178(j: number): any {
       ).annotate({ identifier: "ListProjectsRegionsWorkflowTemplatesRequest" });
   }
 }
-function __c179(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3264, __c102, 0),
+          __S(3328, __c104, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -12733,12 +12747,12 @@ function __c179(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsSessionTemplatesRequest" });
   }
 }
-function __c180(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3527, __c110, 7),
+          __S(3591, __c112, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -12758,12 +12772,12 @@ function __c180(j: number): any {
       ).annotate({ identifier: "PatchProjectsRegionsClustersRequest" });
   }
 }
-function __c181(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2791, __c87, 7),
+          __S(2855, __c89, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
@@ -12781,7 +12795,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "PatchProjectsRegionsJobsRequest" });
   }
 }
-function __c182(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12794,27 +12808,27 @@ function __c182(j: number): any {
         S.Struct({
           repairAction: S.optional(S.String),
           id: S.optional(S.String),
-          instanceNames: S.optional(__S(4672, __c146, 0)),
+          instanceNames: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "NodePool" });
     case 2:
-      return S.Array(__S(5825, __c182, 1));
+      return S.Array(__S(5889, __c184, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           dataprocSuperUser: S.optional(S.Boolean),
           clusterUuid: S.optional(S.String),
           requestId: S.optional(S.String),
-          cluster: S.optional(__S(5824, __c182, 0)),
+          cluster: S.optional(__S(5888, __c184, 0)),
           gracefulDecommissionTimeout: S.optional(S.String),
           parentOperationId: S.optional(S.String),
-          nodePools: S.optional(__S(5826, __c182, 2)),
+          nodePools: S.optional(__S(5890, __c184, 2)),
         }),
       ).annotate({ identifier: "RepairClusterRequest" });
     case 4:
       return S.suspend(() =>
         S.Extend(
-          __S(5827, __c182, 3),
+          __S(5891, __c184, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             clusterName: S.String.pipe(T.Label()),
@@ -12831,20 +12845,20 @@ function __c182(j: number): any {
       ).annotate({ identifier: "RepairProjectsRegionsClustersRequest" });
   }
 }
-function __c183(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repairAction: S.optional(S.String),
           requestId: S.optional(S.String),
-          instanceNames: S.optional(__S(4672, __c146, 0)),
+          instanceNames: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "RepairNodeGroupRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(5856, __c183, 0),
+          __S(5920, __c185, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -12859,7 +12873,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "RepairProjectsRegionsClustersNodeGroupsRequest" });
   }
 }
-function __c184(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12873,7 +12887,7 @@ function __c184(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(5888, __c184, 0),
+          __S(5952, __c186, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -12888,7 +12902,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "ResizeProjectsRegionsClustersNodeGroupsRequest" });
   }
 }
-function __c185(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12909,80 +12923,80 @@ function __c185(j: number): any {
       ).annotate({ identifier: "SearchExecutorsProjectsLocationsBatchesSparkApplicationsRequest" });
   }
 }
-function __c186(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6018, __c188, 2));
+      return S.Array(__S(6082, __c190, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sparkApplicationExecutors: S.optional(__S(5952, __c186, 0)),
+          sparkApplicationExecutors: S.optional(__S(6016, __c188, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSparkApplicationExecutorsResponse" });
   }
 }
-function __c187(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalOffHeapStorageMemory: S.optional(S.String),
-          usedOnHeapStorageMemory: S.optional(S.String),
-          totalOnHeapStorageMemory: S.optional(S.String),
-          usedOffHeapStorageMemory: S.optional(S.String),
+          totalOffHeapStorageMemory: S.optional(S.BigInt.pipe(T.BigIntString())),
+          usedOnHeapStorageMemory: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalOnHeapStorageMemory: S.optional(S.BigInt.pipe(T.BigIntString())),
+          usedOffHeapStorageMemory: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MemoryMetrics" });
   }
 }
-function __c188(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          addresses: S.optional(__S(4672, __c146, 0)),
+          addresses: S.optional(__S(2784, __c87, 0)),
         }),
       ).annotate({ identifier: "ResourceInformation" });
     case 1:
-      return S.Record(S.String, __S(6016, __c188, 0));
+      return S.Record(S.String, __S(6080, __c190, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           resourceProfileId: S.optional(S.Number),
-          resources: S.optional(__S(6017, __c188, 1)),
+          resources: S.optional(__S(6081, __c190, 1)),
           maxTasks: S.optional(S.Number),
           executorId: S.optional(S.String),
           hostPort: S.optional(S.String),
-          totalShuffleRead: S.optional(S.String),
-          memoryUsed: S.optional(S.String),
-          totalInputBytes: S.optional(S.String),
+          totalShuffleRead: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalInputBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           totalTasks: S.optional(S.Number),
           removeTime: S.optional(S.String),
           isActive: S.optional(S.Boolean),
-          maxMemory: S.optional(S.String),
+          maxMemory: S.optional(S.BigInt.pipe(T.BigIntString())),
           completedTasks: S.optional(S.Number),
           rddBlocks: S.optional(S.Number),
           isExcluded: S.optional(S.Boolean),
-          totalGcTimeMillis: S.optional(S.String),
+          totalGcTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           activeTasks: S.optional(S.Number),
-          excludedInStages: S.optional(__S(4672, __c146, 0)),
-          peakMemoryMetrics: S.optional(__S(2368, __c74, 0)),
+          excludedInStages: S.optional(__S(4736, __c148, 0)),
+          peakMemoryMetrics: S.optional(__S(2400, __c75, 0)),
           addTime: S.optional(S.String),
           failedTasks: S.optional(S.Number),
-          diskUsed: S.optional(S.String),
+          diskUsed: S.optional(S.BigInt.pipe(T.BigIntString())),
           totalCores: S.optional(S.Number),
-          totalShuffleWrite: S.optional(S.String),
-          executorLogs: S.optional(__S(3840, __c120, 0)),
-          memoryMetrics: S.optional(__S(5984, __c187, 0)),
-          attributes: S.optional(__S(3840, __c120, 0)),
-          totalDurationMillis: S.optional(S.String),
+          totalShuffleWrite: S.optional(S.BigInt.pipe(T.BigIntString())),
+          executorLogs: S.optional(__S(3904, __c122, 0)),
+          memoryMetrics: S.optional(__S(6048, __c189, 0)),
+          attributes: S.optional(__S(3904, __c122, 0)),
+          totalDurationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           removeReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExecutorSummary" });
   }
 }
-function __c189(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13003,12 +13017,12 @@ function __c189(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          executionData: S.optional(__S(5602, __c175, 2)),
+          executionData: S.optional(__S(5666, __c177, 2)),
         }),
       ).annotate({ identifier: "AccessSessionSparkApplicationNativeBuildInfoResponse" });
   }
 }
-function __c190(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13031,7 +13045,7 @@ function __c190(j: number): any {
       });
   }
 }
-function __c191(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13041,7 +13055,7 @@ function __c191(j: number): any {
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13055,27 +13069,27 @@ function __c191(j: number): any {
       });
   }
 }
-function __c192(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(2432, __c76, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sparkApplicationStageExecutors: S.optional(__S(6144, __c192, 0)),
+          sparkApplicationStageExecutors: S.optional(__S(6208, __c194, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSparkApplicationExecutorStageSummaryResponse" });
   }
 }
-function __c193(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          stageId: S.optional(S.String.pipe(T.Query())),
+          stageId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           stageAttemptId: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -13092,7 +13106,7 @@ function __c193(j: number): any {
       });
   }
 }
-function __c194(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13115,25 +13129,25 @@ function __c194(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          sparkApplicationJobs: S.optional(__S(6240, __c195, 0)),
+          sparkApplicationJobs: S.optional(__S(6304, __c197, 0)),
         }),
       ).annotate({ identifier: "SearchSparkApplicationJobsResponse" });
   }
 }
-function __c195(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4736, __c148, 0));
+      return S.Array(__S(4800, __c150, 0));
   }
 }
-function __c196(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          jobIds: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          jobIds: S.optional(__S(4736, __c148, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
           jobStatus: S.optional(S.String.pipe(T.Query())),
@@ -13149,13 +13163,13 @@ function __c196(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sparkApplicationJobs: S.optional(__S(6240, __c195, 0)),
+          sparkApplicationJobs: S.optional(__S(6304, __c197, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSessionSparkApplicationJobsResponse" });
   }
 }
-function __c197(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13178,19 +13192,19 @@ function __c197(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sparkApplicationNativeSqlQueries: S.optional(__S(6336, __c198, 0)),
+          sparkApplicationNativeSqlQueries: S.optional(__S(6400, __c200, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSparkApplicationNativeSqlQueriesResponse" });
   }
 }
-function __c198(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(66, __c2, 2));
   }
 }
-function __c199(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13214,12 +13228,12 @@ function __c199(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          sparkApplicationNativeSqlQueries: S.optional(__S(6336, __c198, 0)),
+          sparkApplicationNativeSqlQueries: S.optional(__S(6400, __c200, 0)),
         }),
       ).annotate({ identifier: "SearchSessionSparkApplicationNativeSqlQueriesResponse" });
   }
 }
-function __c200(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13245,12 +13259,12 @@ function __c200(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          sparkApplications: S.optional(__S(6433, __c201, 1)),
+          sparkApplications: S.optional(__S(6497, __c203, 1)),
         }),
       ).annotate({ identifier: "SearchSparkApplicationsResponse" });
   }
 }
-function __c201(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13260,10 +13274,10 @@ function __c201(j: number): any {
         }),
       ).annotate({ identifier: "SparkApplication" });
     case 1:
-      return S.Array(__S(6432, __c201, 0));
+      return S.Array(__S(6496, __c203, 0));
   }
 }
-function __c202(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13288,13 +13302,13 @@ function __c202(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sparkApplications: S.optional(__S(6433, __c201, 1)),
+          sparkApplications: S.optional(__S(6497, __c203, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSessionSparkApplicationsResponse" });
   }
 }
-function __c203(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13318,14 +13332,14 @@ function __c203(j: number): any {
       });
   }
 }
-function __c204(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(2176, __c68, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sparkApplicationSqlQueries: S.optional(__S(6528, __c204, 0)),
+          sparkApplicationSqlQueries: S.optional(__S(6592, __c206, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSparkApplicationSqlQueriesResponse" });

@@ -55,7 +55,7 @@ export interface SmartSnippetSearchOptions {
   /** Enables query normalization. */
   normalizeQuery?: boolean | undefined;
   /** Maximum number of results to return. Values from 1 to 20 are supported. When omitted, the default value is `10`. */
-  resultsCount?: string | undefined;
+  resultsCount?: bigint | undefined;
 }
 /** Settings for assembling the information context. */
 export interface SmartSnippetEnricherOptions {
@@ -97,13 +97,13 @@ export interface SmartSnippetResult {
   /** URL returned with the document rich data. */
   richDataUrl: string;
   /** Position returned with the document rich data. */
-  position: string;
+  position: bigint;
   /** URL menu items returned with the document rich data. */
   urlMenu: SmartSnippetUrlMenuItemList;
   /** Document modification time in the backend numeric representation. */
-  documentMtimeDatetimeSeconds: string;
+  documentMtimeDatetimeSeconds: bigint;
   /** Document last access time in the backend numeric representation. */
-  lastAccessDatetimeSeconds: string;
+  lastAccessDatetimeSeconds: bigint;
 }
 export type SmartSnippetResultList = Array<SmartSnippetResult>;
 export interface SearchSmartSnippetResponse {
@@ -142,7 +142,7 @@ function __c0(j: number): any {
           regionId: S.optional(S.String),
           localization: S.optional(__S(0, __c0, 0)),
           normalizeQuery: S.optional(S.Boolean),
-          resultsCount: S.optional(S.String),
+          resultsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SmartSnippetSearchOptions" });
     case 2:
@@ -186,10 +186,14 @@ function __c0(j: number): any {
           displayUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           infoContext: S.String.pipe(S.withDecodingDefaultKey("")),
           richDataUrl: S.String.pipe(S.withDecodingDefaultKey("")),
-          position: S.String.pipe(S.withDecodingDefaultKey("0")),
+          position: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           urlMenu: __S(5, __c0, 5).pipe(S.withDecodingDefaultKey([])),
-          documentMtimeDatetimeSeconds: S.String.pipe(S.withDecodingDefaultKey("0")),
-          lastAccessDatetimeSeconds: S.String.pipe(S.withDecodingDefaultKey("0")),
+          documentMtimeDatetimeSeconds: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          lastAccessDatetimeSeconds: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "SmartSnippetResult" });
     case 7:
