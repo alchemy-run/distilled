@@ -449,9 +449,11 @@ export type UserIdentifier =
   | { userToken: redacted.Redacted<string>; userId?: undefined }
   | { userToken?: undefined; userId: string };
 export type RequestUri = string;
+export type CompletionCode = redacted.Redacted<string>;
 export interface CompleteResourceTokenAuthRequest {
   userIdentifier: UserIdentifier;
   sessionUri: string;
+  completionCode?: redacted.Redacted<string> | undefined;
 }
 export interface CompleteResourceTokenAuthResponse {}
 export type ABTestName = string;
@@ -7656,7 +7658,11 @@ function __c15(j: number): any {
       ]);
     case 1:
       return S.suspend(() =>
-        S.Struct({ userIdentifier: __S(480, __c15, 0), sessionUri: S.String }).pipe(
+        S.Struct({
+          userIdentifier: __S(480, __c15, 0),
+          sessionUri: S.String,
+          completionCode: S.optional(SensitiveString),
+        }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/identities/CompleteResourceTokenAuth" }),
             svc,

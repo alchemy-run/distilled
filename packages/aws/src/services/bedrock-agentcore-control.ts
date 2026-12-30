@@ -1498,9 +1498,11 @@ export type ToolDefinitions = ToolDefinition[];
 export type ToolSchema =
   | { s3: S3Configuration; inlinePayload?: undefined }
   | { s3?: undefined; inlinePayload: ToolDefinition[] };
+export type PropagatedHeadersEncoding = "JSON_NESTED" | "JSON_STRING" | (string & {});
 export interface McpLambdaTargetConfiguration {
   lambdaArn: string;
   toolSchema: ToolSchema;
+  propagatedHeadersEncoding?: PropagatedHeadersEncoding | undefined;
 }
 export type McpToolSchemaConfiguration =
   | { s3: S3Configuration; inlinePayload?: undefined }
@@ -17592,7 +17594,11 @@ function __c155(j: number): any {
       ]);
     case 7:
       return S.suspend(() =>
-        S.Struct({ lambdaArn: S.String, toolSchema: __S(4966, __c155, 6) }),
+        S.Struct({
+          lambdaArn: S.String,
+          toolSchema: __S(4966, __c155, 6),
+          propagatedHeadersEncoding: S.optional(S.String),
+        }),
       ).annotate({ identifier: "McpLambdaTargetConfiguration" });
     case 8:
       return S.suspend(() =>

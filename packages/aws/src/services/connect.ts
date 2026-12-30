@@ -2320,6 +2320,58 @@ export interface MetricCalculation {
 }
 export type MetricUnit = "INTEGER" | "DOUBLE" | "PERCENT" | "SECONDS" | (string & {});
 export type MetricStatus = "PUBLISHED" | "SAVED" | (string & {});
+export type RelationshipName = string;
+export type RelationshipCardinality = "TO_ONE" | "TO_MANY" | (string & {});
+export type EventAttributeName = string;
+export type RelatedEventSourceAttributeCondition =
+  | {
+      NumberCondition: MetricFilterNumberCondition;
+      StringCondition?: undefined;
+      BooleanCondition?: undefined;
+    }
+  | {
+      NumberCondition?: undefined;
+      StringCondition: MetricFilterStringCondition;
+      BooleanCondition?: undefined;
+    }
+  | {
+      NumberCondition?: undefined;
+      StringCondition?: undefined;
+      BooleanCondition: MetricFilterBooleanCondition;
+    };
+export interface RelatedEventSourceCondition {
+  Attribute: string;
+  Condition: RelatedEventSourceAttributeCondition;
+}
+export type RelatedEventSourceConditionList = RelatedEventSourceCondition[];
+export type EventPosition = "FIRST" | "LAST" | (string & {});
+export interface SingleEventSelection {
+  SelectedPosition: EventPosition;
+  PositionAttribute?: string | undefined;
+}
+export type AggregateStat = string;
+export interface EventAggregate {
+  MetricName: string;
+  Alias: string;
+  Stat: string;
+}
+export type EventAggregateList = EventAggregate[];
+export interface AggregateReduction {
+  Aggregates: EventAggregate[];
+}
+export type RelationshipCardinalityReduction =
+  | { SingleEventSelection: SingleEventSelection; AggregateReduction?: undefined }
+  | { SingleEventSelection?: undefined; AggregateReduction: AggregateReduction };
+export interface RelatedEventSource {
+  Alias: string;
+  ParentAlias?: string | undefined;
+  Relationship: string;
+  RelationshipCardinality?: RelationshipCardinality | undefined;
+  Conditions?: RelatedEventSourceCondition[] | undefined;
+  RelationshipCardinalityReduction?: RelationshipCardinalityReduction | undefined;
+}
+export type RelatedEventSourceList = RelatedEventSource[];
+export type PrimaryEventSource = string;
 export type MetricDescription = string;
 export type TrendIndicator = "POSITIVE" | "NEGATIVE" | "NEUTRAL" | (string & {});
 export interface CreateMetricRequest {
@@ -2328,6 +2380,8 @@ export interface CreateMetricRequest {
   MetricCalculation: MetricCalculation;
   Unit: MetricUnit;
   Status?: MetricStatus | undefined;
+  RelatedEventSources?: RelatedEventSource[] | undefined;
+  PrimaryEventSource?: string | undefined;
   ClientToken?: string | undefined;
   Description?: string | undefined;
   PositiveTrendIndicator?: TrendIndicator | undefined;
@@ -4671,7 +4725,6 @@ export type SupportedStatsList = string[];
 export type DefaultStat = string;
 export type SupportsPreaggregateCalculation = boolean;
 export type SupportsCustomCalculation = boolean;
-export type PrimaryEventSource = string;
 export type PrimaryEventSourceEffectiveTimestampType = string;
 export interface MetricDefinition {
   Arn: string;
@@ -4694,6 +4747,7 @@ export interface MetricDefinition {
   SupportsPreaggregateCalculation: boolean;
   SupportsCustomCalculation: boolean;
   PrimaryEventSource?: string | undefined;
+  RelatedEventSources?: RelatedEventSource[] | undefined;
   PrimaryEventSourceEffectiveTimestampType?: string | undefined;
   CreatedTime?: Date | undefined;
   CreatedUser?: CreatedByInfo | undefined;
@@ -5889,6 +5943,7 @@ export interface GetMetricDataResponse {
   NextToken?: string | undefined;
   MetricResults?: HistoricalMetricResult[] | undefined;
 }
+export type SnapshotTimesList = Date[];
 export type IntervalPeriod =
   | "FIFTEEN_MIN"
   | "THIRTY_MIN"
@@ -5931,8 +5986,9 @@ export type MetricsV2 = MetricV2[];
 export type NextToken2500 = string;
 export interface GetMetricDataV2Request {
   ResourceArn: string;
-  StartTime: Date;
-  EndTime: Date;
+  StartTime?: Date | undefined;
+  EndTime?: Date | undefined;
+  SnapshotTimes?: Date[] | undefined;
   Interval?: IntervalDetails | undefined;
   Filters: FilterV2[];
   Groupings?: string[] | undefined;
@@ -5940,6 +5996,7 @@ export interface GetMetricDataV2Request {
   NextToken?: string | undefined;
   MaxResults?: number | undefined;
 }
+export type MetricResultType = "INTERVAL" | "SNAPSHOT" | (string & {});
 export type DimensionsV2Key = string;
 export type DimensionsV2Value = string;
 export type DimensionsV2Map = { [key: string]: string | undefined };
@@ -5954,6 +6011,7 @@ export interface MetricDataV2 {
 }
 export type MetricDataCollectionsV2 = MetricDataV2[];
 export interface MetricResultV2 {
+  MetricResultType?: MetricResultType | undefined;
   Dimensions?: { [key: string]: string | undefined } | undefined;
   MetricInterval?: MetricInterval | undefined;
   Collections?: MetricDataV2[] | undefined;
@@ -8705,6 +8763,7 @@ export interface MetricSearchCriteria {
   AndConditions?: MetricSearchCriteria[] | undefined;
   StringCondition?: StringCondition | undefined;
   BooleanCondition?: BooleanCondition | undefined;
+  DateTimeCondition?: DateTimeCondition | undefined;
 }
 export interface SearchMetricsRequest {
   InstanceId: string;
@@ -10151,6 +10210,8 @@ export interface UpdateMetricContentRequest {
   MetricCalculation?: MetricCalculation | undefined;
   Unit?: MetricUnit | undefined;
   PositiveTrendIndicator?: TrendIndicator | undefined;
+  RelatedEventSources?: RelatedEventSource[] | undefined;
+  PrimaryEventSource?: string | undefined;
 }
 export interface UpdateMetricContentResponse {}
 export interface UpdateMetricMetadataRequest {
@@ -17973,8 +18034,8 @@ export const getMetricDataV2: API.PaginatedOperationMethod<
   Creds | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5192, __c162, 8) as any as S.Schema<GetMetricDataV2Request>,
-  output: __S(5198, __c162, 14) as any as S.Schema<GetMetricDataV2Response>,
+  input: __S(5193, __c162, 9) as any as S.Schema<GetMetricDataV2Request>,
+  output: __S(5199, __c162, 15) as any as S.Schema<GetMetricDataV2Response>,
   errors: [
     InternalServiceException,
     InvalidParameterException,
@@ -30011,6 +30072,7 @@ function __c101(j: number): any {
           SupportsPreaggregateCalculation: S.Boolean,
           SupportsCustomCalculation: S.Boolean,
           PrimaryEventSource: S.optional(S.String),
+          RelatedEventSources: S.optional(__S(16977, __c530, 17)),
           PrimaryEventSourceEffectiveTimestampType: S.optional(S.String),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedUser: S.optional(__S(15136, __c473, 0)),
@@ -31799,57 +31861,60 @@ function __c161(j: number): any {
 function __c162(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.Date.pipe(/*@__PURE__*/ T.TimestampFormat("epoch-seconds")));
+    case 1:
       return S.suspend(() =>
         S.Struct({ TimeZone: S.optional(S.String), IntervalPeriod: S.optional(S.String) }),
       ).annotate({ identifier: "IntervalDetails" });
-    case 1:
+    case 2:
       return S.suspend(() => S.Struct({ Comparison: S.optional(S.String) })).annotate({
         identifier: "FilterV2StringCondition",
       });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           FilterKey: S.optional(S.String),
           FilterValues: S.optional(__S(13664, __c427, 0)),
-          StringCondition: S.optional(__S(5185, __c162, 1)),
+          StringCondition: S.optional(__S(5186, __c162, 2)),
         }),
       ).annotate({ identifier: "FilterV2" });
-    case 3:
-      return S.Array(__S(5186, __c162, 2));
     case 4:
+      return S.Array(__S(5187, __c162, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({ Comparison: S.optional(S.String), ThresholdValue: S.optional(S.Number) }),
       ).annotate({ identifier: "ThresholdV2" });
-    case 5:
-      return S.Array(__S(5188, __c162, 4));
     case 6:
+      return S.Array(__S(5189, __c162, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Threshold: S.optional(__S(5189, __c162, 5)),
+          Threshold: S.optional(__S(5190, __c162, 6)),
           MetricId: S.optional(S.String),
           MetricFilters: S.optional(__S(15649, __c489, 1)),
         }),
       ).annotate({ identifier: "MetricV2" });
-    case 7:
-      return S.Array(__S(5190, __c162, 6));
     case 8:
+      return S.Array(__S(5191, __c162, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String,
-          StartTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          EndTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Interval: S.optional(__S(5184, __c162, 0)),
-          Filters: __S(5187, __c162, 3),
+          StartTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          SnapshotTimes: S.optional(__S(5184, __c162, 0)),
+          Interval: S.optional(__S(5185, __c162, 1)),
+          Filters: __S(5188, __c162, 4),
           Groupings: S.optional(__S(13664, __c427, 0)),
-          Metrics: __S(5191, __c162, 7),
+          Metrics: __S(5192, __c162, 8),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/metrics/data" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "GetMetricDataV2Request" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           Interval: S.optional(S.String),
@@ -31857,27 +31922,28 @@ function __c162(j: number): any {
           EndTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "MetricInterval" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({ Metric: S.optional(__S(5190, __c162, 6)), Value: S.optional(S.Number) }),
-      ).annotate({ identifier: "MetricDataV2" });
     case 11:
-      return S.Array(__S(5194, __c162, 10));
+      return S.suspend(() =>
+        S.Struct({ Metric: S.optional(__S(5191, __c162, 7)), Value: S.optional(S.Number) }),
+      ).annotate({ identifier: "MetricDataV2" });
     case 12:
+      return S.Array(__S(5195, __c162, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
+          MetricResultType: S.optional(S.String),
           Dimensions: S.optional(__S(15168, __c474, 0)),
-          MetricInterval: S.optional(__S(5193, __c162, 9)),
-          Collections: S.optional(__S(5195, __c162, 11)),
+          MetricInterval: S.optional(__S(5194, __c162, 10)),
+          Collections: S.optional(__S(5196, __c162, 12)),
         }),
       ).annotate({ identifier: "MetricResultV2" });
-    case 13:
-      return S.Array(__S(5196, __c162, 12));
     case 14:
+      return S.Array(__S(5197, __c162, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           NextToken: S.optional(S.String),
-          MetricResults: S.optional(__S(5197, __c162, 13)),
+          MetricResults: S.optional(__S(5198, __c162, 14)),
         }),
       ).annotate({ identifier: "GetMetricDataV2Response" });
   }
@@ -36615,6 +36681,7 @@ function __c292(j: number): any {
           ),
           StringCondition: S.optional(__S(8640, __c270, 0)),
           BooleanCondition: S.optional(__S(8928, __c279, 0)),
+          DateTimeCondition: S.optional(__S(8736, __c273, 0)),
         }),
       ).annotate({ identifier: "MetricSearchCriteria" });
     case 2:
@@ -39759,6 +39826,8 @@ function __c397(j: number): any {
           MetricCalculation: S.optional(__S(16967, __c530, 7)),
           Unit: S.optional(S.String),
           PositiveTrendIndicator: S.optional(S.String),
+          RelatedEventSources: S.optional(__S(16977, __c530, 17)),
+          PrimaryEventSource: S.optional(S.String),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/metrics/definitions/{InstanceId}/{MetricId}/content" }),
@@ -43080,6 +43149,8 @@ function __c529(j: number): any {
           MetricCalculation: __S(16967, __c530, 7),
           Unit: S.String,
           Status: S.optional(S.String),
+          RelatedEventSources: S.optional(__S(16977, __c530, 17)),
+          PrimaryEventSource: S.optional(S.String),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Description: S.optional(S.String),
           PositiveTrendIndicator: S.optional(S.String),
@@ -43142,6 +43213,50 @@ function __c530(j: number): any {
       return S.suspend(() =>
         S.Struct({ CalculationComponents: __S(16966, __c530, 6), Calculation: S.String }),
       ).annotate({ identifier: "MetricCalculation" });
+    case 8:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ NumberCondition: __S(16960, __c530, 0) }),
+        /*@__PURE__*/ S.Struct({ StringCondition: __S(16961, __c530, 1) }),
+        /*@__PURE__*/ S.Struct({ BooleanCondition: __S(16962, __c530, 2) }),
+      ]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({ Attribute: S.String, Condition: __S(16968, __c530, 8) }),
+      ).annotate({ identifier: "RelatedEventSourceCondition" });
+    case 10:
+      return S.Array(__S(16969, __c530, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({ SelectedPosition: S.String, PositionAttribute: S.optional(S.String) }),
+      ).annotate({ identifier: "SingleEventSelection" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({ MetricName: S.String, Alias: S.String, Stat: S.String }),
+      ).annotate({ identifier: "EventAggregate" });
+    case 13:
+      return S.Array(__S(16972, __c530, 12));
+    case 14:
+      return S.suspend(() => S.Struct({ Aggregates: __S(16973, __c530, 13) })).annotate({
+        identifier: "AggregateReduction",
+      });
+    case 15:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ SingleEventSelection: __S(16971, __c530, 11) }),
+        /*@__PURE__*/ S.Struct({ AggregateReduction: __S(16974, __c530, 14) }),
+      ]);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          Alias: S.String,
+          ParentAlias: S.optional(S.String),
+          Relationship: S.String,
+          RelationshipCardinality: S.optional(S.String),
+          Conditions: S.optional(__S(16970, __c530, 10)),
+          RelationshipCardinalityReduction: S.optional(__S(16975, __c530, 15)),
+        }),
+      ).annotate({ identifier: "RelatedEventSource" });
+    case 17:
+      return S.Array(__S(16976, __c530, 16));
   }
 }
 function __c531(j: number): any {

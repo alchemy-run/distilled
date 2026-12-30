@@ -306,7 +306,7 @@ export interface CreateGraphOutput {
   statusReason?: string | undefined;
   createTime?: Date | undefined;
   provisionedMemory?: number | undefined;
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration;
   endpoint?: string | undefined;
   publicConnectivity?: boolean | undefined;
   vectorSearchConfiguration?: VectorSearchConfiguration | undefined;
@@ -404,7 +404,7 @@ export interface DeleteGraphOutput {
   statusReason?: string | undefined;
   createTime?: Date | undefined;
   provisionedMemory?: number | undefined;
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration;
   endpoint?: string | undefined;
   publicConnectivity?: boolean | undefined;
   vectorSearchConfiguration?: VectorSearchConfiguration | undefined;
@@ -506,7 +506,7 @@ export interface GetGraphOutput {
   statusReason?: string | undefined;
   createTime?: Date | undefined;
   provisionedMemory?: number | undefined;
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration;
   endpoint?: string | undefined;
   publicConnectivity?: boolean | undefined;
   vectorSearchConfiguration?: VectorSearchConfiguration | undefined;
@@ -662,7 +662,7 @@ export interface GraphSummary {
 }
 export type GraphSummaryList = GraphSummary[];
 export interface ListGraphsOutput {
-  graphs: GraphSummary[];
+  graphs: (GraphSummary & { computeConfiguration: ComputeConfiguration })[];
   nextToken?: string | undefined;
 }
 export interface ListGraphSnapshotsInput {
@@ -755,7 +755,7 @@ export interface ResetGraphOutput {
   statusReason?: string | undefined;
   createTime?: Date | undefined;
   provisionedMemory?: number | undefined;
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration;
   endpoint?: string | undefined;
   publicConnectivity?: boolean | undefined;
   vectorSearchConfiguration?: VectorSearchConfiguration | undefined;
@@ -783,7 +783,7 @@ export interface RestoreGraphFromSnapshotOutput {
   statusReason?: string | undefined;
   createTime?: Date | undefined;
   provisionedMemory?: number | undefined;
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration;
   endpoint?: string | undefined;
   publicConnectivity?: boolean | undefined;
   vectorSearchConfiguration?: VectorSearchConfiguration | undefined;
@@ -826,7 +826,7 @@ export interface StartGraphOutput {
   statusReason?: string | undefined;
   createTime?: Date | undefined;
   provisionedMemory?: number | undefined;
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration;
   endpoint?: string | undefined;
   publicConnectivity?: boolean | undefined;
   vectorSearchConfiguration?: VectorSearchConfiguration | undefined;
@@ -867,7 +867,7 @@ export interface StopGraphOutput {
   statusReason?: string | undefined;
   createTime?: Date | undefined;
   provisionedMemory?: number | undefined;
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration;
   endpoint?: string | undefined;
   publicConnectivity?: boolean | undefined;
   vectorSearchConfiguration?: VectorSearchConfiguration | undefined;
@@ -894,6 +894,7 @@ export interface UpdateGraphInput {
   provisionedMemory?: number | undefined;
   computeConfiguration?: ComputeConfiguration | undefined;
   deletionProtection?: boolean | undefined;
+  replicaCount?: number | undefined;
 }
 export interface UpdateGraphOutput {
   id: string;
@@ -903,7 +904,7 @@ export interface UpdateGraphOutput {
   statusReason?: string | undefined;
   createTime?: Date | undefined;
   provisionedMemory?: number | undefined;
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration;
   endpoint?: string | undefined;
   publicConnectivity?: boolean | undefined;
   vectorSearchConfiguration?: VectorSearchConfiguration | undefined;
@@ -3137,6 +3138,7 @@ function __c43(j: number): any {
           provisionedMemory: S.optional(S.Number),
           computeConfiguration: S.optional(__S(82, __c5, 2)),
           deletionProtection: S.optional(S.Boolean),
+          replicaCount: S.optional(S.Number),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/graphs/{graphIdentifier}" }),
