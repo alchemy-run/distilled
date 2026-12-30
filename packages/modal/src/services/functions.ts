@@ -219,7 +219,7 @@ export interface CheckpointInfo {
   status?: CheckpointStatus | undefined;
   checkpointId?: string | undefined;
   runtimeFingerprint?: string | undefined;
-  size?: string | undefined;
+  size?: bigint | undefined;
   checksumIsFileIndex?: boolean | undefined;
   originalTaskId?: string | undefined;
   runscRuntimeVersion?: string | undefined;
@@ -255,7 +255,7 @@ export interface CloudBucketMount {
   oidcAuthRoleArn?: string | undefined;
   forcePathStyle?: boolean | undefined;
   metadataTtlType?: CloudBucketMountMetadataTTLType | undefined;
-  metadataTtlSeconds?: string | undefined;
+  metadataTtlSeconds?: bigint | undefined;
 }
 export type CloudBucketMountList = Array<CloudBucketMount>;
 /** Scheduling constraints for Functions and Sandboxes. */
@@ -298,7 +298,7 @@ export interface ClassParameterSpec {
   hasDefault?: boolean | undefined;
   /** Default *values* are only registered for class parameters */
   stringDefault?: string | undefined;
-  intDefault?: string | undefined;
+  intDefault?: bigint | undefined;
   pickleDefault?: string | undefined;
   bytesDefault?: string | undefined;
   boolDefault?: boolean | undefined;
@@ -475,7 +475,7 @@ export interface Function {
   /** Maximum number of inputs to fetch at once */
   batchMaxSize?: number | undefined;
   /** Miliseconds to block before a response is needed */
-  batchLingerMs?: string | undefined;
+  batchLingerMs?: bigint | undefined;
   i6pnEnabled?: boolean | undefined;
   ExperimentalConcurrentCancellations?: boolean | undefined;
   targetConcurrentInputs?: number | undefined;
@@ -625,8 +625,8 @@ export interface FunctionHandleMetadata {
   inputPlaneUrl?: string | undefined;
   inputPlaneRegion?: string | undefined;
   /** Use optional to ensure unset values default to None instead of 0 */
-  maxObjectSizeBytes?: string | undefined;
-  maxAsyncObjectSizeBytes?: string | undefined;
+  maxObjectSizeBytes?: bigint | undefined;
+  maxAsyncObjectSizeBytes?: bigint | undefined;
   /** (Optional) urls for flash services */
   ExperimentalFlashUrls: StringList;
   supportedInputFormats: DataFormatList;
@@ -661,15 +661,15 @@ export interface CreateFunctionBlobRequest {
   /** Blobs have no owning object; a bucket lifecycle rule expires them. */
   contentMd5?: string | undefined;
   contentSha256Base64?: string | undefined;
-  contentLength?: string | undefined;
+  contentLength?: bigint | undefined;
   /** Only for FunctionBlobCreate, which stores the blob under the caller's workspace and this function. */
   functionId?: string | undefined;
   partSha256sBase64?: StringList | undefined;
-  partLength?: string | undefined;
+  partLength?: bigint | undefined;
 }
 export interface MultiPartUpload {
   /** split upload based on this part length - all except the last part must have this length */
-  partLength: string;
+  partLength: bigint;
   uploadUrls: StringList;
   completionUrl: string;
 }
@@ -755,7 +755,7 @@ export interface FunctionOptions {
   bufferContainers?: number | undefined;
   maxConcurrentInputs?: number | undefined;
   batchMaxSize?: number | undefined;
-  batchLingerMs?: string | undefined;
+  batchLingerMs?: bigint | undefined;
   schedulerPlacement?: SchedulerPlacement | undefined;
   cloudProviderStr?: string | undefined;
   replaceCloudBucketMounts?: boolean | undefined;
@@ -788,7 +788,7 @@ export interface FunctionCallCountRequest {
 export interface FunctionCallCountResponseInputBucket {
   bucketStartAt?: string | undefined;
   /** Number of unique inputs, matching FunctionCallFetch. */
-  count: string;
+  count: bigint;
 }
 export type FunctionCallCountResponseInputBucketList = Array<FunctionCallCountResponseInputBucket>;
 export interface FunctionCallCountResponse {
@@ -810,7 +810,7 @@ export interface FunctionCallFromIdResponse {
 export interface FunctionCallGetDataInRequest {
   functionCallId?: string | undefined;
   attemptToken?: string | undefined;
-  lastIndex?: string | undefined;
+  lastIndex?: bigint | undefined;
 }
 /** Chunks of data that can be streamed in and out of tasks. */
 export interface DataChunk {
@@ -818,7 +818,7 @@ export interface DataChunk {
   data?: string | undefined;
   dataBlobId?: string | undefined;
   /** Index of this data chunk in the stream. */
-  index?: string | undefined;
+  index?: bigint | undefined;
 }
 export type DataChunkList = Array<DataChunk>;
 export interface FunctionCallGetDataInStream {
@@ -828,7 +828,7 @@ export interface FunctionCallGetDataInStream {
 export interface FunctionCallGetDataOutRequest {
   functionCallId?: string | undefined;
   attemptToken?: string | undefined;
-  lastIndex?: string | undefined;
+  lastIndex?: bigint | undefined;
 }
 export interface FunctionCallGetDataOutStream {
   /** Every message of the server stream, in order. The stream ends when the server ends it (bound it with the request's timeout). */
@@ -1050,23 +1050,23 @@ export interface FunctionGetTimeRangeStatsResponse {
   /** Exclusive. */
   until?: string | undefined;
   /** Counts of inputs that finish in the requested time range. */
-  inputSuccessCount: string;
-  inputFailureCount: string;
-  inputTimeoutCount: string;
+  inputSuccessCount: bigint;
+  inputFailureCount: bigint;
+  inputTimeoutCount: bigint;
   /** Number of inputs assigned but not finished at the exclusive end of the time range. */
-  inputRunningAtEndCount: string;
+  inputRunningAtEndCount: bigint;
   /** Metrics include execution_time, end_to_end_latency, subject to change as requirements evolve */
   inputPercentileStats: StatsPercentileDistributionMap;
   /** Container lifecycle counts. Started and errored containers are counted when the corresponding event occurs in the requested time range. Creating containers were enqueued but had not started or finished at the exclusive end of the range. */
-  containerStartedCount: string;
-  containerErrorCount: string;
-  containerCreatingAtEndCount: string;
+  containerStartedCount: bigint;
+  containerErrorCount: bigint;
+  containerCreatingAtEndCount: bigint;
   /** Metrics include cpu_usage, memory_usage, gpu_utilization subject to change as requirements evolve */
   containerPercentileStats: StatsPercentileDistributionMap;
   /** Number of direct non-version-pinned variants included in the roll-up. Zero when roll-up is disabled or the base Function has no variants. */
   variantCount: number;
   /** Number of containers that were active (published heartbeats) in the time range. */
-  containerTotalCount: string;
+  containerTotalCount: bigint;
 }
 export interface FunctionVariantCursor {
   createdBefore?: number | undefined;
@@ -1114,14 +1114,14 @@ export interface BlobUploadResult {
   /** The blob id (from BlobCreateResponse) that this upload attempt targeted. */
   blobId?: string | undefined;
   outcome?: BlobUploadResultOutcome | undefined;
-  throughputBytesS?: string | undefined;
+  throughputBytesS?: bigint | undefined;
 }
 export type BlobUploadResultList = Array<BlobUploadResult>;
 export interface FunctionPutInputsItem {
   idx?: number | undefined;
   input?: FunctionInput | undefined;
   r2Failed?: boolean | undefined;
-  r2ThroughputBytesS?: string | undefined;
+  r2ThroughputBytesS?: bigint | undefined;
   blobUploadResults?: BlobUploadResultList | undefined;
 }
 export type FunctionPutInputsItemList = Array<FunctionPutInputsItem>;
@@ -1271,7 +1271,7 @@ export interface GetFunctionInputsRequest {
   /** Maximum number of inputs to fetch at once */
   batchMaxSize?: number | undefined;
   /** Miliseconds to block before a response is needed */
-  batchLingerMs?: string | undefined;
+  batchLingerMs?: bigint | undefined;
 }
 export interface GetFunctionInputsItem {
   inputId: string;
@@ -1953,7 +1953,7 @@ function __c0(j: number): any {
         S.Struct({
           functionCallId: S.optional(S.String),
           attemptToken: S.optional(S.String),
-          lastIndex: S.optional(S.String),
+          lastIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2380,17 +2380,17 @@ function __c15(j: number): any {
         S.Struct({
           since: S.optional(S.String),
           until: S.optional(S.String),
-          inputSuccessCount: S.String,
-          inputFailureCount: S.String,
-          inputTimeoutCount: S.String,
-          inputRunningAtEndCount: S.String,
+          inputSuccessCount: S.BigInt.pipe(T.BigIntString()),
+          inputFailureCount: S.BigInt.pipe(T.BigIntString()),
+          inputTimeoutCount: S.BigInt.pipe(T.BigIntString()),
+          inputRunningAtEndCount: S.BigInt.pipe(T.BigIntString()),
           inputPercentileStats: __S(484, __c15, 4),
-          containerStartedCount: S.String,
-          containerErrorCount: S.String,
-          containerCreatingAtEndCount: S.String,
+          containerStartedCount: S.BigInt.pipe(T.BigIntString()),
+          containerErrorCount: S.BigInt.pipe(T.BigIntString()),
+          containerCreatingAtEndCount: S.BigInt.pipe(T.BigIntString()),
           containerPercentileStats: __S(484, __c15, 4),
           variantCount: S.Number,
-          containerTotalCount: S.String,
+          containerTotalCount: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "FunctionGetTimeRangeStatsResponse" });
   }
@@ -2474,7 +2474,7 @@ function __c18(j: number): any {
         S.Struct({
           blobId: S.optional(S.String),
           outcome: S.optional(S.String),
-          throughputBytesS: S.optional(S.String),
+          throughputBytesS: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BlobUploadResult" });
     case 1:
@@ -2485,7 +2485,7 @@ function __c18(j: number): any {
           idx: S.optional(S.Number),
           input: S.optional(__S(608, __c19, 0)),
           r2Failed: S.optional(S.Boolean),
-          r2ThroughputBytesS: S.optional(S.String),
+          r2ThroughputBytesS: S.optional(S.BigInt.pipe(T.BigIntString())),
           blobUploadResults: S.optional(__S(577, __c18, 1)),
         }),
       ).annotate({ identifier: "FunctionPutInputsItem" });
@@ -2804,7 +2804,7 @@ function __c29(j: number): any {
           status: S.optional(S.String),
           checkpointId: S.optional(S.String),
           runtimeFingerprint: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           checksumIsFileIndex: S.optional(S.Boolean),
           originalTaskId: S.optional(S.String),
           runscRuntimeVersion: S.optional(S.String),
@@ -2948,7 +2948,7 @@ function __c29(j: number): any {
           isClass: S.optional(S.Boolean),
           classParameterInfo: S.optional(__S(1092, __c34, 4)),
           batchMaxSize: S.optional(S.Number),
-          batchLingerMs: S.optional(S.String),
+          batchLingerMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           i6pnEnabled: S.optional(S.Boolean),
           ExperimentalConcurrentCancellations: S.optional(S.Boolean),
           targetConcurrentInputs: S.optional(S.Number),
@@ -3125,7 +3125,7 @@ function __c33(j: number): any {
           oidcAuthRoleArn: S.optional(S.String),
           forcePathStyle: S.optional(S.Boolean),
           metadataTtlType: S.optional(S.String),
-          metadataTtlSeconds: S.optional(S.String),
+          metadataTtlSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CloudBucketMount" });
     case 5:
@@ -3160,7 +3160,7 @@ function __c34(j: number): any {
           type: S.optional(S.String),
           hasDefault: S.optional(S.Boolean),
           stringDefault: S.optional(S.String),
-          intDefault: S.optional(S.String),
+          intDefault: S.optional(S.BigInt.pipe(T.BigIntString())),
           pickleDefault: S.optional(S.String),
           bytesDefault: S.optional(S.String),
           boolDefault: S.optional(S.Boolean),
@@ -3205,8 +3205,8 @@ function __c34(j: number): any {
           functionSchema: S.optional(__S(1093, __c34, 5)),
           inputPlaneUrl: S.optional(S.String),
           inputPlaneRegion: S.optional(S.String),
-          maxObjectSizeBytes: S.optional(S.String),
-          maxAsyncObjectSizeBytes: S.optional(S.String),
+          maxObjectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxAsyncObjectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           ExperimentalFlashUrls: __S(992, __c31, 0),
           supportedInputFormats: __S(1094, __c34, 6),
           supportedOutputFormats: __S(1094, __c34, 6),
@@ -3292,7 +3292,7 @@ function __c38(j: number): any {
           functionId: S.optional(S.String),
           inputConcurrency: S.optional(S.Number),
           batchMaxSize: S.optional(S.Number),
-          batchLingerMs: S.optional(S.String),
+          batchLingerMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/FunctionGetInputs", code: 200 }),
         ),
@@ -3426,10 +3426,10 @@ function __c42(j: number): any {
         S.Struct({
           contentMd5: S.optional(S.String),
           contentSha256Base64: S.optional(S.String),
-          contentLength: S.optional(S.String),
+          contentLength: S.optional(S.BigInt.pipe(T.BigIntString())),
           functionId: S.optional(S.String),
           partSha256sBase64: S.optional(__S(992, __c31, 0)),
-          partLength: S.optional(S.String),
+          partLength: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3441,7 +3441,7 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          partLength: S.String,
+          partLength: S.BigInt.pipe(T.BigIntString()),
           uploadUrls: __S(992, __c31, 0),
           completionUrl: S.String,
         }),
@@ -3570,7 +3570,7 @@ function __c45(j: number): any {
           bufferContainers: S.optional(S.Number),
           maxConcurrentInputs: S.optional(S.Number),
           batchMaxSize: S.optional(S.Number),
-          batchLingerMs: S.optional(S.String),
+          batchLingerMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           schedulerPlacement: S.optional(__S(1062, __c33, 6)),
           cloudProviderStr: S.optional(S.String),
           replaceCloudBucketMounts: S.optional(S.Boolean),
@@ -3599,7 +3599,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bucketStartAt: S.optional(S.String),
-          count: S.String,
+          count: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "FunctionCallCountResponseInputBucket" });
     case 2:
@@ -3650,7 +3650,7 @@ function __c48(j: number): any {
         S.Struct({
           functionCallId: S.optional(S.String),
           attemptToken: S.optional(S.String),
-          lastIndex: S.optional(S.String),
+          lastIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3679,7 +3679,7 @@ function __c50(j: number): any {
           dataFormat: S.optional(S.String),
           data: S.optional(S.String),
           dataBlobId: S.optional(S.String),
-          index: S.optional(S.String),
+          index: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DataChunk" });
     case 1:

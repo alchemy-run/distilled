@@ -43,6 +43,15 @@ export const TS_JSON_PRELUDE: Record<string, string> = {
   Unit: "{}",
 };
 
+/** {@link JSON_PRELUDE} for an SDK that sends binary protobuf: a `Long` is a `bigint`. */
+export const GRPC_PRELUDE: Record<string, string> = {
+  ...JSON_PRELUDE,
+  Long: "S.BigInt.pipe(T.BigIntString())",
+};
+
+/** TypeScript types for {@link GRPC_PRELUDE}. */
+export const TS_GRPC_PRELUDE: Record<string, string> = { ...TS_JSON_PRELUDE, Long: "bigint" };
+
 /**
  * Schema reference resolver: prelude shapes map through the prelude table,
  * forward references (including into cycles) wrap in `S.suspend`.

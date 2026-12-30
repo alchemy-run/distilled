@@ -159,7 +159,7 @@ export interface ListTaskContainerResponse {
 }
 export interface SandboxStdinWriteV2Request {
   taskId?: string | undefined;
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   data?: string | undefined;
   eof?: boolean | undefined;
 }
@@ -170,12 +170,12 @@ export type SandboxStdioFileDescriptor =
   | (string & {});
 export interface SandboxStdioReadV2Request {
   taskId?: string | undefined;
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   fileDescriptor?: SandboxStdioFileDescriptor | undefined;
 }
 export interface SandboxStdioReadV2Response {
   data: string;
-  startingOffset: string;
+  startingOffset: bigint;
 }
 export type SandboxStdioReadV2ResponseList = Array<SandboxStdioReadV2Response>;
 export interface SandboxStdioReadV2Stream {
@@ -256,7 +256,7 @@ export interface TaskExecStdinStatusRequest {
 }
 export interface TaskExecStdinStatusResponse {
   /** Number of bytes the server has accepted for this exec so far. A streaming client that lost its connection should resume sending at this offset. */
-  numBytesWritten: string;
+  numBytesWritten: bigint;
   /** True if stdin has already been closed (EOF sent) for this exec. */
   closed: boolean;
 }
@@ -266,7 +266,7 @@ export interface TaskExecStdinWriteRequest {
   /** The execution ID of the command to write to. */
   execId?: string | undefined;
   /** The offset to start writing to. This is used to resume writing from the last write position if the connection is closed and reopened. */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   data?: string | undefined;
   /** If true, close the stdin stream after writing any provided data. This signals EOF to the exec'd process. */
   eof?: boolean | undefined;
@@ -282,7 +282,7 @@ export interface TaskExecStdioReadRequest {
   /** The execution ID of the command to read from. */
   execId?: string | undefined;
   /** The offset to start reading from. This is used to resume reading from the last read position if the connection is closed and reopened. */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   /** Which file descriptor to read from. */
   fileDescriptor?: TaskExecStdioFileDescriptor | undefined;
 }
@@ -370,7 +370,7 @@ export interface TaskSnapshotRequest {
   idempotencyKey?: string | undefined;
   spec?: SnapshotSpec | undefined;
   /** Lifetime of the snapshot. Unset uses the default, and -1 never expires. */
-  ttlSeconds?: string | undefined;
+  ttlSeconds?: bigint | undefined;
 }
 export interface TaskSnapshotResponse {
   snapshotId: string;
@@ -381,7 +381,7 @@ export interface TaskSnapshotDirectoryRequest {
   /** A unique ID to ensure idempotency of directory snapshot requests. */
   snapshotId?: string | undefined;
   /** Lifetime for the resulting image, in seconds. When set, the image's expires_at is a hard cutoff: it is fixed at creation time and is not extended on use. When unset, the resulting image gets the legacy retention policy: a 30-day TTL that is bumped forward by 30 days on every use, so active images effectively never expire. Sentinel: -1 means "no expiry" (the image never expires). 0 and other negative values are invalid and rejected by the server. */
-  ttlSeconds?: string | undefined;
+  ttlSeconds?: bigint | undefined;
   /** Customer-supplied encryption key used to encrypt the resulting image's data and tree metadata keys. This key is not persisted by Modal. */
   customerSuppliedEncryptionKey?: string | undefined;
   /** Fully qualified target container ID. Empty targets the main container. */
@@ -395,7 +395,7 @@ export interface TaskSnapshotFilesystemRequest {
   /** A unique ID to ensure idempotency of filesystem snapshot requests. */
   snapshotId?: string | undefined;
   /** Lifetime for the resulting image, in seconds. Must be set. When positive, the image expiry is a hard cutoff: it is fixed at creation time and is not extended on use. Sentinel: -1 means "no expiry" (the image never expires). 0 and other negative values are invalid and rejected by the server. */
-  ttlSeconds?: string | undefined;
+  ttlSeconds?: bigint | undefined;
   /** Customer-supplied encryption key used to encrypt the resulting image's data and tree metadata keys. This key is not persisted by Modal. */
   customerSuppliedEncryptionKey?: string | undefined;
   /** Fully qualified target container ID. Empty targets the main container. */
@@ -1025,7 +1025,7 @@ function __c8(j: number): any {
         S.Struct({
           taskId: S.optional(S.String),
           execId: S.optional(S.String),
-          offset: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
           fileDescriptor: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1188,7 +1188,7 @@ function __c15(j: number): any {
           taskId: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
           spec: S.optional(__S(60, __c15, 0)),
-          ttlSeconds: S.optional(S.String),
+          ttlSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1217,7 +1217,7 @@ function __c17(j: number): any {
           taskId: S.optional(S.String),
           path: S.optional(S.String),
           snapshotId: S.optional(S.String),
-          ttlSeconds: S.optional(S.String),
+          ttlSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           customerSuppliedEncryptionKey: S.optional(S.String),
           containerId: S.optional(S.String),
         }).pipe(
@@ -1247,7 +1247,7 @@ function __c19(j: number): any {
         S.Struct({
           taskId: S.optional(S.String),
           snapshotId: S.optional(S.String),
-          ttlSeconds: S.optional(S.String),
+          ttlSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           customerSuppliedEncryptionKey: S.optional(S.String),
           containerId: S.optional(S.String),
         }).pipe(
@@ -1367,7 +1367,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           taskId: S.optional(S.String),
-          offset: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
           data: S.optional(S.String),
           eof: S.optional(S.Boolean),
         }).pipe(
@@ -1392,7 +1392,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           taskId: S.optional(S.String),
-          offset: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
           fileDescriptor: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1406,7 +1406,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.String,
-          startingOffset: S.String,
+          startingOffset: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "SandboxStdioReadV2Response" });
     case 2:
@@ -1518,7 +1518,7 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          numBytesWritten: S.String,
+          numBytesWritten: S.BigInt.pipe(T.BigIntString()),
           closed: S.Boolean,
         }),
       ).annotate({ identifier: "TaskExecStdinStatusResponse" });
@@ -1531,7 +1531,7 @@ function __c33(j: number): any {
         S.Struct({
           taskId: S.optional(S.String),
           execId: S.optional(S.String),
-          offset: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
           data: S.optional(S.String),
           eof: S.optional(S.Boolean),
         }).pipe(
