@@ -231,6 +231,7 @@ export type AddItemResponseItemsItemCase0ResourceGroup = AddItemResponseResource
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export interface AddItemResponseItemsItemCase0Agent {
   name: string;
+  avatarUrl: string;
 }
 export interface AddItemResponseItemsItemCase0 {
   _id: string;
@@ -727,7 +728,11 @@ export interface AddItemResponseItemsItemCase2AuthorDataCase1 {
 export type AddItemResponseItemsItemCase2AuthorData =
   | AddItemResponseItemsItemCase2AuthorDataCase0
   | AddItemResponseItemsItemCase2AuthorDataCase1;
-export type AddItemResponseItemsItemCase2Visibility = "public" | "private" | "protected";
+export type AddItemResponseItemsItemCase2Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export interface AddItemResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -1607,7 +1612,11 @@ export interface AddItemBySlugResponseItemsItemCase2AuthorDataCase1 {
 export type AddItemBySlugResponseItemsItemCase2AuthorData =
   | AddItemBySlugResponseItemsItemCase2AuthorDataCase0
   | AddItemBySlugResponseItemsItemCase2AuthorDataCase1;
-export type AddItemBySlugResponseItemsItemCase2Visibility = "public" | "private" | "protected";
+export type AddItemBySlugResponseItemsItemCase2Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export interface AddItemBySlugResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2539,7 +2548,11 @@ export interface CreateCollectionResponseItemsItemCase2AuthorDataCase1 {
 export type CreateCollectionResponseItemsItemCase2AuthorData =
   | CreateCollectionResponseItemsItemCase2AuthorDataCase0
   | CreateCollectionResponseItemsItemCase2AuthorDataCase1;
-export type CreateCollectionResponseItemsItemCase2Visibility = "public" | "private" | "protected";
+export type CreateCollectionResponseItemsItemCase2Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export interface CreateCollectionResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -3427,7 +3440,11 @@ export interface GetCollectionResponseItemsItemCase2AuthorDataCase1 {
 export type GetCollectionResponseItemsItemCase2AuthorData =
   | GetCollectionResponseItemsItemCase2AuthorDataCase0
   | GetCollectionResponseItemsItemCase2AuthorDataCase1;
-export type GetCollectionResponseItemsItemCase2Visibility = "public" | "private" | "protected";
+export type GetCollectionResponseItemsItemCase2Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export interface GetCollectionResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -4306,7 +4323,8 @@ export type GetCollectionBySlugResponseItemsItemCase2AuthorData =
 export type GetCollectionBySlugResponseItemsItemCase2Visibility =
   | "public"
   | "private"
-  | "protected";
+  | "protected"
+  | "protected-listed";
 export interface GetCollectionBySlugResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -5256,7 +5274,8 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorData =
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2Visibility =
   | "public"
   | "private"
-  | "protected";
+  | "protected"
+  | "protected-listed";
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -6242,7 +6261,8 @@ export type UpdateCollectionResponseDataItemsItemCase2AuthorData =
 export type UpdateCollectionResponseDataItemsItemCase2Visibility =
   | "public"
   | "private"
-  | "protected";
+  | "protected"
+  | "protected-listed";
 export interface UpdateCollectionResponseDataItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -7209,7 +7229,8 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase2AuthorData =
 export type UpdateCollectionBySlugResponseDataItemsItemCase2Visibility =
   | "public"
   | "private"
-  | "protected";
+  | "protected"
+  | "protected-listed";
 export interface UpdateCollectionBySlugResponseDataItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
