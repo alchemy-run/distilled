@@ -48,7 +48,8 @@ export class AuthorizationPending
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type AcceptedOptIns = Array<unknown>;
+export type OptIn = { [key: string]: unknown | undefined };
+export type AcceptedOptIns = Array<OptIn>;
 export interface AcceptOptInsRequest {
   optInsAccepted: AcceptedOptIns;
 }
@@ -126,7 +127,7 @@ export interface CheckExistingDevDeploymentResponse {
 export interface CheckOptInsRequest {}
 export interface PendingOptIn {
   message: string;
-  optIn: unknown;
+  optIn: OptIn;
 }
 export type PendingOptIns = Array<PendingOptIn>;
 export interface CheckOptInsResponse {
@@ -516,10 +517,11 @@ export interface RecordLocalDeploymentActivityRequest {
   adminKey: Redacted.Redacted<string>;
 }
 export interface RecordLocalDeploymentActivityResponse {}
+export type EventFields = { [key: string]: unknown | undefined };
 export interface ReportSelfHostedEventRequest {
   selfHostedUuid?: string | undefined;
   eventName: string;
-  eventFields?: unknown | undefined;
+  eventFields?: EventFields | undefined;
   tag?: string | undefined;
 }
 export interface ReportSelfHostedEventResponse {}
@@ -572,8 +574,8 @@ export const authenticateWithPassword: API.OperationMethod<
   AuthenticateWithPasswordError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<AuthenticateWithPasswordRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<AuthenticateWithPasswordResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<AuthenticateWithPasswordRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<AuthenticateWithPasswordResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -589,8 +591,8 @@ export const authorizeDeploymentWithinCurrentProject: API.OperationMethod<
   AuthorizeDeploymentWithinCurrentProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<AuthorizeDeploymentWithinCurrentProjectRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<AuthorizeDeploymentWithinCurrentProjectResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<AuthorizeDeploymentWithinCurrentProjectRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<AuthorizeDeploymentWithinCurrentProjectResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -607,8 +609,8 @@ export const authorizePreview: API.OperationMethod<
   AuthorizePreviewError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<AuthorizePreviewRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<AuthorizePreviewResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<AuthorizePreviewRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<AuthorizePreviewResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -624,8 +626,8 @@ export const authorizeProd: API.OperationMethod<
   AuthorizeProdError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<AuthorizeProdRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<AuthorizeProdResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<AuthorizeProdRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<AuthorizeProdResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -642,7 +644,7 @@ export const checkAuthorization: API.OperationMethod<
   CheckAuthorizationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<CheckAuthorizationRequest>,
+  input: __S(400, __c50, 0) as any as S.Schema<CheckAuthorizationRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CheckAuthorizationResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
@@ -659,8 +661,8 @@ export const checkExistingDevDeployment: API.OperationMethod<
   CheckExistingDevDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<CheckExistingDevDeploymentRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<CheckExistingDevDeploymentResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<CheckExistingDevDeploymentRequest>,
+  output: __S(416, __c52, 0) as any as S.Schema<CheckExistingDevDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -676,8 +678,8 @@ export const checkOptIns: API.OperationMethod<
   CheckOptInsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<CheckOptInsRequest>,
-  output: __S(403, __c50, 3) as any as S.Schema<CheckOptInsResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<CheckOptInsRequest>,
+  output: __S(427, __c53, 3) as any as S.Schema<CheckOptInsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -694,8 +696,8 @@ export const checkProjectEnvironmentHealth: API.OperationMethod<
   CheckProjectEnvironmentHealthError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<CheckProjectEnvironmentHealthRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<CheckProjectEnvironmentHealthRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -712,8 +714,8 @@ export const claimPreviewDeployment: API.OperationMethod<
   ClaimPreviewDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c2, 1) as any as S.Schema<ClaimPreviewDeploymentRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<ClaimPreviewDeploymentResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<ClaimPreviewDeploymentRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<ClaimPreviewDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -730,8 +732,8 @@ export const deleteProjectEnvironment: API.OperationMethod<
   DeleteProjectEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteProjectEnvironmentRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<DeleteProjectEnvironmentResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteProjectEnvironmentRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<DeleteProjectEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -748,8 +750,8 @@ export const deleteWorkosEnvironment: API.OperationMethod<
   DeleteWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteWorkosEnvironmentRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<DeleteWorkOSEnvironmentResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<DeleteWorkosEnvironmentRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<DeleteWorkOSEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -766,8 +768,8 @@ export const disconnectWorkosTeam: API.OperationMethod<
   DisconnectWorkosTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DisconnectWorkosTeamRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<DisconnectWorkOSTeamResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<DisconnectWorkosTeamRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<DisconnectWorkOSTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -784,8 +786,8 @@ export const exchangeDeviceCode: API.OperationMethod<
   ExchangeDeviceCodeError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ExchangeDeviceCodeRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<ExchangeDeviceCodeResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<ExchangeDeviceCodeRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<ExchangeDeviceCodeResponse>,
   errors: [AuthorizationPending],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -802,8 +804,8 @@ export const exchangeVercelToken: API.OperationMethod<
   ExchangeVercelTokenError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<ExchangeVercelTokenRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<ExchangeVercelTokenResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<ExchangeVercelTokenRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<ExchangeVercelTokenResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -820,8 +822,8 @@ export const getAgentSkills: API.OperationMethod<
   GetAgentSkillsError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetAgentSkillsRequest>,
-  output: __S(76, __c9, 4) as any as S.Schema<GetAgentSkillsResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetAgentSkillsRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<GetAgentSkillsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -838,8 +840,8 @@ export const getAvailableWorkosTeamEmails: API.OperationMethod<
   GetAvailableWorkosTeamEmailsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetAvailableWorkosTeamEmailsRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<AvailableWorkOSTeamEmailsResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetAvailableWorkosTeamEmailsRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<AvailableWorkOSTeamEmailsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -855,8 +857,8 @@ export const getCliProjectsForTeam: API.OperationMethod<
   GetCliProjectsForTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetCliProjectsForTeamRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<GetCliProjectsForTeamResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetCliProjectsForTeamRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<GetCliProjectsForTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -873,8 +875,8 @@ export const getCliVersion: API.OperationMethod<
   GetCliVersionError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetCliVersionRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<GetCliVersionResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetCliVersionRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<GetCliVersionResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -891,8 +893,8 @@ export const getDeploymentTeamAndProject: API.OperationMethod<
   GetDeploymentTeamAndProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetDeploymentTeamAndProjectRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<GetDeploymentTeamAndProjectResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetDeploymentTeamAndProjectRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<GetDeploymentTeamAndProjectResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -909,8 +911,8 @@ export const getDeploymentUrlForKey: API.OperationMethod<
   GetDeploymentUrlForKeyError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetDeploymentUrlForKeyRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<GetDeploymentUrlForKeyResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetDeploymentUrlForKeyRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<GetDeploymentUrlForKeyResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -927,8 +929,8 @@ export const getHasAssociatedWorkosTeam: API.OperationMethod<
   GetHasAssociatedWorkosTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetHasAssociatedWorkosTeamRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<HasAssociatedWorkOSTeamResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetHasAssociatedWorkosTeamRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<HasAssociatedWorkOSTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -945,8 +947,8 @@ export const getLocalBackendVersion: API.OperationMethod<
   GetLocalBackendVersionError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetLocalBackendVersionRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<GetLocalBackendVersionResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetLocalBackendVersionRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<GetLocalBackendVersionResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -962,8 +964,8 @@ export const getLocalDeploymentFeatureMetadata: API.OperationMethod<
   GetLocalDeploymentFeatureMetadataError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<GetLocalDeploymentFeatureMetadataRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<GetLocalDeploymentFeatureMetadataResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetLocalDeploymentFeatureMetadataRequest>,
+  output: __S(169, __c21, 1) as any as S.Schema<GetLocalDeploymentFeatureMetadataResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -980,8 +982,8 @@ export const getOpenIdConfiguration: API.OperationMethod<
   GetOpenIdConfigurationError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetOpenIdConfigurationRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<GetOpenIdConfigurationResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetOpenIdConfigurationRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<GetOpenIdConfigurationResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -998,8 +1000,8 @@ export const getOrProvisionWorkosEnvironment: API.OperationMethod<
   GetOrProvisionWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetOrProvisionWorkosEnvironmentRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<ProvisionEnvironmentResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<GetOrProvisionWorkosEnvironmentRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<ProvisionEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1016,8 +1018,8 @@ export const getProjectWorkosEnvironment: API.OperationMethod<
   GetProjectWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetProjectWorkosEnvironmentRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<GetProjectEnvironmentResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<GetProjectWorkosEnvironmentRequest>,
+  output: __S(193, __c24, 1) as any as S.Schema<GetProjectEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1034,8 +1036,8 @@ export const getProjectWorkosEnvironments: API.OperationMethod<
   GetProjectWorkosEnvironmentsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetProjectWorkosEnvironmentsRequest>,
-  output: __S(195, __c24, 3) as any as S.Schema<GetProjectEnvironmentsResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<GetProjectWorkosEnvironmentsRequest>,
+  output: __S(203, __c25, 3) as any as S.Schema<GetProjectEnvironmentsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1051,8 +1053,8 @@ export const getTeamAndProjectForKey: API.OperationMethod<
   GetTeamAndProjectForKeyError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetTeamAndProjectForKeyRequest>,
-  output: __S(201, __c25, 1) as any as S.Schema<GetTeamAndProjectForKeyResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<GetTeamAndProjectForKeyRequest>,
+  output: __S(209, __c26, 1) as any as S.Schema<GetTeamAndProjectForKeyResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1068,8 +1070,8 @@ export const getTeamsForMember: API.OperationMethod<
   GetTeamsForMemberError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<GetTeamsForMemberRequest>,
-  output: __S(227, __c28, 3) as any as S.Schema<GetTeamsForMemberResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetTeamsForMemberRequest>,
+  output: __S(253, __c31, 5) as any as S.Schema<GetTeamsForMemberResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1086,8 +1088,8 @@ export const getWorkosEnvironmentHealth: API.OperationMethod<
   GetWorkosEnvironmentHealthError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetWorkosEnvironmentHealthRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetWorkosEnvironmentHealthRequest>,
+  output: __S(440, __c55, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1104,8 +1106,8 @@ export const getWorkosInvitationEligibleEmails: API.OperationMethod<
   GetWorkosInvitationEligibleEmailsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetWorkosInvitationEligibleEmailsRequest>,
-  output: __S(241, __c30, 1) as any as S.Schema<InvitationEligibleEmailsResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<GetWorkosInvitationEligibleEmailsRequest>,
+  output: __S(265, __c33, 1) as any as S.Schema<InvitationEligibleEmailsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1122,8 +1124,8 @@ export const getWorkosTeamHealth: API.OperationMethod<
   GetWorkosTeamHealthError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetWorkosTeamHealthRequest>,
-  output: __S(250, __c31, 2) as any as S.Schema<WorkOSTeamHealthResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<GetWorkosTeamHealthRequest>,
+  output: __S(274, __c34, 2) as any as S.Schema<WorkOSTeamHealthResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1140,8 +1142,8 @@ export const hasAssociatedWorkosTeam: API.OperationMethod<
   HasAssociatedWorkosTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<HasAssociatedWorkosTeamRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<HasAssociatedWorkOSTeamResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<HasAssociatedWorkosTeamRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<HasAssociatedWorkOSTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1157,8 +1159,8 @@ export const hasProjects: API.OperationMethod<
   HasProjectsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<HasProjectsRequest>,
-  output: __S(265, __c33, 1) as any as S.Schema<HasProjectsResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<HasProjectsRequest>,
+  output: __S(289, __c36, 1) as any as S.Schema<HasProjectsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1175,8 +1177,8 @@ export const inviteWorkosTeamMember: API.OperationMethod<
   InviteWorkosTeamMemberError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<InviteWorkosTeamMemberRequest>,
-  output: __S(273, __c34, 1) as any as S.Schema<InviteWorkOSTeamMemberResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<InviteWorkosTeamMemberRequest>,
+  output: __S(297, __c37, 1) as any as S.Schema<InviteWorkOSTeamMemberResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1192,7 +1194,7 @@ export const joinPotentialVercelTeam: API.OperationMethod<
   JoinPotentialVercelTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<JoinPotentialVercelTeamRequest>,
+  input: __S(304, __c38, 0) as any as S.Schema<JoinPotentialVercelTeamRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<JoinPotentialVercelTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
@@ -1209,8 +1211,8 @@ export const listPotentialVercelTeams: API.OperationMethod<
   ListPotentialVercelTeamsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<ListPotentialVercelTeamsRequest>,
-  output: __S(291, __c36, 3) as any as S.Schema<ListPotentialVercelTeamsResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<ListPotentialVercelTeamsRequest>,
+  output: __S(315, __c39, 3) as any as S.Schema<ListPotentialVercelTeamsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1226,7 +1228,7 @@ export const pauseLocalDeployment: API.OperationMethod<
   PauseLocalDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<PauseLocalDeploymentRequest>,
+  input: __S(320, __c40, 0) as any as S.Schema<PauseLocalDeploymentRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<PauseLocalDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
@@ -1244,8 +1246,8 @@ export const provisionAndAuthorizeDeployment: API.OperationMethod<
   ProvisionAndAuthorizeDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<ProvisionAndAuthorizeDeploymentRequest>,
-  output: __S(313, __c39, 1) as any as S.Schema<ProvisionAndAuthorizeDeploymentResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<ProvisionAndAuthorizeDeploymentRequest>,
+  output: __S(337, __c42, 1) as any as S.Schema<ProvisionAndAuthorizeDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1262,8 +1264,8 @@ export const provisionAssociatedWorkosTeam: API.OperationMethod<
   ProvisionAssociatedWorkosTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ProvisionAssociatedWorkosTeamRequest>,
-  output: __S(321, __c40, 1) as any as S.Schema<ProvisionWorkOSTeamResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<ProvisionAssociatedWorkosTeamRequest>,
+  output: __S(345, __c43, 1) as any as S.Schema<ProvisionWorkOSTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1280,8 +1282,8 @@ export const provisionProjectWorkosEnvironment: API.OperationMethod<
   ProvisionProjectWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<ProvisionProjectWorkosEnvironmentRequest>,
-  output: __S(329, __c41, 1) as any as S.Schema<ProvisionProjectEnvironmentResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<ProvisionProjectWorkosEnvironmentRequest>,
+  output: __S(353, __c44, 1) as any as S.Schema<ProvisionProjectEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1297,7 +1299,7 @@ export const recordLocalDeploymentActivity: API.OperationMethod<
   RecordLocalDeploymentActivityError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<RecordLocalDeploymentActivityRequest>,
+  input: __S(360, __c45, 0) as any as S.Schema<RecordLocalDeploymentActivityRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RecordLocalDeploymentActivityResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
@@ -1314,7 +1316,7 @@ export const reportSelfHostedEvent: API.OperationMethod<
   ReportSelfHostedEventError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<ReportSelfHostedEventRequest>,
+  input: __S(368, __c46, 0) as any as S.Schema<ReportSelfHostedEventRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ReportSelfHostedEventResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
@@ -1332,8 +1334,8 @@ export const startDeviceAuthorization: API.OperationMethod<
   StartDeviceAuthorizationError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<StartDeviceAuthorizationRequest>,
-  output: __S(353, __c44, 1) as any as S.Schema<StartDeviceAuthorizationResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<StartDeviceAuthorizationRequest>,
+  output: __S(377, __c47, 1) as any as S.Schema<StartDeviceAuthorizationResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -1349,8 +1351,8 @@ export const startLocalDeployment: API.OperationMethod<
   StartLocalDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<StartLocalDeploymentRequest>,
-  output: __S(361, __c45, 1) as any as S.Schema<StartLocalDeploymentResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<StartLocalDeploymentRequest>,
+  output: __S(385, __c48, 1) as any as S.Schema<StartLocalDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1363,7 +1365,7 @@ export const startLocalDeployment: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(__S(16, __c2, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1381,22 +1383,20 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          teamSlug: S.String,
-          projectSlug: S.String,
-        }),
-      ).annotate({ identifier: "ProjectSlugs" });
-    case 1:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           identifier: S.String,
-          projectSelection: __S(16, __c2, 0),
+          projectSelection: __S(232, __c29, 0),
           reuse: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/api/claim_preview_deployment", code: 200 })),
       ).annotate({ identifier: "ClaimPreviewDeploymentRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           deploymentName: S.String,
@@ -1408,7 +1408,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ClaimPreviewDeploymentResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1421,7 +1421,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteProjectEnvironmentRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1433,7 +1433,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteProjectEnvironmentResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1443,7 +1443,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteWorkosEnvironmentRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1460,7 +1460,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DisconnectWorkOSTeamResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1491,21 +1491,14 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ExchangeDeviceCodeResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           authorization: S.String.pipe(T.Header("Authorization"), T.SensitiveValue({})),
           convexClient: S.optional(S.String.pipe(T.Header("Convex-Client"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/vercel/oidc/exchange",
-            server: "api.convex.dev",
-            code: 200,
-          }),
-        ),
+        }).pipe(T.Http({ method: "POST", uri: "/vercel/oidc/exchange", code: 200 })),
       ).annotate({ identifier: "ExchangeVercelTokenRequest" });
     case 1:
       return S.suspend(() =>
@@ -1515,7 +1508,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ExchangeVercelTokenResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1543,24 +1536,24 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           skillName: S.String,
-          status: __S(73, __c9, 1),
+          status: __S(81, __c10, 1),
           hash: S.String,
           lastSeenRepoSha: S.String,
           lastSeenAt: S.Number,
         }),
       ).annotate({ identifier: "SkillEntry" });
     case 3:
-      return S.Array(__S(74, __c9, 2));
+      return S.Array(__S(82, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           latestRepoSha: S.NullOr(S.String),
-          skills: __S(75, __c9, 3),
+          skills: __S(83, __c10, 3),
         }),
       ).annotate({ identifier: "GetAgentSkillsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1571,19 +1564,19 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          availableEmails: __S(88, __c11, 0),
-          usedEmails: __S(88, __c11, 0),
+          availableEmails: __S(96, __c12, 0),
+          usedEmails: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "AvailableWorkOSTeamEmailsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1603,18 +1596,18 @@ function __c12(j: number): any {
           devDeploymentName: S.optional(S.NullOr(S.String)),
           prodDeploymentReference: S.optional(S.NullOr(S.String)),
           devDeploymentReference: S.optional(S.NullOr(S.String)),
-          tags: __S(88, __c11, 0),
+          tags: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "ProjectDetails" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
-      return S.suspend(() => __S(98, __c12, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(106, __c13, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetCliProjectsForTeamResponse",
       });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1639,7 +1632,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetCliVersionResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1666,7 +1659,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "AuthenticateWithPasswordResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1691,7 +1684,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetDeploymentTeamAndProjectResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1705,7 +1698,7 @@ function __c16(j: number): any {
       });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1721,7 +1714,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetHasAssociatedWorkosTeamRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1735,7 +1728,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "HasAssociatedWorkOSTeamResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1758,7 +1751,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetLocalBackendVersionResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1773,12 +1766,12 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalProjects: __S(392, __c49, 0),
+          totalProjects: __S(416, __c52, 0),
         }),
       ).annotate({ identifier: "GetLocalDeploymentFeatureMetadataResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1802,25 +1795,25 @@ function __c21(j: number): any {
           userinfoEndpoint: S.optional(S.String.pipe(T.Body("userinfo_endpoint"))),
           introspectionEndpoint: S.optional(S.String.pipe(T.Body("introspection_endpoint"))),
           revocationEndpoint: S.optional(S.String.pipe(T.Body("revocation_endpoint"))),
-          grantTypesSupported: S.optional(__S(88, __c11, 0).pipe(T.Body("grant_types_supported"))),
-          scopesSupported: S.optional(__S(88, __c11, 0).pipe(T.Body("scopes_supported"))),
+          grantTypesSupported: S.optional(__S(96, __c12, 0).pipe(T.Body("grant_types_supported"))),
+          scopesSupported: S.optional(__S(96, __c12, 0).pipe(T.Body("scopes_supported"))),
           responseTypesSupported: S.optional(
-            __S(88, __c11, 0).pipe(T.Body("response_types_supported")),
+            __S(96, __c12, 0).pipe(T.Body("response_types_supported")),
           ),
           subjectTypesSupported: S.optional(
-            __S(88, __c11, 0).pipe(T.Body("subject_types_supported")),
+            __S(96, __c12, 0).pipe(T.Body("subject_types_supported")),
           ),
           idTokenSigningAlgValuesSupported: S.optional(
-            __S(88, __c11, 0).pipe(T.Body("id_token_signing_alg_values_supported")),
+            __S(96, __c12, 0).pipe(T.Body("id_token_signing_alg_values_supported")),
           ),
           codeChallengeMethodsSupported: S.optional(
-            __S(88, __c11, 0).pipe(T.Body("code_challenge_methods_supported")),
+            __S(96, __c12, 0).pipe(T.Body("code_challenge_methods_supported")),
           ),
           tokenEndpointAuthMethodsSupported: S.optional(
-            __S(88, __c11, 0).pipe(T.Body("token_endpoint_auth_methods_supported")),
+            __S(96, __c12, 0).pipe(T.Body("token_endpoint_auth_methods_supported")),
           ),
           revocationEndpointAuthMethodsSupported: S.optional(
-            __S(88, __c11, 0).pipe(T.Body("revocation_endpoint_auth_methods_supported")),
+            __S(96, __c12, 0).pipe(T.Body("revocation_endpoint_auth_methods_supported")),
           ),
           authorizationResponseIssParameterSupported: S.optional(
             S.Boolean.pipe(T.Body("authorization_response_iss_parameter_supported")),
@@ -1829,7 +1822,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetOpenIdConfigurationResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1857,7 +1850,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ProvisionEnvironmentResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1885,7 +1878,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetProjectEnvironmentResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1910,16 +1903,16 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "ProjectEnvironmentSummary" });
     case 2:
-      return S.Array(__S(193, __c24, 1));
+      return S.Array(__S(201, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          environments: __S(194, __c24, 2),
+          environments: __S(202, __c25, 2),
         }),
       ).annotate({ identifier: "GetProjectEnvironmentsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1942,13 +1935,13 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetTeamAndProjectForKeyResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           selectedDeploymentName: S.String,
-          projectSelection: S.Unknown,
+          projectSelection: __S(225, __c28, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1959,7 +1952,33 @@ function __c26(j: number): any {
       ).annotate({ identifier: "AuthorizeDeploymentWithinCurrentProjectRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          deploymentName: S.String,
+          deploymentType: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "NamedDeployment" });
+    case 1:
+      return S.Union([__S(232, __c29, 0), __S(224, __c28, 0)]);
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          teamSlug: S.String,
+          projectSlug: S.String,
+        }),
+      ).annotate({ identifier: "ProjectSlugs" });
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1974,13 +1993,21 @@ function __c27(j: number): any {
       ).annotate({ identifier: "AuthorizeDeploymentWithinCurrentProjectResponse" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/teams", code: 200 })),
       ).annotate({ identifier: "GetTeamsForMemberRequest" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          oauthApp: S.String,
+        }),
+      ).annotate({ identifier: "ManagedByCase1" });
+    case 2:
+      return S.Union([S.String, __S(249, __c31, 1), S.String]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
@@ -1990,21 +2017,21 @@ function __c28(j: number): any {
           suspended: S.Boolean,
           referralCode: S.String,
           referredBy: S.optional(S.NullOr(S.Number)),
-          managedBy: S.optional(S.NullOr(S.Unknown)),
+          managedBy: S.optional(S.NullOr(__S(250, __c31, 2))),
           defaultRegion: S.optional(S.NullOr(S.String)),
           ssoLoginId: S.optional(S.NullOr(S.String)),
           managedByUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TeamResponse" });
-    case 2:
-      return S.Array(__S(225, __c28, 1));
-    case 3:
-      return S.suspend(() => __S(226, __c28, 2).pipe(T.RawResponseRoot())).annotate({
+    case 4:
+      return S.Array(__S(251, __c31, 3));
+    case 5:
+      return S.suspend(() => __S(252, __c31, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetTeamsForMemberResponse",
       });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2020,7 +2047,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetWorkosEnvironmentHealthRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2037,13 +2064,13 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          eligibleEmails: __S(88, __c11, 0),
+          eligibleEmails: __S(96, __c12, 0),
           adminEmail: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "InvitationEligibleEmailsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2065,12 +2092,12 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamProvisioned: S.Boolean,
-          teamInfo: S.optional(S.NullOr(__S(249, __c31, 1))),
+          teamInfo: S.optional(S.NullOr(__S(273, __c34, 1))),
         }),
       ).annotate({ identifier: "WorkOSTeamHealthResponse" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2082,7 +2109,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "HasAssociatedWorkosTeamRequest" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2094,7 +2121,7 @@ function __c33(j: number): any {
       });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2112,7 +2139,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "InviteWorkOSTeamMemberResponse" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2124,7 +2151,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "JoinPotentialVercelTeamRequest" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2142,14 +2169,14 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "PotentialTeam" });
     case 2:
-      return S.Array(__S(289, __c36, 1));
+      return S.Array(__S(313, __c39, 1));
     case 3:
-      return S.suspend(() => __S(290, __c36, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(314, __c39, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPotentialVercelTeamsResponse",
       });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2160,18 +2187,18 @@ function __c37(j: number): any {
       ).annotate({ identifier: "PauseLocalDeploymentRequest" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           previewName: S.String,
-          projectSelection: S.Unknown,
+          projectSelection: __S(225, __c28, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/deployment/authorize_preview", code: 200 })),
       ).annotate({ identifier: "AuthorizePreviewRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2195,7 +2222,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "ProvisionAndAuthorizeDeploymentResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2220,7 +2247,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ProvisionWorkOSTeamResponse" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2249,7 +2276,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ProvisionProjectEnvironmentResponse" });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2262,27 +2289,20 @@ function __c42(j: number): any {
       ).annotate({ identifier: "RecordLocalDeploymentActivityRequest" });
   }
 }
-function __c43(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           selfHostedUuid: S.optional(S.String),
           eventName: S.String,
-          eventFields: S.optional(S.Unknown),
+          eventFields: S.optional(__S(16, __c2, 0)),
           tag: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/self_hosted_event",
-            code: 200,
-            server: "api.convex.dev",
-          }),
-        ),
+        }).pipe(T.Http({ method: "POST", uri: "/api/self_hosted_event", code: 200 })),
       ).annotate({ identifier: "ReportSelfHostedEventRequest" });
   }
 }
-function __c44(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2314,7 +2334,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "StartDeviceAuthorizationResponse" });
   }
 }
-function __c45(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2335,7 +2355,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "StartLocalDeploymentResponse" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2345,7 +2365,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "AuthorizeProdRequest" });
   }
 }
-function __c47(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2353,7 +2373,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CheckAuthorizationRequest" });
   }
 }
-function __c48(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2364,7 +2384,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CheckExistingDevDeploymentRequest" });
   }
 }
-function __c49(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2374,7 +2394,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CheckExistingDevDeploymentResponse" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2384,20 +2404,20 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.String,
-          optIn: S.Unknown,
+          optIn: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "PendingOptIn" });
     case 2:
-      return S.Array(__S(401, __c50, 1));
+      return S.Array(__S(425, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          optInsToAccept: __S(402, __c50, 2),
+          optInsToAccept: __S(426, __c53, 2),
         }),
       ).annotate({ identifier: "CheckOptInsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2414,7 +2434,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CheckProjectEnvironmentHealthRequest" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -120,35 +120,78 @@ export interface StartImportUploadResponse {
 }
 export interface StreamFunctionLogsRequest {
   cursor: number;
+  sessionId?: string | null | undefined;
+  clientRequestCounter?: number | null | undefined;
 }
-export type LogLines = Array<unknown>;
-export interface LogEntry {
-  kind: string;
-  udfType: string;
+export type UdfTypeJson = "Query" | "Mutation" | "Action" | "HttpAction" | "Init";
+export type FunctionExecutionJsonCase0LogLinesList = Array<unknown>;
+export interface UsageStatsJson {
+  databaseReadBytes: number;
+  databaseWriteBytes: number;
+  databaseIoReadBytes: number;
+  databaseIoWriteBytes: number;
+  databaseReadDocuments: number;
+  databaseWriteDocuments: number;
+  databaseWriteIndexRows: number;
+  storageReadBytes: number;
+  storageWriteBytes: number;
+  vectorIndexReadBytes: number;
+  vectorIndexWriteBytes: number;
+  textIndexQueryBytes: number;
+  textIndexWriteQueryBytes: number;
+  vectorIndexReadQueryBytes: number;
+  vectorIndexWriteQueryBytes: number;
+  networkEgressBytes: number;
+  memoryUsedMb: number;
+}
+export interface OccInfoJson {
+  tableName?: string | null | undefined;
+  documentId?: string | null | undefined;
+  writeSource?: string | null | undefined;
+  componentPath?: string | null | undefined;
+  retryCount?: number | null | undefined;
+}
+export type FunctionExecutionJsonCase0Kind = "Completion";
+export interface FunctionExecutionJsonCase0 {
+  udfType: UdfTypeJson;
+  componentPath?: string | null | undefined;
+  identifier: string;
+  logLines: FunctionExecutionJsonCase0LogLinesList;
+  timestamp: number;
+  cachedResult: boolean;
+  caller: string;
+  parentExecutionId?: string | null | undefined;
+  executionTime: number;
+  userExecutionTime?: number | null | undefined;
+  success?: unknown | null | undefined;
+  error?: string | null | undefined;
+  requestId: string;
+  executionId: string;
+  usageStats: UsageStatsJson;
+  returnBytes?: number | null | undefined;
+  occInfo?: OccInfoJson | null | undefined;
+  willRetry?: boolean | null | undefined;
+  executionTimestamp: number;
+  identityType: string;
+  environment: string;
+  kind: FunctionExecutionJsonCase0Kind;
+}
+export type FunctionExecutionJsonCase1LogLinesList = Array<unknown>;
+export type FunctionExecutionJsonCase1Kind = "Progress";
+export interface FunctionExecutionJsonCase1 {
+  udfType: UdfTypeJson;
   componentPath?: string | null | undefined;
   identifier: string;
   timestamp: number;
+  logLines: FunctionExecutionJsonCase1LogLinesList;
   requestId: string;
   executionId: string;
-  logLines: LogLines;
-  cachedResult?: boolean | undefined;
-  caller?: string | undefined;
-  parentExecutionId?: string | null | undefined;
-  executionTime?: number | undefined;
-  userExecutionTime?: number | null | undefined;
-  success?: unknown | undefined;
-  error?: string | null | undefined;
-  usageStats?: unknown | undefined;
-  returnBytes?: number | null | undefined;
-  occInfo?: unknown | null | undefined;
-  willRetry?: boolean | null | undefined;
-  executionTimestamp?: number | undefined;
-  identityType?: string | undefined;
-  environment?: string | undefined;
+  kind: FunctionExecutionJsonCase1Kind;
 }
-export type LogEntries = Array<LogEntry>;
-export interface StreamFunctionLogsResponse {
-  entries: LogEntries;
+export type FunctionExecutionJson = FunctionExecutionJsonCase0 | FunctionExecutionJsonCase1;
+export type StreamUdfExecutionResponseEntriesList = Array<FunctionExecutionJson>;
+export interface StreamUdfExecutionResponse {
+  entries: StreamUdfExecutionResponseEntriesList;
   newCursor: number;
 }
 export interface EnvironmentChange {
@@ -175,7 +218,7 @@ export const checkAdminKey: API.OperationMethod<
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CheckAdminKeyRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CheckAdminKeyResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<CheckAdminKeyResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -192,8 +235,8 @@ export const deleteComponent: API.OperationMethod<
   DeleteComponentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteComponentRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<DeleteComponentResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteComponentRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<DeleteComponentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -209,8 +252,8 @@ export const deleteScheduledFunctionsTable: API.OperationMethod<
   DeleteScheduledFunctionsTableError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<DeleteScheduledFunctionsTableRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<DeleteScheduledFunctionsTableResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<DeleteScheduledFunctionsTableRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<DeleteScheduledFunctionsTableResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -227,8 +270,8 @@ export const deleteTables: API.OperationMethod<
   DeleteTablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(49, __c12, 1) as any as S.Schema<DeleteTablesRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<DeleteTablesResponse>,
+  input: __S(97, __c12, 1) as any as S.Schema<DeleteTablesRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<DeleteTablesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -245,8 +288,8 @@ export const downloadZipExport: API.OperationMethod<
   DownloadZipExportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<DownloadZipExportRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<DownloadZipExportResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<DownloadZipExportRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<DownloadZipExportResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -259,8 +302,8 @@ export type EchoError = ConvexOpError;
 /** Echo a binary payload for the CLI network check. */
 export const echo: API.OperationMethod<EchoRequest, EchoResponse, EchoError, DiagnosticContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(60, __c15, 0) as any as S.Schema<EchoRequest>,
-    output: __S(56, __c14, 0) as any as S.Schema<EchoResponse>,
+    input: __S(120, __c15, 0) as any as S.Schema<EchoRequest>,
+    output: __S(112, __c14, 0) as any as S.Schema<EchoResponse>,
     errors: [],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexDiagnosticProtocol,
@@ -276,8 +319,8 @@ export const finishImportUpload: API.OperationMethod<
   FinishImportUploadError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(66, __c16, 2) as any as S.Schema<FinishImportUploadRequest>,
-  output: __S(67, __c16, 3) as any as S.Schema<FinishImportUploadResponse>,
+  input: __S(130, __c16, 2) as any as S.Schema<FinishImportUploadRequest>,
+  output: __S(131, __c16, 3) as any as S.Schema<FinishImportUploadResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -294,8 +337,8 @@ export const getIndexes: API.OperationMethod<
   GetIndexesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<GetIndexesRequest>,
-  output: __S(69, __c17, 1) as any as S.Schema<GetIndexesResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetIndexesRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<GetIndexesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -312,8 +355,8 @@ export const getInstanceName: API.OperationMethod<
   GetInstanceNameError,
   DiagnosticContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetInstanceNameRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<GetInstanceNameResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetInstanceNameRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<GetInstanceNameResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDiagnosticProtocol,
@@ -330,8 +373,8 @@ export const getLocalDashboardDeployment: API.OperationMethod<
   GetLocalDashboardDeploymentError,
   DiagnosticContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<GetLocalDashboardDeploymentRequest>,
-  output: __S(81, __c20, 1) as any as S.Schema<GetLocalDashboardDeploymentResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetLocalDashboardDeploymentRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<GetLocalDashboardDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDiagnosticProtocol,
@@ -347,8 +390,8 @@ export const performImport: API.OperationMethod<
   PerformImportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<PerformImportRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<PerformImportResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<PerformImportRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<PerformImportResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -364,8 +407,8 @@ export const requestZipExport: API.OperationMethod<
   RequestZipExportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<RequestZipExportRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<RequestZipExportResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<RequestZipExportRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<RequestZipExportResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -382,8 +425,8 @@ export const shapes2: API.OperationMethod<
   Shapes2Error,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<Shapes2Request>,
-  output: __S(4, __c1, 0) as any as S.Schema<Shapes2Response>,
+  input: __S(48, __c6, 0) as any as S.Schema<Shapes2Request>,
+  output: __S(8, __c1, 0) as any as S.Schema<Shapes2Response>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -399,8 +442,8 @@ export const startImportUpload: API.OperationMethod<
   StartImportUploadError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<StartImportUploadRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<StartImportUploadResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<StartImportUploadRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<StartImportUploadResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -413,12 +456,12 @@ export type StreamFunctionLogsError = ConvexOpError;
 /** Read one batch of function logs. Pass newCursor on the next poll. */
 export const streamFunctionLogs: API.OperationMethod<
   StreamFunctionLogsRequest,
-  StreamFunctionLogsResponse,
+  StreamUdfExecutionResponse,
   StreamFunctionLogsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<StreamFunctionLogsRequest>,
-  output: __S(35, __c8, 3) as any as S.Schema<StreamFunctionLogsResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<StreamFunctionLogsRequest>,
+  output: __S(71, __c8, 7) as any as S.Schema<StreamUdfExecutionResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -435,8 +478,8 @@ export const updateEnvironmentVariables: API.OperationMethod<
   UpdateEnvironmentVariablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(38, __c9, 2) as any as S.Schema<UpdateEnvironmentVariablesRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<UpdateEnvironmentVariablesResponse>,
+  input: __S(74, __c9, 2) as any as S.Schema<UpdateEnvironmentVariablesRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<UpdateEnvironmentVariablesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -453,8 +496,8 @@ export const uploadImportPart: API.OperationMethod<
   UploadImportPartError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<UploadImportPartRequest>,
-  output: __S(41, __c10, 1) as any as S.Schema<UploadImportPartResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<UploadImportPartRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<UploadImportPartResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -546,44 +589,93 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cursor: S.Number.pipe(T.Query()),
+          sessionId: S.optional(S.NullOr(S.String).pipe(T.Query())),
+          clientRequestCounter: S.optional(S.NullOr(S.Number).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/stream_function_logs", code: 200 })),
       ).annotate({ identifier: "StreamFunctionLogsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          databaseReadBytes: S.Number,
+          databaseWriteBytes: S.Number,
+          databaseIoReadBytes: S.Number,
+          databaseIoWriteBytes: S.Number,
+          databaseReadDocuments: S.Number,
+          databaseWriteDocuments: S.Number,
+          databaseWriteIndexRows: S.Number,
+          storageReadBytes: S.Number,
+          storageWriteBytes: S.Number,
+          vectorIndexReadBytes: S.Number,
+          vectorIndexWriteBytes: S.Number,
+          textIndexQueryBytes: S.Number,
+          textIndexWriteQueryBytes: S.Number,
+          vectorIndexReadQueryBytes: S.Number,
+          vectorIndexWriteQueryBytes: S.Number,
+          networkEgressBytes: S.Number,
+          memoryUsedMb: S.Number,
+        }),
+      ).annotate({ identifier: "UsageStatsJson" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          tableName: S.optional(S.NullOr(S.String)),
+          documentId: S.optional(S.NullOr(S.String)),
+          writeSource: S.optional(S.NullOr(S.String)),
+          componentPath: S.optional(S.NullOr(S.String)),
+          retryCount: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "OccInfoJson" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          udfType: S.String,
+          componentPath: S.optional(S.NullOr(S.String)),
+          identifier: S.String,
+          logLines: __S(144, __c18, 0),
+          timestamp: S.Number,
+          cachedResult: S.Boolean,
+          caller: S.String,
+          parentExecutionId: S.optional(S.NullOr(S.String)),
+          executionTime: S.Number,
+          userExecutionTime: S.optional(S.NullOr(S.Number)),
+          success: S.optional(S.NullOr(S.Unknown)),
+          error: S.optional(S.NullOr(S.String)),
+          requestId: S.String,
+          executionId: S.String,
+          usageStats: __S(65, __c8, 1),
+          returnBytes: S.optional(S.NullOr(S.Number)),
+          occInfo: S.optional(S.NullOr(__S(66, __c8, 2))),
+          willRetry: S.optional(S.NullOr(S.Boolean)),
+          executionTimestamp: S.Number,
+          identityType: S.String,
+          environment: S.String,
           kind: S.String,
+        }),
+      ).annotate({ identifier: "FunctionExecutionJsonCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           udfType: S.String,
           componentPath: S.optional(S.NullOr(S.String)),
           identifier: S.String,
           timestamp: S.Number,
+          logLines: __S(144, __c18, 0),
           requestId: S.String,
           executionId: S.String,
-          logLines: __S(72, __c18, 0),
-          cachedResult: S.optional(S.Boolean),
-          caller: S.optional(S.String),
-          parentExecutionId: S.optional(S.NullOr(S.String)),
-          executionTime: S.optional(S.Number),
-          userExecutionTime: S.optional(S.NullOr(S.Number)),
-          success: S.optional(S.Unknown),
-          error: S.optional(S.NullOr(S.String)),
-          usageStats: S.optional(S.Unknown),
-          returnBytes: S.optional(S.NullOr(S.Number)),
-          occInfo: S.optional(S.NullOr(S.Unknown)),
-          willRetry: S.optional(S.NullOr(S.Boolean)),
-          executionTimestamp: S.optional(S.Number),
-          identityType: S.optional(S.String),
-          environment: S.optional(S.String),
+          kind: S.String,
         }),
-      ).annotate({ identifier: "LogEntry" });
-    case 2:
-      return S.Array(__S(33, __c8, 1));
-    case 3:
+      ).annotate({ identifier: "FunctionExecutionJsonCase1" });
+    case 5:
+      return S.Union([__S(67, __c8, 3), __S(68, __c8, 4)]);
+    case 6:
+      return S.Array(__S(69, __c8, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(34, __c8, 2),
+          entries: __S(70, __c8, 6),
           newCursor: S.Number,
         }),
-      ).annotate({ identifier: "StreamFunctionLogsResponse" });
+      ).annotate({ identifier: "StreamUdfExecutionResponse" });
   }
 }
 function __c9(j: number): any {
@@ -596,11 +688,11 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "EnvironmentChange" });
     case 1:
-      return S.Array(__S(36, __c9, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(37, __c9, 1),
+          changes: __S(73, __c9, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/update_environment_variables", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentVariablesRequest" });
   }
@@ -647,7 +739,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tableNames: __S(48, __c12, 0),
+          tableNames: __S(96, __c12, 0),
           componentId: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/delete_tables", code: 200 })),
       ).annotate({ identifier: "DeleteTablesRequest" });
@@ -707,9 +799,9 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          import: __S(64, __c16, 0),
+          import: __S(128, __c16, 0),
           uploadToken: S.String.pipe(T.SensitiveValue({})),
-          partTokens: __S(65, __c16, 1),
+          partTokens: __S(129, __c16, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/import/finish_upload", code: 200 })),
       ).annotate({ identifier: "FinishImportUploadRequest" });
     case 3:
@@ -731,7 +823,7 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          indexes: __S(72, __c18, 0),
+          indexes: __S(144, __c18, 0),
         }),
       ).annotate({ identifier: "GetIndexesResponse" });
   }

@@ -176,8 +176,24 @@ runGeneratorCli({
   patchesDir: false,
   unstableOutDir: "src/unstable-services",
   spec: (model) => {
-    stampPagination((model.shapes ?? {}) as Record<string, any>);
-    stampUnionKeys((model.shapes ?? {}) as Record<string, any>);
-    return makeSpec(protocolFor(model));
+    const protocol = protocolFor(model);
+    const shapes = (model.shapes ?? {}) as Record<string, any>;
+    stampPagination(shapes);
+    if (protocol === "ConvexCliProtocol" || protocol === "ConvexAdminProtocol") {
+      for (const [id, shape] of Object.entries(shapes)) {
+        const server = shape.traits?.["smithy.api#http"]?.server;
+        if (server === undefined) continue;
+        if (
+          protocol !== "ConvexCliProtocol" ||
+          shape.traits["smithy.api#auth"]?.length !== 0 ||
+          !["auth.convex.dev", "version.convex.dev", "apiauth.convex.dev"].includes(server)
+        )
+          throw new Error(`${id}: unsupported Convex server ${server}`);
+      }
+      // Keep the case schemas for validation, including progress and completion logs.
+      return { ...makeSpec(protocol), union: undefined, unionStyle: "untagged" };
+    }
+    stampUnionKeys(shapes);
+    return makeSpec(protocol);
   },
 });

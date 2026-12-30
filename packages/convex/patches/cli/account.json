@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/login.ts checks authorization with HEAD, handles opt-ins, and calls the Vercel team paths at the host root. lib/utils/utils.ts calls has_projects. No login files are read by the SDK.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/login.ts checks authorization with HEAD, handles opt-ins, and calls the Vercel team paths at the host root. lib/utils/utils.ts calls has_projects. No login files are read by the SDK. The CLI passes each opt-in back as an opaque Record<string, unknown>.",
   "patches": [
     {
       "op": "add",
@@ -79,6 +79,19 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.convex.cli#OptIn",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.convex.cli#PendingOptIn",
       "value": {
         "type": "structure",
@@ -90,7 +103,7 @@
             }
           },
           "optIn": {
-            "target": "smithy.api#Document",
+            "target": "com.convex.cli#OptIn",
             "traits": {
               "smithy.api#required": {}
             }
@@ -114,7 +127,7 @@
       "value": {
         "type": "list",
         "member": {
-          "target": "smithy.api#Document"
+          "target": "com.convex.cli#OptIn"
         }
       }
     },

@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/localDeployment/bigBrain.ts and lib/localDeployment/dashboard.ts send these local project and optional event requests. The CLI management spec omits them. Self-hosted dashboard events can run without a Convex login. The CLI bigBrainFetch helper adds Authorization only if present.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/localDeployment/bigBrain.ts and lib/localDeployment/dashboard.ts send these local project and optional event requests. The CLI management spec omits them. Self-hosted dashboard events can run without a Convex login. The CLI bigBrainFetch helper adds Authorization only if present. The CLI declares eventFields as an optional Record<string, unknown>.",
   "patches": [
     {
       "op": "add",
@@ -394,6 +394,19 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.convex.cli#EventFields",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.convex.cli#ReportSelfHostedEventRequest",
       "value": {
         "type": "structure",
@@ -409,7 +422,7 @@
             }
           },
           "eventFields": {
-            "target": "smithy.api#Document",
+            "target": "com.convex.cli#EventFields",
             "traits": {}
           },
           "tag": {
@@ -437,8 +450,7 @@
           "smithy.api#http": {
             "method": "POST",
             "uri": "/api/self_hosted_event",
-            "code": 200,
-            "server": "api.convex.dev"
+            "code": 200
           },
           "smithy.api#unstable": {},
           "smithy.api#auth": []

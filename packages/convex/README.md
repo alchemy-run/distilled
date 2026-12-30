@@ -119,6 +119,12 @@ These routes can change independently of the public platform API. The SDK
 also covers calls in Convex CLI 1.52.0 that the specifications omit, including
 preview authorization, snapshot transfers and local deployment management.
 
+`Admin.streamFunctionLogs({ cursor })` returns a batch of entries and the
+next cursor. Check `entry.kind === "Completion"` before reading
+`entry.usageStats` or `entry.occInfo`. Progress entries have no final counts.
+Convex publishes the [log schemas](https://github.com/convex/convex-backend/blob/main/npm-packages/convex/function-logs-openapi.json)
+separately from the dashboard routes.
+
 | Import under `@distilled.cloud/convex` | Use | Credentials |
 | --- | --- | --- |
 | `unstable/cli` | Select, provision and authorize deployments, manage CLI accounts | Bearer token for management. Public version, sign-in and self-hosted event calls omit it. |
@@ -162,6 +168,11 @@ sign-in and credential storage.
 The SDK exposes individual requests. The application handles browser
 interaction, polling, credential storage and cancellation.
 
+Use the public OAuth client ID registered with the issuer for your device
+flow. The [Convex CLI login code](https://unpkg.com/convex@1.52.0/src/cli/lib/login.ts)
+shows its default public `clientId` and how to override it. Use the same
+ID for both requests.
+
 1. `Cli.getOpenIdConfiguration({})` reads [Convex's issuer metadata](https://auth.convex.dev/.well-known/openid-configuration).
 2. `Cli.startDeviceAuthorization({ clientId, scope: "openid" })` starts a
    device login. Show the verification URL and user code to the person
@@ -178,7 +189,9 @@ interaction, polling, credential storage and cancellation.
 For Vercel deployments, obtain a resource token from Vercel first.
 `Cli.exchangeVercelToken` takes the full redacted `Bearer <resource token>`
 header as `authorization` and returns a redacted Convex deploy key in
-`token`. It ignores any ambient Convex credentials.
+`token`. This exchange and `reportSelfHostedEvent` use the configured
+management URL without the trailing `/v1`. Neither forwards your Convex
+token. Device login and version checks use their own fixed hosts.
 
 ### Reading CLI system queries over HTTP
 

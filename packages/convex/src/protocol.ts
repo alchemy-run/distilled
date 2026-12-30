@@ -30,11 +30,11 @@ import {
   type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
+import { Credentials, DEFAULT_API_BASE_URL, type Config } from "./credentials.ts";
 import { ConvexParseError, UnknownConvexError, type ConvexServiceError } from "./errors.ts";
 
 /**
@@ -113,26 +113,32 @@ export const ConvexFunctionsProtocol = /*@__PURE__*/ restProtocol({
 });
 
 /** The CLI and dashboard use the management host without the platform /v1 suffix. */
+const cliBaseUrl = (apiBaseUrl: string) => apiBaseUrl.replace(/\/v1\/?$/, "");
+
 export const ConvexCliProtocol = /*@__PURE__*/ restProtocol({
   credentials: withToken,
   // Like bigBrainAPIMaybeThrows, send {} on POST even with no input fields.
   emptyJsonBody: true,
-  baseUrl: (creds) => creds.apiBaseUrl.replace(/\/v1\/?$/, ""),
+  baseUrl: (creds) => cliBaseUrl(creds.apiBaseUrl),
   headers: (creds) => ({ Authorization: `Bearer ${Redacted.value(creds.token)}` }),
   ...shared,
 });
 
+const publicApiBaseUrl = /*@__PURE__*/ Effect.flatMap(
+  /*@__PURE__*/ Effect.serviceOption(Credentials),
+  (creds) =>
+    Option.isSome(creds)
+      ? Effect.map(creds.value, (config) => config.apiBaseUrl)
+      : Effect.succeed(DEFAULT_API_BASE_URL),
+);
+
 /** Public version, login and self-hosted telemetry calls never receive a management token. */
 export type PublicCliContext = HttpClient.HttpClient;
 export const ConvexPublicCliProtocol = /*@__PURE__*/ restProtocol({
-  credentials: Effect.void,
-  baseUrl: (_, { server }) =>
-    server === "api.convex.dev" ||
-    server === "auth.convex.dev" ||
-    server === "version.convex.dev" ||
-    server === "apiauth.convex.dev"
-      ? "https://" + server
-      : Effect.fail(new SdkError({ message: "Unknown public Convex CLI host" })),
+  credentials: publicApiBaseUrl,
+  // Only sign-in and version checks have fixed hosts, validated at generation.
+  baseUrl: (apiBaseUrl, { server }) =>
+    server === undefined ? cliBaseUrl(apiBaseUrl) : "https://" + server,
   headers: () => ({}),
   ...shared,
 });

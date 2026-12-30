@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/env.ts defines the name and nullable value change list. lib/logs.ts and lib/generatedFunctionLogsApi.ts describe cursor polling and both completion and progress entries. Log lines vary with the client version.",
+  "description": "Convex CLI 1.52.0 lib/env.ts defines the nullable environment change list. lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse.",
   "patches": [
     {
       "op": "add",
@@ -82,192 +82,29 @@
       }
     },
     {
-      "op": "add",
-      "path": "/shapes/com.convex.admin#LogEntry",
-      "value": {
-        "type": "structure",
-        "members": {
-          "kind": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "udfType": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "componentPath": {
-            "target": "smithy.api#String",
-            "traits": {
-              "com.distilled.openapi#nullable": {}
-            }
-          },
-          "identifier": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "timestamp": {
-            "target": "smithy.api#Double",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "requestId": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "executionId": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "logLines": {
-            "target": "com.convex.admin#LogLines",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "cachedResult": {
-            "target": "smithy.api#Boolean",
-            "traits": {}
-          },
-          "caller": {
-            "target": "smithy.api#String",
-            "traits": {}
-          },
-          "parentExecutionId": {
-            "target": "smithy.api#String",
-            "traits": {
-              "com.distilled.openapi#nullable": {}
-            }
-          },
-          "executionTime": {
-            "target": "smithy.api#Double",
-            "traits": {}
-          },
-          "userExecutionTime": {
-            "target": "smithy.api#Double",
-            "traits": {
-              "com.distilled.openapi#nullable": {}
-            }
-          },
-          "success": {
-            "target": "smithy.api#Document",
-            "traits": {}
-          },
-          "error": {
-            "target": "smithy.api#String",
-            "traits": {
-              "com.distilled.openapi#nullable": {}
-            }
-          },
-          "usageStats": {
-            "target": "smithy.api#Document",
-            "traits": {}
-          },
-          "returnBytes": {
-            "target": "smithy.api#Double",
-            "traits": {
-              "com.distilled.openapi#nullable": {}
-            }
-          },
-          "occInfo": {
-            "target": "smithy.api#Document",
-            "traits": {
-              "com.distilled.openapi#nullable": {}
-            }
-          },
-          "willRetry": {
-            "target": "smithy.api#Boolean",
-            "traits": {
-              "com.distilled.openapi#nullable": {}
-            }
-          },
-          "executionTimestamp": {
-            "target": "smithy.api#Double",
-            "traits": {}
-          },
-          "identityType": {
-            "target": "smithy.api#String",
-            "traits": {}
-          },
-          "environment": {
-            "target": "smithy.api#String",
-            "traits": {}
-          }
-        }
-      }
+      "op": "move",
+      "from": "/shapes/com.convex.admin#StreamFunctionLogs",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest"
     },
     {
       "op": "add",
-      "path": "/shapes/com.convex.admin#LogLines",
-      "value": {
-        "type": "list",
-        "member": {
-          "target": "smithy.api#Document"
-        }
-      }
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/traits/smithy.api#input",
+      "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.convex.admin#LogEntries",
-      "value": {
-        "type": "list",
-        "member": {
-          "target": "com.convex.admin#LogEntry"
-        }
-      }
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/cursor/traits/smithy.api#httpQuery",
+      "value": "cursor"
     },
     {
       "op": "add",
-      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest",
-      "value": {
-        "type": "structure",
-        "members": {
-          "cursor": {
-            "target": "smithy.api#Double",
-            "traits": {
-              "smithy.api#required": {},
-              "smithy.api#httpQuery": "cursor"
-            }
-          }
-        },
-        "traits": {
-          "smithy.api#input": {}
-        }
-      }
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/sessionId/traits/smithy.api#httpQuery",
+      "value": "sessionId"
     },
     {
       "op": "add",
-      "path": "/shapes/com.convex.admin#StreamFunctionLogsResponse",
-      "value": {
-        "type": "structure",
-        "members": {
-          "entries": {
-            "target": "com.convex.admin#LogEntries",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "newCursor": {
-            "target": "smithy.api#Double",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          }
-        },
-        "traits": {
-          "smithy.api#output": {}
-        }
-      }
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/clientRequestCounter/traits/smithy.api#httpQuery",
+      "value": "clientRequestCounter"
     },
     {
       "op": "add",
@@ -278,7 +115,7 @@
           "target": "com.convex.admin#StreamFunctionLogsRequest"
         },
         "output": {
-          "target": "com.convex.admin#StreamFunctionLogsResponse"
+          "target": "com.convex.admin#StreamUdfExecutionResponse"
         },
         "traits": {
           "smithy.api#http": {

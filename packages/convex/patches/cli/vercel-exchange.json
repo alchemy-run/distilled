@@ -63,7 +63,6 @@
           "smithy.api#http": {
             "method": "POST",
             "uri": "/vercel/oidc/exchange",
-            "server": "api.convex.dev",
             "code": 200
           },
           "smithy.api#documentation": "Exchange a Vercel integration resource token for a short-lived Convex deploy key. Pass the full Bearer authorization header for the resource token."
