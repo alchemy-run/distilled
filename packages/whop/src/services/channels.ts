@@ -365,6 +365,10 @@ export interface ListChannelsRequest {
   pinned?: boolean | undefined;
   /** `true` returns community channels you have opened; `false` returns those you never have. Requires authenticating as a user. */
   viewed?: boolean | undefined;
+  /** Pass an experience ID prefixed `exp_` for one experience, `not_null` for any channel with an experience, or `null` for channels without one. Omit to return both. */
+  experience_id?: string | undefined;
+  /** `true` returns channels where you have an active, accepted channel membership. `false` returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user. */
+  joined?: boolean | undefined;
   /** `true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests. */
   requested?: boolean | undefined;
   /** `true` returns channels with a cached `last_message_at` timestamp. `false` returns channels without one. Omit to return both. Deleted or moderated messages may leave a timestamp. Pending messages may not set one. */
@@ -379,7 +383,7 @@ export interface ListChannelsRequest {
   direction?: ListChannelsRequestDirection | (string & {}) | undefined;
   /** Include redacted entries for deleted channels and your removed memberships. Use deleted_at to remove these channels from your cache. */
   include_deleted?: boolean | undefined;
-  /** Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after. */
+  /** Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after. */
   updated_after?: string | undefined;
   /** Return only channels created before this ISO 8601 timestamp. */
   created_before?: string | undefined;
@@ -466,6 +470,24 @@ export interface ExternalMessageEmail {
   /** The address of the recipient this message is for. */
   to_address: string | null;
 }
+/** Always `handwritten_card`. */
+export type ExternalMessageHandwrittenCardObject = "handwritten_card";
+/** Status of the card. A `canceled` card is refunded and never mailed. */
+export type ExternalMessageHandwrittenCardStatus = "processing" | "mailed" | "canceled";
+export interface ExternalMessageHandwrittenCard {
+  /** ID of the payment for the card, prefixed `pay_`. */
+  id: string;
+  /** When the card was mailed, as an ISO 8601 timestamp. `null` until then. */
+  mailed_at: string | null;
+  /** ID of the address the card is mailed to, prefixed `ma_`. */
+  mailing_address_id: string;
+  /** Always `handwritten_card`. */
+  object: ExternalMessageHandwrittenCardObject;
+  /** Status of the card. A `canceled` card is refunded and never mailed. */
+  status: ExternalMessageHandwrittenCardStatus;
+}
+/** The message outside chat that this message was sent or received as. `object` says which kind it is. */
+export type ExternalMessage = ExternalMessageEmail | ExternalMessageHandwrittenCard;
 export interface Gif {
   /** Height of `original_url`, in pixels. */
   height: number;
@@ -549,7 +571,7 @@ export interface ChatMessage {
   edited: boolean;
   embeds: ChatMessageEmbedsList;
   /** The message outside chat that this message was sent or received as. `object` says which kind it is, such as `email_message`. For an email, the first file in `attachments` named `email.html` holds the email's HTML body. The email's own attachments are also in `attachments`. `null` for a message that exists only in chat, or a deleted message. */
-  external_message: ExternalMessageEmail | null;
+  external_message: ExternalMessage | null;
   gifs: ChatMessageGifsList;
   /** Message ID, prefixed `post_`. Matches the `id` sent on create, when one was sent. */
   id: string;
@@ -820,7 +842,7 @@ export const listChannels: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(609, __c19, 1) as any as S.Schema<ListChannelsRequest>,
-    output: __S(635, __c19, 27) as any as S.Schema<ListChannelsResponse>,
+    output: __S(634, __c19, 26) as any as S.Schema<ListChannelsResponse>,
     errors: [],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -1343,6 +1365,8 @@ function __c19(j: number): any {
           unread: S.optional(S.Boolean.pipe(T.Query())),
           pinned: S.optional(S.Boolean.pipe(T.Query())),
           viewed: S.optional(S.Boolean.pipe(T.Query())),
+          experience_id: S.optional(S.String.pipe(T.Query())),
+          joined: S.optional(S.Boolean.pipe(T.Query())),
           requested: S.optional(S.Boolean.pipe(T.Query())),
           has_messages: S.optional(S.Boolean.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
@@ -1416,19 +1440,6 @@ function __c19(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          clicked_at: S.NullOr(S.String),
-          from_address: S.NullOr(S.String),
-          id: S.String,
-          object: S.String,
-          opened_at: S.NullOr(S.String),
-          status: S.String,
-          subject: S.NullOr(S.String),
-          to_address: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ExternalMessageEmail" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
           height: S.Number,
           original_url: S.String,
           preview_url: S.String,
@@ -1438,9 +1449,9 @@ function __c19(j: number): any {
           width: S.Number,
         }),
       ).annotate({ identifier: "Gif" });
+    case 12:
+      return S.Array(__S(619, __c19, 11));
     case 13:
-      return S.Array(__S(620, __c19, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
           description: S.NullOr(S.String),
@@ -1448,21 +1459,21 @@ function __c19(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "MessageLinkFooter" });
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           description: S.NullOr(S.String),
           favicon_url: S.NullOr(S.String),
-          footer: S.NullOr(__S(622, __c19, 14)),
+          footer: S.NullOr(__S(621, __c19, 13)),
           image_url: S.NullOr(S.String),
           processing: S.Boolean,
           title: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "MessageLinkPreview" });
+    case 15:
+      return S.Array(__S(622, __c19, 14));
     case 16:
-      return S.Array(__S(623, __c19, 15));
-    case 17:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1471,15 +1482,15 @@ function __c19(j: number): any {
           voted: S.Boolean,
         }),
       ).annotate({ identifier: "ChatMessagePollOption" });
+    case 17:
+      return S.Array(__S(624, __c19, 16));
     case 18:
-      return S.Array(__S(625, __c19, 17));
-    case 19:
       return S.suspend(() =>
         S.Struct({
-          options: __S(626, __c19, 18),
+          options: __S(625, __c19, 17),
         }),
       ).annotate({ identifier: "ChatMessagePoll" });
-    case 20:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
@@ -1489,9 +1500,9 @@ function __c19(j: number): any {
           value: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MessageReactionCount" });
+    case 20:
+      return S.Array(__S(627, __c19, 19));
     case 21:
-      return S.Array(__S(628, __c19, 20));
-    case 22:
       return S.suspend(() =>
         S.Struct({
           attachments: __S(610, __c19, 2),
@@ -1506,27 +1517,27 @@ function __c19(j: number): any {
           deleted_at: S.NullOr(S.String),
           edited: S.Boolean,
           embeds: __S(618, __c19, 10),
-          external_message: S.NullOr(__S(619, __c19, 11)),
-          gifs: __S(621, __c19, 13),
+          external_message: S.NullOr(S.Unknown),
+          gifs: __S(620, __c19, 12),
           id: S.String,
-          link_previews: __S(624, __c19, 16),
+          link_previews: __S(623, __c19, 15),
           mentioned_user_ids: __S(416, __c13, 0),
           message_type: S.String,
           pinned: S.Boolean,
           plain_content: S.NullOr(S.String),
-          poll: S.NullOr(__S(627, __c19, 19)),
-          reaction_counts: __S(629, __c19, 21),
+          poll: S.NullOr(__S(626, __c19, 18)),
+          reaction_counts: __S(628, __c19, 20),
           reply_count: S.Number,
-          replying_to_message: S.optional(S.NullOr(__S(630, __c19, 22))),
+          replying_to_message: S.optional(S.NullOr(__S(629, __c19, 21))),
           replying_to_message_id: S.NullOr(S.String),
           replying_to_user_id: S.NullOr(S.String),
           updated_at: S.String,
           view_count: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "ChatMessage" });
-    case 23:
+    case 22:
       return S.Array(__S(292, __c9, 4));
-    case 24:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           account: S.NullOr(__S(448, __c14, 0)),
@@ -1538,10 +1549,10 @@ function __c19(j: number): any {
           icon: S.NullOr(__S(451, __c14, 3)),
           id: S.String,
           kind: S.String,
-          last_message: S.optional(S.NullOr(__S(630, __c19, 22))),
+          last_message: S.optional(S.NullOr(__S(629, __c19, 21))),
           last_message_at: S.NullOr(S.String),
           last_message_id: S.NullOr(S.String),
-          members: S.optional(__S(631, __c19, 23)),
+          members: S.optional(__S(630, __c19, 22)),
           membership: S.NullOr(__S(292, __c9, 4)),
           moderation: S.NullOr(__S(452, __c14, 4)),
           name: S.NullOr(S.String),
@@ -1551,9 +1562,9 @@ function __c19(j: number): any {
           updated_at: S.String,
         }),
       ).annotate({ identifier: "ChannelListItem" });
+    case 24:
+      return S.Array(__S(631, __c19, 23));
     case 25:
-      return S.Array(__S(632, __c19, 24));
-    case 26:
       return S.suspend(() =>
         S.Struct({
           end_cursor: S.NullOr(S.String),
@@ -1564,11 +1575,11 @@ function __c19(j: number): any {
           total_count_capped: S.Boolean,
         }),
       ).annotate({ identifier: "ListChannelsResponsePageInfo" });
-    case 27:
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          data: __S(633, __c19, 25),
-          page_info: __S(634, __c19, 26),
+          data: __S(632, __c19, 24),
+          page_info: __S(633, __c19, 25),
         }),
       ).annotate({ identifier: "ListChannelsResponse" });
   }

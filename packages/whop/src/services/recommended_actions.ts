@@ -246,6 +246,17 @@ export interface RecommendedActionAdVideoPreview {
   /** URL the ad's video plays from. */
   video_url: string;
 }
+export interface RecommendedActionAdImagePreviewAd {
+  /** Words shown under the image, such as `Meal plans that fit your week`. */
+  headline: string;
+  /** File ID of the ad's image, prefixed `file_`. */
+  image_id: string;
+  /** URL the ad's image loads from. */
+  image_url: string;
+  /** Sentence shown beside the image. */
+  primary_text: string;
+}
+export type RecommendedActionAdImagePreviewAdsList = Array<RecommendedActionAdImagePreviewAd>;
 /** Button on the ad. */
 export type RecommendedActionAdImagePreviewCallToAction =
   | "shop_now"
@@ -254,11 +265,12 @@ export type RecommendedActionAdImagePreviewCallToAction =
   | "subscribe"
   | "get_offer";
 export interface RecommendedActionAdImagePreview {
+  ads?: RecommendedActionAdImagePreviewAdsList | undefined;
   /** Button on the ad. */
   call_to_action: RecommendedActionAdImagePreviewCallToAction;
   /** Words shown under the image, such as `Meal plans that fit your week`. */
   headline: string;
-  /** File ID of the ad's image, prefixed `file_`. Running the action adds an ad with this image to the ad group of the ad it was made from. */
+  /** File ID of the ad's image, prefixed `file_`. Running the action creates an ad with this image. */
   image_id: string;
   /** URL the ad's image loads from. */
   image_url: string;
@@ -365,6 +377,7 @@ export type RecommendedActionType =
   | "create_email_automation"
   | "send_message_blast"
   | "send_email_blast"
+  | "blast_customers_for_feedback"
   | "test_revised_chat_automation"
   | "test_revised_email_automation"
   | "test_revised_automation"
@@ -403,6 +416,7 @@ export type RecommendedActionType =
   | "add_payment_method"
   | "test_branded_checkout"
   | "create_and_launch_ad_campaign"
+  | "launch_static_ad_campaign"
   | "refresh_ad_creative"
   | "create_ad_variation"
   | "change_ad_conversion_event";
