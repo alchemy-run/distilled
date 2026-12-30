@@ -1,0 +1,72 @@
+{
+  "description": "Errors of the 3.1 actor operations. forkActor answers 504 `actor.fork_pending` once the new actor exists, and the spec says not to send the fork again; without its own error it would be GatewayTimeout, which the default policy retries, creating another actor each time. The storage errors whose outcome may be unknown stay off forkActor for the same reason. listLostActors and wakeLostActors get every retryable storage error, like the other actor operations. Applied last (`*.manual.json`), after those errors are added.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.actors#ActorForkPending",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "server",
+          "smithy.api#httpError": 504,
+          "smithy.api#documentation": "The request's deadline passed after the new actor was created, while its database copy goes on (`actor.fork_pending`). `metadata.actor_id` in the body names the new actor: read it with `getActor` later. Do not send the fork again; each one creates another actor.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 504,
+              "headers": {
+                "x-rivet-error": "actor.fork_pending"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.actors#ActorsFork/errors",
+      "value": [
+        {
+          "target": "com.rivet.actors#ActorForkPending"
+        },
+        {
+          "target": "com.rivet.actors#StorageOverloaded"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.actors#ActorsListLost/errors",
+      "value": [
+        {
+          "target": "com.rivet.actors#StorageOverloaded"
+        },
+        {
+          "target": "com.rivet.actors#CommandDeadlineElapsed"
+        },
+        {
+          "target": "com.rivet.actors#StorageCommandCapacity"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.rivet.actors#ActorsWakeLost/errors",
+      "value": [
+        {
+          "target": "com.rivet.actors#StorageOverloaded"
+        },
+        {
+          "target": "com.rivet.actors#CommandDeadlineElapsed"
+        },
+        {
+          "target": "com.rivet.actors#StorageCommandCapacity"
+        }
+      ]
+    }
+  ]
+}
