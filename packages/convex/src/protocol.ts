@@ -151,7 +151,7 @@ export const ConvexAdminProtocol = /*@__PURE__*/ restProtocol({
   ...shared,
 });
 
-/** Network checks and local dashboard discovery need the URL alone. */
+/** Network checks use the deployment URL without sending credentials. */
 export type DiagnosticContext = ConvexOpContext;
 export const ConvexDiagnosticProtocol = /*@__PURE__*/ restProtocol({
   credentials: resolveCredentials,

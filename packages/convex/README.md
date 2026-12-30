@@ -195,33 +195,6 @@ header as `authorization` and returns a redacted Convex deploy key in
 management URL without the trailing `/v1`. Neither forwards your Convex
 token. Device login and version checks use their own fixed hosts.
 
-### Reading CLI system queries over HTTP
-
-The CLI uses subscriptions for live updates. For a single read, use the
-admin-authorized `Functions.query` example above with one argument object
-inside the `args` array. These are the system queries used by CLI 1.52.0.
-Start a page with `paginationOpts = { cursor: null, numItems: 50 }` and
-pass `continueCursor` as the next cursor until `isDone`.
-
-| Function path | Argument object |
-| --- | --- |
-| `_system/cli/convexUrl:cloudUrl` | `{}` |
-| `_system/cli/modules:paginatedApiSpec` | `{ paginationOpts }` |
-| `_system/cli/tables` | `{ paginationOpts }` |
-| `_system/cli/tableData` | `{ table, order: "desc", paginationOpts }` |
-| `_system/cli/tableSize:default` | `{ tableName }` |
-| `_system/cli/queryTable` | `{ tableName }` |
-| `_system/cli/queryEnvironmentVariables` | `{}` |
-| `_system/cli/queryEnvironmentVariables:get` | `{ name }` |
-| `_system/cli/queryImport:list` | `{}` |
-| `_system/cli/queryImport` | `{ importId }` |
-| `_system/cli/exports:getLatest` | `{}` |
-| `_system/frontend/components:list` | `{}` |
-| `_system/frontend/getSchemas` | `{}` |
-
-Treat query results as sensitive, especially environment variables. The
-generic function response cannot tell which fields contain secrets.
-
 ## Code push
 
 `@distilled.cloud/convex/unstable/functions` has the routes `npx convex deploy`

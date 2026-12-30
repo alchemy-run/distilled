@@ -34,7 +34,7 @@ test("route public, management and deployment requests without forwarding creden
       );
       yield* Effect.gen(function* () {
         yield* Admin.getIndexes({});
-        yield* Admin.getLocalDashboardDeployment({});
+        yield* Admin.getInstanceName({});
       }).pipe(
         Effect.provide(
           fromDeployment({ url: "https://deployment.test", token: Redacted.make("key") }),

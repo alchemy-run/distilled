@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/networkTest.ts checks a plain-text name and binary echo. dashboard.ts and lib/localDeployment/dashboard.ts use the local dashboard URL for the current deployment. No credentials are sent.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/networkTest.ts checks a plain-text name and binary echo. No credentials are sent.",
   "patches": [
     {
       "op": "add",
@@ -117,67 +117,6 @@
       "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
       "value": {
         "target": "com.convex.admin#Echo"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.admin#GetLocalDashboardDeploymentResponse",
-      "value": {
-        "type": "structure",
-        "members": {
-          "name": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "url": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {}
-            }
-          },
-          "adminKey": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {},
-              "smithy.api#sensitive": {}
-            }
-          }
-        },
-        "traits": {
-          "smithy.api#output": {}
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.admin#GetLocalDashboardDeployment",
-      "value": {
-        "type": "operation",
-        "input": {
-          "target": "smithy.api#Unit"
-        },
-        "output": {
-          "target": "com.convex.admin#GetLocalDashboardDeploymentResponse"
-        },
-        "traits": {
-          "smithy.api#http": {
-            "method": "GET",
-            "uri": "/api/current_deployment",
-            "code": 200
-          },
-          "smithy.api#unstable": {},
-          "smithy.api#documentation": "Use the loopback dashboard URL, not the database port.",
-          "smithy.api#auth": []
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
-      "value": {
-        "target": "com.convex.admin#GetLocalDashboardDeployment"
       }
     }
   ]
