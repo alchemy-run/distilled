@@ -2283,6 +2283,8 @@ export interface CampaignFieldPreference {
 export type MarketingAnalyticsCampaignFieldPreferences = {
   [key: string]: CampaignFieldPreference | undefined;
 };
+/** Brand names that marketing recommendations treat as brand searches, replacing the brand read from the Search Console domain. Null or an empty list uses the domain. Save each name the way people search it, such as "Acme" and not "acme.com". Matched as whole words, joined or not, ignoring case, accents and punctuation. Each name needs at least 2 letters or numbers. */
+export type TeamMarketingAnalyticsConfigBrandNamesList = Array<string>;
 export interface TeamMarketingAnalyticsConfig {
   /** Column mapping per external data source, keyed by source id. Tells marketing analytics which column holds campaign, source, cost, clicks and impressions for that source. */
   sources_map?: MarketingAnalyticsSourceMapping | undefined;
@@ -2300,6 +2302,8 @@ export interface TeamMarketingAnalyticsConfig {
   custom_source_mappings?: MarketingAnalyticsCustomSourceMappings | undefined;
   /** Which field to match campaigns on per integration type, campaign_name or campaign_id. Manual mappings in campaign_name_mappings still take precedence. */
   campaign_field_preferences?: MarketingAnalyticsCampaignFieldPreferences | undefined;
+  /** Brand names that marketing recommendations treat as brand searches, replacing the brand read from the Search Console domain. Null or an empty list uses the domain. Save each name the way people search it, such as "Acme" and not "acme.com". Matched as whole words, joined or not, ignoring case, accents and punctuation. Each name needs at least 2 letters or numbers. */
+  brand_names?: TeamMarketingAnalyticsConfigBrandNamesList | null | undefined;
 }
 /** * `custom_property` - Custom property * `relationship` - Relationship * `account_field` - Account field */
 export type AccountPropertyPinKindEnum = "custom_property" | "relationship" | "account_field";
@@ -12243,6 +12247,7 @@ function __c70(j: number): any {
           campaign_name_mappings: S.optional(__S(2246, __c70, 6)),
           custom_source_mappings: S.optional(__S(2245, __c70, 5)),
           campaign_field_preferences: S.optional(__S(2248, __c70, 8)),
+          brand_names: S.optional(S.NullOr(__S(4288, __c134, 0))),
         }),
       ).annotate({ identifier: "TeamMarketingAnalyticsConfig" });
     case 10:
