@@ -7,6 +7,7 @@
  * the bearer-REST sensitive-value helper.
  */
 export {
+  BigIntString,
   Body,
   Header,
   Query,

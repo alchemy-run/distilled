@@ -118,7 +118,7 @@ export interface ListNetworksRequest {
   /** ID of the folder to list networks in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. The length must be less than or equal to 50. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListNetworksResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListNetworksResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [Network.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. The length must be less than or equal to 1000. */
@@ -152,7 +152,7 @@ export interface ListOperationsRequest {
   /** ID of the Network resource to list operations for. The length must be less than or equal to 50. This field is required. */
   networkId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNetworkOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListNetworkOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -188,7 +188,7 @@ export interface ListRouteTablesRequest {
   /** ID of the Network resource to list route tables for. The length must be less than or equal to 50. This field is required. */
   networkId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNetworkRouteTablesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListNetworkRouteTablesResponse.next_page_token] returned by a previous list request to get the next page of results. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -234,7 +234,7 @@ export interface ListSecurityGroupsRequest {
   /** ID of the Network resource to list security groups for. The length must be less than or equal to 50. This field is required. */
   networkId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNetworkSecurityGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListNetworkSecurityGroupsResponse.next_page_token] returned by a previous list request to get the next page of results. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -252,9 +252,9 @@ export type SecurityGroupRuleDirection =
   | (string & {});
 export interface PortRange {
   /** The lowest port in the range. The value must be between 0 and 65535. */
-  fromPort: string;
+  fromPort: bigint;
   /** The highest port in the range. The value must be between 0 and 65535. */
-  toPort: string;
+  toPort: bigint;
 }
 export type StringList = Array<string>;
 export interface CidrBlocks {
@@ -277,7 +277,7 @@ export interface SecurityGroupRule {
   /** Protocol name. Null value means any protocol. Values from [IANA](https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml). */
   protocolName: string;
   /** Protocol number from [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml). */
-  protocolNumber: string;
+  protocolNumber: bigint;
   /** CIDR blocks to allow to recieve or send traffic. */
   cidrBlocks?: CidrBlocks | undefined;
   /** ID of the security group to add rule to. */
@@ -319,7 +319,7 @@ export interface ListSubnetsRequest {
   /** ID of the Network resource to list subnets for. The length must be less than or equal to 50. This field is required. */
   networkId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNetworkSubnetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListNetworkSubnetsResponse.next_page_token] returned by a previous list request to get the next page of results. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -764,7 +764,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -793,7 +793,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -821,7 +821,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -873,7 +873,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -887,8 +887,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fromPort: S.String.pipe(S.withDecodingDefaultKey("0")),
-          toPort: S.String.pipe(S.withDecodingDefaultKey("0")),
+          fromPort: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          toPort: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PortRange" });
     case 2:
@@ -907,7 +907,7 @@ function __c9(j: number): any {
           direction: S.String.pipe(S.withDecodingDefaultKey("DIRECTION_UNSPECIFIED")),
           ports: S.optional(__S(73, __c9, 1)),
           protocolName: S.String.pipe(S.withDecodingDefaultKey("")),
-          protocolNumber: S.String.pipe(S.withDecodingDefaultKey("0")),
+          protocolNumber: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           cidrBlocks: S.optional(__S(74, __c9, 2)),
           securityGroupId: S.optional(S.String),
           predefinedTarget: S.optional(S.String),
@@ -953,7 +953,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

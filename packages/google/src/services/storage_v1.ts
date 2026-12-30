@@ -315,7 +315,7 @@ export interface ObjectAccessControl {
   /** HTTP 1.1 Entity tag for the access-control entry. */
   etag?: string | undefined;
   /** The content generation of the object, if applied to an object. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** The ID of the access-control entry. */
   id?: string | undefined;
   /** The kind of item this is. For object access control entries, this is always storage#objectAccessControl. */
@@ -400,7 +400,7 @@ export interface Storage_Object {
   /** Whether an object is under event-based hold. Event-based hold is a way to retain objects until an event occurs, which is signified by the hold's release (i.e. this value is set to false). After being released (set to false), such objects will be subject to bucket-level retention (if any). One sample use case of this flag is for banks to hold loan documents for at least 3 years after loan is paid in full. Here, bucket-level retention is 3 years and the event is the loan being paid in full. In this example, these objects will be held intact for any number of years until the event has occurred (event-based hold on the object is released) and then 3 more years after that. That means retention duration of the objects begins from the moment event-based hold transitioned from true to false. */
   eventBasedHold?: boolean | undefined;
   /** The content generation of this object. Used for object versioning. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** The ID of the object, including the bucket name, object name, and generation number. */
   id?: string | undefined;
   /** The kind of item this is. For objects, this is always storage#object. */
@@ -418,7 +418,7 @@ export interface Storage_Object {
   /** Restore token used to differentiate deleted objects with the same name and generation. This field is only returned for deleted objects in hierarchical namespace buckets. */
   restoreToken?: string | undefined;
   /** The version of the metadata for this object at this generation. Used for preconditions and for detecting changes in metadata. A metageneration number is only meaningful in the context of a particular generation of a particular object. */
-  metageneration?: string | undefined;
+  metageneration?: bigint | undefined;
   /** The name of the object. Required if not specified by URL parameter. */
   name?: string | undefined;
   /** The owner of the object. This will always be the uploader of the object. */
@@ -430,7 +430,7 @@ export interface Storage_Object {
   /** The link to this object. */
   selfLink?: string | undefined;
   /** Content-Length of the data in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Storage class of the object. */
   storageClass?: string | undefined;
   /** Whether an object is under temporary hold. While this flag is set to true, the object is protected against deletion and overwrites. A common use case of this flag is regulatory investigations where objects need to be retained while the investigation is ongoing. Note that unlike event-based hold, temporary hold does not impact retention expiration time of an object. */
@@ -454,11 +454,11 @@ export interface Storage_Object {
 }
 export interface ComposeRequestSourceObjectsItemObjectPreconditions {
   /** Only perform the composition if the generation of the source object that would be used matches this value. If this value and a generation are both specified, they must be the same value or the call will fail. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
 }
 export interface ComposeRequestSourceObjectsItem {
   /** The generation of this object to use as the source. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** The source object's name. All source objects must reside in the same bucket. */
   name?: string | undefined;
   /** Conditions that must be met for this operation to execute. */
@@ -488,9 +488,9 @@ export interface ComposeObjectsRequest extends ComposeRequest {
   /** Specifies which object context groups to drop from the source object(s) during a compose operation. The accepted value is 'custom'. Destination contexts behave as follows: - When request body contexts are provided, they override all source contexts. - When no request body contexts are provided, source contexts are preserved unless 'dropContextGroups' contains 'custom', in which case all contexts are dropped. */
   dropContextGroups?: StringList | undefined;
   /** Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Resource name of the Cloud KMS key, of the form projects/my-project/locations/global/keyRings/my-kr/cryptoKeys/my-key, that will be used to encrypt the object. Overrides the object metadata's kms_key_name value, if any. */
   kmsKeyName?: string | undefined;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -516,27 +516,27 @@ export interface CopyObjectsRequest extends Storage_Object {
   /** Apply a predefined set of access controls to the destination object. */
   destinationPredefinedAcl?: CopyObjectsDestinationPredefinedAclEnum | (string & {}) | undefined;
   /** Makes the operation conditional on whether the destination object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the destination object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object. */
-  ifGenerationNotMatch?: string | undefined;
+  ifGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the destination object's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the destination object's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current generation matches the given value. */
-  ifSourceGenerationMatch?: string | undefined;
+  ifSourceGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current generation does not match the given value. */
-  ifSourceGenerationNotMatch?: string | undefined;
+  ifSourceGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current metageneration matches the given value. */
-  ifSourceMetagenerationMatch?: string | undefined;
+  ifSourceMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current metageneration does not match the given value. */
-  ifSourceMetagenerationNotMatch?: string | undefined;
+  ifSourceMetagenerationNotMatch?: bigint | undefined;
   /** Set of properties to return. Defaults to noAcl, unless the object resource specifies the acl property, when it defaults to full. */
   projection?: CopyObjectsProjectionEnum | (string & {}) | undefined;
   /** Name of the bucket in which to find the source object. */
   sourceBucket: string;
   /** If present, selects a specific revision of the source object (as opposed to the latest version, the default). */
-  sourceGeneration?: string | undefined;
+  sourceGeneration?: bigint | undefined;
   /** Name of the source object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   sourceObject: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -601,9 +601,9 @@ export interface DeleteBucketsRequest {
   /** Name of a bucket. */
   bucket: string;
   /** If set, only deletes the bucket if its metageneration matches this value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** If set, only deletes the bucket if its metageneration does not match this value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
   userProject?: string | undefined;
 }
@@ -627,9 +627,9 @@ export interface DeleteFoldersRequest {
   /** Name of a folder. */
   folder: string;
   /** If set, only deletes the folder if its metageneration matches this value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** If set, only deletes the folder if its metageneration does not match this value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
 }
 export interface DeleteFoldersResponse {}
 export interface DeleteManagedFoldersRequest {
@@ -640,9 +640,9 @@ export interface DeleteManagedFoldersRequest {
   /** The managed folder name/path. */
   managedFolder: string;
   /** If set, only deletes the managed folder if its metageneration matches this value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** If set, only deletes the managed folder if its metageneration does not match this value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Allows the deletion of a managed folder even if it is not empty. A managed folder is empty if there are no objects or managed folders that it applies to. Callers must have storage.managedFolders.setIamPolicy permission. */
   allowNonEmpty?: boolean | undefined;
 }
@@ -666,7 +666,7 @@ export interface DeleteObjectAccessControlsRequest {
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
   entity: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -679,15 +679,15 @@ export interface DeleteObjectsRequest {
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, permanently deletes a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object. */
-  ifGenerationNotMatch?: string | undefined;
+  ifGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -713,9 +713,9 @@ export interface DeleteRecursiveFoldersRequest {
   /** Name of a folder. */
   folder: string;
   /** If set, only deletes the folder if its metageneration matches this value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** If set, only deletes the folder if its metageneration does not match this value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
 }
 export interface DisableAnywhereCachesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -813,13 +813,13 @@ export interface GetBucketsRequest {
   /** Name of a bucket. */
   bucket: string;
   /** If present, specifies the generation of the bucket. This is required if softDeleted is true. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** If true, return the soft-deleted version of this bucket. The default is false. For more information, see [Soft Delete](https://cloud.google.com/storage/docs/soft-delete). */
   softDeleted?: boolean | undefined;
   /** Makes the return of the bucket metadata conditional on whether the bucket's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the return of the bucket metadata conditional on whether the bucket's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Set of properties to return. Defaults to noAcl. */
   projection?: GetBucketsProjectionEnum | (string & {}) | undefined;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -974,9 +974,9 @@ export interface BucketLifecycleRuleItemCondition {
   /** A date in RFC 3339 format with only the date part (for instance, "2013-01-15"). This condition is satisfied when the noncurrent time on an object is before this date in UTC. This condition is relevant only for versioned objects. */
   noncurrentTimeBefore?: string | undefined;
   /** Objects having a size greater than this value in bytes will be matched. */
-  sizeAboveBytes?: string | undefined;
+  sizeAboveBytes?: bigint | undefined;
   /** Objects having a size less than this value in bytes will be matched. */
-  sizeBelowBytes?: string | undefined;
+  sizeBelowBytes?: bigint | undefined;
   /** Relevant only for versioned objects. If the value is N, this condition is satisfied when there are at least N versions (including the live version) newer than this version of the object. */
   numNewerVersions?: number | undefined;
 }
@@ -1019,7 +1019,7 @@ export interface BucketRetentionPolicy {
   /** Once locked, an object retention policy cannot be modified. */
   isLocked?: boolean | undefined;
   /** The duration in seconds that objects need to be retained. Retention duration must be greater than zero and less than 100 years. Note that enforcement of retention periods less than a day is not guaranteed. Such periods should only be used for testing purposes. */
-  retentionPeriod?: string | undefined;
+  retentionPeriod?: bigint | undefined;
 }
 export interface BucketObjectRetention {
   /** The bucket's object retention mode. Can be Enabled. */
@@ -1033,7 +1033,7 @@ export interface BucketSoftDeletePolicyHardDeletePause {
 }
 export interface BucketSoftDeletePolicy {
   /** The duration in seconds that soft-deleted objects in the bucket will be retained and cannot be permanently deleted. */
-  retentionDurationSeconds?: string | undefined;
+  retentionDurationSeconds?: bigint | undefined;
   /** Server-determined value that indicates the time from which the policy, or one with a greater retention, was effective. This value is in RFC 3339 format. */
   effectiveTime?: string | undefined;
   /** The bucket's hard delete pause configuration. If set, soft-deleted objects in the bucket will not be permanently deleted until the hard delete pause is disabled. */
@@ -1090,15 +1090,15 @@ export interface Bucket {
   /** The bucket's logging configuration, which defines the destination bucket and optional name prefix for the current bucket's logs. */
   logging?: BucketLogging | undefined;
   /** The generation of this bucket. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** The metadata generation of this bucket. */
-  metageneration?: string | undefined;
+  metageneration?: bigint | undefined;
   /** The name of the bucket. */
   name?: string | undefined;
   /** The owner of the bucket. This is always the project team's owner group. */
   owner?: BucketOwner | undefined;
   /** The project number of the project the bucket belongs to. */
-  projectNumber?: string | undefined;
+  projectNumber?: bigint | undefined;
   /** The bucket's retention policy. The retention policy enforces a minimum retention time for all objects contained in the bucket, based on their creation time. Any attempt to overwrite or delete objects younger than the retention period will result in a PERMISSION_DENIED error. An unlocked retention policy can be modified or removed from the bucket via a storage.buckets.update operation. A locked retention policy cannot be removed or shortened in duration for the lifetime of the bucket. Attempting to remove or decrease period of a locked retention policy will result in a PERMISSION_DENIED error. */
   retentionPolicy?: BucketRetentionPolicy | undefined;
   /** The bucket's object retention config. */
@@ -1146,9 +1146,9 @@ export interface GetFoldersRequest {
   /** Name of a folder. */
   folder: string;
   /** Makes the return of the folder metadata conditional on whether the folder's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the return of the folder metadata conditional on whether the folder's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
 }
 export interface FolderPendingRenameInfo {
   /** The ID of the rename folder operation. */
@@ -1163,7 +1163,7 @@ export interface Folder {
   /** The kind of item this is. For folders, this is always storage#folder. */
   kind?: string | undefined;
   /** The version of the metadata for this folder. Used for preconditions and for detecting changes in metadata. */
-  metageneration?: string | undefined;
+  metageneration?: bigint | undefined;
   /** The name of the folder. Required if not specified by URL parameter. */
   name?: string | undefined;
   /** The link to this folder. */
@@ -1236,7 +1236,7 @@ export interface GetIamPolicyObjectsRequest {
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -1250,9 +1250,9 @@ export interface GetManagedFoldersRequest {
   /** The managed folder name/path. */
   managedFolder: string;
   /** Makes the return of the managed folder metadata conditional on whether the managed folder's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the return of the managed folder metadata conditional on whether the managed folder's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
 }
 export type RapidCachePolicyIngestOnWriteEnum = "enabled" | "unspecified";
 /** The rapid cache policy configuration for a managed folder. */
@@ -1277,7 +1277,7 @@ export interface ManagedFolder {
   /** The kind of item this is. For managed folders, this is always storage#managedFolder. */
   kind?: string | undefined;
   /** The version of the metadata for this managed folder. Used for preconditions and for detecting changes in metadata. */
-  metageneration?: string | undefined;
+  metageneration?: bigint | undefined;
   /** The name of the managed folder. Required if not specified by URL parameter. */
   name?: string | undefined;
   /** The link to this managed folder. */
@@ -1328,7 +1328,7 @@ export interface GetObjectAccessControlsRequest {
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
   entity: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -1341,15 +1341,15 @@ export interface GetObjectsRequest {
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object. */
-  ifGenerationNotMatch?: string | undefined;
+  ifGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** Set of properties to return. Defaults to noAcl. */
@@ -1553,7 +1553,7 @@ export interface InsertObjectAccessControlsRequest extends Omit<
   /** Name of a bucket. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -1578,13 +1578,13 @@ export interface InsertObjectsRequest extends Omit<
   /** If set, sets the contentEncoding property of the final object to this value. Setting this parameter is equivalent to setting the contentEncoding metadata property. This can be useful when uploading an object with uploadType=media to indicate the encoding of the content being uploaded. */
   contentEncoding?: string | undefined;
   /** Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object. */
-  ifGenerationNotMatch?: string | undefined;
+  ifGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Resource name of the Cloud KMS key, of the form projects/my-project/locations/global/keyRings/my-kr/cryptoKeys/my-key, that will be used to encrypt the object. Overrides the object metadata's kms_key_name value, if any. */
   kmsKeyName?: string | undefined;
   /** Name of the object. Required when the object metadata is not otherwise provided. Overrides the object metadata's name value, if any. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
@@ -1680,9 +1680,9 @@ export interface ListDefaultObjectAccessControlsRequest {
   /** Name of a bucket. */
   bucket: string;
   /** If present, only return default ACL listing if the bucket's current metageneration matches this value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** If present, only return default ACL listing if the bucket's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
   userProject?: string | undefined;
 }
@@ -1765,7 +1765,7 @@ export interface ListObjectAccessControlsRequest {
   /** Name of a bucket. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -1892,7 +1892,7 @@ export interface LockRetentionPolicyBucketsRequest {
   /** Name of a bucket. */
   bucket: string;
   /** Makes the operation conditional on whether bucket's current metageneration matches the given value. */
-  ifMetagenerationMatch: string;
+  ifMetagenerationMatch: bigint;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
   userProject?: string | undefined;
 }
@@ -1907,21 +1907,21 @@ export interface MoveObjectsRequest {
   /** Name of the destination object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   destinationObject: string;
   /** Makes the operation conditional on whether the source object's current generation matches the given value. `ifSourceGenerationMatch` and `ifSourceGenerationNotMatch` conditions are mutually exclusive: it's an error for both of them to be set in the request. */
-  ifSourceGenerationMatch?: string | undefined;
+  ifSourceGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current generation does not match the given value. `ifSourceGenerationMatch` and `ifSourceGenerationNotMatch` conditions are mutually exclusive: it's an error for both of them to be set in the request. */
-  ifSourceGenerationNotMatch?: string | undefined;
+  ifSourceGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current metageneration matches the given value. `ifSourceMetagenerationMatch` and `ifSourceMetagenerationNotMatch` conditions are mutually exclusive: it's an error for both of them to be set in the request. */
-  ifSourceMetagenerationMatch?: string | undefined;
+  ifSourceMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current metageneration does not match the given value. `ifSourceMetagenerationMatch` and `ifSourceMetagenerationNotMatch` conditions are mutually exclusive: it's an error for both of them to be set in the request. */
-  ifSourceMetagenerationNotMatch?: string | undefined;
+  ifSourceMetagenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the destination object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. `ifGenerationMatch` and `ifGenerationNotMatch` conditions are mutually exclusive: it's an error for both of them to be set in the request. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the destination object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object.`ifGenerationMatch` and `ifGenerationNotMatch` conditions are mutually exclusive: it's an error for both of them to be set in the request. */
-  ifGenerationNotMatch?: string | undefined;
+  ifGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the destination object's current metageneration matches the given value. `ifMetagenerationMatch` and `ifMetagenerationNotMatch` conditions are mutually exclusive: it's an error for both of them to be set in the request. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the destination object's current metageneration does not match the given value. `ifMetagenerationMatch` and `ifMetagenerationNotMatch` conditions are mutually exclusive: it's an error for both of them to be set in the request. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Set of properties to return. Defaults to noAcl. */
   projection?: MoveObjectsProjectionEnum | (string & {}) | undefined;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -1960,9 +1960,9 @@ export interface PatchBucketsRequest extends Bucket {
   /** Name of a bucket. */
   bucket: string;
   /** Makes the return of the bucket metadata conditional on whether the bucket's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the return of the bucket metadata conditional on whether the bucket's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Apply a predefined set of access controls to this bucket. */
   predefinedAcl?: PatchBucketsPredefinedAclEnum | (string & {}) | undefined;
   /** Apply a predefined set of default object access controls to this bucket. */
@@ -1999,7 +1999,7 @@ export interface PatchObjectAccessControlsRequest extends Omit<
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
   entity: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -2019,15 +2019,15 @@ export interface PatchObjectsRequest extends Omit<Storage_Object, "bucket" | "ge
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object. */
-  ifGenerationNotMatch?: string | undefined;
+  ifGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Must be true to remove the retention configuration, reduce its unlocked retention period, or change its mode from unlocked to locked. */
   overrideUnlockedRetention?: boolean | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
@@ -2065,9 +2065,9 @@ export interface RenameFoldersRequest {
   /** Name of the destination folder. */
   destinationFolder: string;
   /** Makes the operation conditional on whether the source object's current metageneration matches the given value. */
-  ifSourceMetagenerationMatch?: string | undefined;
+  ifSourceMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current metageneration does not match the given value. */
-  ifSourceMetagenerationNotMatch?: string | undefined;
+  ifSourceMetagenerationNotMatch?: bigint | undefined;
   /** Name of the source folder. */
   sourceFolder: string;
 }
@@ -2078,7 +2078,7 @@ export interface RestoreBucketsRequest {
   /** Name of a bucket. */
   bucket: string;
   /** Generation of a bucket. */
-  generation: string;
+  generation: bigint;
   /** Set of properties to return. Defaults to full. */
   projection?: RestoreBucketsProjectionEnum | (string & {}) | undefined;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -2091,17 +2091,17 @@ export interface RestoreObjectsRequest {
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** Selects a specific revision of this object. */
-  generation: string;
+  generation: bigint;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** Makes the operation conditional on whether the object's one live generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether none of the object's live generations match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object. */
-  ifGenerationNotMatch?: string | undefined;
+  ifGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's one live metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether none of the object's live metagenerations match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** If true, copies the source object's ACL; otherwise, uses the bucket's default object ACL. The default is false. */
   copySourceAcl?: boolean | undefined;
   /** Set of properties to return. Defaults to full. */
@@ -2141,23 +2141,23 @@ export interface RewriteObjectsRequest extends Storage_Object {
   /** Specifies which object context groups to drop from the source object during a copy operation. The accepted value is 'custom'. Destination contexts behave as follows: - When request body contexts are provided, they override all source contexts. - When no request body contexts are provided, source contexts are preserved unless 'dropContextGroups' contains 'custom', in which case all contexts are dropped. */
   dropContextGroups?: StringList | undefined;
   /** Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object. */
-  ifGenerationNotMatch?: string | undefined;
+  ifGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the destination object's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the destination object's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current generation matches the given value. */
-  ifSourceGenerationMatch?: string | undefined;
+  ifSourceGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current generation does not match the given value. */
-  ifSourceGenerationNotMatch?: string | undefined;
+  ifSourceGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current metageneration matches the given value. */
-  ifSourceMetagenerationMatch?: string | undefined;
+  ifSourceMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the source object's current metageneration does not match the given value. */
-  ifSourceMetagenerationNotMatch?: string | undefined;
+  ifSourceMetagenerationNotMatch?: bigint | undefined;
   /** The maximum number of bytes that will be rewritten per rewrite request. Most callers shouldn't need to specify this parameter - it is primarily in place to support testing. If specified the value must be an integral multiple of 1 MiB (1048576). Also, this only applies to requests where the source and destination span locations and/or storage classes. Finally, this value must not change across rewrite calls else you'll get an error that the rewriteToken is invalid. */
-  maxBytesRewrittenPerCall?: string | undefined;
+  maxBytesRewrittenPerCall?: bigint | undefined;
   /** Set of properties to return. Defaults to noAcl, unless the object resource specifies the acl property, when it defaults to full. */
   projection?: RewriteObjectsProjectionEnum | (string & {}) | undefined;
   /** Include this field (from the previous rewrite response) on each rewrite request after the first one, until the rewrite response 'done' flag is true. Calls that provide a rewriteToken can omit all other request fields, but if included those fields must match the values provided in the first rewrite request. */
@@ -2165,7 +2165,7 @@ export interface RewriteObjectsRequest extends Storage_Object {
   /** Name of the bucket in which to find the source object. */
   sourceBucket: string;
   /** If present, selects a specific revision of the source object (as opposed to the latest version, the default). */
-  sourceGeneration?: string | undefined;
+  sourceGeneration?: bigint | undefined;
   /** Name of the source object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   sourceObject: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -2178,13 +2178,13 @@ export interface RewriteResponse {
   /** The kind of item this is. */
   kind?: string | undefined;
   /** The total size of the object being copied in bytes. This property is always present in the response. */
-  objectSize?: string | undefined;
+  objectSize?: bigint | undefined;
   /** A resource containing the metadata for the copied-to object. This property is present in the response only when copying completes. */
   resource?: Storage_Object | undefined;
   /** A token to use in subsequent requests to continue copying data. This token is present in the response only when there is more data to copy. */
   rewriteToken?: string | undefined;
   /** The total bytes written so far, which can be used to provide a waiting user with a progress indicator. This property is always present in the response. */
-  totalBytesRewritten?: string | undefined;
+  totalBytesRewritten?: bigint | undefined;
 }
 export interface SetIamPolicyBucketsRequest extends Policy {
   /** Selector specifying which fields to include in a partial response. */
@@ -2210,7 +2210,7 @@ export interface SetIamPolicyObjectsRequest extends Policy {
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -2251,7 +2251,7 @@ export interface TestIamPermissionsObjectsRequest {
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** Permissions to test. */
@@ -2303,9 +2303,9 @@ export interface UpdateBucketsRequest extends Bucket {
   /** Name of a bucket. */
   bucket: string;
   /** Makes the return of the bucket metadata conditional on whether the bucket's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the return of the bucket metadata conditional on whether the bucket's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Apply a predefined set of access controls to this bucket. */
   predefinedAcl?: UpdateBucketsPredefinedAclEnum | (string & {}) | undefined;
   /** Apply a predefined set of default object access controls to this bucket. */
@@ -2339,9 +2339,9 @@ export interface UpdateManagedFoldersRequest extends Omit<ManagedFolder, "bucket
   /** The name of the managed folder. */
   managedFolder: string;
   /** Makes the operation conditional on whether the metageneration of the managed folder matches the specified value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the metageneration of the managed folder doesn't match the specified value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
 }
 export interface UpdateObjectAccessControlsRequest extends Omit<
   ObjectAccessControl,
@@ -2354,7 +2354,7 @@ export interface UpdateObjectAccessControlsRequest extends Omit<
   /** The entity holding the permission. Can be user-userId, user-emailAddress, group-groupId, group-emailAddress, allUsers, or allAuthenticatedUsers. */
   entity: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -2374,15 +2374,15 @@ export interface UpdateObjectsRequest extends Omit<Storage_Object, "bucket" | "g
   /** Name of the bucket in which the object resides. */
   bucket: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation matches the given value. Setting to 0 makes the operation succeed only if there are no live versions of the object. */
-  ifGenerationMatch?: string | undefined;
+  ifGenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current generation does not match the given value. If no live object exists, the precondition fails. Setting to 0 makes the operation succeed only if there is a live version of the object. */
-  ifGenerationNotMatch?: string | undefined;
+  ifGenerationNotMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration matches the given value. */
-  ifMetagenerationMatch?: string | undefined;
+  ifMetagenerationMatch?: bigint | undefined;
   /** Makes the operation conditional on whether the object's current metageneration does not match the given value. */
-  ifMetagenerationNotMatch?: string | undefined;
+  ifMetagenerationNotMatch?: bigint | undefined;
   /** Must be true to remove the retention configuration, reduce its unlocked retention period, or change its mode from unlocked to locked. */
   overrideUnlockedRetention?: boolean | undefined;
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
@@ -2423,7 +2423,7 @@ export interface ViewFullContextObjectsRequest {
   /** Name of the object. For information about how to URL encode object names to be path safe, see [Encoding URI Path Parts](https://cloud.google.com/storage/docs/request-endpoints#encoding). */
   object: string;
   /** If present, selects a specific revision of this object (as opposed to the latest version, the default). */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Key identifying the object context to retrieve. */
   contextKey: string;
   /** The project to be billed for this request. Required for Requester Pays buckets. */
@@ -4135,13 +4135,13 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ifGenerationMatch: S.optional(S.String),
+          ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ComposeRequestSourceObjectsItemObjectPreconditions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           objectPreconditions: S.optional(__S(32, __c1, 0)),
         }),
@@ -4167,8 +4167,8 @@ function __c1(j: number): any {
             destinationObject: S.String.pipe(T.Label()),
             destinationPredefinedAcl: S.optional(S.String.pipe(T.Query())),
             dropContextGroups: S.optional(__S(3296, __c103, 0).pipe(T.Query())),
-            ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
+            ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             kmsKeyName: S.optional(S.String.pipe(T.Query())),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4204,7 +4204,7 @@ function __c3(j: number): any {
           entity: S.optional(S.String),
           entityId: S.optional(S.String),
           etag: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           id: S.optional(S.String),
           kind: S.optional(S.String),
           object: S.optional(S.String),
@@ -4293,7 +4293,7 @@ function __c7(j: number): any {
           customerEncryption: S.optional(__S(224, __c7, 0)),
           etag: S.optional(S.String),
           eventBasedHold: S.optional(S.Boolean),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           id: S.optional(S.String),
           kind: S.optional(S.String),
           kmsKeyName: S.optional(S.String),
@@ -4302,13 +4302,13 @@ function __c7(j: number): any {
           metadata: S.optional(__S(128, __c4, 0)),
           contexts: S.optional(__S(227, __c7, 3)),
           restoreToken: S.optional(S.String),
-          metageneration: S.optional(S.String),
+          metageneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           owner: S.optional(__S(192, __c6, 0)),
           retentionExpirationTime: S.optional(S.String),
           retention: S.optional(__S(228, __c7, 4)),
           selfLink: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           storageClass: S.optional(S.String),
           temporaryHold: S.optional(S.Boolean),
           timeCreated: S.optional(S.String),
@@ -4335,17 +4335,21 @@ function __c8(j: number): any {
             destinationKmsKeyName: S.optional(S.String.pipe(T.Query())),
             destinationObject: S.String.pipe(T.Label()),
             destinationPredefinedAcl: S.optional(S.String.pipe(T.Query())),
-            ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            ifSourceGenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifSourceGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            ifSourceMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifSourceMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+            ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifSourceGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifSourceGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifSourceMetagenerationMatch: S.optional(
+              S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            ),
+            ifSourceMetagenerationNotMatch: S.optional(
+              S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            ),
             projection: S.optional(S.String.pipe(T.Query())),
             sourceBucket: S.String.pipe(T.Label()),
-            sourceGeneration: S.optional(S.String.pipe(T.Query())),
+            sourceGeneration: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             sourceObject: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4431,8 +4435,8 @@ function __c12(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4471,8 +4475,8 @@ function __c14(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           folder: S.String.pipe(T.Label()),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4491,8 +4495,8 @@ function __c15(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           managedFolder: S.String.pipe(T.Label()),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           allowNonEmpty: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4531,7 +4535,7 @@ function __c17(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           entity: S.String.pipe(T.Label()),
-          generation: S.optional(S.String.pipe(T.Query())),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           object: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4551,11 +4555,11 @@ function __c18(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          generation: S.optional(S.String.pipe(T.Query())),
-          ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           object: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4595,8 +4599,8 @@ function __c20(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           folder: S.String.pipe(T.Label()),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4729,10 +4733,10 @@ function __c27(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          generation: S.optional(S.String.pipe(T.Query())),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           softDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4867,8 +4871,8 @@ function __c31(j: number): any {
           matchesSuffix: S.optional(__S(3296, __c103, 0)),
           matchesStorageClass: S.optional(__S(3296, __c103, 0)),
           noncurrentTimeBefore: S.optional(S.String),
-          sizeAboveBytes: S.optional(S.String),
-          sizeBelowBytes: S.optional(S.String),
+          sizeAboveBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sizeBelowBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           numNewerVersions: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BucketLifecycleRuleItemCondition" });
@@ -4908,7 +4912,7 @@ function __c31(j: number): any {
         S.Struct({
           effectiveTime: S.optional(S.String),
           isLocked: S.optional(S.Boolean),
-          retentionPeriod: S.optional(S.String),
+          retentionPeriod: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BucketRetentionPolicy" });
     case 19:
@@ -4927,7 +4931,7 @@ function __c31(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          retentionDurationSeconds: S.optional(S.String),
+          retentionDurationSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           effectiveTime: S.optional(S.String),
           hardDeletePause: S.optional(__S(1012, __c31, 20)),
         }),
@@ -4961,11 +4965,11 @@ function __c31(j: number): any {
           location: S.optional(S.String),
           locationType: S.optional(S.String),
           logging: S.optional(__S(1009, __c31, 17)),
-          generation: S.optional(S.String),
-          metageneration: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
+          metageneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           owner: S.optional(__S(192, __c6, 0)),
-          projectNumber: S.optional(S.String),
+          projectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           retentionPolicy: S.optional(__S(1010, __c31, 18)),
           objectRetention: S.optional(__S(1011, __c31, 19)),
           rpo: S.optional(S.String),
@@ -5011,8 +5015,8 @@ function __c33(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           folder: S.String.pipe(T.Label()),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5037,7 +5041,7 @@ function __c34(j: number): any {
           bucket: S.optional(S.String),
           id: S.optional(S.String),
           kind: S.optional(S.String),
-          metageneration: S.optional(S.String),
+          metageneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           selfLink: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -5126,7 +5130,7 @@ function __c38(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          generation: S.optional(S.String.pipe(T.Query())),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           object: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5147,8 +5151,8 @@ function __c39(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           managedFolder: S.String.pipe(T.Label()),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5182,7 +5186,7 @@ function __c40(j: number): any {
           bucket: S.optional(S.String),
           id: S.optional(S.String),
           kind: S.optional(S.String),
-          metageneration: S.optional(S.String),
+          metageneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           selfLink: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -5237,7 +5241,7 @@ function __c43(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           entity: S.String.pipe(T.Label()),
-          generation: S.optional(S.String.pipe(T.Query())),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           object: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -5257,11 +5261,11 @@ function __c44(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          generation: S.optional(S.String.pipe(T.Query())),
-          ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           object: S.String.pipe(T.Label()),
           projection: S.optional(S.String.pipe(T.Query())),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -5574,7 +5578,7 @@ function __c58(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
-            generation: S.optional(S.String.pipe(T.Query())),
+            generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             object: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5598,10 +5602,10 @@ function __c59(j: number): any {
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             contentEncoding: S.optional(S.String.pipe(T.Query())),
-            ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+            ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             kmsKeyName: S.optional(S.String.pipe(T.Query())),
             name: S.optional(S.String.pipe(T.Query())),
             predefinedAcl: S.optional(S.String.pipe(T.Query())),
@@ -5741,8 +5745,8 @@ function __c64(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5862,7 +5866,7 @@ function __c69(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          generation: S.optional(S.String.pipe(T.Query())),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           object: S.String.pipe(T.Label()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6015,7 +6019,7 @@ function __c74(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          ifMetagenerationMatch: S.String.pipe(T.Query()),
+          ifMetagenerationMatch: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6036,14 +6040,16 @@ function __c75(j: number): any {
           bucket: S.String.pipe(T.Label()),
           sourceObject: S.String.pipe(T.Label()),
           destinationObject: S.String.pipe(T.Label()),
-          ifSourceGenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifSourceGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-          ifSourceMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifSourceMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-          ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifSourceGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifSourceGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifSourceMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifSourceMetagenerationNotMatch: S.optional(
+            S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+          ),
+          ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6087,8 +6093,8 @@ function __c77(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
-            ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+            ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             predefinedAcl: S.optional(S.String.pipe(T.Query())),
             predefinedDefaultObjectAcl: S.optional(S.String.pipe(T.Query())),
             projection: S.optional(S.String.pipe(T.Query())),
@@ -6136,7 +6142,7 @@ function __c79(j: number): any {
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             entity: S.String.pipe(T.Label()),
-            generation: S.optional(S.String.pipe(T.Query())),
+            generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             object: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6159,11 +6165,11 @@ function __c80(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
-            generation: S.optional(S.String.pipe(T.Query())),
-            ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+            generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             overrideUnlockedRetention: S.optional(S.Boolean.pipe(T.Query())),
             object: S.String.pipe(T.Label()),
             predefinedAcl: S.optional(S.String.pipe(T.Query())),
@@ -6217,8 +6223,10 @@ function __c82(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           destinationFolder: S.String.pipe(T.Label()),
-          ifSourceMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifSourceMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifSourceMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifSourceMetagenerationNotMatch: S.optional(
+            S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+          ),
           sourceFolder: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6237,7 +6245,7 @@ function __c83(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          generation: S.String.pipe(T.Query()),
+          generation: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           projection: S.optional(S.String.pipe(T.Query())),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6257,12 +6265,12 @@ function __c84(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          generation: S.String.pipe(T.Query()),
+          generation: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           object: S.String.pipe(T.Label()),
-          ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-          ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+          ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           copySourceAcl: S.optional(S.Boolean.pipe(T.Query())),
           projection: S.optional(S.String.pipe(T.Query())),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -6308,19 +6316,23 @@ function __c86(j: number): any {
             destinationObject: S.String.pipe(T.Label()),
             destinationPredefinedAcl: S.optional(S.String.pipe(T.Query())),
             dropContextGroups: S.optional(__S(3296, __c103, 0).pipe(T.Query())),
-            ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            ifSourceGenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifSourceGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            ifSourceMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifSourceMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            maxBytesRewrittenPerCall: S.optional(S.String.pipe(T.Query())),
+            ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifSourceGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifSourceGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifSourceMetagenerationMatch: S.optional(
+              S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            ),
+            ifSourceMetagenerationNotMatch: S.optional(
+              S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            ),
+            maxBytesRewrittenPerCall: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             projection: S.optional(S.String.pipe(T.Query())),
             rewriteToken: S.optional(S.String.pipe(T.Query())),
             sourceBucket: S.String.pipe(T.Label()),
-            sourceGeneration: S.optional(S.String.pipe(T.Query())),
+            sourceGeneration: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             sourceObject: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6337,10 +6349,10 @@ function __c86(j: number): any {
         S.Struct({
           done: S.optional(S.Boolean),
           kind: S.optional(S.String),
-          objectSize: S.optional(S.String),
+          objectSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           resource: S.optional(__S(230, __c7, 6)),
           rewriteToken: S.optional(S.String),
-          totalBytesRewritten: S.optional(S.String),
+          totalBytesRewritten: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RewriteResponse" });
   }
@@ -6433,7 +6445,7 @@ function __c91(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
-            generation: S.optional(S.String.pipe(T.Query())),
+            generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             object: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6504,7 +6516,7 @@ function __c95(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
-          generation: S.optional(S.String.pipe(T.Query())),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           object: S.String.pipe(T.Label()),
           permissions: __S(3296, __c103, 0).pipe(T.Query()),
           userProject: S.optional(S.String.pipe(T.Query())),
@@ -6570,8 +6582,8 @@ function __c98(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
-            ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+            ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             predefinedAcl: S.optional(S.String.pipe(T.Query())),
             predefinedDefaultObjectAcl: S.optional(S.String.pipe(T.Query())),
             projection: S.optional(S.String.pipe(T.Query())),
@@ -6619,8 +6631,8 @@ function __c100(j: number): any {
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             managedFolder: S.String.pipe(T.Label()),
-            ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+            ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6642,7 +6654,7 @@ function __c101(j: number): any {
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
             entity: S.String.pipe(T.Label()),
-            generation: S.optional(S.String.pipe(T.Query())),
+            generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             object: S.String.pipe(T.Label()),
             userProject: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6735,11 +6747,11 @@ function __c106(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             bucket: S.String.pipe(T.Label()),
-            generation: S.optional(S.String.pipe(T.Query())),
-            ifGenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifGenerationNotMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationMatch: S.optional(S.String.pipe(T.Query())),
-            ifMetagenerationNotMatch: S.optional(S.String.pipe(T.Query())),
+            generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifGenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifGenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+            ifMetagenerationNotMatch: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
             overrideUnlockedRetention: S.optional(S.Boolean.pipe(T.Query())),
             object: S.String.pipe(T.Label()),
             predefinedAcl: S.optional(S.String.pipe(T.Query())),
@@ -6807,7 +6819,7 @@ function __c109(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           object: S.String.pipe(T.Label()),
-          generation: S.optional(S.String.pipe(T.Query())),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           contextKey: S.String.pipe(T.Query()),
           userProject: S.optional(S.String.pipe(T.Query())),
         }).pipe(

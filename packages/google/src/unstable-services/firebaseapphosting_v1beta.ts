@@ -532,7 +532,7 @@ export interface CustomDomainStatus {
 /** Specifies redirect behavior for a domain. */
 export interface Redirect {
   /** Optional. The status code to use in a redirect response. Must be a valid HTTP 3XX status code. Defaults to 302 if not present. */
-  status?: string | undefined;
+  status?: bigint | undefined;
   /** Required. The URI of the redirect's intended destination. This URI will be prepended to the original request path. URI without a scheme are assumed to be HTTPS. */
   uri?: string | undefined;
 }
@@ -2487,7 +2487,7 @@ function __c36(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
+          status: S.optional(S.BigInt.pipe(T.BigIntString())),
           uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Redirect" });

@@ -262,7 +262,7 @@ export interface Workload {
   /** Container for workload onboarding steps. */
   workloadOnboardingState?: WorkloadOnboardingState | undefined;
   /** Output only. Folder id this workload is associated with */
-  folderId?: string | undefined;
+  folderId?: bigint | undefined;
   /** The Google Cloud location of the workload */
   location?: string | undefined;
   /** The project id of the key management project for the workload */
@@ -344,7 +344,7 @@ export interface Violation {
   /** Output only. Category under which this violation is mapped. e.g. Location, Service Usage, Access, Encryption, etc. */
   category?: string | undefined;
   /** The folder_id of the violation */
-  folderId?: string | undefined;
+  folderId?: bigint | undefined;
   /** Output only. Description for the Violation. e.g. OrgPolicy gcp.resourceLocations has non compliant value. */
   description?: string | undefined;
 }
@@ -1254,7 +1254,7 @@ function __c13(j: number): any {
         S.Struct({
           partner: S.optional(S.String),
           workloadOnboardingState: S.optional(__S(106, __c13, 2)),
-          folderId: S.optional(S.String),
+          folderId: S.optional(S.BigInt.pipe(T.BigIntString())),
           location: S.optional(S.String),
           keyManagementProjectId: S.optional(S.String),
           createTime: S.optional(S.String),
@@ -1332,7 +1332,7 @@ function __c16(j: number): any {
           resolveTime: S.optional(S.String),
           beginTime: S.optional(S.String),
           category: S.optional(S.String),
-          folderId: S.optional(S.String),
+          folderId: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Violation" });

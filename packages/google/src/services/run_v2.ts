@@ -549,7 +549,7 @@ export interface GoogleCloudRunV2BuildConfiguration {
 /** Cloud Storage source. */
 export interface GoogleCloudRunV2CloudStorageSource {
   /** Optional. The Cloud Storage object generation. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Required. The Cloud Storage object name. */
   object?: string | undefined;
   /** Required. The Cloud Storage bucket name. */
@@ -657,7 +657,7 @@ export interface GoogleCloudRunV2Instance {
   /** Output only. The Google Console URI to obtain logs for the Instance. */
   logUri?: string | undefined;
   /** Output only. The generation of this Instance currently serving traffic. See comments in `reconciling` for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an `int64` value. As with most Google APIs, its JSON representation will be a `string` instead of an `integer`. */
-  observedGeneration?: string | undefined;
+  observedGeneration?: bigint | undefined;
   /** Optional. Configuration for sandboxes. */
   sandboxes?: GoogleCloudRunV2SandboxConfiguration | undefined;
   /** A list of Volumes to make available to containers. */
@@ -689,7 +689,7 @@ export interface GoogleCloudRunV2Instance {
   updateTime?: string | undefined;
   labels?: StringMap | undefined;
   /** Output only. A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an `int64` value. As with most Google APIs, its JSON representation will be a `string` instead of an `integer`. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** The action to take if the encryption key is revoked. */
   encryptionKeyRevocationAction?:
     | GoogleCloudRunV2InstanceEncryptionKeyRevocationActionEnum
@@ -864,7 +864,7 @@ export interface GoogleCloudRunV2Job {
   /** Output only. The last-modified time. */
   updateTime?: string | undefined;
   /** Output only. A number that monotonically increases every time the user modifies the desired state. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Output only. The creation time. */
   createTime?: string | undefined;
   /** Arbitrary identifier for the API client. */
@@ -878,7 +878,7 @@ export interface GoogleCloudRunV2Job {
   /** Output only. Returns true if the Job is currently being acted upon by the system to bring it into the desired state. When a new Job is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the Job to the desired state. This process is called reconciliation. While reconciliation is in process, `observed_generation` and `latest_succeeded_execution`, will have transient values that might mismatch the intended state: Once reconciliation is over (and this field is false), there are two possible outcomes: reconciliation succeeded and the state matches the Job, or there was an error, and reconciliation failed. This state can be found in `terminal_condition.state`. If reconciliation succeeded, the following fields will match: `observed_generation` and `generation`, `latest_succeeded_execution` and `latest_created_execution`. If reconciliation failed, `observed_generation` and `latest_succeeded_execution` will have the state of the last succeeded execution or empty for newly created Job. Additional information on the failure can be found in `terminal_condition` and `conditions`. */
   reconciling?: boolean | undefined;
   /** Output only. The generation of this Job. See comments in `reconciling` for additional information on reconciliation process in Cloud Run. */
-  observedGeneration?: string | undefined;
+  observedGeneration?: bigint | undefined;
   /** Settings for the Binary Authorization feature. */
   binaryAuthorization?: GoogleCloudRunV2BinaryAuthorization | undefined;
   /** Output only. The Conditions of all other associated sub-resources. They contain additional diagnostics information in case the Job does not reach its desired state. See comments in `reconciling` for additional information on reconciliation process in Cloud Run. */
@@ -1121,7 +1121,7 @@ export interface GoogleCloudRunV2Service {
   /** User-provided description of the Service. This field currently has a 512-character limit. */
   description?: string | undefined;
   /** Output only. The generation of this Service currently serving traffic. See comments in `reconciling` for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a `string` instead of an `integer`. */
-  observedGeneration?: string | undefined;
+  observedGeneration?: bigint | undefined;
   /** Output only. Returns true if the Service is currently being acted upon by the system to bring it into the desired state. When a new Service is created, or an existing one is updated, Cloud Run will asynchronously perform all necessary steps to bring the Service to the desired serving state. This process is called reconciliation. While reconciliation is in process, `observed_generation`, `latest_ready_revision`, `traffic_statuses`, and `uri` will have transient values that might mismatch the intended state: Once reconciliation is over (and this field is false), there are two possible outcomes: reconciliation succeeded and the serving state matches the Service, or there was an error, and reconciliation failed. This state can be found in `terminal_condition.state`. If reconciliation succeeded, the following fields will match: `traffic` and `traffic_statuses`, `observed_generation` and `generation`, `latest_ready_revision` and `latest_created_revision`. If reconciliation failed, `traffic_statuses`, `observed_generation`, and `latest_ready_revision` will have the state of the last serving revision, or empty for newly created Services. Additional information on the failure can be found in `terminal_condition` and `conditions`. */
   reconciling?: boolean | undefined;
   /** Arbitrary identifier for the API client. */
@@ -1139,7 +1139,7 @@ export interface GoogleCloudRunV2Service {
   /** Output only. Name of the latest revision that is serving traffic. See comments in `reconciling` for additional information on reconciliation process in Cloud Run. */
   latestReadyRevision?: string | undefined;
   /** Output only. A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a `string` instead of an `integer`. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Output only. Email address of the last authenticated modifier. */
   lastModifier?: string | undefined;
   /** Output only. The creation time. */
@@ -1315,11 +1315,11 @@ export interface GoogleCloudRunV2WorkerPool {
   /** The fully qualified name of this WorkerPool. In CreateWorkerPoolRequest, this field is ignored, and instead composed from CreateWorkerPoolRequest.parent and CreateWorkerPoolRequest.worker_id. Format: `projects/{project}/locations/{location}/workerPools/{worker_id}` */
   name?: string | undefined;
   /** Output only. The generation of this WorkerPool currently serving workloads. See comments in `reconciling` for additional information on reconciliation process in Cloud Run. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a `string` instead of an `integer`. */
-  observedGeneration?: string | undefined;
+  observedGeneration?: bigint | undefined;
   /** Deprecated: Not supported, and ignored by Cloud Run. */
   customAudiences?: StringList | undefined;
   /** Output only. A number that monotonically increases every time the user modifies the desired state. Please note that unlike v1, this is an int64 value. As with most Google APIs, its JSON representation will be a `string` instead of an `integer`. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Optional. Specifies worker-pool-level scaling settings */
   scaling?: GoogleCloudRunV2WorkerPoolScaling | undefined;
   /** Optional. Settings for the Binary Authorization feature. */
@@ -1657,7 +1657,7 @@ export interface GoogleCloudRunV2Execution {
   /** Output only. Represents time when the execution was acknowledged by the execution controller. It is not guaranteed to be set in happens-before order across separate operations. */
   createTime?: string | undefined;
   /** Output only. A number that monotonically increases every time the user modifies the desired state. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Output only. Unstructured key value map that can be used to organize and categorize objects. User-provided labels are shared with Google's billing system, so they can be used to filter, or break down billing charges by team, component, environment, state, etc. For more information, visit https://cloud.google.com/resource-manager/docs/creating-managing-labels or https://cloud.google.com/run/docs/configuring/labels */
   labels?: StringMap | undefined;
   /** Output only. Indicates whether the resource's reconciliation is still in progress. See comments in `Job.reconciling` for additional information on reconciliation process in Cloud Run. */
@@ -1679,7 +1679,7 @@ export interface GoogleCloudRunV2Execution {
   /** Output only. Arbitrary version identifier for the API client. */
   clientVersion?: string | undefined;
   /** Output only. The generation of this Execution. See comments in `reconciling` for additional information on reconciliation process in Cloud Run. */
-  observedGeneration?: string | undefined;
+  observedGeneration?: bigint | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzs?: boolean | undefined;
   /** Output only. A system-generated fingerprint for this version of the resource. May be used to detect modification conflict during updates. */
@@ -1741,7 +1741,7 @@ export interface GoogleCloudRunV2Task {
   /** Output only. Result of the last attempt of this Task. */
   lastAttemptResult?: GoogleCloudRunV2TaskAttemptResult | undefined;
   /** Output only. A number that monotonically increases every time the user modifies the desired state. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Output only. Represents time when the task was scheduled to run by the system. It is not guaranteed to be set in happens-before order across separate operations. */
   scheduledTime?: string | undefined;
   /** Optional. The Task's workload identity settings. */
@@ -1749,7 +1749,7 @@ export interface GoogleCloudRunV2Task {
   /** The execution environment being used to host this Task. */
   executionEnvironment?: GoogleCloudRunV2TaskExecutionEnvironmentEnum | undefined;
   /** Output only. The generation of this Task. See comments in `Job.reconciling` for additional information on reconciliation process in Cloud Run. */
-  observedGeneration?: string | undefined;
+  observedGeneration?: bigint | undefined;
   /** Output only. The last-modified time. */
   updateTime?: string | undefined;
   /** Email address of the IAM service account associated with the Task of a Job. The service account represents the identity of the running task, and determines what permissions the task has. If not provided, the task will use the project's default service account. */
@@ -1850,7 +1850,7 @@ export interface GoogleCloudRunV2Revision {
   /** Output only. Arbitrary version identifier for the API client. */
   clientVersion?: string | undefined;
   /** Output only. The generation of this Revision currently serving traffic. See comments in `reconciling` for additional information on reconciliation process in Cloud Run. */
-  observedGeneration?: string | undefined;
+  observedGeneration?: bigint | undefined;
   /** Output only. The Google Console URI to obtain logs for the Revision. */
   logUri?: string | undefined;
   /** Output only. The creation time. */
@@ -1860,7 +1860,7 @@ export interface GoogleCloudRunV2Revision {
   /** Output only. The unique name of this Revision. */
   name?: string | undefined;
   /** Output only. A number that monotonically increases every time the user modifies the desired state. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** Output only. The last-modified time. */
   updateTime?: string | undefined;
   /** Output only. Indicates whether the resource's reconciliation is still in progress. See comments in `Service.reconciling` for additional information on reconciliation process in Cloud Run. */
@@ -2276,7 +2276,7 @@ export interface GoogleCloudRunV2StorageSource {
   /** Required. Google Cloud Storage bucket containing the source (see [Bucket Name Requirements](https://cloud.google.com/storage/docs/bucket-naming#requirements)). */
   bucket?: string | undefined;
   /** Optional. Google Cloud Storage generation for the object. If the generation is omitted, the latest generation will be used. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 export type GoogleCloudRunV2SubmitBuildRequestReleaseTrackEnum =
   | "LAUNCH_STAGE_UNSPECIFIED"
@@ -4117,7 +4117,7 @@ function __c24(j: number): any {
         S.Struct({
           retriedCount: S.optional(S.Number),
           createTime: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(2272, __c71, 0)),
           reconciling: S.optional(S.Boolean),
           client: S.optional(S.String),
@@ -4128,7 +4128,7 @@ function __c24(j: number): any {
           deleteTime: S.optional(S.String),
           completionTime: S.optional(S.String),
           clientVersion: S.optional(S.String),
-          observedGeneration: S.optional(S.String),
+          observedGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           satisfiesPzs: S.optional(S.Boolean),
           etag: S.optional(S.String),
           uid: S.optional(S.String),
@@ -4178,11 +4178,11 @@ function __c26(j: number): any {
           createTime: S.optional(S.String),
           annotations: S.optional(__S(2272, __c71, 0)),
           lastAttemptResult: S.optional(__S(832, __c26, 0)),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           scheduledTime: S.optional(S.String),
           workloadIdentityConfig: S.optional(__S(2592, __c81, 0)),
           executionEnvironment: S.optional(S.String),
-          observedGeneration: S.optional(S.String),
+          observedGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           serviceAccount: S.optional(S.String),
           maxRetries: S.optional(S.Number),
@@ -4265,12 +4265,12 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clientVersion: S.optional(S.String),
-          observedGeneration: S.optional(S.String),
+          observedGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           logUri: S.optional(S.String),
           createTime: S.optional(S.String),
           executionEnvironment: S.optional(S.String),
           name: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           updateTime: S.optional(S.String),
           reconciling: S.optional(S.Boolean),
           scaling: S.optional(__S(2656, __c83, 0)),
@@ -4920,7 +4920,7 @@ function __c59(j: number): any {
         S.Struct({
           object: S.optional(S.String),
           bucket: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudRunV2StorageSource" });
     case 1:
@@ -5081,7 +5081,7 @@ function __c65(j: number): any {
           launchStage: S.optional(S.String),
           vpcAccess: S.optional(__S(2178, __c68, 2)),
           logUri: S.optional(S.String),
-          observedGeneration: S.optional(S.String),
+          observedGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           sandboxes: S.optional(__S(2183, __c68, 7)),
           volumes: S.optional(__S(2192, __c68, 16)),
           etag: S.optional(S.String),
@@ -5098,7 +5098,7 @@ function __c65(j: number): any {
           ingress: S.optional(S.String),
           updateTime: S.optional(S.String),
           labels: S.optional(__S(2272, __c71, 0)),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           encryptionKeyRevocationAction: S.optional(S.String),
           defaultUriDisabled: S.optional(S.Boolean),
           createTime: S.optional(S.String),
@@ -5456,7 +5456,7 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           object: S.optional(S.String),
           bucket: S.optional(S.String),
         }),
@@ -5662,14 +5662,14 @@ function __c80(j: number): any {
           labels: S.optional(__S(2272, __c71, 0)),
           template: S.optional(__S(2560, __c80, 0)),
           updateTime: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
           client: S.optional(S.String),
           launchStage: S.optional(S.String),
           terminalCondition: S.optional(__S(2194, __c68, 18)),
           lastModifier: S.optional(S.String),
           reconciling: S.optional(S.Boolean),
-          observedGeneration: S.optional(S.String),
+          observedGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           binaryAuthorization: S.optional(__S(2336, __c73, 0)),
           conditions: S.optional(__S(2195, __c68, 19)),
           latestCreatedExecution: S.optional(__S(2561, __c80, 1)),
@@ -5835,7 +5835,7 @@ function __c84(j: number): any {
           uid: S.optional(S.String),
           urls: S.optional(__S(2144, __c67, 0)),
           description: S.optional(S.String),
-          observedGeneration: S.optional(S.String),
+          observedGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           reconciling: S.optional(S.Boolean),
           client: S.optional(S.String),
           iapEnabled: S.optional(S.Boolean),
@@ -5844,7 +5844,7 @@ function __c84(j: number): any {
           ingress: S.optional(S.String),
           terminalCondition: S.optional(__S(2194, __c68, 18)),
           latestReadyRevision: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           lastModifier: S.optional(S.String),
           createTime: S.optional(S.String),
           annotations: S.optional(__S(2272, __c71, 0)),
@@ -5963,9 +5963,9 @@ function __c87(j: number): any {
           latestCreatedRevision: S.optional(S.String),
           labels: S.optional(__S(2272, __c71, 0)),
           name: S.optional(S.String),
-          observedGeneration: S.optional(S.String),
+          observedGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           customAudiences: S.optional(__S(2144, __c67, 0)),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           scaling: S.optional(__S(2786, __c87, 2)),
           binaryAuthorization: S.optional(__S(2336, __c73, 0)),
           createTime: S.optional(S.String),

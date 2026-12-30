@@ -42,9 +42,9 @@ export interface Disk {
   /** Type of the disk drive. */
   type: DiskDriveType;
   /** Deprecated. Size of the disk in gibibytes (2^30 bytes). Use size_bytes instead. */
-  sizeGib: string;
+  sizeGib: bigint;
   /** Size in bytes. */
-  sizeBytes: string;
+  sizeBytes: bigint;
 }
 /** RaidType represents different RAID configurations. */
 export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10" | (string & {});
@@ -68,11 +68,11 @@ export interface StoragePartition {
   /** Partition type. */
   type: StoragePartitionType;
   /** Deprecated. Size of the storage partition in gibibytes (2^30 bytes). Use size_bytes instead. */
-  sizeGib: string;
+  sizeGib: bigint;
   /** Storage mount point. */
   mountPoint: string;
   /** Size in bytes. */
-  sizeBytes: string;
+  sizeBytes: bigint;
 }
 export type StoragePartitionList = Array<StoragePartition>;
 /** Storage, a OS-level storage entity used for creating partitions. For example, this could represent a plain disk or a software RAID of disks. */
@@ -177,8 +177,8 @@ function __c1(j: number): any {
         S.Struct({
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           type: S.String.pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
-          sizeGib: S.String.pipe(S.withDecodingDefaultKey("0")),
-          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          sizeGib: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          sizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Disk" });
     case 1:
@@ -194,9 +194,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String.pipe(S.withDecodingDefaultKey("STORAGE_PARTITION_TYPE_UNSPECIFIED")),
-          sizeGib: S.String.pipe(S.withDecodingDefaultKey("0")),
+          sizeGib: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           mountPoint: S.String.pipe(S.withDecodingDefaultKey("")),
-          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          sizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "StoragePartition" });
     case 4:

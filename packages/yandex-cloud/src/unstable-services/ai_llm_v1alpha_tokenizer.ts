@@ -37,7 +37,7 @@ export interface TokenizeTokenizerRequest {
 /** Represents a token, the basic unit of text, used by the LLM. */
 export interface Token {
   /** An internal token identifier. */
-  id: string;
+  id: bigint;
   /** The textual representation of the token. */
   text: Redacted.Redacted<string>;
   /** Indicates whether the token is special or not. Special tokens define the model's behavior and are not visible to users. */
@@ -86,7 +86,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(S.withDecodingDefaultKey("0")),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           text: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           special: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),

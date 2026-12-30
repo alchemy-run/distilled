@@ -271,9 +271,9 @@ export interface GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig {
   /** Output only. GitHub Enterprise version installed at the host_uri. */
   serverVersion?: string | undefined;
   /** Optional. Id of the GitHub App created from the manifest. */
-  appId?: string | undefined;
+  appId?: bigint | undefined;
   /** Optional. ID of the installation of the GitHub App. */
-  appInstallationId?: string | undefined;
+  appInstallationId?: bigint | undefined;
   /** Optional. SSL certificate to use for requests to GitHub Enterprise. */
   sslCa?: string | undefined;
 }
@@ -302,7 +302,7 @@ export interface OAuthCredential {
 /** Configuration for connections to github.com. */
 export interface GitHubConfig {
   /** Optional. GitHub App installation id. */
-  appInstallationId?: string | undefined;
+  appInstallationId?: bigint | undefined;
   /** Optional. OAuth credential of the account that authorized the Cloud Build GitHub App. It is recommended to use a robot account instead of a human user account. The OAuth token must be tied to the Cloud Build GitHub App. */
   authorizerCredential?: OAuthCredential | undefined;
 }
@@ -1846,8 +1846,8 @@ function __c32(j: number): any {
           webhookSecretSecretVersion: S.optional(S.String),
           appSlug: S.optional(S.String),
           serverVersion: S.optional(S.String),
-          appId: S.optional(S.String),
-          appInstallationId: S.optional(S.String),
+          appId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          appInstallationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           sslCa: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleDevtoolsCloudbuildV2GitHubEnterpriseConfig" });
@@ -1869,7 +1869,7 @@ function __c32(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          appInstallationId: S.optional(S.String),
+          appInstallationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           authorizerCredential: S.optional(__S(517, __c32, 5)),
         }),
       ).annotate({ identifier: "GitHubConfig" });

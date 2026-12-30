@@ -824,7 +824,7 @@ export interface Version {
   /** Instance class that is used to run this version. Valid values are: AutomaticScaling: F1, F2, F4, F4_1G ManualScaling or BasicScaling: B1, B2, B4, B8, B4_1GDefaults to F1 for AutomaticScaling and B1 for ManualScaling or BasicScaling. */
   instanceClass?: string | undefined;
   /** Output only. Total size in bytes of all the files that are included in this version and currently hosted on the App Engine disk.@OutputOnly */
-  diskUsageBytes?: string | undefined;
+  diskUsageBytes?: bigint | undefined;
   /** Metadata settings that are supplied to this version to enable beta runtime features. */
   betaSettings?: StringMap | undefined;
   /** Allows App Engine second generation runtimes to access the legacy bundled services. */
@@ -1255,7 +1255,7 @@ export type InstanceVmLivenessEnum =
 /** An Instance resource is the computing unit that App Engine uses to automatically scale an application. */
 export interface Instance {
   /** Output only. Total memory in use (bytes). */
-  memoryUsage?: string | undefined;
+  memoryUsage?: bigint | undefined;
   /** Output only. Name of the virtual machine where this instance lives. Only applicable for instances in App Engine flexible environment. */
   vmName?: string | undefined;
   /** Output only. Availability of the instance. */
@@ -3490,7 +3490,7 @@ function __c3(j: number): any {
           serviceAccount: S.optional(S.String),
           createdBy: S.optional(S.String),
           instanceClass: S.optional(S.String),
-          diskUsageBytes: S.optional(S.String),
+          diskUsageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           betaSettings: S.optional(__S(32, __c1, 0)),
           appEngineApis: S.optional(S.Boolean),
           env: S.optional(S.String),
@@ -4131,7 +4131,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memoryUsage: S.optional(S.String),
+          memoryUsage: S.optional(S.BigInt.pipe(T.BigIntString())),
           vmName: S.optional(S.String),
           availability: S.optional(S.String),
           name: S.optional(S.String),

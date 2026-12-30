@@ -137,7 +137,7 @@ export interface Comment {
 /** The position of the code comment. */
 export interface Position {
   /** Required. The line number of the comment. Positive value means it's on the new side of the diff, negative value means it's on the old side. */
-  line?: string | undefined;
+  line?: bigint | undefined;
   /** Required. The path of the file. */
   path?: string | undefined;
 }
@@ -711,7 +711,7 @@ export interface TreeEntry {
   /** Output only. The path of the file or directory within the tree (e.g., "src/main/java/MyClass.java"). Output-only. */
   path?: string | undefined;
   /** Output only. The size of the object in bytes (only for blobs). Output-only. */
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 export type TreeEntryList = Array<TreeEntry>;
 /** Response message containing a list of TreeEntry objects. */
@@ -3162,7 +3162,7 @@ function __c21(j: number): any {
           mode: S.optional(S.String),
           sha: S.optional(S.String),
           path: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TreeEntry" });
     case 2:
@@ -3542,7 +3542,7 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          line: S.optional(S.String),
+          line: S.optional(S.BigInt.pipe(T.BigIntString())),
           path: S.optional(S.String),
         }),
       ).annotate({ identifier: "Position" });

@@ -147,12 +147,13 @@ export type DatasetConfigDatasetConfigStateEnum =
   | "CONFIG_STATE_CREATED"
   | "CONFIG_STATE_PROCESSING";
 export type StringMap = { [key: string]: string | undefined };
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 /** Specifies a set of folders to include in the dataset */
 export interface SourceFolders {
   /** Optional. The list of folder numbers to include in the dataset. */
-  folderNumbers?: StringList | undefined;
+  folderNumbers?: LongList | undefined;
 }
+export type StringList = Array<string>;
 /** Collection of Cloud Storage locations. */
 export interface CloudStorageLocations {
   /** Optional. The list of Cloud Storage locations. */
@@ -190,7 +191,7 @@ export interface Status {
 /** Collection of project numbers */
 export interface SourceProjects {
   /** Optional. The list of project numbers to include in the dataset. */
-  projectNumbers?: StringList | undefined;
+  projectNumbers?: LongList | undefined;
 }
 /** Message describing the dataset configuration properties. For more information, see [Dataset configuration properties](https://cloud.google.com/storage/docs/insights/datasets#dataset-config). */
 export interface DatasetConfig {
@@ -201,7 +202,7 @@ export interface DatasetConfig {
   /** Identifier. name of resource */
   name?: string | undefined;
   /** Optional. Organization resource ID that the source projects should belong to. Projects that do not belong to the provided organization are not considered when creating the dataset. */
-  organizationNumber?: string | undefined;
+  organizationNumber?: bigint | undefined;
   /** Cloud Storage buckets to include in the dataset. */
   includeCloudStorageBuckets?: CloudStorageBuckets | undefined;
   /** Output only. State of the `datasetConfig`. */
@@ -414,7 +415,7 @@ export interface GetProjectsLocationsReportConfigsReportDetailsRequest {
 /** Metrics associated with the generated report. */
 export interface Metrics {
   /** Output only. Count of Cloud Storage objects that are part of the inventory report. */
-  processedRecordsCount?: string | undefined;
+  processedRecordsCount?: bigint | undefined;
 }
 /** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
 export interface TimeZone {
@@ -461,7 +462,7 @@ export interface ReportDetail {
   /** Output only. The snapshot time. All the inventory report data is referenced at this point of time. */
   snapshotTime?: string | undefined;
   /** Output only. Total shards generated for the inventory report. */
-  shardsCount?: string | undefined;
+  shardsCount?: bigint | undefined;
 }
 /** Request message for `LinkDataset` */
 export type LinkDatasetRequest = CancelOperationRequest;
@@ -788,7 +789,7 @@ export const getProjectsLocationsDatasetConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<GetProjectsLocationsDatasetConfigsRequest>,
-  output: __S(312, __c19, 8) as any as S.Schema<DatasetConfig>,
+  output: __S(313, __c19, 9) as any as S.Schema<DatasetConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1156,7 +1157,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          processedRecordsCount: S.optional(S.String),
+          processedRecordsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Metrics" });
     case 1:
@@ -1190,7 +1191,7 @@ function __c6(j: number): any {
           labels: S.optional(__S(320, __c20, 0)),
           targetDatetime: S.optional(__S(98, __c6, 2)),
           snapshotTime: S.optional(S.String),
-          shardsCount: S.optional(S.String),
+          shardsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportDetail" });
   }
@@ -1263,7 +1264,7 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsDatasetConfigsRequest" });
     case 1:
-      return S.Array(__S(312, __c19, 8));
+      return S.Array(__S(313, __c19, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1372,7 +1373,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(312, __c19, 8),
+          __S(313, __c19, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1458,7 +1459,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(312, __c19, 8),
+          __S(313, __c19, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -1493,63 +1494,65 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "CloudStorageBuckets" });
     case 3:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          folderNumbers: S.optional(__S(336, __c21, 0)),
+          folderNumbers: S.optional(__S(307, __c19, 3)),
         }),
       ).annotate({ identifier: "SourceFolders" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           locations: S.optional(__S(336, __c21, 0)),
         }),
       ).annotate({ identifier: "CloudStorageLocations" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           dataset: S.optional(S.String),
           linked: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Link" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Identity" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          projectNumbers: S.optional(__S(336, __c21, 0)),
+          projectNumbers: S.optional(__S(307, __c19, 3)),
         }),
       ).annotate({ identifier: "SourceProjects" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
           includeNewlyCreatedBuckets: S.optional(S.Boolean),
           name: S.optional(S.String),
-          organizationNumber: S.optional(S.String),
+          organizationNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           includeCloudStorageBuckets: S.optional(__S(306, __c19, 2)),
           datasetConfigState: S.optional(S.String),
           labels: S.optional(__S(320, __c20, 0)),
           createTime: S.optional(S.String),
           cloudStorageObjectPath: S.optional(S.String),
-          sourceFolders: S.optional(__S(307, __c19, 3)),
-          includeCloudStorageLocations: S.optional(__S(308, __c19, 4)),
+          sourceFolders: S.optional(__S(308, __c19, 4)),
+          includeCloudStorageLocations: S.optional(__S(309, __c19, 5)),
           retentionPeriodDays: S.optional(S.Number),
-          link: S.optional(__S(309, __c19, 5)),
-          identity: S.optional(__S(310, __c19, 6)),
+          link: S.optional(__S(310, __c19, 6)),
+          identity: S.optional(__S(311, __c19, 7)),
           organizationScope: S.optional(S.Boolean),
           status: S.optional(__S(369, __c23, 1)),
           uid: S.optional(S.String),
           excludeCloudStorageBuckets: S.optional(__S(306, __c19, 2)),
-          excludeCloudStorageLocations: S.optional(__S(308, __c19, 4)),
+          excludeCloudStorageLocations: S.optional(__S(309, __c19, 5)),
           skipVerificationAndIngest: S.optional(S.Boolean),
           activityDataRetentionPeriodDays: S.optional(S.Number),
           description: S.optional(S.String),
-          sourceProjects: S.optional(__S(311, __c19, 7)),
+          sourceProjects: S.optional(__S(312, __c19, 8)),
         }),
       ).annotate({ identifier: "DatasetConfig" });
   }

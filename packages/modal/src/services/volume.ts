@@ -177,37 +177,37 @@ export interface VolumeGetByIdResponse {
 export interface VolumeGetFileRequest {
   volumeId?: string | undefined;
   path?: string | undefined;
-  start?: string | undefined;
+  start?: bigint | undefined;
   /** 0 is interpreted as 'read to end' */
-  len?: string | undefined;
+  len?: bigint | undefined;
 }
 export interface VolumeGetFileResponse {
   data?: string | undefined;
   dataBlobId?: string | undefined;
   /** total file size */
-  size: string;
+  size: bigint;
   /** file position of first byte returned */
-  start: string;
+  start: bigint;
   /** number of bytes returned */
-  len: string;
+  len: bigint;
 }
 export interface VolumeGetFile2Request {
   volumeId?: string | undefined;
   path?: string | undefined;
-  start?: string | undefined;
+  start?: bigint | undefined;
   /** 0 is interpreted as 'read to end' */
-  len?: string | undefined;
+  len?: bigint | undefined;
   /** The client extends each block body it downloads with zero bytes up to the block's expected length, so responses may omit trailing zero bytes. */
   clientPadsBlocks?: boolean | undefined;
 }
 export interface VolumeGetFile2Response {
   getUrls: StringList;
   /** total file size */
-  size: string;
+  size: bigint;
   /** file position of first byte returned */
-  start: string;
+  start: bigint;
   /** number of bytes returned */
-  len: string;
+  len: bigint;
 }
 export type ObjectCreationType =
   | "OBJECT_CREATION_TYPE_UNSPECIFIED"
@@ -258,8 +258,8 @@ export type FileEntryFileType =
 export interface FileEntry {
   path: string;
   type: FileEntryFileType;
-  mtime: string;
-  size: string;
+  mtime: bigint;
+  size: bigint;
 }
 export type FileEntryList = Array<FileEntry>;
 export interface VolumeListFilesResponse {
@@ -287,7 +287,7 @@ export interface MountFile {
   /** SHA-256 checksum of the file. */
   sha256Hex?: string | undefined;
   /** Size of the file in bytes -- ignored in MountBuild(). */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Unix file permission bits `st_mode`. */
   mode?: number | undefined;
 }
@@ -313,7 +313,7 @@ export interface VolumePutFiles2RequestFile {
   /** Destination path of the file to be uploaded, including any parent dirs etc.; for example "foo/bar/baz.txt" */
   path?: string | undefined;
   /** The total size of the file, in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** The blocks, in units of 8MiB, that this file consists of. */
   blocks?: VolumePutFiles2RequestBlockList | undefined;
   /** Unix file permission bits `st_mode`. */
@@ -330,9 +330,9 @@ export interface VolumePutFiles2Request {
 }
 export interface VolumePutFiles2ResponseMissingBlock {
   /** Index of the file in the original `files` field of the request. */
-  fileIndex: string;
+  fileIndex: bigint;
   /** The index of the block in the original `files[file_index].blocks` of the request. */
-  blockIndex: string;
+  blockIndex: bigint;
   /** Make a HTTP PUT request to this endpoint with the blocks' contents as the body. */
   putUrl: string;
 }
@@ -704,8 +704,8 @@ function __c1(j: number): any {
         S.Struct({
           volumeId: S.optional(S.String),
           path: S.optional(S.String),
-          start: S.optional(S.String),
-          len: S.optional(S.String),
+          start: S.optional(S.BigInt.pipe(T.BigIntString())),
+          len: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/VolumeGetFile", code: 200 }),
         ),
@@ -715,9 +715,9 @@ function __c1(j: number): any {
         S.Struct({
           data: S.optional(S.String),
           dataBlobId: S.optional(S.String),
-          size: S.String,
-          start: S.String,
-          len: S.String,
+          size: S.BigInt.pipe(T.BigIntString()),
+          start: S.BigInt.pipe(T.BigIntString()),
+          len: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "VolumeGetFileResponse" });
   }
@@ -729,8 +729,8 @@ function __c2(j: number): any {
         S.Struct({
           volumeId: S.optional(S.String),
           path: S.optional(S.String),
-          start: S.optional(S.String),
-          len: S.optional(S.String),
+          start: S.optional(S.BigInt.pipe(T.BigIntString())),
+          len: S.optional(S.BigInt.pipe(T.BigIntString())),
           clientPadsBlocks: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/VolumeGetFile2", code: 200 }),
@@ -740,9 +740,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           getUrls: __S(160, __c20, 0),
-          size: S.String,
-          start: S.String,
-          len: S.String,
+          size: S.BigInt.pipe(T.BigIntString()),
+          start: S.BigInt.pipe(T.BigIntString()),
+          len: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "VolumeGetFile2Response" });
   }
@@ -814,8 +814,8 @@ function __c6(j: number): any {
         S.Struct({
           path: S.String,
           type: S.String,
-          mtime: S.String,
-          size: S.String,
+          mtime: S.BigInt.pipe(T.BigIntString()),
+          size: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "FileEntry" });
     case 1:
@@ -858,7 +858,7 @@ function __c8(j: number): any {
         S.Struct({
           filename: S.optional(S.String),
           sha256Hex: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MountFile" });
@@ -892,7 +892,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           blocks: S.optional(__S(73, __c9, 1)),
           mode: S.optional(S.Number),
         }),
@@ -912,8 +912,8 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          fileIndex: S.String,
-          blockIndex: S.String,
+          fileIndex: S.BigInt.pipe(T.BigIntString()),
+          blockIndex: S.BigInt.pipe(T.BigIntString()),
           putUrl: S.String,
         }),
       ).annotate({ identifier: "VolumePutFiles2ResponseMissingBlock" });

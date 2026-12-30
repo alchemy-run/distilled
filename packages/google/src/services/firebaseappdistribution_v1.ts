@@ -582,7 +582,7 @@ export interface GdataObjectId {
   /** The name of the bucket to which this object belongs. */
   bucketName?: string | undefined;
   /** Generation of the object. Generations are monotonically increasing across writes, allowing them to be be compared to determine which generation is newer. If this is omitted in a request, then you are requesting the live object. See http://go/bigstore-versions */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** The name of the object. */
   objectName?: string | undefined;
 }
@@ -593,7 +593,7 @@ export interface GdataBlobstore2Info {
   /** A serialized Object Fragment List Creation Info passed from Bigstore -> Scotty for a GCS upload. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
   uploadFragmentListCreationInfo?: string | undefined;
   /** The blob generation id. */
-  blobGeneration?: string | undefined;
+  blobGeneration?: bigint | undefined;
   /** Read handle passed from Bigstore -> Scotty for a GCS download. This is a signed, serialized blobstore2.ReadHandle proto which must never be set outside of Bigstore, and is not applicable to non-GCS media downloads. */
   downloadReadHandle?: string | undefined;
   /** A serialized External Read Token passed from Bigstore -> Scotty for a GCS download. This field must never be consumed outside of Bigstore, and is not applicable to non-GCS media uploads. */
@@ -624,7 +624,7 @@ export interface GdataCompositeMedia {
   /** A binary data reference for a media download. Serves as a technology-agnostic binary reference in some Google infrastructure. This value is a serialized storage_cosmo.BinaryReference proto. Storing it as bytes is a hack to get around the fact that the cosmo proto (as well as others it includes) doesn't support JavaScript. This prevents us from including the actual type of this field. */
   cosmoBinaryReference?: string | undefined;
   /** Size of the data, in bytes */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** Media data, set if reference_type is INLINE */
   inline?: string | undefined;
   /** Describes what the field reference contains. */
@@ -641,11 +641,11 @@ export interface GdataDiffChecksumsResponse {
   /** Exactly one of these fields must be populated. If checksums_location is filled, the server will return the corresponding contents to the user. If object_location is filled, the server will calculate the checksums based on the content there and return that to the user. For details on the format of the checksums, see http://go/scotty-diff-protocol. */
   checksumsLocation?: GdataCompositeMedia | undefined;
   /** The chunk size of checksums. Must be a multiple of 256KB. */
-  chunkSizeBytes?: string | undefined;
+  chunkSizeBytes?: bigint | undefined;
   /** The object version of the object the checksums are being returned for. */
   objectVersion?: string | undefined;
   /** The total size of the server object. */
-  objectSizeBytes?: string | undefined;
+  objectSizeBytes?: bigint | undefined;
 }
 export type GdataCompositeMediaList = Array<GdataCompositeMedia>;
 /** Parameters specific to media downloads. */
@@ -703,7 +703,7 @@ export interface GdataContentTypeInfo {
 /** Backend response for a Diff get version response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol. */
 export interface GdataDiffVersionResponse {
   /** The total size of the server object. */
-  objectSizeBytes?: string | undefined;
+  objectSizeBytes?: bigint | undefined;
   /** The version of the object stored at the server. */
   objectVersion?: string | undefined;
 }
@@ -731,7 +731,7 @@ export interface GdataMedia {
   /** Set if reference_type is DIFF_CHECKSUMS_RESPONSE. */
   diffChecksumsResponse?: GdataDiffChecksumsResponse | undefined;
   /** Time at which the media data was last updated, in milliseconds since UNIX epoch */
-  timestamp?: string | undefined;
+  timestamp?: bigint | undefined;
   /** |is_potential_retry| is set false only when Scotty is certain that it has not sent the request before. When a client resumes an upload, this field must be set true in agent calls, because Scotty cannot be certain that it has never sent the request before due to potential failure in the session state persistence. */
   isPotentialRetry?: boolean | undefined;
   /** Blobstore v1 reference, set if reference_type is BLOBSTORE_REF This should be the byte representation of a blobstore.BlobRef. Since Blobstore is deprecating v1, use blobstore2_info instead. For now, any v2 blob will also be represented in this field as v1 BlobRef. */
@@ -755,7 +755,7 @@ export interface GdataMedia {
   /** A unique fingerprint/version id for the media data */
   token?: string | undefined;
   /** Size of the data, in bytes */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** Describes what the field reference contains. */
   referenceType?: GdataMediaReferenceTypeEnum | (string & {}) | undefined;
   /** Deprecated, use one of explicit hash type fields instead. Algorithm used for calculating the hash. As of 2011/01/21, "MD5" is the only possible value for this field. New values may be added at any time. */
@@ -1923,7 +1923,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bucketName: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           objectName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GdataObjectId" });
@@ -1932,7 +1932,7 @@ function __c23(j: number): any {
         S.Struct({
           blobId: S.optional(S.String),
           uploadFragmentListCreationInfo: S.optional(S.String),
-          blobGeneration: S.optional(S.String),
+          blobGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
           downloadReadHandle: S.optional(S.String),
           downloadExternalReadToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           uploadMetadataContainer: S.optional(S.String),
@@ -1948,7 +1948,7 @@ function __c23(j: number): any {
           objectId: S.optional(__S(368, __c23, 0)),
           crc32cHash: S.optional(S.Number),
           cosmoBinaryReference: S.optional(S.String),
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
           inline: S.optional(S.String),
           referenceType: S.optional(S.String),
           blobRef: S.optional(S.String),
@@ -1960,9 +1960,9 @@ function __c23(j: number): any {
         S.Struct({
           objectLocation: S.optional(__S(370, __c23, 2)),
           checksumsLocation: S.optional(__S(370, __c23, 2)),
-          chunkSizeBytes: S.optional(S.String),
+          chunkSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           objectVersion: S.optional(S.String),
-          objectSizeBytes: S.optional(S.String),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GdataDiffChecksumsResponse" });
     case 4:
@@ -2003,7 +2003,7 @@ function __c23(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          objectSizeBytes: S.optional(S.String),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           objectVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GdataDiffVersionResponse" });
@@ -2024,7 +2024,7 @@ function __c23(j: number): any {
           inline: S.optional(S.String),
           cosmoBinaryReference: S.optional(S.String),
           diffChecksumsResponse: S.optional(__S(371, __c23, 3)),
-          timestamp: S.optional(S.String),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           isPotentialRetry: S.optional(S.Boolean),
           blobRef: S.optional(S.String),
           compositeMedia: S.optional(__S(372, __c23, 4)),
@@ -2036,7 +2036,7 @@ function __c23(j: number): any {
           contentType: S.optional(S.String),
           diffUploadRequest: S.optional(__S(375, __c23, 7)),
           token: S.optional(S.String),
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
           referenceType: S.optional(S.String),
           algorithm: S.optional(S.String),
           md5Hash: S.optional(S.String),

@@ -203,7 +203,7 @@ export interface Message {
   /** Estimated size in bytes of the message. */
   sizeEstimate?: number | undefined;
   /** The internal message creation timestamp (epoch ms), which determines ordering in the inbox. For normal SMTP-received email, this represents the time the message was originally accepted by Google, which is more reliable than the `Date` header. However, for API-migrated mail, it can be configured by client to be based on the `Date` header. */
-  internalDate?: string | undefined;
+  internalDate?: bigint | undefined;
   /** List of IDs of labels applied to this message. */
   labelIds?: StringList | undefined;
   /** The ID of the thread the message belongs to. To add a message or draft to a thread, the following criteria must be met: 1. The requested `threadId` must be specified on the `Message` or `Draft.Message` you supply with your request. 2. The `References` and `In-Reply-To` headers must be set in compliance with the [RFC 2822](https://tools.ietf.org/html/rfc2822) standard. 3. The `Subject` headers must match. */
@@ -215,7 +215,7 @@ export interface Message {
   /** The immutable ID of the message. */
   id?: string | undefined;
   /** The ID of the last history record that modified this message. */
-  historyId?: string | undefined;
+  historyId?: bigint | undefined;
   /** The entire email message in an RFC 2822 formatted and base64url encoded string. Returned in `messages.get` and `drafts.get` responses when the `format=RAW` parameter is supplied. @required gmail.users.drafts.create gmail.users.drafts.update */
   raw?: string | undefined;
 }
@@ -676,7 +676,7 @@ export interface Profile {
   /** The user's email address. */
   emailAddress?: string | undefined;
   /** The ID of the mailbox's current history record. */
-  historyId?: string | undefined;
+  historyId?: bigint | undefined;
   /** The total number of messages in the mailbox. */
   messagesTotal?: number | undefined;
 }
@@ -789,7 +789,7 @@ export interface SmimeInfo {
   /** The S/MIME certificate issuer's common name. */
   issuerCn?: string | undefined;
   /** When the certificate expires (in milliseconds since epoch). */
-  expiration?: string | undefined;
+  expiration?: bigint | undefined;
   /** Whether this SmimeInfo is the default one for this user's send-as address. */
   isDefault?: boolean | undefined;
   /** PKCS#12 format containing a single private/public key pair and certificate chain. This format is only accepted from client for creating a new SmimeInfo and is never returned, because the private key is not intended to be exported. PKCS#12 may be encrypted, in which case encryptedKeyPassword should be set appropriately. */
@@ -814,7 +814,7 @@ export type MessageList = Array<Message>;
 /** A collection of messages representing a conversation. */
 export interface Thread {
   /** The ID of the last history record that modified this thread. */
-  historyId?: string | undefined;
+  historyId?: bigint | undefined;
   /** The list of messages in the thread. */
   messages?: MessageList | undefined;
   /** The unique ID of the thread. */
@@ -837,9 +837,9 @@ export interface VacationSettings {
   /** Optional text to prepend to the subject line in vacation responses. In order to enable auto-replies, either the response subject or the response body must be nonempty. */
   responseSubject?: string | undefined;
   /** An optional start time for sending auto-replies (epoch ms). When this is specified, Gmail will automatically reply only to messages that it receives after the start time. If both `startTime` and `endTime` are specified, `startTime` must precede `endTime`. */
-  startTime?: string | undefined;
+  startTime?: bigint | undefined;
   /** An optional end time for sending auto-replies (epoch ms). When this is specified, Gmail will automatically reply only to messages that it receives before the end time. If both `startTime` and `endTime` are specified, `startTime` must precede `endTime`. */
-  endTime?: string | undefined;
+  endTime?: bigint | undefined;
   /** Response body in HTML format. Gmail will sanitize the HTML before storing it. If both `response_body_plain_text` and `response_body_html` are specified, `response_body_html` will be used. */
   responseBodyHtml?: string | undefined;
   /** Response body in plain text format. If both `response_body_plain_text` and `response_body_html` are specified, `response_body_html` will be used. */
@@ -928,7 +928,7 @@ export interface ListUsersHistoryRequest {
   /** History types to be returned by the function */
   historyTypes?: ListUsersHistoryHistoryTypesEnumList | undefined;
   /** Required. Returns history records after the specified `startHistoryId`. The supplied `startHistoryId` should be obtained from the `historyId` of a message, thread, or previous `list` response. History IDs increase chronologically but are not contiguous with random gaps in between valid IDs. Supplying an invalid or out of date `startHistoryId` typically returns an `HTTP 404` error code. A `historyId` is typically valid for at least a week, but in some rare circumstances may be valid for only a few hours. If you receive an `HTTP 404` error response, your application should perform a full sync. If you receive no `nextPageToken` in the response, there are no updates to retrieve and you can store the returned `historyId` for a future request. */
-  startHistoryId?: string | undefined;
+  startHistoryId?: bigint | undefined;
   /** The user's email address. The special value `me` can be used to indicate the authenticated user. */
   userId: string;
   /** Maximum number of history records to return. This field defaults to 100. The maximum allowed value for this field is 500. */
@@ -961,7 +961,7 @@ export interface History {
   /** Labels added to messages in this history record. */
   labelsAdded?: HistoryLabelAddedList | undefined;
   /** The mailbox sequence ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** List of messages changed in this history record. The fields for specific change types, such as `messagesAdded` may duplicate messages in this field. We recommend using the specific change-type fields instead of this. */
   messages?: MessageList | undefined;
   /** Messages added to the mailbox in this history record. */
@@ -976,7 +976,7 @@ export interface ListHistoryResponse {
   /** Page token to retrieve the next page of results in the list. */
   nextPageToken?: string | undefined;
   /** The ID of the mailbox's current history record. */
-  historyId?: string | undefined;
+  historyId?: bigint | undefined;
 }
 export interface ListUsersLabelsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1361,9 +1361,9 @@ export interface WatchUsersRequest extends WatchRequest {
 /** Push notification watch response. */
 export interface WatchResponse {
   /** The ID of the mailbox's current history record. */
-  historyId?: string | undefined;
+  historyId?: bigint | undefined;
   /** When Gmail will stop sending notifications for mailbox updates (epoch millis). Call `watch` again before this time to renew the watch. */
-  expiration?: string | undefined;
+  expiration?: bigint | undefined;
 }
 export type BatchDeleteUsersMessagesError =
   | NotFound
@@ -3452,7 +3452,7 @@ function __c28(j: number): any {
         S.Struct({
           threadsTotal: S.optional(S.Number),
           emailAddress: S.optional(S.String),
-          historyId: S.optional(S.String),
+          historyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           messagesTotal: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Profile" });
@@ -3709,7 +3709,7 @@ function __c43(j: number): any {
           pem: S.optional(S.String),
           encryptedKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           issuerCn: S.optional(S.String),
-          expiration: S.optional(S.String),
+          expiration: S.optional(S.BigInt.pipe(T.BigIntString())),
           isDefault: S.optional(S.Boolean),
           pkcs12: S.optional(S.String),
           id: S.optional(S.String),
@@ -3748,7 +3748,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          historyId: S.optional(S.String),
+          historyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           messages: S.optional(__S(720, __c45, 0)),
           id: S.optional(S.String),
           snippet: S.optional(S.String),
@@ -3781,8 +3781,8 @@ function __c48(j: number): any {
           enableAutoReply: S.optional(S.Boolean),
           restrictToContacts: S.optional(S.Boolean),
           responseSubject: S.optional(S.String),
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
+          startTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endTime: S.optional(S.BigInt.pipe(T.BigIntString())),
           responseBodyHtml: S.optional(S.String),
           responseBodyPlainText: S.optional(S.String),
           restrictToDomain: S.optional(S.Boolean),
@@ -3912,7 +3912,7 @@ function __c53(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           historyTypes: S.optional(__S(848, __c53, 0).pipe(T.Query())),
-          startHistoryId: S.optional(S.String.pipe(T.Query())),
+          startHistoryId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           labelId: S.optional(S.String.pipe(T.Query())),
@@ -3946,7 +3946,7 @@ function __c53(j: number): any {
         S.Struct({
           labelsRemoved: S.optional(__S(851, __c53, 3)),
           labelsAdded: S.optional(__S(851, __c53, 3)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           messages: S.optional(__S(720, __c45, 0)),
           messagesAdded: S.optional(__S(853, __c53, 5)),
           messagesDeleted: S.optional(__S(853, __c53, 5)),
@@ -3959,7 +3959,7 @@ function __c53(j: number): any {
         S.Struct({
           history: S.optional(__S(855, __c53, 7)),
           nextPageToken: S.optional(S.String),
-          historyId: S.optional(S.String),
+          historyId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ListHistoryResponse" });
   }
@@ -4383,13 +4383,13 @@ function __c69(j: number): any {
         S.Struct({
           classificationLabelValues: S.optional(__S(899, __c56, 3)),
           sizeEstimate: S.optional(S.Number),
-          internalDate: S.optional(S.String),
+          internalDate: S.optional(S.BigInt.pipe(T.BigIntString())),
           labelIds: S.optional(__S(640, __c40, 0)),
           threadId: S.optional(S.String),
           snippet: S.optional(S.String),
           payload: S.optional(__S(1107, __c69, 3)),
           id: S.optional(S.String),
-          historyId: S.optional(S.String),
+          historyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           raw: S.optional(S.String),
         }),
       ).annotate({ identifier: "Message" });
@@ -4981,8 +4981,8 @@ function __c97(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          historyId: S.optional(S.String),
-          expiration: S.optional(S.String),
+          historyId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          expiration: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "WatchResponse" });
   }

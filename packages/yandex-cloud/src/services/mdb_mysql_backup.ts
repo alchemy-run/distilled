@@ -85,19 +85,19 @@ export interface GetBackupResponse {
   /** Start timestamp (the time when the backup operation was started). */
   startedAt?: string | undefined;
   /** Size of backup, in bytes */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...) */
   type: BackupBackupCreationType;
   /** Status of backup */
   status: BackupBackupStatus;
   /** Size of the journal associated with backup, in bytes. */
-  journalSize: string;
+  journalSize: bigint;
 }
 export interface ListBackupsRequest {
   /** ID of the folder to list backups in. To get this ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the API returns a [ListBackupsResponse.next_page_token] that can be used to get the next page of results in the subsequent [BackupService.List] requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListBackupsResponse.next_page_token] returned by the previous [BackupService.List] request. */
   pageToken?: string | undefined;
 }
@@ -114,13 +114,13 @@ export interface Backup {
   /** Start timestamp (the time when the backup operation was started). */
   startedAt?: string | undefined;
   /** Size of backup, in bytes */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...) */
   type: BackupBackupCreationType;
   /** Status of backup */
   status: BackupBackupStatus;
   /** Size of the journal associated with backup, in bytes. */
-  journalSize: string;
+  journalSize: bigint;
 }
 export type BackupList = Array<Backup>;
 export interface ListBackupsResponse {
@@ -262,10 +262,10 @@ function __c2(j: number): any {
           createdAt: S.optional(S.String),
           sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
           status: S.String.pipe(S.withDecodingDefaultKey("BACKUP_STATUS_UNSPECIFIED")),
-          journalSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          journalSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetBackupResponse" });
   }
@@ -276,7 +276,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

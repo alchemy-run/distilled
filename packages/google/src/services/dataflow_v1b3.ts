@@ -299,7 +299,7 @@ export interface WorkerPool {
   /** Machine type (e.g. "n1-standard-1"). If empty or unspecified, the service will attempt to choose a reasonable default. */
   machineType?: string | undefined;
   /** Optional. Throughput provisioned for the root disk for VMs. */
-  diskProvisionedThroughputMibps?: string | undefined;
+  diskProvisionedThroughputMibps?: bigint | undefined;
   /** Settings passed through to Google Compute Engine workers when using the standard Dataflow task runner. Users should ignore this field. */
   taskrunnerSettings?: TaskRunnerSettings | undefined;
   /** Metadata to set on the Google Compute Engine VMs. */
@@ -309,7 +309,7 @@ export interface WorkerPool {
   /** Subnetwork to which VMs will be assigned, if desired. Expected to be of the form "regions/REGION/subnetworks/SUBNETWORK". */
   subnetwork?: string | undefined;
   /** Optional. IOPS provisioned for the root disk for VMs. */
-  diskProvisionedIops?: string | undefined;
+  diskProvisionedIops?: bigint | undefined;
   /** Zone to run the worker pools in. If empty or unspecified, the service will attempt to choose a reasonable default. */
   zone?: string | undefined;
   /** Packages to be installed on workers. */
@@ -531,7 +531,7 @@ export interface Parameters {
 /** A schedule for autoscaling. */
 export interface AutoscalingSchedule {
   /** Optional. Specifies the priority of the schedule. If two schedules overlap, the one with the higher priority will be used. The higher the value, the higher the priority of the schedule. The value must be non-negative; the lowest priority is `0`, which is the default. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Optional. The name of the schedule. */
   name?: string | undefined;
   /** Output only. When the customer last updated the schedule. */
@@ -630,7 +630,7 @@ export interface DisplayData {
   /** Contains value if the data is of float type. */
   floatValue?: number | undefined;
   /** Contains value if the data is of int64 type. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
   /** The key identifying the display data. This is intended to be used as a label for the display data when viewed in a dax monitoring system. */
   key?: string | undefined;
   /** Contains value if the data is of duration type. */
@@ -672,7 +672,7 @@ export type ComponentSourceList = Array<ComponentSource>;
 /** Description of an input or output of an execution stage. */
 export interface StageSource {
   /** Size of the source, if measurable. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Human-readable name for this source; may be user or system generated. */
   userName?: string | undefined;
   /** User name for the original user transform or collection with which this source is most closely associated. */
@@ -1191,14 +1191,15 @@ export interface Straggler {
   streamingStraggler?: StreamingStragglerInfo | undefined;
 }
 export type StragglerList = Array<Straggler>;
+export type LongMap = { [key: string]: bigint | undefined };
 /** Summarized straggler identification details. */
 export interface StragglerSummary {
   /** The most recent stragglers. */
   recentStragglers?: StragglerList | undefined;
   /** Aggregated counts of straggler causes, keyed by the string representation of the StragglerCause enum. */
-  stragglerCauseCount?: StringMap | undefined;
+  stragglerCauseCount?: LongMap | undefined;
   /** The total count of stragglers. */
-  totalStragglerCount?: string | undefined;
+  totalStragglerCount?: bigint | undefined;
 }
 /** Information about a particular execution stage of a job. */
 export interface StageSummary {
@@ -1400,7 +1401,7 @@ export type PubsubSnapshotMetadataList = Array<PubsubSnapshotMetadata>;
 /** Represents a snapshot of a job. */
 export interface Snapshot {
   /** The disk byte size of the snapshot. Only available for snapshots in READY state. */
-  diskSizeBytes?: string | undefined;
+  diskSizeBytes?: bigint | undefined;
   /** The project this snapshot belongs to. */
   projectId?: string | undefined;
   /** The time this snapshot was created. */
@@ -1817,7 +1818,7 @@ export interface LeaseWorkItemRequest {
   /** The current timestamp at the worker. */
   currentWorkerTime?: string | undefined;
   /** Optional. The project number of the project this worker belongs to. */
-  projectNumber?: string | undefined;
+  projectNumber?: bigint | undefined;
 }
 export interface LeaseProjectsJobsWorkItemsRequest extends LeaseWorkItemRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1847,7 +1848,7 @@ export interface SourceMetadata {
   /** Specifies that the size of this source is known to be infinite (this is a streaming source). */
   infinite?: boolean | undefined;
   /** An estimate of the total size (in bytes) of the data that would be read from this source. This estimate is in terms of external storage size, before any decompression or other processing done by the reader. */
-  estimatedSizeBytes?: string | undefined;
+  estimatedSizeBytes?: bigint | undefined;
   /** Whether this source is known to produce key/value pairs with the (encoded) keys in lexicographically sorted order. */
   producesSortedKeys?: boolean | undefined;
 }
@@ -1942,9 +1943,9 @@ export interface SourceGetMetadataRequest {
 /** Hints for splitting a Source into bundles (parts for parallel processing) using SourceSplitRequest. */
 export interface SourceSplitOptions {
   /** DEPRECATED in favor of desired_bundle_size_bytes. */
-  desiredShardSizeBytes?: string | undefined;
+  desiredShardSizeBytes?: bigint | undefined;
   /** The source should be split into a set of bundles where the estimated size of each is approximately this many bytes. */
-  desiredBundleSizeBytes?: string | undefined;
+  desiredBundleSizeBytes?: bigint | undefined;
 }
 /** Represents the operation to split a high-level Source specification into bundles (parts for parallel processing). At a high level, splitting of a source into bundles happens as follows: SourceSplitRequest is applied to the source. If it returns SOURCE_SPLIT_OUTCOME_USE_CURRENT, no further splitting happens and the source is used "as is". Otherwise, splitting is applied recursively to each produced DerivedSource. As an optimization, for any Source, if its does_not_need_splitting is true, the framework assumes that splitting this source would return SOURCE_SPLIT_OUTCOME_USE_CURRENT, and doesn't initiate a SourceSplitRequest. This applies both to the initial source being split and to bundles produced from it. */
 export interface SourceSplitRequest {
@@ -2209,28 +2210,28 @@ export type StreamingComputationConfigList = Array<StreamingComputationConfig>;
 /** Operational limits imposed on streaming jobs by the backend. */
 export interface StreamingOperationalLimits {
   /** The maximum size for a state tag. */
-  maxTagBytes?: string | undefined;
+  maxTagBytes?: bigint | undefined;
   /** The maximum size for a single output element. */
-  maxProductionOutputBytes?: string | undefined;
+  maxProductionOutputBytes?: bigint | undefined;
   /** The maximum size allowed for a key. */
-  maxKeyBytes?: string | undefined;
+  maxKeyBytes?: bigint | undefined;
   /** The maximum size for an element in sorted list state. */
-  maxSortedListElementBytes?: string | undefined;
+  maxSortedListElementBytes?: bigint | undefined;
   /** The maximum size for an element in bag state. */
-  maxBagElementBytes?: string | undefined;
+  maxBagElementBytes?: bigint | undefined;
   /** The maximum size for a value state field. */
-  maxValueBytes?: string | undefined;
+  maxValueBytes?: bigint | undefined;
   /** The maximum size for an element in global data. */
-  maxGlobalDataBytes?: string | undefined;
+  maxGlobalDataBytes?: bigint | undefined;
   /** The maximum size for a source state update. */
-  maxSourceStateBytes?: string | undefined;
+  maxSourceStateBytes?: bigint | undefined;
 }
 /** A task that carries configuration information for streaming computations. */
 export interface StreamingConfigTask {
   /** Chunk size for get data streams from the harness to windmill. */
-  getDataStreamChunkSizeBytes?: string | undefined;
+  getDataStreamChunkSizeBytes?: bigint | undefined;
   /** Maximum size for work item commit supported windmill storage layer. */
-  maxWorkItemCommitBytes?: string | undefined;
+  maxWorkItemCommitBytes?: bigint | undefined;
   /** Set of computation configuration information. */
   streamingComputationConfigs?: StreamingComputationConfigList | undefined;
   /** If present, the worker must use this endpoint to communicate with Windmill Service dispatchers, otherwise the worker must continue to use whatever endpoint it had been using. */
@@ -2240,9 +2241,9 @@ export interface StreamingConfigTask {
   /** Operational limits for the streaming job. Can be used by the worker to validate outputs sent to the backend. */
   operationalLimits?: StreamingOperationalLimits | undefined;
   /** If present, the worker must use this port to communicate with Windmill Service dispatchers. Only applicable when windmill_service_endpoint is specified. */
-  windmillServicePort?: string | undefined;
+  windmillServicePort?: bigint | undefined;
   /** Chunk size for commit streams from the harness to windmill. */
-  commitStreamChunkSizeBytes?: string | undefined;
+  commitStreamChunkSizeBytes?: bigint | undefined;
   /** Map from user step names to state families. */
   userStepToStateFamilyNameMap?: StringMap | undefined;
   /** Binary encoded proto to control runtime behavior of the runner v2 user worker. */
@@ -2268,7 +2269,7 @@ export interface WorkItem {
   /** Identifies the workflow job this WorkItem belongs to. */
   jobId?: string | undefined;
   /** Identifies this WorkItem. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Time when the lease on this Work will expire. */
   leaseExpireTime?: string | undefined;
   /** Identifies the cloud project this WorkItem belongs to. */
@@ -2282,7 +2283,7 @@ export interface WorkItem {
   /** Additional information for source operation WorkItems. */
   sourceOperationTask?: SourceOperationRequest | undefined;
   /** The initial index to use when reporting the status of the WorkItem. */
-  initialReportIndex?: string | undefined;
+  initialReportIndex?: bigint | undefined;
   /** Additional information for StreamingSetupTask WorkItems. */
   streamingSetupTask?: StreamingSetupTask | undefined;
   /** Any required packages that need to be fetched in order to execute this WorkItem. */
@@ -2436,13 +2437,13 @@ export interface AutoscalingEvent {
   /** The time this event was emitted to indicate a new target or current num_workers value. */
   time?: string | undefined;
   /** The target number of workers the worker pool wants to resize to use. */
-  targetNumWorkers?: string | undefined;
+  targetNumWorkers?: bigint | undefined;
   /** A short and friendly name for the worker pool this event refers to. */
   workerPool?: string | undefined;
   /** A message describing why the system decided to adjust the current number of workers, why it failed, or why the system decided to not make any changes to the number of workers. */
   description?: StructuredMessage | undefined;
   /** The current number of workers the job has. */
-  currentNumWorkers?: string | undefined;
+  currentNumWorkers?: bigint | undefined;
 }
 export type AutoscalingEventList = Array<AutoscalingEvent>;
 export type JobMessageMessageImportanceEnum =
@@ -2663,9 +2664,9 @@ export interface Position {
   /** Position is a string key, ordered lexicographically. */
   key?: string | undefined;
   /** Position is a record index. */
-  recordIndex?: string | undefined;
+  recordIndex?: bigint | undefined;
   /** Position is a byte offset. */
-  byteOffset?: string | undefined;
+  byteOffset?: bigint | undefined;
   /** CloudPosition is a base64 encoded BatchShufflePosition (with FIXED sharding). */
   shufflePosition?: string | undefined;
 }
@@ -2822,10 +2823,11 @@ export interface IntegerList {
   /** Elements of the list. */
   elements?: SplitInt64List | undefined;
 }
+export type LongList = Array<bigint>;
 /** Histogram of value counts for a distribution. Buckets have an inclusive lower bound and exclusive upper bound and use "1,2,5 bucketing": The first bucket range is from [0,1) and all subsequent bucket boundaries are powers of ten multiplied by 1, 2, or 5. Thus, bucket boundaries are 0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, ... Negative values are not supported. */
 export interface Histogram {
   /** Counts of values in each bucket. For efficiency, prefix and trailing buckets with count = 0 are elided. Buckets can store the full range of values of an unsigned long, with ULLONG_MAX falling into the 59th bucket with range [1e19, 2e19). */
-  bucketCounts?: StringList_ | undefined;
+  bucketCounts?: LongList | undefined;
   /** Starting index of first stored bucket. The non-inclusive upper-bound of the ith bucket is given by: pow(10,(i-first_bucket_offset)/3) * (1,2,5)[(i-first_bucket_offset)%3] */
   firstBucketOffset?: number | undefined;
 }
@@ -2868,7 +2870,7 @@ export interface CounterUpdate {
   /** True if this counter is reported as the total cumulative aggregate value accumulated since the worker started working on this WorkItem. By default this is false, indicating that this counter is reported as a delta. */
   cumulative?: boolean | undefined;
   /** The service-generated short identifier for this counter. The short_id -> (name, metadata) mapping is constant for the lifetime of a job. */
-  shortId?: string | undefined;
+  shortId?: bigint | undefined;
   /** Counter name and aggregation type. */
   nameAndKind?: NameAndKind | undefined;
   /** Integer value for Sum, Max, Min. */
@@ -2920,7 +2922,7 @@ export interface WorkItemStatus {
   /** DEPRECATED in favor of reported_progress. */
   progress?: ApproximateProgress | undefined;
   /** The report index. When a WorkItem is leased, the lease will contain an initial report index. When a WorkItem's status is reported to the system, the report should be sent with that report index, and the response will contain the index the worker should use for the next report. Reports received with unexpected index values will be rejected by the service. In order to preserve idempotency, the worker should not alter the contents of a report, even if the worker must submit the same report multiple times before getting back a response. The worker should not submit a subsequent report until the response for the previous report had been received from the service. */
-  reportIndex?: string | undefined;
+  reportIndex?: bigint | undefined;
   /** Specifies errors which occurred during processing. If errors are provided, and completed = true, then the WorkItem is considered to have failed. */
   errors?: StatusList | undefined;
   /** See documentation of stop_position. */
@@ -2944,7 +2946,7 @@ export interface ReportWorkItemStatusRequest {
   /** Untranslated bag-of-bytes WorkProgressUpdateRequest from UnifiedWorker. */
   unifiedWorkerRequest?: DocumentMap | undefined;
   /** Optional. The project number of the project which owns the WorkItem's job. */
-  projectNumber?: string | undefined;
+  projectNumber?: bigint | undefined;
   /** The order is unimportant, except that the order of the WorkItemServiceState messages in the ReportWorkItemStatusResponse corresponds to the order of WorkItemStatus messages here. */
   workItemStatuses?: WorkItemStatusList | undefined;
   /** The ID of the worker reporting the WorkItem status. If this does not match the ID of the worker which the Dataflow service believes currently has the lease on the WorkItem, the report will be dropped (with an error response). */
@@ -2963,7 +2965,7 @@ export interface ReportStatusProjectsJobsWorkItemsRequest extends ReportWorkItem
 /** The metric short id is returned to the user alongside an offset into ReportWorkItemStatusRequest */
 export interface MetricShortId {
   /** The service-generated short identifier for the metric. */
-  shortId?: string | undefined;
+  shortId?: bigint | undefined;
   /** The index of the corresponding metric in the ReportWorkItemStatusRequest. Required. */
   metricIndex?: number | undefined;
 }
@@ -2997,7 +2999,7 @@ export interface WorkItemServiceState {
   /** Time at which the current lease will expire. */
   leaseExpireTime?: string | undefined;
   /** The index value to use for the next report sent by the worker. Note: If the report call fails for whatever reason, the worker should reuse this index for subsequent report attempts. */
-  nextReportIndex?: string | undefined;
+  nextReportIndex?: bigint | undefined;
   /** DEPRECATED in favor of split_request. */
   suggestedStopPoint?: ApproximateProgress | undefined;
   /** The progress point in the WorkItem where the Dataflow service suggests that the worker truncate the task. */
@@ -3161,19 +3163,19 @@ export interface UpdateProjectsLocationsJobsRequest extends Omit<Job, "location"
 /** Contains per-worker telemetry about the data sampling feature. */
 export interface DataSamplingReport {
   /** Optional. Delta of number of samples taken from user code exceptions from previous report. */
-  exceptionsSampledCount?: string | undefined;
+  exceptionsSampledCount?: bigint | undefined;
   /** Optional. Delta of errors counts from retrieving, or translating the samples from previous report. */
-  translationErrorsCount?: string | undefined;
+  translationErrorsCount?: bigint | undefined;
   /** Optional. Delta of errors counts from persisting the samples from previous report. */
-  persistenceErrorsCount?: string | undefined;
+  persistenceErrorsCount?: bigint | undefined;
   /** Optional. Delta of bytes sampled from previous report. */
-  elementsSampledBytes?: string | undefined;
+  elementsSampledBytes?: bigint | undefined;
   /** Optional. Delta of number of elements sampled from previous report. */
-  elementsSampledCount?: string | undefined;
+  elementsSampledCount?: bigint | undefined;
   /** Optional. Delta of bytes written to file from previous report. */
-  bytesWrittenDelta?: string | undefined;
+  bytesWrittenDelta?: bigint | undefined;
   /** Optional. Delta of number of PCollections sampled from previous report. */
-  pcollectionsSampledCount?: string | undefined;
+  pcollectionsSampledCount?: bigint | undefined;
 }
 export type WorkerLifecycleEventEventEnum =
   | "UNKNOWN_EVENT"
@@ -3220,7 +3222,7 @@ export interface DataflowGaugeValue {
   /** The timestamp when the gauge was recorded. */
   measuredTime?: string | undefined;
   /** The value of the gauge. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** Exponential buckets where the growth factor between buckets is `2**(2**-scale)`. e.g. for `scale=1` growth factor is `2**(2**(-1))=sqrt(2)`. `n` buckets will have the following boundaries. - 0th: [0, gf) - i in [1, n-1]: [gf^(i), gf^(i+1)) */
 export interface Base2Exponent {
@@ -3248,9 +3250,9 @@ export interface BucketOptions {
 /** Statistics for the underflow and overflow bucket. */
 export interface OutlierStats {
   /** Number of values that are larger than the upper bound of the largest bucket. */
-  overflowCount?: string | undefined;
+  overflowCount?: bigint | undefined;
   /** Number of values that are smaller than the lower bound of the smallest bucket. */
-  underflowCount?: string | undefined;
+  underflowCount?: bigint | undefined;
   /** Mean of values in the undeflow bucket. */
   underflowMean?: number | undefined;
   /** Mean of values in the overflow bucket. */
@@ -3259,9 +3261,9 @@ export interface OutlierStats {
 /** Summary statistics for a population of values. HistogramValue contains a sequence of buckets and gives a count of values that fall into each bucket. Bucket boundares are defined by a formula and bucket widths are either fixed or exponentially increasing. */
 export interface DataflowHistogramValue {
   /** Optional. The number of values in each bucket of the histogram, as described in `bucket_options`. `bucket_counts` should contain N values, where N is the number of buckets specified in `bucket_options`. If `bucket_counts` has fewer than N values, the remaining values are assumed to be 0. */
-  bucketCounts?: StringList_ | undefined;
+  bucketCounts?: LongList | undefined;
   /** Number of values recorded in this histogram. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Describes the bucket boundaries used in the histogram. */
   bucketOptions?: BucketOptions | undefined;
   /** Statistics on the values recorded in the histogram that fall out of the bucket boundaries. */
@@ -3276,7 +3278,7 @@ export interface MetricValue {
   /** Optional. Set of metric labels for this metric. */
   metricLabels?: StringMap | undefined;
   /** Integer value of this metric. */
-  valueInt64?: string | undefined;
+  valueInt64?: bigint | undefined;
   /** Histogram value of this metric. */
   valueHistogram?: DataflowHistogramValue | undefined;
 }
@@ -3308,7 +3310,7 @@ export interface StreamingScalingReport {
   /** Current outstanding bundle count. */
   outstandingBundleCount?: number | undefined;
   /** Maximum bytes. */
-  maximumBytes?: string | undefined;
+  maximumBytes?: bigint | undefined;
   maximumBytesCount?: number | undefined;
   /** Current acive thread count. */
   activeThreadCount?: number | undefined;
@@ -3316,7 +3318,7 @@ export interface StreamingScalingReport {
   /** Maximum bundle count. */
   maximumBundleCount?: number | undefined;
   /** Current outstanding bytes. */
-  outstandingBytes?: string | undefined;
+  outstandingBytes?: bigint | undefined;
   outstandingBytesCount?: number | undefined;
   /** Maximum thread count limit. */
   maximumThreadCount?: number | undefined;
@@ -3324,15 +3326,15 @@ export interface StreamingScalingReport {
 /** Information about the memory usage of a worker or a container within a worker. */
 export interface MemInfo {
   /** Number of Out of Memory (OOM) events recorded since the previous measurement. */
-  currentOoms?: string | undefined;
+  currentOoms?: bigint | undefined;
   /** Timestamp of the measurement. */
   timestamp?: string | undefined;
   /** Instantenous memory (RSS) size in bytes. */
-  currentRssBytes?: string | undefined;
+  currentRssBytes?: bigint | undefined;
   /** Instantenous memory limit in bytes. */
-  currentLimitBytes?: string | undefined;
+  currentLimitBytes?: bigint | undefined;
   /** Total memory (RSS) usage since start up in GB * ms. */
-  totalGbMs?: string | undefined;
+  totalGbMs?: bigint | undefined;
 }
 export type MemInfoList = Array<MemInfo>;
 /** Modeled after information exposed by /proc/stat. */
@@ -3342,7 +3344,7 @@ export interface CPUTime {
   /** Timestamp of the measurement. */
   timestamp?: string | undefined;
   /** Total active CPU time across all cores (ie., non-idle) in milliseconds since start-up. */
-  totalMs?: string | undefined;
+  totalMs?: bigint | undefined;
 }
 export type CPUTimeList = Array<CPUTime>;
 /** Utilization details about the GPU. */
@@ -3496,8 +3498,8 @@ export const createFoldersLocationsConfigStoreSettings: API.OperationMethod<
   CreateFoldersLocationsConfigStoreSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<CreateFoldersLocationsConfigStoreSettingsRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<ConfigStoreSetting>,
+  input: __S(2304, __c72, 0) as any as S.Schema<CreateFoldersLocationsConfigStoreSettingsRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<ConfigStoreSetting>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3520,11 +3522,11 @@ export const createOrganizationsLocationsConfigStoreSettings: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2784,
-    __c87,
+    2848,
+    __c89,
     0,
   ) as any as S.Schema<CreateOrganizationsLocationsConfigStoreSettingsRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<ConfigStoreSetting>,
+  output: __S(2337, __c73, 1) as any as S.Schema<ConfigStoreSetting>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3541,8 +3543,8 @@ export const createProjectsJobs: API.OperationMethod<
   CreateProjectsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<CreateProjectsJobsRequest>,
-  output: __S(1782, __c55, 22) as any as S.Schema<Job>,
+  input: __S(2912, __c91, 0) as any as S.Schema<CreateProjectsJobsRequest>,
+  output: __S(1814, __c56, 22) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3564,8 +3566,8 @@ export const createProjectsLocationsConfigStoreSettings: API.OperationMethod<
   CreateProjectsLocationsConfigStoreSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<CreateProjectsLocationsConfigStoreSettingsRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<ConfigStoreSetting>,
+  input: __S(2944, __c92, 0) as any as S.Schema<CreateProjectsLocationsConfigStoreSettingsRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<ConfigStoreSetting>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3587,8 +3589,8 @@ export const createProjectsLocationsJobs: API.OperationMethod<
   CreateProjectsLocationsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<CreateProjectsLocationsJobsRequest>,
-  output: __S(1782, __c55, 22) as any as S.Schema<Job>,
+  input: __S(2976, __c93, 0) as any as S.Schema<CreateProjectsLocationsJobsRequest>,
+  output: __S(1814, __c56, 22) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3611,7 +3613,7 @@ export const createProjectsLocationsTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectsLocationsTemplatesRequest>,
-  output: __S(1782, __c55, 22) as any as S.Schema<Job>,
+  output: __S(1814, __c56, 22) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3634,7 +3636,7 @@ export const createProjectsTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<CreateProjectsTemplatesRequest>,
-  output: __S(1782, __c55, 22) as any as S.Schema<Job>,
+  output: __S(1814, __c56, 22) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3818,7 +3820,7 @@ export const getExecutionDetailsProjectsLocationsJobs: API.PaginatedOperationMet
   JobExecutionDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetExecutionDetailsProjectsLocationsJobsRequest>,
-  output: __S(423, __c13, 7) as any as S.Schema<JobExecutionDetails>,
+  output: __S(424, __c13, 8) as any as S.Schema<JobExecutionDetails>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3861,7 +3863,7 @@ export const getFoldersLocationsConfigStoreSettings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetFoldersLocationsConfigStoreSettingsRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<ConfigStoreSetting>,
+  output: __S(2337, __c73, 1) as any as S.Schema<ConfigStoreSetting>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3915,7 +3917,7 @@ export const getOrganizationsLocationsConfigStoreSettings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<GetOrganizationsLocationsConfigStoreSettingsRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<ConfigStoreSetting>,
+  output: __S(2337, __c73, 1) as any as S.Schema<ConfigStoreSetting>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3933,7 +3935,7 @@ export const getProjectsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<GetProjectsJobsRequest>,
-  output: __S(1782, __c55, 22) as any as S.Schema<Job>,
+  output: __S(1814, __c56, 22) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3951,7 +3953,7 @@ export const getProjectsLocationsConfigStoreSettings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<GetProjectsLocationsConfigStoreSettingsRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<ConfigStoreSetting>,
+  output: __S(2337, __c73, 1) as any as S.Schema<ConfigStoreSetting>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3969,7 +3971,7 @@ export const getProjectsLocationsJobs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<GetProjectsLocationsJobsRequest>,
-  output: __S(1782, __c55, 22) as any as S.Schema<Job>,
+  output: __S(1814, __c56, 22) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4245,7 +4247,7 @@ export const listProjectsJobs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListJobsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ListProjectsJobsRequest>,
+  input: __S(1824, __c57, 0) as any as S.Schema<ListProjectsJobsRequest>,
   output: __S(1603, __c50, 3) as any as S.Schema<ListJobsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -4265,8 +4267,8 @@ export const listProjectsJobsMessages: API.PaginatedOperationMethod<
   GcpOpContext,
   ListJobMessagesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ListProjectsJobsMessagesRequest>,
-  output: __S(1863, __c58, 7) as any as S.Schema<ListJobMessagesResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<ListProjectsJobsMessagesRequest>,
+  output: __S(1895, __c59, 7) as any as S.Schema<ListJobMessagesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4285,7 +4287,7 @@ export const listProjectsLocationsConfigStoreSettings: API.PaginatedOperationMet
   GcpOpContext,
   ListConfigStoreSettingsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ListProjectsLocationsConfigStoreSettingsRequest>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ListProjectsLocationsConfigStoreSettingsRequest>,
   output: __S(1472, __c46, 0) as any as S.Schema<ListConfigStoreSettingsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -4305,7 +4307,7 @@ export const listProjectsLocationsJobs: API.PaginatedOperationMethod<
   GcpOpContext,
   ListJobsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<ListProjectsLocationsJobsRequest>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ListProjectsLocationsJobsRequest>,
   output: __S(1603, __c50, 3) as any as S.Schema<ListJobsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -4325,8 +4327,8 @@ export const listProjectsLocationsJobsMessages: API.PaginatedOperationMethod<
   GcpOpContext,
   ListJobMessagesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ListProjectsLocationsJobsMessagesRequest>,
-  output: __S(1863, __c58, 7) as any as S.Schema<ListJobMessagesResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ListProjectsLocationsJobsMessagesRequest>,
+  output: __S(1895, __c59, 7) as any as S.Schema<ListJobMessagesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4344,8 +4346,8 @@ export const listProjectsLocationsJobsSnapshots: API.OperationMethod<
   ListProjectsLocationsJobsSnapshotsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<ListProjectsLocationsJobsSnapshotsRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<ListSnapshotsResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ListProjectsLocationsJobsSnapshotsRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<ListSnapshotsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4362,8 +4364,8 @@ export const listProjectsLocationsSnapshots: API.OperationMethod<
   ListProjectsLocationsSnapshotsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<ListProjectsLocationsSnapshotsRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<ListSnapshotsResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<ListProjectsLocationsSnapshotsRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<ListSnapshotsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4380,8 +4382,8 @@ export const listProjectsSnapshots: API.OperationMethod<
   ListProjectsSnapshotsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<ListProjectsSnapshotsRequest>,
-  output: __S(2017, __c63, 1) as any as S.Schema<ListSnapshotsResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ListProjectsSnapshotsRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<ListSnapshotsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4403,8 +4405,8 @@ export const reportStatusProjectsJobsWorkItems: API.OperationMethod<
   ReportStatusProjectsJobsWorkItemsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<ReportStatusProjectsJobsWorkItemsRequest>,
-  output: __S(2188, __c68, 12) as any as S.Schema<ReportWorkItemStatusResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<ReportStatusProjectsJobsWorkItemsRequest>,
+  output: __S(2220, __c69, 12) as any as S.Schema<ReportWorkItemStatusResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4426,8 +4428,8 @@ export const reportStatusProjectsLocationsJobsWorkItems: API.OperationMethod<
   ReportStatusProjectsLocationsJobsWorkItemsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ReportStatusProjectsLocationsJobsWorkItemsRequest>,
-  output: __S(2188, __c68, 12) as any as S.Schema<ReportWorkItemStatusResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ReportStatusProjectsLocationsJobsWorkItemsRequest>,
+  output: __S(2220, __c69, 12) as any as S.Schema<ReportWorkItemStatusResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4449,8 +4451,8 @@ export const resolveFoldersLocationsConfigStoreSettings: API.OperationMethod<
   ResolveFoldersLocationsConfigStoreSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<ResolveFoldersLocationsConfigStoreSettingsRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<ResolveConfigStoreSettingResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ResolveFoldersLocationsConfigStoreSettingsRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<ResolveConfigStoreSettingResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4473,11 +4475,11 @@ export const resolveOrganizationsLocationsConfigStoreSettings: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2368,
-    __c74,
+    2432,
+    __c76,
     0,
   ) as any as S.Schema<ResolveOrganizationsLocationsConfigStoreSettingsRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<ResolveConfigStoreSettingResponse>,
+  output: __S(2400, __c75, 0) as any as S.Schema<ResolveConfigStoreSettingResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4499,8 +4501,8 @@ export const resolveProjectsLocationsConfigStoreSettings: API.OperationMethod<
   ResolveProjectsLocationsConfigStoreSettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ResolveProjectsLocationsConfigStoreSettingsRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<ResolveConfigStoreSettingResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ResolveProjectsLocationsConfigStoreSettingsRequest>,
+  output: __S(2400, __c75, 0) as any as S.Schema<ResolveConfigStoreSettingResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4522,7 +4524,7 @@ export const sendCaptureProjectsJobsDebug: API.OperationMethod<
   SendCaptureProjectsJobsDebugError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<SendCaptureProjectsJobsDebugRequest>,
+  input: __S(2496, __c78, 0) as any as S.Schema<SendCaptureProjectsJobsDebugRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<SendDebugCaptureResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4545,7 +4547,7 @@ export const sendCaptureProjectsLocationsJobsDebug: API.OperationMethod<
   SendCaptureProjectsLocationsJobsDebugError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<SendCaptureProjectsLocationsJobsDebugRequest>,
+  input: __S(2560, __c80, 0) as any as S.Schema<SendCaptureProjectsLocationsJobsDebugRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<SendDebugCaptureResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4563,7 +4565,7 @@ export const snapshotProjectsJobs: API.OperationMethod<
   SnapshotProjectsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<SnapshotProjectsJobsRequest>,
+  input: __S(2592, __c81, 0) as any as S.Schema<SnapshotProjectsJobsRequest>,
   output: __S(834, __c26, 2) as any as S.Schema<Snapshot>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4586,7 +4588,7 @@ export const snapshotProjectsLocationsJobs: API.OperationMethod<
   SnapshotProjectsLocationsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<SnapshotProjectsLocationsJobsRequest>,
+  input: __S(2656, __c83, 0) as any as S.Schema<SnapshotProjectsLocationsJobsRequest>,
   output: __S(834, __c26, 2) as any as S.Schema<Snapshot>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -4604,8 +4606,8 @@ export const updateProjectsJobs: API.OperationMethod<
   UpdateProjectsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<UpdateProjectsJobsRequest>,
-  output: __S(1782, __c55, 22) as any as S.Schema<Job>,
+  input: __S(2688, __c84, 0) as any as S.Schema<UpdateProjectsJobsRequest>,
+  output: __S(1814, __c56, 22) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4627,8 +4629,8 @@ export const updateProjectsLocationsJobs: API.OperationMethod<
   UpdateProjectsLocationsJobsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<UpdateProjectsLocationsJobsRequest>,
-  output: __S(1782, __c55, 22) as any as S.Schema<Job>,
+  input: __S(2720, __c85, 0) as any as S.Schema<UpdateProjectsLocationsJobsRequest>,
+  output: __S(1814, __c56, 22) as any as S.Schema<Job>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4645,8 +4647,8 @@ export const workerMessagesProjects: API.OperationMethod<
   WorkerMessagesProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<WorkerMessagesProjectsRequest>,
-  output: __S(2755, __c86, 3) as any as S.Schema<SendWorkerMessagesResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<WorkerMessagesProjectsRequest>,
+  output: __S(2819, __c88, 3) as any as S.Schema<SendWorkerMessagesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4668,8 +4670,8 @@ export const workerMessagesProjectsLocations: API.OperationMethod<
   WorkerMessagesProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<WorkerMessagesProjectsLocationsRequest>,
-  output: __S(2755, __c86, 3) as any as S.Schema<SendWorkerMessagesResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<WorkerMessagesProjectsLocationsRequest>,
+  output: __S(2819, __c88, 3) as any as S.Schema<SendWorkerMessagesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4720,11 +4722,11 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           workerRegion: S.optional(S.String),
-          additionalPipelineOptions: S.optional(__S(1665, __c52, 1)),
+          additionalPipelineOptions: S.optional(__S(1664, __c52, 0)),
           maxWorkers: S.optional(S.Number),
           kmsKeyName: S.optional(S.String),
           additionalUserLabels: S.optional(__S(1632, __c51, 0)),
-          additionalExperiments: S.optional(__S(1665, __c52, 1)),
+          additionalExperiments: S.optional(__S(1664, __c52, 0)),
           diskSizeGb: S.optional(S.Number),
           workerZone: S.optional(S.String),
           enableStreamingEngine: S.optional(S.Boolean),
@@ -4957,14 +4959,16 @@ function __c13(j: number): any {
     case 3:
       return S.Array(__S(418, __c13, 2));
     case 4:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           recentStragglers: S.optional(__S(419, __c13, 3)),
-          stragglerCauseCount: S.optional(__S(1632, __c51, 0)),
-          totalStragglerCount: S.optional(S.String),
+          stragglerCauseCount: S.optional(__S(420, __c13, 4)),
+          totalStragglerCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StragglerSummary" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           metrics: S.optional(__S(482, __c15, 2)),
@@ -4972,16 +4976,16 @@ function __c13(j: number): any {
           state: S.optional(S.String),
           stageId: S.optional(S.String),
           progress: S.optional(__S(450, __c14, 2)),
-          stragglerSummary: S.optional(__S(420, __c13, 4)),
+          stragglerSummary: S.optional(__S(421, __c13, 5)),
           endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "StageSummary" });
-    case 6:
-      return S.Array(__S(421, __c13, 5));
     case 7:
+      return S.Array(__S(422, __c13, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          stages: S.optional(__S(422, __c13, 6)),
+          stages: S.optional(__S(423, __c13, 7)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobExecutionDetails" });
@@ -5301,7 +5305,7 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          diskSizeBytes: S.optional(S.String),
+          diskSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           projectId: S.optional(S.String),
           creationTime: S.optional(S.String),
           state: S.optional(S.String),
@@ -5378,7 +5382,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.String),
-          parentTriggerValues: S.optional(__S(1665, __c52, 1)),
+          parentTriggerValues: S.optional(__S(1664, __c52, 0)),
           isOptional: S.optional(S.Boolean),
           enumOptions: S.optional(__S(930, __c29, 2)),
           helpText: S.optional(S.String),
@@ -5389,7 +5393,7 @@ function __c29(j: number): any {
           parentName: S.optional(S.String),
           customMetadata: S.optional(__S(1632, __c51, 0)),
           paramType: S.optional(S.String),
-          regexes: S.optional(__S(1665, __c52, 1)),
+          regexes: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "ParameterMetadata" });
     case 4:
@@ -5412,7 +5416,7 @@ function __c29(j: number): any {
 function __c30(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1664, __c52, 0));
+      return S.Array(__S(1696, __c53, 0));
   }
 }
 function __c31(j: number): any {
@@ -5534,14 +5538,14 @@ function __c35(j: number): any {
           serviceAccountEmail: S.optional(S.String),
           dumpHeapOnOom: S.optional(S.Boolean),
           network: S.optional(S.String),
-          additionalExperiments: S.optional(__S(1665, __c52, 1)),
+          additionalExperiments: S.optional(__S(1664, __c52, 0)),
           streamingMode: S.optional(S.String),
           additionalUserLabels: S.optional(__S(1632, __c51, 0)),
           tempLocation: S.optional(S.String),
           saveHeapDumpsToGcsPath: S.optional(S.String),
           sdkContainerImage: S.optional(S.String),
           kmsKeyName: S.optional(S.String),
-          additionalPipelineOptions: S.optional(__S(1665, __c52, 1)),
+          additionalPipelineOptions: S.optional(__S(1664, __c52, 0)),
           enableLauncherVmSerialPortLogging: S.optional(S.Boolean),
           enableStreamingEngine: S.optional(S.Boolean),
           workerZone: S.optional(S.String),
@@ -5611,7 +5615,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          job: S.optional(__S(1782, __c55, 22)),
+          job: S.optional(__S(1814, __c56, 22)),
         }),
       ).annotate({ identifier: "LaunchFlexTemplateResponse" });
   }
@@ -5707,20 +5711,20 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: S.optional(S.String),
-          workerCapabilities: S.optional(__S(1665, __c52, 1)),
+          workerCapabilities: S.optional(__S(1664, __c52, 0)),
           workerId: S.optional(S.String),
           requestedLeaseDuration: S.optional(S.String),
-          workItemTypes: S.optional(__S(1665, __c52, 1)),
-          unifiedWorkerRequest: S.optional(__S(1664, __c52, 0)),
+          workItemTypes: S.optional(__S(1664, __c52, 0)),
+          unifiedWorkerRequest: S.optional(__S(1696, __c53, 0)),
           currentWorkerTime: S.optional(S.String),
-          projectNumber: S.optional(S.String),
+          projectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LeaseWorkItemRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(__S(1664, __c52, 0)),
-          codec: S.optional(__S(1664, __c52, 0)),
+          spec: S.optional(__S(1696, __c53, 0)),
+          codec: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "Sink" });
     case 2:
@@ -5738,7 +5742,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tag: S.optional(S.String),
-          kind: S.optional(__S(1664, __c52, 0)),
+          kind: S.optional(__S(1696, __c53, 0)),
           sources: S.optional(__S(1316, __c41, 4)),
         }),
       ).annotate({ identifier: "SideInputInfo" });
@@ -5749,7 +5753,7 @@ function __c41(j: number): any {
         S.Struct({
           outputInfos: S.optional(__S(1315, __c41, 3)),
           stageName: S.optional(S.String),
-          userFn: S.optional(__S(1664, __c52, 0)),
+          userFn: S.optional(__S(1696, __c53, 0)),
           systemName: S.optional(S.String),
           name: S.optional(S.String),
           inputs: S.optional(__S(1318, __c41, 6)),
@@ -5806,8 +5810,8 @@ function __c41(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          desiredShardSizeBytes: S.optional(S.String),
-          desiredBundleSizeBytes: S.optional(S.String),
+          desiredShardSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          desiredBundleSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SourceSplitOptions" });
     case 18:
@@ -5912,7 +5916,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataDisks: S.optional(__S(1665, __c52, 1)),
+          dataDisks: S.optional(__S(1664, __c52, 0)),
           vmInstance: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataDiskAssignment" });
@@ -5964,7 +5968,7 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           onlyCountKeyBytes: S.optional(S.Boolean),
-          codec: S.optional(__S(1664, __c52, 0)),
+          codec: S.optional(__S(1696, __c53, 0)),
           name: S.optional(S.String),
           systemName: S.optional(S.String),
           originalName: S.optional(S.String),
@@ -5987,7 +5991,7 @@ function __c42(j: number): any {
           multiOutputInfos: S.optional(__S(1355, __c42, 11)),
           input: S.optional(__S(1349, __c42, 5)),
           sideInputs: S.optional(__S(1318, __c41, 6)),
-          userFn: S.optional(__S(1664, __c52, 0)),
+          userFn: S.optional(__S(1696, __c53, 0)),
           numOutputs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ParDoInstruction" });
@@ -5996,10 +6000,10 @@ function __c42(j: number): any {
         S.Struct({
           sideInputs: S.optional(__S(1318, __c41, 6)),
           originalCombineValuesInputStoreName: S.optional(S.String),
-          valueCombiningFn: S.optional(__S(1664, __c52, 0)),
+          valueCombiningFn: S.optional(__S(1696, __c53, 0)),
           input: S.optional(__S(1349, __c42, 5)),
           originalCombineValuesStepName: S.optional(S.String),
-          inputElementCodec: S.optional(__S(1664, __c52, 0)),
+          inputElementCodec: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "PartialGroupByKeyInstruction" });
     case 14:
@@ -6040,27 +6044,27 @@ function __c42(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          maxTagBytes: S.optional(S.String),
-          maxProductionOutputBytes: S.optional(S.String),
-          maxKeyBytes: S.optional(S.String),
-          maxSortedListElementBytes: S.optional(S.String),
-          maxBagElementBytes: S.optional(S.String),
-          maxValueBytes: S.optional(S.String),
-          maxGlobalDataBytes: S.optional(S.String),
-          maxSourceStateBytes: S.optional(S.String),
+          maxTagBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxProductionOutputBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxKeyBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSortedListElementBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxBagElementBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxValueBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxGlobalDataBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSourceStateBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StreamingOperationalLimits" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          getDataStreamChunkSizeBytes: S.optional(S.String),
-          maxWorkItemCommitBytes: S.optional(S.String),
+          getDataStreamChunkSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxWorkItemCommitBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           streamingComputationConfigs: S.optional(__S(1362, __c42, 18)),
           windmillServiceEndpoint: S.optional(S.String),
           userWorkerRunnerV1Settings: S.optional(S.String),
           operationalLimits: S.optional(__S(1363, __c42, 19)),
-          windmillServicePort: S.optional(S.String),
-          commitStreamChunkSizeBytes: S.optional(S.String),
+          windmillServicePort: S.optional(S.BigInt.pipe(T.BigIntString())),
+          commitStreamChunkSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           userStepToStateFamilyNameMap: S.optional(__S(1632, __c51, 0)),
           userWorkerRunnerV2Settings: S.optional(S.String),
           streamingEngineStateTagEncodingVersion: S.optional(S.Number),
@@ -6080,16 +6084,16 @@ function __c42(j: number): any {
         S.Struct({
           seqMapTask: S.optional(__S(1319, __c41, 7)),
           jobId: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           leaseExpireTime: S.optional(S.String),
           projectId: S.optional(S.String),
           shellTask: S.optional(__S(1320, __c41, 8)),
           reportStatusInterval: S.optional(S.String),
           streamingComputationTask: S.optional(__S(1327, __c41, 15)),
           sourceOperationTask: S.optional(__S(1331, __c41, 19)),
-          initialReportIndex: S.optional(S.String),
+          initialReportIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           streamingSetupTask: S.optional(__S(1348, __c42, 4)),
-          packages: S.optional(__S(1697, __c53, 1)),
+          packages: S.optional(__S(1729, __c54, 1)),
           streamingConfigTask: S.optional(__S(1364, __c42, 20)),
           mapTask: S.optional(__S(1365, __c42, 21)),
           configuration: S.optional(S.String),
@@ -6101,7 +6105,7 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           workItems: S.optional(__S(1367, __c42, 23)),
-          unifiedWorkerResponse: S.optional(__S(1664, __c52, 0)),
+          unifiedWorkerResponse: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "LeaseWorkItemResponse" });
   }
@@ -6112,17 +6116,17 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           infinite: S.optional(S.Boolean),
-          estimatedSizeBytes: S.optional(S.String),
+          estimatedSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           producesSortedKeys: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SourceMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(__S(1664, __c52, 0)),
+          spec: S.optional(__S(1696, __c53, 0)),
           baseSpecs: S.optional(__S(960, __c30, 0)),
           metadata: S.optional(__S(1376, __c43, 0)),
-          codec: S.optional(__S(1664, __c52, 0)),
+          codec: S.optional(__S(1696, __c53, 0)),
           doesNotNeedSplitting: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Source" });
@@ -6183,7 +6187,7 @@ function __c46(j: number): any {
 function __c47(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2273, __c71, 1));
+      return S.Array(__S(2337, __c73, 1));
   }
 }
 function __c48(j: number): any {
@@ -6237,7 +6241,7 @@ function __c49(j: number): any {
 function __c50(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1782, __c55, 22));
+      return S.Array(__S(1814, __c56, 22));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -6265,12 +6269,16 @@ function __c51(j: number): any {
 function __c52(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
       return S.Array(S.String);
   }
 }
 function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6281,10 +6289,10 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "Package" });
     case 1:
-      return S.Array(__S(1696, __c53, 0));
+      return S.Array(__S(1728, __c54, 0));
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6292,11 +6300,11 @@ function __c54(j: number): any {
           useSingleCorePerContainer: S.optional(S.Boolean),
           environmentId: S.optional(S.String),
           containerImage: S.optional(S.String),
-          capabilities: S.optional(__S(1665, __c52, 1)),
+          capabilities: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "SdkHarnessContainerImage" });
     case 1:
-      return S.Array(__S(1728, __c54, 0));
+      return S.Array(__S(1760, __c55, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6306,7 +6314,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "Disk" });
     case 3:
-      return S.Array(__S(1730, __c54, 2));
+      return S.Array(__S(1762, __c55, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -6337,14 +6345,14 @@ function __c54(j: number): any {
           taskUser: S.optional(S.String),
           harnessCommand: S.optional(S.String),
           logToSerialconsole: S.optional(S.Boolean),
-          oauthScopes: S.optional(__S(1665, __c52, 1)),
+          oauthScopes: S.optional(__S(1664, __c52, 0)),
           continueOnException: S.optional(S.Boolean),
           workflowFileName: S.optional(S.String),
           logUploadLocation: S.optional(S.String),
           languageHint: S.optional(S.String),
           vmId: S.optional(S.String),
           logDir: S.optional(S.String),
-          parallelWorkerSettings: S.optional(__S(1733, __c54, 5)),
+          parallelWorkerSettings: S.optional(__S(1765, __c55, 5)),
           baseUrl: S.optional(S.String),
           streamingWorkerMainClass: S.optional(S.String),
         }),
@@ -6353,11 +6361,11 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          sdkHarnessContainerImages: S.optional(__S(1729, __c54, 1)),
+          sdkHarnessContainerImages: S.optional(__S(1761, __c55, 1)),
           defaultPackageSet: S.optional(S.String),
-          poolArgs: S.optional(__S(1664, __c52, 0)),
-          dataDisks: S.optional(__S(1731, __c54, 3)),
-          autoscalingSettings: S.optional(__S(1732, __c54, 4)),
+          poolArgs: S.optional(__S(1696, __c53, 0)),
+          dataDisks: S.optional(__S(1763, __c55, 3)),
+          autoscalingSettings: S.optional(__S(1764, __c55, 4)),
           workerHarnessContainerImage: S.optional(S.String),
           diskSizeGb: S.optional(S.Number),
           diskSourceImage: S.optional(S.String),
@@ -6366,64 +6374,64 @@ function __c54(j: number): any {
           ipConfiguration: S.optional(S.String),
           onHostMaintenance: S.optional(S.String),
           machineType: S.optional(S.String),
-          diskProvisionedThroughputMibps: S.optional(S.String),
-          taskrunnerSettings: S.optional(__S(1734, __c54, 6)),
+          diskProvisionedThroughputMibps: S.optional(S.BigInt.pipe(T.BigIntString())),
+          taskrunnerSettings: S.optional(__S(1766, __c55, 6)),
           metadata: S.optional(__S(1632, __c51, 0)),
           numWorkers: S.optional(S.Number),
           subnetwork: S.optional(S.String),
-          diskProvisionedIops: S.optional(S.String),
+          diskProvisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
           zone: S.optional(S.String),
-          packages: S.optional(__S(1697, __c53, 1)),
+          packages: S.optional(__S(1729, __c54, 1)),
           teardownPolicy: S.optional(S.String),
           network: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkerPool" });
     case 8:
-      return S.Array(__S(1735, __c54, 7));
+      return S.Array(__S(1767, __c55, 7));
     case 9:
       return S.Array(S.String);
     case 10:
       return S.suspend(() =>
         S.Struct({
-          behaviors: S.optional(__S(1737, __c54, 9)),
+          behaviors: S.optional(__S(1769, __c55, 9)),
         }),
       ).annotate({ identifier: "DataSamplingConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           enableHotKeyLogging: S.optional(S.Boolean),
-          dataSampling: S.optional(__S(1738, __c54, 10)),
+          dataSampling: S.optional(__S(1770, __c55, 10)),
         }),
       ).annotate({ identifier: "DebugOptions" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          userAgent: S.optional(__S(1664, __c52, 0)),
+          userAgent: S.optional(__S(1696, __c53, 0)),
           workerRegion: S.optional(S.String),
           shuffleMode: S.optional(S.String),
           useStreamingEngineResourceBasedBilling: S.optional(S.Boolean),
-          workerPools: S.optional(__S(1736, __c54, 8)),
+          workerPools: S.optional(__S(1768, __c55, 8)),
           clusterManagerApiService: S.optional(S.String),
           workerZone: S.optional(S.String),
           serviceKmsKeyName: S.optional(S.String),
-          version: S.optional(__S(1664, __c52, 0)),
-          experiments: S.optional(__S(1665, __c52, 1)),
-          sdkPipelineOptions: S.optional(__S(1664, __c52, 0)),
+          version: S.optional(__S(1696, __c53, 0)),
+          experiments: S.optional(__S(1664, __c52, 0)),
+          sdkPipelineOptions: S.optional(__S(1696, __c53, 0)),
           flexResourceSchedulingGoal: S.optional(S.String),
-          serviceOptions: S.optional(__S(1665, __c52, 1)),
+          serviceOptions: S.optional(__S(1664, __c52, 0)),
           serviceAccountEmail: S.optional(S.String),
           usePublicIps: S.optional(S.Boolean),
-          debugOptions: S.optional(__S(1739, __c54, 11)),
+          debugOptions: S.optional(__S(1771, __c55, 11)),
           dataset: S.optional(S.String),
           tempStoragePrefix: S.optional(S.String),
-          internalExperiments: S.optional(__S(1664, __c52, 0)),
+          internalExperiments: S.optional(__S(1696, __c53, 0)),
           streamingMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Environment" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          zones: S.optional(__S(1665, __c52, 1)),
+          zones: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "ServiceResources" });
     case 14:
@@ -6436,7 +6444,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "BigQueryIODetails" });
     case 15:
-      return S.Array(__S(1742, __c54, 14));
+      return S.Array(__S(1774, __c55, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -6446,7 +6454,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "SpannerIODetails" });
     case 17:
-      return S.Array(__S(1744, __c54, 16));
+      return S.Array(__S(1776, __c55, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -6454,7 +6462,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "FileIODetails" });
     case 19:
-      return S.Array(__S(1746, __c54, 18));
+      return S.Array(__S(1778, __c55, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -6464,14 +6472,14 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "SdkBug" });
     case 21:
-      return S.Array(__S(1748, __c54, 20));
+      return S.Array(__S(1780, __c55, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
           sdkSupportStatus: S.optional(S.String),
           version: S.optional(S.String),
           versionDisplayName: S.optional(S.String),
-          bugs: S.optional(__S(1749, __c54, 21)),
+          bugs: S.optional(__S(1781, __c55, 21)),
         }),
       ).annotate({ identifier: "SdkVersion" });
     case 23:
@@ -6482,7 +6490,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "DatastoreIODetails" });
     case 24:
-      return S.Array(__S(1751, __c54, 23));
+      return S.Array(__S(1783, __c55, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -6492,7 +6500,7 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "BigTableIODetails" });
     case 26:
-      return S.Array(__S(1753, __c54, 25));
+      return S.Array(__S(1785, __c55, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
@@ -6501,18 +6509,18 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "PubSubIODetails" });
     case 28:
-      return S.Array(__S(1755, __c54, 27));
+      return S.Array(__S(1787, __c55, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          bigqueryDetails: S.optional(__S(1743, __c54, 15)),
-          spannerDetails: S.optional(__S(1745, __c54, 17)),
-          fileDetails: S.optional(__S(1747, __c54, 19)),
-          sdkVersion: S.optional(__S(1750, __c54, 22)),
+          bigqueryDetails: S.optional(__S(1775, __c55, 15)),
+          spannerDetails: S.optional(__S(1777, __c55, 17)),
+          fileDetails: S.optional(__S(1779, __c55, 19)),
+          sdkVersion: S.optional(__S(1782, __c55, 22)),
           userDisplayProperties: S.optional(__S(1632, __c51, 0)),
-          datastoreDetails: S.optional(__S(1752, __c54, 24)),
-          bigTableDetails: S.optional(__S(1754, __c54, 26)),
-          pubsubDetails: S.optional(__S(1756, __c54, 28)),
+          datastoreDetails: S.optional(__S(1784, __c55, 24)),
+          bigTableDetails: S.optional(__S(1786, __c55, 26)),
+          pubsubDetails: S.optional(__S(1788, __c55, 28)),
         }),
       ).annotate({ identifier: "JobMetadata" });
     case 30:
@@ -6527,10 +6535,10 @@ function __c54(j: number): any {
     case 31:
       return S.suspend(() =>
         S.Struct({
-          priority: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
-          parameters: S.optional(__S(1758, __c54, 30)),
+          parameters: S.optional(__S(1790, __c55, 30)),
           timeZone: S.optional(S.String),
           crontab: S.optional(S.String),
           duration: S.optional(S.String),
@@ -6538,10 +6546,10 @@ function __c54(j: number): any {
       ).annotate({ identifier: "AutoscalingSchedule" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1759, __c54, 31));
+      return S.Array(__S(1791, __c55, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -6550,34 +6558,34 @@ function __c55(j: number): any {
           autoscalingTier: S.optional(S.String),
           maxNumWorkers: S.optional(S.Number),
           workerUtilizationHint: S.optional(S.Number),
-          schedules: S.optional(__S(1760, __c55, 0)),
+          schedules: S.optional(__S(1792, __c56, 0)),
           minNumWorkers: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RuntimeUpdatableParams" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          stepName: S.optional(__S(1665, __c52, 1)),
+          stepName: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "JobExecutionStageInfo" });
     case 3:
-      return S.Record(S.String, __S(1762, __c55, 2));
+      return S.Record(S.String, __S(1794, __c56, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          stages: S.optional(__S(1763, __c55, 3)),
+          stages: S.optional(__S(1795, __c56, 3)),
         }),
       ).annotate({ identifier: "JobExecutionInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(1664, __c52, 0)),
+          properties: S.optional(__S(1696, __c53, 0)),
           kind: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Step" });
     case 6:
-      return S.Array(__S(1765, __c55, 5));
+      return S.Array(__S(1797, __c56, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -6587,7 +6595,7 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "ExecutionStageState" });
     case 8:
-      return S.Array(__S(1767, __c55, 7));
+      return S.Array(__S(1799, __c56, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -6599,14 +6607,14 @@ function __c55(j: number): any {
           timestampValue: S.optional(S.String),
           url: S.optional(S.String),
           floatValue: S.optional(S.Number),
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
           key: S.optional(S.String),
           durationValue: S.optional(S.String),
           label: S.optional(S.String),
         }),
       ).annotate({ identifier: "DisplayData" });
     case 10:
-      return S.Array(__S(1769, __c55, 9));
+      return S.Array(__S(1801, __c56, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -6616,7 +6624,7 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "ComponentTransform" });
     case 12:
-      return S.Array(__S(1771, __c55, 11));
+      return S.Array(__S(1803, __c56, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -6626,74 +6634,74 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "ComponentSource" });
     case 14:
-      return S.Array(__S(1773, __c55, 13));
+      return S.Array(__S(1805, __c56, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           userName: S.optional(S.String),
           originalTransformOrCollection: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "StageSource" });
     case 16:
-      return S.Array(__S(1775, __c55, 15));
+      return S.Array(__S(1807, __c56, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          componentTransform: S.optional(__S(1772, __c55, 12)),
+          componentTransform: S.optional(__S(1804, __c56, 12)),
           kind: S.optional(S.String),
-          componentSource: S.optional(__S(1774, __c55, 14)),
-          outputSource: S.optional(__S(1776, __c55, 16)),
+          componentSource: S.optional(__S(1806, __c56, 14)),
+          outputSource: S.optional(__S(1808, __c56, 16)),
           name: S.optional(S.String),
           id: S.optional(S.String),
-          inputSource: S.optional(__S(1776, __c55, 16)),
-          prerequisiteStage: S.optional(__S(1665, __c52, 1)),
+          inputSource: S.optional(__S(1808, __c56, 16)),
+          prerequisiteStage: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "ExecutionStageSummary" });
     case 18:
-      return S.Array(__S(1777, __c55, 17));
+      return S.Array(__S(1809, __c56, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          outputCollectionName: S.optional(__S(1665, __c52, 1)),
+          outputCollectionName: S.optional(__S(1664, __c52, 0)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
           name: S.optional(S.String),
-          displayData: S.optional(__S(1770, __c55, 10)),
-          inputCollectionName: S.optional(__S(1665, __c52, 1)),
+          displayData: S.optional(__S(1802, __c56, 10)),
+          inputCollectionName: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "TransformSummary" });
     case 20:
-      return S.Array(__S(1779, __c55, 19));
+      return S.Array(__S(1811, __c56, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
           stepNamesHash: S.optional(S.String),
-          displayData: S.optional(__S(1770, __c55, 10)),
-          executionPipelineStage: S.optional(__S(1778, __c55, 18)),
-          originalPipelineTransform: S.optional(__S(1780, __c55, 20)),
+          displayData: S.optional(__S(1802, __c56, 10)),
+          executionPipelineStage: S.optional(__S(1810, __c56, 18)),
+          originalPipelineTransform: S.optional(__S(1812, __c56, 20)),
         }),
       ).annotate({ identifier: "PipelineDescription" });
     case 22:
       return S.suspend(() =>
         S.Struct({
           stepsLocation: S.optional(S.String),
-          environment: S.optional(__S(1740, __c54, 12)),
+          environment: S.optional(__S(1772, __c55, 12)),
           createTime: S.optional(S.String),
           currentState: S.optional(S.String),
-          serviceResources: S.optional(__S(1741, __c54, 13)),
+          serviceResources: S.optional(__S(1773, __c55, 13)),
           createdFromSnapshotId: S.optional(S.String),
-          jobMetadata: S.optional(__S(1757, __c54, 29)),
+          jobMetadata: S.optional(__S(1789, __c55, 29)),
           id: S.optional(S.String),
-          runtimeUpdatableParams: S.optional(__S(1761, __c55, 1)),
+          runtimeUpdatableParams: S.optional(__S(1793, __c56, 1)),
           autoVmSelectionEnabled: S.optional(S.Boolean),
           startTime: S.optional(S.String),
           replacedByJobId: S.optional(S.String),
-          executionInfo: S.optional(__S(1764, __c55, 4)),
+          executionInfo: S.optional(__S(1796, __c56, 4)),
           replaceJobId: S.optional(S.String),
           location: S.optional(S.String),
-          steps: S.optional(__S(1766, __c55, 6)),
+          steps: S.optional(__S(1798, __c56, 6)),
           clientRequestId: S.optional(S.String),
           satisfiesPzi: S.optional(S.Boolean),
           satisfiesPzs: S.optional(S.Boolean),
@@ -6701,18 +6709,18 @@ function __c55(j: number): any {
           type: S.optional(S.String),
           pausable: S.optional(S.Boolean),
           labels: S.optional(__S(1632, __c51, 0)),
-          stageStates: S.optional(__S(1768, __c55, 8)),
+          stageStates: S.optional(__S(1800, __c56, 8)),
           name: S.optional(S.String),
           currentStateTime: S.optional(S.String),
-          pipelineDescription: S.optional(__S(1781, __c55, 21)),
-          tempFiles: S.optional(__S(1665, __c52, 1)),
+          pipelineDescription: S.optional(__S(1813, __c56, 21)),
+          tempFiles: S.optional(__S(1664, __c52, 0)),
           transformNameMapping: S.optional(__S(1632, __c51, 0)),
           requestedState: S.optional(S.String),
         }),
       ).annotate({ identifier: "Job" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6741,7 +6749,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ListProjectsJobsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6765,7 +6773,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ListProjectsJobsMessagesRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6775,13 +6783,13 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "Parameter" });
     case 1:
-      return S.Array(__S(1856, __c58, 0));
+      return S.Array(__S(1888, __c59, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           messageText: S.optional(S.String),
           messageKey: S.optional(S.String),
-          parameters: S.optional(__S(1857, __c58, 1)),
+          parameters: S.optional(__S(1889, __c59, 1)),
         }),
       ).annotate({ identifier: "StructuredMessage" });
     case 3:
@@ -6789,14 +6797,14 @@ function __c58(j: number): any {
         S.Struct({
           eventType: S.optional(S.String),
           time: S.optional(S.String),
-          targetNumWorkers: S.optional(S.String),
+          targetNumWorkers: S.optional(S.BigInt.pipe(T.BigIntString())),
           workerPool: S.optional(S.String),
-          description: S.optional(__S(1858, __c58, 2)),
-          currentNumWorkers: S.optional(S.String),
+          description: S.optional(__S(1890, __c59, 2)),
+          currentNumWorkers: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AutoscalingEvent" });
     case 4:
-      return S.Array(__S(1859, __c58, 3));
+      return S.Array(__S(1891, __c59, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -6807,18 +6815,18 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "JobMessage" });
     case 6:
-      return S.Array(__S(1861, __c58, 5));
+      return S.Array(__S(1893, __c59, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          autoscalingEvents: S.optional(__S(1860, __c58, 4)),
+          autoscalingEvents: S.optional(__S(1892, __c59, 4)),
           nextPageToken: S.optional(S.String),
-          jobMessages: S.optional(__S(1862, __c58, 6)),
+          jobMessages: S.optional(__S(1894, __c59, 6)),
         }),
       ).annotate({ identifier: "ListJobMessagesResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6837,7 +6845,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsConfigStoreSettingsRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6866,7 +6874,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsJobsRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6890,7 +6898,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsJobsMessagesRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6909,19 +6917,19 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsJobsSnapshotsRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(834, __c26, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          snapshots: S.optional(__S(2016, __c63, 0)),
+          snapshots: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "ListSnapshotsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6940,7 +6948,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsSnapshotsRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6959,12 +6967,12 @@ function __c65(j: number): any {
       ).annotate({ identifier: "ListProjectsSnapshotsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2181, __c68, 5),
+          __S(2213, __c69, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
@@ -6980,7 +6988,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ReportStatusProjectsJobsWorkItemsRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6996,7 +7004,7 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "SourceSplitShard" });
     case 2:
-      return S.Array(__S(2145, __c67, 1));
+      return S.Array(__S(2177, __c68, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7005,53 +7013,53 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "DerivedSource" });
     case 4:
-      return S.Array(__S(2147, __c67, 3));
+      return S.Array(__S(2179, __c68, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          shards: S.optional(__S(2146, __c67, 2)),
+          shards: S.optional(__S(2178, __c68, 2)),
           outcome: S.optional(S.String),
-          bundles: S.optional(__S(2148, __c67, 4)),
+          bundles: S.optional(__S(2180, __c68, 4)),
         }),
       ).annotate({ identifier: "SourceSplitResponse" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          getMetadata: S.optional(__S(2144, __c67, 0)),
-          split: S.optional(__S(2149, __c67, 5)),
+          getMetadata: S.optional(__S(2176, __c68, 0)),
+          split: S.optional(__S(2181, __c68, 5)),
         }),
       ).annotate({ identifier: "SourceOperationResponse" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          residual: S.optional(__S(2145, __c67, 1)),
-          primarySource: S.optional(__S(2147, __c67, 3)),
-          residualSource: S.optional(__S(2147, __c67, 3)),
-          primary: S.optional(__S(2145, __c67, 1)),
+          residual: S.optional(__S(2177, __c68, 1)),
+          primarySource: S.optional(__S(2179, __c68, 3)),
+          residualSource: S.optional(__S(2179, __c68, 3)),
+          primary: S.optional(__S(2177, __c68, 1)),
         }),
       ).annotate({ identifier: "SourceFork" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           index: S.optional(S.Number),
-          position: S.optional(S.suspend(() => __S(2153, __c67, 9))),
+          position: S.optional(S.suspend(() => __S(2185, __c68, 9))),
         }),
       ).annotate({ identifier: "ConcatPosition" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          concatPosition: S.optional(__S(2152, __c67, 8)),
+          concatPosition: S.optional(__S(2184, __c68, 8)),
           end: S.optional(S.Boolean),
           key: S.optional(S.String),
-          recordIndex: S.optional(S.String),
-          byteOffset: S.optional(S.String),
+          recordIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
+          byteOffset: S.optional(S.BigInt.pipe(T.BigIntString())),
           shufflePosition: S.optional(S.String),
         }),
       ).annotate({ identifier: "Position" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          position: S.optional(__S(2153, __c67, 9)),
+          position: S.optional(__S(2185, __c68, 9)),
           percentComplete: S.optional(S.Number),
           remainingTime: S.optional(S.String),
         }),
@@ -7061,8 +7069,8 @@ function __c67(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          primary: S.optional(__S(2147, __c67, 3)),
-          residual: S.optional(__S(2147, __c67, 3)),
+          primary: S.optional(__S(2179, __c68, 3)),
+          residual: S.optional(__S(2179, __c68, 3)),
         }),
       ).annotate({ identifier: "DynamicSourceSplit" });
     case 13:
@@ -7092,8 +7100,8 @@ function __c67(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(2157, __c67, 13)),
-          name: S.optional(__S(2158, __c67, 14)),
+          metadata: S.optional(__S(2189, __c68, 13)),
+          name: S.optional(__S(2190, __c68, 14)),
         }),
       ).annotate({ identifier: "CounterStructuredNameAndMetadata" });
     case 16:
@@ -7106,7 +7114,7 @@ function __c67(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(__S(2160, __c67, 16)),
+          count: S.optional(__S(2192, __c68, 16)),
           sum: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FloatingPointMean" });
@@ -7114,7 +7122,7 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          value: S.optional(__S(2160, __c67, 16)),
+          value: S.optional(__S(2192, __c68, 16)),
         }),
       ).annotate({ identifier: "IntegerGauge" });
     case 19:
@@ -7122,13 +7130,13 @@ function __c67(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2163, __c67, 19)),
+          elements: S.optional(__S(2195, __c68, 19)),
         }),
       ).annotate({ identifier: "FloatingPointList" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1665, __c52, 1)),
+          elements: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "StringList" });
     case 22:
@@ -7141,83 +7149,83 @@ function __c67(j: number): any {
     case 23:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend(() => __S(2168, __c67, 24)),
+        /*@__PURE__*/ S.suspend(() => __S(2200, __c68, 24)),
       );
     case 24:
       return S.suspend(() =>
         S.Struct({
           truncated: S.optional(S.Boolean),
-          children: S.optional(__S(2167, __c67, 23)),
+          children: S.optional(__S(2199, __c68, 23)),
         }),
       ).annotate({ identifier: "BoundedTrieNode" });
     case 25:
       return S.suspend(() =>
         S.Struct({
           bound: S.optional(S.Number),
-          root: S.optional(__S(2168, __c67, 24)),
-          singleton: S.optional(__S(1665, __c52, 1)),
+          root: S.optional(__S(2200, __c68, 24)),
+          singleton: S.optional(__S(1664, __c52, 0)),
         }),
       ).annotate({ identifier: "BoundedTrie" });
     case 26:
-      return S.Array(__S(2160, __c67, 16));
+      return S.Array(__S(2192, __c68, 16));
     case 27:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2170, __c67, 26)),
+          elements: S.optional(__S(2202, __c68, 26)),
         }),
       ).annotate({ identifier: "IntegerList" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          bucketCounts: S.optional(__S(1665, __c52, 1)),
+          bucketCounts: S.optional(__S(2240, __c70, 0)),
           firstBucketOffset: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Histogram" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          min: S.optional(__S(2160, __c67, 16)),
-          max: S.optional(__S(2160, __c67, 16)),
-          count: S.optional(__S(2160, __c67, 16)),
+          min: S.optional(__S(2192, __c68, 16)),
+          max: S.optional(__S(2192, __c68, 16)),
+          count: S.optional(__S(2192, __c68, 16)),
           sumOfSquares: S.optional(S.Number),
-          sum: S.optional(__S(2160, __c67, 16)),
-          histogram: S.optional(__S(2172, __c67, 28)),
+          sum: S.optional(__S(2192, __c68, 16)),
+          histogram: S.optional(__S(2204, __c68, 28)),
         }),
       ).annotate({ identifier: "DistributionUpdate" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(__S(2160, __c67, 16)),
-          sum: S.optional(__S(2160, __c67, 16)),
+          count: S.optional(__S(2192, __c68, 16)),
+          sum: S.optional(__S(2192, __c68, 16)),
         }),
       ).annotate({ identifier: "IntegerMean" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          structuredNameAndMetadata: S.optional(__S(2159, __c67, 15)),
-          floatingPointMean: S.optional(__S(2161, __c67, 17)),
-          integerGauge: S.optional(__S(2162, __c67, 18)),
-          floatingPointList: S.optional(__S(2164, __c67, 20)),
-          stringList: S.optional(__S(2165, __c67, 21)),
+          structuredNameAndMetadata: S.optional(__S(2191, __c68, 15)),
+          floatingPointMean: S.optional(__S(2193, __c68, 17)),
+          integerGauge: S.optional(__S(2194, __c68, 18)),
+          floatingPointList: S.optional(__S(2196, __c68, 20)),
+          stringList: S.optional(__S(2197, __c68, 21)),
           boolean: S.optional(S.Boolean),
           cumulative: S.optional(S.Boolean),
-          shortId: S.optional(S.String),
-          nameAndKind: S.optional(__S(2166, __c67, 22)),
-          integer: S.optional(__S(2160, __c67, 16)),
+          shortId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nameAndKind: S.optional(__S(2198, __c68, 22)),
+          integer: S.optional(__S(2192, __c68, 16)),
           internal: S.optional(S.Unknown),
           floatingPoint: S.optional(S.Number),
-          boundedTrie: S.optional(__S(2169, __c67, 25)),
-          integerList: S.optional(__S(2171, __c67, 27)),
-          distribution: S.optional(__S(2173, __c67, 29)),
-          integerMean: S.optional(__S(2174, __c67, 30)),
+          boundedTrie: S.optional(__S(2201, __c68, 25)),
+          integerList: S.optional(__S(2203, __c68, 27)),
+          distribution: S.optional(__S(2205, __c68, 29)),
+          integerMean: S.optional(__S(2206, __c68, 30)),
         }),
       ).annotate({ identifier: "CounterUpdate" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2175, __c67, 31));
+      return S.Array(__S(2207, __c68, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -7229,39 +7237,39 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fractionConsumed: S.optional(S.Number),
-          position: S.optional(__S(2153, __c67, 9)),
-          remainingParallelism: S.optional(__S(2177, __c68, 1)),
-          consumedParallelism: S.optional(__S(2177, __c68, 1)),
+          position: S.optional(__S(2185, __c68, 9)),
+          remainingParallelism: S.optional(__S(2209, __c69, 1)),
+          consumedParallelism: S.optional(__S(2209, __c69, 1)),
         }),
       ).annotate({ identifier: "ApproximateReportedProgress" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sourceOperationResponse: S.optional(__S(2150, __c67, 6)),
+          sourceOperationResponse: S.optional(__S(2182, __c68, 6)),
           completed: S.optional(S.Boolean),
-          sourceFork: S.optional(__S(2151, __c67, 7)),
+          sourceFork: S.optional(__S(2183, __c68, 7)),
           totalThrottlerWaitTimeSeconds: S.optional(S.Number),
           requestedLeaseDuration: S.optional(S.String),
-          progress: S.optional(__S(2154, __c67, 10)),
-          reportIndex: S.optional(S.String),
-          errors: S.optional(__S(2155, __c67, 11)),
-          dynamicSourceSplit: S.optional(__S(2156, __c67, 12)),
+          progress: S.optional(__S(2186, __c68, 10)),
+          reportIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
+          errors: S.optional(__S(2187, __c68, 11)),
+          dynamicSourceSplit: S.optional(__S(2188, __c68, 12)),
           workItemId: S.optional(S.String),
-          counterUpdates: S.optional(__S(2176, __c68, 0)),
-          reportedProgress: S.optional(__S(2178, __c68, 2)),
+          counterUpdates: S.optional(__S(2208, __c69, 0)),
+          reportedProgress: S.optional(__S(2210, __c69, 2)),
           metricUpdates: S.optional(__S(482, __c15, 2)),
-          stopPosition: S.optional(__S(2153, __c67, 9)),
+          stopPosition: S.optional(__S(2185, __c68, 9)),
         }),
       ).annotate({ identifier: "WorkItemStatus" });
     case 4:
-      return S.Array(__S(2179, __c68, 3));
+      return S.Array(__S(2211, __c69, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           location: S.optional(S.String),
-          unifiedWorkerRequest: S.optional(__S(1664, __c52, 0)),
-          projectNumber: S.optional(S.String),
-          workItemStatuses: S.optional(__S(2180, __c68, 4)),
+          unifiedWorkerRequest: S.optional(__S(1696, __c53, 0)),
+          projectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
+          workItemStatuses: S.optional(__S(2212, __c69, 4)),
           workerId: S.optional(S.String),
           currentWorkerTime: S.optional(S.String),
         }),
@@ -7269,16 +7277,16 @@ function __c68(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          shortId: S.optional(S.String),
+          shortId: S.optional(S.BigInt.pipe(T.BigIntString())),
           metricIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MetricShortId" });
     case 7:
-      return S.Array(__S(2182, __c68, 6));
+      return S.Array(__S(2214, __c69, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          position: S.optional(__S(2153, __c67, 9)),
+          position: S.optional(__S(2185, __c68, 9)),
           fractionOfRemainder: S.optional(S.Number),
           fractionConsumed: S.optional(S.Number),
         }),
@@ -7294,35 +7302,41 @@ function __c68(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          metricShortId: S.optional(__S(2183, __c68, 7)),
-          harnessData: S.optional(__S(1664, __c52, 0)),
+          metricShortId: S.optional(__S(2215, __c69, 7)),
+          harnessData: S.optional(__S(1696, __c53, 0)),
           reportStatusInterval: S.optional(S.String),
           leaseExpireTime: S.optional(S.String),
-          nextReportIndex: S.optional(S.String),
-          suggestedStopPoint: S.optional(__S(2154, __c67, 10)),
-          splitRequest: S.optional(__S(2184, __c68, 8)),
-          suggestedStopPosition: S.optional(__S(2153, __c67, 9)),
+          nextReportIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
+          suggestedStopPoint: S.optional(__S(2186, __c68, 10)),
+          splitRequest: S.optional(__S(2216, __c69, 8)),
+          suggestedStopPosition: S.optional(__S(2185, __c68, 9)),
           completeWorkStatus: S.optional(__S(992, __c31, 0)),
-          hotKeyDetection: S.optional(__S(2185, __c68, 9)),
+          hotKeyDetection: S.optional(__S(2217, __c69, 9)),
         }),
       ).annotate({ identifier: "WorkItemServiceState" });
     case 11:
-      return S.Array(__S(2186, __c68, 10));
+      return S.Array(__S(2218, __c69, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          unifiedWorkerResponse: S.optional(__S(1664, __c52, 0)),
-          workItemServiceStates: S.optional(__S(2187, __c68, 11)),
+          unifiedWorkerResponse: S.optional(__S(1696, __c53, 0)),
+          workItemServiceStates: S.optional(__S(2219, __c69, 11)),
         }),
       ).annotate({ identifier: "ReportWorkItemStatusResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+  }
+}
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2181, __c68, 5),
+          __S(2213, __c69, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
@@ -7339,12 +7353,12 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ReportStatusProjectsLocationsJobsWorkItemsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2273, __c71, 1),
+          __S(2337, __c73, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -7360,7 +7374,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreateFoldersLocationsConfigStoreSettingsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7373,38 +7387,9 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          value: S.optional(__S(2272, __c71, 0)),
+          value: S.optional(__S(2336, __c73, 0)),
         }),
       ).annotate({ identifier: "ConfigStoreSetting" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          body: S.optional(__S(160, __c5, 0).pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1b3/{+name}:resolve",
-            baseUrl: "https://dataflow.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ResolveFoldersLocationsConfigStoreSettingsRequest" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          setting: S.optional(__S(2273, __c71, 1)),
-          choices: S.optional(__S(1504, __c47, 0)),
-        }),
-      ).annotate({ identifier: "ResolveConfigStoreSettingResponse" });
   }
 }
 function __c74(j: number): any {
@@ -7422,10 +7407,39 @@ function __c74(j: number): any {
             baseUrl: "https://dataflow.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "ResolveOrganizationsLocationsConfigStoreSettingsRequest" });
+      ).annotate({ identifier: "ResolveFoldersLocationsConfigStoreSettingsRequest" });
   }
 }
 function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          setting: S.optional(__S(2337, __c73, 1)),
+          choices: S.optional(__S(1504, __c47, 0)),
+        }),
+      ).annotate({ identifier: "ResolveConfigStoreSettingResponse" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          body: S.optional(__S(160, __c5, 0).pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1b3/{+name}:resolve",
+            baseUrl: "https://dataflow.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ResolveOrganizationsLocationsConfigStoreSettingsRequest" });
+  }
+}
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7443,12 +7457,12 @@ function __c75(j: number): any {
       ).annotate({ identifier: "ResolveProjectsLocationsConfigStoreSettingsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2464, __c77, 0),
+          __S(2528, __c79, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
@@ -7464,7 +7478,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "SendCaptureProjectsJobsDebugRequest" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7478,12 +7492,12 @@ function __c77(j: number): any {
       ).annotate({ identifier: "SendDebugCaptureRequest" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2464, __c77, 0),
+          __S(2528, __c79, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
@@ -7500,12 +7514,12 @@ function __c78(j: number): any {
       ).annotate({ identifier: "SendCaptureProjectsLocationsJobsDebugRequest" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2560, __c80, 0),
+          __S(2624, __c82, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             jobId: S.String.pipe(T.Label()),
@@ -7521,7 +7535,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "SnapshotProjectsJobsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7534,12 +7548,12 @@ function __c80(j: number): any {
       ).annotate({ identifier: "SnapshotJobRequest" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2560, __c80, 0),
+          __S(2624, __c82, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
@@ -7556,12 +7570,12 @@ function __c81(j: number): any {
       ).annotate({ identifier: "SnapshotProjectsLocationsJobsRequest" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1782, __c55, 22),
+          __S(1814, __c56, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -7579,12 +7593,12 @@ function __c82(j: number): any {
       ).annotate({ identifier: "UpdateProjectsJobsRequest" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1782, __c55, 22),
+          __S(1814, __c56, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
@@ -7602,12 +7616,12 @@ function __c83(j: number): any {
       ).annotate({ identifier: "UpdateProjectsLocationsJobsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2749, __c85, 29),
+          __S(2813, __c87, 29),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
@@ -7622,18 +7636,18 @@ function __c84(j: number): any {
       ).annotate({ identifier: "WorkerMessagesProjectsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exceptionsSampledCount: S.optional(S.String),
-          translationErrorsCount: S.optional(S.String),
-          persistenceErrorsCount: S.optional(S.String),
-          elementsSampledBytes: S.optional(S.String),
-          elementsSampledCount: S.optional(S.String),
-          bytesWrittenDelta: S.optional(S.String),
-          pcollectionsSampledCount: S.optional(S.String),
+          exceptionsSampledCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          translationErrorsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          persistenceErrorsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          elementsSampledBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          elementsSampledCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bytesWrittenDelta: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pcollectionsSampledCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DataSamplingReport" });
     case 1:
@@ -7666,7 +7680,7 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           measuredTime: S.optional(S.String),
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DataflowGaugeValue" });
     case 5:
@@ -7687,15 +7701,15 @@ function __c85(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          exponential: S.optional(__S(2725, __c85, 5)),
-          linear: S.optional(__S(2726, __c85, 6)),
+          exponential: S.optional(__S(2789, __c87, 5)),
+          linear: S.optional(__S(2790, __c87, 6)),
         }),
       ).annotate({ identifier: "BucketOptions" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          overflowCount: S.optional(S.String),
-          underflowCount: S.optional(S.String),
+          overflowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          underflowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           underflowMean: S.optional(S.Number),
           overflowMean: S.optional(S.Number),
         }),
@@ -7703,57 +7717,57 @@ function __c85(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          bucketCounts: S.optional(__S(1665, __c52, 1)),
-          count: S.optional(S.String),
-          bucketOptions: S.optional(__S(2727, __c85, 7)),
-          outlierStats: S.optional(__S(2728, __c85, 8)),
+          bucketCounts: S.optional(__S(2240, __c70, 0)),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          bucketOptions: S.optional(__S(2791, __c87, 7)),
+          outlierStats: S.optional(__S(2792, __c87, 8)),
         }),
       ).annotate({ identifier: "DataflowHistogramValue" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          valueGauge64: S.optional(__S(2724, __c85, 4)),
+          valueGauge64: S.optional(__S(2788, __c87, 4)),
           metric: S.optional(S.String),
           metricLabels: S.optional(__S(1632, __c51, 0)),
-          valueInt64: S.optional(S.String),
-          valueHistogram: S.optional(__S(2729, __c85, 9)),
+          valueInt64: S.optional(S.BigInt.pipe(T.BigIntString())),
+          valueHistogram: S.optional(__S(2793, __c87, 9)),
         }),
       ).annotate({ identifier: "MetricValue" });
     case 11:
-      return S.Array(__S(2730, __c85, 10));
+      return S.Array(__S(2794, __c87, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           originalStep: S.optional(S.String),
           metricsNamespace: S.optional(S.String),
-          metricValues: S.optional(__S(2731, __c85, 11)),
+          metricValues: S.optional(__S(2795, __c87, 11)),
         }),
       ).annotate({ identifier: "PerStepNamespaceMetrics" });
     case 13:
-      return S.Array(__S(2732, __c85, 12));
+      return S.Array(__S(2796, __c87, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          perStepNamespaceMetrics: S.optional(__S(2733, __c85, 13)),
+          perStepNamespaceMetrics: S.optional(__S(2797, __c87, 13)),
         }),
       ).annotate({ identifier: "PerWorkerMetrics" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
-          parameters: S.optional(__S(1664, __c52, 0)),
+          parameters: S.optional(__S(1696, __c53, 0)),
         }),
       ).annotate({ identifier: "WorkerMessageCode" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           outstandingBundleCount: S.optional(S.Number),
-          maximumBytes: S.optional(S.String),
+          maximumBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           maximumBytesCount: S.optional(S.Number),
           activeThreadCount: S.optional(S.Number),
           activeBundleCount: S.optional(S.Number),
           maximumBundleCount: S.optional(S.Number),
-          outstandingBytes: S.optional(S.String),
+          outstandingBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           outstandingBytesCount: S.optional(S.Number),
           maximumThreadCount: S.optional(S.Number),
         }),
@@ -7761,25 +7775,25 @@ function __c85(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          currentOoms: S.optional(S.String),
+          currentOoms: S.optional(S.BigInt.pipe(T.BigIntString())),
           timestamp: S.optional(S.String),
-          currentRssBytes: S.optional(S.String),
-          currentLimitBytes: S.optional(S.String),
-          totalGbMs: S.optional(S.String),
+          currentRssBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currentLimitBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalGbMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MemInfo" });
     case 18:
-      return S.Array(__S(2737, __c85, 17));
+      return S.Array(__S(2801, __c87, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           rate: S.optional(S.Number),
           timestamp: S.optional(S.String),
-          totalMs: S.optional(S.String),
+          totalMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CPUTime" });
     case 20:
-      return S.Array(__S(2739, __c85, 19));
+      return S.Array(__S(2803, __c87, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
@@ -7789,24 +7803,24 @@ function __c85(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          utilization: S.optional(__S(2741, __c85, 21)),
+          utilization: S.optional(__S(2805, __c87, 21)),
           timestamp: S.optional(S.String),
         }),
       ).annotate({ identifier: "GPUUsage" });
     case 23:
-      return S.Array(__S(2742, __c85, 22));
+      return S.Array(__S(2806, __c87, 22));
     case 24:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend(() => __S(2745, __c85, 25)),
+        /*@__PURE__*/ S.suspend(() => __S(2809, __c87, 25)),
       );
     case 25:
       return S.suspend(() =>
         S.Struct({
-          memoryInfo: S.optional(__S(2738, __c85, 18)),
-          cpuTime: S.optional(__S(2740, __c85, 20)),
-          gpuUsage: S.optional(__S(2743, __c85, 23)),
-          containers: S.optional(__S(2744, __c85, 24)),
+          memoryInfo: S.optional(__S(2802, __c87, 18)),
+          cpuTime: S.optional(__S(2804, __c87, 20)),
+          gpuUsage: S.optional(__S(2807, __c87, 23)),
+          containers: S.optional(__S(2808, __c87, 24)),
         }),
       ).annotate({ identifier: "ResourceUtilizationReport" });
     case 26:
@@ -7818,25 +7832,25 @@ function __c85(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          dataSamplingReport: S.optional(__S(2720, __c85, 0)),
-          workerLifecycleEvent: S.optional(__S(2721, __c85, 1)),
-          workerShutdownNotice: S.optional(__S(2722, __c85, 2)),
-          workerHealthReport: S.optional(__S(2723, __c85, 3)),
-          perWorkerMetrics: S.optional(__S(2734, __c85, 14)),
-          workerMessageCode: S.optional(__S(2735, __c85, 15)),
+          dataSamplingReport: S.optional(__S(2784, __c87, 0)),
+          workerLifecycleEvent: S.optional(__S(2785, __c87, 1)),
+          workerShutdownNotice: S.optional(__S(2786, __c87, 2)),
+          workerHealthReport: S.optional(__S(2787, __c87, 3)),
+          perWorkerMetrics: S.optional(__S(2798, __c87, 14)),
+          workerMessageCode: S.optional(__S(2799, __c87, 15)),
           labels: S.optional(__S(1632, __c51, 0)),
-          streamingScalingReport: S.optional(__S(2736, __c85, 16)),
-          workerMetrics: S.optional(__S(2745, __c85, 25)),
-          workerThreadScalingReport: S.optional(__S(2746, __c85, 26)),
+          streamingScalingReport: S.optional(__S(2800, __c87, 16)),
+          workerMetrics: S.optional(__S(2809, __c87, 25)),
+          workerThreadScalingReport: S.optional(__S(2810, __c87, 26)),
           time: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkerMessage" });
     case 28:
-      return S.Array(__S(2747, __c85, 27));
+      return S.Array(__S(2811, __c87, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          workerMessages: S.optional(__S(2748, __c85, 28)),
+          workerMessages: S.optional(__S(2812, __c87, 28)),
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "SendWorkerMessagesRequest" });
@@ -7854,7 +7868,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "StreamingScalingReportResponse" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7865,29 +7879,29 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workerThreadScalingReportResponse: S.optional(__S(2750, __c85, 30)),
+          workerThreadScalingReportResponse: S.optional(__S(2814, __c87, 30)),
           workerShutdownNoticeResponse: S.optional(__S(160, __c5, 0)),
-          streamingScalingReportResponse: S.optional(__S(2751, __c85, 31)),
-          workerHealthReportResponse: S.optional(__S(2752, __c86, 0)),
+          streamingScalingReportResponse: S.optional(__S(2815, __c87, 31)),
+          workerHealthReportResponse: S.optional(__S(2816, __c88, 0)),
           workerMetricsResponse: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "WorkerMessageResponse" });
     case 2:
-      return S.Array(__S(2753, __c86, 1));
+      return S.Array(__S(2817, __c88, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          workerMessageResponses: S.optional(__S(2754, __c86, 2)),
+          workerMessageResponses: S.optional(__S(2818, __c88, 2)),
         }),
       ).annotate({ identifier: "SendWorkerMessagesResponse" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2273, __c71, 1),
+          __S(2337, __c73, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             configStoreSettingId: S.optional(S.String.pipe(T.Query())),
@@ -7903,12 +7917,12 @@ function __c87(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsLocationsConfigStoreSettingsRequest" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2749, __c85, 29),
+          __S(2813, __c87, 29),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
@@ -7924,12 +7938,12 @@ function __c88(j: number): any {
       ).annotate({ identifier: "WorkerMessagesProjectsLocationsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1782, __c55, 22),
+          __S(1814, __c56, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
@@ -7947,12 +7961,12 @@ function __c89(j: number): any {
       ).annotate({ identifier: "CreateProjectsJobsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2273, __c71, 1),
+          __S(2337, __c73, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             configStoreSettingId: S.optional(S.String.pipe(T.Query())),
@@ -7968,12 +7982,12 @@ function __c90(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsConfigStoreSettingsRequest" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1782, __c55, 22),
+          __S(1814, __c56, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),

@@ -696,7 +696,7 @@ export interface EntityCaptureResponseOutputLinks {
   settlement?: UrlNullable | null | undefined;
   /** The API resource URL of the [shipment](get-shipment) this capture is associated with. Not present if it isn't associated with a shipment. */
   shipment?: UrlNullable | null | undefined;
-  documentation: Url;
+  documentation?: Url | undefined;
 }
 export interface EntityCaptureResponseOutput {
   /** Indicates the response contains a capture object. Will always contain the string `capture` for this endpoint. */
@@ -757,7 +757,7 @@ export interface EntityRefundResponseOutputLinks {
   payment: Url;
   /** The API resource URL of the [settlement](get-settlement) this refund has been settled with. Not present if not yet settled. */
   settlement?: UrlNullable | null | undefined;
-  documentation: Url;
+  documentation?: Url | undefined;
 }
 export interface EntityRefundResponseOutput {
   /** Indicates the response contains a refund object. Will always contain the string `refund` for this endpoint. */
@@ -798,7 +798,7 @@ export interface EntityChargebackCoreLinks {
   payment: Url;
   /** The API resource URL of the [settlement](get-settlement) this chargeback has been settled with. Not present if not yet settled. */
   settlement?: UrlNullable | null | undefined;
-  documentation: Url;
+  documentation?: Url | undefined;
 }
 export interface EntityChargebackCore {
   /** Indicates the response contains a chargeback object. Will always contain the string `chargeback` for this endpoint. */
@@ -9766,6 +9766,10 @@ export interface ListMandatesResponse {
 }
 export type MethodResourceParameter = "payments" | "orders";
 export type MethodIncludeWalletsParameter = "applepay" | "googlepay";
+export type ListMethodsRequestIncludeWalletsList = Array<
+  MethodIncludeWalletsParameter | (string & {})
+>;
+export type ListMethodsRequestOrderLineCategoriesList = Array<LineCategories | (string & {})>;
 export interface ListMethodsRequest {
   /** Set this parameter to `first` to only return the enabled methods that can be used for the first payment of a recurring sequence. Set it to `recurring` to only return enabled methods that can be used for recurring payments or subscriptions. */
   sequenceType?: SequenceType | (string & {}) | undefined;
@@ -9778,9 +9782,9 @@ export interface ListMethodsRequest {
   /** The country taken from your customer's billing address in ISO 3166-1 alpha-2 format. This parameter can be used to check whether your customer is eligible for certain payment methods, for example for Klarna. Example: `/v2/methods?resource=orders&billingCountry=DE` */
   billingCountry?: string | undefined;
   /** A comma-separated list of the wallets you support in your checkout. Wallets often require wallet specific code to check if they are available on the shoppers device, hence the need to indicate your support. */
-  includeWallets?: MethodIncludeWalletsParameter | (string & {}) | undefined;
+  includeWallets?: ListMethodsRequestIncludeWalletsList | undefined;
   /** A comma-separated list of the line categories you support in your checkout. Example: `/v2/methods?orderLineCategories=eco,meal` */
-  orderLineCategories?: LineCategories | (string & {}) | undefined;
+  orderLineCategories?: ListMethodsRequestOrderLineCategoriesList | undefined;
   /** The identifier referring to the [profile](get-profile) you wish to retrieve the resources for. Most API credentials are linked to a single profile. In these cases the `profileId` must not be sent. For organization-level credentials such as OAuth access tokens however, the `profileId` parameter is required. */
   profileId?: string | undefined;
   /** This endpoint allows you to include additional information via the `include` query string parameter. */
@@ -17430,8 +17434,8 @@ function __c35(j: number): any {
           amount: S.optional(__S(2816, __c176, 0).pipe(T.Query(), T.DeepObject())),
           resource: S.optional(S.String.pipe(T.Query())),
           billingCountry: S.optional(S.String.pipe(T.Query())),
-          includeWallets: S.optional(S.String.pipe(T.Query())),
-          orderLineCategories: S.optional(S.String.pipe(T.Query())),
+          includeWallets: S.optional(__S(3136, __c196, 0).pipe(T.Query(), T.CommaDelimited())),
+          orderLineCategories: S.optional(__S(3136, __c196, 0).pipe(T.Query(), T.CommaDelimited())),
           profileId: S.optional(S.String.pipe(T.Query())),
           include: S.optional(S.String.pipe(T.Query())),
           testmode: S.optional(S.Boolean.pipe(T.Query())),
@@ -22056,7 +22060,7 @@ function __c203(j: number): any {
           payment: __S(0, __c0, 0),
           settlement: S.optional(S.NullOr(__S(2800, __c175, 0))),
           shipment: S.optional(S.NullOr(__S(2800, __c175, 0))),
-          documentation: __S(0, __c0, 0),
+          documentation: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "EntityCaptureResponseOutputLinks" });
   }
@@ -22069,7 +22073,7 @@ function __c204(j: number): any {
           self: __S(0, __c0, 0),
           payment: __S(0, __c0, 0),
           settlement: S.optional(S.NullOr(__S(2800, __c175, 0))),
-          documentation: __S(0, __c0, 0),
+          documentation: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "EntityRefundResponseOutputLinks" });
   }

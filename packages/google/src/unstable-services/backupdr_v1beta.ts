@@ -185,7 +185,7 @@ export interface Criteria {
 /** BindingSummary contains count of different containers covered through this policy. */
 export interface BindingSummary {
   /** Output only. Total count of Projects protected with this policy. */
-  projectCount?: string | undefined;
+  projectCount?: bigint | undefined;
 }
 export type AutoProtectionPolicyStateEnum =
   | "STATE_UNSPECIFIED"
@@ -196,11 +196,11 @@ export type AutoProtectionPolicyStateEnum =
 /** PolicyEvaluationSummary contains the summary of the last run of job that applies policy to matching resources. */
 export interface PolicyEvaluationSummary {
   /** Output only. The number of resources that currently match the policy's criteria. */
-  matchingResourceCount?: string | undefined;
+  matchingResourceCount?: bigint | undefined;
   /** Output only. The number of matching resources whose protection failed during job run. */
-  failedResourceCount?: string | undefined;
+  failedResourceCount?: bigint | undefined;
   /** Output only. The number of matching resources that are successfully protected. */
-  protectedResourceCount?: string | undefined;
+  protectedResourceCount?: bigint | undefined;
 }
 /** BackupPlanDetail defines configuration of protection. */
 export interface BackupPlanDetail {
@@ -528,7 +528,7 @@ export interface BackupPlan {
   /** Optional. Defines optional properties specific to backups of compute instance based resources, such as Compute Engine Instances. This includes settings like whether to perform a guest flush. */
   computeInstanceBackupPlanProperties?: ComputeInstanceBackupPlanProperties | undefined;
   /** Optional. Applicable only for Cloud SQL resource_type. Configures how long logs will be stored. It is defined in "days". This value should be greater than or equal to minimum enforced log retention duration of the backup vault. */
-  logRetentionDays?: string | undefined;
+  logRetentionDays?: bigint | undefined;
   /** Output only. The `State` for the `BackupPlan`. */
   state?: BackupPlanStateEnum | (string & {}) | undefined;
   /** Output only. All resource types to which backupPlan can be applied. */
@@ -587,7 +587,7 @@ export interface EncryptionConfig {
 /** Message describing a BackupVault object. */
 export interface BackupVault {
   /** Output only. The number of backups in this backup vault. */
-  backupCount?: string | undefined;
+  backupCount?: bigint | undefined;
   /** Optional. Setting for how a backup's enforced retention end time is inherited. */
   backupRetentionInheritance?:
     | BackupVaultBackupRetentionInheritanceEnum
@@ -604,7 +604,7 @@ export interface BackupVault {
   /** Output only. The time when the instance was created. */
   createTime?: string | undefined;
   /** Output only. Total size of the storage used by all backup resources. */
-  totalStoredBytes?: string | undefined;
+  totalStoredBytes?: bigint | undefined;
   /** Optional. The encryption config of the backup vault. */
   encryptionConfig?: EncryptionConfig | undefined;
   /** Optional. Server specified ETag for the backup vault resource to prevent simultaneous updates from overwiting each other. */
@@ -1285,11 +1285,11 @@ export interface DiskBackupProperties {
   /** A list of publicly available licenses that are applicable to this backup. This is applicable if the original image had licenses attached, e.g. Windows image. */
   licenses?: StringList | undefined;
   /** The number of IOPS provisioned for the source disk. */
-  provisionedIops?: string | undefined;
+  provisionedIops?: bigint | undefined;
   /** The physical block size of the source disk. */
-  physicalBlockSizeBytes?: string | undefined;
+  physicalBlockSizeBytes?: bigint | undefined;
   /** Size(in GB) of the source disk. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** A description of the source disk. */
   description?: string | undefined;
   /** Region and zone are mutually exclusive fields. The URL of the region of the source disk. */
@@ -1305,7 +1305,7 @@ export interface DiskBackupProperties {
   /** The URL of the Zones where the source disk should be replicated. */
   replicaZones?: StringList | undefined;
   /** The number of throughput provisioned for the source disk. */
-  provisionedThroughput?: string | undefined;
+  provisionedThroughput?: bigint | undefined;
   /** The architecture of the source disk. Valid values are ARM64 or X86_64. */
   architecture?: DiskBackupPropertiesArchitectureEnum | (string & {}) | undefined;
   /** A list of guest OS features that are applicable to this backup. */
@@ -1405,7 +1405,7 @@ export interface AttachedDisk {
   /** Optional. Specifies the disk interface to use for attaching this disk. */
   diskInterface?: AttachedDiskDiskInterfaceEnum | (string & {}) | undefined;
   /** Optional. A zero-based index to this disk, where 0 is reserved for the boot disk. */
-  index?: string | undefined;
+  index?: bigint | undefined;
   /** Optional. Encrypts or decrypts a disk using a customer-supplied encryption key. */
   diskEncryptionKey?: CustomerEncryptionKey | undefined;
   /** Optional. Specifies the parameters to initialize this disk. */
@@ -1431,7 +1431,7 @@ export interface AttachedDisk {
   /** Optional. Specifies the type of the disk. */
   type?: AttachedDiskTypeEnum | (string & {}) | undefined;
   /** Optional. The size of the disk in GB. */
-  diskSizeGb?: string | undefined;
+  diskSizeGb?: bigint | undefined;
   /** Optional. Indicates that this is a boot disk. The virtual machine will use the first partition of the disk for its root filesystem. */
   boot?: boolean | undefined;
 }
@@ -1519,7 +1519,7 @@ export type SchedulingInstanceTerminationActionEnum =
 /** A SchedulingDuration represents a fixed-length span of time represented as a count of seconds and fractions of seconds at nanosecond resolution. It is independent of any calendar and concepts like "day" or "month". Range is approximately 10,000 years. */
 export interface SchedulingDuration {
   /** Optional. Span of time at a resolution of a second. */
-  seconds?: string | undefined;
+  seconds?: bigint | undefined;
   /** Optional. Span of time that's a fraction of a second at nanosecond resolution. */
   nanos?: number | undefined;
 }
@@ -1619,7 +1619,7 @@ export interface AlloyDbClusterBackupProperties {
   /** Output only. The PostgreSQL major version of the AlloyDB cluster when the backup was taken. */
   databaseVersion?: string | undefined;
   /** Output only. Storage usage of this particular backup */
-  storedBytes?: string | undefined;
+  storedBytes?: bigint | undefined;
   /** An optional text description for the backup. */
   description?: string | undefined;
 }
@@ -1646,9 +1646,9 @@ export interface BackupApplianceLockInfo {
   /** Required. The reason for the lock: e.g. MOUNT/RESTORE/BACKUP/etc. The value of this string is only meaningful to the client and it is not interpreted by the BackupVault service. */
   lockReason?: string | undefined;
   /** The SLA on the backup/recovery appliance that owns the lock. */
-  slaId?: string | undefined;
+  slaId?: bigint | undefined;
   /** Required. The ID of the backup/recovery appliance that created this lock. */
-  backupApplianceId?: string | undefined;
+  backupApplianceId?: bigint | undefined;
   /** The image name that depends on this Backup. */
   backupImage?: string | undefined;
   /** The job name on the backup/recovery appliance that created this lock. */
@@ -1678,7 +1678,7 @@ export interface Backup {
   /** Output only. The description of the Backup instance (2048 characters or less). */
   description?: string | undefined;
   /** Output only. source resource size in bytes at the time of the backup. */
-  resourceSizeBytes?: string | undefined;
+  resourceSizeBytes?: bigint | undefined;
   /** Output only. Identifier. Name of the backup to create. It must have the format`"projects//locations//backupVaults//dataSources/{datasource}/backups/{backup}"`. `{backup}` cannot be changed after creation. It must be between 3-63 characters long and must be unique within the datasource. */
   name?: string | undefined;
   /** Output only. Cloud SQL specific backup properties. */
@@ -1832,9 +1832,9 @@ export interface DataSourceReference {
   /** Identifier. The resource name of the DataSourceReference. Format: projects/{project}/locations/{location}/dataSourceReferences/{data_source_reference} */
   name?: string | undefined;
   /** Output only. Number of backups in the DataSource. */
-  dataSourceBackupCount?: string | undefined;
+  dataSourceBackupCount?: bigint | undefined;
   /** Output only. Total size of the storage used by all backup resources for the referenced datasource. */
-  totalStoredBytes?: string | undefined;
+  totalStoredBytes?: bigint | undefined;
   /** Output only. Information of backup configuration on the DataSource. */
   dataSourceBackupConfigInfo?: DataSourceBackupConfigInfo | undefined;
 }
@@ -2124,7 +2124,7 @@ export interface NetAppVolumeDataSourceProperties {
 /** DiskDataSourceProperties represents the properties of a Disk resource that are stored in the DataSource. . */
 export interface DiskDataSourceProperties {
   /** The size of the disk in GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** The description of the disk. */
   description?: string | undefined;
   /** Name of the disk backed up by the datasource. */
@@ -2150,7 +2150,7 @@ export interface AlloyDbPitrWindow {
   /** Output only. The end time of the PITR window. It is not set if the corresponding Backup Plan Association is active. */
   endTime?: string | undefined;
   /** Output only. Log retention days for the PITR window. */
-  logRetentionDays?: string | undefined;
+  logRetentionDays?: bigint | undefined;
 }
 export type AlloyDbPitrWindowList = Array<AlloyDbPitrWindow>;
 /** AlloyDBClusterDataSourceProperties represents the properties of a AlloyDB cluster resource that are stored in the DataSource. . */
@@ -2165,7 +2165,7 @@ export interface AlloyDBClusterDataSourceProperties {
 /** ComputeInstanceDataSourceProperties represents the properties of a ComputeEngine resource that are stored in the DataSource. */
 export interface ComputeInstanceDataSourceProperties {
   /** The sum of all the disk sizes. */
-  totalDiskSizeGb?: string | undefined;
+  totalDiskSizeGb?: bigint | undefined;
   /** Name of the compute instance backed up by the datasource. */
   name?: string | undefined;
   /** The description of the Compute Engine instance. */
@@ -2173,7 +2173,7 @@ export interface ComputeInstanceDataSourceProperties {
   /** The machine type of the instance. */
   machineType?: string | undefined;
   /** The total number of disks attached to the Instance. */
-  totalDiskCount?: string | undefined;
+  totalDiskCount?: bigint | undefined;
 }
 /** DataSourceGcpResource is used for protected resources that are Google Cloud Resources. This name is easeier to understand than GcpResourceDataSource or GcpDataSourceResource */
 export interface DataSourceGcpResource {
@@ -2222,11 +2222,11 @@ export type BackupConfigInfoLastBackupStateEnum =
 /** BackupApplianceBackupConfig captures the backup configuration for applications that are protected by Backup Appliances. */
 export interface BackupApplianceBackupConfig {
   /** The ID of the SLA of this application. */
-  slaId?: string | undefined;
+  slaId?: bigint | undefined;
   /** The name of the SLP associated with the application. */
   slpName?: string | undefined;
   /** The ID of the backup appliance. */
-  backupApplianceId?: string | undefined;
+  backupApplianceId?: bigint | undefined;
   /** The name of the host where the application is running. */
   hostName?: string | undefined;
   /** The name of the backup appliance. */
@@ -2264,13 +2264,13 @@ export interface DataSourceBackupApplianceApplication {
   /** Hostname of the host where the application is running. */
   hostname?: string | undefined;
   /** Appliance Id of the Backup Appliance. */
-  applianceId?: string | undefined;
+  applianceId?: bigint | undefined;
   /** The appid field of the application within the Backup Appliance. */
-  applicationId?: string | undefined;
+  applicationId?: bigint | undefined;
   /** The type of the application. e.g. VMBackup */
   type?: string | undefined;
   /** Hostid of the application host. */
-  hostId?: string | undefined;
+  hostId?: bigint | undefined;
 }
 /** Message describing a DataSource object. Datasource object used to represent Datasource details for both admin and basic view. */
 export interface DataSource {
@@ -2283,11 +2283,11 @@ export interface DataSource {
   /** Output only. The DataSource resource instance state. */
   state?: DataSourceStateEnum | (string & {}) | undefined;
   /** The number of bytes (metadata and data) stored in this datasource. */
-  totalStoredBytes?: string | undefined;
+  totalStoredBytes?: bigint | undefined;
   /** Output only. The time when the instance was created. */
   createTime?: string | undefined;
   /** Number of backups in the data source. */
-  backupCount?: string | undefined;
+  backupCount?: bigint | undefined;
   /** The backed up resource is a backup appliance application. */
   dataSourceBackupApplianceApplication?: DataSourceBackupApplianceApplication | undefined;
   /** Optional. Resource labels to represent user provided metadata. No labels currently defined: */
@@ -3389,17 +3389,17 @@ export type DiskRestorePropertiesAccessModeEnum =
 /** DiskRestoreProperties represents the properties of a Disk restore. */
 export interface DiskRestoreProperties {
   /** Optional. Physical block size of the persistent disk, in bytes. If not present in a request, a default value is used. Currently, the supported size is 4096. */
-  physicalBlockSizeBytes?: string | undefined;
+  physicalBlockSizeBytes?: bigint | undefined;
   /** Optional. Indicates how much throughput to provision for the disk. This sets the number of throughput MB per second that the disk can handle. */
-  provisionedThroughput?: string | undefined;
+  provisionedThroughput?: bigint | undefined;
   /** Optional. An optional description of this resource. Provide this property when you create the resource. */
   description?: string | undefined;
   /** Optional. Indicates whether this disk is using confidential compute mode. Encryption with a Cloud KMS key is required to enable this option. */
   enableConfidentialCompute?: boolean | undefined;
   /** Optional. Indicates how many IOPS to provision for the disk. This sets the number of I/O operations per second that the disk can handle. */
-  provisionedIops?: string | undefined;
+  provisionedIops?: bigint | undefined;
   /** Required. The size of the disk in GB. */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** Optional. Encrypts the disk using a customer-supplied encryption key or a customer-managed encryption key. */
   diskEncryptionKey?: CustomerEncryptionKey | undefined;
   /** Optional. The architecture of the source disk. Valid values are ARM64 or X86_64. */
@@ -5775,14 +5775,14 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          backupCount: S.optional(S.String),
+          backupCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           backupRetentionInheritance: S.optional(S.String),
           name: S.optional(S.String),
           annotations: S.optional(__S(3872, __c121, 0)),
           accessRestriction: S.optional(S.String),
           state: S.optional(S.String),
           createTime: S.optional(S.String),
-          totalStoredBytes: S.optional(S.String),
+          totalStoredBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           encryptionConfig: S.optional(__S(32, __c1, 0)),
           etag: S.optional(S.String),
           updateTime: S.optional(S.String),
@@ -6528,9 +6528,9 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           licenses: S.optional(__S(2720, __c85, 0)),
-          provisionedIops: S.optional(S.String),
-          physicalBlockSizeBytes: S.optional(S.String),
-          sizeGb: S.optional(S.String),
+          provisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
+          physicalBlockSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           region: S.optional(S.String),
           accessMode: S.optional(S.String),
@@ -6538,7 +6538,7 @@ function __c31(j: number): any {
           zone: S.optional(S.String),
           storagePool: S.optional(S.String),
           replicaZones: S.optional(__S(2720, __c85, 0)),
-          provisionedThroughput: S.optional(S.String),
+          provisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           architecture: S.optional(S.String),
           guestOsFeature: S.optional(__S(1025, __c32, 1)),
           guestFlush: S.optional(S.Boolean),
@@ -6589,7 +6589,7 @@ function __c31(j: number): any {
         S.Struct({
           chainId: S.optional(S.String),
           databaseVersion: S.optional(S.String),
-          storedBytes: S.optional(S.String),
+          storedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlloyDbClusterBackupProperties" });
@@ -6611,8 +6611,8 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lockReason: S.optional(S.String),
-          slaId: S.optional(S.String),
-          backupApplianceId: S.optional(S.String),
+          slaId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          backupApplianceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           backupImage: S.optional(S.String),
           jobName: S.optional(S.String),
           backupApplianceName: S.optional(S.String),
@@ -6639,7 +6639,7 @@ function __c31(j: number): any {
         S.Struct({
           backupApplianceBackupProperties: S.optional(__S(992, __c31, 0)),
           description: S.optional(S.String),
-          resourceSizeBytes: S.optional(S.String),
+          resourceSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           cloudSqlInstanceBackupProperties: S.optional(__S(993, __c31, 1)),
           consistencyTime: S.optional(S.String),
@@ -6730,7 +6730,7 @@ function __c32(j: number): any {
         S.Struct({
           diskType: S.optional(S.String),
           diskInterface: S.optional(S.String),
-          index: S.optional(S.String),
+          index: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskEncryptionKey: S.optional(__S(1032, __c32, 8)),
           initializeParams: S.optional(__S(1033, __c32, 9)),
           guestOsFeature: S.optional(__S(1025, __c32, 1)),
@@ -6743,7 +6743,7 @@ function __c32(j: number): any {
           autoDelete: S.optional(S.Boolean),
           kind: S.optional(S.String),
           type: S.optional(S.String),
-          diskSizeGb: S.optional(S.String),
+          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           boot: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AttachedDisk" });
@@ -6797,7 +6797,7 @@ function __c32(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          seconds: S.optional(S.String),
+          seconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SchedulingDuration" });
@@ -6934,8 +6934,8 @@ function __c36(j: number): any {
           dataSource: S.optional(S.String),
           dataSourceGcpResourceInfo: S.optional(__S(1155, __c36, 3)),
           name: S.optional(S.String),
-          dataSourceBackupCount: S.optional(S.String),
-          totalStoredBytes: S.optional(S.String),
+          dataSourceBackupCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalStoredBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           dataSourceBackupConfigInfo: S.optional(__S(1156, __c36, 4)),
         }),
       ).annotate({ identifier: "DataSourceReference" });
@@ -7406,7 +7406,7 @@ function __c62(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sizeGb: S.optional(S.String),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
@@ -7426,7 +7426,7 @@ function __c62(j: number): any {
         S.Struct({
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
-          logRetentionDays: S.optional(S.String),
+          logRetentionDays: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AlloyDbPitrWindow" });
     case 4:
@@ -7442,11 +7442,11 @@ function __c62(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          totalDiskSizeGb: S.optional(S.String),
+          totalDiskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           description: S.optional(S.String),
           machineType: S.optional(S.String),
-          totalDiskCount: S.optional(S.String),
+          totalDiskCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ComputeInstanceDataSourceProperties" });
     case 7:
@@ -7478,9 +7478,9 @@ function __c62(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          slaId: S.optional(S.String),
+          slaId: S.optional(S.BigInt.pipe(T.BigIntString())),
           slpName: S.optional(S.String),
-          backupApplianceId: S.optional(S.String),
+          backupApplianceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           hostName: S.optional(S.String),
           backupApplianceName: S.optional(S.String),
           applicationName: S.optional(S.String),
@@ -7503,10 +7503,10 @@ function __c62(j: number): any {
           applicationName: S.optional(S.String),
           backupAppliance: S.optional(S.String),
           hostname: S.optional(S.String),
-          applianceId: S.optional(S.String),
-          applicationId: S.optional(S.String),
+          applianceId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          applicationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
-          hostId: S.optional(S.String),
+          hostId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DataSourceBackupApplianceApplication" });
     case 12:
@@ -7516,9 +7516,9 @@ function __c62(j: number): any {
           dataSourceGcpResource: S.optional(__S(1991, __c62, 7)),
           backupConfigInfo: S.optional(__S(1994, __c62, 10)),
           state: S.optional(S.String),
-          totalStoredBytes: S.optional(S.String),
+          totalStoredBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
-          backupCount: S.optional(S.String),
+          backupCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           dataSourceBackupApplianceApplication: S.optional(__S(1995, __c62, 11)),
           labels: S.optional(__S(3872, __c121, 0)),
           backupBlockedByVaultAccessRestriction: S.optional(S.Boolean),
@@ -8067,7 +8067,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectCount: S.optional(S.String),
+          projectCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BindingSummary" });
     case 1:
@@ -8092,9 +8092,9 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          matchingResourceCount: S.optional(S.String),
-          failedResourceCount: S.optional(S.String),
-          protectedResourceCount: S.optional(S.String),
+          matchingResourceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          failedResourceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          protectedResourceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PolicyEvaluationSummary" });
   }
@@ -9027,12 +9027,12 @@ function __c115(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          physicalBlockSizeBytes: S.optional(S.String),
-          provisionedThroughput: S.optional(S.String),
+          physicalBlockSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          provisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           enableConfidentialCompute: S.optional(S.Boolean),
-          provisionedIops: S.optional(S.String),
-          sizeGb: S.optional(S.String),
+          provisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskEncryptionKey: S.optional(__S(1032, __c32, 8)),
           architecture: S.optional(S.String),
           labels: S.optional(__S(3872, __c121, 0)),
@@ -9290,7 +9290,7 @@ function __c122(j: number): any {
           etag: S.optional(S.String),
           name: S.optional(S.String),
           computeInstanceBackupPlanProperties: S.optional(__S(3914, __c122, 10)),
-          logRetentionDays: S.optional(S.String),
+          logRetentionDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           supportedResourceTypes: S.optional(__S(2720, __c85, 0)),
           maxCustomOnDemandRetentionDays: S.optional(S.Number),

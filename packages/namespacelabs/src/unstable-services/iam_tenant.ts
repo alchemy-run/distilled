@@ -237,13 +237,13 @@ export interface DeleteTenantGroupResponse {}
 export interface DeleteTrustRelationshipRequest {
   id?: string | undefined;
   /** Only delete if generation matches. Obtain the current value from ListTrustRelationships or DescribeTrustRelationship. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 export interface DeleteTrustRelationshipResponse {}
 export interface DescribePoliciesRequest {}
 export interface DescribePoliciesResponse {
   policies: TenantPolicyList;
-  revision: string;
+  revision: bigint;
 }
 export interface DescribeTenantGroupRequest {
   /** A canonical name for the Tenant group. Tenant groups are identified by name and scoped per Namespace Partner. */
@@ -272,7 +272,7 @@ export interface DescribeTrustRelationshipRequest {
   id?: string | undefined;
 }
 export interface DescribeTrustRelationshipResponse {
-  generation: string;
+  generation: bigint;
   id: string;
   createdAt?: string | undefined;
   spec?: TrustRelationshipSpec | undefined;
@@ -328,7 +328,7 @@ export interface IssueTenantClientCertificateRequest {
   /** A integration-specified identifier that represents the user that is requesting these credentials. The actor identity is embedded into the resulting client certificate. */
   actorId?: string | undefined;
   /** For how long should the resulting credentials be valid for. If not specified, a short-lived default is used (e.g 15mins). */
-  durationSecs?: string | undefined;
+  durationSecs?: bigint | undefined;
   /** A set of policies that apply to this tenant client certificate. */
   policies?: TenantTokenPolicyList | undefined;
   /** Configure the access permissions available with this token. */
@@ -348,7 +348,7 @@ export interface IssueTenantTokenRequest {
   /** A integration-specified identifier that represents the user that is requesting these credentials. The actor identity is embedded into the verifiable claims of the resulting JWT. */
   actorId?: string | undefined;
   /** For how long should the resulting credentials be valid for. If not specified, a short-lived default is used (e.g 15mins). */
-  durationSecs?: string | undefined;
+  durationSecs?: bigint | undefined;
   /** A set of policies that apply to this tenant token. */
   policies?: TenantTokenPolicyList | undefined;
   /** Configure the access permissions available with this token. */
@@ -392,7 +392,7 @@ export interface ListTrustRelationshipsResponseEntry {
   id: string;
   createdAt?: string | undefined;
   spec?: TrustRelationshipSpec | undefined;
-  generation: string;
+  generation: bigint;
 }
 export type ListTrustRelationshipsResponseEntryList = Array<ListTrustRelationshipsResponseEntry>;
 export interface ListTrustRelationshipsResponse {
@@ -419,7 +419,7 @@ export interface UpdatePoliciesRequest {
   /** A set of policies that apply to this Tenant. Some policies are only settable at creation time, and can't be modified later. */
   policies?: TenantPolicyList | undefined;
   /** Only update if revision matches. */
-  revision?: string | undefined;
+  revision?: bigint | undefined;
 }
 export interface UpdatePoliciesResponse {}
 export interface UpdateTenantRequest {
@@ -438,7 +438,7 @@ export interface UpdateTenantResponse {
 export interface UpdateTrustRelationshipRequest {
   id?: string | undefined;
   /** Only update if generation matches. Obtain the current value from ListTrustRelationships or DescribeTrustRelationship. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   spec?: TrustRelationshipSpec | undefined;
 }
 export interface UpdateTrustRelationshipResponse {}
@@ -1174,7 +1174,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1201,7 +1201,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policies: __S(90, __c22, 2).pipe(S.withDecodingDefaultKey([])),
-          revision: S.String.pipe(S.withDecodingDefaultKey("0")),
+          revision: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DescribePoliciesResponse" });
   }
@@ -1262,7 +1262,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          generation: S.String.pipe(S.withDecodingDefaultKey("0")),
+          generation: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           spec: S.optional(__S(113, __c28, 1)),
@@ -1343,7 +1343,7 @@ function __c8(j: number): any {
         S.Struct({
           tenantId: S.optional(S.String),
           actorId: S.optional(S.String),
-          durationSecs: S.optional(S.String),
+          durationSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           policies: S.optional(__S(37, __c9, 1)),
           access: S.optional(__S(38, __c9, 2)),
           publicKeyPem: S.optional(S.String),
@@ -1390,7 +1390,7 @@ function __c10(j: number): any {
         S.Struct({
           tenantId: S.optional(S.String),
           actorId: S.optional(S.String),
-          durationSecs: S.optional(S.String),
+          durationSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           policies: S.optional(__S(37, __c9, 1)),
           access: S.optional(__S(38, __c9, 2)),
         }).pipe(
@@ -1485,7 +1485,7 @@ function __c13(j: number): any {
           id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           spec: S.optional(__S(113, __c28, 1)),
-          generation: S.String.pipe(S.withDecodingDefaultKey("0")),
+          generation: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ListTrustRelationshipsResponseEntry" });
     case 2:
@@ -1553,7 +1553,7 @@ function __c17(j: number): any {
         S.Struct({
           tenantId: S.optional(S.String),
           policies: S.optional(__S(90, __c22, 2)),
-          revision: S.optional(S.String),
+          revision: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1589,7 +1589,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           spec: S.optional(__S(113, __c28, 1)),
         }).pipe(
           T.Http({

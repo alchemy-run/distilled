@@ -292,7 +292,7 @@ export type CartDataItemList = Array<CartDataItem>;
 /** Contains additional information about cart data. This field may only be used when calling batchinsert; it is not supported by batchupdate. Cart data reporting is only supported in SA360. [Learn more](https://support.google.com/sa360/topic/13425788) */
 export interface CartData {
   /** The Merchant Center ID where the items are uploaded. Providing Merchant Center ID reduces ambiguity in identifying the right offer details. */
-  merchantId?: string | undefined;
+  merchantId?: bigint | undefined;
   /** The language associated with the feed where your items are uploaded. Use ISO 639-1 language codes. Providing the feed language reduces ambiguity in identifying the right offer details. */
   merchantFeedLanguage?: string | undefined;
   /** Data of the items purchased. */
@@ -321,7 +321,7 @@ export interface Conversion {
   /** Whether the conversion was for a non personalized ad. */
   nonPersonalizedAd?: boolean | undefined;
   /** Floodlight Activity ID of this conversion. This is a required field. */
-  floodlightActivityId?: string | undefined;
+  floodlightActivityId?: bigint | undefined;
   /** Whether this particular request may come from a user under the age of 16 (may differ by country), under compliance with the European Union's General Data Protection Regulation (GDPR). */
   treatmentForUnderage?: boolean | undefined;
   /** The match ID field. A match ID is your own first-party identifier that has been synced with Google using the match ID feature in Floodlight. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[],mobileDeviceId, gclid, dclid, and impressionId. This or encryptedUserId orencryptedUserIdCandidates[] or mobileDeviceId or gclid or dclid or impressionIdis a required field. */
@@ -331,9 +331,9 @@ export interface Conversion {
   /** A list of the alphanumeric encrypted user IDs. Any user ID with exposure prior to the conversion timestamp will be used in the inserted conversion. If no such user ID is found then the conversion will be rejected with INVALID_ARGUMENT error. When set, encryptionInfo should also be specified. This field may only be used when calling batchinsert; it is not supported by batchupdate. This field is mutually exclusive with encryptedUserId, matchId, mobileDeviceId, gclid dclid, and impressionId. This or encryptedUserId or matchId or mobileDeviceId or gclid or dclid or impressionId is a required field. */
   encryptedUserIdCandidates?: StringList | undefined;
   /** The timestamp of conversion, in Unix epoch micros. This is a required field. */
-  timestampMicros?: string | undefined;
+  timestampMicros?: bigint | undefined;
   /** Floodlight Configuration ID of this conversion. This is a required field. */
-  floodlightConfigurationId?: string | undefined;
+  floodlightConfigurationId?: bigint | undefined;
   /** Custom floodlight variables. */
   customVariables?: CustomFloodlightVariableList | undefined;
   /** Whether Limit Ad Tracking is enabled. When set to true, the conversion will be used for reporting but not targeting. This will prevent remarketing. */
@@ -347,7 +347,7 @@ export interface Conversion {
   /** The impression ID. This field is mutually exclusive with encryptedUserId, encryptedUserIdCandidates[], matchId, mobileDeviceId, and gclid. One of these identifiers must be set. */
   impressionId?: string | undefined;
   /** The quantity of the conversion. This is a required field. */
-  quantity?: string | undefined;
+  quantity?: bigint | undefined;
 }
 export type ConversionList = Array<Conversion>;
 export type EncryptionInfoEncryptionSourceEnum =
@@ -369,7 +369,7 @@ export interface EncryptionInfo {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#encryptionInfo". */
   kind?: string | undefined;
   /** The encryption entity ID. This should match the encryption configuration for ad serving or Data Transfer. */
-  encryptionEntityId?: string | undefined;
+  encryptionEntityId?: bigint | undefined;
   /** The encryption entity type. This should match the encryption configuration for ad serving or Data Transfer. */
   encryptionEntityType?: EncryptionInfoEncryptionEntityTypeEnum | (string & {}) | undefined;
 }
@@ -386,7 +386,7 @@ export interface BatchinsertConversionsRequest extends ConversionsBatchInsertReq
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type ConversionErrorCodeEnum =
   | "INVALID_ARGUMENT"
@@ -435,7 +435,7 @@ export interface BatchupdateConversionsRequest extends ConversionsBatchUpdateReq
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Update Conversions Response. */
 export interface ConversionsBatchUpdateResponse {
@@ -450,38 +450,38 @@ export interface DeleteAdvertiserGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Advertiser group ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface DeleteAdvertiserGroupsResponse {}
 export interface DeleteContentCategoriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Content category ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface DeleteContentCategoriesResponse {}
 export interface DeleteCreativeFieldsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Creative Field ID */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface DeleteCreativeFieldsResponse {}
 export interface DeleteCreativeFieldValuesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Creative field ID for this creative field value. */
-  creativeFieldId: string;
+  creativeFieldId: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Creative Field Value ID */
-  id: string;
+  id: bigint;
 }
 export interface DeleteCreativeFieldValuesResponse {}
 export type DeleteDynamicTargetingKeysObjectTypeEnum =
@@ -495,63 +495,63 @@ export interface DeleteDynamicTargetingKeysRequest {
   /** Required. Type of the object of this dynamic targeting key. This is a required field. */
   objectType: DeleteDynamicTargetingKeysObjectTypeEnum | (string & {});
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. Name of this dynamic targeting key. This is a required field. Must be less than 256 characters long and cannot contain commas. All characters are converted to lowercase. */
   name: string;
   /** ID of the object of this dynamic targeting key. This is a required field. */
-  objectId: string;
+  objectId: bigint;
 }
 export interface DeleteDynamicTargetingKeysResponse {}
 export interface DeleteEventTagsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Event tag ID. */
-  id: string;
+  id: bigint;
 }
 export interface DeleteEventTagsResponse {}
 export interface DeleteFloodlightActivitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Floodlight activity ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface DeleteFloodlightActivitiesResponse {}
 export interface DeletePlacementStrategiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Placement strategy ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface DeletePlacementStrategiesResponse {}
 export interface DeleteReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
   /** The ID of the report. */
-  reportId: string;
+  reportId: bigint;
 }
 export interface DeleteReportsResponse {}
 export interface DeleteUserRolesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** User role ID. */
-  id: string;
+  id: bigint;
 }
 export interface DeleteUserRolesResponse {}
 export interface GenerateCodeDynamicProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Dynamic profile ID. */
-  dynamicProfileId: string;
+  dynamicProfileId: bigint;
 }
 /** Response message for DfareportingDynamicProfiles.GenerateCode. */
 export interface DynamicProfileGenerateCodeResponse {
@@ -562,9 +562,9 @@ export interface GeneratetagFloodlightActivitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Floodlight activity ID for which we want to generate a tag. */
-  floodlightActivityId?: string | undefined;
+  floodlightActivityId?: bigint | undefined;
 }
 /** Floodlight Activity GenerateTag Response */
 export interface FloodlightActivitiesGenerateTagResponse {
@@ -599,6 +599,7 @@ export type GeneratetagsPlacementsTagFormatsEnum =
 export type GeneratetagsPlacementsTagFormatsEnumList = Array<
   GeneratetagsPlacementsTagFormatsEnum | (string & {})
 >;
+export type LongList = Array<bigint>;
 export interface GeneratetagsPlacementsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -609,13 +610,13 @@ export interface GeneratetagsPlacementsRequest {
   /** Optional. Indicates whether to include the GPP macro in the generated tags. [Learn more](https://support.google.com/campaignmanager/answer/10031693) about this macro. */
   "tagProperties.gppMacrosIncluded"?: boolean | undefined;
   /** Generate placements belonging to this campaign. This is a required field. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Tag formats to generate for these placements. *Note:* PLACEMENT_TAG_STANDARD can only be generated for 1x1 placements. */
   tagFormats?: GeneratetagsPlacementsTagFormatsEnumList | undefined;
   /** Generate tags for these placements. */
-  placementIds?: StringList | undefined;
+  placementIds?: LongList | undefined;
 }
 export type TagDataFormatEnum =
   | "PLACEMENT_TAG_STANDARD"
@@ -641,11 +642,11 @@ export type TagDataFormatEnum =
 /** Placement Tag Data */
 export interface TagData {
   /** Ad associated with this placement tag. Applicable only when format is PLACEMENT_TAG_TRACKING. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** TagData tag format of this tag. */
   format?: TagDataFormatEnum | undefined;
   /** Creative associated with this placement tag. Applicable only when format is PLACEMENT_TAG_TRACKING. */
-  creativeId?: string | undefined;
+  creativeId?: bigint | undefined;
   /** Tag string for serving an ad. */
   impressionTag?: string | undefined;
   /** Tag string to record a click. */
@@ -655,7 +656,7 @@ export type TagDataList = Array<TagData>;
 /** Placement Tag */
 export interface PlacementTag {
   /** Placement ID */
-  placementId?: string | undefined;
+  placementId?: bigint | undefined;
   /** Tags generated for this placement. */
   tagDatas?: TagDataList | undefined;
 }
@@ -671,9 +672,9 @@ export interface GetAccountActiveAdSummariesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Account ID. */
-  summaryAccountId: string;
+  summaryAccountId: bigint;
 }
 export type AccountActiveAdSummaryActiveAdsLimitTierEnum =
   | "ACTIVE_ADS_TIER_40K"
@@ -691,24 +692,24 @@ export interface AccountActiveAdSummary {
   /** Maximum number of active ads allowed for the account. */
   activeAdsLimitTier?: AccountActiveAdSummaryActiveAdsLimitTierEnum | undefined;
   /** Ads that can be activated for the account. */
-  availableAds?: string | undefined;
+  availableAds?: bigint | undefined;
   /** Ads that have been activated for the account */
-  activeAds?: string | undefined;
+  activeAds?: bigint | undefined;
   /** ID of the account. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
 }
 export interface GetAccountPermissionGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Account permission group ID. */
-  id: string;
+  id: bigint;
 }
 /** AccountPermissionGroups contains a mapping of permission group IDs to names. A permission group is a grouping of account permissions. */
 export interface AccountPermissionGroup {
   /** ID of this account permission group. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#accountPermissionGroup". */
   kind?: string | undefined;
   /** Name of this account permission group. */
@@ -718,9 +719,9 @@ export interface GetAccountPermissionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Account permission ID. */
-  id: string;
+  id: bigint;
 }
 export type AccountPermissionLevelEnum = "USER" | "ADMINISTRATOR";
 export type AccountPermissionAccountProfilesItemEnum =
@@ -735,21 +736,21 @@ export interface AccountPermission {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#accountPermission". */
   kind?: string | undefined;
   /** ID of this account permission. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Account profiles associated with this account permission. Possible values are: - "ACCOUNT_PROFILE_BASIC" - "ACCOUNT_PROFILE_STANDARD" */
   accountProfiles?: AccountPermissionAccountProfilesItemEnumList | undefined;
   /** Name of this account permission. */
   name?: string | undefined;
   /** Permission group of this account permission. */
-  permissionGroupId?: string | undefined;
+  permissionGroupId?: bigint | undefined;
 }
 export interface GetAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Account ID. */
-  id: string;
+  id: bigint;
 }
 export type AccountAccountProfileEnum = "ACCOUNT_PROFILE_BASIC" | "ACCOUNT_PROFILE_STANDARD";
 /** Lookback configuration settings. */
@@ -762,7 +763,7 @@ export interface LookbackConfiguration {
 /** Reporting Configuration */
 export interface ReportsConfiguration {
   /** Report generation time zone ID of this account. This is a required field that cannot be changed on update. Acceptable values are: - "1" for "America/New_York" - "2" for "Europe/London" - "3" for "Europe/Paris" - "4" for "Africa/Johannesburg" - "5" for "Asia/Jerusalem" - "6" for "Asia/Shanghai" - "7" for "Asia/Hong_Kong" - "8" for "Asia/Tokyo" - "9" for "Australia/Sydney" - "10" for "Asia/Dubai" - "11" for "America/Los_Angeles" - "12" for "Pacific/Auckland" - "13" for "America/Sao_Paulo" - "16" for "America/Asuncion" - "17" for "America/Chicago" - "18" for "America/Denver" - "19" for "America/St_Johns" - "20" for "Asia/Dhaka" - "21" for "Asia/Jakarta" - "22" for "Asia/Kabul" - "23" for "Asia/Karachi" - "24" for "Asia/Calcutta" - "25" for "Asia/Pyongyang" - "26" for "Asia/Rangoon" - "27" for "Atlantic/Cape_Verde" - "28" for "Atlantic/South_Georgia" - "29" for "Australia/Adelaide" - "30" for "Australia/Lord_Howe" - "31" for "Europe/Moscow" - "32" for "Pacific/Kiritimati" - "35" for "Pacific/Norfolk" - "36" for "Pacific/Tongatapu" */
-  reportGenerationTimeZoneId?: string | undefined;
+  reportGenerationTimeZoneId?: bigint | undefined;
   /** Whether the exposure to conversion report is enabled. This report shows detailed pathway information on up to 10 of the most recent ad exposures seen by a user before converting. */
   exposureToConversionEnabled?: boolean | undefined;
   /** Default lookback windows for new advertisers in this account. */
@@ -780,15 +781,15 @@ export type AccountActiveAdsLimitTierEnum =
 /** Contains properties of a Campaign Manager account. */
 export interface Account {
   /** ID of currency associated with this account. This is a required field. Acceptable values are: - "1" for USD - "2" for GBP - "3" for ESP - "4" for SEK - "5" for CAD - "6" for JPY - "7" for DEM - "8" for AUD - "9" for FRF - "10" for ITL - "11" for DKK - "12" for NOK - "13" for FIM - "14" for ZAR - "15" for IEP - "16" for NLG - "17" for EUR - "18" for KRW - "19" for TWD - "20" for SGD - "21" for CNY - "22" for HKD - "23" for NZD - "24" for MYR - "25" for BRL - "26" for PTE - "28" for CLP - "29" for TRY - "30" for ARS - "31" for PEN - "32" for ILS - "33" for CHF - "34" for VEF - "35" for COP - "36" for GTQ - "37" for PLN - "39" for INR - "40" for THB - "41" for IDR - "42" for CZK - "43" for RON - "44" for HUF - "45" for RUB - "46" for AED - "47" for BGN - "48" for HRK - "49" for MXN - "50" for NGN - "51" for EGP */
-  currencyId?: string | undefined;
+  currencyId?: bigint | undefined;
   /** Locale of this account. Acceptable values are: - "cs" (Czech) - "de" (German) - "en" (English) - "en-GB" (English United Kingdom) - "es" (Spanish) - "fr" (French) - "it" (Italian) - "ja" (Japanese) - "ko" (Korean) - "pl" (Polish) - "pt-BR" (Portuguese Brazil) - "ru" (Russian) - "sv" (Swedish) - "tr" (Turkish) - "zh-CN" (Chinese Simplified) - "zh-TW" (Chinese Traditional) */
   locale?: string | undefined;
   /** Maximum image size allowed for this account, in kilobytes. Value must be greater than or equal to 1. */
-  maximumImageSize?: string | undefined;
+  maximumImageSize?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#account". */
   kind?: string | undefined;
   /** User role permissions available to the user roles of this account. */
-  availablePermissionIds?: StringList | undefined;
+  availablePermissionIds?: LongList | undefined;
   /** Description of this account. */
   description?: string | undefined;
   /** Profile for this account. This is a read-only field that can be left blank. */
@@ -806,25 +807,25 @@ export interface Account {
   /** Name of this account. This is a required field, and must be less than 128 characters long and be globally unique. */
   name?: string | undefined;
   /** ID of the country associated with this account. */
-  countryId?: string | undefined;
+  countryId?: bigint | undefined;
   /** File size limit in kilobytes of Rich Media teaser creatives. Acceptable values are 1 to 10240, inclusive. */
-  teaserSizeLimit?: string | undefined;
+  teaserSizeLimit?: bigint | undefined;
   /** Default placement dimensions for this account. */
-  defaultCreativeSizeId?: string | undefined;
+  defaultCreativeSizeId?: bigint | undefined;
   /** Maximum number of active ads allowed for this account. */
   activeAdsLimitTier?: AccountActiveAdsLimitTierEnum | (string & {}) | undefined;
   /** ID of this account. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Account permissions assigned to this account. */
-  accountPermissionIds?: StringList | undefined;
+  accountPermissionIds?: LongList | undefined;
 }
 export interface GetAccountUserProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** User profile ID. */
-  id: string;
+  id: bigint;
 }
 export type ObjectFilterStatusEnum = "NONE" | "ASSIGNED" | "ALL";
 /** Object Filter. */
@@ -834,7 +835,7 @@ export interface ObjectFilter {
   /** Status of the filter. NONE means the user has access to none of the objects. ALL means the user has access to all objects. ASSIGNED means the user has access to the objects with IDs in the objectIds list. */
   status?: ObjectFilterStatusEnum | (string & {}) | undefined;
   /** Applicable when status is ASSIGNED. The user has access to objects with these object IDs. */
-  objectIds?: StringList | undefined;
+  objectIds?: LongList | undefined;
 }
 export type AccountUserProfileUserAccessTypeEnum =
   | "NORMAL_USER"
@@ -858,15 +859,15 @@ export interface AccountUserProfile {
   /** Locale of the user profile. This is a required field. Acceptable values are: - "cs" (Czech) - "de" (German) - "en" (English) - "en-GB" (English United Kingdom) - "es" (Spanish) - "fr" (French) - "it" (Italian) - "ja" (Japanese) - "ko" (Korean) - "pl" (Polish) - "pt-BR" (Portuguese Brazil) - "ru" (Russian) - "sv" (Swedish) - "tr" (Turkish) - "zh-CN" (Chinese Simplified) - "zh-TW" (Chinese Traditional) */
   locale?: string | undefined;
   /** Account ID of the user profile. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Comments for this user profile. */
   comments?: string | undefined;
   /** User type of the user profile. This is a read-only field that can be left blank. */
   userAccessType?: AccountUserProfileUserAccessTypeEnum | (string & {}) | undefined;
   /** User role ID of the user profile. This is a required field. */
-  userRoleId?: string | undefined;
+  userRoleId?: bigint | undefined;
   /** ID of the user profile. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Email of the user profile. The email address must be linked to a Google Account. This field is required on insertion and is read-only after insertion. */
   email?: string | undefined;
   /** Filter that describes which advertisers are visible to the user profile. */
@@ -876,7 +877,7 @@ export interface AccountUserProfile {
   /** Filter that describes which campaigns are visible to the user profile. */
   campaignFilter?: ObjectFilter | undefined;
   /** Subaccount ID of the user profile. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Trafficker type of this user profile. This is a read-only field. */
   traffickerType?: AccountUserProfileTraffickerTypeEnum | (string & {}) | undefined;
 }
@@ -884,9 +885,9 @@ export interface GetAdsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Ad ID. */
-  id: string;
+  id: bigint;
 }
 export type DimensionValueMatchTypeEnum =
   | "EXACT"
@@ -913,7 +914,7 @@ export interface PlacementAssignment {
   /** Dimension value for the ID of the placement. This is a read-only, auto-generated field. */
   placementIdDimensionValue?: DimensionValue | undefined;
   /** ID of the placement to be assigned. This is a required field. */
-  placementId?: string | undefined;
+  placementId?: bigint | undefined;
   /** Whether the placement to be assigned requires SSL. This is a read-only field that is auto-generated when the ad is inserted or updated. */
   sslRequired?: boolean | undefined;
   /** Whether this placement assignment is active. When true, the placement will be included in the ad's rotation. */
@@ -923,12 +924,12 @@ export type PlacementAssignmentList = Array<PlacementAssignment>;
 /** Modification timestamp. */
 export interface LastModifiedInfo {
   /** Timestamp of the last change in milliseconds since epoch. */
-  time?: string | undefined;
+  time?: bigint | undefined;
 }
 /** Contains information about a region that can be targeted by ads. */
 export interface Region {
   /** DART ID of this region. */
-  dartId?: string | undefined;
+  dartId?: bigint | undefined;
   /** Region code. */
   regionCode?: string | undefined;
   /** Name of this region. */
@@ -938,25 +939,25 @@ export interface Region {
   /** Country code of the country to which this region belongs. */
   countryCode?: string | undefined;
   /** DART ID of the country to which this region belongs. */
-  countryDartId?: string | undefined;
+  countryDartId?: bigint | undefined;
 }
 export type RegionList = Array<Region>;
 /** Contains information about a city that can be targeted by ads. */
 export interface City {
   /** DART ID of the country to which this city belongs. */
-  countryDartId?: string | undefined;
+  countryDartId?: bigint | undefined;
   /** Metro region code of the metro region (DMA) to which this city belongs. */
   metroCode?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#city". */
   kind?: string | undefined;
   /** ID of the metro region (DMA) to which this city belongs. */
-  metroDmaId?: string | undefined;
+  metroDmaId?: bigint | undefined;
   /** DART ID of the region to which this city belongs. */
-  regionDartId?: string | undefined;
+  regionDartId?: bigint | undefined;
   /** Country code of the country to which this city belongs. */
   countryCode?: string | undefined;
   /** DART ID of this city. This is the ID used for targeting and generating reports. */
-  dartId?: string | undefined;
+  dartId?: bigint | undefined;
   /** Region code of the region to which this city belongs. */
   regionCode?: string | undefined;
   /** Name of this city. */
@@ -966,7 +967,7 @@ export type CityList = Array<City>;
 /** Contains information about a postal code that can be targeted by ads. */
 export interface PostalCode {
   /** DART ID of the country to which this postal code belongs. */
-  countryDartId?: string | undefined;
+  countryDartId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#postalCode". */
   kind?: string | undefined;
   /** Country code of the country to which this postal code belongs. */
@@ -1004,13 +1005,13 @@ export interface Country {
   /** Output only. The TV data providers supported in this country. */
   tvDataProviders?: CountryTvDataProvidersItemEnumList | undefined;
   /** DART ID of this country. This is the ID used for targeting and generating reports. */
-  dartId?: string | undefined;
+  dartId?: bigint | undefined;
 }
 export type CountryList = Array<Country>;
 /** Contains information about a metro region that can be targeted by ads. */
 export interface Metro {
   /** DMA ID of this metro region. This is the ID used for targeting and generating reports, and is equivalent to metro_code. */
-  dmaId?: string | undefined;
+  dmaId?: bigint | undefined;
   /** Name of this metro region. */
   name?: string | undefined;
   /** Metro code of this metro region. This is equivalent to dma_id. */
@@ -1018,11 +1019,11 @@ export interface Metro {
   /** Country code of the country to which this metro region belongs. */
   countryCode?: string | undefined;
   /** DART ID of this metro region. */
-  dartId?: string | undefined;
+  dartId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#metro". */
   kind?: string | undefined;
   /** DART ID of the country to which this metro region belongs. */
-  countryDartId?: string | undefined;
+  countryDartId?: bigint | undefined;
 }
 export type MetroList = Array<Metro>;
 /** Geographical Targeting. */
@@ -1060,9 +1061,9 @@ export type DeliverySchedulePriorityEnum =
 /** Frequency Cap. */
 export interface FrequencyCap {
   /** Number of times an individual user can be served the ad within the specified duration. Acceptable values are 1 to 15, inclusive. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** Duration of time, in seconds, for this frequency cap. The maximum duration is 90 days. Acceptable values are 1 to 7776000, inclusive. */
-  duration?: string | undefined;
+  duration?: bigint | undefined;
 }
 /** Delivery Schedule. */
 export interface DeliverySchedule {
@@ -1073,18 +1074,18 @@ export interface DeliverySchedule {
   /** Limit on the number of times an individual user can be served the ad within a specified period of time. */
   frequencyCap?: FrequencyCap | undefined;
   /** Impression ratio for this ad. This ratio determines how often each ad is served relative to the others. For example, if ad A has an impression ratio of 1 and ad B has an impression ratio of 3, then Campaign Manager will serve ad B three times as often as ad A. Acceptable values are 1 to 10, inclusive. */
-  impressionRatio?: string | undefined;
+  impressionRatio?: bigint | undefined;
 }
 /** Contains information about a browser that can be targeted by ads. */
 export interface Browser {
   /** Minor version number (number after first dot on left) of this browser. For example, for Chrome 5.0.375.86 beta, this field should be set to 0. An asterisk (*) may be used to target any version number, and a question mark (?) may be used to target cases where the version number cannot be identified. For example, Chrome *.* targets any version of Chrome: 1.2, 2.5, 3.5, and so on. Chrome 3.* targets Chrome 3.1, 3.5, but not 4.0. Firefox ?.? targets cases where the ad server knows the browser is Firefox but can't tell which version it is. */
   minorVersion?: string | undefined;
   /** ID referring to this grouping of browser and version numbers. This is the ID used for targeting. */
-  browserVersionId?: string | undefined;
+  browserVersionId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#browser". */
   kind?: string | undefined;
   /** DART ID of this browser. This is the ID used when generating reports. */
-  dartId?: string | undefined;
+  dartId?: bigint | undefined;
   /** Name of this browser. */
   name?: string | undefined;
   /** Major version number (leftmost number) of this browser. For example, for Chrome 5.0.376.86 beta, this field should be set to 5. An asterisk (*) may be used to target any version number, and a question mark (?) may be used to target cases where the version number cannot be identified. For example, Chrome *.* targets any version of Chrome: 1.2, 2.5, 3.5, and so on. Chrome 3.* targets Chrome 3.1, 3.5, but not 4.0. Firefox ?.? targets cases where the ad server knows the browser is Firefox but can't tell which version it is. */
@@ -1100,7 +1101,7 @@ export interface OperatingSystem {
   /** Name of this operating system. */
   name?: string | undefined;
   /** DART ID of this operating system. This is the ID used for targeting. */
-  dartId?: string | undefined;
+  dartId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#operatingSystem". */
   kind?: string | undefined;
 }
@@ -1113,7 +1114,7 @@ export interface OperatingSystemVersion {
   /** Minor version (number after the first dot) of this operating system version. */
   minorVersion?: string | undefined;
   /** ID of this operating system version. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Major version (leftmost number) of this operating system version. */
   majorVersion?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#operatingSystemVersion". */
@@ -1124,7 +1125,7 @@ export type OperatingSystemList = Array<OperatingSystem>;
 /** Contains information about an internet connection type that can be targeted by ads. Clients can use the connection type to target mobile vs. broadband users. */
 export interface ConnectionType {
   /** ID of this connection type. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#connectionType". */
   kind?: string | undefined;
   /** Name of this connection type. */
@@ -1134,7 +1135,7 @@ export type ConnectionTypeList = Array<ConnectionType>;
 /** Contains information about a platform type that can be targeted by ads. */
 export interface PlatformType {
   /** ID of this platform type. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Name of this platform type. */
   name?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#platformType". */
@@ -1144,13 +1145,13 @@ export type PlatformTypeList = Array<PlatformType>;
 /** Contains information about a mobile carrier that can be targeted by ads. */
 export interface MobileCarrier {
   /** DART ID of the country to which this mobile carrier belongs. */
-  countryDartId?: string | undefined;
+  countryDartId?: bigint | undefined;
   /** Name of this mobile carrier. */
   name?: string | undefined;
   /** Country code of the country to which this mobile carrier belongs. */
   countryCode?: string | undefined;
   /** ID of this mobile carrier. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#mobileCarrier". */
   kind?: string | undefined;
 }
@@ -1176,7 +1177,7 @@ export type CreativeGroupAssignmentCreativeGroupNumberEnum =
 /** Creative Group Assignment. */
 export interface CreativeGroupAssignment {
   /** ID of the creative group to be assigned. */
-  creativeGroupId?: string | undefined;
+  creativeGroupId?: bigint | undefined;
   /** Creative group number of the creative group assignment. */
   creativeGroupNumber?: CreativeGroupAssignmentCreativeGroupNumberEnum | (string & {}) | undefined;
 }
@@ -1184,7 +1185,7 @@ export type CreativeGroupAssignmentList = Array<CreativeGroupAssignment>;
 /** Properties of inheriting and overriding the default click-through event tag. A campaign may override the event tag defined at the advertiser level, and an ad may also override the campaign's setting further. */
 export interface DefaultClickThroughEventTagProperties {
   /** ID of the click-through event tag to apply to all ads in this entity's scope. */
-  defaultClickThroughEventTagId?: string | undefined;
+  defaultClickThroughEventTagId?: bigint | undefined;
   /** Whether this entity should override the inherited default click-through event tag with its own defined value. */
   overrideInheritedEventTag?: boolean | undefined;
 }
@@ -1193,7 +1194,7 @@ export interface ClickThroughUrl {
   /** Read-only convenience field representing the actual URL that will be used for this click-through. The URL is computed as follows: - If defaultLandingPage is enabled then the campaign's default landing page URL is assigned to this field. - If defaultLandingPage is not enabled and a landingPageId is specified then that landing page's URL is assigned to this field. - If neither of the above cases apply, then the customClickThroughUrl is assigned to this field. */
   computedClickThroughUrl?: string | undefined;
   /** ID of the landing page for the click-through URL. Applicable if the defaultLandingPage field is set to false. */
-  landingPageId?: string | undefined;
+  landingPageId?: bigint | undefined;
   /** Custom click-through URL. Applicable if the defaultLandingPage field is set to false and the landingPageId field is left unset. */
   customClickThroughUrl?: string | undefined;
   /** Whether the campaign default landing page is used. */
@@ -1202,7 +1203,7 @@ export interface ClickThroughUrl {
 /** Event tag override information. */
 export interface EventTagOverride {
   /** ID of this event tag override. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Whether this override is enabled. */
   enabled?: boolean | undefined;
 }
@@ -1234,7 +1235,7 @@ export interface Language {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#language". */
   kind?: string | undefined;
   /** Language ID of this language. This is the ID used for targeting and generating reports. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type LanguageList = Array<Language>;
 /** Language Targeting. */
@@ -1262,7 +1263,7 @@ export interface Size {
   /** Height of this size. Acceptable values are 0 to 32767, inclusive. */
   height?: number | undefined;
   /** ID of this size. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#size". */
   kind?: string | undefined;
   /** Width of this size. Acceptable values are 0 to 32767, inclusive. */
@@ -1284,7 +1285,7 @@ export type CreativeRotationTypeEnum =
 /** Rich Media Exit Override. */
 export interface RichMediaExitOverride {
   /** ID for the override to refer to a specific exit in the creative. */
-  exitId?: string | undefined;
+  exitId?: bigint | undefined;
   /** Whether to use the clickThroughUrl. If false, the creative-level exit will be used. */
   enabled?: boolean | undefined;
   /** Click-through URL of this rich media exit override. Applicable if the enabled field is set to true. */
@@ -1294,7 +1295,7 @@ export type RichMediaExitOverrideList = Array<RichMediaExitOverride>;
 /** Companion Click-through override. */
 export interface CompanionClickThroughOverride {
   /** ID of the creative for this companion click-through override. */
-  creativeId?: string | undefined;
+  creativeId?: bigint | undefined;
   /** Click-through URL of this companion click-through override. */
   clickThroughUrl?: ClickThroughUrl | undefined;
 }
@@ -1309,7 +1310,7 @@ export interface CreativeAssignment {
   /** Sequence number of the creative assignment, applicable when the rotation type is CREATIVE_ROTATION_TYPE_SEQUENTIAL. Acceptable values are 1 to 65535, inclusive. */
   sequence?: number | undefined;
   /** ID of the creative to be assigned. This is a required field. */
-  creativeId?: string | undefined;
+  creativeId?: bigint | undefined;
   /** Creative group assignments for this creative assignment. Only one assignment per creative group number is allowed for a maximum of two assignments. */
   creativeGroupAssignments?: CreativeGroupAssignmentList | undefined;
   endTime?: string | undefined;
@@ -1330,7 +1331,7 @@ export type CreativeAssignmentList = Array<CreativeAssignment>;
 /** Creative Rotation. */
 export interface CreativeRotation {
   /** Creative optimization configuration that is used by this ad. It should refer to one of the existing optimization configurations in the ad's campaign. If it is unset or set to 0, then the campaign's default optimization configuration will be used for this ad. */
-  creativeOptimizationConfigurationId?: string | undefined;
+  creativeOptimizationConfigurationId?: bigint | undefined;
   /** Strategy for calculating weights. Used with CREATIVE_ROTATION_TYPE_RANDOM. */
   weightCalculationStrategy?:
     | CreativeRotationWeightCalculationStrategyEnum
@@ -1374,7 +1375,7 @@ export interface Ad {
   /** Information about the most recent modification of this ad. This is a read-only field. */
   lastModifiedInfo?: LastModifiedInfo | undefined;
   /** Subaccount ID of this ad. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Geographical targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
   geoTargeting?: GeoTargeting | undefined;
   /** Delivery schedule information for this ad. Applicable when type is AD_SERVING_STANDARD_AD or AD_SERVING_TRACKING. This field along with subfields priority and impressionRatio are required on insertion when type is AD_SERVING_STANDARD_AD. */
@@ -1390,7 +1391,7 @@ export interface Ad {
   /** Creative group assignments for this ad. Applicable when type is AD_SERVING_CLICK_TRACKER. Only one assignment per creative group number is allowed for a maximum of two assignments. */
   creativeGroupAssignments?: CreativeGroupAssignmentList | undefined;
   /** Audience segment ID that is being targeted for this ad. Applicable when type is AD_SERVING_STANDARD_AD. */
-  audienceSegmentId?: string | undefined;
+  audienceSegmentId?: bigint | undefined;
   /** Default click-through event tag properties for this ad. */
   defaultClickThroughEventTagProperties?: DefaultClickThroughEventTagProperties | undefined;
   /** Click-through URL for this ad. This is a required field on insertion. Applicable when type is AD_SERVING_CLICK_TRACKER. */
@@ -1406,7 +1407,7 @@ export interface Ad {
   /** Optional. Contextual keyword targeting information for this ad. */
   contextualKeywordTargeting?: ContextualKeywordTargeting | undefined;
   /** ID of this ad. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   endTime?: string | undefined;
   /** Language targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
   languageTargeting?: LanguageTargeting | undefined;
@@ -1417,7 +1418,7 @@ export interface Ad {
   /** Type of ad. This is a required field on insertion. Note that default ads ( AD_SERVING_DEFAULT_AD) cannot be created directly (see Creative resource). */
   type?: AdTypeEnum | (string & {}) | undefined;
   /** Account ID of this ad. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#ad". */
   kind?: string | undefined;
   startTime?: string | undefined;
@@ -1436,11 +1437,11 @@ export interface Ad {
   /** Remarketing list targeting expression for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
   remarketingListExpression?: ListTargetingExpression | undefined;
   /** Targeting template ID, used to apply preconfigured targeting information to this ad. This cannot be set while any of dayPartTargeting, geoTargeting, keyValueTargetingExpression, languageTargeting, remarketingListExpression, or technologyTargeting are set. Applicable when type is AD_SERVING_STANDARD_AD. */
-  targetingTemplateId?: string | undefined;
+  targetingTemplateId?: bigint | undefined;
   /** Advertiser ID of this ad. This is a required field on insertion. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Campaign ID of this ad. This is a required field on insertion. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Time and day targeting information for this ad. This field must be left blank if the ad is using a targeting template. Applicable when type is AD_SERVING_STANDARD_AD. */
   dayPartTargeting?: DayPartTargeting | undefined;
   /** Whether this ad requires ssl. This is a read-only field that is auto-generated when the ad is inserted or updated. */
@@ -1452,28 +1453,28 @@ export interface GetAdvertiserGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Advertiser group ID. */
-  id: string;
+  id: bigint;
 }
 /** Groups advertisers together so that reports can be generated for the entire group at once. */
 export interface AdvertiserGroup {
   /** Account ID of this advertiser group. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiserGroup". */
   kind?: string | undefined;
   /** Name of this advertiser group. This is a required field and must be less than 256 characters long and unique among advertiser groups of the same account. */
   name?: string | undefined;
   /** ID of this advertiser group. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export interface GetAdvertiserLandingPagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Landing page ID. */
-  id: string;
+  id: bigint;
 }
 export type MobileAppDirectoryEnum =
   | "UNKNOWN"
@@ -1509,7 +1510,7 @@ export interface DeepLink {
   /** The URL of the mobile app being linked to. */
   appUrl?: string | undefined;
   /** Ads served to users on these remarketing lists will use this deep link. Applicable when mobileApp.directory is APPLE_APP_STORE. */
-  remarketingListIds?: StringList | undefined;
+  remarketingListIds?: LongList | undefined;
   /** The mobile app targeted by this deep link. */
   mobileApp?: MobileApp | undefined;
 }
@@ -1517,7 +1518,7 @@ export type DeepLinkList = Array<DeepLink>;
 /** Contains information about where a user's browser is taken after the user clicks an ad. */
 export interface LandingPage {
   /** ID of this landing page. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#landingPage". */
   kind?: string | undefined;
   /** Links that will direct the user to a mobile app, if installed. */
@@ -1525,7 +1526,7 @@ export interface LandingPage {
   /** URL of this landing page. This is a required field. */
   url?: string | undefined;
   /** Advertiser ID of this landing page. This is a required field. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Name of this landing page. This is a required field. It must be less than 256 characters long. */
   name?: string | undefined;
   /** Whether this landing page has been archived. */
@@ -1535,9 +1536,9 @@ export interface GetAdvertisersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Advertiser ID. */
-  id: string;
+  id: bigint;
 }
 export type AdvertiserStatusEnum = "APPROVED" | "ON_HOLD";
 export type AdvertiserEuPoliticalAdsDeclarationEnum =
@@ -1575,15 +1576,15 @@ export interface Advertiser {
   /** Dimension value for the ID of this advertiser. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
   /** Original floodlight configuration before any sharing occurred. Set the floodlightConfigurationId of this advertiser to originalFloodlightConfigurationId to unshare the advertiser's current floodlight configuration. You cannot unshare an advertiser's floodlight configuration if the shared configuration has activities associated with any campaign or placement. */
-  originalFloodlightConfigurationId?: string | undefined;
+  originalFloodlightConfigurationId?: bigint | undefined;
   /** Account ID of this advertiser.This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** ID of the click-through event tag to apply by default to the landing pages of this advertiser's campaigns. */
-  defaultClickThroughEventTagId?: string | undefined;
+  defaultClickThroughEventTagId?: bigint | undefined;
   /** Subaccount ID of this advertiser.This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** ID of this advertiser. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Name of this advertiser. This is a required field and must be less than 256 characters long and unique among advertisers of the same account. */
   name?: string | undefined;
   /** Optional. Whether the advertiser plans to serve EU political ads. */
@@ -1597,11 +1598,11 @@ export interface Advertiser {
   /** Measurement partner advertiser link for tag wrapping. */
   measurementPartnerLink?: MeasurementPartnerAdvertiserLink | undefined;
   /** Floodlight configuration ID of this advertiser. The floodlight configuration ID will be created automatically, so on insert this field should be left blank. This field can be set to another advertiser's floodlight configuration ID in order to share that advertiser's floodlight configuration with this advertiser, so long as: - This advertiser's original floodlight configuration is not already associated with floodlight activities or floodlight activity groups. - This advertiser's original floodlight configuration is not already shared with another advertiser. */
-  floodlightConfigurationId?: string | undefined;
+  floodlightConfigurationId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#advertiser". */
   kind?: string | undefined;
   /** ID of the advertiser group this advertiser belongs to. You can group advertisers for reporting purposes, allowing you to see aggregated information for all advertisers in each group. */
-  advertiserGroupId?: string | undefined;
+  advertiserGroupId?: bigint | undefined;
   /** Suspension status of this advertiser. */
   suspended?: boolean | undefined;
 }
@@ -1609,9 +1610,9 @@ export interface GetBillingProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Billing Profile ID. */
-  id: string;
+  id: bigint;
 }
 export type BillingProfileStatusEnum = "UNDER_REVIEW" | "ACTIVE" | "ARCHIVED";
 export type BillingProfileInvoiceLevelEnum =
@@ -1641,7 +1642,7 @@ export interface BillingProfile {
   /** Billing currency code in ISO 4217 format.This is a read-only field. */
   currencyCode?: string | undefined;
   /** ID of this billing profile. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Purchase order (PO) for this billing profile. This PO number is used in the invoices for all of the advertisers in this billing profile. */
   purchaseOrder?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#billingProfile". */
@@ -1651,9 +1652,9 @@ export interface GetCampaignsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Campaign ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type MeasurementPartnerCampaignLinkMeasurementPartnerEnum =
   | "NONE"
@@ -1690,7 +1691,7 @@ export interface OptimizationActivity {
   /** Weight associated with this optimization. The weight assigned will be understood in proportion to the weights assigned to the other optimization activities. Value must be greater than or equal to 1. */
   weight?: number | undefined;
   /** Floodlight activity ID of this optimization activity. This is a required field. */
-  floodlightActivityId?: string | undefined;
+  floodlightActivityId?: bigint | undefined;
   /** Dimension value for the ID of the floodlight activity. This is a read-only, auto-generated field. */
   floodlightActivityIdDimensionValue?: DimensionValue | undefined;
 }
@@ -1713,7 +1714,7 @@ export interface CreativeOptimizationConfiguration {
   /** Name of this creative optimization config. This is a required field and must be less than 129 characters long. */
   name?: string | undefined;
   /** ID of this creative optimization config. This field is auto-generated when the campaign is inserted or updated. It can be null for existing campaigns. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type CreativeOptimizationConfigurationList = Array<CreativeOptimizationConfiguration>;
 export type CampaignEuPoliticalAdsDeclarationEnum =
@@ -1724,7 +1725,7 @@ export interface AudienceSegment {
   /** Weight allocated to this segment. The weight assigned will be understood in proportion to the weights assigned to other segments in the same segment group. Acceptable values are 1 to 1000, inclusive. */
   allocation?: number | undefined;
   /** ID of this audience segment. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Name of this audience segment. This is a required field and must be less than 65 characters long. */
   name?: string | undefined;
 }
@@ -1736,7 +1737,7 @@ export interface AudienceSegmentGroup {
   /** Audience segments assigned to this group. The number of segments must be between 2 and 100. */
   audienceSegments?: AudienceSegmentList | undefined;
   /** ID of this audience segment group. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export type AudienceSegmentGroupList = Array<AudienceSegmentGroup>;
 /** Contains properties of a Campaign Manager campaign. */
@@ -1746,16 +1747,16 @@ export interface Campaign {
   /** Dimension value for the advertiser ID of this campaign. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
   /** ID of this campaign. This is a read-only auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Advertiser ID of this campaign. This is a required field. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   endDate?: string | undefined;
   /** Measurement partner campaign link for tag wrapping. */
   measurementPartnerLink?: MeasurementPartnerCampaignLink | undefined;
   /** Name of this campaign. This is a required field and must be less than 512 characters long and unique among campaigns of the same advertiser. */
   name?: string | undefined;
   /** Advertiser group ID of the associated advertiser. */
-  advertiserGroupId?: string | undefined;
+  advertiserGroupId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#campaign". */
   kind?: string | undefined;
   /** Ad blocking settings for this campaign. */
@@ -1763,7 +1764,7 @@ export interface Campaign {
   /** Arbitrary comments about this campaign. Must be less than 256 characters long. */
   comment?: string | undefined;
   /** The default landing page ID for this campaign. */
-  defaultLandingPageId?: string | undefined;
+  defaultLandingPageId?: bigint | undefined;
   /** Additional creative optimization configurations for the campaign. */
   additionalCreativeOptimizationConfigurations?: CreativeOptimizationConfigurationList | undefined;
   /** Optional. Whether the campaign has EU political ads. Campaign Manager 360 doesn't allow campaigns with EU political ads to serve in the EU. They can still serve in other regions. */
@@ -1775,7 +1776,7 @@ export interface Campaign {
   /** Information about the creation of this campaign. This is a read-only field. */
   createInfo?: LastModifiedInfo | undefined;
   /** Account ID of this campaign. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Information about the most recent modification of this campaign. This is a read-only field. */
   lastModifiedInfo?: LastModifiedInfo | undefined;
   /** Click-through URL suffix override properties for this campaign. */
@@ -1789,9 +1790,9 @@ export interface Campaign {
   /** Audience segment groups assigned to this campaign. Cannot have more than 300 segment groups. */
   audienceSegmentGroups?: AudienceSegmentGroupList | undefined;
   /** List of creative group IDs that are assigned to the campaign. */
-  creativeGroupIds?: StringList | undefined;
+  creativeGroupIds?: LongList | undefined;
   /** Subaccount ID of this campaign. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   startDate?: string | undefined;
   /** Overrides that can be used to activate or deactivate advertiser event tags. */
   eventTagOverrides?: EventTagOverrideList | undefined;
@@ -1800,31 +1801,31 @@ export interface GetChangeLogsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Change log ID. */
-  id: string;
+  id: bigint;
 }
 /** Describes a change that a user has made to a resource. */
 export interface ChangeLog {
   /** Subaccount ID of the modified object. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Account ID of the modified object. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Object type of the change log. */
   objectType?: string | undefined;
   changeTime?: string | undefined;
   /** Transaction ID of this change log. When a single API call results in many changes, each change will have a separate ID in the change log but will share the same transactionId. */
-  transactionId?: string | undefined;
+  transactionId?: bigint | undefined;
   /** New value of the object field. */
   newValue?: string | undefined;
   /** Old value of the object field. */
   oldValue?: string | undefined;
   /** ID of the user who modified the object. */
-  userProfileId?: string | undefined;
+  userProfileId?: bigint | undefined;
   /** Action which caused the change. */
   action?: string | undefined;
   /** ID of the object of this change log. The object could be a campaign, placement, ad, or other type. */
-  objectId?: string | undefined;
+  objectId?: bigint | undefined;
   /** Field name of the object which changed. */
   fieldName?: string | undefined;
   /** User profile name of the user who modified the object. */
@@ -1832,31 +1833,31 @@ export interface ChangeLog {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#changeLog". */
   kind?: string | undefined;
   /** ID of this change log. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export interface GetConnectionTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Connection type ID. */
-  id: string;
+  id: bigint;
 }
 export interface GetContentCategoriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Content category ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface ContentCategory {
   /** Name of this content category. This is a required field and must be less than 256 characters long and unique among content categories of the same account. */
   name?: string | undefined;
   /** Account ID of this content category. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** ID of this content category. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#contentCategory". */
   kind?: string | undefined;
 }
@@ -1864,44 +1865,44 @@ export interface GetCountriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Country DART ID. */
-  dartId: string;
+  dartId: bigint;
 }
 export interface GetCreativeFieldsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Creative Field ID */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Contains properties of a creative field. */
 export interface CreativeField {
   /** Account ID of this creative field. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeField". */
   kind?: string | undefined;
   /** Subaccount ID of this creative field. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Name of this creative field. This is a required field and must be less than 256 characters long and unique among creative fields of the same advertiser. */
   name?: string | undefined;
   /** Advertiser ID of this creative field. This is a required field on insertion. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
   /** ID of this creative field. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export interface GetCreativeFieldValuesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Creative Field Value ID */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Creative field ID for this creative field value. */
-  creativeFieldId: string;
+  creativeFieldId: bigint;
 }
 /** Contains properties of a creative field value. */
 export interface CreativeFieldValue {
@@ -1910,32 +1911,32 @@ export interface CreativeFieldValue {
   /** Value of this creative field value. It needs to be less than 256 characters in length and unique per creative field. */
   value?: string | undefined;
   /** ID of this creative field value. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export interface GetCreativeGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Creative group ID. */
-  id: string;
+  id: bigint;
 }
 /** Contains properties of a creative group. */
 export interface CreativeGroup {
   /** Subgroup of the creative group. Assign your creative groups to a subgroup in order to filter or manage them more easily. This field is required on insertion and is read-only after insertion. Acceptable values are 1 to 2, inclusive. */
   groupNumber?: number | undefined;
   /** Advertiser ID of this creative group. This is a required field on insertion. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeGroup". */
   kind?: string | undefined;
   /** ID of this creative group. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Name of this creative group. This is a required field and must be less than 256 characters long and unique among creative groups of the same advertiser. */
   name?: string | undefined;
   /** Account ID of this creative group. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Subaccount ID of this creative group. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
 }
@@ -1943,9 +1944,9 @@ export interface GetCreativesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Creative ID. */
-  id: string;
+  id: bigint;
 }
 export type CreativeCompatibilityItemEnum =
   | "DISPLAY"
@@ -1964,7 +1965,7 @@ export interface CreativeClickThroughUrl {
   /** Custom click-through URL. Applicable if the landingPageId field is left unset. */
   customClickThroughUrl?: string | undefined;
   /** ID of the landing page for the click-through URL. */
-  landingPageId?: string | undefined;
+  landingPageId?: bigint | undefined;
 }
 export type PopupWindowPropertiesPositionTypeEnum = "CENTER" | "COORDINATES";
 /** Offset Position. */
@@ -2019,7 +2020,7 @@ export interface CreativeCustomEvent {
   /** Properties for rich media popup windows. This field is used only for exit events. */
   popupWindowProperties?: PopupWindowProperties | undefined;
   /** Unique ID of this event used by Reporting and Data Transfer. This is a read-only field. */
-  advertiserCustomEventId?: string | undefined;
+  advertiserCustomEventId?: bigint | undefined;
   /** Artwork label column, used to link events in Campaign Manager back to events in Studio. This is a required field and should not be modified after insertion. */
   artworkLabel?: string | undefined;
   /** Video reporting ID, used to differentiate multiple videos in a single creative. This is a read-only field. */
@@ -2027,7 +2028,7 @@ export interface CreativeCustomEvent {
   /** Target type used by the event. */
   targetType?: CreativeCustomEventTargetTypeEnum | (string & {}) | undefined;
   /** ID of this event. This is a required field and should not be modified after insertion. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Type of the event. This is a read-only field. */
   advertiserCustomEventType?:
     | CreativeCustomEventAdvertiserCustomEventTypeEnum
@@ -2267,7 +2268,7 @@ export interface CreativeAsset {
   /** zIndex value of an asset. Applicable to the following creative types: all RICH_MEDIA.Additionally, only applicable to assets whose displayType is NOT one of the following types: ASSET_DISPLAY_TYPE_INPAGE or ASSET_DISPLAY_TYPE_OVERLAY. Acceptable values are -999999999 to 999999999, inclusive. */
   zIndex?: number | undefined;
   /** Numeric ID of this creative asset. This is a required field and should not be modified. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Whether the backup asset is original or changed by the user in Campaign Manager. Applicable to the following creative types: all RICH_MEDIA. */
   originalBackup?: boolean | undefined;
   /** Whether the asset is vertically locked. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
@@ -2303,7 +2304,7 @@ export interface CreativeAsset {
   /** File name of zip file. This is a read-only field. Applicable to the following creative types: HTML5_BANNER. */
   zipFilename?: string | undefined;
   /** File size associated with this creative asset. This is a read-only field. Applicable to all but the following creative types: all REDIRECT and TRACKING_TEXT. */
-  fileSize?: string | undefined;
+  fileSize?: bigint | undefined;
   /** Artwork type of rich media creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA. */
   artworkType?: CreativeAssetArtworkTypeEnum | (string & {}) | undefined;
   /** Exit event configured for the backup image. Applicable to the following creative types: all RICH_MEDIA. */
@@ -2311,7 +2312,7 @@ export interface CreativeAsset {
   /** List of feature dependencies for the creative asset that are detected by Campaign Manager. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative correctly. This is a read-only, auto-generated field. Applicable to the following creative types: HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
   detectedFeatures?: CreativeAssetDetectedFeaturesItemEnumList | undefined;
   /** List of companion creatives assigned to an in-stream video creative asset. Acceptable values include IDs of existing flash and image creatives. Applicable to INSTREAM_VIDEO creative type with dynamicAssetSelection set to true. */
-  companionCreativeIds?: StringList | undefined;
+  companionCreativeIds?: LongList | undefined;
   /** Initial wait time type before making the asset visible. Applicable to the following creative types: all RICH_MEDIA. */
   startTimeType?: CreativeAssetStartTimeTypeEnum | (string & {}) | undefined;
   /** Detected duration for audio or video asset. This is a read-only field. Applicable to the following creative types: INSTREAM_AUDIO, INSTREAM_VIDEO and all VPAID. */
@@ -2381,9 +2382,9 @@ export interface AdditionalAsset {
 /** Creative Field Assignment. */
 export interface CreativeFieldAssignment {
   /** ID of the creative field. */
-  creativeFieldId?: string | undefined;
+  creativeFieldId?: bigint | undefined;
   /** ID of the creative field value. */
-  creativeFieldValueId?: string | undefined;
+  creativeFieldValueId?: bigint | undefined;
 }
 export type CreativeFieldAssignmentList = Array<CreativeFieldAssignment>;
 export type FsCommandPositionOptionEnum = "CENTERED" | "DISTANCE_FROM_TOP_LEFT_CORNER";
@@ -2534,7 +2535,7 @@ export interface Creative {
   /** The internal Flash version for this creative as calculated by Studio. This is a read-only field. Applicable to the following creative types: FLASH_INPAGE all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
   requiredFlashVersion?: number | undefined;
   /** Studio advertiser ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  studioAdvertiserId?: string | undefined;
+  studioAdvertiserId?: bigint | undefined;
   /** Override CSS value for rich media creatives. Applicable to the following creative types: all RICH_MEDIA. */
   overrideCss?: string | undefined;
   /** List of timer events configured for the creative. For DISPLAY_IMAGE_GALLERY creatives, these are read-only and auto-generated from clickTags. Applicable to the following creative types: DISPLAY_IMAGE_GALLERY, all RICH_MEDIA, and all VPAID. Applicable to DISPLAY when the primary asset is not HTML_IMAGE. */
@@ -2542,9 +2543,9 @@ export interface Creative {
   /** Creative audio or video duration in seconds. This is a read-only field. Applicable to the following creative types: INSTREAM_VIDEO, INSTREAM_AUDIO, all RICH_MEDIA, and all VPAID. */
   mediaDuration?: number | undefined;
   /** ID of current rendering version. This is a read-only field. Applicable to all creative types. */
-  renderingId?: string | undefined;
+  renderingId?: bigint | undefined;
   /** ID of this creative. This is a read-only, auto-generated field. Applicable to all creative types. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Custom key-values for a Rich Media creative. Key-values let you customize the creative settings of a Rich Media ad running on your site without having to contact the advertiser. You can use key-values to dynamically change the look or functionality of a creative. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
   customKeyValues?: StringList | undefined;
   /** Ad parameters user for VPAID creative. This is a read-only field. Applicable to the following creative types: all VPAID. */
@@ -2583,11 +2584,11 @@ export interface Creative {
   /** URL of hosted image or hosted video or another ad tag. For INSTREAM_VIDEO_REDIRECT creatives this is the in-stream video redirect URL. The standard for a VAST (Video Ad Serving Template) ad response allows for a redirect link to another VAST 2.0 or 3.0 call. This is a required field when applicable. Applicable to the following creative types: DISPLAY_REDIRECT, INTERNAL_REDIRECT, INTERSTITIAL_INTERNAL_REDIRECT, and INSTREAM_VIDEO_REDIRECT */
   redirectUrl?: string | undefined;
   /** Combined size of all creative assets. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  totalFileSize?: string | undefined;
+  totalFileSize?: bigint | undefined;
   /** Online behavioral advertising icon to be added to the creative. Applicable to the following creative types: all INSTREAM_VIDEO. */
   obaIcon?: ObaIcon | undefined;
   /** Required. Advertiser ID of this creative. This is a required field. Applicable to all creative types. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Assets associated with a creative. Applicable to all but the following creative types: INTERNAL_REDIRECT, INTERSTITIAL_INTERNAL_REDIRECT, and REDIRECT */
   creativeAssets?: CreativeAssetList | undefined;
   /** The version number helps you keep track of multiple versions of your creative in your reports. The version number will always be auto-generated during insert operations to start at 1. For tracking creatives the version cannot be incremented and will always remain at 1. For all other creative types the version can be incremented only by 1 during update operations. In addition, the version will be automatically incremented by 1 when undergoing Rich Media creative merging. Applicable to all creative types. */
@@ -2599,9 +2600,9 @@ export interface Creative {
   /** Type of artwork used for the creative. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
   artworkType?: CreativeArtworkTypeEnum | (string & {}) | undefined;
   /** Subaccount ID of this creative. This field, if left unset, will be auto-generated for both insert and update operations. Applicable to all creative types. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Studio creative ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  studioCreativeId?: string | undefined;
+  studioCreativeId?: bigint | undefined;
   /** Dimension value for the rendering ID of this creative. This is a read-only field. Applicable to all creative types. */
   renderingIdDimensionValue?: DimensionValue | undefined;
   /** HTML code for the creative. This is a required field when applicable. This field is ignored if htmlCodeLocked is true. Applicable to the following creative types: all CUSTOM, FLASH_INPAGE, and HTML5_BANNER, and all RICH_MEDIA. */
@@ -2623,9 +2624,9 @@ export interface Creative {
   /** Whether script access is allowed for this creative. This is a read-only and deprecated field which will automatically be set to true on update. Applicable to the following creative types: FLASH_INPAGE. */
   allowScriptAccess?: boolean | undefined;
   /** List of companion creatives assigned to an in-Stream video creative. Acceptable values include IDs of existing flash and image creatives. Applicable to the following creative types: all VPAID, all INSTREAM_AUDIO and all INSTREAM_VIDEO with dynamicAssetSelection set to false. */
-  companionCreatives?: StringList | undefined;
+  companionCreatives?: LongList | undefined;
   /** Latest Studio trafficked creative ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  latestTraffickedCreativeId?: string | undefined;
+  latestTraffickedCreativeId?: bigint | undefined;
   /** Creative last modification information. This is a read-only field. Applicable to all creative types. */
   lastModifiedInfo?: LastModifiedInfo | undefined;
   /** Creative field assignments for this creative. Applicable to all creative types. */
@@ -2649,11 +2650,11 @@ export interface Creative {
   /** Amount of time to play the video before the skip button appears. Applicable to the following creative types: all INSTREAM_VIDEO. */
   skipOffset?: VideoOffset | undefined;
   /** Studio trafficked creative ID associated with rich media and VPAID creatives. This is a read-only field. Applicable to the following creative types: all RICH_MEDIA, and all VPAID. */
-  studioTraffickedCreativeId?: string | undefined;
+  studioTraffickedCreativeId?: bigint | undefined;
   /** List of feature dependencies that will cause a backup image to be served if the browser that serves the ad does not support them. Feature dependencies are features that a browser must be able to support in order to render your HTML5 creative asset correctly. This field is initially auto-generated to contain all features detected by Campaign Manager for all the assets of this creative and can then be modified by the client. To reset this field, copy over all the creativeAssets' detected features. Applicable to the following creative types: HTML5_BANNER. Applicable to DISPLAY when the primary asset type is not HTML_IMAGE. */
   backupImageFeatures?: CreativeBackupImageFeaturesItemEnumList | undefined;
   /** Account ID of this creative. This field, if left unset, will be auto-generated for both insert and update operations. Applicable to all creative types. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Required. Name of the creative. This must be less than 256 characters long. Applicable to all creative types. */
   name?: string | undefined;
   /** Additional sizes associated with a responsive creative. When inserting or updating a creative either the size ID field or size width and height fields can be used. Applicable to DISPLAY creatives when the primary asset type is HTML_IMAGE. */
@@ -2663,9 +2664,9 @@ export interface GetDirectorySitesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Directory site ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type DirectorySiteInpageTagFormatsItemEnum =
   | "STANDARD"
@@ -2711,9 +2712,9 @@ export interface DirectorySite {
   /** URL of this directory site. */
   url?: string | undefined;
   /** ID of this directory site. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Default publisher specification ID of video placements under this directory site. Possible values are: * `1`, Hulu * `2`, NBC * `3`, CBS * `4`, CBS Desktop * `5`, Discovery * `6`, VEVO HD * `7`, VEVO Vertical * `8`, Fox * `9`, CW Network * `10`, Disney * `11`, IGN * `12`, NFL.com * `13`, Turner Broadcasting * `14`, Tubi on Fox * `15`, Hearst Corporation * `16`, Twitch Desktop * `17`, ABC * `18`, Univision * `19`, MLB.com * `20`, MLB.com Mobile * `21`, MLB.com OTT * `22`, Polsat * `23`, TVN * `24`, Mediaset * `25`, Antena 3 * `26`, Mediamond * `27`, Sky Italia * `28`, Tubi on CBS * `29`, Spotify * `30`, Paramount * `31`, Max */
-  publisherSpecificationId?: string | undefined;
+  publisherSpecificationId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#directorySite". */
   kind?: string | undefined;
   /** Tag types for regular placements. Acceptable values are: - "STANDARD" - "IFRAME_JAVASCRIPT_INPAGE" - "INTERNAL_REDIRECT_INPAGE" - "JAVASCRIPT_INPAGE" */
@@ -2731,20 +2732,20 @@ export interface GetDynamicFeedsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Dynamic feed ID. */
-  dynamicFeedId: string;
+  dynamicFeedId: bigint;
 }
 /** Contains the ingestion status of the dynamic feed. */
 export interface IngestionStatus {
   /** Output only. The number of rows processed in the feed. */
-  numRowsProcessed?: string | undefined;
+  numRowsProcessed?: bigint | undefined;
   /** Output only. The total number of warnings in the feed. */
-  numWarningsTotal?: string | undefined;
+  numWarningsTotal?: bigint | undefined;
   /** Output only. The number of active rows in the feed. */
-  numActiveRows?: string | undefined;
+  numActiveRows?: bigint | undefined;
   /** Output only. The number of rows with errors in the feed. */
-  numRowsWithErrors?: string | undefined;
+  numRowsWithErrors?: bigint | undefined;
   /** Output only. The total number of rows in the feed. */
-  numRowsTotal?: string | undefined;
+  numRowsTotal?: bigint | undefined;
 }
 export type FeedIngestionStatusStateEnum =
   | "FEED_PROCESSING_STATE_UNKNOWN"
@@ -2840,7 +2841,7 @@ export interface FeedSchedule {
   /** Optional. The time zone to schedule the feed. It is applicable if the repeat value is equal to 1. Default value is "America/Los_Angeles". */
   timeZone?: string | undefined;
   /** Optional. The number of times the feed retransforms within one day. This is a required field if the schedule is enabled. Acceptable values are between 1 to 6, inclusive. */
-  repeatValue?: string | undefined;
+  repeatValue?: bigint | undefined;
   /** Optional. Whether the schedule is enabled. */
   scheduleEnabled?: boolean | undefined;
 }
@@ -2974,9 +2975,9 @@ export interface DynamicFeed {
   /** Required. The element of the dynamic feed that is to specify the schema of the feed. This is a required field. */
   element?: Element | undefined;
   /** Output only. Unique ID of this dynamic feed. This is a read-only, auto-generated field. */
-  dynamicFeedId?: string | undefined;
+  dynamicFeedId?: bigint | undefined;
   /** Required. Advertiser ID of this dynamic feed. This is a required field. */
-  studioAdvertiserId?: string | undefined;
+  studioAdvertiserId?: bigint | undefined;
   /** Output only. The creation timestamp of the dynamic feed. This is a read-only field. */
   createInfo?: LastModifiedInfo | undefined;
 }
@@ -2984,7 +2985,7 @@ export interface GetDynamicProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Dynamic profile ID. */
-  dynamicProfileId: string;
+  dynamicProfileId: bigint;
 }
 export type DynamicProfileArchiveStatusEnum = "ARCHIVE_STATUS_UNKNOWN" | "UNARCHIVED" | "ARCHIVED";
 export type DynamicProfileStatusEnum = "STATUS_UNKNOWN" | "ACTIVE" | "INACTIVE" | "DELETED";
@@ -2998,9 +2999,9 @@ export interface DependentFieldValue {
   /** Optional. The field id of the dependent field. */
   fieldId?: number | undefined;
   /** Optional. The ID of the dynamic feed that value's field will match against. */
-  dynamicFeedId?: string | undefined;
+  dynamicFeedId?: bigint | undefined;
   /** Optional. The ID of the element that value's field will match against. */
-  elementId?: string | undefined;
+  elementId?: bigint | undefined;
 }
 export type FieldFilterValueTypeEnum =
   | "RHS_VALUE_TYPE_UNKNOWN"
@@ -3013,9 +3014,9 @@ export interface RequestValue {
   /** Optional. Custom key in the request. Used only when the field type is CUSTOM_VALUE. */
   key?: string | undefined;
   /** Optional. User attribute IDs in the request that should be excluded. Used only when the field type is REMARKETING_VALUE or USER_ATTRIBUTE_ID. */
-  excludeFromUserAttributeIds?: StringList | undefined;
+  excludeFromUserAttributeIds?: LongList | undefined;
   /** Optional. User attribute IDs in the request. Used only when the field type is REMARKETING_VALUE or USER_ATTRIBUTE_ID. */
-  userAttributeIds?: StringList | undefined;
+  userAttributeIds?: LongList | undefined;
 }
 export type FieldFilterMatchTypeEnum =
   | "LHS_MATCH_TYPE_UNKNOWN"
@@ -3089,7 +3090,7 @@ export interface RemarketingValueAttribute {
   /** Optional. Field ID in the element. */
   fieldId?: number | undefined;
   /** Optional. Remarketing user attribute IDs for auto filtering. */
-  userAttributeIds?: StringList | undefined;
+  userAttributeIds?: LongList | undefined;
 }
 export type RemarketingValueAttributeList = Array<RemarketingValueAttribute>;
 export type DynamicRulesRuleTypeEnum =
@@ -3120,7 +3121,7 @@ export interface DynamicRules {
 /** Contains dynamic profile specific settings for an associated dynamic feed. */
 export interface DynamicProfileFeedSettings {
   /** Optional. Dynamic feed ID associated with dynamic profile version. */
-  dynamicFeedId?: string | undefined;
+  dynamicFeedId?: bigint | undefined;
   /** Optional. Dynamic rules for row selection for the given dynamic feed in the given dynamic profile. */
   dynamicRules?: DynamicRules | undefined;
   /** Optional. The number of this dynamic feed rows needed by the dynamic profile, default value is 1. Acceptable values are between 1 to 99, inclusive. */
@@ -3132,12 +3133,12 @@ export interface DynamicProfileVersion {
   /** Optional. Associated dynamic feeds and their settings (including dynamic rules) for this dynamic profile version. */
   dynamicProfileFeedSettings?: DynamicProfileFeedSettingsList | undefined;
   /** Output only. Version ID of this dynamic profile version. This is a read-only, auto-generated field. -1 for draft version, 0+ for published versions. */
-  versionId?: string | undefined;
+  versionId?: bigint | undefined;
 }
 /** *Beta:* This API resource is available only to a very limited number of customers. If you'd like to use this resource, please reach out to your Google sales representative. Contains dynamic profile information. */
 export interface DynamicProfile {
   /** Output only. Unique ID of this dynamic profile. This is a read-only, auto-generated field. */
-  dynamicProfileId?: string | undefined;
+  dynamicProfileId?: bigint | undefined;
   /** Required. Identifier. Name of this dynamic profile. This is a required field and must be less than 256 characters long. */
   name?: string | undefined;
   /** Output only. The last modified timestamp of the dynamic profile. This is a read-only field. */
@@ -3147,7 +3148,7 @@ export interface DynamicProfile {
   /** Optional. Status of this dynamic profile. */
   status?: DynamicProfileStatusEnum | (string & {}) | undefined;
   /** Required. Advertiser ID of this dynamic profile. This is a required field on insertion. */
-  studioAdvertiserId?: string | undefined;
+  studioAdvertiserId?: bigint | undefined;
   /** Optional. Draft version of the dynamic profile. */
   draft?: DynamicProfileVersion | undefined;
   /** Optional. Active version of the dynamic profile. */
@@ -3163,9 +3164,9 @@ export interface GetEventTagsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Event tag ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type EventTagSiteFilterTypeEnum = "ALLOWLIST" | "BLOCKLIST";
 export type EventTagStatusEnum = "ENABLED" | "DISABLED";
@@ -3182,15 +3183,15 @@ export interface EventTag {
   /** Name of this event tag. This is a required field and must be less than 256 characters long. */
   name?: string | undefined;
   /** Filter list of site IDs associated with this event tag. The siteFilterType determines whether this is a allowlist or blocklist filter. */
-  siteIds?: StringList | undefined;
+  siteIds?: LongList | undefined;
   /** Advertiser ID of this event tag. This field or the campaignId field is required on insertion. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** ID of this event tag. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Payload URL for this event tag. The URL on a click-through event tag should have a landing page URL appended to the end of it. This field is required on insertion. */
   url?: string | undefined;
   /** Subaccount ID of this event tag. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Whether to remove this event tag from ads that are trafficked through Display & Video 360 to Ad Exchange. This may be useful if the event tag uses a pixel that is unapproved for Ad Exchange bids on one or more networks, such as the Google Display Network. */
   excludeFromAdxRequests?: boolean | undefined;
   /** Dimension value for the ID of the campaign. This is a read-only, auto-generated field. */
@@ -3198,7 +3199,7 @@ export interface EventTag {
   /** Status of this event tag. Must be ENABLED for this event tag to fire. This is a required field. */
   status?: EventTagStatusEnum | (string & {}) | undefined;
   /** Campaign ID of this event tag. This field or the advertiserId field is required on insertion. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Whether this tag is SSL-compliant or not. This is a read-only field. */
@@ -3206,7 +3207,7 @@ export interface EventTag {
   /** Event tag type. Can be used to specify whether to use a third-party pixel, a third-party JavaScript URL, or a third-party click-through URL for either impression or click tracking. This is a required field. */
   type?: EventTagTypeEnum | (string & {}) | undefined;
   /** Account ID of this event tag. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#eventTag". */
   kind?: string | undefined;
   /** Whether this event tag should be automatically enabled for all of the advertiser's campaigns and ads. */
@@ -3216,9 +3217,9 @@ export interface GetFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The ID of the report file. */
-  fileId: string;
+  fileId: bigint;
   /** The ID of the report. */
-  reportId: string;
+  reportId: bigint;
 }
 export type FileFormatEnum = "CSV" | "EXCEL";
 export type FileStatusEnum = "PROCESSING" | "REPORT_AVAILABLE" | "FAILED" | "CANCELLED" | "QUEUED";
@@ -3268,30 +3269,30 @@ export interface File {
   /** The date range for which the file has report data. The date range will always be the absolute date range for which the report is run. */
   dateRange?: DateRange | undefined;
   /** The unique ID of this report file. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The URLs where the completed report file can be downloaded. */
   urls?: FileUrls | undefined;
   /** The filename of the file. */
   fileName?: string | undefined;
   /** The ID of the report this file was generated from. */
-  reportId?: string | undefined;
+  reportId?: bigint | undefined;
   /** The timestamp in milliseconds since epoch when this file was last modified. */
-  lastModifiedTime?: string | undefined;
+  lastModifiedTime?: bigint | undefined;
 }
 export interface GetFloodlightActivitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Floodlight activity ID. */
-  id: string;
+  id: bigint;
 }
 /** Dynamic Tag */
 export interface FloodlightActivityDynamicTag {
   /** Tag code. */
   tag?: string | undefined;
   /** ID of this dynamic tag. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Name of this tag. */
   name?: string | undefined;
 }
@@ -3306,9 +3307,9 @@ export interface FloodlightActivityPublisherDynamicTag {
   /** Whether this tag is applicable only for click-throughs. */
   clickThrough?: boolean | undefined;
   /** Site ID of this dynamic tag. */
-  siteId?: string | undefined;
+  siteId?: bigint | undefined;
   /** Directory site ID of this dynamic tag. This is a write-only field that can be used as an alternative to the siteId field. When this resource is retrieved, only the siteId field will be populated. */
-  directorySiteId?: string | undefined;
+  directorySiteId?: bigint | undefined;
 }
 export type FloodlightActivityPublisherDynamicTagList =
   Array<FloodlightActivityPublisherDynamicTag>;
@@ -3477,17 +3478,17 @@ export interface FloodlightActivity {
   /** Tag string of the associated floodlight activity group. This is a read-only field. */
   floodlightActivityGroupTagString?: string | undefined;
   /** Floodlight activity group ID of this floodlight activity. This is a required field. */
-  floodlightActivityGroupId?: string | undefined;
+  floodlightActivityGroupId?: bigint | undefined;
   /** Value of the cat= parameter in the floodlight tag, which the ad servers use to identify the activity. This is optional: if empty, a new tag string will be generated for you. This string must be 1 to 8 characters long, with valid characters being a-z0-9[ _ ]. This tag string must also be unique among activities of the same activity group. This field is read-only after insertion. */
   tagString?: string | undefined;
   /** Advertiser ID of this floodlight activity. If this field is left blank, the value will be copied over either from the activity group's advertiser or the existing activity's advertiser. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Whether this floodlight activity must be SSL-compliant. */
   sslRequired?: boolean | undefined;
   /** List of the user-defined variables used by this conversion tag. These map to the "u[1-100]=" in the tags. Each of these can have a user defined type. Acceptable values are U1 to U100, inclusive. */
   userDefinedVariableTypes?: FloodlightActivityUserDefinedVariableTypesItemEnumList | undefined;
   /** ID of this floodlight activity. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Required. The conversion category of the activity. */
   conversionCategory?: FloodlightActivityConversionCategoryEnum | (string & {}) | undefined;
   /** Name of the associated floodlight activity group. This is a read-only field. */
@@ -3497,11 +3498,11 @@ export interface FloodlightActivity {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivity". */
   kind?: string | undefined;
   /** Floodlight configuration ID of this floodlight activity. If this field is left blank, the value will be copied over either from the activity group's floodlight configuration or from the existing activity's floodlight configuration. */
-  floodlightConfigurationId?: string | undefined;
+  floodlightConfigurationId?: bigint | undefined;
   /** The type of Floodlight tag this activity will generate. This is a required field. */
   floodlightTagType?: FloodlightActivityFloodlightTagTypeEnum | (string & {}) | undefined;
   /** Subaccount ID of this floodlight activity. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Whether the activity is enabled for attribution. */
   attributionEnabled?: boolean | undefined;
   /** Tag format type for the floodlight activity. If left blank, the tag format will default to HTML. */
@@ -3511,7 +3512,7 @@ export interface FloodlightActivity {
   /** Dimension value for the ID of this floodlight activity. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
   /** Account ID of this floodlight activity. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** URL where this tag will be deployed. If specified, must be less than 256 characters long. */
   expectedUrl?: string | undefined;
   /** Counting method for conversions for this floodlight activity. This is a required field. */
@@ -3525,9 +3526,9 @@ export interface GetFloodlightActivityGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Floodlight activity Group ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type FloodlightActivityGroupTypeEnum = "COUNTER" | "SALE";
 /** Contains properties of a Floodlight activity group. */
@@ -3535,25 +3536,25 @@ export interface FloodlightActivityGroup {
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Advertiser ID of this floodlight activity group. If this field is left blank, the value will be copied over either from the floodlight configuration's advertiser or from the existing activity group's advertiser. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Subaccount ID of this floodlight activity group. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Name of this floodlight activity group. This is a required field. Must be less than 65 characters long and cannot contain quotes. */
   name?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#floodlightActivityGroup". */
   kind?: string | undefined;
   /** Floodlight configuration ID of this floodlight activity group. This is a required field. */
-  floodlightConfigurationId?: string | undefined;
+  floodlightConfigurationId?: bigint | undefined;
   /** Dimension value for the ID of the floodlight configuration. This is a read-only, auto-generated field. */
   floodlightConfigurationIdDimensionValue?: DimensionValue | undefined;
   /** Value of the type= parameter in the floodlight tag, which the ad servers use to identify the activity group that the activity belongs to. This is optional: if empty, a new tag string will be generated for you. This string must be 1 to 8 characters long, with valid characters being a-z0-9[ _ ]. This tag string must also be unique among activity groups of the same floodlight configuration. This field is read-only after insertion. */
   tagString?: string | undefined;
   /** Account ID of this floodlight activity group. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Dimension value for the ID of this floodlight activity group. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
   /** ID of this floodlight activity group. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Type of the floodlight activity group. This is a required field that is read-only after insertion. */
   type?: FloodlightActivityGroupTypeEnum | (string & {}) | undefined;
 }
@@ -3561,9 +3562,9 @@ export interface GetFloodlightConfigurationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Floodlight configuration ID. */
-  id: string;
+  id: bigint;
 }
 export type FloodlightConfigurationNaturalSearchConversionAttributionOptionEnum =
   | "EXCLUDE_NATURAL_SEARCH_CONVERSION_ATTRIBUTION"
@@ -3704,7 +3705,7 @@ export interface CustomViewabilityMetric {
   /** Name of the custom viewability metric. */
   name?: string | undefined;
   /** ID of the custom viewability metric. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Configuration of the custom viewability metric. */
   configuration?: CustomViewabilityMetricConfiguration | undefined;
 }
@@ -3738,11 +3739,11 @@ export interface FloodlightConfiguration {
   /** Dimension value for the ID of this floodlight configuration. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
   /** ID of this floodlight configuration. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Whether advertiser data is shared with Google Analytics. */
   analyticsDataSharingEnabled?: boolean | undefined;
   /** Advertiser ID of the parent advertiser of this floodlight configuration. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Whether in-app attribution tracking is enabled. */
   inAppAttributionTrackingEnabled?: boolean | undefined;
   /** Settings for Campaign Manager Omniture integration. */
@@ -3752,7 +3753,7 @@ export interface FloodlightConfiguration {
   /** Lookback window settings for this floodlight configuration. */
   lookbackConfiguration?: LookbackConfiguration | undefined;
   /** Account ID of this floodlight configuration. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Custom Viewability metric for the floodlight configuration. */
   customViewabilityMetric?: CustomViewabilityMetric | undefined;
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
@@ -3760,7 +3761,7 @@ export interface FloodlightConfiguration {
   /** List of third-party authentication tokens enabled for this configuration. */
   thirdPartyAuthenticationTokens?: ThirdPartyAuthenticationTokenList | undefined;
   /** Subaccount ID of this floodlight configuration. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Configuration settings for dynamic and image floodlight tags. */
   tagSettings?: TagSettings | undefined;
   firstDayOfWeek?: FloodlightConfigurationFirstDayOfWeekEnum | (string & {}) | undefined;
@@ -3771,39 +3772,39 @@ export interface GetMobileAppsRequest {
   /** Mobile app ID. */
   id: string;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface GetMobileCarriersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Mobile carrier ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface GetOperatingSystemsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Operating system DART ID. */
-  dartId: string;
+  dartId: bigint;
 }
 export interface GetOperatingSystemVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Operating system version ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface GetPlacementGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Placement group ID. */
-  id: string;
+  id: bigint;
 }
 export type PlacementGroupActiveStatusEnum =
   | "PLACEMENT_STATUS_UNKNOWN"
@@ -3818,9 +3819,9 @@ export interface PricingSchedulePricingPeriod {
   pricingComment?: string | undefined;
   startDate?: string | undefined;
   /** Units of this pricing period. Acceptable values are 0 to 10000000000, inclusive. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Rate or cost of this pricing period in nanos (i.e., multiplied by 1000000000). Acceptable values are 0 to 1000000000000000000, inclusive. */
-  rateOrCostNanos?: string | undefined;
+  rateOrCostNanos?: bigint | undefined;
 }
 export type PricingSchedulePricingPeriodList = Array<PricingSchedulePricingPeriod>;
 export type PricingSchedulePricingTypeEnum =
@@ -3841,7 +3842,7 @@ export interface PricingSchedule {
   /** Whether this placement is flighted. If true, pricing periods will be computed automatically. */
   flighted?: boolean | undefined;
   /** Floodlight activity ID associated with this placement. This field should be set when placement pricing type is set to PRICING_TYPE_CPA. */
-  floodlightActivityId?: string | undefined;
+  floodlightActivityId?: bigint | undefined;
   /** Placement pricing type. This field is required on insertion. */
   pricingType?: PricingSchedulePricingTypeEnum | (string & {}) | undefined;
   startDate?: string | undefined;
@@ -3856,7 +3857,7 @@ export interface PlacementGroup {
   /** Whether this placement group is active, inactive, archived or permanently archived. */
   activeStatus?: PlacementGroupActiveStatusEnum | (string & {}) | undefined;
   /** Directory site ID associated with this placement group. On insert, you must set either this field or the site_id field to specify the site associated with this placement group. This is a required field that is read-only after insertion. */
-  directorySiteId?: string | undefined;
+  directorySiteId?: bigint | undefined;
   /** Pricing schedule of this placement group. This field is required on insertion. */
   pricingSchedule?: PricingSchedule | undefined;
   /** Dimension value for the ID of the primary placement. This is a read-only, auto-generated field. */
@@ -3866,7 +3867,7 @@ export interface PlacementGroup {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#placementGroup". */
   kind?: string | undefined;
   /** Advertiser ID of this placement group. This is a required field on insertion. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Type of this placement group. A package is a simple group of placements that acts as a single pricing point for a group of tags. A roadblock is a group of placements that not only acts as a single pricing point, but also assumes that all the tags in it will be served at the same time. A roadblock requires one of its assigned placements to be marked as primary for reporting. This field is required on insertion. */
   placementGroupType?: PlacementGroupPlacementGroupTypeEnum | (string & {}) | undefined;
   /** Name of this placement group. This is a required field and must be less than 256 characters long. */
@@ -3878,41 +3879,41 @@ export interface PlacementGroup {
   /** Dimension value for the ID of this placement group. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
   /** Campaign ID of this placement group. This field is required on insertion. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Information about the most recent modification of this placement group. This is a read-only field. */
   lastModifiedInfo?: LastModifiedInfo | undefined;
   /** ID of the content category assigned to this placement group. */
-  contentCategoryId?: string | undefined;
+  contentCategoryId?: bigint | undefined;
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Dimension value for the ID of the directory site. This is a read-only, auto-generated field. */
   directorySiteIdDimensionValue?: DimensionValue | undefined;
   /** Site ID associated with this placement group. On insert, you must set either this field or the directorySiteId field to specify the site associated with this placement group. This is a required field that is read-only after insertion. */
-  siteId?: string | undefined;
+  siteId?: bigint | undefined;
   /** Dimension value for the ID of the site. This is a read-only, auto-generated field. */
   siteIdDimensionValue?: DimensionValue | undefined;
   /** ID of the primary placement, used to calculate the media cost of a roadblock (placement group). Modifying this field will automatically modify the primary field on all affected roadblock child placements. */
-  primaryPlacementId?: string | undefined;
+  primaryPlacementId?: bigint | undefined;
   /** Account ID of this placement group. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Dimension value for the ID of the campaign. This is a read-only, auto-generated field. */
   campaignIdDimensionValue?: DimensionValue | undefined;
   /** Subaccount ID of this placement group. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** IDs of placements which are assigned to this placement group. This is a read-only, auto-generated field. */
-  childPlacementIds?: StringList | undefined;
+  childPlacementIds?: LongList | undefined;
   /** ID of this placement group. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** ID of the placement strategy assigned to this placement group. */
-  placementStrategyId?: string | undefined;
+  placementStrategyId?: bigint | undefined;
 }
 export interface GetPlacementsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Placement ID. */
-  id: string;
+  id: bigint;
 }
 export type MeasurementPartnerWrappingDataTagWrappingModeEnum =
   | "NONE"
@@ -4000,7 +4001,7 @@ export interface VideoSettings {
   /** Duration of a video placement in seconds. */
   durationSeconds?: number | undefined;
   /** Publisher specification ID of a video placement. Possible values are: * `1`, Hulu * `2`, NBC * `3`, CBS * `4`, CBS Desktop * `5`, Discovery * `6`, VEVO HD * `7`, VEVO Vertical * `8`, Fox * `9`, CW Network * `10`, Disney * `11`, IGN * `12`, NFL.com * `13`, Turner Broadcasting * `14`, Tubi on Fox * `15`, Hearst Corporation * `16`, Twitch Desktop * `17`, ABC * `18`, Univision * `19`, MLB.com * `20`, MLB.com Mobile * `21`, MLB.com OTT * `22`, Polsat * `23`, TVN * `24`, Mediaset * `25`, Antena 3 * `26`, Mediamond * `27`, Sky Italia * `28`, Tubi on CBS * `29`, Spotify * `30`, Paramount * `31`, Max */
-  publisherSpecificationId?: string | undefined;
+  publisherSpecificationId?: bigint | undefined;
   /** Settings for the OBA icon of video creatives served to this placement. If this object is provided, the creative-level OBA settings will be overridden. */
   obaSettings?: ObaIcon | undefined;
   /** Settings for the transcodes of video creatives served to this placement. If this object is provided, the creative-level transcode settings will be overridden. */
@@ -4064,7 +4065,7 @@ export interface YoutubeSettings {
   /** Optional. The headlines associated with the call to actions. Currently only one headline is supported. */
   headlines?: StringList | undefined;
   /** Optional. The IDs of the creatives to use for the business logo. Currently only one creative is supported. */
-  businessLogoCreativeIds?: StringList | undefined;
+  businessLogoCreativeIds?: LongList | undefined;
 }
 export type PlacementCompatibilityEnum =
   | "DISPLAY"
@@ -4076,7 +4077,7 @@ export type PlacementCompatibilityEnum =
 export type PlacementPaymentSourceEnum = "PLACEMENT_AGENCY_PAID" | "PLACEMENT_PUBLISHER_PAID";
 export type PlacementVpaidAdapterChoiceEnum = "DEFAULT" | "FLASH" | "HTML5" | "BOTH";
 export interface PlacementSingleConversionDomain {
-  conversionDomainId?: string | undefined;
+  conversionDomainId?: bigint | undefined;
   conversionDomainValue?: string | undefined;
 }
 export type PlacementSingleConversionDomainList = Array<PlacementSingleConversionDomain>;
@@ -4135,7 +4136,7 @@ export interface Placement {
   /** Whether creatives assigned to this placement must be SSL-compliant. */
   sslRequired?: boolean | undefined;
   /** Campaign ID of this placement. This field is a required field on insertion. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Information about the most recent modification of this placement. This is a read-only field. */
   lastModifiedInfo?: LastModifiedInfo | undefined;
   /** Third-party placement status. */
@@ -4143,7 +4144,7 @@ export interface Placement {
   /** Whether this placement opts out of ad blocking. When true, ad blocking is disabled for this placement. When false, the campaign and site settings take effect. */
   adBlockingOptOut?: boolean | undefined;
   /** Directory site ID of this placement. On insert, you must set either this field or the siteId field to specify the site associated with this placement. This is a required field that is read-only after insertion. */
-  directorySiteId?: string | undefined;
+  directorySiteId?: bigint | undefined;
   /** Whether this placement is active, inactive, archived or permanently archived. */
   activeStatus?: PlacementActiveStatusEnum | (string & {}) | undefined;
   /** Pricing schedule of this placement. This field is required on insertion, specifically subfields startDate, endDate and pricingType. */
@@ -4151,13 +4152,13 @@ export interface Placement {
   /** Whether Verification and ActiveView are disabled for in-stream video creatives for this placement. The same setting videoActiveViewOptOut exists on the site level -- the opt out occurs if either of these settings are true. These settings are distinct from DirectorySites.settings.activeViewOptOut or Sites.siteSettings.activeViewOptOut which only apply to display ads. However, Accounts.activeViewOptOut opts out both video traffic, as well as display ads, from Verification and ActiveView. */
   videoActiveViewOptOut?: boolean | undefined;
   /** Advertiser ID of this placement. This field can be left blank. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Comments for this placement. */
   comment?: string | undefined;
   /** Site ID associated with this placement. On insert, you must set either this field or the directorySiteId field to specify the site associated with this placement. This is a required field that is read-only after insertion. */
-  siteId?: string | undefined;
+  siteId?: bigint | undefined;
   /** ID of this placement's group, if applicable. */
-  placementGroupId?: string | undefined;
+  placementGroupId?: bigint | undefined;
   /** Optional. YouTube settings for the placement. The placement must be enabled for YouTube to use this field. */
   youtubeSettings?: YoutubeSettings | undefined;
   /** Placement compatibility. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering on desktop, on mobile devices or in mobile apps for regular or interstitial ads respectively. APP and APP_INTERSTITIAL are no longer allowed for new placement insertions. Instead, use DISPLAY or DISPLAY_INTERSTITIAL. IN_STREAM_VIDEO refers to rendering in in-stream video ads developed with the VAST standard. This field is required on insertion. */
@@ -4167,7 +4168,7 @@ export interface Placement {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#placement". */
   kind?: string | undefined;
   /** Optional. Ad serving platform ID to identify the ad serving platform used by the placement. Measurement partners can use this field to add ad-server specific macros. Possible values are: * `1`, Adelphic * `2`, Adform * `3`, Adobe * `4`, Amobee * `5`, Basis (Centro) * `6`, Beeswax * `7`, Amazon * `8`, DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok */
-  adServingPlatformId?: string | undefined;
+  adServingPlatformId?: bigint | undefined;
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
   /** VPAID adapter setting for this placement. Controls which VPAID format the measurement adapter will use for in-stream video creatives assigned to this placement. *Note:* Flash is no longer supported. This field now defaults to HTML5 when the following values are provided: FLASH, BOTH. */
@@ -4175,17 +4176,17 @@ export interface Placement {
   /** Size associated with this placement. When inserting or updating a placement, only the size ID field is used. This field is required on insertion. */
   size?: Size | undefined;
   /** Account ID of this placement. This field can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Whether payment was approved for this placement. This is a read-only field relevant only to publisher-paid placements. */
   paymentApproved?: boolean | undefined;
   /** ID of the placement strategy assigned to this placement. */
-  placementStrategyId?: string | undefined;
+  placementStrategyId?: bigint | undefined;
   /** Whether this placement opts out of tag wrapping. */
   wrappingOptOut?: boolean | undefined;
   /** Dimension value for the ID of this placement. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
   /** Subaccount ID of this placement. This field can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Additional sizes associated with this placement. When inserting or updating a placement, only the size ID field is used. */
   additionalSizes?: SizeList | undefined;
   /** Optional. Conversion domain overrides for a placement. */
@@ -4193,7 +4194,7 @@ export interface Placement {
   /** Whether this placement is the primary placement of a roadblock (placement group). You cannot change this field from true to false. Setting this field to true will automatically set the primary field on the original primary placement of the roadblock to false, and it will automatically set the roadblock's primaryPlacementId field to the ID of this placement. */
   primary?: boolean | undefined;
   /** ID of this placement. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** External ID for this placement. */
   externalId?: string | undefined;
   /** Tag formats to generate for this placement. This field is required on insertion. Acceptable values are: - "PLACEMENT_TAG_STANDARD" - "PLACEMENT_TAG_IFRAME_JAVASCRIPT" - "PLACEMENT_TAG_IFRAME_ILAYER" - "PLACEMENT_TAG_INTERNAL_REDIRECT" - "PLACEMENT_TAG_JAVASCRIPT" - "PLACEMENT_TAG_INTERSTITIAL_IFRAME_JAVASCRIPT" - "PLACEMENT_TAG_INTERSTITIAL_INTERNAL_REDIRECT" - "PLACEMENT_TAG_INTERSTITIAL_JAVASCRIPT" - "PLACEMENT_TAG_CLICK_COMMANDS" - "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH" - "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_3" - "PLACEMENT_TAG_INSTREAM_VIDEO_PREFETCH_VAST_4" - "PLACEMENT_TAG_TRACKING" - "PLACEMENT_TAG_TRACKING_IFRAME" - "PLACEMENT_TAG_TRACKING_JAVASCRIPT" */
@@ -4217,7 +4218,7 @@ export interface Placement {
   /** Lookback window settings for this placement. */
   lookbackConfiguration?: LookbackConfiguration | undefined;
   /** ID of the content category assigned to this placement. */
-  contentCategoryId?: string | undefined;
+  contentCategoryId?: bigint | undefined;
   /** Optional. Whether the placement is enabled for YouTube integration. */
   allowOnYoutube?: boolean | undefined;
 }
@@ -4225,34 +4226,34 @@ export interface GetPlacementStrategiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Placement strategy ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Contains properties of a placement strategy. */
 export interface PlacementStrategy {
   /** Name of this placement strategy. This is a required field. It must be less than 256 characters long and unique among placement strategies of the same account. */
   name?: string | undefined;
   /** ID of this placement strategy. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#placementStrategy". */
   kind?: string | undefined;
   /** Account ID of this placement strategy.This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
 }
 export interface GetPlatformTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Platform type ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface GetPostalCodesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Postal code ID. */
   code: string;
 }
@@ -4260,9 +4261,9 @@ export interface GetRemarketingListsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Remarketing list ID. */
-  id: string;
+  id: bigint;
 }
 export type ListPopulationTermTypeEnum =
   | "CUSTOM_VARIABLE_TERM"
@@ -4283,7 +4284,7 @@ export interface ListPopulationTerm {
   /** List population term type determines the applicable fields in this object. If left unset or set to CUSTOM_VARIABLE_TERM, then variableName, variableFriendlyName, operator, value, and negation are applicable. If set to LIST_MEMBERSHIP_TERM then remarketingListId and contains are applicable. If set to REFERRER_TERM then operator, value, and negation are applicable. */
   type?: ListPopulationTermTypeEnum | (string & {}) | undefined;
   /** ID of the list in question. This field is only relevant when type is set to LIST_MEMBERSHIP_TERM. */
-  remarketingListId?: string | undefined;
+  remarketingListId?: bigint | undefined;
   /** Name of the variable (U1, U2, etc.) being compared in this term. This field is only relevant when type is set to null, CUSTOM_VARIABLE_TERM or REFERRER_TERM. */
   variableName?: string | undefined;
   /** Comparison operator of this term. This field is only relevant when type is left unset or set to CUSTOM_VARIABLE_TERM or REFERRER_TERM. */
@@ -4309,7 +4310,7 @@ export interface ListPopulationRule {
   /** Clauses that make up this list population rule. Clauses are joined by ANDs, and the clauses themselves are made up of list population terms which are joined by ORs. */
   listPopulationClauses?: ListPopulationClauseList | undefined;
   /** Floodlight activity ID associated with this rule. This field can be left blank. */
-  floodlightActivityId?: string | undefined;
+  floodlightActivityId?: bigint | undefined;
 }
 export type RemarketingListListSourceEnum =
   | "REMARKETING_LIST_SOURCE_OTHER"
@@ -4326,23 +4327,23 @@ export type RemarketingListListSourceEnum =
 /** Contains properties of a remarketing list. Remarketing enables you to create lists of users who have performed specific actions on a site, then target ads to members of those lists. This resource can be used to manage remarketing lists that are owned by your advertisers. To see all remarketing lists that are visible to your advertisers, including those that are shared to your advertiser or account, use the TargetableRemarketingLists resource. */
 export interface RemarketingList {
   /** Number of days that a user should remain in the remarketing list without an impression. Acceptable values are 1 to 540, inclusive. */
-  lifeSpan?: string | undefined;
+  lifeSpan?: bigint | undefined;
   /** Number of users currently in the list. This is a read-only field. */
-  listSize?: string | undefined;
+  listSize?: bigint | undefined;
   /** Rule used to populate the remarketing list with users. */
   listPopulationRule?: ListPopulationRule | undefined;
   /** Remarketing list ID. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
   /** Name of the remarketing list. This is a required field. Must be no greater than 128 characters long. */
   name?: string | undefined;
   /** Dimension value for the advertiser ID that owns this remarketing list. This is a required field. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Remarketing list description. */
   description?: string | undefined;
   /** Account ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#remarketingList". */
   kind?: string | undefined;
   /** Product from which this remarketing list was originated. */
@@ -4350,34 +4351,34 @@ export interface RemarketingList {
   /** Whether this remarketing list is active. */
   active?: boolean | undefined;
   /** Subaccount ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
 }
 export interface GetRemarketingListSharesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Remarketing list ID. */
-  remarketingListId: string;
+  remarketingListId: bigint;
 }
 /** Contains properties of a remarketing list's sharing information. Sharing allows other accounts or advertisers to target to your remarketing lists. This resource can be used to manage remarketing list sharing to other accounts and advertisers. */
 export interface RemarketingListShare {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#remarketingListShare". */
   kind?: string | undefined;
   /** Advertisers that the remarketing list is shared with. */
-  sharedAdvertiserIds?: StringList | undefined;
+  sharedAdvertiserIds?: LongList | undefined;
   /** Accounts that the remarketing list is shared with. */
-  sharedAccountIds?: StringList | undefined;
+  sharedAccountIds?: LongList | undefined;
   /** Remarketing list ID. This is a read-only, auto-generated field. */
-  remarketingListId?: string | undefined;
+  remarketingListId?: bigint | undefined;
 }
 export interface GetReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The ID of the report. */
-  reportId: string;
+  reportId: bigint;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
 }
 export type DimensionValueList_ = Array<DimensionValue>;
 /** Represents a Custom Rich Media Events group. */
@@ -4585,9 +4586,9 @@ export interface Report {
   /** The eTag of this response for caching purposes. */
   etag?: string | undefined;
   /** The timestamp (in milliseconds since epoch) of when this report was last modified. */
-  lastModifiedTime?: string | undefined;
+  lastModifiedTime?: bigint | undefined;
   /** The user profile id of the owner of this report. */
-  ownerProfileId?: string | undefined;
+  ownerProfileId?: bigint | undefined;
   /** The filename used when generating report files for this report. */
   fileName?: string | undefined;
   /** The report criteria for a report of type "FLOODLIGHT". */
@@ -4597,33 +4598,33 @@ export interface Report {
   /** The report's schedule. Can only be set if the report's 'dateRange' is a relative date range and the relative date range is not "TODAY". */
   schedule?: ReportSchedule | undefined;
   /** The account ID to which this report belongs. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** The name of the report. */
   name?: string | undefined;
   /** The unique ID identifying this report resource. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The report criteria for a report of type "PATH_TO_CONVERSION". */
   pathToConversionCriteria?: ReportPathToConversionCriteria | undefined;
   /** The subaccount ID to which this report belongs if applicable. */
-  subAccountId?: string | undefined;
+  subAccountId?: bigint | undefined;
 }
 export interface GetReportsFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The ID of the report file. */
-  fileId: string;
+  fileId: bigint;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
   /** The ID of the report. */
-  reportId: string;
+  reportId: bigint;
 }
 export interface GetSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Site ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type SiteSettingsVpaidAdapterChoiceTemplateEnum = "DEFAULT" | "FLASH" | "HTML5" | "BOTH";
 /** Site Settings */
@@ -4683,7 +4684,7 @@ export interface SiteVideoSettings {
   /** Settings for the OBA icon of video creatives served to this site. This will act as default for new placements created under this site. */
   obaSettings?: ObaIcon | undefined;
   /** Publisher specification ID used to identify site-associated publisher requirements and automatically populate transcode settings. If publisher specification ID is specified, it will take precedence over transcode settings. Possible values are: * `1`, Hulu * `2`, NBC * `3`, CBS * `4`, CBS Desktop * `5`, Discovery * `6`, VEVO HD * `7`, VEVO Vertical * `8`, Fox * `9`, CW Network * `10`, Disney * `11`, IGN * `12`, NFL.com * `13`, Turner Broadcasting * `14`, Tubi on Fox * `15`, Hearst Corporation * `16`, Twitch Desktop * `17`, ABC * `18`, Univision * `19`, MLB.com * `20`, MLB.com Mobile * `21`, MLB.com OTT * `22`, Polsat * `23`, TVN * `24`, Mediaset * `25`, Antena 3 * `26`, Mediamond * `27`, Sky Italia * `28`, Tubi on CBS * `29`, Spotify * `30`, Paramount * `31`, Max */
-  publisherSpecificationId?: string | undefined;
+  publisherSpecificationId?: bigint | undefined;
   /** Settings for the skippability of video creatives served to this site. This will act as default for new placements created under this site. */
   skippableSettings?: SiteSkippableSetting | undefined;
   /** Orientation of a site template used for video. This will act as default for new placements created under this site. */
@@ -4701,7 +4702,7 @@ export interface SiteContact {
   /** Last name of this site contact. */
   lastName?: string | undefined;
   /** ID of this site contact. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Title or designation of this site contact. */
   title?: string | undefined;
   /** First name of this site contact. */
@@ -4717,15 +4718,15 @@ export type SiteContactList = Array<SiteContact>;
 /** Contains properties of a site. */
 export interface Site {
   /** Subaccount ID of this site. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Directory site associated with this site. This is a required field that is read-only after insertion. */
-  directorySiteId?: string | undefined;
+  directorySiteId?: bigint | undefined;
   /** Whether this site is approved. */
   approved?: boolean | undefined;
   /** Dimension value for the ID of this site. This is a read-only, auto-generated field. */
   idDimensionValue?: DimensionValue | undefined;
   /** ID of this site. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#site". */
   kind?: string | undefined;
   /** Site-wide settings. */
@@ -4733,13 +4734,13 @@ export interface Site {
   /** Key name of this site. This is a read-only, auto-generated field. */
   keyName?: string | undefined;
   /** Optional. Ad serving platform ID to identify the ad serving platform used by the site. Measurement partners can use this field to add ad-server specific macros. If set, this value acts as the default during placement creation. Possible values are: * `1`, Adelphic * `2`, Adform * `3`, Adobe * `4`, Amobee * `5`, Basis (Centro) * `6`, Beeswax * `7`, Amazon * `8`, DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok */
-  adServingPlatformId?: string | undefined;
+  adServingPlatformId?: bigint | undefined;
   /** Name of this site.This is a required field. Must be less than 128 characters long. If this site is under a subaccount, the name must be unique among sites of the same subaccount. Otherwise, this site is a top-level site, and the name must be unique among top-level sites of the same account. */
   name?: string | undefined;
   /** Dimension value for the ID of the directory site. This is a read-only, auto-generated field. */
   directorySiteIdDimensionValue?: DimensionValue | undefined;
   /** Account ID of this site. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Default video settings for new placements created under this site. This value will be used to populate the placements.videoSettings field, when no value is specified for the new placement. */
   videoSettings?: SiteVideoSettings | undefined;
   /** Site contacts. */
@@ -4749,15 +4750,15 @@ export interface GetSizesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Size ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface GetStudioCreativesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Studio creative ID. */
-  studioCreativeId: string;
+  studioCreativeId: bigint;
 }
 /** Dimension information for a studio creative. */
 export interface StudioCreativeDimension {
@@ -4788,23 +4789,23 @@ export interface StudioCreative {
   /** The timestamp when the studio creative was created. This is a read-only, auto-generated field. */
   createdInfo?: LastModifiedInfo | undefined;
   /** Backup image asset ID of this studio creative. It is a required field on insertion. */
-  backupImageAssetId?: string | undefined;
+  backupImageAssetId?: bigint | undefined;
   /** Studio campaign ID of this studio creative. This is a required field on insertion. */
-  studioCampaignId?: string | undefined;
+  studioCampaignId?: bigint | undefined;
   /** Output only. Status of this studio creative. It is a read-only field. */
   status?: StudioCreativeStatusEnum | (string & {}) | undefined;
   /** Format of this studio creative. This is a required field on insertion. */
   format?: StudioCreativeFormatEnum | (string & {}) | undefined;
   /** Studio account ID of this creative. This field, if left unset, will be auto-populated. */
-  studioAccountId?: string | undefined;
+  studioAccountId?: bigint | undefined;
   /** Dynamic profile ID of this studio creative. */
-  dynamicProfileId?: string | undefined;
+  dynamicProfileId?: bigint | undefined;
   /** Output only. Unique ID of this studio creative. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** List of assets associated with this studio creative. It is a required field on insertion. */
-  assetIds?: StringList | undefined;
+  assetIds?: LongList | undefined;
   /** Studio advertiser ID of this studio creative. This is a required field on insertion. */
-  studioAdvertiserId?: string | undefined;
+  studioAdvertiserId?: bigint | undefined;
   /** The timestamp when the studio creative was last modified. This is a read-only, auto-generated field. */
   lastModifiedInfo?: LastModifiedInfo | undefined;
 }
@@ -4812,30 +4813,30 @@ export interface GetSubaccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Subaccount ID. */
-  id: string;
+  id: bigint;
 }
 /** Contains properties of a Campaign Manager subaccount. */
 export interface Subaccount {
   /** ID of the account that contains this subaccount. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** ID of this subaccount. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Name of this subaccount. This is a required field. Must be less than 128 characters long and be unique among subaccounts of the same account. */
   name?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#subaccount". */
   kind?: string | undefined;
   /** IDs of the available user role permissions for this subaccount. */
-  availablePermissionIds?: StringList | undefined;
+  availablePermissionIds?: LongList | undefined;
 }
 export interface GetTargetableRemarketingListsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Remarketing list ID. */
-  id: string;
+  id: bigint;
 }
 export type TargetableRemarketingListListSourceEnum =
   | "REMARKETING_LIST_SOURCE_OTHER"
@@ -4852,25 +4853,25 @@ export type TargetableRemarketingListListSourceEnum =
 /** Contains properties of a targetable remarketing list. Remarketing enables you to create lists of users who have performed specific actions on a site, then target ads to members of those lists. This resource is a read-only view of a remarketing list to be used to facilitate targeting ads to specific lists. Remarketing lists that are owned by your advertisers and those that are shared to your advertisers or account are accessible via this resource. To manage remarketing lists that are owned by your advertisers, use the RemarketingLists resource. */
 export interface TargetableRemarketingList {
   /** Number of days that a user should remain in the targetable remarketing list without an impression. */
-  lifeSpan?: string | undefined;
+  lifeSpan?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#targetableRemarketingList". */
   kind?: string | undefined;
   /** Subaccount ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Account ID of this remarketing list. This is a read-only, auto-generated field that is only returned in GET requests. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Number of users currently in the list. This is a read-only field. */
-  listSize?: string | undefined;
+  listSize?: bigint | undefined;
   /** Whether this targetable remarketing list is active. */
   active?: boolean | undefined;
   /** Dimension value for the advertiser ID that owns this targetable remarketing list. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Product from which this targetable remarketing list was originated. */
   listSource?: TargetableRemarketingListListSourceEnum | undefined;
   /** Targetable remarketing list description. */
   description?: string | undefined;
   /** Targetable remarketing list ID. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Name of the targetable remarketing list. Is no greater than 128 characters long. */
   name?: string | undefined;
   /** Dimension value for the ID of the advertiser. */
@@ -4880,9 +4881,9 @@ export interface GetTargetingTemplatesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Targeting template ID. */
-  id: string;
+  id: bigint;
 }
 /** Contains properties of a targeting template. A targeting template encapsulates targeting information which can be reused across multiple ads. */
 export interface TargetingTemplate {
@@ -4895,19 +4896,19 @@ export interface TargetingTemplate {
   /** Time and day targeting criteria. */
   dayPartTargeting?: DayPartTargeting | undefined;
   /** Advertiser ID of this targeting template. This is a required field on insert and is read-only after insert. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Name of this targeting template. This field is required. It must be less than 256 characters long and unique within an advertiser. */
   name?: string | undefined;
   /** Remarketing list targeting criteria. */
   listTargetingExpression?: ListTargetingExpression | undefined;
   /** Account ID of this targeting template. This field, if left unset, will be auto-generated on insert and is read-only after insert. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Subaccount ID of this targeting template. This field, if left unset, will be auto-generated on insert and is read-only after insert. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Dimension value for the ID of the advertiser. This is a read-only, auto-generated field. */
   advertiserIdDimensionValue?: DimensionValue | undefined;
   /** ID of this targeting template. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#targetingTemplate". */
   kind?: string | undefined;
   /** Geographical targeting criteria. */
@@ -4930,13 +4931,13 @@ export interface GetTvCampaignDetailsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Optional. Country Dart ID. If not specified, defaults to 256 (US). */
-  countryDartId?: string | undefined;
+  countryDartId?: bigint | undefined;
   /** Required. TV Campaign ID. */
   id: string;
   /** Required. Account ID associated with this request. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Optional. TV data provider. If not specified, defaults to `COMSCORE_NATIONAL_US`. */
   tvDataProvider?: GetTvCampaignDetailsTvDataProviderEnum | (string & {}) | undefined;
 }
@@ -4970,7 +4971,7 @@ export interface GetUserProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The user profile ID. */
-  profileId: string;
+  profileId: bigint;
 }
 /** A UserProfile resource lets you list all DFA user profiles that are associated with a Google user account. The profile_id needs to be specified in other API requests. */
 export interface UserProfile {
@@ -4983,28 +4984,28 @@ export interface UserProfile {
   /** The sub account name this profile belongs to if applicable. */
   subAccountName?: string | undefined;
   /** The unique ID of the user profile. */
-  profileId?: string | undefined;
+  profileId?: bigint | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
   /** The account ID to which this profile belongs. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** The sub account ID this profile belongs to if applicable. */
-  subAccountId?: string | undefined;
+  subAccountId?: bigint | undefined;
 }
 export interface GetUserRolePermissionGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User role permission group ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Represents a grouping of related user role permissions. */
 export interface UserRolePermissionGroup {
   /** Name of this user role permission group. */
   name?: string | undefined;
   /** ID of this user role permission. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRolePermissionGroup". */
   kind?: string | undefined;
 }
@@ -5012,9 +5013,9 @@ export interface GetUserRolePermissionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User role permission ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type UserRolePermissionAvailabilityEnum =
   | "NOT_AVAILABLE_BY_DEFAULT"
@@ -5028,27 +5029,27 @@ export interface UserRolePermission {
   /** Name of this user role permission. */
   name?: string | undefined;
   /** ID of this user role permission. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRolePermission". */
   kind?: string | undefined;
   /** Levels of availability for a user role permission. */
   availability?: UserRolePermissionAvailabilityEnum | (string & {}) | undefined;
   /** ID of the permission group that this user role permission belongs to. */
-  permissionGroupId?: string | undefined;
+  permissionGroupId?: bigint | undefined;
 }
 export interface GetUserRolesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** User role ID. */
-  id: string;
+  id: bigint;
 }
 export type UserRolePermissionList = Array<UserRolePermission>;
 /** Contains properties of auser role, which is used to manage user access. */
 export interface UserRole {
   /** Subaccount ID of this user role. This is a read-only field that can be left blank. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** List of permissions associated with this user role. */
   permissions?: UserRolePermissionList | undefined;
   /** Whether this is a default user role. Default user roles are created by the system for the account/subaccount and cannot be modified or deleted. Each default user role comes with a basic set of preassigned permissions. */
@@ -5056,19 +5057,19 @@ export interface UserRole {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#userRole". */
   kind?: string | undefined;
   /** ID of this user role. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Account ID of this user role. This is a read-only field that can be left blank. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Name of this user role. This is a required field. Must be less than 256 characters long. If this user role is under a subaccount, the name must be unique among sites of the same subaccount. Otherwise, this user role is a top-level user role, and the name must be unique among top-level user roles of the same account. */
   name?: string | undefined;
   /** ID of the user role that this user role is based on or copied from. This is a required field. */
-  parentUserRoleId?: string | undefined;
+  parentUserRoleId?: bigint | undefined;
 }
 export interface GetVideoFormatsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Video format ID. */
   id: number;
 }
@@ -5090,31 +5091,31 @@ export interface InsertAccountUserProfilesRequest extends AccountUserProfile {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertAdsRequest extends Ad {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertAdvertiserGroupsRequest extends AdvertiserGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertAdvertiserLandingPagesRequest extends LandingPage {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertAdvertisersRequest extends Advertiser {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** List account, subaccount, advertiser, and campaign associated with a given Billing Profile. */
 export interface BillingAssignment {
@@ -5133,14 +5134,14 @@ export interface InsertBillingAssignmentsRequest extends BillingAssignment {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Billing profile ID of this billing assignment. */
-  billingProfileId: string;
+  billingProfileId: bigint;
 }
 /** Identifies a creative which has been associated with a given campaign. */
 export interface CampaignCreativeAssociation {
   /** ID of the creative associated with the campaign. This is a required field. */
-  creativeId?: string | undefined;
+  creativeId?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#campaignCreativeAssociation". */
   kind?: string | undefined;
 }
@@ -5148,21 +5149,21 @@ export interface InsertCampaignCreativeAssociationsRequest extends CampaignCreat
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Campaign ID in this association. */
-  campaignId: string;
+  campaignId: bigint;
 }
 export interface InsertCampaignsRequest extends Campaign {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertContentCategoriesRequest extends ContentCategory {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type CreativeAssetMetadataWarnedValidationRulesItemEnum =
   | "CLICK_TAG_NON_TOP_LEVEL"
@@ -5275,7 +5276,7 @@ export interface CreativeAssetMetadata {
   /** List of detected click tags for assets. This is a read-only, auto-generated field. This field is empty for a rich media asset. */
   clickTags?: ClickTagList | undefined;
   /** Numeric ID of the asset. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#creativeAssetMetadata". */
   kind?: string | undefined;
   /** List of exit events configured for the asset. This is a read-only, auto-generated field and only applicable to a rich media asset. */
@@ -5293,9 +5294,9 @@ export interface InsertCreativeAssetsRequest extends CreativeAssetMetadata {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Advertiser ID of this creative. This is a required field. */
-  advertiserId: string;
+  advertiserId: bigint;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 1073741824 bytes. The other members of the input are its metadata. */
   media?: RawBody | undefined;
   /** The content type of `media`. Defaults to a Blob's own type, then `application/octet-stream`. */
@@ -5305,40 +5306,40 @@ export interface InsertCreativeFieldsRequest extends CreativeField {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertCreativeFieldValuesRequest extends CreativeFieldValue {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Creative field ID for this creative field value. */
-  creativeFieldId: string;
+  creativeFieldId: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertCreativeGroupsRequest extends CreativeGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertCreativesRequest extends Creative {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertDirectorySitesRequest extends DirectorySite {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Dynamic profile ID is required for dynamic feed insert as the current GPA API only can create a dynamic feed under profile context,even though the dynamic feed itself don't need the dynamic profile id. */
 export interface DynamicFeedsInsertRequest {
   /** Required. Dynamic feed to insert. */
   dynamicFeed?: DynamicFeed | undefined;
   /** Required. Dynamic profile ID of the inserted dynamic feed. */
-  dynamicProfileId?: string | undefined;
+  dynamicProfileId?: bigint | undefined;
 }
 export interface InsertDynamicFeedsRequest extends DynamicFeedsInsertRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -5356,7 +5357,7 @@ export type DynamicTargetingKeyObjectTypeEnum =
 /** Contains properties of a dynamic targeting key. Dynamic targeting keys are unique, user-friendly labels, created at the advertiser level in DCM, that can be assigned to ads, creatives, and placements and used for targeting with Studio dynamic creatives. Use these labels instead of numeric Campaign Manager IDs (such as placement IDs) to save time and avoid errors in your dynamic feeds. */
 export interface DynamicTargetingKey {
   /** ID of the object of this dynamic targeting key. This is a required field. */
-  objectId?: string | undefined;
+  objectId?: bigint | undefined;
   /** Name of this dynamic targeting key. This is a required field. Must be less than 256 characters long and cannot contain commas. All characters are converted to lowercase. */
   name?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#dynamicTargetingKey". */
@@ -5368,76 +5369,76 @@ export interface InsertDynamicTargetingKeysRequest extends DynamicTargetingKey {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertEventTagsRequest extends EventTag {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertFloodlightActivitiesRequest extends FloodlightActivity {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertFloodlightActivityGroupsRequest extends FloodlightActivityGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertPlacementGroupsRequest extends PlacementGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertPlacementsRequest extends Placement {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertPlacementStrategiesRequest extends PlacementStrategy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertRemarketingListsRequest extends RemarketingList {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertReportsRequest extends Report {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertSitesRequest extends Site {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertSizesRequest extends Size {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Request message for DfareportingStudioCreativeAssets.Insert. */
 export interface DfareportingStudioCreativeAssetsInsertRequest {
   /** Optional. Studio account ID of the studio creative asset. It is a optional. */
-  studioAccountId?: string | undefined;
+  studioAccountId?: bigint | undefined;
   /** Optional. Studio creative ID of the studio creative asset. It is a optional field. If it is set, the asset will be associated to the creative. */
-  studioCreativeId?: string | undefined;
+  studioCreativeId?: bigint | undefined;
   /** Required. Studio advertiser ID of the studio creative asset. It is a required field on insertion. */
-  studioAdvertiserId?: string | undefined;
+  studioAdvertiserId?: bigint | undefined;
 }
 export interface InsertStudioCreativeAssetsRequest extends DfareportingStudioCreativeAssetsInsertRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -5465,17 +5466,17 @@ export interface StudioCreativeAsset {
   /** Output only. The creation timestamp of the studio creative asset. This is a read-only field. */
   createInfo?: LastModifiedInfo | undefined;
   /** The filesize of the studio creative asset. This is a read-only field. */
-  filesize?: string | undefined;
+  filesize?: bigint | undefined;
   /** Studio creative ID of this studio creative asset. The asset will be associated to the creative if creative id is set. */
-  studioCreativeId?: string | undefined;
+  studioCreativeId?: bigint | undefined;
   /** Output only. The last modified timestamp of the studio creative asset. This is a read-only field. */
   lastModifiedInfo?: LastModifiedInfo | undefined;
   /** Studio account ID of this studio creative asset. This field, if left unset, will be auto-populated.. */
-  studioAccountId?: string | undefined;
+  studioAccountId?: bigint | undefined;
   /** Output only. Unique ID of this studio creative asset. This is a read-only, auto-generated field. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Studio advertiser ID of this studio creative asset. This is a required field on insertion. */
-  studioAdvertiserId?: string | undefined;
+  studioAdvertiserId?: bigint | undefined;
   /** The filename of the studio creative asset. It is default to the original filename of the asset. */
   filename?: string | undefined;
   /** The processing data of the studio creative asset. This is a read-only field. */
@@ -5497,25 +5498,25 @@ export interface InsertSubaccountsRequest extends Subaccount {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertTargetingTemplatesRequest extends TargetingTemplate {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface InsertUserRolesRequest extends UserRole {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface ListAccountPermissionGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type AccountPermissionGroupList = Array<AccountPermissionGroup>;
 /** Account Permission Group List Response */
@@ -5529,7 +5530,7 @@ export interface ListAccountPermissionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type AccountPermissionList = Array<AccountPermission>;
 /** Account Permission List Response */
@@ -5555,11 +5556,11 @@ export interface ListAccountsRequest {
   /** Order of sorted results. */
   sortOrder?: ListAccountsSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Select only accounts with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
 }
 export type AccountList = Array<Account>;
 /** Account List Response */
@@ -5577,9 +5578,9 @@ export interface ListAccountUserProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only user profiles with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only user profiles with the specified subaccount ID. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Field by which to sort the list. */
   sortField?: ListAccountUserProfilesSortFieldEnum | (string & {}) | undefined;
   /** Select only active user profiles. */
@@ -5593,9 +5594,9 @@ export interface ListAccountUserProfilesRequest {
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only user profiles with the specified user role ID. */
-  userRoleId?: string | undefined;
+  userRoleId?: bigint | undefined;
 }
 export type AccountUserProfileList = Array<AccountUserProfile>;
 /** Account User Profile List Response */
@@ -5627,45 +5628,45 @@ export interface ListAdsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only ads with these size IDs. */
-  sizeIds?: StringList | undefined;
+  sizeIds?: LongList | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "ad*2015" will return objects with names like "ad June 2015", "ad April 2015", or simply "ad 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "ad" will match objects with name "my ad", "ad 2015", or simply "ad". */
   searchString?: string | undefined;
   /** Select only ads with these audience segment IDs. */
-  audienceSegmentIds?: StringList | undefined;
+  audienceSegmentIds?: LongList | undefined;
   /** Select only ads with these landing page IDs. */
-  landingPageIds?: StringList | undefined;
+  landingPageIds?: LongList | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Select default ads with the specified compatibility. Applicable when type is AD_SERVING_DEFAULT_AD. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering either on desktop or on mobile devices for regular or interstitial ads, respectively. APP and APP_INTERSTITIAL are for rendering in mobile apps. IN_STREAM_VIDEO refers to rendering an in-stream video ads developed with the VAST standard. */
   compatibility?: ListAdsCompatibilityEnum | (string & {}) | undefined;
   /** Select only ads with these creative optimization configuration IDs. */
-  creativeOptimizationConfigurationIds?: StringList | undefined;
+  creativeOptimizationConfigurationIds?: LongList | undefined;
   /** Field by which to sort the list. */
   sortField?: ListAdsSortFieldEnum | (string & {}) | undefined;
   /** Select only ads with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only ads with this event tag override ID. */
-  overriddenEventTagId?: string | undefined;
+  overriddenEventTagId?: bigint | undefined;
   /** Select only ads with this advertiser ID. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Select only ads with these types. */
   type?: ListAdsTypeEnumList | undefined;
   /** Select only ads that are SSL-compliant. */
   sslCompliant?: boolean | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only archived ads. */
   archived?: boolean | undefined;
   /** Select only ads whose list targeting expression use these remarketing list IDs. */
-  remarketingListIds?: StringList | undefined;
+  remarketingListIds?: LongList | undefined;
   /** Order of sorted results. */
   sortOrder?: ListAdsSortOrderEnum | (string & {}) | undefined;
   /** Select only ads with these creative IDs assigned. */
-  creativeIds?: StringList | undefined;
+  creativeIds?: LongList | undefined;
   /** Select only ads with these campaign IDs. */
-  campaignIds?: StringList | undefined;
+  campaignIds?: LongList | undefined;
   /** Select only ads with these placement IDs assigned. */
-  placementIds?: StringList | undefined;
+  placementIds?: LongList | undefined;
   /** Select only ads that require SSL. */
   sslRequired?: boolean | undefined;
   /** Maximum number of results to return. */
@@ -5697,11 +5698,11 @@ export interface ListAdvertiserGroupsRequest {
   /** Order of sorted results. */
   sortOrder?: ListAdvertiserGroupsSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Select only advertiser groups with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "advertiser*2015" will return objects with names like "advertiser group June 2015", "advertiser group April 2015", or simply "advertiser group 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "advertisergroup" will match objects with name "my advertisergroup", "advertisergroup 2015", or simply "advertisergroup". */
   searchString?: string | undefined;
 }
@@ -5723,22 +5724,22 @@ export interface ListAdvertiserInvoicesRequest {
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Advertiser ID of this invoice. */
-  advertiserId: string;
+  advertiserId: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
 }
 /** Represents a summarized campaign information associated with this invoice. */
 export interface CampaignSummary {
   /** The pre-tax amount for this campaign, in micros of the invoice's currency. */
-  preTaxAmountMicros?: string | undefined;
+  preTaxAmountMicros?: bigint | undefined;
   /** Campaign ID. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** The tax amount for this campaign, in micros of the invoice's currency. */
-  taxAmountMicros?: string | undefined;
+  taxAmountMicros?: bigint | undefined;
   /** The total amount of charges for this campaign, in micros of the invoice's currency. */
-  totalAmountMicros?: string | undefined;
+  totalAmountMicros?: bigint | undefined;
   /** Campaign billing invoice code. */
   billingInvoiceCode?: string | undefined;
 }
@@ -5770,9 +5771,9 @@ export interface Invoice {
   /** Purchase order number associated with the invoice. */
   purchaseOrderNumber?: string | undefined;
   /** The pre-tax subtotal amount, in micros of the invoice's currency. */
-  subtotalAmountMicros?: string | undefined;
+  subtotalAmountMicros?: bigint | undefined;
   /** The sum of all taxes in invoice, in micros of the invoice's currency. */
-  totalTaxAmountMicros?: string | undefined;
+  totalTaxAmountMicros?: bigint | undefined;
   /** The invoice service end date. */
   serviceEndDate?: string | undefined;
   /** The type of invoice document. */
@@ -5782,7 +5783,7 @@ export interface Invoice {
   /** The ID of the payments account the invoice belongs to. Appears on the invoice PDF as *Billing Account Number*. */
   paymentsAccountId?: string | undefined;
   /** The invoice total amount, in micros of the invoice's currency. */
-  totalAmountMicros?: string | undefined;
+  totalAmountMicros?: bigint | undefined;
   /** The invoice due date. */
   dueDate?: string | undefined;
 }
@@ -5808,17 +5809,17 @@ export interface ListAdvertiserLandingPagesRequest {
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Select only landing pages with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only landing pages that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
+  advertiserIds?: LongList | undefined;
   /** Field by which to sort the list. */
   sortField?: ListAdvertiserLandingPagesSortFieldEnum | (string & {}) | undefined;
   /** Select only landing pages that belong to this subaccount. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Select only landing pages that are associated with these campaigns. */
-  campaignIds?: StringList | undefined;
+  campaignIds?: LongList | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Allows searching for landing pages by name or ID. Wildcards (*) are allowed. For example, "landingpage*2017" will return landing pages with names like "landingpage July 2017", "landingpage March 2017", or simply "landingpage 2017". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "landingpage" will match campaigns with name "my landingpage", "landingpage 2015", or simply "landingpage". */
   searchString?: string | undefined;
   /** Order of sorted results. */
@@ -5851,21 +5852,21 @@ export interface ListAdvertisersRequest {
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "advertiser*2015" will return objects with names like "advertiser June 2015", "advertiser April 2015", or simply "advertiser 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "advertiser" will match objects with name "my advertiser", "advertiser 2015", or simply "advertiser" . */
   searchString?: string | undefined;
   /** Select only advertisers with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only advertisers with these advertiser group IDs. */
-  advertiserGroupIds?: StringList | undefined;
+  advertiserGroupIds?: LongList | undefined;
   /** Select only advertisers which use another advertiser's floodlight configuration. */
   onlyParent?: boolean | undefined;
   /** Select only advertisers which do not belong to any advertiser group. */
   includeAdvertisersWithoutGroupsOnly?: boolean | undefined;
   /** Select only advertisers with these subaccount IDs. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Select only advertisers with these floodlight configuration IDs. */
-  floodlightConfigurationIds?: StringList | undefined;
+  floodlightConfigurationIds?: LongList | undefined;
   /** Order of sorted results. */
   sortOrder?: ListAdvertisersSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type AdvertiserList = Array<Advertiser>;
 /** Advertiser List Response */
@@ -5881,9 +5882,9 @@ export interface ListBillingAssignmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Billing profile ID of this billing assignment. */
-  billingProfileId: string;
+  billingProfileId: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type BillingAssignmentList = Array<BillingAssignment>;
 /** Billing assignment List Response */
@@ -5903,7 +5904,7 @@ export interface ListBillingProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only billing profile with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only billing profile with currency. */
   currency_code?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
@@ -5917,11 +5918,11 @@ export interface ListBillingProfilesRequest {
   /** Select only billing profile with the specified status. */
   status?: ListBillingProfilesStatusEnumList | undefined;
   /** Select only billing profile with the specified subaccount.When only_suggestion is true, only a single subaccount_id is supported. */
-  subaccountIds?: StringList | undefined;
+  subaccountIds?: LongList | undefined;
   /** Allows searching for billing profiles by name. Wildcards (*) are allowed. For example, "profile*2020" will return objects with names like "profile June 2020", "profile April 2020", or simply "profile 2020". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "profile" will match objects with name "my profile", "profile 2021", or simply "profile". */
   name?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Order of sorted results. */
   sortOrder?: ListBillingProfilesSortOrderEnum | (string & {}) | undefined;
 }
@@ -5939,17 +5940,17 @@ export interface ListBillingRatesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Billing profile ID of this billing rate. */
-  billingProfileId: string;
+  billingProfileId: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface BillingRateTieredRate {
   /** The minimum for this tier range. */
-  lowValue?: string | undefined;
+  lowValue?: bigint | undefined;
   /** The maximum for this tier range. */
-  highValue?: string | undefined;
+  highValue?: bigint | undefined;
   /** Rate in micros for this tier. */
-  rateInMicros?: string | undefined;
+  rateInMicros?: bigint | undefined;
 }
 export type BillingRateTieredRateList = Array<BillingRateTieredRate>;
 export type BillingRateUnitOfMeasureEnum = "CPM" | "CPC" | "EA" | "P2C";
@@ -6000,9 +6001,9 @@ export interface BillingRate {
   /** Start date of this billing rate. */
   startDate?: string | undefined;
   /** ID of this billing rate. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Flat rate in micros of this billing rate. This cannot co-exist with tiered rate. */
-  rateInMicros?: string | undefined;
+  rateInMicros?: bigint | undefined;
   /** End date of this billing rate. */
   endDate?: string | undefined;
 }
@@ -6020,7 +6021,7 @@ export interface ListBrowsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Browser List Response */
 export interface BrowsersListResponse {
@@ -6036,11 +6037,11 @@ export interface ListCampaignCreativeAssociationsRequest {
   /** Order of sorted results. */
   sortOrder?: ListCampaignCreativeAssociationsSortOrderEnum | (string & {}) | undefined;
   /** Campaign ID in this association. */
-  campaignId: string;
+  campaignId: bigint;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
 }
@@ -6060,31 +6061,31 @@ export interface ListCampaignsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only campaigns that have overridden this event tag ID. */
-  overriddenEventTagId?: string | undefined;
+  overriddenEventTagId?: bigint | undefined;
   /** Select only campaigns whose advertisers belong to these advertiser groups. */
-  advertiserGroupIds?: StringList | undefined;
+  advertiserGroupIds?: LongList | undefined;
   /** Allows searching for campaigns by name or ID. Wildcards (*) are allowed. For example, "campaign*2015" will return campaigns with names like "campaign June 2015", "campaign April 2015", or simply "campaign 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "campaign" will match campaigns with name "my campaign", "campaign 2015", or simply "campaign". */
   searchString?: string | undefined;
   /** Select only campaigns with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Order of sorted results. */
   sortOrder?: ListCampaignsSortOrderEnum | (string & {}) | undefined;
   /** Select only archived campaigns. Don't set this field to select both archived and non-archived campaigns. */
   archived?: boolean | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only campaigns that have at least one optimization activity. */
   atLeastOneOptimizationActivity?: boolean | undefined;
   /** Field by which to sort the list. */
   sortField?: ListCampaignsSortFieldEnum | (string & {}) | undefined;
   /** Exclude campaigns with these IDs. */
-  excludedIds?: StringList | undefined;
+  excludedIds?: LongList | undefined;
   /** Select only campaigns that belong to this subaccount. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Select only campaigns that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
+  advertiserIds?: LongList | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
 }
@@ -6166,9 +6167,9 @@ export interface ListChangeLogsRequest {
   /** Select only change logs whose change time is after the specified minChangeTime.The time should be formatted as an RFC3339 date/time string. For example, for 10:54 PM on July 18th, 2015, in the America/New York time zone, the format is "2015-07-18T22:54:00-04:00". In other words, the year, month, day, the letter T, the hour (24-hour clock system), minute, second, and then the time zone offset. */
   minChangeTime?: string | undefined;
   /** Select only change logs with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only change logs with these user profile IDs. */
-  userProfileIds?: StringList | undefined;
+  userProfileIds?: LongList | undefined;
   /** Select only change logs whose object ID, user name, old or new values match the search string. */
   searchString?: string | undefined;
   /** Value of the nextPageToken from the previous result page. */
@@ -6182,9 +6183,9 @@ export interface ListChangeLogsRequest {
   /** Select only change logs whose change time is before the specified maxChangeTime.The time should be formatted as an RFC3339 date/time string. For example, for 10:54 PM on July 18th, 2015, in the America/New York time zone, the format is "2015-07-18T22:54:00-04:00". In other words, the year, month, day, the letter T, the hour (24-hour clock system), minute, second, and then the time zone offset. */
   maxChangeTime?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only change logs with these object IDs. */
-  objectIds?: StringList | undefined;
+  objectIds?: LongList | undefined;
 }
 export type ChangeLogList = Array<ChangeLog>;
 /** Change Log List Response */
@@ -6200,15 +6201,15 @@ export interface ListCitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only cities from these countries. */
-  countryDartIds?: StringList | undefined;
+  countryDartIds?: LongList | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only cities from these regions. */
-  regionDartIds?: StringList | undefined;
+  regionDartIds?: LongList | undefined;
   /** Select only cities with names starting with this prefix. */
   namePrefix?: string | undefined;
   /** Select only cities with these DART IDs. */
-  dartIds?: StringList | undefined;
+  dartIds?: LongList | undefined;
 }
 /** City List Response */
 export interface CitiesListResponse {
@@ -6221,7 +6222,7 @@ export interface ListConnectionTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Connection Type List Response */
 export interface ConnectionTypesListResponse {
@@ -6238,7 +6239,7 @@ export interface ListContentCategoriesRequest {
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "contentcategory*2015" will return objects with names like "contentcategory June 2015", "contentcategory April 2015", or simply "contentcategory 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "contentcategory" will match objects with name "my contentcategory", "contentcategory 2015", or simply "contentcategory". */
   searchString?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Order of sorted results. */
@@ -6246,7 +6247,7 @@ export interface ListContentCategoriesRequest {
   /** Field by which to sort the list. */
   sortField?: ListContentCategoriesSortFieldEnum | (string & {}) | undefined;
   /** Select only content categories with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
 }
@@ -6264,7 +6265,7 @@ export interface ListCountriesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Country List Response */
 export interface CountriesListResponse {
@@ -6279,13 +6280,13 @@ export interface ListCreativeFieldsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only creative fields that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
+  advertiserIds?: LongList | undefined;
   /** Select only creative fields with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Allows searching for creative fields by name or ID. Wildcards (*) are allowed. For example, "creativefield*2015" will return creative fields with names like "creativefield June 2015", "creativefield April 2015", or simply "creativefield 2015". Most of the searches also add wild-cards implicitly at the start and the end of the search string. For example, a search string of "creativefield" will match creative fields with the name "my creativefield", "creativefield 2015", or simply "creativefield". */
@@ -6311,11 +6312,11 @@ export interface ListCreativeFieldValuesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Creative field ID for this creative field value. */
-  creativeFieldId: string;
+  creativeFieldId: bigint;
   /** Select only creative field values with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Order of sorted results. */
@@ -6347,13 +6348,13 @@ export interface ListCreativeGroupsRequest {
   /** Allows searching for creative groups by name or ID. Wildcards (*) are allowed. For example, "creativegroup*2015" will return creative groups with names like "creativegroup June 2015", "creativegroup April 2015", or simply "creativegroup 2015". Most of the searches also add wild-cards implicitly at the start and the end of the search string. For example, a search string of "creativegroup" will match creative groups with the name "my creativegroup", "creativegroup 2015", or simply "creativegroup". */
   searchString?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only creative groups with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only creative groups that belong to this subgroup. */
   groupNumber?: number | undefined;
   /** Select only creative groups that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
+  advertiserIds?: LongList | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Field by which to sort the list. */
@@ -6406,11 +6407,11 @@ export interface ListCreativesRequest {
   /** Order of sorted results. */
   sortOrder?: ListCreativesSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only creatives with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only creatives with these creative field IDs. */
-  creativeFieldIds?: StringList | undefined;
+  creativeFieldIds?: LongList | undefined;
   /** Select only active creatives. Leave blank to select active and inactive creatives. */
   active?: boolean | undefined;
   /** Select only archived creatives. Leave blank to select archived and unarchived creatives. */
@@ -6418,23 +6419,23 @@ export interface ListCreativesRequest {
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Select only creatives corresponding to this Studio creative ID. */
-  studioCreativeId?: string | undefined;
+  studioCreativeId?: bigint | undefined;
   /** Select only creatives with these rendering IDs. */
-  renderingIds?: StringList | undefined;
+  renderingIds?: LongList | undefined;
   /** Select only creatives with these creative types. */
   types?: ListCreativesTypesEnumList | undefined;
   /** Select only in-stream video creatives with these companion IDs. */
-  companionCreativeIds?: StringList | undefined;
+  companionCreativeIds?: LongList | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "creative*2015" will return objects with names like "creative June 2015", "creative April 2015", or simply "creative 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "creative" will match objects with name "my creative", "creative 2015", or simply "creative". */
   searchString?: string | undefined;
   /** Select only creatives with this advertiser ID. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Select only creatives with this campaign ID. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** Field by which to sort the list. */
   sortField?: ListCreativesSortFieldEnum | (string & {}) | undefined;
   /** Select only creatives with these size IDs. */
-  sizeIds?: StringList | undefined;
+  sizeIds?: LongList | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
 }
@@ -6458,7 +6459,7 @@ export interface ListDirectorySitesRequest {
   /** This search filter is no longer supported and will have no effect on the results returned. */
   acceptsInterstitialPlacements?: boolean | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Select only active directory sites. Leave blank to retrieve both active and inactive directory sites. */
@@ -6474,7 +6475,7 @@ export interface ListDirectorySitesRequest {
   /** Select only directory sites with this Ad Manager network code. */
   dfpNetworkCode?: string | undefined;
   /** Select only directory sites with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Field by which to sort the list. */
   sortField?: ListDirectorySitesSortFieldEnum | (string & {}) | undefined;
 }
@@ -6497,13 +6498,13 @@ export interface ListDynamicTargetingKeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only dynamic targeting keys whose object has this advertiser ID. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Select only dynamic targeting keys with this object ID. */
-  objectId?: string | undefined;
+  objectId?: bigint | undefined;
   /** Select only dynamic targeting keys with this object type. */
   objectType?: ListDynamicTargetingKeysObjectTypeEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only dynamic targeting keys exactly matching these names. */
   names?: StringList | undefined;
 }
@@ -6532,17 +6533,17 @@ export interface ListEventTagsRequest {
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "eventtag*2015" will return objects with names like "eventtag June 2015", "eventtag April 2015", or simply "eventtag 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "eventtag" will match objects with name "my eventtag", "eventtag 2015", or simply "eventtag". */
   searchString?: string | undefined;
   /** Select only event tags that belong to this ad. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** Field by which to sort the list. */
   sortField?: ListEventTagsSortFieldEnum | (string & {}) | undefined;
   /** Select only event tags with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only event tags that belong to this campaign. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only event tags that belong to this advertiser. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Order of sorted results. */
   sortOrder?: ListEventTagsSortOrderEnum | (string & {}) | undefined;
   /** Select only enabled event tags. What is considered enabled or disabled depends on the definitionsOnly parameter. When definitionsOnly is set to true, only the specified advertiser or campaign's event tags' enabledByDefault field is examined. When definitionsOnly is set to false, the specified ad or specified campaign's parent advertiser's or parent campaign's event tags' enabledByDefault and status fields are examined as well. */
@@ -6565,7 +6566,7 @@ export interface ListFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
   /** The value of the nextToken from the previous result page. */
   pageToken?: string | undefined;
   /** Maximum number of results to return. */
@@ -6605,15 +6606,15 @@ export interface ListFloodlightActivitiesRequest {
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Select only floodlight activities with the specified IDs. Must specify either ids, advertiserId, or floodlightConfigurationId for a non-empty result. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only floodlight activities with the specified floodlight activity group tag string. */
   floodlightActivityGroupTagString?: string | undefined;
   /** Field by which to sort the list. */
   sortField?: ListFloodlightActivitiesSortFieldEnum | (string & {}) | undefined;
   /** Select only floodlight activities for the specified advertiser ID. Must specify either ids, advertiserId, or floodlightConfigurationId for a non-empty result. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only floodlight activities with the specified floodlight activity group name. */
   floodlightActivityGroupName?: string | undefined;
   /** Maximum number of results to return. */
@@ -6621,9 +6622,9 @@ export interface ListFloodlightActivitiesRequest {
   /** Order of sorted results. */
   sortOrder?: ListFloodlightActivitiesSortOrderEnum | (string & {}) | undefined;
   /** Select only floodlight activities with the specified floodlight activity group IDs. */
-  floodlightActivityGroupIds?: StringList | undefined;
+  floodlightActivityGroupIds?: LongList | undefined;
   /** Select only floodlight activities for the specified floodlight configuration ID. Must specify either ids, advertiserId, or floodlightConfigurationId for a non-empty result. */
-  floodlightConfigurationId?: string | undefined;
+  floodlightConfigurationId?: bigint | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "floodlightactivity*2015" will return objects with names like "floodlightactivity June 2015", "floodlightactivity April 2015", or simply "floodlightactivity 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "floodlightactivity" will match objects with name "my floodlightactivity activity", "floodlightactivity 2015", or simply "floodlightactivity". */
   searchString?: string | undefined;
 }
@@ -6646,17 +6647,17 @@ export interface ListFloodlightActivityGroupsRequest {
   /** Select only floodlight activity groups with the specified floodlight activity group type. */
   type?: ListFloodlightActivityGroupsTypeEnum | (string & {}) | undefined;
   /** Select only floodlight activity groups with the specified IDs. Must specify either advertiserId or floodlightConfigurationId for a non-empty result. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only floodlight activity groups with the specified advertiser ID. Must specify either advertiserId or floodlightConfigurationId for a non-empty result. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Order of sorted results. */
   sortOrder?: ListFloodlightActivityGroupsSortOrderEnum | (string & {}) | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Select only floodlight activity groups with the specified floodlight configuration ID. Must specify either advertiserId, or floodlightConfigurationId for a non-empty result. */
-  floodlightConfigurationId?: string | undefined;
+  floodlightConfigurationId?: bigint | undefined;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "floodlightactivitygroup*2015" will return objects with names like "floodlightactivitygroup June 2015", "floodlightactivitygroup April 2015", or simply "floodlightactivitygroup 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "floodlightactivitygroup" will match objects with name "my floodlightactivitygroup activity", "floodlightactivitygroup 2015", or simply "floodlightactivitygroup". */
@@ -6678,9 +6679,9 @@ export interface ListFloodlightConfigurationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Set of IDs of floodlight configurations to retrieve. Required field; otherwise an empty list will be returned. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
 }
 export type FloodlightConfigurationList = Array<FloodlightConfiguration>;
 /** Floodlight Configuration List Response */
@@ -6694,7 +6695,7 @@ export interface ListLanguagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Language List Response */
 export interface LanguagesListResponse {
@@ -6707,7 +6708,7 @@ export interface ListMetrosRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Metro List Response */
 export interface MetrosListResponse {
@@ -6739,7 +6740,7 @@ export interface ListMobileAppsRequest {
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "app*2015" will return objects with names like "app Jan 2018", "app Jan 2018", or simply "app 2018". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "app" will match objects with name "my app", "app 2018", or simply "app". */
   searchString?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Maximum number of results to return. */
@@ -6761,7 +6762,7 @@ export interface ListMobileCarriersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Mobile Carrier List Response */
 export interface MobileCarriersListResponse {
@@ -6774,7 +6775,7 @@ export interface ListOperatingSystemsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Operating System List Response */
 export interface OperatingSystemsListResponse {
@@ -6787,7 +6788,7 @@ export interface ListOperatingSystemVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Operating System Version List Response */
 export interface OperatingSystemVersionsListResponse {
@@ -6822,19 +6823,19 @@ export interface ListPlacementGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only placement groups that are associated with these placement strategies. */
-  placementStrategyIds?: StringList | undefined;
+  placementStrategyIds?: LongList | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Select only placements or placement groups whose end date is on or before the specified maxEndDate. The date should be formatted as "yyyy-MM-dd". */
   maxEndDate?: string | undefined;
   /** Select only placement groups that are associated with these sites. */
-  siteIds?: StringList | undefined;
+  siteIds?: LongList | undefined;
   /** Select only placement groups that belong to these campaigns. */
-  campaignIds?: StringList | undefined;
+  campaignIds?: LongList | undefined;
   /** Select only placements or placement groups whose start date is on or before the specified maxStartDate. The date should be formatted as "yyyy-MM-dd". */
   maxStartDate?: string | undefined;
   /** Select only placement groups that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
+  advertiserIds?: LongList | undefined;
   /** Select only placements or placement groups whose end date is on or after the specified minEndDate. The date should be formatted as "yyyy-MM-dd". */
   minEndDate?: string | undefined;
   /** Select only placement groups with these pricing types. */
@@ -6842,7 +6843,7 @@ export interface ListPlacementGroupsRequest {
   /** Select only placements with these active statuses. */
   activeStatus?: ListPlacementGroupsActiveStatusEnumList | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Order of sorted results. */
   sortOrder?: ListPlacementGroupsSortOrderEnum | (string & {}) | undefined;
   /** Allows searching for placement groups by name or ID. Wildcards (*) are allowed. For example, "placement*2015" will return placement groups with names like "placement group June 2015", "placement group May 2015", or simply "placements 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "placementgroup" will match placement groups with name "my placementgroup", "placementgroup 2015", or simply "placementgroup". */
@@ -6856,11 +6857,11 @@ export interface ListPlacementGroupsRequest {
   /** Field by which to sort the list. */
   sortField?: ListPlacementGroupsSortFieldEnum | (string & {}) | undefined;
   /** Select only placement groups with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only placement groups that are associated with these content categories. */
-  contentCategoryIds?: StringList | undefined;
+  contentCategoryIds?: LongList | undefined;
   /** Select only placement groups that are associated with these directory sites. */
-  directorySiteIds?: StringList | undefined;
+  directorySiteIds?: LongList | undefined;
 }
 export type PlacementGroupList = Array<PlacementGroup>;
 /** Placement Group List Response */
@@ -6908,9 +6909,9 @@ export interface ListPlacementsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only placements that belong to these campaigns. */
-  campaignIds?: StringList | undefined;
+  campaignIds?: LongList | undefined;
   /** Select only placements that are associated with these sizes. */
-  sizeIds?: StringList | undefined;
+  sizeIds?: LongList | undefined;
   /** Select only placements or placement groups whose start date is on or before the specified maxStartDate. The date should be formatted as "yyyy-MM-dd". */
   maxStartDate?: string | undefined;
   /** Select only placements with these pricing types. */
@@ -6920,13 +6921,13 @@ export interface ListPlacementsRequest {
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Select only placements with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only placements with this payment source. */
   paymentSource?: ListPlacementsPaymentSourceEnum | (string & {}) | undefined;
   /** Select only placements that are associated with these compatibilities. DISPLAY and DISPLAY_INTERSTITIAL refer to rendering either on desktop or on mobile devices for regular or interstitial ads respectively. APP and APP_INTERSTITIAL are for rendering in mobile apps. IN_STREAM_VIDEO refers to rendering in in-stream video ads developed with the VAST standard. */
   compatibilities?: ListPlacementsCompatibilitiesEnumList | undefined;
   /** Select only placements that belong to these advertisers. */
-  advertiserIds?: StringList | undefined;
+  advertiserIds?: LongList | undefined;
   /** Allows searching for placements by name or ID. Wildcards (*) are allowed. For example, "placement*2015" will return placements with names like "placement June 2015", "placement May 2015", or simply "placements 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "placement" will match placements with name "my placement", "placement 2015", or simply "placement" . */
   searchString?: string | undefined;
   /** Field by which to sort the list. */
@@ -6934,23 +6935,23 @@ export interface ListPlacementsRequest {
   /** Select only placements or placement groups whose start date is on or after the specified minStartDate. The date should be formatted as "yyyy-MM-dd". */
   minStartDate?: string | undefined;
   /** Select only placements that are associated with these placement strategies. */
-  placementStrategyIds?: StringList | undefined;
+  placementStrategyIds?: LongList | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Order of sorted results. */
   sortOrder?: ListPlacementsSortOrderEnum | (string & {}) | undefined;
   /** Select only placements that belong to these placement groups. */
-  groupIds?: StringList | undefined;
+  groupIds?: LongList | undefined;
   /** Select only placements or placement groups whose end date is on or after the specified minEndDate. The date should be formatted as "yyyy-MM-dd". */
   minEndDate?: string | undefined;
   /** Select only placements that are associated with these sites. */
-  siteIds?: StringList | undefined;
+  siteIds?: LongList | undefined;
   /** Select only placements that are associated with these directory sites. */
-  directorySiteIds?: StringList | undefined;
+  directorySiteIds?: LongList | undefined;
   /** Select only placements or placement groups whose end date is on or before the specified maxEndDate. The date should be formatted as "yyyy-MM-dd". */
   maxEndDate?: string | undefined;
   /** Select only placements that are associated with these content categories. */
-  contentCategoryIds?: StringList | undefined;
+  contentCategoryIds?: LongList | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
 }
@@ -6978,9 +6979,9 @@ export interface ListPlacementStrategiesRequest {
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Select only placement strategies with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
 }
@@ -6998,7 +6999,7 @@ export interface ListPlatformTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Platform Type List Response */
 export interface PlatformTypesListResponse {
@@ -7011,7 +7012,7 @@ export interface ListPostalCodesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Postal Code List Response */
 export interface PostalCodesListResponse {
@@ -7024,7 +7025,7 @@ export interface ListRegionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Region List Response */
 export interface RegionsListResponse {
@@ -7039,7 +7040,7 @@ export interface ListRemarketingListsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Select only remarketing lists owned by this advertiser. */
-  advertiserId: string;
+  advertiserId: bigint;
   /** Field by which to sort the list. */
   sortField?: ListRemarketingListsSortFieldEnum | (string & {}) | undefined;
   /** Value of the nextPageToken from the previous result page. */
@@ -7051,9 +7052,9 @@ export interface ListRemarketingListsRequest {
   /** Order of sorted results. */
   sortOrder?: ListRemarketingListsSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only remarketing lists that have this floodlight activity ID. */
-  floodlightActivityId?: string | undefined;
+  floodlightActivityId?: bigint | undefined;
   /** Select only active or only inactive remarketing lists. */
   active?: boolean | undefined;
 }
@@ -7074,7 +7075,7 @@ export interface ListReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
   /** The value of the nextToken from the previous result page. */
   pageToken?: string | undefined;
   /** The field by which to sort the list. */
@@ -7104,9 +7105,9 @@ export interface ListReportsFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The ID of the parent report. */
-  reportId: string;
+  reportId: bigint;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
   /** The value of the nextToken from the previous result page. */
   pageToken?: string | undefined;
   /** Order of sorted results. */
@@ -7128,11 +7129,11 @@ export interface ListSitesRequest {
   /** This search filter is no longer supported and will have no effect on the results returned. */
   acceptsInStreamVideoPlacements?: boolean | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only sites with these campaign IDs. */
-  campaignIds?: StringList | undefined;
+  campaignIds?: LongList | undefined;
   /** Select only sites with this subaccount ID. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** Select only sites that have not been mapped to a directory site. */
   unmappedSite?: boolean | undefined;
   /** This search filter is no longer supported and will have no effect on the results returned. */
@@ -7142,13 +7143,13 @@ export interface ListSitesRequest {
   /** Allows searching for objects by name, ID or keyName. Wildcards (*) are allowed. For example, "site*2015" will return objects with names like "site June 2015", "site April 2015", or simply "site 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "site" will match objects with name "my site", "site 2015", or simply "site". */
   searchString?: string | undefined;
   /** Select only sites with these directory site IDs. */
-  directorySiteIds?: StringList | undefined;
+  directorySiteIds?: LongList | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Field by which to sort the list. */
   sortField?: ListSitesSortFieldEnum | (string & {}) | undefined;
   /** Select only sites with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only sites that accept publisher paid placements. */
   acceptsPublisherPaidPlacements?: boolean | undefined;
   /** Value of the nextPageToken from the previous result page. */
@@ -7170,11 +7171,11 @@ export interface ListSizesRequest {
   /** Select only sizes with this width. */
   width?: number | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only sizes with this height. */
   height?: number | undefined;
   /** Select only sizes with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only IAB standard sizes. */
   iabStandard?: boolean | undefined;
 }
@@ -7191,11 +7192,11 @@ export interface ListSubaccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Select only subaccounts with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "subaccount*2015" will return objects with names like "subaccount June 2015", "subaccount April 2015", or simply "subaccount 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "subaccount" will match objects with name "my subaccount", "subaccount 2015", or simply "subaccount" . */
   searchString?: string | undefined;
   /** Field by which to sort the list. */
@@ -7231,11 +7232,11 @@ export interface ListTargetableRemarketingListsRequest {
   /** Order of sorted results. */
   sortOrder?: ListTargetableRemarketingListsSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Required. Select only targetable remarketing lists targetable by these advertisers. */
-  advertiserId: string;
+  advertiserId: bigint;
 }
 export type TargetableRemarketingListList = Array<TargetableRemarketingList>;
 /** Targetable remarketing list response */
@@ -7253,7 +7254,7 @@ export interface ListTargetingTemplatesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Select only targeting templates with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Allows searching for objects by name or ID. Wildcards (*) are allowed. For example, "template*2015" will return objects with names like "template June 2015", "template April 2015", or simply "template 2015". Most of the searches also add wildcards implicitly at the start and the end of the search string. For example, a search string of "template" will match objects with name "my template", "template 2015", or simply "template". */
   searchString?: string | undefined;
   /** Field by which to sort the list. */
@@ -7261,13 +7262,13 @@ export interface ListTargetingTemplatesRequest {
   /** Order of sorted results. */
   sortOrder?: ListTargetingTemplatesSortOrderEnum | (string & {}) | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Value of the nextPageToken from the previous result page. */
   pageToken?: string | undefined;
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** Select only targeting templates with this advertiser ID. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
 }
 export type TargetingTemplateList = Array<TargetingTemplate>;
 /** Targeting Template List Response */
@@ -7294,15 +7295,15 @@ export interface ListTvCampaignSummariesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. Search string to filter the list of TV campaign summaries. Matches any substring. Required field. */
   name?: string | undefined;
   /** Optional. TV data provider. If not specified, defaults to `COMSCORE_NATIONAL_US`. */
   tvDataProvider?: ListTvCampaignSummariesTvDataProviderEnum | (string & {}) | undefined;
   /** Required. Account ID associated with this request. */
-  accountId?: string | undefined;
+  accountId?: bigint | undefined;
   /** Optional. Country Dart ID. If not specified, defaults to 256 (US). */
-  countryDartId?: string | undefined;
+  countryDartId?: bigint | undefined;
 }
 export type TvCampaignSummaryTypeEnum =
   | "CAMPAIGN_COMPONENT_TYPE_UNSPECIFIED"
@@ -7319,11 +7320,11 @@ export interface TvCampaignSummary {
   /** Identifier. Name of this TV campaign. */
   name?: string | undefined;
   /** Impressions across the entire TV campaign. */
-  impressions?: string | undefined;
+  impressions?: bigint | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#tvCampaignSummary". */
   kind?: string | undefined;
   /** GRP of this TV campaign. */
-  grp?: string | undefined;
+  grp?: bigint | undefined;
   /** The end date of the TV campaign, inclusive. A string of the format: "yyyy-MM-dd". */
   endDate?: string | undefined;
   /** The start date of the TV campaign, inclusive. A string of the format: "yyyy-MM-dd". */
@@ -7357,7 +7358,7 @@ export interface ListUserRolePermissionGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type UserRolePermissionGroupList = Array<UserRolePermissionGroup>;
 /** User Role Permission Group List Response */
@@ -7371,9 +7372,9 @@ export interface ListUserRolePermissionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Select only user role permissions with these IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
 }
 /** User Role Permission List Response */
 export interface UserRolePermissionsListResponse {
@@ -7400,11 +7401,11 @@ export interface ListUserRolesRequest {
   /** Order of sorted results. */
   sortOrder?: ListUserRolesSortOrderEnum | (string & {}) | undefined;
   /** Select only user roles with the specified IDs. */
-  ids?: StringList | undefined;
+  ids?: LongList | undefined;
   /** Select only user roles that belong to this subaccount. */
-  subaccountId?: string | undefined;
+  subaccountId?: bigint | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type UserRoleList = Array<UserRole>;
 /** User Role List Response */
@@ -7420,7 +7421,7 @@ export interface ListVideoFormatsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type VideoFormatList = Array<VideoFormat>;
 /** Video Format List Response */
@@ -7434,216 +7435,216 @@ export interface PatchAccountsRequest extends Omit<Account, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. Account ID. */
-  id: string;
+  id: bigint;
 }
 export interface PatchAccountUserProfilesRequest extends Omit<AccountUserProfile, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. AccountUserProfile ID. */
-  id: string;
+  id: bigint;
 }
 export interface PatchAdsRequest extends Omit<Ad, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. RemarketingList ID. */
-  id: string;
+  id: bigint;
 }
 export interface PatchAdvertiserGroupsRequest extends Omit<AdvertiserGroup, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Advertiser Group ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchAdvertiserLandingPagesRequest extends Omit<LandingPage, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Landing Page ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchAdvertisersRequest extends Omit<Advertiser, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. Advertiser ID. */
-  id: string;
+  id: bigint;
 }
 export interface PatchCampaignsRequest extends Omit<Campaign, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Campaign ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchContentCategoriesRequest extends Omit<ContentCategory, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. ContentCategory ID. */
-  id: string;
+  id: bigint;
 }
 export interface PatchCreativeFieldsRequest extends Omit<CreativeField, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** CreativeField ID. */
-  id: string;
+  id: bigint;
 }
 export interface PatchCreativeFieldValuesRequest extends Omit<CreativeFieldValue, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** CreativeFieldValue ID. */
-  id: string;
+  id: bigint;
   /** CreativeField ID. */
-  creativeFieldId: string;
+  creativeFieldId: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchCreativeGroupsRequest extends Omit<CreativeGroup, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Creative Group ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchCreativesRequest extends Omit<Creative, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Creative ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchEventTagsRequest extends Omit<EventTag, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. EventTag ID. */
-  id: string;
+  id: bigint;
 }
 export interface PatchFloodlightActivitiesRequest extends Omit<FloodlightActivity, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. EventTag ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchFloodlightActivityGroupsRequest extends Omit<FloodlightActivityGroup, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. EventTag ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchFloodlightConfigurationsRequest extends Omit<FloodlightConfiguration, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. EventTag ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchPlacementGroupsRequest extends Omit<PlacementGroup, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Placement ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchPlacementsRequest extends Omit<Placement, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Placement ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchPlacementStrategiesRequest extends Omit<PlacementStrategy, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. PlacementStrategy ID. */
-  id: string;
+  id: bigint;
 }
 export interface PatchRemarketingListsRequest extends Omit<RemarketingList, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. RemarketingList ID. */
-  id: string;
+  id: bigint;
 }
 export interface PatchRemarketingListSharesRequest extends RemarketingListShare {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. RemarketingList ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchSitesRequest extends Omit<Site, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Site ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchSubaccountsRequest extends Omit<Subaccount, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Subaccount ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchTargetingTemplatesRequest extends Omit<TargetingTemplate, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. RemarketingList ID. */
-  id: string;
+  id: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface PatchUserRolesRequest extends Omit<UserRole, "id"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
   /** Required. UserRole ID. */
-  id: string;
+  id: bigint;
 }
 export interface PublishDynamicProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Dynamic profile ID. */
-  dynamicProfileId: string;
+  dynamicProfileId: bigint;
 }
 export interface PublishDynamicProfilesResponse {}
 export interface PublishStudioCreativesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Studio creative ID. */
-  studioCreativeId: string;
+  studioCreativeId: bigint;
 }
 export interface PublishStudioCreativesResponse {}
 /** Represents a dimension filter. */
@@ -7673,7 +7674,7 @@ export interface QueryDimensionValuesRequest extends DimensionValueRequest {
   /** Maximum number of results to return. */
   maxResults?: number | undefined;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
   /** The value of the nextToken from the previous result page. */
   pageToken?: string | undefined;
 }
@@ -7718,7 +7719,7 @@ export interface QueryReportDataRequest extends ReportDataQueryRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
 }
 export type ColumnHeaderTypeEnum = "COLUMN_TYPE_UNSPECIFIED" | "DIMENSION" | "METRIC";
 /** A column header in the report. */
@@ -7750,7 +7751,7 @@ export interface QueryReportsCompatibleFieldsRequest extends Report {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
 }
 /** Represents a dimension. */
 export interface Dimension {
@@ -7865,7 +7866,7 @@ export interface RetransformDynamicFeedsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Dynamic feed ID. */
-  dynamicFeedId: string;
+  dynamicFeedId: bigint;
 }
 export interface RunReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -7873,89 +7874,89 @@ export interface RunReportsRequest {
   /** If set and true, tries to run the report synchronously. */
   synchronous?: boolean | undefined;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
   /** The ID of the report. */
-  reportId: string;
+  reportId: bigint;
 }
 export interface UpdateAccountsRequest extends Account {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateAccountUserProfilesRequest extends AccountUserProfile {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateAdsRequest extends Ad {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateAdvertiserGroupsRequest extends AdvertiserGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateAdvertiserLandingPagesRequest extends LandingPage {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateAdvertisersRequest extends Advertiser {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateBillingProfilesRequest extends BillingProfile {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateCampaignsRequest extends Campaign {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateContentCategoriesRequest extends ContentCategory {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateCreativeFieldsRequest extends CreativeField {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateCreativeFieldValuesRequest extends CreativeFieldValue {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Creative field ID for this creative field value. */
-  creativeFieldId: string;
+  creativeFieldId: bigint;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateCreativeGroupsRequest extends CreativeGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateCreativesRequest extends Creative {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateDynamicFeedsRequest extends DynamicFeed {
   /** Selector specifying which fields to include in a partial response. */
@@ -7969,87 +7970,87 @@ export interface UpdateEventTagsRequest extends EventTag {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateFloodlightActivitiesRequest extends FloodlightActivity {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateFloodlightActivityGroupsRequest extends FloodlightActivityGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateFloodlightConfigurationsRequest extends FloodlightConfiguration {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdatePlacementGroupsRequest extends PlacementGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdatePlacementsRequest extends Placement {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdatePlacementStrategiesRequest extends PlacementStrategy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateRemarketingListsRequest extends RemarketingList {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateRemarketingListSharesRequest extends RemarketingListShare {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateReportsRequest extends Report {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The Campaign Manager 360 user profile ID. */
-  profileId: string;
+  profileId: bigint;
   /** The ID of the report. */
-  reportId: string;
+  reportId: bigint;
 }
 export interface UpdateSitesRequest extends Site {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateSubaccountsRequest extends Subaccount {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateTargetingTemplatesRequest extends TargetingTemplate {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export interface UpdateUserRolesRequest extends UserRole {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** User profile ID associated with this request. */
-  profileId: string;
+  profileId: bigint;
 }
 export type BatchinsertConversionsError =
   | NotFound
@@ -8065,8 +8066,8 @@ export const batchinsertConversions: API.OperationMethod<
   BatchinsertConversionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7009, __c219, 1) as any as S.Schema<BatchinsertConversionsRequest>,
-  output: __S(7010, __c219, 2) as any as S.Schema<ConversionsBatchInsertResponse>,
+  input: __S(7041, __c220, 1) as any as S.Schema<BatchinsertConversionsRequest>,
+  output: __S(7042, __c220, 2) as any as S.Schema<ConversionsBatchInsertResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8089,8 +8090,8 @@ export const batchupdateConversions: API.OperationMethod<
   BatchupdateConversionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7713, __c241, 1) as any as S.Schema<BatchupdateConversionsRequest>,
-  output: __S(7714, __c241, 2) as any as S.Schema<ConversionsBatchUpdateResponse>,
+  input: __S(7745, __c242, 1) as any as S.Schema<BatchupdateConversionsRequest>,
+  output: __S(7746, __c242, 2) as any as S.Schema<ConversionsBatchUpdateResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8113,8 +8114,8 @@ export const deleteAdvertiserGroups: API.OperationMethod<
   DeleteAdvertiserGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<DeleteAdvertiserGroupsRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeleteAdvertiserGroupsResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<DeleteAdvertiserGroupsRequest>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeleteAdvertiserGroupsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8137,8 +8138,8 @@ export const deleteContentCategories: API.OperationMethod<
   DeleteContentCategoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<DeleteContentCategoriesRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeleteContentCategoriesResponse>,
+  input: __S(8896, __c278, 0) as any as S.Schema<DeleteContentCategoriesRequest>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeleteContentCategoriesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8161,8 +8162,8 @@ export const deleteCreativeFields: API.OperationMethod<
   DeleteCreativeFieldsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<DeleteCreativeFieldsRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeleteCreativeFieldsResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<DeleteCreativeFieldsRequest>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeleteCreativeFieldsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8186,7 +8187,7 @@ export const deleteCreativeFieldValues: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteCreativeFieldValuesRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeleteCreativeFieldValuesResponse>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeleteCreativeFieldValuesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8210,7 +8211,7 @@ export const deleteDynamicTargetingKeys: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<DeleteDynamicTargetingKeysRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeleteDynamicTargetingKeysResponse>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeleteDynamicTargetingKeysResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8234,7 +8235,7 @@ export const deleteEventTags: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<DeleteEventTagsRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeleteEventTagsResponse>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeleteEventTagsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8258,7 +8259,7 @@ export const deleteFloodlightActivities: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<DeleteFloodlightActivitiesRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeleteFloodlightActivitiesResponse>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeleteFloodlightActivitiesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8282,7 +8283,7 @@ export const deletePlacementStrategies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<DeletePlacementStrategiesRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeletePlacementStrategiesResponse>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeletePlacementStrategiesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8306,7 +8307,7 @@ export const deleteReports: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<DeleteReportsRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeleteReportsResponse>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeleteReportsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8330,7 +8331,7 @@ export const deleteUserRoles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<DeleteUserRolesRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<DeleteUserRolesResponse>,
+  output: __S(8384, __c262, 0) as any as S.Schema<DeleteUserRolesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8421,8 +8422,8 @@ export const getAccountActiveAdSummaries: API.OperationMethod<
   GetAccountActiveAdSummariesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<GetAccountActiveAdSummariesRequest>,
-  output: __S(3585, __c112, 1) as any as S.Schema<AccountActiveAdSummary>,
+  input: __S(3616, __c113, 0) as any as S.Schema<GetAccountActiveAdSummariesRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<AccountActiveAdSummary>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8443,8 +8444,8 @@ export const getAccountPermissionGroups: API.OperationMethod<
   GetAccountPermissionGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<GetAccountPermissionGroupsRequest>,
-  output: __S(3968, __c124, 0) as any as S.Schema<AccountPermissionGroup>,
+  input: __S(3968, __c124, 0) as any as S.Schema<GetAccountPermissionGroupsRequest>,
+  output: __S(4000, __c125, 0) as any as S.Schema<AccountPermissionGroup>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8461,8 +8462,8 @@ export const getAccountPermissions: API.OperationMethod<
   GetAccountPermissionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<GetAccountPermissionsRequest>,
-  output: __S(4352, __c136, 0) as any as S.Schema<AccountPermission>,
+  input: __S(4352, __c136, 0) as any as S.Schema<GetAccountPermissionsRequest>,
+  output: __S(4384, __c137, 0) as any as S.Schema<AccountPermission>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8479,8 +8480,8 @@ export const getAccounts: API.OperationMethod<
   GetAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<GetAccountsRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Account>,
+  input: __S(4512, __c141, 0) as any as S.Schema<GetAccountsRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8497,8 +8498,8 @@ export const getAccountUserProfiles: API.OperationMethod<
   GetAccountUserProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<GetAccountUserProfilesRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<AccountUserProfile>,
+  input: __S(4608, __c144, 0) as any as S.Schema<GetAccountUserProfilesRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<AccountUserProfile>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8511,8 +8512,8 @@ export type GetAdsError = NotFound | Forbidden | InsufficientScopes | GcpOpError
 /** Gets one ad by ID. */
 export const getAds: API.OperationMethod<GetAdsRequest, Ad, GetAdsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(4640, __c145, 0) as any as S.Schema<GetAdsRequest>,
-    output: __S(5454, __c170, 14) as any as S.Schema<Ad>,
+    input: __S(4672, __c146, 0) as any as S.Schema<GetAdsRequest>,
+    output: __S(5486, __c171, 14) as any as S.Schema<Ad>,
     errors: [NotFound, Forbidden, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -8529,8 +8530,8 @@ export const getAdvertiserGroups: API.OperationMethod<
   GetAdvertiserGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<GetAdvertiserGroupsRequest>,
-  output: __S(5504, __c172, 0) as any as S.Schema<AdvertiserGroup>,
+  input: __S(5504, __c172, 0) as any as S.Schema<GetAdvertiserGroupsRequest>,
+  output: __S(5536, __c173, 0) as any as S.Schema<AdvertiserGroup>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8547,8 +8548,8 @@ export const getAdvertiserLandingPages: API.OperationMethod<
   GetAdvertiserLandingPagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<GetAdvertiserLandingPagesRequest>,
-  output: __S(5602, __c175, 2) as any as S.Schema<LandingPage>,
+  input: __S(5568, __c174, 0) as any as S.Schema<GetAdvertiserLandingPagesRequest>,
+  output: __S(5634, __c176, 2) as any as S.Schema<LandingPage>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8565,8 +8566,8 @@ export const getAdvertisers: API.OperationMethod<
   GetAdvertisersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<GetAdvertisersRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<Advertiser>,
+  input: __S(5664, __c177, 0) as any as S.Schema<GetAdvertisersRequest>,
+  output: __S(5697, __c178, 1) as any as S.Schema<Advertiser>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8583,8 +8584,8 @@ export const getBillingProfiles: API.OperationMethod<
   GetBillingProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<GetBillingProfilesRequest>,
-  output: __S(5728, __c179, 0) as any as S.Schema<BillingProfile>,
+  input: __S(5728, __c179, 0) as any as S.Schema<GetBillingProfilesRequest>,
+  output: __S(5760, __c180, 0) as any as S.Schema<BillingProfile>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8601,8 +8602,8 @@ export const getCampaigns: API.OperationMethod<
   GetCampaignsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<GetCampaignsRequest>,
-  output: __S(5802, __c181, 10) as any as S.Schema<Campaign>,
+  input: __S(5792, __c181, 0) as any as S.Schema<GetCampaignsRequest>,
+  output: __S(5834, __c182, 10) as any as S.Schema<Campaign>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8619,8 +8620,8 @@ export const getChangeLogs: API.OperationMethod<
   GetChangeLogsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<GetChangeLogsRequest>,
-  output: __S(5856, __c183, 0) as any as S.Schema<ChangeLog>,
+  input: __S(5856, __c183, 0) as any as S.Schema<GetChangeLogsRequest>,
+  output: __S(5888, __c184, 0) as any as S.Schema<ChangeLog>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8637,8 +8638,8 @@ export const getConnectionTypes: API.OperationMethod<
   GetConnectionTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<GetConnectionTypesRequest>,
-  output: __S(3968, __c124, 0) as any as S.Schema<ConnectionType>,
+  input: __S(5920, __c185, 0) as any as S.Schema<GetConnectionTypesRequest>,
+  output: __S(4000, __c125, 0) as any as S.Schema<ConnectionType>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8655,8 +8656,8 @@ export const getContentCategories: API.OperationMethod<
   GetContentCategoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetContentCategoriesRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ContentCategory>,
+  input: __S(5952, __c186, 0) as any as S.Schema<GetContentCategoriesRequest>,
+  output: __S(5984, __c187, 0) as any as S.Schema<ContentCategory>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8673,8 +8674,8 @@ export const getCountries: API.OperationMethod<
   GetCountriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<GetCountriesRequest>,
-  output: __S(4768, __c149, 0) as any as S.Schema<Country>,
+  input: __S(6016, __c188, 0) as any as S.Schema<GetCountriesRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<Country>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8691,8 +8692,8 @@ export const getCreativeFields: API.OperationMethod<
   GetCreativeFieldsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<GetCreativeFieldsRequest>,
-  output: __S(6048, __c189, 0) as any as S.Schema<CreativeField>,
+  input: __S(6048, __c189, 0) as any as S.Schema<GetCreativeFieldsRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<CreativeField>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8709,8 +8710,8 @@ export const getCreativeFieldValues: API.OperationMethod<
   GetCreativeFieldValuesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<GetCreativeFieldValuesRequest>,
-  output: __S(6112, __c191, 0) as any as S.Schema<CreativeFieldValue>,
+  input: __S(6112, __c191, 0) as any as S.Schema<GetCreativeFieldValuesRequest>,
+  output: __S(6144, __c192, 0) as any as S.Schema<CreativeFieldValue>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8727,8 +8728,8 @@ export const getCreativeGroups: API.OperationMethod<
   GetCreativeGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetCreativeGroupsRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<CreativeGroup>,
+  input: __S(6176, __c193, 0) as any as S.Schema<GetCreativeGroupsRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<CreativeGroup>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8745,8 +8746,8 @@ export const getCreatives: API.OperationMethod<
   GetCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<GetCreativesRequest>,
-  output: __S(6346, __c198, 10) as any as S.Schema<Creative>,
+  input: __S(6240, __c195, 0) as any as S.Schema<GetCreativesRequest>,
+  output: __S(6378, __c199, 10) as any as S.Schema<Creative>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8763,8 +8764,8 @@ export const getDirectorySites: API.OperationMethod<
   GetDirectorySitesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetDirectorySitesRequest>,
-  output: __S(6402, __c200, 2) as any as S.Schema<DirectorySite>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetDirectorySitesRequest>,
+  output: __S(6434, __c201, 2) as any as S.Schema<DirectorySite>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8781,8 +8782,8 @@ export const getDynamicFeeds: API.OperationMethod<
   GetDynamicFeedsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<GetDynamicFeedsRequest>,
-  output: __S(6476, __c202, 12) as any as S.Schema<DynamicFeed>,
+  input: __S(6464, __c202, 0) as any as S.Schema<GetDynamicFeedsRequest>,
+  output: __S(6508, __c203, 12) as any as S.Schema<DynamicFeed>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8799,8 +8800,8 @@ export const getDynamicProfiles: API.OperationMethod<
   GetDynamicProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<GetDynamicProfilesRequest>,
-  output: __S(6545, __c204, 17) as any as S.Schema<DynamicProfile>,
+  input: __S(6528, __c204, 0) as any as S.Schema<GetDynamicProfilesRequest>,
+  output: __S(6577, __c205, 17) as any as S.Schema<DynamicProfile>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8817,8 +8818,8 @@ export const getEventTags: API.OperationMethod<
   GetEventTagsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<GetEventTagsRequest>,
-  output: __S(6592, __c206, 0) as any as S.Schema<EventTag>,
+  input: __S(6592, __c206, 0) as any as S.Schema<GetEventTagsRequest>,
+  output: __S(6624, __c207, 0) as any as S.Schema<EventTag>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8831,8 +8832,8 @@ export type GetFilesError = NotFound | Forbidden | InsufficientScopes | GcpOpErr
 /** Retrieves a report file by its report ID and file ID. This method supports media download. */
 export const getFiles: API.OperationMethod<GetFilesRequest, File, GetFilesError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(6624, __c207, 0) as any as S.Schema<GetFilesRequest>,
-    output: __S(6689, __c209, 1) as any as S.Schema<File>,
+    input: __S(6656, __c208, 0) as any as S.Schema<GetFilesRequest>,
+    output: __S(6721, __c210, 1) as any as S.Schema<File>,
     errors: [NotFound, Forbidden, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -8849,8 +8850,8 @@ export const getFloodlightActivities: API.OperationMethod<
   GetFloodlightActivitiesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<GetFloodlightActivitiesRequest>,
-  output: __S(6756, __c211, 4) as any as S.Schema<FloodlightActivity>,
+  input: __S(6752, __c211, 0) as any as S.Schema<GetFloodlightActivitiesRequest>,
+  output: __S(6788, __c212, 4) as any as S.Schema<FloodlightActivity>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8871,8 +8872,8 @@ export const getFloodlightActivityGroups: API.OperationMethod<
   GetFloodlightActivityGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetFloodlightActivityGroupsRequest>,
-  output: __S(6816, __c213, 0) as any as S.Schema<FloodlightActivityGroup>,
+  input: __S(6816, __c213, 0) as any as S.Schema<GetFloodlightActivityGroupsRequest>,
+  output: __S(6848, __c214, 0) as any as S.Schema<FloodlightActivityGroup>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8893,8 +8894,8 @@ export const getFloodlightConfigurations: API.OperationMethod<
   GetFloodlightConfigurationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<GetFloodlightConfigurationsRequest>,
-  output: __S(6888, __c215, 8) as any as S.Schema<FloodlightConfiguration>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetFloodlightConfigurationsRequest>,
+  output: __S(6920, __c216, 8) as any as S.Schema<FloodlightConfiguration>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8911,8 +8912,8 @@ export const getMobileApps: API.OperationMethod<
   GetMobileAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<GetMobileAppsRequest>,
-  output: __S(5568, __c174, 0) as any as S.Schema<MobileApp>,
+  input: __S(6944, __c217, 0) as any as S.Schema<GetMobileAppsRequest>,
+  output: __S(5600, __c175, 0) as any as S.Schema<MobileApp>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8929,8 +8930,8 @@ export const getMobileCarriers: API.OperationMethod<
   GetMobileCarriersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<GetMobileCarriersRequest>,
-  output: __S(4864, __c152, 0) as any as S.Schema<MobileCarrier>,
+  input: __S(6976, __c218, 0) as any as S.Schema<GetMobileCarriersRequest>,
+  output: __S(4896, __c153, 0) as any as S.Schema<MobileCarrier>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8947,8 +8948,8 @@ export const getOperatingSystems: API.OperationMethod<
   GetOperatingSystemsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<GetOperatingSystemsRequest>,
-  output: __S(4896, __c153, 0) as any as S.Schema<OperatingSystem>,
+  input: __S(7008, __c219, 0) as any as S.Schema<GetOperatingSystemsRequest>,
+  output: __S(4928, __c154, 0) as any as S.Schema<OperatingSystem>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8969,8 +8970,8 @@ export const getOperatingSystemVersions: API.OperationMethod<
   GetOperatingSystemVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<GetOperatingSystemVersionsRequest>,
-  output: __S(4928, __c154, 0) as any as S.Schema<OperatingSystemVersion>,
+  input: __S(7136, __c223, 0) as any as S.Schema<GetOperatingSystemVersionsRequest>,
+  output: __S(4960, __c155, 0) as any as S.Schema<OperatingSystemVersion>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8987,8 +8988,8 @@ export const getPlacementGroups: API.OperationMethod<
   GetPlacementGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<GetPlacementGroupsRequest>,
-  output: __S(7200, __c225, 0) as any as S.Schema<PlacementGroup>,
+  input: __S(7168, __c224, 0) as any as S.Schema<GetPlacementGroupsRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<PlacementGroup>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9005,8 +9006,8 @@ export const getPlacements: API.OperationMethod<
   GetPlacementsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<GetPlacementsRequest>,
-  output: __S(7305, __c228, 9) as any as S.Schema<Placement>,
+  input: __S(7264, __c227, 0) as any as S.Schema<GetPlacementsRequest>,
+  output: __S(7337, __c229, 9) as any as S.Schema<Placement>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9023,8 +9024,8 @@ export const getPlacementStrategies: API.OperationMethod<
   GetPlacementStrategiesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<GetPlacementStrategiesRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<PlacementStrategy>,
+  input: __S(7360, __c230, 0) as any as S.Schema<GetPlacementStrategiesRequest>,
+  output: __S(7392, __c231, 0) as any as S.Schema<PlacementStrategy>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9041,8 +9042,8 @@ export const getPlatformTypes: API.OperationMethod<
   GetPlatformTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<GetPlatformTypesRequest>,
-  output: __S(4960, __c155, 0) as any as S.Schema<PlatformType>,
+  input: __S(7424, __c232, 0) as any as S.Schema<GetPlatformTypesRequest>,
+  output: __S(4992, __c156, 0) as any as S.Schema<PlatformType>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9059,8 +9060,8 @@ export const getPostalCodes: API.OperationMethod<
   GetPostalCodesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<GetPostalCodesRequest>,
-  output: __S(4992, __c156, 0) as any as S.Schema<PostalCode>,
+  input: __S(7456, __c233, 0) as any as S.Schema<GetPostalCodesRequest>,
+  output: __S(5024, __c157, 0) as any as S.Schema<PostalCode>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9077,8 +9078,8 @@ export const getRemarketingLists: API.OperationMethod<
   GetRemarketingListsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<GetRemarketingListsRequest>,
-  output: __S(7493, __c234, 5) as any as S.Schema<RemarketingList>,
+  input: __S(7488, __c234, 0) as any as S.Schema<GetRemarketingListsRequest>,
+  output: __S(7525, __c235, 5) as any as S.Schema<RemarketingList>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9095,8 +9096,8 @@ export const getRemarketingListShares: API.OperationMethod<
   GetRemarketingListSharesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<GetRemarketingListSharesRequest>,
-  output: __S(7552, __c236, 0) as any as S.Schema<RemarketingListShare>,
+  input: __S(7552, __c236, 0) as any as S.Schema<GetRemarketingListSharesRequest>,
+  output: __S(7584, __c237, 0) as any as S.Schema<RemarketingListShare>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9113,8 +9114,8 @@ export const getReports: API.OperationMethod<
   GetReportsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<GetReportsRequest>,
-  output: __S(7663, __c239, 15) as any as S.Schema<Report>,
+  input: __S(7616, __c238, 0) as any as S.Schema<GetReportsRequest>,
+  output: __S(7695, __c240, 15) as any as S.Schema<Report>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9131,8 +9132,8 @@ export const getReportsFiles: API.OperationMethod<
   GetReportsFilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<GetReportsFilesRequest>,
-  output: __S(6689, __c209, 1) as any as S.Schema<File>,
+  input: __S(7712, __c241, 0) as any as S.Schema<GetReportsFilesRequest>,
+  output: __S(6721, __c210, 1) as any as S.Schema<File>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9145,8 +9146,8 @@ export type GetSitesError = NotFound | Forbidden | InsufficientScopes | GcpOpErr
 /** Gets one site by ID. */
 export const getSites: API.OperationMethod<GetSitesRequest, Site, GetSitesError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(7744, __c242, 0) as any as S.Schema<GetSitesRequest>,
-    output: __S(7783, __c243, 7) as any as S.Schema<Site>,
+    input: __S(7776, __c243, 0) as any as S.Schema<GetSitesRequest>,
+    output: __S(7815, __c244, 7) as any as S.Schema<Site>,
     errors: [NotFound, Forbidden, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -9159,8 +9160,8 @@ export type GetSizesError = NotFound | Forbidden | InsufficientScopes | GcpOpErr
 /** Gets one size by ID. */
 export const getSizes: API.OperationMethod<GetSizesRequest, Size, GetSizesError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(7808, __c244, 0) as any as S.Schema<GetSizesRequest>,
-    output: __S(4800, __c150, 0) as any as S.Schema<Size>,
+    input: __S(7840, __c245, 0) as any as S.Schema<GetSizesRequest>,
+    output: __S(4832, __c151, 0) as any as S.Schema<Size>,
     errors: [NotFound, Forbidden, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -9177,8 +9178,8 @@ export const getStudioCreatives: API.OperationMethod<
   GetStudioCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<GetStudioCreativesRequest>,
-  output: __S(7873, __c246, 1) as any as S.Schema<StudioCreative>,
+  input: __S(7872, __c246, 0) as any as S.Schema<GetStudioCreativesRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<StudioCreative>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9195,8 +9196,8 @@ export const getSubaccounts: API.OperationMethod<
   GetSubaccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<GetSubaccountsRequest>,
-  output: __S(7936, __c248, 0) as any as S.Schema<Subaccount>,
+  input: __S(7936, __c248, 0) as any as S.Schema<GetSubaccountsRequest>,
+  output: __S(7968, __c249, 0) as any as S.Schema<Subaccount>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9217,8 +9218,8 @@ export const getTargetableRemarketingLists: API.OperationMethod<
   GetTargetableRemarketingListsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<GetTargetableRemarketingListsRequest>,
-  output: __S(8000, __c250, 0) as any as S.Schema<TargetableRemarketingList>,
+  input: __S(8000, __c250, 0) as any as S.Schema<GetTargetableRemarketingListsRequest>,
+  output: __S(8032, __c251, 0) as any as S.Schema<TargetableRemarketingList>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9235,8 +9236,8 @@ export const getTargetingTemplates: API.OperationMethod<
   GetTargetingTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<GetTargetingTemplatesRequest>,
-  output: __S(8064, __c252, 0) as any as S.Schema<TargetingTemplate>,
+  input: __S(8064, __c252, 0) as any as S.Schema<GetTargetingTemplatesRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<TargetingTemplate>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9253,8 +9254,8 @@ export const getTvCampaignDetails: API.OperationMethod<
   GetTvCampaignDetailsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<GetTvCampaignDetailsRequest>,
-  output: __S(8099, __c253, 3) as any as S.Schema<TvCampaignDetail>,
+  input: __S(8128, __c254, 0) as any as S.Schema<GetTvCampaignDetailsRequest>,
+  output: __S(8131, __c254, 3) as any as S.Schema<TvCampaignDetail>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9271,8 +9272,8 @@ export const getUserProfiles: API.OperationMethod<
   GetUserProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<GetUserProfilesRequest>,
-  output: __S(8160, __c255, 0) as any as S.Schema<UserProfile>,
+  input: __S(8160, __c255, 0) as any as S.Schema<GetUserProfilesRequest>,
+  output: __S(8192, __c256, 0) as any as S.Schema<UserProfile>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9293,8 +9294,8 @@ export const getUserRolePermissionGroups: API.OperationMethod<
   GetUserRolePermissionGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<GetUserRolePermissionGroupsRequest>,
-  output: __S(8224, __c257, 0) as any as S.Schema<UserRolePermissionGroup>,
+  input: __S(8224, __c257, 0) as any as S.Schema<GetUserRolePermissionGroupsRequest>,
+  output: __S(8256, __c258, 0) as any as S.Schema<UserRolePermissionGroup>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9311,8 +9312,8 @@ export const getUserRolePermissions: API.OperationMethod<
   GetUserRolePermissionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<GetUserRolePermissionsRequest>,
-  output: __S(8288, __c259, 0) as any as S.Schema<UserRolePermission>,
+  input: __S(8288, __c259, 0) as any as S.Schema<GetUserRolePermissionsRequest>,
+  output: __S(8320, __c260, 0) as any as S.Schema<UserRolePermission>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9329,8 +9330,8 @@ export const getUserRoles: API.OperationMethod<
   GetUserRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<GetUserRolesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<UserRole>,
+  input: __S(8416, __c263, 0) as any as S.Schema<GetUserRolesRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<UserRole>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9347,8 +9348,8 @@ export const getVideoFormats: API.OperationMethod<
   GetVideoFormatsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<GetVideoFormatsRequest>,
-  output: __S(8512, __c266, 0) as any as S.Schema<VideoFormat>,
+  input: __S(8512, __c266, 0) as any as S.Schema<GetVideoFormatsRequest>,
+  output: __S(8544, __c267, 0) as any as S.Schema<VideoFormat>,
   errors: [NotFound, Forbidden, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9371,8 +9372,8 @@ export const insertAccountUserProfiles: API.OperationMethod<
   InsertAccountUserProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<InsertAccountUserProfilesRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<AccountUserProfile>,
+  input: __S(8576, __c268, 0) as any as S.Schema<InsertAccountUserProfilesRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<AccountUserProfile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9391,8 +9392,8 @@ export type InsertAdsError =
 /** Inserts a new ad. */
 export const insertAds: API.OperationMethod<InsertAdsRequest, Ad, InsertAdsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(8576, __c268, 0) as any as S.Schema<InsertAdsRequest>,
-    output: __S(5454, __c170, 14) as any as S.Schema<Ad>,
+    input: __S(8608, __c269, 0) as any as S.Schema<InsertAdsRequest>,
+    output: __S(5486, __c171, 14) as any as S.Schema<Ad>,
     errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -9415,8 +9416,8 @@ export const insertAdvertiserGroups: API.OperationMethod<
   InsertAdvertiserGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<InsertAdvertiserGroupsRequest>,
-  output: __S(5504, __c172, 0) as any as S.Schema<AdvertiserGroup>,
+  input: __S(8640, __c270, 0) as any as S.Schema<InsertAdvertiserGroupsRequest>,
+  output: __S(5536, __c173, 0) as any as S.Schema<AdvertiserGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9439,8 +9440,8 @@ export const insertAdvertiserLandingPages: API.OperationMethod<
   InsertAdvertiserLandingPagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<InsertAdvertiserLandingPagesRequest>,
-  output: __S(5602, __c175, 2) as any as S.Schema<LandingPage>,
+  input: __S(8672, __c271, 0) as any as S.Schema<InsertAdvertiserLandingPagesRequest>,
+  output: __S(5634, __c176, 2) as any as S.Schema<LandingPage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9463,8 +9464,8 @@ export const insertAdvertisers: API.OperationMethod<
   InsertAdvertisersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<InsertAdvertisersRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<Advertiser>,
+  input: __S(8704, __c272, 0) as any as S.Schema<InsertAdvertisersRequest>,
+  output: __S(5697, __c178, 1) as any as S.Schema<Advertiser>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9487,8 +9488,8 @@ export const insertBillingAssignments: API.OperationMethod<
   InsertBillingAssignmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<InsertBillingAssignmentsRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<BillingAssignment>,
+  input: __S(8736, __c273, 0) as any as S.Schema<InsertBillingAssignmentsRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<BillingAssignment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9511,8 +9512,8 @@ export const insertCampaignCreativeAssociations: API.OperationMethod<
   InsertCampaignCreativeAssociationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<InsertCampaignCreativeAssociationsRequest>,
-  output: __S(8800, __c275, 0) as any as S.Schema<CampaignCreativeAssociation>,
+  input: __S(8800, __c275, 0) as any as S.Schema<InsertCampaignCreativeAssociationsRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<CampaignCreativeAssociation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9535,8 +9536,8 @@ export const insertCampaigns: API.OperationMethod<
   InsertCampaignsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8832, __c276, 0) as any as S.Schema<InsertCampaignsRequest>,
-  output: __S(5802, __c181, 10) as any as S.Schema<Campaign>,
+  input: __S(8864, __c277, 0) as any as S.Schema<InsertCampaignsRequest>,
+  output: __S(5834, __c182, 10) as any as S.Schema<Campaign>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9559,8 +9560,8 @@ export const insertContentCategories: API.OperationMethod<
   InsertContentCategoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<InsertContentCategoriesRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ContentCategory>,
+  input: __S(8928, __c279, 0) as any as S.Schema<InsertContentCategoriesRequest>,
+  output: __S(5984, __c187, 0) as any as S.Schema<ContentCategory>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9583,8 +9584,8 @@ export const insertCreativeAssets: API.OperationMethod<
   InsertCreativeAssetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8929, __c279, 1) as any as S.Schema<InsertCreativeAssetsRequest>,
-  output: __S(8928, __c279, 0) as any as S.Schema<CreativeAssetMetadata>,
+  input: __S(8961, __c280, 1) as any as S.Schema<InsertCreativeAssetsRequest>,
+  output: __S(8960, __c280, 0) as any as S.Schema<CreativeAssetMetadata>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9607,8 +9608,8 @@ export const insertCreativeFields: API.OperationMethod<
   InsertCreativeFieldsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<InsertCreativeFieldsRequest>,
-  output: __S(6048, __c189, 0) as any as S.Schema<CreativeField>,
+  input: __S(8992, __c281, 0) as any as S.Schema<InsertCreativeFieldsRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<CreativeField>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9631,8 +9632,8 @@ export const insertCreativeFieldValues: API.OperationMethod<
   InsertCreativeFieldValuesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8992, __c281, 0) as any as S.Schema<InsertCreativeFieldValuesRequest>,
-  output: __S(6112, __c191, 0) as any as S.Schema<CreativeFieldValue>,
+  input: __S(9024, __c282, 0) as any as S.Schema<InsertCreativeFieldValuesRequest>,
+  output: __S(6144, __c192, 0) as any as S.Schema<CreativeFieldValue>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9655,8 +9656,8 @@ export const insertCreativeGroups: API.OperationMethod<
   InsertCreativeGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<InsertCreativeGroupsRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<CreativeGroup>,
+  input: __S(9056, __c283, 0) as any as S.Schema<InsertCreativeGroupsRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<CreativeGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9679,8 +9680,8 @@ export const insertCreatives: API.OperationMethod<
   InsertCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<InsertCreativesRequest>,
-  output: __S(6346, __c198, 10) as any as S.Schema<Creative>,
+  input: __S(9088, __c284, 0) as any as S.Schema<InsertCreativesRequest>,
+  output: __S(6378, __c199, 10) as any as S.Schema<Creative>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9703,8 +9704,8 @@ export const insertDirectorySites: API.OperationMethod<
   InsertDirectorySitesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9088, __c284, 0) as any as S.Schema<InsertDirectorySitesRequest>,
-  output: __S(6402, __c200, 2) as any as S.Schema<DirectorySite>,
+  input: __S(9120, __c285, 0) as any as S.Schema<InsertDirectorySitesRequest>,
+  output: __S(6434, __c201, 2) as any as S.Schema<DirectorySite>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9727,8 +9728,8 @@ export const insertDynamicFeeds: API.OperationMethod<
   InsertDynamicFeedsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9121, __c285, 1) as any as S.Schema<InsertDynamicFeedsRequest>,
-  output: __S(6476, __c202, 12) as any as S.Schema<DynamicFeed>,
+  input: __S(9153, __c286, 1) as any as S.Schema<InsertDynamicFeedsRequest>,
+  output: __S(6508, __c203, 12) as any as S.Schema<DynamicFeed>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9751,8 +9752,8 @@ export const insertDynamicProfiles: API.OperationMethod<
   InsertDynamicProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9152, __c286, 0) as any as S.Schema<InsertDynamicProfilesRequest>,
-  output: __S(6545, __c204, 17) as any as S.Schema<DynamicProfile>,
+  input: __S(9184, __c287, 0) as any as S.Schema<InsertDynamicProfilesRequest>,
+  output: __S(6577, __c205, 17) as any as S.Schema<DynamicProfile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9775,8 +9776,8 @@ export const insertDynamicTargetingKeys: API.OperationMethod<
   InsertDynamicTargetingKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<InsertDynamicTargetingKeysRequest>,
-  output: __S(9216, __c288, 0) as any as S.Schema<DynamicTargetingKey>,
+  input: __S(9216, __c288, 0) as any as S.Schema<InsertDynamicTargetingKeysRequest>,
+  output: __S(9248, __c289, 0) as any as S.Schema<DynamicTargetingKey>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9799,8 +9800,8 @@ export const insertEventTags: API.OperationMethod<
   InsertEventTagsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<InsertEventTagsRequest>,
-  output: __S(6592, __c206, 0) as any as S.Schema<EventTag>,
+  input: __S(9312, __c291, 0) as any as S.Schema<InsertEventTagsRequest>,
+  output: __S(6624, __c207, 0) as any as S.Schema<EventTag>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9823,8 +9824,8 @@ export const insertFloodlightActivities: API.OperationMethod<
   InsertFloodlightActivitiesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<InsertFloodlightActivitiesRequest>,
-  output: __S(6756, __c211, 4) as any as S.Schema<FloodlightActivity>,
+  input: __S(9344, __c292, 0) as any as S.Schema<InsertFloodlightActivitiesRequest>,
+  output: __S(6788, __c212, 4) as any as S.Schema<FloodlightActivity>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9847,8 +9848,8 @@ export const insertFloodlightActivityGroups: API.OperationMethod<
   InsertFloodlightActivityGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c292, 0) as any as S.Schema<InsertFloodlightActivityGroupsRequest>,
-  output: __S(6816, __c213, 0) as any as S.Schema<FloodlightActivityGroup>,
+  input: __S(9376, __c293, 0) as any as S.Schema<InsertFloodlightActivityGroupsRequest>,
+  output: __S(6848, __c214, 0) as any as S.Schema<FloodlightActivityGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9871,8 +9872,8 @@ export const insertPlacementGroups: API.OperationMethod<
   InsertPlacementGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<InsertPlacementGroupsRequest>,
-  output: __S(7200, __c225, 0) as any as S.Schema<PlacementGroup>,
+  input: __S(9408, __c294, 0) as any as S.Schema<InsertPlacementGroupsRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<PlacementGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9895,8 +9896,8 @@ export const insertPlacements: API.OperationMethod<
   InsertPlacementsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9408, __c294, 0) as any as S.Schema<InsertPlacementsRequest>,
-  output: __S(7305, __c228, 9) as any as S.Schema<Placement>,
+  input: __S(9440, __c295, 0) as any as S.Schema<InsertPlacementsRequest>,
+  output: __S(7337, __c229, 9) as any as S.Schema<Placement>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9919,8 +9920,8 @@ export const insertPlacementStrategies: API.OperationMethod<
   InsertPlacementStrategiesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<InsertPlacementStrategiesRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<PlacementStrategy>,
+  input: __S(9472, __c296, 0) as any as S.Schema<InsertPlacementStrategiesRequest>,
+  output: __S(7392, __c231, 0) as any as S.Schema<PlacementStrategy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9943,8 +9944,8 @@ export const insertRemarketingLists: API.OperationMethod<
   InsertRemarketingListsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c296, 0) as any as S.Schema<InsertRemarketingListsRequest>,
-  output: __S(7493, __c234, 5) as any as S.Schema<RemarketingList>,
+  input: __S(9504, __c297, 0) as any as S.Schema<InsertRemarketingListsRequest>,
+  output: __S(7525, __c235, 5) as any as S.Schema<RemarketingList>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9967,8 +9968,8 @@ export const insertReports: API.OperationMethod<
   InsertReportsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<InsertReportsRequest>,
-  output: __S(7663, __c239, 15) as any as S.Schema<Report>,
+  input: __S(9536, __c298, 0) as any as S.Schema<InsertReportsRequest>,
+  output: __S(7695, __c240, 15) as any as S.Schema<Report>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9991,8 +9992,8 @@ export const insertSites: API.OperationMethod<
   InsertSitesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c298, 0) as any as S.Schema<InsertSitesRequest>,
-  output: __S(7783, __c243, 7) as any as S.Schema<Site>,
+  input: __S(9568, __c299, 0) as any as S.Schema<InsertSitesRequest>,
+  output: __S(7815, __c244, 7) as any as S.Schema<Site>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10015,8 +10016,8 @@ export const insertSizes: API.OperationMethod<
   InsertSizesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c299, 0) as any as S.Schema<InsertSizesRequest>,
-  output: __S(4800, __c150, 0) as any as S.Schema<Size>,
+  input: __S(9600, __c300, 0) as any as S.Schema<InsertSizesRequest>,
+  output: __S(4832, __c151, 0) as any as S.Schema<Size>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10064,7 +10065,7 @@ export const insertStudioCreatives: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<InsertStudioCreativesRequest>,
-  output: __S(7873, __c246, 1) as any as S.Schema<StudioCreative>,
+  output: __S(7905, __c247, 1) as any as S.Schema<StudioCreative>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10088,7 +10089,7 @@ export const insertSubaccounts: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<InsertSubaccountsRequest>,
-  output: __S(7936, __c248, 0) as any as S.Schema<Subaccount>,
+  output: __S(7968, __c249, 0) as any as S.Schema<Subaccount>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10112,7 +10113,7 @@ export const insertTargetingTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<InsertTargetingTemplatesRequest>,
-  output: __S(8064, __c252, 0) as any as S.Schema<TargetingTemplate>,
+  output: __S(8096, __c253, 0) as any as S.Schema<TargetingTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10136,7 +10137,7 @@ export const insertUserRoles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<InsertUserRolesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<UserRole>,
+  output: __S(8480, __c265, 0) as any as S.Schema<UserRole>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11282,7 +11283,7 @@ export const patchAccounts: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<PatchAccountsRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Account>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11306,7 +11307,7 @@ export const patchAccountUserProfiles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<PatchAccountUserProfilesRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<AccountUserProfile>,
+  output: __S(4641, __c145, 1) as any as S.Schema<AccountUserProfile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11326,7 +11327,7 @@ export type PatchAdsError =
 export const patchAds: API.OperationMethod<PatchAdsRequest, Ad, PatchAdsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(2304, __c72, 0) as any as S.Schema<PatchAdsRequest>,
-    output: __S(5454, __c170, 14) as any as S.Schema<Ad>,
+    output: __S(5486, __c171, 14) as any as S.Schema<Ad>,
     errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -11350,7 +11351,7 @@ export const patchAdvertiserGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<PatchAdvertiserGroupsRequest>,
-  output: __S(5504, __c172, 0) as any as S.Schema<AdvertiserGroup>,
+  output: __S(5536, __c173, 0) as any as S.Schema<AdvertiserGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11374,7 +11375,7 @@ export const patchAdvertiserLandingPages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2368, __c74, 0) as any as S.Schema<PatchAdvertiserLandingPagesRequest>,
-  output: __S(5602, __c175, 2) as any as S.Schema<LandingPage>,
+  output: __S(5634, __c176, 2) as any as S.Schema<LandingPage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11398,7 +11399,7 @@ export const patchAdvertisers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2400, __c75, 0) as any as S.Schema<PatchAdvertisersRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<Advertiser>,
+  output: __S(5697, __c178, 1) as any as S.Schema<Advertiser>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11422,7 +11423,7 @@ export const patchCampaigns: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<PatchCampaignsRequest>,
-  output: __S(5802, __c181, 10) as any as S.Schema<Campaign>,
+  output: __S(5834, __c182, 10) as any as S.Schema<Campaign>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11446,7 +11447,7 @@ export const patchContentCategories: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2464, __c77, 0) as any as S.Schema<PatchContentCategoriesRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ContentCategory>,
+  output: __S(5984, __c187, 0) as any as S.Schema<ContentCategory>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11470,7 +11471,7 @@ export const patchCreativeFields: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2528, __c79, 0) as any as S.Schema<PatchCreativeFieldsRequest>,
-  output: __S(6048, __c189, 0) as any as S.Schema<CreativeField>,
+  output: __S(6080, __c190, 0) as any as S.Schema<CreativeField>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11494,7 +11495,7 @@ export const patchCreativeFieldValues: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2560, __c80, 0) as any as S.Schema<PatchCreativeFieldValuesRequest>,
-  output: __S(6112, __c191, 0) as any as S.Schema<CreativeFieldValue>,
+  output: __S(6144, __c192, 0) as any as S.Schema<CreativeFieldValue>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11518,7 +11519,7 @@ export const patchCreativeGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<PatchCreativeGroupsRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<CreativeGroup>,
+  output: __S(6208, __c194, 0) as any as S.Schema<CreativeGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11542,7 +11543,7 @@ export const patchCreatives: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<PatchCreativesRequest>,
-  output: __S(6346, __c198, 10) as any as S.Schema<Creative>,
+  output: __S(6378, __c199, 10) as any as S.Schema<Creative>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11566,7 +11567,7 @@ export const patchEventTags: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<PatchEventTagsRequest>,
-  output: __S(6592, __c206, 0) as any as S.Schema<EventTag>,
+  output: __S(6624, __c207, 0) as any as S.Schema<EventTag>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11590,7 +11591,7 @@ export const patchFloodlightActivities: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2688, __c84, 0) as any as S.Schema<PatchFloodlightActivitiesRequest>,
-  output: __S(6756, __c211, 4) as any as S.Schema<FloodlightActivity>,
+  output: __S(6788, __c212, 4) as any as S.Schema<FloodlightActivity>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11614,7 +11615,7 @@ export const patchFloodlightActivityGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2720, __c85, 0) as any as S.Schema<PatchFloodlightActivityGroupsRequest>,
-  output: __S(6816, __c213, 0) as any as S.Schema<FloodlightActivityGroup>,
+  output: __S(6848, __c214, 0) as any as S.Schema<FloodlightActivityGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11638,7 +11639,7 @@ export const patchFloodlightConfigurations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2752, __c86, 0) as any as S.Schema<PatchFloodlightConfigurationsRequest>,
-  output: __S(6888, __c215, 8) as any as S.Schema<FloodlightConfiguration>,
+  output: __S(6920, __c216, 8) as any as S.Schema<FloodlightConfiguration>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11662,7 +11663,7 @@ export const patchPlacementGroups: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<PatchPlacementGroupsRequest>,
-  output: __S(7200, __c225, 0) as any as S.Schema<PlacementGroup>,
+  output: __S(7232, __c226, 0) as any as S.Schema<PlacementGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11686,7 +11687,7 @@ export const patchPlacements: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<PatchPlacementsRequest>,
-  output: __S(7305, __c228, 9) as any as S.Schema<Placement>,
+  output: __S(7337, __c229, 9) as any as S.Schema<Placement>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11710,7 +11711,7 @@ export const patchPlacementStrategies: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2880, __c90, 0) as any as S.Schema<PatchPlacementStrategiesRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<PlacementStrategy>,
+  output: __S(7392, __c231, 0) as any as S.Schema<PlacementStrategy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11734,7 +11735,7 @@ export const patchRemarketingLists: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2912, __c91, 0) as any as S.Schema<PatchRemarketingListsRequest>,
-  output: __S(7493, __c234, 5) as any as S.Schema<RemarketingList>,
+  output: __S(7525, __c235, 5) as any as S.Schema<RemarketingList>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11758,7 +11759,7 @@ export const patchRemarketingListShares: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2944, __c92, 0) as any as S.Schema<PatchRemarketingListSharesRequest>,
-  output: __S(7552, __c236, 0) as any as S.Schema<RemarketingListShare>,
+  output: __S(7584, __c237, 0) as any as S.Schema<RemarketingListShare>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11782,7 +11783,7 @@ export const patchSites: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2976, __c93, 0) as any as S.Schema<PatchSitesRequest>,
-  output: __S(7783, __c243, 7) as any as S.Schema<Site>,
+  output: __S(7815, __c244, 7) as any as S.Schema<Site>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11806,7 +11807,7 @@ export const patchSubaccounts: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3008, __c94, 0) as any as S.Schema<PatchSubaccountsRequest>,
-  output: __S(7936, __c248, 0) as any as S.Schema<Subaccount>,
+  output: __S(7968, __c249, 0) as any as S.Schema<Subaccount>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11830,7 +11831,7 @@ export const patchTargetingTemplates: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3040, __c95, 0) as any as S.Schema<PatchTargetingTemplatesRequest>,
-  output: __S(8064, __c252, 0) as any as S.Schema<TargetingTemplate>,
+  output: __S(8096, __c253, 0) as any as S.Schema<TargetingTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11854,7 +11855,7 @@ export const patchUserRoles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3072, __c96, 0) as any as S.Schema<PatchUserRolesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<UserRole>,
+  output: __S(8480, __c265, 0) as any as S.Schema<UserRole>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11878,7 +11879,7 @@ export const publishDynamicProfiles: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3104, __c97, 0) as any as S.Schema<PublishDynamicProfilesRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<PublishDynamicProfilesResponse>,
+  output: __S(8384, __c262, 0) as any as S.Schema<PublishDynamicProfilesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11902,7 +11903,7 @@ export const publishStudioCreatives: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3136, __c98, 0) as any as S.Schema<PublishStudioCreativesRequest>,
-  output: __S(8352, __c261, 0) as any as S.Schema<PublishStudioCreativesResponse>,
+  output: __S(8384, __c262, 0) as any as S.Schema<PublishStudioCreativesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11951,8 +11952,8 @@ export const queryReportData: API.OperationMethod<
   QueryReportDataError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3267, __c102, 3) as any as S.Schema<QueryReportDataRequest>,
-  output: __S(3272, __c102, 8) as any as S.Schema<ReportDataResponse>,
+  input: __S(3299, __c103, 3) as any as S.Schema<QueryReportDataRequest>,
+  output: __S(3304, __c103, 8) as any as S.Schema<ReportDataResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11975,8 +11976,8 @@ export const queryReportsCompatibleFields: API.OperationMethod<
   QueryReportsCompatibleFieldsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<QueryReportsCompatibleFieldsRequest>,
-  output: __S(3307, __c103, 11) as any as S.Schema<CompatibleFields>,
+  input: __S(3328, __c104, 0) as any as S.Schema<QueryReportsCompatibleFieldsRequest>,
+  output: __S(3339, __c104, 11) as any as S.Schema<CompatibleFields>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11999,8 +12000,8 @@ export const retransformDynamicFeeds: API.OperationMethod<
   RetransformDynamicFeedsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<RetransformDynamicFeedsRequest>,
-  output: __S(6476, __c202, 12) as any as S.Schema<DynamicFeed>,
+  input: __S(3360, __c105, 0) as any as S.Schema<RetransformDynamicFeedsRequest>,
+  output: __S(6508, __c203, 12) as any as S.Schema<DynamicFeed>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12023,8 +12024,8 @@ export const runReports: API.OperationMethod<
   RunReportsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<RunReportsRequest>,
-  output: __S(6689, __c209, 1) as any as S.Schema<File>,
+  input: __S(3392, __c106, 0) as any as S.Schema<RunReportsRequest>,
+  output: __S(6721, __c210, 1) as any as S.Schema<File>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12047,8 +12048,8 @@ export const updateAccounts: API.OperationMethod<
   UpdateAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<UpdateAccountsRequest>,
-  output: __S(4513, __c141, 1) as any as S.Schema<Account>,
+  input: __S(3424, __c107, 0) as any as S.Schema<UpdateAccountsRequest>,
+  output: __S(4545, __c142, 1) as any as S.Schema<Account>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12071,8 +12072,8 @@ export const updateAccountUserProfiles: API.OperationMethod<
   UpdateAccountUserProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<UpdateAccountUserProfilesRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<AccountUserProfile>,
+  input: __S(3456, __c108, 0) as any as S.Schema<UpdateAccountUserProfilesRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<AccountUserProfile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12091,8 +12092,8 @@ export type UpdateAdsError =
 /** Updates an existing ad. */
 export const updateAds: API.OperationMethod<UpdateAdsRequest, Ad, UpdateAdsError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(3456, __c108, 0) as any as S.Schema<UpdateAdsRequest>,
-    output: __S(5454, __c170, 14) as any as S.Schema<Ad>,
+    input: __S(3488, __c109, 0) as any as S.Schema<UpdateAdsRequest>,
+    output: __S(5486, __c171, 14) as any as S.Schema<Ad>,
     errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -12115,8 +12116,8 @@ export const updateAdvertiserGroups: API.OperationMethod<
   UpdateAdvertiserGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<UpdateAdvertiserGroupsRequest>,
-  output: __S(5504, __c172, 0) as any as S.Schema<AdvertiserGroup>,
+  input: __S(3520, __c110, 0) as any as S.Schema<UpdateAdvertiserGroupsRequest>,
+  output: __S(5536, __c173, 0) as any as S.Schema<AdvertiserGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12139,8 +12140,8 @@ export const updateAdvertiserLandingPages: API.OperationMethod<
   UpdateAdvertiserLandingPagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<UpdateAdvertiserLandingPagesRequest>,
-  output: __S(5602, __c175, 2) as any as S.Schema<LandingPage>,
+  input: __S(3552, __c111, 0) as any as S.Schema<UpdateAdvertiserLandingPagesRequest>,
+  output: __S(5634, __c176, 2) as any as S.Schema<LandingPage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12163,8 +12164,8 @@ export const updateAdvertisers: API.OperationMethod<
   UpdateAdvertisersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<UpdateAdvertisersRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<Advertiser>,
+  input: __S(3584, __c112, 0) as any as S.Schema<UpdateAdvertisersRequest>,
+  output: __S(5697, __c178, 1) as any as S.Schema<Advertiser>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12187,8 +12188,8 @@ export const updateBillingProfiles: API.OperationMethod<
   UpdateBillingProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<UpdateBillingProfilesRequest>,
-  output: __S(5728, __c179, 0) as any as S.Schema<BillingProfile>,
+  input: __S(3648, __c114, 0) as any as S.Schema<UpdateBillingProfilesRequest>,
+  output: __S(5760, __c180, 0) as any as S.Schema<BillingProfile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12211,8 +12212,8 @@ export const updateCampaigns: API.OperationMethod<
   UpdateCampaignsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<UpdateCampaignsRequest>,
-  output: __S(5802, __c181, 10) as any as S.Schema<Campaign>,
+  input: __S(3680, __c115, 0) as any as S.Schema<UpdateCampaignsRequest>,
+  output: __S(5834, __c182, 10) as any as S.Schema<Campaign>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12235,8 +12236,8 @@ export const updateContentCategories: API.OperationMethod<
   UpdateContentCategoriesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<UpdateContentCategoriesRequest>,
-  output: __S(5952, __c186, 0) as any as S.Schema<ContentCategory>,
+  input: __S(3712, __c116, 0) as any as S.Schema<UpdateContentCategoriesRequest>,
+  output: __S(5984, __c187, 0) as any as S.Schema<ContentCategory>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12259,8 +12260,8 @@ export const updateCreativeFields: API.OperationMethod<
   UpdateCreativeFieldsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<UpdateCreativeFieldsRequest>,
-  output: __S(6048, __c189, 0) as any as S.Schema<CreativeField>,
+  input: __S(3744, __c117, 0) as any as S.Schema<UpdateCreativeFieldsRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<CreativeField>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12283,8 +12284,8 @@ export const updateCreativeFieldValues: API.OperationMethod<
   UpdateCreativeFieldValuesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<UpdateCreativeFieldValuesRequest>,
-  output: __S(6112, __c191, 0) as any as S.Schema<CreativeFieldValue>,
+  input: __S(3776, __c118, 0) as any as S.Schema<UpdateCreativeFieldValuesRequest>,
+  output: __S(6144, __c192, 0) as any as S.Schema<CreativeFieldValue>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12307,8 +12308,8 @@ export const updateCreativeGroups: API.OperationMethod<
   UpdateCreativeGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<UpdateCreativeGroupsRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<CreativeGroup>,
+  input: __S(3808, __c119, 0) as any as S.Schema<UpdateCreativeGroupsRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<CreativeGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12331,8 +12332,8 @@ export const updateCreatives: API.OperationMethod<
   UpdateCreativesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<UpdateCreativesRequest>,
-  output: __S(6346, __c198, 10) as any as S.Schema<Creative>,
+  input: __S(3840, __c120, 0) as any as S.Schema<UpdateCreativesRequest>,
+  output: __S(6378, __c199, 10) as any as S.Schema<Creative>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12355,8 +12356,8 @@ export const updateDynamicFeeds: API.OperationMethod<
   UpdateDynamicFeedsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<UpdateDynamicFeedsRequest>,
-  output: __S(6476, __c202, 12) as any as S.Schema<DynamicFeed>,
+  input: __S(3872, __c121, 0) as any as S.Schema<UpdateDynamicFeedsRequest>,
+  output: __S(6508, __c203, 12) as any as S.Schema<DynamicFeed>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12379,8 +12380,8 @@ export const updateDynamicProfiles: API.OperationMethod<
   UpdateDynamicProfilesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<UpdateDynamicProfilesRequest>,
-  output: __S(6545, __c204, 17) as any as S.Schema<DynamicProfile>,
+  input: __S(3904, __c122, 0) as any as S.Schema<UpdateDynamicProfilesRequest>,
+  output: __S(6577, __c205, 17) as any as S.Schema<DynamicProfile>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12403,8 +12404,8 @@ export const updateEventTags: API.OperationMethod<
   UpdateEventTagsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<UpdateEventTagsRequest>,
-  output: __S(6592, __c206, 0) as any as S.Schema<EventTag>,
+  input: __S(3936, __c123, 0) as any as S.Schema<UpdateEventTagsRequest>,
+  output: __S(6624, __c207, 0) as any as S.Schema<EventTag>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12427,8 +12428,8 @@ export const updateFloodlightActivities: API.OperationMethod<
   UpdateFloodlightActivitiesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<UpdateFloodlightActivitiesRequest>,
-  output: __S(6756, __c211, 4) as any as S.Schema<FloodlightActivity>,
+  input: __S(4032, __c126, 0) as any as S.Schema<UpdateFloodlightActivitiesRequest>,
+  output: __S(6788, __c212, 4) as any as S.Schema<FloodlightActivity>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12451,8 +12452,8 @@ export const updateFloodlightActivityGroups: API.OperationMethod<
   UpdateFloodlightActivityGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<UpdateFloodlightActivityGroupsRequest>,
-  output: __S(6816, __c213, 0) as any as S.Schema<FloodlightActivityGroup>,
+  input: __S(4064, __c127, 0) as any as S.Schema<UpdateFloodlightActivityGroupsRequest>,
+  output: __S(6848, __c214, 0) as any as S.Schema<FloodlightActivityGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12475,8 +12476,8 @@ export const updateFloodlightConfigurations: API.OperationMethod<
   UpdateFloodlightConfigurationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<UpdateFloodlightConfigurationsRequest>,
-  output: __S(6888, __c215, 8) as any as S.Schema<FloodlightConfiguration>,
+  input: __S(4096, __c128, 0) as any as S.Schema<UpdateFloodlightConfigurationsRequest>,
+  output: __S(6920, __c216, 8) as any as S.Schema<FloodlightConfiguration>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12499,8 +12500,8 @@ export const updatePlacementGroups: API.OperationMethod<
   UpdatePlacementGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<UpdatePlacementGroupsRequest>,
-  output: __S(7200, __c225, 0) as any as S.Schema<PlacementGroup>,
+  input: __S(4128, __c129, 0) as any as S.Schema<UpdatePlacementGroupsRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<PlacementGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12523,8 +12524,8 @@ export const updatePlacements: API.OperationMethod<
   UpdatePlacementsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<UpdatePlacementsRequest>,
-  output: __S(7305, __c228, 9) as any as S.Schema<Placement>,
+  input: __S(4160, __c130, 0) as any as S.Schema<UpdatePlacementsRequest>,
+  output: __S(7337, __c229, 9) as any as S.Schema<Placement>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12547,8 +12548,8 @@ export const updatePlacementStrategies: API.OperationMethod<
   UpdatePlacementStrategiesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<UpdatePlacementStrategiesRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<PlacementStrategy>,
+  input: __S(4192, __c131, 0) as any as S.Schema<UpdatePlacementStrategiesRequest>,
+  output: __S(7392, __c231, 0) as any as S.Schema<PlacementStrategy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12571,8 +12572,8 @@ export const updateRemarketingLists: API.OperationMethod<
   UpdateRemarketingListsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<UpdateRemarketingListsRequest>,
-  output: __S(7493, __c234, 5) as any as S.Schema<RemarketingList>,
+  input: __S(4224, __c132, 0) as any as S.Schema<UpdateRemarketingListsRequest>,
+  output: __S(7525, __c235, 5) as any as S.Schema<RemarketingList>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12595,8 +12596,8 @@ export const updateRemarketingListShares: API.OperationMethod<
   UpdateRemarketingListSharesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<UpdateRemarketingListSharesRequest>,
-  output: __S(7552, __c236, 0) as any as S.Schema<RemarketingListShare>,
+  input: __S(4256, __c133, 0) as any as S.Schema<UpdateRemarketingListSharesRequest>,
+  output: __S(7584, __c237, 0) as any as S.Schema<RemarketingListShare>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12619,8 +12620,8 @@ export const updateReports: API.OperationMethod<
   UpdateReportsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<UpdateReportsRequest>,
-  output: __S(7663, __c239, 15) as any as S.Schema<Report>,
+  input: __S(4288, __c134, 0) as any as S.Schema<UpdateReportsRequest>,
+  output: __S(7695, __c240, 15) as any as S.Schema<Report>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12643,8 +12644,8 @@ export const updateSites: API.OperationMethod<
   UpdateSitesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<UpdateSitesRequest>,
-  output: __S(7783, __c243, 7) as any as S.Schema<Site>,
+  input: __S(4320, __c135, 0) as any as S.Schema<UpdateSitesRequest>,
+  output: __S(7815, __c244, 7) as any as S.Schema<Site>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12667,8 +12668,8 @@ export const updateSubaccounts: API.OperationMethod<
   UpdateSubaccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<UpdateSubaccountsRequest>,
-  output: __S(7936, __c248, 0) as any as S.Schema<Subaccount>,
+  input: __S(4416, __c138, 0) as any as S.Schema<UpdateSubaccountsRequest>,
+  output: __S(7968, __c249, 0) as any as S.Schema<Subaccount>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12691,8 +12692,8 @@ export const updateTargetingTemplates: API.OperationMethod<
   UpdateTargetingTemplatesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<UpdateTargetingTemplatesRequest>,
-  output: __S(8064, __c252, 0) as any as S.Schema<TargetingTemplate>,
+  input: __S(4448, __c139, 0) as any as S.Schema<UpdateTargetingTemplatesRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<TargetingTemplate>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12715,8 +12716,8 @@ export const updateUserRoles: API.OperationMethod<
   UpdateUserRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<UpdateUserRolesRequest>,
-  output: __S(8448, __c264, 0) as any as S.Schema<UserRole>,
+  input: __S(4480, __c140, 0) as any as S.Schema<UpdateUserRolesRequest>,
+  output: __S(8480, __c265, 0) as any as S.Schema<UserRole>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -12732,9 +12733,9 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          creativeFieldId: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          creativeFieldId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -12750,9 +12751,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          studioAccountId: S.optional(S.String),
-          studioCreativeId: S.optional(S.String),
-          studioAdvertiserId: S.optional(S.String),
+          studioAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          studioCreativeId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          studioAdvertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DfareportingStudioCreativeAssetsInsertRequest" });
     case 1:
@@ -12787,13 +12788,13 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          createInfo: S.optional(__S(4704, __c147, 0)),
-          filesize: S.optional(S.String),
-          studioCreativeId: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          studioAccountId: S.optional(S.String),
-          id: S.optional(S.String),
-          studioAdvertiserId: S.optional(S.String),
+          createInfo: S.optional(__S(4736, __c148, 0)),
+          filesize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          studioCreativeId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
+          studioAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          studioAdvertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
           filename: S.optional(S.String),
           videoProcessingData: S.optional(__S(34, __c1, 2)),
           type: S.optional(S.String),
@@ -12814,7 +12815,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7873, __c246, 1),
+          __S(7905, __c247, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -12833,10 +12834,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7936, __c248, 0),
+          __S(7968, __c249, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12853,10 +12854,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8064, __c252, 0),
+          __S(8096, __c253, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12873,10 +12874,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8448, __c264, 0),
+          __S(8480, __c265, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -12894,7 +12895,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12907,7 +12908,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          accountPermissionGroups: S.optional(__S(5024, __c157, 0)),
+          accountPermissionGroups: S.optional(__S(5056, __c158, 0)),
         }),
       ).annotate({ identifier: "AccountPermissionGroupsListResponse" });
   }
@@ -12918,7 +12919,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12928,7 +12929,7 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountPermissionsRequest" });
     case 1:
-      return S.Array(__S(4352, __c136, 0));
+      return S.Array(__S(4384, __c137, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12949,9 +12950,9 @@ function __c8(j: number): any {
           active: S.optional(S.Boolean.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12961,7 +12962,7 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsRequest" });
     case 1:
-      return S.Array(__S(4513, __c141, 1));
+      return S.Array(__S(4545, __c142, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12978,16 +12979,16 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          subaccountId: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          userRoleId: S.optional(S.String.pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          userRoleId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12997,7 +12998,7 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountUserProfilesRequest" });
     case 1:
-      return S.Array(__S(4609, __c144, 1));
+      return S.Array(__S(4641, __c145, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13014,26 +13015,26 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          sizeIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          sizeIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          audienceSegmentIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          landingPageIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          audienceSegmentIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          landingPageIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           compatibility: S.optional(S.String.pipe(T.Query())),
-          creativeOptimizationConfigurationIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          creativeOptimizationConfigurationIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          overriddenEventTagId: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          overriddenEventTagId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           type: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
           sslCompliant: S.optional(S.Boolean.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           archived: S.optional(S.Boolean.pipe(T.Query())),
-          remarketingListIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          remarketingListIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          creativeIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          campaignIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          placementIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          creativeIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          campaignIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          placementIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           sslRequired: S.optional(S.Boolean.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           dynamicClickTracker: S.optional(S.Boolean.pipe(T.Query())),
@@ -13047,7 +13048,7 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListAdsRequest" });
     case 1:
-      return S.Array(__S(5454, __c170, 14));
+      return S.Array(__S(5486, __c171, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13065,9 +13066,9 @@ function __c11(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           objectType: S.String.pipe(T.Query()),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           name: S.String.pipe(T.Query()),
-          objectId: S.String.pipe(T.Label()),
+          objectId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13087,9 +13088,9 @@ function __c12(j: number): any {
           maxResults: S.optional(S.Number.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13100,7 +13101,7 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListAdvertiserGroupsRequest" });
     case 1:
-      return S.Array(__S(5504, __c172, 0));
+      return S.Array(__S(5536, __c173, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13119,8 +13120,8 @@ function __c13(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           issueMonth: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          advertiserId: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          advertiserId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13133,10 +13134,10 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          preTaxAmountMicros: S.optional(S.String),
-          campaignId: S.optional(S.String),
-          taxAmountMicros: S.optional(S.String),
-          totalAmountMicros: S.optional(S.String),
+          preTaxAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          taxAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           billingInvoiceCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CampaignSummary" });
@@ -13152,16 +13153,16 @@ function __c13(j: number): any {
           pdfUrl: S.optional(S.String),
           kind: S.optional(S.String),
           campaign_summaries: S.optional(__S(418, __c13, 2)),
-          replacedInvoiceIds: S.optional(__S(7072, __c221, 0)),
+          replacedInvoiceIds: S.optional(__S(7104, __c222, 0)),
           paymentsProfileId: S.optional(S.String),
           purchaseOrderNumber: S.optional(S.String),
-          subtotalAmountMicros: S.optional(S.String),
-          totalTaxAmountMicros: S.optional(S.String),
+          subtotalAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalTaxAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           serviceEndDate: S.optional(S.String),
           invoiceType: S.optional(S.String),
           currencyCode: S.optional(S.String),
           paymentsAccountId: S.optional(S.String),
-          totalAmountMicros: S.optional(S.String),
+          totalAmountMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           dueDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "Invoice" });
@@ -13186,12 +13187,12 @@ function __c14(j: number): any {
           pageToken: S.optional(S.String.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          advertiserIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          advertiserIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          subaccountId: S.optional(S.String.pipe(T.Query())),
-          campaignIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          campaignIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           searchString: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -13203,7 +13204,7 @@ function __c14(j: number): any {
         ),
       ).annotate({ identifier: "ListAdvertiserLandingPagesRequest" });
     case 1:
-      return S.Array(__S(5602, __c175, 2));
+      return S.Array(__S(5634, __c176, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13225,14 +13226,14 @@ function __c15(j: number): any {
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          advertiserGroupIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          advertiserGroupIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           onlyParent: S.optional(S.Boolean.pipe(T.Query())),
           includeAdvertisersWithoutGroupsOnly: S.optional(S.Boolean.pipe(T.Query())),
-          subaccountId: S.optional(S.String.pipe(T.Query())),
-          floodlightConfigurationIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          floodlightConfigurationIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13242,7 +13243,7 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListAdvertisersRequest" });
     case 1:
-      return S.Array(__S(5665, __c177, 1));
+      return S.Array(__S(5697, __c178, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13259,8 +13260,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          billingProfileId: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          billingProfileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13270,7 +13271,7 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListBillingAssignmentsRequest" });
     case 1:
-      return S.Array(__S(8736, __c273, 0));
+      return S.Array(__S(8768, __c274, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13286,16 +13287,16 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           currency_code: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           onlySuggestion: S.optional(S.Boolean.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           status: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          subaccountIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          subaccountIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13306,7 +13307,7 @@ function __c17(j: number): any {
         ),
       ).annotate({ identifier: "ListBillingProfilesRequest" });
     case 1:
-      return S.Array(__S(5728, __c179, 0));
+      return S.Array(__S(5760, __c180, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13323,8 +13324,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          billingProfileId: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          billingProfileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13336,9 +13337,9 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          lowValue: S.optional(S.String),
-          highValue: S.optional(S.String),
-          rateInMicros: S.optional(S.String),
+          lowValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          highValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rateInMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BillingRateTieredRate" });
     case 2:
@@ -13352,8 +13353,8 @@ function __c18(j: number): any {
           unitOfMeasure: S.optional(S.String),
           type: S.optional(S.String),
           startDate: S.optional(S.String),
-          id: S.optional(S.String),
-          rateInMicros: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rateInMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
           endDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "BillingRate" });
@@ -13375,7 +13376,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13387,7 +13388,7 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          browsers: S.optional(__S(5057, __c158, 1)),
+          browsers: S.optional(__S(5089, __c159, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "BrowsersListResponse" });
@@ -13400,9 +13401,9 @@ function __c20(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          campaignId: S.String.pipe(T.Label()),
+          campaignId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13413,7 +13414,7 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "ListCampaignCreativeAssociationsRequest" });
     case 1:
-      return S.Array(__S(8800, __c275, 0));
+      return S.Array(__S(8832, __c276, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13430,19 +13431,19 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          overriddenEventTagId: S.optional(S.String.pipe(T.Query())),
-          advertiserGroupIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          overriddenEventTagId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          advertiserGroupIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           atLeastOneOptimizationActivity: S.optional(S.Boolean.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          excludedIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          subaccountId: S.optional(S.String.pipe(T.Query())),
+          excludedIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          advertiserIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          advertiserIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13453,7 +13454,7 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "ListCampaignsRequest" });
     case 1:
-      return S.Array(__S(5802, __c181, 10));
+      return S.Array(__S(5834, __c182, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13470,8 +13471,8 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13489,16 +13490,16 @@ function __c23(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           minChangeTime: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          userProfileIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          userProfileIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           action: S.optional(S.String.pipe(T.Query())),
           objectType: S.optional(S.String.pipe(T.Query())),
           maxChangeTime: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          objectIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          objectIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13508,7 +13509,7 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListChangeLogsRequest" });
     case 1:
-      return S.Array(__S(5856, __c183, 0));
+      return S.Array(__S(5888, __c184, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13525,11 +13526,11 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          countryDartIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          regionDartIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          countryDartIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          regionDartIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           namePrefix: S.optional(S.String.pipe(T.Query())),
-          dartIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          dartIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13541,7 +13542,7 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cities: S.optional(__S(5089, __c159, 1)),
+          cities: S.optional(__S(5121, __c160, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CitiesListResponse" });
@@ -13553,7 +13554,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13565,7 +13566,7 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          connectionTypes: S.optional(__S(5024, __c157, 0)),
+          connectionTypes: S.optional(__S(5056, __c158, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionTypesListResponse" });
@@ -13578,11 +13579,11 @@ function __c26(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13593,7 +13594,7 @@ function __c26(j: number): any {
         ),
       ).annotate({ identifier: "ListContentCategoriesRequest" });
     case 1:
-      return S.Array(__S(5952, __c186, 0));
+      return S.Array(__S(5984, __c187, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13610,7 +13611,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13622,7 +13623,7 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          countries: S.optional(__S(5120, __c160, 0)),
+          countries: S.optional(__S(5152, __c161, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CountriesListResponse" });
@@ -13634,10 +13635,10 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          advertiserIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          advertiserIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
@@ -13651,7 +13652,7 @@ function __c28(j: number): any {
         ),
       ).annotate({ identifier: "ListCreativeFieldsRequest" });
     case 1:
-      return S.Array(__S(6048, __c189, 0));
+      return S.Array(__S(6080, __c190, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13668,9 +13669,9 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          creativeFieldId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          creativeFieldId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
@@ -13685,7 +13686,7 @@ function __c29(j: number): any {
         ),
       ).annotate({ identifier: "ListCreativeFieldValuesRequest" });
     case 1:
-      return S.Array(__S(6112, __c191, 0));
+      return S.Array(__S(6144, __c192, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13704,10 +13705,10 @@ function __c30(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           groupNumber: S.optional(S.Number.pipe(T.Query())),
-          advertiserIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          advertiserIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -13720,7 +13721,7 @@ function __c30(j: number): any {
         ),
       ).annotate({ identifier: "ListCreativeGroupsRequest" });
     case 1:
-      return S.Array(__S(6176, __c193, 0));
+      return S.Array(__S(6208, __c194, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13738,21 +13739,21 @@ function __c31(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          creativeFieldIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          creativeFieldIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          studioCreativeId: S.optional(S.String.pipe(T.Query())),
-          renderingIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          studioCreativeId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          renderingIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           types: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          companionCreativeIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          companionCreativeIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
-          campaignId: S.optional(S.String.pipe(T.Query())),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          sizeIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          sizeIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13763,7 +13764,7 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "ListCreativesRequest" });
     case 1:
-      return S.Array(__S(6346, __c198, 10));
+      return S.Array(__S(6378, __c199, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13782,7 +13783,7 @@ function __c32(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           acceptsInterstitialPlacements: S.optional(S.Boolean.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
@@ -13790,7 +13791,7 @@ function __c32(j: number): any {
           acceptsInStreamVideoPlacements: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           dfpNetworkCode: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13801,7 +13802,7 @@ function __c32(j: number): any {
         ),
       ).annotate({ identifier: "ListDirectorySitesRequest" });
     case 1:
-      return S.Array(__S(6402, __c200, 2));
+      return S.Array(__S(6434, __c201, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13818,8 +13819,8 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -13836,11 +13837,11 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
-          objectId: S.optional(S.String.pipe(T.Query())),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          objectId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           objectType: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          names: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          names: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13850,7 +13851,7 @@ function __c34(j: number): any {
         ),
       ).annotate({ identifier: "ListDynamicTargetingKeysRequest" });
     case 1:
-      return S.Array(__S(9216, __c288, 0));
+      return S.Array(__S(9248, __c289, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13868,12 +13869,12 @@ function __c35(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           definitionsOnly: S.optional(S.Boolean.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          adId: S.optional(S.String.pipe(T.Query())),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          campaignId: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           enabled: S.optional(S.Boolean.pipe(T.Query())),
           eventTagTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
@@ -13886,7 +13887,7 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "ListEventTagsRequest" });
     case 1:
-      return S.Array(__S(6592, __c206, 0));
+      return S.Array(__S(6624, __c207, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13902,7 +13903,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
@@ -13921,7 +13922,7 @@ function __c36(j: number): any {
 function __c37(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6689, __c209, 1));
+      return S.Array(__S(6721, __c210, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -13942,16 +13943,16 @@ function __c38(j: number): any {
           floodlightActivityGroupType: S.optional(S.String.pipe(T.Query())),
           tagString: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           floodlightActivityGroupTagString: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           floodlightActivityGroupName: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          floodlightActivityGroupIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          floodlightConfigurationId: S.optional(S.String.pipe(T.Query())),
+          floodlightActivityGroupIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          floodlightConfigurationId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13962,7 +13963,7 @@ function __c38(j: number): any {
         ),
       ).annotate({ identifier: "ListFloodlightActivitiesRequest" });
     case 1:
-      return S.Array(__S(6756, __c211, 4));
+      return S.Array(__S(6788, __c212, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13980,12 +13981,12 @@ function __c39(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          floodlightConfigurationId: S.optional(S.String.pipe(T.Query())),
+          floodlightConfigurationId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
@@ -13998,7 +13999,7 @@ function __c39(j: number): any {
         ),
       ).annotate({ identifier: "ListFloodlightActivityGroupsRequest" });
     case 1:
-      return S.Array(__S(6816, __c213, 0));
+      return S.Array(__S(6848, __c214, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14015,8 +14016,8 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14026,7 +14027,7 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListFloodlightConfigurationsRequest" });
     case 1:
-      return S.Array(__S(6888, __c215, 8));
+      return S.Array(__S(6920, __c216, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14042,7 +14043,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14054,7 +14055,7 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          languages: S.optional(__S(5153, __c161, 1)),
+          languages: S.optional(__S(5185, __c162, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "LanguagesListResponse" });
@@ -14066,7 +14067,7 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14078,7 +14079,7 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metros: S.optional(__S(5185, __c162, 1)),
+          metros: S.optional(__S(5217, __c163, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetrosListResponse" });
@@ -14090,9 +14091,9 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(7104, __c222, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           directories: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
@@ -14105,7 +14106,7 @@ function __c43(j: number): any {
         ),
       ).annotate({ identifier: "ListMobileAppsRequest" });
     case 1:
-      return S.Array(__S(5568, __c174, 0));
+      return S.Array(__S(5600, __c175, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14122,7 +14123,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14135,7 +14136,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          mobileCarriers: S.optional(__S(5216, __c163, 0)),
+          mobileCarriers: S.optional(__S(5248, __c164, 0)),
         }),
       ).annotate({ identifier: "MobileCarriersListResponse" });
   }
@@ -14146,8 +14147,8 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -14164,7 +14165,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14177,7 +14178,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          operatingSystems: S.optional(__S(5248, __c164, 0)),
+          operatingSystems: S.optional(__S(5280, __c165, 0)),
         }),
       ).annotate({ identifier: "OperatingSystemsListResponse" });
   }
@@ -14188,7 +14189,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14200,7 +14201,7 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          operatingSystemVersions: S.optional(__S(5280, __c165, 0)),
+          operatingSystemVersions: S.optional(__S(5312, __c166, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperatingSystemVersionsListResponse" });
@@ -14212,26 +14213,26 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          placementStrategyIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          placementStrategyIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           maxEndDate: S.optional(S.String.pipe(T.Query())),
-          siteIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          campaignIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          siteIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          campaignIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxStartDate: S.optional(S.String.pipe(T.Query())),
-          advertiserIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          advertiserIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           minEndDate: S.optional(S.String.pipe(T.Query())),
           pricingTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
           activeStatus: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           minStartDate: S.optional(S.String.pipe(T.Query())),
           placementGroupType: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          contentCategoryIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          directorySiteIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          contentCategoryIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          directorySiteIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14241,7 +14242,7 @@ function __c48(j: number): any {
         ),
       ).annotate({ identifier: "ListPlacementGroupsRequest" });
     case 1:
-      return S.Array(__S(7200, __c225, 0));
+      return S.Array(__S(7232, __c226, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14258,28 +14259,28 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          campaignIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          sizeIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          campaignIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          sizeIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxStartDate: S.optional(S.String.pipe(T.Query())),
           pricingTypes: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
           activeStatus: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           paymentSource: S.optional(S.String.pipe(T.Query())),
           compatibilities: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          advertiserIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          advertiserIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           minStartDate: S.optional(S.String.pipe(T.Query())),
-          placementStrategyIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          placementStrategyIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          groupIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          groupIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           minEndDate: S.optional(S.String.pipe(T.Query())),
-          siteIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          directorySiteIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          siteIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          directorySiteIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxEndDate: S.optional(S.String.pipe(T.Query())),
-          contentCategoryIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          contentCategoryIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -14290,7 +14291,7 @@ function __c49(j: number): any {
         ),
       ).annotate({ identifier: "ListPlacementsRequest" });
     case 1:
-      return S.Array(__S(7305, __c228, 9));
+      return S.Array(__S(7337, __c229, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14311,8 +14312,8 @@ function __c50(j: number): any {
           sortField: S.optional(S.String.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -14323,7 +14324,7 @@ function __c50(j: number): any {
         ),
       ).annotate({ identifier: "ListPlacementStrategiesRequest" });
     case 1:
-      return S.Array(__S(7360, __c230, 0));
+      return S.Array(__S(7392, __c231, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14340,7 +14341,7 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14352,7 +14353,7 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          platformTypes: S.optional(__S(5312, __c166, 0)),
+          platformTypes: S.optional(__S(5344, __c167, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlatformTypesListResponse" });
@@ -14364,7 +14365,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14376,7 +14377,7 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          postalCodes: S.optional(__S(5344, __c167, 0)),
+          postalCodes: S.optional(__S(5376, __c168, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PostalCodesListResponse" });
@@ -14388,7 +14389,7 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14401,7 +14402,7 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          regions: S.optional(__S(5377, __c168, 1)),
+          regions: S.optional(__S(5409, __c169, 1)),
         }),
       ).annotate({ identifier: "RegionsListResponse" });
   }
@@ -14412,14 +14413,14 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.String.pipe(T.Query()),
+          advertiserId: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           sortField: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          floodlightActivityId: S.optional(S.String.pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          floodlightActivityId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -14430,7 +14431,7 @@ function __c54(j: number): any {
         ),
       ).annotate({ identifier: "ListRemarketingListsRequest" });
     case 1:
-      return S.Array(__S(7493, __c234, 5));
+      return S.Array(__S(7525, __c235, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14447,7 +14448,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           scope: S.optional(S.String.pipe(T.Query())),
@@ -14462,7 +14463,7 @@ function __c55(j: number): any {
         ),
       ).annotate({ identifier: "ListReportsRequest" });
     case 1:
-      return S.Array(__S(7663, __c239, 15));
+      return S.Array(__S(7695, __c240, 15));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14480,8 +14481,8 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          reportId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          reportId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -14498,8 +14499,8 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          reportId: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          reportId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
@@ -14523,17 +14524,17 @@ function __c58(j: number): any {
           sortOrder: S.optional(S.String.pipe(T.Query())),
           approved: S.optional(S.Boolean.pipe(T.Query())),
           acceptsInStreamVideoPlacements: S.optional(S.Boolean.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          campaignIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          subaccountId: S.optional(S.String.pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          campaignIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           unmappedSite: S.optional(S.Boolean.pipe(T.Query())),
           acceptsInterstitialPlacements: S.optional(S.Boolean.pipe(T.Query())),
           adWordsSite: S.optional(S.Boolean.pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
-          directorySiteIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          directorySiteIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           acceptsPublisherPaidPlacements: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -14545,7 +14546,7 @@ function __c58(j: number): any {
         ),
       ).annotate({ identifier: "ListSitesRequest" });
     case 1:
-      return S.Array(__S(7783, __c243, 7));
+      return S.Array(__S(7815, __c244, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14563,9 +14564,9 @@ function __c59(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           width: S.optional(S.Number.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           height: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           iabStandard: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -14578,7 +14579,7 @@ function __c59(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sizes: S.optional(__S(6240, __c195, 0)),
+          sizes: S.optional(__S(6272, __c196, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SizesListResponse" });
@@ -14590,9 +14591,9 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
@@ -14606,7 +14607,7 @@ function __c60(j: number): any {
         ),
       ).annotate({ identifier: "ListSubaccountsRequest" });
     case 1:
-      return S.Array(__S(7936, __c248, 0));
+      return S.Array(__S(7968, __c249, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14628,9 +14629,9 @@ function __c61(j: number): any {
           name: S.optional(S.String.pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.String.pipe(T.Query()),
+          advertiserId: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14640,7 +14641,7 @@ function __c61(j: number): any {
         ),
       ).annotate({ identifier: "ListTargetableRemarketingListsRequest" });
     case 1:
-      return S.Array(__S(8000, __c250, 0));
+      return S.Array(__S(8032, __c251, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14657,14 +14658,14 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
           searchString: S.optional(S.String.pipe(T.Query())),
           sortField: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14674,7 +14675,7 @@ function __c62(j: number): any {
         ),
       ).annotate({ identifier: "ListTargetingTemplatesRequest" });
     case 1:
-      return S.Array(__S(8064, __c252, 0));
+      return S.Array(__S(8096, __c253, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14691,11 +14692,11 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
           tvDataProvider: S.optional(S.String.pipe(T.Query())),
-          accountId: S.optional(S.String.pipe(T.Query())),
-          countryDartId: S.optional(S.String.pipe(T.Query())),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          countryDartId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14710,9 +14711,9 @@ function __c63(j: number): any {
           id: S.optional(S.String),
           spend: S.optional(S.Number),
           name: S.optional(S.String),
-          impressions: S.optional(S.String),
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          grp: S.optional(S.String),
+          grp: S.optional(S.BigInt.pipe(T.BigIntString())),
           endDate: S.optional(S.String),
           startDate: S.optional(S.String),
           type: S.optional(S.String),
@@ -14744,7 +14745,7 @@ function __c64(j: number): any {
         ),
       ).annotate({ identifier: "ListUserProfilesRequest" });
     case 1:
-      return S.Array(__S(8160, __c255, 0));
+      return S.Array(__S(8192, __c256, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14761,7 +14762,7 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14771,7 +14772,7 @@ function __c65(j: number): any {
         ),
       ).annotate({ identifier: "ListUserRolePermissionGroupsRequest" });
     case 1:
-      return S.Array(__S(8224, __c257, 0));
+      return S.Array(__S(8256, __c258, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14787,8 +14788,8 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14801,7 +14802,7 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          userRolePermissions: S.optional(__S(8416, __c263, 0)),
+          userRolePermissions: S.optional(__S(8448, __c264, 0)),
         }),
       ).annotate({ identifier: "UserRolePermissionsListResponse" });
   }
@@ -14812,8 +14813,8 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -14836,9 +14837,9 @@ function __c68(j: number): any {
           searchString: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
-          subaccountId: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          ids: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14848,7 +14849,7 @@ function __c68(j: number): any {
         ),
       ).annotate({ identifier: "ListUserRolesRequest" });
     case 1:
-      return S.Array(__S(8448, __c264, 0));
+      return S.Array(__S(8480, __c265, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14865,7 +14866,7 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14875,7 +14876,7 @@ function __c69(j: number): any {
         ),
       ).annotate({ identifier: "ListVideoFormatsRequest" });
     case 1:
-      return S.Array(__S(8512, __c266, 0));
+      return S.Array(__S(8544, __c267, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14890,11 +14891,11 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4513, __c141, 1),
+          __S(4545, __c142, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14911,11 +14912,11 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4609, __c144, 1),
+          __S(4641, __c145, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14932,11 +14933,11 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5454, __c170, 14),
+          __S(5486, __c171, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -14953,11 +14954,11 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5504, __c172, 0),
+          __S(5536, __c173, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14974,11 +14975,11 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5602, __c175, 2),
+          __S(5634, __c176, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14995,11 +14996,11 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5665, __c177, 1),
+          __S(5697, __c178, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -15016,11 +15017,11 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5802, __c181, 10),
+          __S(5834, __c182, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15037,11 +15038,11 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5952, __c186, 0),
+          __S(5984, __c187, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -15059,7 +15060,7 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          dynamicProfileId: S.String.pipe(T.Label()),
+          dynamicProfileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15081,11 +15082,11 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6048, __c189, 0),
+          __S(6080, __c190, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -15102,12 +15103,12 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6112, __c191, 0),
+          __S(6144, __c192, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            creativeFieldId: S.String.pipe(T.Label()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            creativeFieldId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15124,11 +15125,11 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6176, __c193, 0),
+          __S(6208, __c194, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15145,11 +15146,11 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6346, __c198, 10),
+          __S(6378, __c199, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15166,11 +15167,11 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6592, __c206, 0),
+          __S(6624, __c207, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -15187,11 +15188,11 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6756, __c211, 4),
+          __S(6788, __c212, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15208,11 +15209,11 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6816, __c213, 0),
+          __S(6848, __c214, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15229,11 +15230,11 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6888, __c215, 8),
+          __S(6920, __c216, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15250,11 +15251,11 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7200, __c225, 0),
+          __S(7232, __c226, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15271,11 +15272,11 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7305, __c228, 9),
+          __S(7337, __c229, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15293,8 +15294,8 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          floodlightActivityId: S.optional(S.String.pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          floodlightActivityId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15318,11 +15319,11 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7360, __c230, 0),
+          __S(7392, __c231, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -15339,11 +15340,11 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7493, __c234, 5),
+          __S(7525, __c235, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -15360,11 +15361,11 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7552, __c236, 0),
+          __S(7584, __c237, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15381,11 +15382,11 @@ function __c93(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7783, __c243, 7),
+          __S(7815, __c244, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15402,11 +15403,11 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7936, __c248, 0),
+          __S(7968, __c249, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15423,11 +15424,11 @@ function __c95(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8064, __c252, 0),
+          __S(8096, __c253, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            id: S.String.pipe(T.Query()),
-            profileId: S.String.pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15444,11 +15445,11 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8448, __c264, 0),
+          __S(8480, __c265, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            id: S.String.pipe(T.Query()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            id: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
           }),
         ).pipe(
           T.Http({
@@ -15466,7 +15467,7 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          dynamicProfileId: S.String.pipe(T.Label()),
+          dynamicProfileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15483,7 +15484,7 @@ function __c98(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          studioCreativeId: S.String.pipe(T.Label()),
+          studioCreativeId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15523,7 +15524,7 @@ function __c99(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             maxResults: S.optional(S.Number.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
             pageToken: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -15539,7 +15540,7 @@ function __c99(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(7616, __c238, 0),
+          items: __S(7648, __c239, 0),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "DimensionValueList" });
@@ -15554,10 +15555,10 @@ function __c100(j: number): any {
           "tagProperties.dcDbmMacroIncluded": S.optional(S.Boolean.pipe(T.Query())),
           "tagProperties.tcfGdprMacrosIncluded": S.optional(S.Boolean.pipe(T.Query())),
           "tagProperties.gppMacrosIncluded": S.optional(S.Boolean.pipe(T.Query())),
-          campaignId: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           tagFormats: S.optional(__S(3232, __c101, 0).pipe(T.Query())),
-          placementIds: S.optional(__S(7072, __c221, 0).pipe(T.Query())),
+          placementIds: S.optional(__S(3264, __c102, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15569,9 +15570,9 @@ function __c100(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          adId: S.optional(S.String),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString())),
           format: S.optional(S.String),
-          creativeId: S.optional(S.String),
+          creativeId: S.optional(S.BigInt.pipe(T.BigIntString())),
           impressionTag: S.optional(S.String),
           clickTag: S.optional(S.String),
         }),
@@ -15581,7 +15582,7 @@ function __c100(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          placementId: S.optional(S.String),
+          placementId: S.optional(S.BigInt.pipe(T.BigIntString())),
           tagDatas: S.optional(__S(3202, __c100, 2)),
         }),
       ).annotate({ identifier: "PlacementTag" });
@@ -15605,6 +15606,12 @@ function __c101(j: number): any {
 function __c102(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+  }
+}
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           sortOrder: S.optional(S.String),
@@ -15612,26 +15619,26 @@ function __c102(j: number): any {
         }),
       ).annotate({ identifier: "SortBy" });
     case 1:
-      return S.Array(__S(3264, __c102, 0));
+      return S.Array(__S(3296, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dimensionNames: S.optional(__S(7072, __c221, 0)),
-          sortBys: S.optional(__S(3265, __c102, 1)),
+          dimensionNames: S.optional(__S(7104, __c222, 0)),
+          sortBys: S.optional(__S(3297, __c103, 1)),
           pageToken: S.optional(S.String),
-          dimensionFilters: S.optional(__S(7616, __c238, 0)),
-          metricNames: S.optional(__S(7072, __c221, 0)),
-          dateRange: S.optional(__S(6656, __c208, 0)),
+          dimensionFilters: S.optional(__S(7648, __c239, 0)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
           maxResults: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ReportDataQueryRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(3266, __c102, 2),
+          __S(3298, __c103, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15649,35 +15656,35 @@ function __c102(j: number): any {
         }),
       ).annotate({ identifier: "ColumnHeader" });
     case 5:
-      return S.Array(__S(3268, __c102, 4));
+      return S.Array(__S(3300, __c103, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(7072, __c221, 0)),
+          values: S.optional(__S(7104, __c222, 0)),
         }),
       ).annotate({ identifier: "ReportDataRow" });
     case 7:
-      return S.Array(__S(3270, __c102, 6));
+      return S.Array(__S(3302, __c103, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          columnHeaders: S.optional(__S(3269, __c102, 5)),
-          rows: S.optional(__S(3271, __c102, 7)),
+          columnHeaders: S.optional(__S(3301, __c103, 5)),
+          rows: S.optional(__S(3303, __c103, 7)),
           nextPageToken: S.optional(S.String),
-          totalRow: S.optional(__S(3270, __c102, 6)),
+          totalRow: S.optional(__S(3302, __c103, 6)),
         }),
       ).annotate({ identifier: "ReportDataResponse" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7663, __c239, 15),
+          __S(7695, __c240, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15695,7 +15702,7 @@ function __c103(j: number): any {
         }),
       ).annotate({ identifier: "Dimension" });
     case 2:
-      return S.Array(__S(3297, __c103, 1));
+      return S.Array(__S(3329, __c104, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -15704,34 +15711,34 @@ function __c103(j: number): any {
         }),
       ).annotate({ identifier: "Metric" });
     case 4:
-      return S.Array(__S(3299, __c103, 3));
+      return S.Array(__S(3331, __c104, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          conversionDimensions: S.optional(__S(3298, __c103, 2)),
+          conversionDimensions: S.optional(__S(3330, __c104, 2)),
           kind: S.optional(S.String),
-          metrics: S.optional(__S(3300, __c103, 4)),
-          customFloodlightVariables: S.optional(__S(3298, __c103, 2)),
-          perInteractionDimensions: S.optional(__S(3298, __c103, 2)),
+          metrics: S.optional(__S(3332, __c104, 4)),
+          customFloodlightVariables: S.optional(__S(3330, __c104, 2)),
+          perInteractionDimensions: S.optional(__S(3330, __c104, 2)),
         }),
       ).annotate({ identifier: "PathToConversionReportCompatibleFields" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(3300, __c103, 4)),
+          metrics: S.optional(__S(3332, __c104, 4)),
           kind: S.optional(S.String),
-          dimensions: S.optional(__S(3298, __c103, 2)),
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
+          dimensions: S.optional(__S(3330, __c104, 2)),
+          dimensionFilters: S.optional(__S(3330, __c104, 2)),
         }),
       ).annotate({ identifier: "FloodlightReportCompatibleFields" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
-          dimensions: S.optional(__S(3298, __c103, 2)),
-          pivotedActivityMetrics: S.optional(__S(3300, __c103, 4)),
-          metrics: S.optional(__S(3300, __c103, 4)),
-          reachByFrequencyMetrics: S.optional(__S(3300, __c103, 4)),
+          dimensionFilters: S.optional(__S(3330, __c104, 2)),
+          dimensions: S.optional(__S(3330, __c104, 2)),
+          pivotedActivityMetrics: S.optional(__S(3332, __c104, 4)),
+          metrics: S.optional(__S(3332, __c104, 4)),
+          reachByFrequencyMetrics: S.optional(__S(3332, __c104, 4)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReachReportCompatibleFields" });
@@ -15739,52 +15746,52 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          metrics: S.optional(__S(3300, __c103, 4)),
-          pivotedActivityMetrics: S.optional(__S(3300, __c103, 4)),
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
-          dimensions: S.optional(__S(3298, __c103, 2)),
+          metrics: S.optional(__S(3332, __c104, 4)),
+          pivotedActivityMetrics: S.optional(__S(3332, __c104, 4)),
+          dimensionFilters: S.optional(__S(3330, __c104, 2)),
+          dimensions: S.optional(__S(3330, __c104, 2)),
         }),
       ).annotate({ identifier: "ReportCompatibleFields" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          breakdown: S.optional(__S(3298, __c103, 2)),
-          overlapMetrics: S.optional(__S(3300, __c103, 4)),
-          metrics: S.optional(__S(3300, __c103, 4)),
+          breakdown: S.optional(__S(3330, __c104, 2)),
+          overlapMetrics: S.optional(__S(3332, __c104, 4)),
+          metrics: S.optional(__S(3332, __c104, 4)),
           kind: S.optional(S.String),
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
+          dimensionFilters: S.optional(__S(3330, __c104, 2)),
         }),
       ).annotate({ identifier: "CrossDimensionReachReportCompatibleFields" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(3298, __c103, 2)),
+          dimensions: S.optional(__S(3330, __c104, 2)),
           kind: S.optional(S.String),
-          dimensionFilters: S.optional(__S(3298, __c103, 2)),
-          metrics: S.optional(__S(3300, __c103, 4)),
+          dimensionFilters: S.optional(__S(3330, __c104, 2)),
+          metrics: S.optional(__S(3332, __c104, 4)),
         }),
       ).annotate({ identifier: "CrossMediaReachReportCompatibleFields" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          pathToConversionReportCompatibleFields: S.optional(__S(3301, __c103, 5)),
-          floodlightReportCompatibleFields: S.optional(__S(3302, __c103, 6)),
-          reachReportCompatibleFields: S.optional(__S(3303, __c103, 7)),
-          reportCompatibleFields: S.optional(__S(3304, __c103, 8)),
-          crossDimensionReachReportCompatibleFields: S.optional(__S(3305, __c103, 9)),
-          crossMediaReachReportCompatibleFields: S.optional(__S(3306, __c103, 10)),
+          pathToConversionReportCompatibleFields: S.optional(__S(3333, __c104, 5)),
+          floodlightReportCompatibleFields: S.optional(__S(3334, __c104, 6)),
+          reachReportCompatibleFields: S.optional(__S(3335, __c104, 7)),
+          reportCompatibleFields: S.optional(__S(3336, __c104, 8)),
+          crossDimensionReachReportCompatibleFields: S.optional(__S(3337, __c104, 9)),
+          crossMediaReachReportCompatibleFields: S.optional(__S(3338, __c104, 10)),
         }),
       ).annotate({ identifier: "CompatibleFields" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          dynamicFeedId: S.String.pipe(T.Label()),
+          dynamicFeedId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15795,15 +15802,15 @@ function __c104(j: number): any {
       ).annotate({ identifier: "RetransformDynamicFeedsRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           synchronous: S.optional(S.Boolean.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          reportId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          reportId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -15814,15 +15821,15 @@ function __c105(j: number): any {
       ).annotate({ identifier: "RunReportsRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4513, __c141, 1),
+          __S(4545, __c142, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15834,15 +15841,15 @@ function __c106(j: number): any {
       ).annotate({ identifier: "UpdateAccountsRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4609, __c144, 1),
+          __S(4641, __c145, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15854,15 +15861,15 @@ function __c107(j: number): any {
       ).annotate({ identifier: "UpdateAccountUserProfilesRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5454, __c170, 14),
+          __S(5486, __c171, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15874,15 +15881,15 @@ function __c108(j: number): any {
       ).annotate({ identifier: "UpdateAdsRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5504, __c172, 0),
+          __S(5536, __c173, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15894,15 +15901,15 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdateAdvertiserGroupsRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5602, __c175, 2),
+          __S(5634, __c176, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15914,15 +15921,15 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdateAdvertiserLandingPagesRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5665, __c177, 1),
+          __S(5697, __c178, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15934,14 +15941,14 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateAdvertisersRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          summaryAccountId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          summaryAccountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15955,22 +15962,22 @@ function __c112(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           activeAdsLimitTier: S.optional(S.String),
-          availableAds: S.optional(S.String),
-          activeAds: S.optional(S.String),
-          accountId: S.optional(S.String),
+          availableAds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          activeAds: S.optional(S.BigInt.pipe(T.BigIntString())),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AccountActiveAdSummary" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5728, __c179, 0),
+          __S(5760, __c180, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15982,15 +15989,15 @@ function __c113(j: number): any {
       ).annotate({ identifier: "UpdateBillingProfilesRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5802, __c181, 10),
+          __S(5834, __c182, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16002,15 +16009,15 @@ function __c114(j: number): any {
       ).annotate({ identifier: "UpdateCampaignsRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5952, __c186, 0),
+          __S(5984, __c187, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16022,15 +16029,15 @@ function __c115(j: number): any {
       ).annotate({ identifier: "UpdateContentCategoriesRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6048, __c189, 0),
+          __S(6080, __c190, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16042,16 +16049,16 @@ function __c116(j: number): any {
       ).annotate({ identifier: "UpdateCreativeFieldsRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6112, __c191, 0),
+          __S(6144, __c192, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            creativeFieldId: S.String.pipe(T.Label()),
-            profileId: S.String.pipe(T.Label()),
+            creativeFieldId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16063,15 +16070,15 @@ function __c117(j: number): any {
       ).annotate({ identifier: "UpdateCreativeFieldValuesRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6176, __c193, 0),
+          __S(6208, __c194, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16083,15 +16090,15 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UpdateCreativeGroupsRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6346, __c198, 10),
+          __S(6378, __c199, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16103,12 +16110,12 @@ function __c119(j: number): any {
       ).annotate({ identifier: "UpdateCreativesRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6476, __c202, 12),
+          __S(6508, __c203, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -16122,12 +16129,12 @@ function __c120(j: number): any {
       ).annotate({ identifier: "UpdateDynamicFeedsRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6545, __c204, 17),
+          __S(6577, __c205, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -16141,15 +16148,15 @@ function __c121(j: number): any {
       ).annotate({ identifier: "UpdateDynamicProfilesRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6592, __c206, 0),
+          __S(6624, __c207, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16161,14 +16168,14 @@ function __c122(j: number): any {
       ).annotate({ identifier: "UpdateEventTagsRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16179,27 +16186,27 @@ function __c123(j: number): any {
       ).annotate({ identifier: "GetAccountPermissionGroupsRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountPermissionGroup" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6756, __c211, 4),
+          __S(6788, __c212, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16211,15 +16218,15 @@ function __c125(j: number): any {
       ).annotate({ identifier: "UpdateFloodlightActivitiesRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6816, __c213, 0),
+          __S(6848, __c214, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16231,15 +16238,15 @@ function __c126(j: number): any {
       ).annotate({ identifier: "UpdateFloodlightActivityGroupsRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6888, __c215, 8),
+          __S(6920, __c216, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16251,15 +16258,15 @@ function __c127(j: number): any {
       ).annotate({ identifier: "UpdateFloodlightConfigurationsRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7200, __c225, 0),
+          __S(7232, __c226, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16271,15 +16278,15 @@ function __c128(j: number): any {
       ).annotate({ identifier: "UpdatePlacementGroupsRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7305, __c228, 9),
+          __S(7337, __c229, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16291,15 +16298,15 @@ function __c129(j: number): any {
       ).annotate({ identifier: "UpdatePlacementsRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7360, __c230, 0),
+          __S(7392, __c231, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16311,15 +16318,15 @@ function __c130(j: number): any {
       ).annotate({ identifier: "UpdatePlacementStrategiesRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7493, __c234, 5),
+          __S(7525, __c235, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16331,15 +16338,15 @@ function __c131(j: number): any {
       ).annotate({ identifier: "UpdateRemarketingListsRequest" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7552, __c236, 0),
+          __S(7584, __c237, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16351,16 +16358,16 @@ function __c132(j: number): any {
       ).annotate({ identifier: "UpdateRemarketingListSharesRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7663, __c239, 15),
+          __S(7695, __c240, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            reportId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            reportId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16372,15 +16379,15 @@ function __c133(j: number): any {
       ).annotate({ identifier: "UpdateReportsRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7783, __c243, 7),
+          __S(7815, __c244, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16392,14 +16399,14 @@ function __c134(j: number): any {
       ).annotate({ identifier: "UpdateSitesRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16410,30 +16417,30 @@ function __c135(j: number): any {
       ).annotate({ identifier: "GetAccountPermissionsRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           level: S.optional(S.String),
           kind: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           accountProfiles: S.optional(__S(3232, __c101, 0)),
           name: S.optional(S.String),
-          permissionGroupId: S.optional(S.String),
+          permissionGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AccountPermission" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7936, __c248, 0),
+          __S(7968, __c249, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16445,15 +16452,15 @@ function __c137(j: number): any {
       ).annotate({ identifier: "UpdateSubaccountsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8064, __c252, 0),
+          __S(8096, __c253, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16465,15 +16472,15 @@ function __c138(j: number): any {
       ).annotate({ identifier: "UpdateTargetingTemplatesRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8448, __c264, 0),
+          __S(8480, __c265, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16485,14 +16492,14 @@ function __c139(j: number): any {
       ).annotate({ identifier: "UpdateUserRolesRequest" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16503,43 +16510,43 @@ function __c140(j: number): any {
       ).annotate({ identifier: "GetAccountsRequest" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reportGenerationTimeZoneId: S.optional(S.String),
+          reportGenerationTimeZoneId: S.optional(S.BigInt.pipe(T.BigIntString())),
           exposureToConversionEnabled: S.optional(S.Boolean),
-          lookbackConfiguration: S.optional(__S(4544, __c142, 0)),
+          lookbackConfiguration: S.optional(__S(4576, __c143, 0)),
         }),
       ).annotate({ identifier: "ReportsConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currencyId: S.optional(S.String),
+          currencyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           locale: S.optional(S.String),
-          maximumImageSize: S.optional(S.String),
+          maximumImageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          availablePermissionIds: S.optional(__S(7072, __c221, 0)),
+          availablePermissionIds: S.optional(__S(3264, __c102, 0)),
           description: S.optional(S.String),
           accountProfile: S.optional(S.String),
           active: S.optional(S.Boolean),
           nielsenOcrEnabled: S.optional(S.Boolean),
           shareReportsWithTwitter: S.optional(S.Boolean),
           activeViewOptOut: S.optional(S.Boolean),
-          reportsConfiguration: S.optional(__S(4512, __c141, 0)),
+          reportsConfiguration: S.optional(__S(4544, __c142, 0)),
           name: S.optional(S.String),
-          countryId: S.optional(S.String),
-          teaserSizeLimit: S.optional(S.String),
-          defaultCreativeSizeId: S.optional(S.String),
+          countryId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          teaserSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          defaultCreativeSizeId: S.optional(S.BigInt.pipe(T.BigIntString())),
           activeAdsLimitTier: S.optional(S.String),
-          id: S.optional(S.String),
-          accountPermissionIds: S.optional(__S(7072, __c221, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          accountPermissionIds: S.optional(__S(3264, __c102, 0)),
         }),
       ).annotate({ identifier: "Account" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16550,14 +16557,14 @@ function __c142(j: number): any {
       ).annotate({ identifier: "LookbackConfiguration" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16568,14 +16575,14 @@ function __c143(j: number): any {
       ).annotate({ identifier: "GetAccountUserProfilesRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
           status: S.optional(S.String),
-          objectIds: S.optional(__S(7072, __c221, 0)),
+          objectIds: S.optional(__S(3264, __c102, 0)),
         }),
       ).annotate({ identifier: "ObjectFilter" });
     case 1:
@@ -16583,32 +16590,32 @@ function __c144(j: number): any {
         S.Struct({
           active: S.optional(S.Boolean),
           name: S.optional(S.String),
-          siteFilter: S.optional(__S(4608, __c144, 0)),
-          userRoleFilter: S.optional(__S(4608, __c144, 0)),
+          siteFilter: S.optional(__S(4640, __c145, 0)),
+          userRoleFilter: S.optional(__S(4640, __c145, 0)),
           locale: S.optional(S.String),
-          accountId: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           comments: S.optional(S.String),
           userAccessType: S.optional(S.String),
-          userRoleId: S.optional(S.String),
-          id: S.optional(S.String),
+          userRoleId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           email: S.optional(S.String),
-          advertiserFilter: S.optional(__S(4608, __c144, 0)),
+          advertiserFilter: S.optional(__S(4640, __c145, 0)),
           kind: S.optional(S.String),
-          campaignFilter: S.optional(__S(4608, __c144, 0)),
-          subaccountId: S.optional(S.String),
+          campaignFilter: S.optional(__S(4640, __c145, 0)),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           traffickerType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountUserProfile" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16619,7 +16626,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "GetAdsRequest" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16634,34 +16641,34 @@ function __c146(j: number): any {
       ).annotate({ identifier: "DimensionValue" });
   }
 }
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          time: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LastModifiedInfo" });
-  }
-}
 function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          defaultClickThroughEventTagId: S.optional(S.String),
+          time: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "LastModifiedInfo" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          defaultClickThroughEventTagId: S.optional(S.BigInt.pipe(T.BigIntString())),
           overrideInheritedEventTag: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DefaultClickThroughEventTagProperties" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EventTagOverride" });
     case 2:
-      return S.Array(__S(4737, __c148, 1));
+      return S.Array(__S(4769, __c149, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -16671,7 +16678,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "ClickThroughUrlSuffixProperties" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16681,43 +16688,29 @@ function __c149(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           tvDataProviders: S.optional(__S(3232, __c101, 0)),
-          dartId: S.optional(S.String),
+          dartId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Country" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           iab: S.optional(S.Boolean),
           height: S.optional(S.Number),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           width: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Size" });
   }
 }
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
 function __c152(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          countryDartId: S.optional(S.String),
-          name: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          id: S.optional(S.String),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MobileCarrier" });
+      return S.Array(S.Number);
   }
 }
 function __c153(j: number): any {
@@ -16725,13 +16718,13 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          desktop: S.optional(S.Boolean),
-          mobile: S.optional(S.Boolean),
+          countryDartId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          dartId: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OperatingSystem" });
+      ).annotate({ identifier: "MobileCarrier" });
   }
 }
 function __c154(j: number): any {
@@ -16739,14 +16732,13 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operatingSystem: S.optional(__S(4896, __c153, 0)),
+          desktop: S.optional(S.Boolean),
+          mobile: S.optional(S.Boolean),
           name: S.optional(S.String),
-          minorVersion: S.optional(S.String),
-          id: S.optional(S.String),
-          majorVersion: S.optional(S.String),
+          dartId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OperatingSystemVersion" });
+      ).annotate({ identifier: "OperatingSystem" });
   }
 }
 function __c155(j: number): any {
@@ -16754,11 +16746,14 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          operatingSystem: S.optional(__S(4928, __c154, 0)),
           name: S.optional(S.String),
+          minorVersion: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          majorVersion: S.optional(S.String),
           kind: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PlatformType" });
+      ).annotate({ identifier: "OperatingSystemVersion" });
   }
 }
 function __c156(j: number): any {
@@ -16766,7 +16761,19 @@ function __c156(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          countryDartId: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          name: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlatformType" });
+  }
+}
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          countryDartId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           countryCode: S.optional(S.String),
           id: S.optional(S.String),
@@ -16775,27 +16782,10 @@ function __c156(j: number): any {
       ).annotate({ identifier: "PostalCode" });
   }
 }
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(3968, __c124, 0));
-  }
-}
 function __c158(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          minorVersion: S.optional(S.String),
-          browserVersionId: S.optional(S.String),
-          kind: S.optional(S.String),
-          dartId: S.optional(S.String),
-          name: S.optional(S.String),
-          majorVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Browser" });
-    case 1:
-      return S.Array(__S(5056, __c158, 0));
+      return S.Array(__S(4000, __c125, 0));
   }
 }
 function __c159(j: number): any {
@@ -16803,17 +16793,14 @@ function __c159(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          countryDartId: S.optional(S.String),
-          metroCode: S.optional(S.String),
+          minorVersion: S.optional(S.String),
+          browserVersionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          metroDmaId: S.optional(S.String),
-          regionDartId: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          dartId: S.optional(S.String),
-          regionCode: S.optional(S.String),
+          dartId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
+          majorVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "City" });
+      ).annotate({ identifier: "Browser" });
     case 1:
       return S.Array(__S(5088, __c159, 0));
   }
@@ -16821,22 +16808,27 @@ function __c159(j: number): any {
 function __c160(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4768, __c149, 0));
+      return S.suspend(() =>
+        S.Struct({
+          countryDartId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          metroCode: S.optional(S.String),
+          kind: S.optional(S.String),
+          metroDmaId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          regionDartId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          countryCode: S.optional(S.String),
+          dartId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          regionCode: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "City" });
+    case 1:
+      return S.Array(__S(5120, __c160, 0));
   }
 }
 function __c161(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          languageCode: S.optional(S.String),
-          name: S.optional(S.String),
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Language" });
-    case 1:
-      return S.Array(__S(5152, __c161, 0));
+      return S.Array(__S(4800, __c150, 0));
   }
 }
 function __c162(j: number): any {
@@ -16844,15 +16836,12 @@ function __c162(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dmaId: S.optional(S.String),
+          languageCode: S.optional(S.String),
           name: S.optional(S.String),
-          metroCode: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          dartId: S.optional(S.String),
           kind: S.optional(S.String),
-          countryDartId: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
-      ).annotate({ identifier: "Metro" });
+      ).annotate({ identifier: "Language" });
     case 1:
       return S.Array(__S(5184, __c162, 0));
   }
@@ -16860,7 +16849,19 @@ function __c162(j: number): any {
 function __c163(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4864, __c152, 0));
+      return S.suspend(() =>
+        S.Struct({
+          dmaId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          name: S.optional(S.String),
+          metroCode: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          dartId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          countryDartId: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "Metro" });
+    case 1:
+      return S.Array(__S(5216, __c163, 0));
   }
 }
 function __c164(j: number): any {
@@ -16890,18 +16891,7 @@ function __c167(j: number): any {
 function __c168(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dartId: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          name: S.optional(S.String),
-          kind: S.optional(S.String),
-          countryCode: S.optional(S.String),
-          countryDartId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Region" });
-    case 1:
-      return S.Array(__S(5376, __c168, 0));
+      return S.Array(__S(5024, __c157, 0));
   }
 }
 function __c169(j: number): any {
@@ -16909,23 +16899,40 @@ function __c169(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          dartId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          regionCode: S.optional(S.String),
+          name: S.optional(S.String),
+          kind: S.optional(S.String),
+          countryCode: S.optional(S.String),
+          countryDartId: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "Region" });
+    case 1:
+      return S.Array(__S(5408, __c169, 0));
+  }
+}
+function __c170(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           excludeCountries: S.optional(S.Boolean),
-          regions: S.optional(__S(5377, __c168, 1)),
-          cities: S.optional(__S(5089, __c159, 1)),
-          postalCodes: S.optional(__S(5344, __c167, 0)),
-          countries: S.optional(__S(5120, __c160, 0)),
-          metros: S.optional(__S(5185, __c162, 1)),
+          regions: S.optional(__S(5409, __c169, 1)),
+          cities: S.optional(__S(5121, __c160, 1)),
+          postalCodes: S.optional(__S(5376, __c168, 0)),
+          countries: S.optional(__S(5152, __c161, 0)),
+          metros: S.optional(__S(5217, __c163, 1)),
         }),
       ).annotate({ identifier: "GeoTargeting" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          browsers: S.optional(__S(5057, __c158, 1)),
-          operatingSystemVersions: S.optional(__S(5280, __c165, 0)),
-          operatingSystems: S.optional(__S(5248, __c164, 0)),
-          connectionTypes: S.optional(__S(5024, __c157, 0)),
-          platformTypes: S.optional(__S(5312, __c166, 0)),
-          mobileCarriers: S.optional(__S(5216, __c163, 0)),
+          browsers: S.optional(__S(5089, __c159, 1)),
+          operatingSystemVersions: S.optional(__S(5312, __c166, 0)),
+          operatingSystems: S.optional(__S(5280, __c165, 0)),
+          connectionTypes: S.optional(__S(5056, __c158, 0)),
+          platformTypes: S.optional(__S(5344, __c167, 0)),
+          mobileCarriers: S.optional(__S(5248, __c164, 0)),
         }),
       ).annotate({ identifier: "TechnologyTargeting" });
     case 2:
@@ -16935,17 +16942,17 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "ContextualKeyword" });
     case 3:
-      return S.Array(__S(5410, __c169, 2));
+      return S.Array(__S(5442, __c170, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          keywords: S.optional(__S(5411, __c169, 3)),
+          keywords: S.optional(__S(5443, __c170, 3)),
         }),
       ).annotate({ identifier: "ContextualKeywordTargeting" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          languages: S.optional(__S(5153, __c161, 1)),
+          languages: S.optional(__S(5185, __c162, 1)),
         }),
       ).annotate({ identifier: "LanguageTargeting" });
     case 6:
@@ -16957,153 +16964,11 @@ function __c169(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          hoursOfDay: S.optional(__S(4832, __c151, 0)),
+          hoursOfDay: S.optional(__S(4864, __c152, 0)),
           daysOfWeek: S.optional(__S(3232, __c101, 0)),
           userLocalTime: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DayPartTargeting" });
-  }
-}
-function __c170(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          placementIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          placementId: S.optional(S.String),
-          sslRequired: S.optional(S.Boolean),
-          active: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PlacementAssignment" });
-    case 1:
-      return S.Array(__S(5440, __c170, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          impressions: S.optional(S.String),
-          duration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FrequencyCap" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          hardCutoff: S.optional(S.Boolean),
-          priority: S.optional(S.String),
-          frequencyCap: S.optional(__S(5442, __c170, 2)),
-          impressionRatio: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeliverySchedule" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          creativeGroupId: S.optional(S.String),
-          creativeGroupNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreativeGroupAssignment" });
-    case 5:
-      return S.Array(__S(5444, __c170, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          computedClickThroughUrl: S.optional(S.String),
-          landingPageId: S.optional(S.String),
-          customClickThroughUrl: S.optional(S.String),
-          defaultLandingPage: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ClickThroughUrl" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          exitId: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          clickThroughUrl: S.optional(__S(5446, __c170, 6)),
-        }),
-      ).annotate({ identifier: "RichMediaExitOverride" });
-    case 8:
-      return S.Array(__S(5447, __c170, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          creativeId: S.optional(S.String),
-          clickThroughUrl: S.optional(__S(5446, __c170, 6)),
-        }),
-      ).annotate({ identifier: "CompanionClickThroughOverride" });
-    case 10:
-      return S.Array(__S(5449, __c170, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          sslCompliant: S.optional(S.Boolean),
-          startTime: S.optional(S.String),
-          active: S.optional(S.Boolean),
-          sequence: S.optional(S.Number),
-          creativeId: S.optional(S.String),
-          creativeGroupAssignments: S.optional(__S(5445, __c170, 5)),
-          endTime: S.optional(S.String),
-          richMediaExitOverrides: S.optional(__S(5448, __c170, 8)),
-          applyEventTags: S.optional(S.Boolean),
-          clickThroughUrl: S.optional(__S(5446, __c170, 6)),
-          weight: S.optional(S.Number),
-          creativeIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          companionCreativeOverrides: S.optional(__S(5450, __c170, 10)),
-        }),
-      ).annotate({ identifier: "CreativeAssignment" });
-    case 12:
-      return S.Array(__S(5451, __c170, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          creativeOptimizationConfigurationId: S.optional(S.String),
-          weightCalculationStrategy: S.optional(S.String),
-          type: S.optional(S.String),
-          creativeAssignments: S.optional(__S(5452, __c170, 12)),
-        }),
-      ).annotate({ identifier: "CreativeRotation" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          placementAssignments: S.optional(__S(5441, __c170, 1)),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          subaccountId: S.optional(S.String),
-          geoTargeting: S.optional(__S(5408, __c169, 0)),
-          deliverySchedule: S.optional(__S(5443, __c170, 3)),
-          active: S.optional(S.Boolean),
-          archived: S.optional(S.Boolean),
-          createInfo: S.optional(__S(4704, __c147, 0)),
-          technologyTargeting: S.optional(__S(5409, __c169, 1)),
-          creativeGroupAssignments: S.optional(__S(5445, __c170, 5)),
-          audienceSegmentId: S.optional(S.String),
-          defaultClickThroughEventTagProperties: S.optional(__S(4736, __c148, 0)),
-          clickThroughUrl: S.optional(__S(5446, __c170, 6)),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          eventTagOverrides: S.optional(__S(4738, __c148, 2)),
-          dynamicClickTracker: S.optional(S.Boolean),
-          compatibility: S.optional(S.String),
-          contextualKeywordTargeting: S.optional(__S(5412, __c169, 4)),
-          id: S.optional(S.String),
-          endTime: S.optional(S.String),
-          languageTargeting: S.optional(__S(5413, __c169, 5)),
-          sslCompliant: S.optional(S.Boolean),
-          clickThroughUrlSuffixProperties: S.optional(__S(4739, __c148, 3)),
-          type: S.optional(S.String),
-          accountId: S.optional(S.String),
-          kind: S.optional(S.String),
-          startTime: S.optional(S.String),
-          size: S.optional(__S(4800, __c150, 0)),
-          keyValueTargetingExpression: S.optional(__S(5414, __c169, 6)),
-          comments: S.optional(S.String),
-          creativeRotation: S.optional(__S(5453, __c170, 13)),
-          name: S.optional(S.String),
-          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          remarketingListExpression: S.optional(__S(5414, __c169, 6)),
-          targetingTemplateId: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          campaignId: S.optional(S.String),
-          dayPartTargeting: S.optional(__S(5415, __c169, 7)),
-          sslRequired: S.optional(S.Boolean),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-        }),
-      ).annotate({ identifier: "Ad" });
   }
 }
 function __c171(j: number): any {
@@ -17111,9 +16976,151 @@ function __c171(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          placementIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          placementId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sslRequired: S.optional(S.Boolean),
+          active: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PlacementAssignment" });
+    case 1:
+      return S.Array(__S(5472, __c171, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          impressions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          duration: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "FrequencyCap" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          hardCutoff: S.optional(S.Boolean),
+          priority: S.optional(S.String),
+          frequencyCap: S.optional(__S(5474, __c171, 2)),
+          impressionRatio: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "DeliverySchedule" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          creativeGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          creativeGroupNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreativeGroupAssignment" });
+    case 5:
+      return S.Array(__S(5476, __c171, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          computedClickThroughUrl: S.optional(S.String),
+          landingPageId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          customClickThroughUrl: S.optional(S.String),
+          defaultLandingPage: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClickThroughUrl" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          exitId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          enabled: S.optional(S.Boolean),
+          clickThroughUrl: S.optional(__S(5478, __c171, 6)),
+        }),
+      ).annotate({ identifier: "RichMediaExitOverride" });
+    case 8:
+      return S.Array(__S(5479, __c171, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          creativeId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clickThroughUrl: S.optional(__S(5478, __c171, 6)),
+        }),
+      ).annotate({ identifier: "CompanionClickThroughOverride" });
+    case 10:
+      return S.Array(__S(5481, __c171, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          sslCompliant: S.optional(S.Boolean),
+          startTime: S.optional(S.String),
+          active: S.optional(S.Boolean),
+          sequence: S.optional(S.Number),
+          creativeId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          creativeGroupAssignments: S.optional(__S(5477, __c171, 5)),
+          endTime: S.optional(S.String),
+          richMediaExitOverrides: S.optional(__S(5480, __c171, 8)),
+          applyEventTags: S.optional(S.Boolean),
+          clickThroughUrl: S.optional(__S(5478, __c171, 6)),
+          weight: S.optional(S.Number),
+          creativeIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          companionCreativeOverrides: S.optional(__S(5482, __c171, 10)),
+        }),
+      ).annotate({ identifier: "CreativeAssignment" });
+    case 12:
+      return S.Array(__S(5483, __c171, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          creativeOptimizationConfigurationId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          weightCalculationStrategy: S.optional(S.String),
+          type: S.optional(S.String),
+          creativeAssignments: S.optional(__S(5484, __c171, 12)),
+        }),
+      ).annotate({ identifier: "CreativeRotation" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          placementAssignments: S.optional(__S(5473, __c171, 1)),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          geoTargeting: S.optional(__S(5440, __c170, 0)),
+          deliverySchedule: S.optional(__S(5475, __c171, 3)),
+          active: S.optional(S.Boolean),
+          archived: S.optional(S.Boolean),
+          createInfo: S.optional(__S(4736, __c148, 0)),
+          technologyTargeting: S.optional(__S(5441, __c170, 1)),
+          creativeGroupAssignments: S.optional(__S(5477, __c171, 5)),
+          audienceSegmentId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          defaultClickThroughEventTagProperties: S.optional(__S(4768, __c149, 0)),
+          clickThroughUrl: S.optional(__S(5478, __c171, 6)),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          eventTagOverrides: S.optional(__S(4770, __c149, 2)),
+          dynamicClickTracker: S.optional(S.Boolean),
+          compatibility: S.optional(S.String),
+          contextualKeywordTargeting: S.optional(__S(5444, __c170, 4)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          endTime: S.optional(S.String),
+          languageTargeting: S.optional(__S(5445, __c170, 5)),
+          sslCompliant: S.optional(S.Boolean),
+          clickThroughUrlSuffixProperties: S.optional(__S(4771, __c149, 3)),
+          type: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          startTime: S.optional(S.String),
+          size: S.optional(__S(4832, __c151, 0)),
+          keyValueTargetingExpression: S.optional(__S(5446, __c170, 6)),
+          comments: S.optional(S.String),
+          creativeRotation: S.optional(__S(5485, __c171, 13)),
+          name: S.optional(S.String),
+          campaignIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          remarketingListExpression: S.optional(__S(5446, __c170, 6)),
+          targetingTemplateId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dayPartTargeting: S.optional(__S(5447, __c170, 7)),
+          sslRequired: S.optional(S.Boolean),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+        }),
+      ).annotate({ identifier: "Ad" });
+  }
+}
+function __c172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17124,27 +17131,27 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GetAdvertiserGroupsRequest" });
   }
 }
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String),
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AdvertiserGroup" });
-  }
-}
 function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          name: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "AdvertiserGroup" });
+  }
+}
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17155,7 +17162,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "GetAdvertiserLandingPagesRequest" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17169,7 +17176,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "MobileApp" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17177,34 +17184,34 @@ function __c175(j: number): any {
           kind: S.optional(S.String),
           fallbackUrl: S.optional(S.String),
           appUrl: S.optional(S.String),
-          remarketingListIds: S.optional(__S(7072, __c221, 0)),
-          mobileApp: S.optional(__S(5568, __c174, 0)),
+          remarketingListIds: S.optional(__S(3264, __c102, 0)),
+          mobileApp: S.optional(__S(5600, __c175, 0)),
         }),
       ).annotate({ identifier: "DeepLink" });
     case 1:
-      return S.Array(__S(5600, __c175, 0));
+      return S.Array(__S(5632, __c176, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          deepLinks: S.optional(__S(5601, __c175, 1)),
+          deepLinks: S.optional(__S(5633, __c176, 1)),
           url: S.optional(S.String),
-          advertiserId: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           archived: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LandingPage" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17215,7 +17222,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "GetAdvertisersRequest" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17229,34 +17236,34 @@ function __c177(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          originalFloodlightConfigurationId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          defaultClickThroughEventTagId: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          id: S.optional(S.String),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          originalFloodlightConfigurationId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          defaultClickThroughEventTagId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           euPoliticalAdsDeclaration: S.optional(S.String),
-          floodlightConfigurationIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          floodlightConfigurationIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           clickThroughUrlSuffix: S.optional(S.String),
           defaultEmail: S.optional(S.String),
-          measurementPartnerLink: S.optional(__S(5664, __c177, 0)),
-          floodlightConfigurationId: S.optional(S.String),
+          measurementPartnerLink: S.optional(__S(5696, __c178, 0)),
+          floodlightConfigurationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          advertiserGroupId: S.optional(S.String),
+          advertiserGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           suspended: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Advertiser" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17267,7 +17274,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GetBillingProfilesRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17282,21 +17289,21 @@ function __c179(j: number): any {
           secondaryPaymentsCustomerId: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
           currencyCode: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           purchaseOrder: S.optional(S.String),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "BillingProfile" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17307,7 +17314,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "GetCampaignsRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17327,86 +17334,86 @@ function __c181(j: number): any {
       return S.suspend(() =>
         S.Struct({
           weight: S.optional(S.Number),
-          floodlightActivityId: S.optional(S.String),
-          floodlightActivityIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          floodlightActivityId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          floodlightActivityIdDimensionValue: S.optional(__S(4704, __c147, 0)),
         }),
       ).annotate({ identifier: "OptimizationActivity" });
     case 3:
-      return S.Array(__S(5794, __c181, 2));
+      return S.Array(__S(5826, __c182, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          optimizationActivitys: S.optional(__S(5795, __c181, 3)),
+          optimizationActivitys: S.optional(__S(5827, __c182, 3)),
           optimizationModel: S.optional(S.String),
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CreativeOptimizationConfiguration" });
     case 5:
-      return S.Array(__S(5796, __c181, 4));
+      return S.Array(__S(5828, __c182, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           allocation: S.optional(S.Number),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AudienceSegment" });
     case 7:
-      return S.Array(__S(5798, __c181, 6));
+      return S.Array(__S(5830, __c182, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          audienceSegments: S.optional(__S(5799, __c181, 7)),
-          id: S.optional(S.String),
+          audienceSegments: S.optional(__S(5831, __c182, 7)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AudienceSegmentGroup" });
     case 9:
-      return S.Array(__S(5800, __c181, 8));
+      return S.Array(__S(5832, __c182, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           billingInvoiceCode: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          id: S.optional(S.String),
-          advertiserId: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
           endDate: S.optional(S.String),
-          measurementPartnerLink: S.optional(__S(5792, __c181, 0)),
+          measurementPartnerLink: S.optional(__S(5824, __c182, 0)),
           name: S.optional(S.String),
-          advertiserGroupId: S.optional(S.String),
+          advertiserGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          adBlockingConfiguration: S.optional(__S(5793, __c181, 1)),
+          adBlockingConfiguration: S.optional(__S(5825, __c182, 1)),
           comment: S.optional(S.String),
-          defaultLandingPageId: S.optional(S.String),
-          additionalCreativeOptimizationConfigurations: S.optional(__S(5797, __c181, 5)),
+          defaultLandingPageId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          additionalCreativeOptimizationConfigurations: S.optional(__S(5829, __c182, 5)),
           euPoliticalAdsDeclaration: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
           externalId: S.optional(S.String),
-          createInfo: S.optional(__S(4704, __c147, 0)),
-          accountId: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          clickThroughUrlSuffixProperties: S.optional(__S(4739, __c148, 3)),
-          creativeOptimizationConfiguration: S.optional(__S(5796, __c181, 4)),
-          defaultClickThroughEventTagProperties: S.optional(__S(4736, __c148, 0)),
+          createInfo: S.optional(__S(4736, __c148, 0)),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
+          clickThroughUrlSuffixProperties: S.optional(__S(4771, __c149, 3)),
+          creativeOptimizationConfiguration: S.optional(__S(5828, __c182, 4)),
+          defaultClickThroughEventTagProperties: S.optional(__S(4768, __c149, 0)),
           archived: S.optional(S.Boolean),
-          audienceSegmentGroups: S.optional(__S(5801, __c181, 9)),
-          creativeGroupIds: S.optional(__S(7072, __c221, 0)),
-          subaccountId: S.optional(S.String),
+          audienceSegmentGroups: S.optional(__S(5833, __c182, 9)),
+          creativeGroupIds: S.optional(__S(3264, __c102, 0)),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           startDate: S.optional(S.String),
-          eventTagOverrides: S.optional(__S(4738, __c148, 2)),
+          eventTagOverrides: S.optional(__S(4770, __c149, 2)),
         }),
       ).annotate({ identifier: "Campaign" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17417,37 +17424,37 @@ function __c182(j: number): any {
       ).annotate({ identifier: "GetChangeLogsRequest" });
   }
 }
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subaccountId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          objectType: S.optional(S.String),
-          changeTime: S.optional(S.String),
-          transactionId: S.optional(S.String),
-          newValue: S.optional(S.String),
-          oldValue: S.optional(S.String),
-          userProfileId: S.optional(S.String),
-          action: S.optional(S.String),
-          objectId: S.optional(S.String),
-          fieldName: S.optional(S.String),
-          userProfileName: S.optional(S.String),
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChangeLog" });
-  }
-}
 function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectType: S.optional(S.String),
+          changeTime: S.optional(S.String),
+          transactionId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          newValue: S.optional(S.String),
+          oldValue: S.optional(S.String),
+          userProfileId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          action: S.optional(S.String),
+          objectId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fieldName: S.optional(S.String),
+          userProfileName: S.optional(S.String),
+          kind: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "ChangeLog" });
+  }
+}
+function __c185(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17458,14 +17465,14 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GetConnectionTypesRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17476,27 +17483,27 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetContentCategoriesRequest" });
   }
 }
-function __c186(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          accountId: S.optional(S.String),
-          id: S.optional(S.String),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ContentCategory" });
-  }
-}
 function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContentCategory" });
+  }
+}
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          dartId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          dartId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17507,14 +17514,14 @@ function __c187(j: number): any {
       ).annotate({ identifier: "GetCountriesRequest" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17525,31 +17532,31 @@ function __c188(j: number): any {
       ).annotate({ identifier: "GetCreativeFieldsRequest" });
   }
 }
-function __c189(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String),
-          kind: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          name: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreativeField" });
-  }
-}
 function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          name: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "CreativeField" });
+  }
+}
+function __c191(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
-          creativeFieldId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          creativeFieldId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17560,26 +17567,26 @@ function __c190(j: number): any {
       ).annotate({ identifier: "GetCreativeFieldValuesRequest" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
           value: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CreativeFieldValue" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17590,31 +17597,31 @@ function __c192(j: number): any {
       ).annotate({ identifier: "GetCreativeGroupsRequest" });
   }
 }
-function __c193(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          groupNumber: S.optional(S.Number),
-          advertiserId: S.optional(S.String),
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          accountId: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-        }),
-      ).annotate({ identifier: "CreativeGroup" });
-  }
-}
 function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          groupNumber: S.optional(S.Number),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          name: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+        }),
+      ).annotate({ identifier: "CreativeGroup" });
+  }
+}
+function __c195(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17625,13 +17632,13 @@ function __c194(j: number): any {
       ).annotate({ identifier: "GetCreativesRequest" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4800, __c150, 0));
+      return S.Array(__S(4832, __c151, 0));
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17642,7 +17649,7 @@ function __c196(j: number): any {
           iconClickTrackingUrl: S.optional(S.String),
           iconViewTrackingUrl: S.optional(S.String),
           program: S.optional(S.String),
-          size: S.optional(__S(4800, __c150, 0)),
+          size: S.optional(__S(4832, __c151, 0)),
           iconClickThroughUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObaIcon" });
@@ -17655,14 +17662,14 @@ function __c196(j: number): any {
       ).annotate({ identifier: "VideoOffset" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           computedClickThroughUrl: S.optional(S.String),
           customClickThroughUrl: S.optional(S.String),
-          landingPageId: S.optional(S.String),
+          landingPageId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CreativeClickThroughUrl" });
     case 1:
@@ -17675,13 +17682,13 @@ function __c197(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dimension: S.optional(__S(4800, __c150, 0)),
+          dimension: S.optional(__S(4832, __c151, 0)),
           positionType: S.optional(S.String),
           showScrollBar: S.optional(S.Boolean),
           showToolBar: S.optional(S.Boolean),
           title: S.optional(S.String),
           showStatusBar: S.optional(S.Boolean),
-          offset: S.optional(__S(6305, __c197, 1)),
+          offset: S.optional(__S(6337, __c198, 1)),
           showMenuBar: S.optional(S.Boolean),
           showAddressBar: S.optional(S.Boolean),
         }),
@@ -17690,29 +17697,29 @@ function __c197(j: number): any {
       return S.suspend(() =>
         S.Struct({
           advertiserCustomEventName: S.optional(S.String),
-          exitClickThroughUrl: S.optional(__S(6304, __c197, 0)),
-          popupWindowProperties: S.optional(__S(6306, __c197, 2)),
-          advertiserCustomEventId: S.optional(S.String),
+          exitClickThroughUrl: S.optional(__S(6336, __c198, 0)),
+          popupWindowProperties: S.optional(__S(6338, __c198, 2)),
+          advertiserCustomEventId: S.optional(S.BigInt.pipe(T.BigIntString())),
           artworkLabel: S.optional(S.String),
           videoReportingId: S.optional(S.String),
           targetType: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           advertiserCustomEventType: S.optional(S.String),
           artworkType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreativeCustomEvent" });
     case 4:
-      return S.Array(__S(6307, __c197, 3));
+      return S.Array(__S(6339, __c198, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           eventName: S.optional(S.String),
-          clickThroughUrl: S.optional(__S(6304, __c197, 0)),
+          clickThroughUrl: S.optional(__S(6336, __c198, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickTag" });
     case 6:
-      return S.Array(__S(6309, __c197, 5));
+      return S.Array(__S(6341, __c198, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -17722,7 +17729,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "CreativeAssetId" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17732,7 +17739,7 @@ function __c198(j: number): any {
         }),
       ).annotate({ identifier: "ThirdPartyTrackingUrl" });
     case 1:
-      return S.Array(__S(6336, __c198, 0));
+      return S.Array(__S(6368, __c199, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17745,11 +17752,11 @@ function __c198(j: number): any {
         S.Struct({
           actionScript3: S.optional(S.Boolean),
           displayType: S.optional(S.String),
-          size: S.optional(__S(4800, __c150, 0)),
+          size: S.optional(__S(4832, __c151, 0)),
           role: S.optional(S.String),
           pushdownDuration: S.optional(S.Number),
           zIndex: S.optional(S.Number),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           originalBackup: S.optional(S.Boolean),
           verticallyLocked: S.optional(S.Boolean),
           audioSampleRate: S.optional(S.Number),
@@ -17758,66 +17765,66 @@ function __c198(j: number): any {
           bitRate: S.optional(S.Number),
           mimeType: S.optional(S.String),
           streamingServingUrl: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          offset: S.optional(__S(6305, __c197, 1)),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          offset: S.optional(__S(6337, __c198, 1)),
           flashVersion: S.optional(S.Number),
           politeLoad: S.optional(S.Boolean),
-          position: S.optional(__S(6305, __c197, 1)),
-          additionalSizes: S.optional(__S(6240, __c195, 0)),
+          position: S.optional(__S(6337, __c198, 1)),
+          additionalSizes: S.optional(__S(6272, __c196, 0)),
           zipFilesize: S.optional(S.String),
           hideSelectionBoxes: S.optional(S.Boolean),
           zipFilename: S.optional(S.String),
-          fileSize: S.optional(S.String),
+          fileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           artworkType: S.optional(S.String),
-          backupImageExit: S.optional(__S(6307, __c197, 3)),
+          backupImageExit: S.optional(__S(6339, __c198, 3)),
           detectedFeatures: S.optional(__S(3232, __c101, 0)),
-          companionCreativeIds: S.optional(__S(7072, __c221, 0)),
+          companionCreativeIds: S.optional(__S(3264, __c102, 0)),
           startTimeType: S.optional(S.String),
           mediaDuration: S.optional(S.Number),
           pushdown: S.optional(S.Boolean),
           orientation: S.optional(S.String),
           windowMode: S.optional(S.String),
           active: S.optional(S.Boolean),
-          assetIdentifier: S.optional(__S(6311, __c197, 7)),
+          assetIdentifier: S.optional(__S(6343, __c198, 7)),
           durationType: S.optional(S.String),
           duration: S.optional(S.Number),
           alignment: S.optional(S.String),
           customStartTimeValue: S.optional(S.Number),
-          collapsedSize: S.optional(__S(4800, __c150, 0)),
+          collapsedSize: S.optional(__S(4832, __c151, 0)),
           childAssetType: S.optional(S.String),
           sslCompliant: S.optional(S.Boolean),
           horizontallyLocked: S.optional(S.Boolean),
           positionTopUnit: S.optional(S.String),
           positionLeftUnit: S.optional(S.String),
-          expandedDimension: S.optional(__S(4800, __c150, 0)),
+          expandedDimension: S.optional(__S(4832, __c151, 0)),
           audioBitRate: S.optional(S.Number),
           frameRate: S.optional(S.Number),
           progressiveServingUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreativeAsset" });
     case 4:
-      return S.Array(__S(6339, __c198, 3));
+      return S.Array(__S(6371, __c199, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          callToActions: S.optional(__S(7072, __c221, 0)),
-          headlines: S.optional(__S(7072, __c221, 0)),
+          callToActions: S.optional(__S(7104, __c222, 0)),
+          headlines: S.optional(__S(7104, __c222, 0)),
           displayUrl: S.optional(S.String),
-          longHeadlines: S.optional(__S(7072, __c221, 0)),
-          longDescriptions: S.optional(__S(7072, __c221, 0)),
-          coverImages: S.optional(__S(6340, __c198, 4)),
-          descriptions: S.optional(__S(7072, __c221, 0)),
+          longHeadlines: S.optional(__S(7104, __c222, 0)),
+          longDescriptions: S.optional(__S(7104, __c222, 0)),
+          coverImages: S.optional(__S(6372, __c199, 4)),
+          descriptions: S.optional(__S(7104, __c222, 0)),
         }),
       ).annotate({ identifier: "AdditionalAsset" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          creativeFieldId: S.optional(S.String),
-          creativeFieldValueId: S.optional(S.String),
+          creativeFieldId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          creativeFieldValueId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CreativeFieldAssignment" });
     case 7:
-      return S.Array(__S(6342, __c198, 6));
+      return S.Array(__S(6374, __c199, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -17842,40 +17849,40 @@ function __c198(j: number): any {
           thirdPartyBackupImageImpressionsUrl: S.optional(S.String),
           thirdPartyRichMediaImpressionsUrl: S.optional(S.String),
           requiredFlashVersion: S.optional(S.Number),
-          studioAdvertiserId: S.optional(S.String),
+          studioAdvertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
           overrideCss: S.optional(S.String),
-          timerCustomEvents: S.optional(__S(6308, __c197, 4)),
+          timerCustomEvents: S.optional(__S(6340, __c198, 4)),
           mediaDuration: S.optional(S.Number),
-          renderingId: S.optional(S.String),
-          id: S.optional(S.String),
-          customKeyValues: S.optional(__S(7072, __c221, 0)),
+          renderingId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          customKeyValues: S.optional(__S(7104, __c222, 0)),
           adParameters: S.optional(S.String),
           authoringTool: S.optional(S.String),
-          counterCustomEvents: S.optional(__S(6308, __c197, 4)),
+          counterCustomEvents: S.optional(__S(6340, __c198, 4)),
           syntheticContentAttestationStatus: S.optional(S.String),
-          thirdPartyUrls: S.optional(__S(6337, __c198, 1)),
-          adTagKeys: S.optional(__S(7072, __c221, 0)),
+          thirdPartyUrls: S.optional(__S(6369, __c199, 1)),
+          adTagKeys: S.optional(__S(7104, __c222, 0)),
           autoAdvanceImages: S.optional(S.Boolean),
-          exitCustomEvents: S.optional(__S(6308, __c197, 4)),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          clickTags: S.optional(__S(6310, __c197, 6)),
-          universalAdId: S.optional(__S(6338, __c198, 2)),
+          exitCustomEvents: S.optional(__S(6340, __c198, 4)),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          clickTags: S.optional(__S(6342, __c198, 6)),
+          universalAdId: S.optional(__S(6370, __c199, 2)),
           kind: S.optional(S.String),
           commercialId: S.optional(S.String),
           htmlCodeLocked: S.optional(S.Boolean),
-          size: S.optional(__S(4800, __c150, 0)),
+          size: S.optional(__S(4832, __c151, 0)),
           redirectUrl: S.optional(S.String),
-          totalFileSize: S.optional(S.String),
-          obaIcon: S.optional(__S(6272, __c196, 0)),
-          advertiserId: S.optional(S.String),
-          creativeAssets: S.optional(__S(6340, __c198, 4)),
+          totalFileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          obaIcon: S.optional(__S(6304, __c197, 0)),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          creativeAssets: S.optional(__S(6372, __c199, 4)),
           version: S.optional(S.Number),
-          backupImageClickThroughUrl: S.optional(__S(6304, __c197, 0)),
+          backupImageClickThroughUrl: S.optional(__S(6336, __c198, 0)),
           backupImageReportingLabel: S.optional(S.String),
           artworkType: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          studioCreativeId: S.optional(S.String),
-          renderingIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          studioCreativeId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          renderingIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           htmlCode: S.optional(S.String),
           requiredFlashPluginVersion: S.optional(S.String),
           mediaDescription: S.optional(S.String),
@@ -17883,38 +17890,38 @@ function __c198(j: number): any {
           convertFlashToHtml5: S.optional(S.Boolean),
           active: S.optional(S.Boolean),
           backgroundColor: S.optional(S.String),
-          additionalAsset: S.optional(__S(6341, __c198, 5)),
+          additionalAsset: S.optional(__S(6373, __c199, 5)),
           allowScriptAccess: S.optional(S.Boolean),
-          companionCreatives: S.optional(__S(7072, __c221, 0)),
-          latestTraffickedCreativeId: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          creativeFieldAssignments: S.optional(__S(6343, __c198, 7)),
-          fsCommand: S.optional(__S(6344, __c198, 8)),
+          companionCreatives: S.optional(__S(3264, __c102, 0)),
+          latestTraffickedCreativeId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
+          creativeFieldAssignments: S.optional(__S(6375, __c199, 7)),
+          fsCommand: S.optional(__S(6376, __c199, 8)),
           type: S.optional(S.String),
           sslCompliant: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
-          backupImageTargetWindow: S.optional(__S(6345, __c198, 9)),
+          backupImageTargetWindow: S.optional(__S(6377, __c199, 9)),
           skippable: S.optional(S.Boolean),
           authoringSource: S.optional(S.String),
-          progressOffset: S.optional(__S(6273, __c196, 1)),
-          skipOffset: S.optional(__S(6273, __c196, 1)),
-          studioTraffickedCreativeId: S.optional(S.String),
+          progressOffset: S.optional(__S(6305, __c197, 1)),
+          skipOffset: S.optional(__S(6305, __c197, 1)),
+          studioTraffickedCreativeId: S.optional(S.BigInt.pipe(T.BigIntString())),
           backupImageFeatures: S.optional(__S(3232, __c101, 0)),
-          accountId: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          additionalSizes: S.optional(__S(6240, __c195, 0)),
+          additionalSizes: S.optional(__S(6272, __c196, 0)),
         }),
       ).annotate({ identifier: "Creative" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17925,7 +17932,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetDirectorySitesRequest" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17943,32 +17950,32 @@ function __c200(j: number): any {
           instreamVideoPlacementAccepted: S.optional(S.Boolean),
           activeViewOptOut: S.optional(S.Boolean),
           interstitialPlacementAccepted: S.optional(S.Boolean),
-          dfpSettings: S.optional(__S(6400, __c200, 0)),
+          dfpSettings: S.optional(__S(6432, __c201, 0)),
         }),
       ).annotate({ identifier: "DirectorySiteSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          id: S.optional(S.String),
-          publisherSpecificationId: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          publisherSpecificationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           inpageTagFormats: S.optional(__S(3232, __c101, 0)),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          settings: S.optional(__S(6401, __c200, 1)),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          settings: S.optional(__S(6433, __c201, 1)),
           interstitialTagFormats: S.optional(__S(3232, __c101, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DirectorySite" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          dynamicFeedId: S.String.pipe(T.Label()),
+          dynamicFeedId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -17979,16 +17986,16 @@ function __c201(j: number): any {
       ).annotate({ identifier: "GetDynamicFeedsRequest" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          numRowsProcessed: S.optional(S.String),
-          numWarningsTotal: S.optional(S.String),
-          numActiveRows: S.optional(S.String),
-          numRowsWithErrors: S.optional(S.String),
-          numRowsTotal: S.optional(S.String),
+          numRowsProcessed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numWarningsTotal: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numActiveRows: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numRowsWithErrors: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numRowsTotal: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IngestionStatus" });
     case 1:
@@ -17997,27 +18004,27 @@ function __c202(j: number): any {
           fieldName: S.optional(S.String),
           ingestionError: S.optional(S.String),
           fieldId: S.optional(S.Number),
-          fieldValues: S.optional(__S(7072, __c221, 0)),
+          fieldValues: S.optional(__S(7104, __c222, 0)),
           isError: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FieldError" });
     case 2:
-      return S.Array(__S(6465, __c202, 1));
+      return S.Array(__S(6497, __c203, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(6466, __c202, 2)),
+          errors: S.optional(__S(6498, __c203, 2)),
           recordId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngestionErrorRecord" });
     case 4:
-      return S.Array(__S(6467, __c202, 3));
+      return S.Array(__S(6499, __c203, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ingestionStatus: S.optional(__S(6464, __c202, 0)),
+          ingestionStatus: S.optional(__S(6496, __c203, 0)),
           state: S.optional(S.String),
-          ingestionErrorRecords: S.optional(__S(6468, __c202, 4)),
+          ingestionErrorRecords: S.optional(__S(6500, __c203, 4)),
         }),
       ).annotate({ identifier: "FeedIngestionStatus" });
     case 6:
@@ -18026,7 +18033,7 @@ function __c202(j: number): any {
           startHour: S.optional(S.String),
           startMinute: S.optional(S.String),
           timeZone: S.optional(S.String),
-          repeatValue: S.optional(S.String),
+          repeatValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           scheduleEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FeedSchedule" });
@@ -18035,7 +18042,7 @@ function __c202(j: number): any {
         S.Struct({
           charset: S.optional(S.String),
           rowNumber: S.optional(S.Number),
-          fieldNames: S.optional(__S(7072, __c221, 0)),
+          fieldNames: S.optional(__S(7104, __c222, 0)),
           separator: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContentSourceMetaData" });
@@ -18043,10 +18050,10 @@ function __c202(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceLink: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          createInfo: S.optional(__S(4704, __c147, 0)),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
+          createInfo: S.optional(__S(4736, __c148, 0)),
           contentSourceName: S.optional(S.String),
-          metaData: S.optional(__S(6471, __c202, 7)),
+          metaData: S.optional(__S(6503, __c203, 7)),
           resourceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContentSource" });
@@ -18063,17 +18070,17 @@ function __c202(j: number): any {
         }),
       ).annotate({ identifier: "FeedField" });
     case 10:
-      return S.Array(__S(6473, __c202, 9));
+      return S.Array(__S(6505, __c203, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           elementName: S.optional(S.String),
           reportingLabelFieldId: S.optional(S.Number),
           isLocalTimestamp: S.optional(S.Boolean),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          feedFields: S.optional(__S(6474, __c202, 10)),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
+          feedFields: S.optional(__S(6506, __c203, 10)),
           proximityTargetingFieldId: S.optional(S.Number),
-          createInfo: S.optional(__S(4704, __c147, 0)),
+          createInfo: S.optional(__S(4736, __c148, 0)),
           activeFieldId: S.optional(S.Number),
           defaultFieldId: S.optional(S.Number),
           startTimestampFieldId: S.optional(S.Number),
@@ -18084,28 +18091,28 @@ function __c202(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          feedIngestionStatus: S.optional(__S(6469, __c202, 5)),
-          feedSchedule: S.optional(__S(6470, __c202, 6)),
+          feedIngestionStatus: S.optional(__S(6501, __c203, 5)),
+          feedSchedule: S.optional(__S(6502, __c203, 6)),
           status: S.optional(S.String),
           hasPublished: S.optional(S.Boolean),
-          contentSource: S.optional(__S(6472, __c202, 8)),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          contentSource: S.optional(__S(6504, __c203, 8)),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
           dynamicFeedName: S.optional(S.String),
-          element: S.optional(__S(6475, __c202, 11)),
-          dynamicFeedId: S.optional(S.String),
-          studioAdvertiserId: S.optional(S.String),
-          createInfo: S.optional(__S(4704, __c147, 0)),
+          element: S.optional(__S(6507, __c203, 11)),
+          dynamicFeedId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          studioAdvertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          createInfo: S.optional(__S(4736, __c148, 0)),
         }),
       ).annotate({ identifier: "DynamicFeed" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          dynamicProfileId: S.String.pipe(T.Label()),
+          dynamicProfileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18116,56 +18123,56 @@ function __c203(j: number): any {
       ).annotate({ identifier: "GetDynamicProfilesRequest" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.optional(S.Number),
-          dynamicFeedId: S.optional(S.String),
-          elementId: S.optional(S.String),
+          dynamicFeedId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          elementId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DependentFieldValue" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
-          excludeFromUserAttributeIds: S.optional(__S(7072, __c221, 0)),
-          userAttributeIds: S.optional(__S(7072, __c221, 0)),
+          excludeFromUserAttributeIds: S.optional(__S(3264, __c102, 0)),
+          userAttributeIds: S.optional(__S(3264, __c102, 0)),
         }),
       ).annotate({ identifier: "RequestValue" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.optional(S.Number),
-          dependentFieldValue: S.optional(__S(6528, __c204, 0)),
+          dependentFieldValue: S.optional(__S(6560, __c205, 0)),
           boolValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),
           valueType: S.optional(S.String),
-          requestValue: S.optional(__S(6529, __c204, 1)),
+          requestValue: S.optional(__S(6561, __c205, 1)),
           matchType: S.optional(S.String),
         }),
       ).annotate({ identifier: "FieldFilter" });
     case 3:
-      return S.Array(__S(6530, __c204, 2));
+      return S.Array(__S(6562, __c205, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          fieldFilter: S.optional(__S(6531, __c204, 3)),
+          fieldFilter: S.optional(__S(6563, __c205, 3)),
         }),
       ).annotate({ identifier: "RuleBlock" });
     case 5:
-      return S.Array(__S(6532, __c204, 4));
+      return S.Array(__S(6564, __c205, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          ruleBlocks: S.optional(__S(6533, __c204, 5)),
+          ruleBlocks: S.optional(__S(6565, __c205, 5)),
           name: S.optional(S.String),
           priority: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CustomRule" });
     case 7:
-      return S.Array(__S(6534, __c204, 6));
+      return S.Array(__S(6566, __c205, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -18174,7 +18181,7 @@ function __c204(j: number): any {
         }),
       ).annotate({ identifier: "CustomValueField" });
     case 9:
-      return S.Array(__S(6536, __c204, 8));
+      return S.Array(__S(6568, __c205, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -18188,20 +18195,20 @@ function __c204(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fieldId: S.optional(S.Number),
-          userAttributeIds: S.optional(__S(7072, __c221, 0)),
+          userAttributeIds: S.optional(__S(3264, __c102, 0)),
         }),
       ).annotate({ identifier: "RemarketingValueAttribute" });
     case 12:
-      return S.Array(__S(6539, __c204, 11));
+      return S.Array(__S(6571, __c205, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           rotationType: S.optional(S.String),
-          autoTargetedFieldIds: S.optional(__S(4832, __c151, 0)),
-          customRules: S.optional(__S(6535, __c204, 7)),
-          customValueFields: S.optional(__S(6537, __c204, 9)),
-          proximityFilter: S.optional(__S(6538, __c204, 10)),
-          remarketingValueAttributes: S.optional(__S(6540, __c204, 12)),
+          autoTargetedFieldIds: S.optional(__S(4864, __c152, 0)),
+          customRules: S.optional(__S(6567, __c205, 7)),
+          customValueFields: S.optional(__S(6569, __c205, 9)),
+          proximityFilter: S.optional(__S(6570, __c205, 10)),
+          remarketingValueAttributes: S.optional(__S(6572, __c205, 12)),
           weightFieldId: S.optional(S.Number),
           ruleType: S.optional(S.String),
         }),
@@ -18209,46 +18216,46 @@ function __c204(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          dynamicFeedId: S.optional(S.String),
-          dynamicRules: S.optional(__S(6541, __c204, 13)),
+          dynamicFeedId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dynamicRules: S.optional(__S(6573, __c205, 13)),
           quantity: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DynamicProfileFeedSettings" });
     case 15:
-      return S.Array(__S(6542, __c204, 14));
+      return S.Array(__S(6574, __c205, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          dynamicProfileFeedSettings: S.optional(__S(6543, __c204, 15)),
-          versionId: S.optional(S.String),
+          dynamicProfileFeedSettings: S.optional(__S(6575, __c205, 15)),
+          versionId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DynamicProfileVersion" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          dynamicProfileId: S.optional(S.String),
+          dynamicProfileId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
           archiveStatus: S.optional(S.String),
           status: S.optional(S.String),
-          studioAdvertiserId: S.optional(S.String),
-          draft: S.optional(__S(6544, __c204, 16)),
-          active: S.optional(__S(6544, __c204, 16)),
-          createInfo: S.optional(__S(4704, __c147, 0)),
+          studioAdvertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          draft: S.optional(__S(6576, __c205, 16)),
+          active: S.optional(__S(6576, __c205, 16)),
+          createInfo: S.optional(__S(4736, __c148, 0)),
           description: S.optional(S.String),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "DynamicProfile" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18259,7 +18266,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "GetEventTagsRequest" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18267,33 +18274,33 @@ function __c206(j: number): any {
           siteFilterType: S.optional(S.String),
           urlEscapeLevels: S.optional(S.Number),
           name: S.optional(S.String),
-          siteIds: S.optional(__S(7072, __c221, 0)),
-          advertiserId: S.optional(S.String),
-          id: S.optional(S.String),
+          siteIds: S.optional(__S(3264, __c102, 0)),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           url: S.optional(S.String),
-          subaccountId: S.optional(S.String),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           excludeFromAdxRequests: S.optional(S.Boolean),
-          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          campaignIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           status: S.optional(S.String),
-          campaignId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           sslCompliant: S.optional(S.Boolean),
           type: S.optional(S.String),
-          accountId: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           enabledByDefault: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EventTag" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          fileId: S.String.pipe(T.Label()),
-          reportId: S.String.pipe(T.Label()),
+          fileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          reportId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18304,7 +18311,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "GetFilesRequest" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18317,7 +18324,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "DateRange" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18333,24 +18340,24 @@ function __c209(j: number): any {
           status: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          dateRange: S.optional(__S(6656, __c208, 0)),
-          id: S.optional(S.String),
-          urls: S.optional(__S(6688, __c209, 0)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          urls: S.optional(__S(6720, __c210, 0)),
           fileName: S.optional(S.String),
-          reportId: S.optional(S.String),
-          lastModifiedTime: S.optional(S.String),
+          reportId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "File" });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18361,13 +18368,13 @@ function __c210(j: number): any {
       ).annotate({ identifier: "GetFloodlightActivitiesRequest" });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tag: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "FloodlightActivityDynamicTag" });
@@ -18375,62 +18382,62 @@ function __c211(j: number): any {
       return S.suspend(() =>
         S.Struct({
           viewThrough: S.optional(S.Boolean),
-          siteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          dynamicTag: S.optional(__S(6752, __c211, 0)),
+          siteIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          dynamicTag: S.optional(__S(6784, __c212, 0)),
           clickThrough: S.optional(S.Boolean),
-          siteId: S.optional(S.String),
-          directorySiteId: S.optional(S.String),
+          siteId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          directorySiteId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FloodlightActivityPublisherDynamicTag" });
     case 2:
-      return S.Array(__S(6753, __c211, 1));
+      return S.Array(__S(6785, __c212, 1));
     case 3:
-      return S.Array(__S(6752, __c211, 0));
+      return S.Array(__S(6784, __c212, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          publisherTags: S.optional(__S(6754, __c211, 2)),
+          publisherTags: S.optional(__S(6786, __c212, 2)),
           name: S.optional(S.String),
           cacheBustingType: S.optional(S.String),
           status: S.optional(S.String),
           sslCompliant: S.optional(S.Boolean),
           floodlightActivityGroupType: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           floodlightActivityGroupTagString: S.optional(S.String),
-          floodlightActivityGroupId: S.optional(S.String),
+          floodlightActivityGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           tagString: S.optional(S.String),
-          advertiserId: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
           sslRequired: S.optional(S.Boolean),
           userDefinedVariableTypes: S.optional(__S(3232, __c101, 0)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversionCategory: S.optional(S.String),
           floodlightActivityGroupName: S.optional(S.String),
           secure: S.optional(S.Boolean),
           kind: S.optional(S.String),
-          floodlightConfigurationId: S.optional(S.String),
+          floodlightConfigurationId: S.optional(S.BigInt.pipe(T.BigIntString())),
           floodlightTagType: S.optional(S.String),
-          subaccountId: S.optional(S.String),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           attributionEnabled: S.optional(S.Boolean),
           tagFormat: S.optional(S.String),
-          defaultTags: S.optional(__S(6755, __c211, 3)),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          accountId: S.optional(S.String),
+          defaultTags: S.optional(__S(6787, __c212, 3)),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           expectedUrl: S.optional(S.String),
           countingMethod: S.optional(S.String),
-          floodlightConfigurationIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          floodlightConfigurationIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           notes: S.optional(S.String),
         }),
       ).annotate({ identifier: "FloodlightActivity" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18441,35 +18448,35 @@ function __c212(j: number): any {
       ).annotate({ identifier: "GetFloodlightActivityGroupsRequest" });
   }
 }
-function __c213(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          advertiserId: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          name: S.optional(S.String),
-          kind: S.optional(S.String),
-          floodlightConfigurationId: S.optional(S.String),
-          floodlightConfigurationIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          tagString: S.optional(S.String),
-          accountId: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          id: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FloodlightActivityGroup" });
-  }
-}
 function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          name: S.optional(S.String),
+          kind: S.optional(S.String),
+          floodlightConfigurationId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          floodlightConfigurationIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          tagString: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FloodlightActivityGroup" });
+  }
+}
+function __c215(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18480,7 +18487,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "GetFloodlightConfigurationsRequest" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18498,7 +18505,7 @@ function __c215(j: number): any {
         }),
       ).annotate({ identifier: "UserDefinedVariableConfiguration" });
     case 2:
-      return S.Array(__S(6881, __c215, 1));
+      return S.Array(__S(6913, __c216, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18512,8 +18519,8 @@ function __c215(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          id: S.optional(S.String),
-          configuration: S.optional(__S(6883, __c215, 3)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          configuration: S.optional(__S(6915, __c216, 3)),
         }),
       ).annotate({ identifier: "CustomViewabilityMetric" });
     case 5:
@@ -18524,7 +18531,7 @@ function __c215(j: number): any {
         }),
       ).annotate({ identifier: "ThirdPartyAuthenticationToken" });
     case 6:
-      return S.Array(__S(6885, __c215, 5));
+      return S.Array(__S(6917, __c216, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -18538,33 +18545,33 @@ function __c215(j: number): any {
           exposureToConversionEnabled: S.optional(S.Boolean),
           naturalSearchConversionAttributionOption: S.optional(S.String),
           kind: S.optional(S.String),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          id: S.optional(S.String),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           analyticsDataSharingEnabled: S.optional(S.Boolean),
-          advertiserId: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
           inAppAttributionTrackingEnabled: S.optional(S.Boolean),
-          omnitureSettings: S.optional(__S(6880, __c215, 0)),
-          userDefinedVariableConfigurations: S.optional(__S(6882, __c215, 2)),
-          lookbackConfiguration: S.optional(__S(4544, __c142, 0)),
-          accountId: S.optional(S.String),
-          customViewabilityMetric: S.optional(__S(6884, __c215, 4)),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          thirdPartyAuthenticationTokens: S.optional(__S(6886, __c215, 6)),
-          subaccountId: S.optional(S.String),
-          tagSettings: S.optional(__S(6887, __c215, 7)),
+          omnitureSettings: S.optional(__S(6912, __c216, 0)),
+          userDefinedVariableConfigurations: S.optional(__S(6914, __c216, 2)),
+          lookbackConfiguration: S.optional(__S(4576, __c143, 0)),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          customViewabilityMetric: S.optional(__S(6916, __c216, 4)),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          thirdPartyAuthenticationTokens: S.optional(__S(6918, __c216, 6)),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          tagSettings: S.optional(__S(6919, __c216, 7)),
           firstDayOfWeek: S.optional(S.String),
         }),
       ).annotate({ identifier: "FloodlightConfiguration" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18575,14 +18582,14 @@ function __c216(j: number): any {
       ).annotate({ identifier: "GetMobileAppsRequest" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18593,14 +18600,14 @@ function __c217(j: number): any {
       ).annotate({ identifier: "GetMobileCarriersRequest" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          dartId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          dartId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18611,23 +18618,23 @@ function __c218(j: number): any {
       ).annotate({ identifier: "GetOperatingSystemsRequest" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          conversions: S.optional(__S(7049, __c220, 9)),
+          conversions: S.optional(__S(7081, __c221, 9)),
           kind: S.optional(S.String),
-          encryptionInfo: S.optional(__S(7050, __c220, 10)),
+          encryptionInfo: S.optional(__S(7082, __c221, 10)),
         }),
       ).annotate({ identifier: "ConversionsBatchInsertRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(7008, __c219, 0),
+          __S(7040, __c220, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -18642,12 +18649,12 @@ function __c219(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           hasFailures: S.optional(S.Boolean),
-          status: S.optional(__S(7054, __c220, 14)),
+          status: S.optional(__S(7086, __c221, 14)),
         }),
       ).annotate({ identifier: "ConversionsBatchInsertResponse" });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18666,11 +18673,11 @@ function __c220(j: number): any {
         S.Struct({
           hashedPhoneNumber: S.optional(S.String),
           hashedEmail: S.optional(S.String),
-          addressInfo: S.optional(__S(7040, __c220, 0)),
+          addressInfo: S.optional(__S(7072, __c221, 0)),
         }),
       ).annotate({ identifier: "UserIdentifier" });
     case 2:
-      return S.Array(__S(7041, __c220, 1));
+      return S.Array(__S(7073, __c221, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18680,7 +18687,7 @@ function __c220(j: number): any {
         }),
       ).annotate({ identifier: "CustomFloodlightVariable" });
     case 4:
-      return S.Array(__S(7043, __c220, 3));
+      return S.Array(__S(7075, __c221, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -18690,13 +18697,13 @@ function __c220(j: number): any {
         }),
       ).annotate({ identifier: "CartDataItem" });
     case 6:
-      return S.Array(__S(7045, __c220, 5));
+      return S.Array(__S(7077, __c221, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          merchantId: S.optional(S.String),
+          merchantId: S.optional(S.BigInt.pipe(T.BigIntString())),
           merchantFeedLanguage: S.optional(S.String),
-          items: S.optional(__S(7046, __c220, 6)),
+          items: S.optional(__S(7078, __c221, 6)),
           merchantFeedLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "CartData" });
@@ -18708,34 +18715,34 @@ function __c220(j: number): any {
           encryptedUserId: S.optional(S.String),
           mobileDeviceId: S.optional(S.String),
           adUserDataConsent: S.optional(S.String),
-          userIdentifiers: S.optional(__S(7042, __c220, 2)),
+          userIdentifiers: S.optional(__S(7074, __c221, 2)),
           kind: S.optional(S.String),
           ordinal: S.optional(S.String),
           nonPersonalizedAd: S.optional(S.Boolean),
-          floodlightActivityId: S.optional(S.String),
+          floodlightActivityId: S.optional(S.BigInt.pipe(T.BigIntString())),
           treatmentForUnderage: S.optional(S.Boolean),
           matchId: S.optional(S.String),
           dclid: S.optional(S.String),
-          encryptedUserIdCandidates: S.optional(__S(7072, __c221, 0)),
-          timestampMicros: S.optional(S.String),
-          floodlightConfigurationId: S.optional(S.String),
-          customVariables: S.optional(__S(7044, __c220, 4)),
+          encryptedUserIdCandidates: S.optional(__S(7104, __c222, 0)),
+          timestampMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
+          floodlightConfigurationId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          customVariables: S.optional(__S(7076, __c221, 4)),
           limitAdTracking: S.optional(S.Boolean),
           gclid: S.optional(S.String),
-          cartData: S.optional(__S(7047, __c220, 7)),
+          cartData: S.optional(__S(7079, __c221, 7)),
           value: S.optional(S.Number),
           impressionId: S.optional(S.String),
-          quantity: S.optional(S.String),
+          quantity: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Conversion" });
     case 9:
-      return S.Array(__S(7048, __c220, 8));
+      return S.Array(__S(7080, __c221, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           encryptionSource: S.optional(S.String),
           kind: S.optional(S.String),
-          encryptionEntityId: S.optional(S.String),
+          encryptionEntityId: S.optional(S.BigInt.pipe(T.BigIntString())),
           encryptionEntityType: S.optional(S.String),
         }),
       ).annotate({ identifier: "EncryptionInfo" });
@@ -18748,33 +18755,33 @@ function __c220(j: number): any {
         }),
       ).annotate({ identifier: "ConversionError" });
     case 12:
-      return S.Array(__S(7051, __c220, 11));
+      return S.Array(__S(7083, __c221, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          conversion: S.optional(__S(7048, __c220, 8)),
-          errors: S.optional(__S(7052, __c220, 12)),
+          conversion: S.optional(__S(7080, __c221, 8)),
+          errors: S.optional(__S(7084, __c221, 12)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConversionStatus" });
     case 14:
-      return S.Array(__S(7053, __c220, 13));
-  }
-}
-function __c221(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
+      return S.Array(__S(7085, __c221, 13));
   }
 }
 function __c222(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c223(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18785,14 +18792,14 @@ function __c222(j: number): any {
       ).annotate({ identifier: "GetOperatingSystemVersionsRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18803,7 +18810,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "GetPlacementGroupsRequest" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18811,18 +18818,18 @@ function __c224(j: number): any {
           endDate: S.optional(S.String),
           pricingComment: S.optional(S.String),
           startDate: S.optional(S.String),
-          units: S.optional(S.String),
-          rateOrCostNanos: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
+          rateOrCostNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PricingSchedulePricingPeriod" });
     case 1:
-      return S.Array(__S(7168, __c224, 0));
+      return S.Array(__S(7200, __c225, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pricingPeriods: S.optional(__S(7169, __c224, 1)),
+          pricingPeriods: S.optional(__S(7201, __c225, 1)),
           flighted: S.optional(S.Boolean),
-          floodlightActivityId: S.optional(S.String),
+          floodlightActivityId: S.optional(S.BigInt.pipe(T.BigIntString())),
           pricingType: S.optional(S.String),
           startDate: S.optional(S.String),
           endDate: S.optional(S.String),
@@ -18832,49 +18839,49 @@ function __c224(j: number): any {
       ).annotate({ identifier: "PricingSchedule" });
   }
 }
-function __c225(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          activeStatus: S.optional(S.String),
-          directorySiteId: S.optional(S.String),
-          pricingSchedule: S.optional(__S(7170, __c224, 2)),
-          primaryPlacementIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          comment: S.optional(S.String),
-          kind: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          placementGroupType: S.optional(S.String),
-          name: S.optional(S.String),
-          externalId: S.optional(S.String),
-          createInfo: S.optional(__S(4704, __c147, 0)),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          campaignId: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
-          contentCategoryId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          directorySiteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          siteId: S.optional(S.String),
-          siteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          primaryPlacementId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          subaccountId: S.optional(S.String),
-          childPlacementIds: S.optional(__S(7072, __c221, 0)),
-          id: S.optional(S.String),
-          placementStrategyId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PlacementGroup" });
-  }
-}
 function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          activeStatus: S.optional(S.String),
+          directorySiteId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pricingSchedule: S.optional(__S(7202, __c225, 2)),
+          primaryPlacementIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          comment: S.optional(S.String),
+          kind: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          placementGroupType: S.optional(S.String),
+          name: S.optional(S.String),
+          externalId: S.optional(S.String),
+          createInfo: S.optional(__S(4736, __c148, 0)),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
+          contentCategoryId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          directorySiteIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          siteId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          siteIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          primaryPlacementId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          campaignIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          childPlacementIds: S.optional(__S(3264, __c102, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          placementStrategyId: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "PlacementGroup" });
+  }
+}
+function __c227(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -18885,7 +18892,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "GetPlacementsRequest" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18899,7 +18906,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "TagSetting" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18915,8 +18922,8 @@ function __c228(j: number): any {
         S.Struct({
           skippable: S.optional(S.Boolean),
           kind: S.optional(S.String),
-          progressOffset: S.optional(__S(6273, __c196, 1)),
-          skipOffset: S.optional(__S(6273, __c196, 1)),
+          progressOffset: S.optional(__S(6305, __c197, 1)),
+          skipOffset: S.optional(__S(6305, __c197, 1)),
         }),
       ).annotate({ identifier: "SkippableSetting" });
     case 2:
@@ -18924,7 +18931,7 @@ function __c228(j: number): any {
         S.Struct({
           companionsDisabled: S.optional(S.Boolean),
           kind: S.optional(S.String),
-          enabledSizes: S.optional(__S(6240, __c195, 0)),
+          enabledSizes: S.optional(__S(6272, __c196, 0)),
           imageOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CompanionSetting" });
@@ -18932,19 +18939,19 @@ function __c228(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          enabledVideoFormats: S.optional(__S(4832, __c151, 0)),
+          enabledVideoFormats: S.optional(__S(4864, __c152, 0)),
         }),
       ).annotate({ identifier: "TranscodeSetting" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          skippableSettings: S.optional(__S(7297, __c228, 1)),
-          companionSettings: S.optional(__S(7298, __c228, 2)),
+          skippableSettings: S.optional(__S(7329, __c229, 1)),
+          companionSettings: S.optional(__S(7330, __c229, 2)),
           obaEnabled: S.optional(S.Boolean),
           durationSeconds: S.optional(S.Number),
-          publisherSpecificationId: S.optional(S.String),
-          obaSettings: S.optional(__S(6272, __c196, 0)),
-          transcodeSettings: S.optional(__S(7299, __c228, 3)),
+          publisherSpecificationId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          obaSettings: S.optional(__S(6304, __c197, 0)),
+          transcodeSettings: S.optional(__S(7331, __c229, 3)),
           orientation: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -18953,91 +18960,91 @@ function __c228(j: number): any {
       return S.suspend(() =>
         S.Struct({
           businessName: S.optional(S.String),
-          longHeadlines: S.optional(__S(7072, __c221, 0)),
+          longHeadlines: S.optional(__S(7104, __c222, 0)),
           callToActions: S.optional(__S(3232, __c101, 0)),
-          descriptions: S.optional(__S(7072, __c221, 0)),
-          headlines: S.optional(__S(7072, __c221, 0)),
-          businessLogoCreativeIds: S.optional(__S(7072, __c221, 0)),
+          descriptions: S.optional(__S(7104, __c222, 0)),
+          headlines: S.optional(__S(7104, __c222, 0)),
+          businessLogoCreativeIds: S.optional(__S(3264, __c102, 0)),
         }),
       ).annotate({ identifier: "YoutubeSettings" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          conversionDomainId: S.optional(S.String),
+          conversionDomainId: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversionDomainValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlacementSingleConversionDomain" });
     case 7:
-      return S.Array(__S(7302, __c228, 6));
+      return S.Array(__S(7334, __c229, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          conversionDomains: S.optional(__S(7303, __c228, 7)),
+          conversionDomains: S.optional(__S(7335, __c229, 7)),
         }),
       ).annotate({ identifier: "PlacementConversionDomainOverride" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           keyName: S.optional(S.String),
-          partnerWrappingData: S.optional(__S(7296, __c228, 0)),
-          videoSettings: S.optional(__S(7300, __c228, 4)),
-          siteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          partnerWrappingData: S.optional(__S(7328, __c229, 0)),
+          videoSettings: S.optional(__S(7332, __c229, 4)),
+          siteIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           sslRequired: S.optional(S.Boolean),
-          campaignId: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
           status: S.optional(S.String),
           adBlockingOptOut: S.optional(S.Boolean),
-          directorySiteId: S.optional(S.String),
+          directorySiteId: S.optional(S.BigInt.pipe(T.BigIntString())),
           activeStatus: S.optional(S.String),
-          pricingSchedule: S.optional(__S(7170, __c224, 2)),
+          pricingSchedule: S.optional(__S(7202, __c225, 2)),
           videoActiveViewOptOut: S.optional(S.Boolean),
-          advertiserId: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
           comment: S.optional(S.String),
-          siteId: S.optional(S.String),
-          placementGroupId: S.optional(S.String),
-          youtubeSettings: S.optional(__S(7301, __c228, 5)),
+          siteId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          placementGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          youtubeSettings: S.optional(__S(7333, __c229, 5)),
           compatibility: S.optional(S.String),
           paymentSource: S.optional(S.String),
           kind: S.optional(S.String),
-          adServingPlatformId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          adServingPlatformId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           vpaidAdapterChoice: S.optional(S.String),
-          size: S.optional(__S(4800, __c150, 0)),
-          accountId: S.optional(S.String),
+          size: S.optional(__S(4832, __c151, 0)),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           paymentApproved: S.optional(S.Boolean),
-          placementStrategyId: S.optional(S.String),
+          placementStrategyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           wrappingOptOut: S.optional(S.Boolean),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          subaccountId: S.optional(S.String),
-          additionalSizes: S.optional(__S(6240, __c195, 0)),
-          conversionDomainOverride: S.optional(__S(7304, __c228, 8)),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          additionalSizes: S.optional(__S(6272, __c196, 0)),
+          conversionDomainOverride: S.optional(__S(7336, __c229, 8)),
           primary: S.optional(S.Boolean),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           externalId: S.optional(S.String),
           tagFormats: S.optional(__S(3232, __c101, 0)),
-          directorySiteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          createInfo: S.optional(__S(4704, __c147, 0)),
+          directorySiteIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          createInfo: S.optional(__S(4736, __c148, 0)),
           siteServed: S.optional(S.Boolean),
-          campaignIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          publisherUpdateInfo: S.optional(__S(4704, __c147, 0)),
-          tagSetting: S.optional(__S(7264, __c227, 0)),
-          placementGroupIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          campaignIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          publisherUpdateInfo: S.optional(__S(4736, __c148, 0)),
+          tagSetting: S.optional(__S(7296, __c228, 0)),
+          placementGroupIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           name: S.optional(S.String),
-          lookbackConfiguration: S.optional(__S(4544, __c142, 0)),
-          contentCategoryId: S.optional(S.String),
+          lookbackConfiguration: S.optional(__S(4576, __c143, 0)),
+          contentCategoryId: S.optional(S.BigInt.pipe(T.BigIntString())),
           allowOnYoutube: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Placement" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19048,27 +19055,27 @@ function __c229(j: number): any {
       ).annotate({ identifier: "GetPlacementStrategiesRequest" });
   }
 }
-function __c230(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-          kind: S.optional(S.String),
-          accountId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PlacementStrategy" });
-  }
-}
 function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "PlacementStrategy" });
+  }
+}
+function __c232(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19079,13 +19086,13 @@ function __c231(j: number): any {
       ).annotate({ identifier: "GetPlatformTypesRequest" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           code: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -19097,14 +19104,14 @@ function __c232(j: number): any {
       ).annotate({ identifier: "GetPostalCodesRequest" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19115,14 +19122,14 @@ function __c233(j: number): any {
       ).annotate({ identifier: "GetRemarketingListsRequest" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           negation: S.optional(S.Boolean),
           type: S.optional(S.String),
-          remarketingListId: S.optional(S.String),
+          remarketingListId: S.optional(S.BigInt.pipe(T.BigIntString())),
           variableName: S.optional(S.String),
           operator: S.optional(S.String),
           variableFriendlyName: S.optional(S.String),
@@ -19131,51 +19138,51 @@ function __c234(j: number): any {
         }),
       ).annotate({ identifier: "ListPopulationTerm" });
     case 1:
-      return S.Array(__S(7488, __c234, 0));
+      return S.Array(__S(7520, __c235, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          terms: S.optional(__S(7489, __c234, 1)),
+          terms: S.optional(__S(7521, __c235, 1)),
         }),
       ).annotate({ identifier: "ListPopulationClause" });
     case 3:
-      return S.Array(__S(7490, __c234, 2));
+      return S.Array(__S(7522, __c235, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           floodlightActivityName: S.optional(S.String),
-          listPopulationClauses: S.optional(__S(7491, __c234, 3)),
-          floodlightActivityId: S.optional(S.String),
+          listPopulationClauses: S.optional(__S(7523, __c235, 3)),
+          floodlightActivityId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ListPopulationRule" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          lifeSpan: S.optional(S.String),
-          listSize: S.optional(S.String),
-          listPopulationRule: S.optional(__S(7492, __c234, 4)),
-          id: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
+          lifeSpan: S.optional(S.BigInt.pipe(T.BigIntString())),
+          listSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          listPopulationRule: S.optional(__S(7524, __c235, 4)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
           name: S.optional(S.String),
-          advertiserId: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
-          accountId: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
           listSource: S.optional(S.String),
           active: S.optional(S.Boolean),
-          subaccountId: S.optional(S.String),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RemarketingList" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          remarketingListId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          remarketingListId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19186,27 +19193,27 @@ function __c235(j: number): any {
       ).annotate({ identifier: "GetRemarketingListSharesRequest" });
   }
 }
-function __c236(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          sharedAdvertiserIds: S.optional(__S(7072, __c221, 0)),
-          sharedAccountIds: S.optional(__S(7072, __c221, 0)),
-          remarketingListId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemarketingListShare" });
-  }
-}
 function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
+          sharedAdvertiserIds: S.optional(__S(3264, __c102, 0)),
+          sharedAccountIds: S.optional(__S(3264, __c102, 0)),
+          remarketingListId: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "RemarketingListShare" });
+  }
+}
+function __c238(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          reportId: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          reportId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19217,18 +19224,18 @@ function __c237(j: number): any {
       ).annotate({ identifier: "GetReportsRequest" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4672, __c146, 0));
+      return S.Array(__S(4704, __c147, 0));
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filteredEventIds: S.optional(__S(7616, __c238, 0)),
+          filteredEventIds: S.optional(__S(7648, __c239, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomRichMediaEvents" });
@@ -19236,8 +19243,8 @@ function __c239(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          filters: S.optional(__S(7616, __c238, 0)),
-          metricNames: S.optional(__S(7072, __c221, 0)),
+          filters: S.optional(__S(7648, __c239, 0)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
         }),
       ).annotate({ identifier: "Activities" });
     case 2:
@@ -19249,26 +19256,26 @@ function __c239(j: number): any {
         }),
       ).annotate({ identifier: "SortedDimension" });
     case 3:
-      return S.Array(__S(7650, __c239, 2));
+      return S.Array(__S(7682, __c240, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dateRange: S.optional(__S(6656, __c208, 0)),
-          dimensionFilters: S.optional(__S(7616, __c238, 0)),
-          customRichMediaEvents: S.optional(__S(7648, __c239, 0)),
-          activities: S.optional(__S(7649, __c239, 1)),
-          dimensions: S.optional(__S(7651, __c239, 3)),
-          reachByFrequencyMetricNames: S.optional(__S(7072, __c221, 0)),
-          metricNames: S.optional(__S(7072, __c221, 0)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
+          dimensionFilters: S.optional(__S(7648, __c239, 0)),
+          customRichMediaEvents: S.optional(__S(7680, __c240, 0)),
+          activities: S.optional(__S(7681, __c240, 1)),
+          dimensions: S.optional(__S(7683, __c240, 3)),
+          reachByFrequencyMetricNames: S.optional(__S(7104, __c222, 0)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
         }),
       ).annotate({ identifier: "ReportReachCriteria" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dimensionFilters: S.optional(__S(7616, __c238, 0)),
-          metricNames: S.optional(__S(7072, __c221, 0)),
-          dimensions: S.optional(__S(7651, __c239, 3)),
-          dateRange: S.optional(__S(6656, __c208, 0)),
+          dimensionFilters: S.optional(__S(7648, __c239, 0)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+          dimensions: S.optional(__S(7683, __c240, 3)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
         }),
       ).annotate({ identifier: "ReportCrossMediaReachCriteria" });
     case 6:
@@ -19280,14 +19287,14 @@ function __c239(j: number): any {
         }),
       ).annotate({ identifier: "Recipient" });
     case 7:
-      return S.Array(__S(7654, __c239, 6));
+      return S.Array(__S(7686, __c240, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           emailOwnerDeliveryType: S.optional(S.String),
           message: S.optional(S.String),
           emailOwner: S.optional(S.Boolean),
-          recipients: S.optional(__S(7655, __c239, 7)),
+          recipients: S.optional(__S(7687, __c240, 7)),
         }),
       ).annotate({ identifier: "ReportDelivery" });
     case 9:
@@ -19301,24 +19308,24 @@ function __c239(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          reportProperties: S.optional(__S(7657, __c239, 9)),
-          dimensions: S.optional(__S(7651, __c239, 3)),
-          customRichMediaEvents: S.optional(__S(7616, __c238, 0)),
-          floodlightConfigId: S.optional(__S(4672, __c146, 0)),
-          metricNames: S.optional(__S(7072, __c221, 0)),
-          dateRange: S.optional(__S(6656, __c208, 0)),
-          dimensionFilters: S.optional(__S(7616, __c238, 0)),
+          reportProperties: S.optional(__S(7689, __c240, 9)),
+          dimensions: S.optional(__S(7683, __c240, 3)),
+          customRichMediaEvents: S.optional(__S(7648, __c239, 0)),
+          floodlightConfigId: S.optional(__S(4704, __c147, 0)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
+          dimensionFilters: S.optional(__S(7648, __c239, 0)),
         }),
       ).annotate({ identifier: "ReportFloodlightCriteria" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          metricNames: S.optional(__S(7072, __c221, 0)),
-          dimensionFilters: S.optional(__S(7616, __c238, 0)),
-          dateRange: S.optional(__S(6656, __c208, 0)),
-          activities: S.optional(__S(7649, __c239, 1)),
-          customRichMediaEvents: S.optional(__S(7648, __c239, 0)),
-          dimensions: S.optional(__S(7651, __c239, 3)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+          dimensionFilters: S.optional(__S(7648, __c239, 0)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
+          activities: S.optional(__S(7681, __c240, 1)),
+          customRichMediaEvents: S.optional(__S(7680, __c240, 0)),
+          dimensions: S.optional(__S(7683, __c240, 3)),
         }),
       ).annotate({ identifier: "ReportCriteria" });
     case 12:
@@ -19351,51 +19358,51 @@ function __c239(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          activityFilters: S.optional(__S(7616, __c238, 0)),
-          reportProperties: S.optional(__S(7661, __c239, 13)),
-          metricNames: S.optional(__S(7072, __c221, 0)),
-          conversionDimensions: S.optional(__S(7651, __c239, 3)),
-          dateRange: S.optional(__S(6656, __c208, 0)),
-          customRichMediaEvents: S.optional(__S(7616, __c238, 0)),
-          floodlightConfigId: S.optional(__S(4672, __c146, 0)),
-          customFloodlightVariables: S.optional(__S(7651, __c239, 3)),
-          perInteractionDimensions: S.optional(__S(7651, __c239, 3)),
+          activityFilters: S.optional(__S(7648, __c239, 0)),
+          reportProperties: S.optional(__S(7693, __c240, 13)),
+          metricNames: S.optional(__S(7104, __c222, 0)),
+          conversionDimensions: S.optional(__S(7683, __c240, 3)),
+          dateRange: S.optional(__S(6688, __c209, 0)),
+          customRichMediaEvents: S.optional(__S(7648, __c239, 0)),
+          floodlightConfigId: S.optional(__S(4704, __c147, 0)),
+          customFloodlightVariables: S.optional(__S(7683, __c240, 3)),
+          perInteractionDimensions: S.optional(__S(7683, __c240, 3)),
         }),
       ).annotate({ identifier: "ReportPathToConversionCriteria" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          reachCriteria: S.optional(__S(7652, __c239, 4)),
-          crossMediaReachCriteria: S.optional(__S(7653, __c239, 5)),
+          reachCriteria: S.optional(__S(7684, __c240, 4)),
+          crossMediaReachCriteria: S.optional(__S(7685, __c240, 5)),
           kind: S.optional(S.String),
-          delivery: S.optional(__S(7656, __c239, 8)),
+          delivery: S.optional(__S(7688, __c240, 8)),
           format: S.optional(S.String),
           type: S.optional(S.String),
           etag: S.optional(S.String),
-          lastModifiedTime: S.optional(S.String),
-          ownerProfileId: S.optional(S.String),
+          lastModifiedTime: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ownerProfileId: S.optional(S.BigInt.pipe(T.BigIntString())),
           fileName: S.optional(S.String),
-          floodlightCriteria: S.optional(__S(7658, __c239, 10)),
-          criteria: S.optional(__S(7659, __c239, 11)),
-          schedule: S.optional(__S(7660, __c239, 12)),
-          accountId: S.optional(S.String),
+          floodlightCriteria: S.optional(__S(7690, __c240, 10)),
+          criteria: S.optional(__S(7691, __c240, 11)),
+          schedule: S.optional(__S(7692, __c240, 12)),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          id: S.optional(S.String),
-          pathToConversionCriteria: S.optional(__S(7662, __c239, 14)),
-          subAccountId: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          pathToConversionCriteria: S.optional(__S(7694, __c240, 14)),
+          subAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Report" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          fileId: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
-          reportId: S.String.pipe(T.Label()),
+          fileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          reportId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19406,23 +19413,23 @@ function __c240(j: number): any {
       ).annotate({ identifier: "GetReportsFilesRequest" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          conversions: S.optional(__S(7049, __c220, 9)),
-          encryptionInfo: S.optional(__S(7050, __c220, 10)),
+          conversions: S.optional(__S(7081, __c221, 9)),
+          encryptionInfo: S.optional(__S(7082, __c221, 10)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConversionsBatchUpdateRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(7712, __c241, 0),
+          __S(7744, __c242, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -19435,21 +19442,21 @@ function __c241(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(7054, __c220, 14)),
+          status: S.optional(__S(7086, __c221, 14)),
           hasFailures: S.optional(S.Boolean),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConversionsBatchUpdateResponse" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19460,7 +19467,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "GetSitesRequest" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19469,14 +19476,14 @@ function __c243(j: number): any {
           activeViewOptOut: S.optional(S.Boolean),
           videoActiveViewOptOutTemplate: S.optional(S.Boolean),
           vpaidAdapterChoiceTemplate: S.optional(S.String),
-          tagSetting: S.optional(__S(7264, __c227, 0)),
+          tagSetting: S.optional(__S(7296, __c228, 0)),
           adBlockingOptOut: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SiteSettings" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enabledSizes: S.optional(__S(6240, __c195, 0)),
+          enabledSizes: S.optional(__S(6272, __c196, 0)),
           imageOnly: S.optional(S.Boolean),
           companionsDisabled: S.optional(S.Boolean),
           kind: S.optional(S.String),
@@ -19485,29 +19492,29 @@ function __c243(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          progressOffset: S.optional(__S(6273, __c196, 1)),
+          progressOffset: S.optional(__S(6305, __c197, 1)),
           skippable: S.optional(S.Boolean),
           kind: S.optional(S.String),
-          skipOffset: S.optional(__S(6273, __c196, 1)),
+          skipOffset: S.optional(__S(6305, __c197, 1)),
         }),
       ).annotate({ identifier: "SiteSkippableSetting" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          enabledVideoFormats: S.optional(__S(4832, __c151, 0)),
+          enabledVideoFormats: S.optional(__S(4864, __c152, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SiteTranscodeSetting" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          companionSettings: S.optional(__S(7777, __c243, 1)),
+          companionSettings: S.optional(__S(7809, __c244, 1)),
           obaEnabled: S.optional(S.Boolean),
-          obaSettings: S.optional(__S(6272, __c196, 0)),
-          publisherSpecificationId: S.optional(S.String),
-          skippableSettings: S.optional(__S(7778, __c243, 2)),
+          obaSettings: S.optional(__S(6304, __c197, 0)),
+          publisherSpecificationId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          skippableSettings: S.optional(__S(7810, __c244, 2)),
           orientation: S.optional(S.String),
-          transcodeSettings: S.optional(__S(7779, __c243, 3)),
+          transcodeSettings: S.optional(__S(7811, __c244, 3)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SiteVideoSettings" });
@@ -19516,7 +19523,7 @@ function __c243(j: number): any {
         S.Struct({
           phone: S.optional(S.String),
           lastName: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           title: S.optional(S.String),
           firstName: S.optional(S.String),
           contactType: S.optional(S.String),
@@ -19525,36 +19532,36 @@ function __c243(j: number): any {
         }),
       ).annotate({ identifier: "SiteContact" });
     case 6:
-      return S.Array(__S(7781, __c243, 5));
+      return S.Array(__S(7813, __c244, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          subaccountId: S.optional(S.String),
-          directorySiteId: S.optional(S.String),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          directorySiteId: S.optional(S.BigInt.pipe(T.BigIntString())),
           approved: S.optional(S.Boolean),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          id: S.optional(S.String),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          siteSettings: S.optional(__S(7776, __c243, 0)),
+          siteSettings: S.optional(__S(7808, __c244, 0)),
           keyName: S.optional(S.String),
-          adServingPlatformId: S.optional(S.String),
+          adServingPlatformId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          directorySiteIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          accountId: S.optional(S.String),
-          videoSettings: S.optional(__S(7780, __c243, 4)),
-          siteContacts: S.optional(__S(7782, __c243, 6)),
+          directorySiteIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          videoSettings: S.optional(__S(7812, __c244, 4)),
+          siteContacts: S.optional(__S(7814, __c244, 6)),
         }),
       ).annotate({ identifier: "Site" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19565,13 +19572,13 @@ function __c244(j: number): any {
       ).annotate({ identifier: "GetSizesRequest" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          studioCreativeId: S.String.pipe(T.Label()),
+          studioCreativeId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19582,7 +19589,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "GetStudioCreativesRequest" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19595,30 +19602,30 @@ function __c246(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          dimension: S.optional(__S(7872, __c246, 0)),
-          createdInfo: S.optional(__S(4704, __c147, 0)),
-          backupImageAssetId: S.optional(S.String),
-          studioCampaignId: S.optional(S.String),
+          dimension: S.optional(__S(7904, __c247, 0)),
+          createdInfo: S.optional(__S(4736, __c148, 0)),
+          backupImageAssetId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          studioCampaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
           status: S.optional(S.String),
           format: S.optional(S.String),
-          studioAccountId: S.optional(S.String),
-          dynamicProfileId: S.optional(S.String),
-          id: S.optional(S.String),
-          assetIds: S.optional(__S(7072, __c221, 0)),
-          studioAdvertiserId: S.optional(S.String),
-          lastModifiedInfo: S.optional(__S(4704, __c147, 0)),
+          studioAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dynamicProfileId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          assetIds: S.optional(__S(3264, __c102, 0)),
+          studioAdvertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedInfo: S.optional(__S(4736, __c148, 0)),
         }),
       ).annotate({ identifier: "StudioCreative" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19629,28 +19636,28 @@ function __c247(j: number): any {
       ).annotate({ identifier: "GetSubaccountsRequest" });
   }
 }
-function __c248(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          kind: S.optional(S.String),
-          availablePermissionIds: S.optional(__S(7072, __c221, 0)),
-        }),
-      ).annotate({ identifier: "Subaccount" });
-  }
-}
 function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          name: S.optional(S.String),
+          kind: S.optional(S.String),
+          availablePermissionIds: S.optional(__S(3264, __c102, 0)),
+        }),
+      ).annotate({ identifier: "Subaccount" });
+  }
+}
+function __c250(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19661,35 +19668,35 @@ function __c249(j: number): any {
       ).annotate({ identifier: "GetTargetableRemarketingListsRequest" });
   }
 }
-function __c250(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lifeSpan: S.optional(S.String),
-          kind: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          accountId: S.optional(S.String),
-          listSize: S.optional(S.String),
-          active: S.optional(S.Boolean),
-          advertiserId: S.optional(S.String),
-          listSource: S.optional(S.String),
-          description: S.optional(S.String),
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-        }),
-      ).annotate({ identifier: "TargetableRemarketingList" });
-  }
-}
 function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          lifeSpan: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          listSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          active: S.optional(S.Boolean),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          listSource: S.optional(S.String),
+          description: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          name: S.optional(S.String),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+        }),
+      ).annotate({ identifier: "TargetableRemarketingList" });
+  }
+}
+function __c252(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19700,39 +19707,39 @@ function __c251(j: number): any {
       ).annotate({ identifier: "GetTargetingTemplatesRequest" });
   }
 }
-function __c252(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          languageTargeting: S.optional(__S(5413, __c169, 5)),
-          contextualKeywordTargeting: S.optional(__S(5412, __c169, 4)),
-          keyValueTargetingExpression: S.optional(__S(5414, __c169, 6)),
-          dayPartTargeting: S.optional(__S(5415, __c169, 7)),
-          advertiserId: S.optional(S.String),
-          name: S.optional(S.String),
-          listTargetingExpression: S.optional(__S(5414, __c169, 6)),
-          accountId: S.optional(S.String),
-          subaccountId: S.optional(S.String),
-          advertiserIdDimensionValue: S.optional(__S(4672, __c146, 0)),
-          id: S.optional(S.String),
-          kind: S.optional(S.String),
-          geoTargeting: S.optional(__S(5408, __c169, 0)),
-          technologyTargeting: S.optional(__S(5409, __c169, 1)),
-        }),
-      ).annotate({ identifier: "TargetingTemplate" });
-  }
-}
 function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          languageTargeting: S.optional(__S(5445, __c170, 5)),
+          contextualKeywordTargeting: S.optional(__S(5444, __c170, 4)),
+          keyValueTargetingExpression: S.optional(__S(5446, __c170, 6)),
+          dayPartTargeting: S.optional(__S(5447, __c170, 7)),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          name: S.optional(S.String),
+          listTargetingExpression: S.optional(__S(5446, __c170, 6)),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserIdDimensionValue: S.optional(__S(4704, __c147, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          geoTargeting: S.optional(__S(5440, __c170, 0)),
+          technologyTargeting: S.optional(__S(5441, __c170, 1)),
+        }),
+      ).annotate({ identifier: "TargetingTemplate" });
+  }
+}
+function __c254(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          countryDartId: S.optional(S.String.pipe(T.Query())),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          countryDartId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           id: S.String.pipe(T.Label()),
-          accountId: S.optional(S.String.pipe(T.Query())),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           tvDataProvider: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -19751,24 +19758,24 @@ function __c253(j: number): any {
         }),
       ).annotate({ identifier: "TvCampaignTimepoint" });
     case 2:
-      return S.Array(__S(8097, __c253, 1));
+      return S.Array(__S(8129, __c254, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          timepoints: S.optional(__S(8098, __c253, 2)),
+          timepoints: S.optional(__S(8130, __c254, 2)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "TvCampaignDetail" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19779,7 +19786,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "GetUserProfilesRequest" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19788,22 +19795,22 @@ function __c255(j: number): any {
           kind: S.optional(S.String),
           accountName: S.optional(S.String),
           subAccountName: S.optional(S.String),
-          profileId: S.optional(S.String),
+          profileId: S.optional(S.BigInt.pipe(T.BigIntString())),
           etag: S.optional(S.String),
-          accountId: S.optional(S.String),
-          subAccountId: S.optional(S.String),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          subAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserProfile" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19814,26 +19821,26 @@ function __c256(j: number): any {
       ).annotate({ identifier: "GetUserRolePermissionGroupsRequest" });
   }
 }
-function __c257(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserRolePermissionGroup" });
-  }
-}
 function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserRolePermissionGroup" });
+  }
+}
+function __c259(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19844,28 +19851,28 @@ function __c258(j: number): any {
       ).annotate({ identifier: "GetUserRolePermissionsRequest" });
   }
 }
-function __c259(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
-          kind: S.optional(S.String),
-          availability: S.optional(S.String),
-          permissionGroupId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserRolePermission" });
-  }
-}
 function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          availability: S.optional(S.String),
+          permissionGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "UserRolePermission" });
+  }
+}
+function __c261(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -19876,7 +19883,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "DeleteAdvertiserGroupsRequest" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -19884,14 +19891,14 @@ function __c261(j: number): any {
       });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -19902,27 +19909,10 @@ function __c262(j: number): any {
       ).annotate({ identifier: "GetUserRolesRequest" });
   }
 }
-function __c263(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(8288, __c259, 0));
-  }
-}
 function __c264(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subaccountId: S.optional(S.String),
-          permissions: S.optional(__S(8416, __c263, 0)),
-          defaultUserRole: S.optional(S.Boolean),
-          kind: S.optional(S.String),
-          id: S.optional(S.String),
-          accountId: S.optional(S.String),
-          name: S.optional(S.String),
-          parentUserRoleId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserRole" });
+      return S.Array(__S(8320, __c260, 0));
   }
 }
 function __c265(j: number): any {
@@ -19930,8 +19920,25 @@ function __c265(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          subaccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          permissions: S.optional(__S(8448, __c264, 0)),
+          defaultUserRole: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          accountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          name: S.optional(S.String),
+          parentUserRoleId: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "UserRole" });
+  }
+}
+function __c266(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          profileId: S.String.pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -19943,12 +19950,12 @@ function __c265(j: number): any {
       ).annotate({ identifier: "GetVideoFormatsRequest" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resolution: S.optional(__S(4800, __c150, 0)),
+          resolution: S.optional(__S(4832, __c151, 0)),
           id: S.optional(S.Number),
           kind: S.optional(S.String),
           targetBitRate: S.optional(S.Number),
@@ -19957,15 +19964,15 @@ function __c266(j: number): any {
       ).annotate({ identifier: "VideoFormat" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4609, __c144, 1),
+          __S(4641, __c145, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -19977,15 +19984,15 @@ function __c267(j: number): any {
       ).annotate({ identifier: "InsertAccountUserProfilesRequest" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5454, __c170, 14),
+          __S(5486, __c171, 14),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -19997,15 +20004,15 @@ function __c268(j: number): any {
       ).annotate({ identifier: "InsertAdsRequest" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5504, __c172, 0),
+          __S(5536, __c173, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20017,15 +20024,15 @@ function __c269(j: number): any {
       ).annotate({ identifier: "InsertAdvertiserGroupsRequest" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5602, __c175, 2),
+          __S(5634, __c176, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20037,15 +20044,15 @@ function __c270(j: number): any {
       ).annotate({ identifier: "InsertAdvertiserLandingPagesRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5665, __c177, 1),
+          __S(5697, __c178, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20057,16 +20064,16 @@ function __c271(j: number): any {
       ).annotate({ identifier: "InsertAdvertisersRequest" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8736, __c273, 0),
+          __S(8768, __c274, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            billingProfileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            billingProfileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20078,7 +20085,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "InsertBillingAssignmentsRequest" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20092,16 +20099,16 @@ function __c273(j: number): any {
       ).annotate({ identifier: "BillingAssignment" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8800, __c275, 0),
+          __S(8832, __c276, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            campaignId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            campaignId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20113,26 +20120,26 @@ function __c274(j: number): any {
       ).annotate({ identifier: "InsertCampaignCreativeAssociationsRequest" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          creativeId: S.optional(S.String),
+          creativeId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "CampaignCreativeAssociation" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5802, __c181, 10),
+          __S(5834, __c182, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20144,14 +20151,14 @@ function __c276(j: number): any {
       ).annotate({ identifier: "InsertCampaignsRequest" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -20162,15 +20169,15 @@ function __c277(j: number): any {
       ).annotate({ identifier: "DeleteContentCategoriesRequest" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5952, __c186, 0),
+          __S(5984, __c187, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20182,32 +20189,32 @@ function __c278(j: number): any {
       ).annotate({ identifier: "InsertContentCategoriesRequest" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           warnedValidationRules: S.optional(__S(3232, __c101, 0)),
-          counterCustomEvents: S.optional(__S(6308, __c197, 4)),
-          idDimensionValue: S.optional(__S(4672, __c146, 0)),
-          clickTags: S.optional(__S(6310, __c197, 6)),
-          id: S.optional(S.String),
+          counterCustomEvents: S.optional(__S(6340, __c198, 4)),
+          idDimensionValue: S.optional(__S(4704, __c147, 0)),
+          clickTags: S.optional(__S(6342, __c198, 6)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
-          exitCustomEvents: S.optional(__S(6308, __c197, 4)),
-          assetIdentifier: S.optional(__S(6311, __c197, 7)),
+          exitCustomEvents: S.optional(__S(6340, __c198, 4)),
+          assetIdentifier: S.optional(__S(6343, __c198, 7)),
           detectedFeatures: S.optional(__S(3232, __c101, 0)),
-          timerCustomEvents: S.optional(__S(6308, __c197, 4)),
+          timerCustomEvents: S.optional(__S(6340, __c198, 4)),
           richMedia: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreativeAssetMetadata" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(8928, __c279, 0),
+          __S(8960, __c280, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
-            advertiserId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            advertiserId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
           }),
@@ -20226,15 +20233,15 @@ function __c279(j: number): any {
       ).annotate({ identifier: "InsertCreativeAssetsRequest" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6048, __c189, 0),
+          __S(6080, __c190, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20246,16 +20253,16 @@ function __c280(j: number): any {
       ).annotate({ identifier: "InsertCreativeFieldsRequest" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6112, __c191, 0),
+          __S(6144, __c192, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            creativeFieldId: S.String.pipe(T.Label()),
-            profileId: S.String.pipe(T.Label()),
+            creativeFieldId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20267,15 +20274,15 @@ function __c281(j: number): any {
       ).annotate({ identifier: "InsertCreativeFieldValuesRequest" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6176, __c193, 0),
+          __S(6208, __c194, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20287,15 +20294,15 @@ function __c282(j: number): any {
       ).annotate({ identifier: "InsertCreativeGroupsRequest" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6346, __c198, 10),
+          __S(6378, __c199, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20307,15 +20314,15 @@ function __c283(j: number): any {
       ).annotate({ identifier: "InsertCreativesRequest" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6402, __c200, 2),
+          __S(6434, __c201, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20327,19 +20334,19 @@ function __c284(j: number): any {
       ).annotate({ identifier: "InsertDirectorySitesRequest" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dynamicFeed: S.optional(__S(6476, __c202, 12)),
-          dynamicProfileId: S.optional(S.String),
+          dynamicFeed: S.optional(__S(6508, __c203, 12)),
+          dynamicProfileId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DynamicFeedsInsertRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(9120, __c285, 0),
+          __S(9152, __c286, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -20353,12 +20360,12 @@ function __c285(j: number): any {
       ).annotate({ identifier: "InsertDynamicFeedsRequest" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6545, __c204, 17),
+          __S(6577, __c205, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -20372,15 +20379,15 @@ function __c286(j: number): any {
       ).annotate({ identifier: "InsertDynamicProfilesRequest" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9216, __c288, 0),
+          __S(9248, __c289, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20392,12 +20399,12 @@ function __c287(j: number): any {
       ).annotate({ identifier: "InsertDynamicTargetingKeysRequest" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          objectId: S.optional(S.String),
+          objectId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           kind: S.optional(S.String),
           objectType: S.optional(S.String),
@@ -20405,14 +20412,14 @@ function __c288(j: number): any {
       ).annotate({ identifier: "DynamicTargetingKey" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          id: S.String.pipe(T.Label()),
-          profileId: S.String.pipe(T.Label()),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -20423,15 +20430,15 @@ function __c289(j: number): any {
       ).annotate({ identifier: "DeleteCreativeFieldsRequest" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6592, __c206, 0),
+          __S(6624, __c207, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20443,15 +20450,15 @@ function __c290(j: number): any {
       ).annotate({ identifier: "InsertEventTagsRequest" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6756, __c211, 4),
+          __S(6788, __c212, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20463,15 +20470,15 @@ function __c291(j: number): any {
       ).annotate({ identifier: "InsertFloodlightActivitiesRequest" });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(6816, __c213, 0),
+          __S(6848, __c214, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20483,15 +20490,15 @@ function __c292(j: number): any {
       ).annotate({ identifier: "InsertFloodlightActivityGroupsRequest" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7200, __c225, 0),
+          __S(7232, __c226, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20503,15 +20510,15 @@ function __c293(j: number): any {
       ).annotate({ identifier: "InsertPlacementGroupsRequest" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7305, __c228, 9),
+          __S(7337, __c229, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20523,15 +20530,15 @@ function __c294(j: number): any {
       ).annotate({ identifier: "InsertPlacementsRequest" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7360, __c230, 0),
+          __S(7392, __c231, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20543,15 +20550,15 @@ function __c295(j: number): any {
       ).annotate({ identifier: "InsertPlacementStrategiesRequest" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7493, __c234, 5),
+          __S(7525, __c235, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20563,15 +20570,15 @@ function __c296(j: number): any {
       ).annotate({ identifier: "InsertRemarketingListsRequest" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7663, __c239, 15),
+          __S(7695, __c240, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20583,15 +20590,15 @@ function __c297(j: number): any {
       ).annotate({ identifier: "InsertReportsRequest" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7783, __c243, 7),
+          __S(7815, __c244, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -20603,15 +20610,15 @@ function __c298(j: number): any {
       ).annotate({ identifier: "InsertSitesRequest" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4800, __c150, 0),
+          __S(4832, __c151, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            profileId: S.String.pipe(T.Label()),
+            profileId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

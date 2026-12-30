@@ -326,7 +326,7 @@ export interface ListDomainsRequest {
   /** ID of the federation to list domains for. To get the federation ID, make a [FederationService.List] request. */
   federationId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListFederationDomainsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListFederationDomainsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression supports the following operations: - `=` for exact match: `domain = 'domain-1.com'` - `IN` for multiple values: `status IN ('NEED_TO_VALIDATE', 'VALID')` - `contains` for domain substring search: `domain contains '3'` - `AND` for combining conditions: `status = 'INVALID' AND domain contains '3'` Available fields for filtering: - `domain` - domain name - `status` - domain validation status Must be 1-1000 characters long. */
@@ -356,7 +356,7 @@ export interface ListDomainsResponse {
 }
 export interface ListFederationsRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListFederationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100 */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListFederationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [Federation.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
@@ -404,7 +404,7 @@ export interface ListOperationsRequest {
   /** ID of the federation to list operations for. */
   federationId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListFederationOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListFederationOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -440,7 +440,7 @@ export interface ListUserAccountsRequest {
   /** ID of the federation to list user accounts for. */
   federationId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListFederatedUserAccountsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListFederatedUserAccountsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [name_id] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-1000 characters long and match the regular expression `[a-z0-9A-Z/@_.\-=+*\\]+`. */
@@ -1013,7 +1013,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           federationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1041,7 +1041,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           federationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1369,7 +1369,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           federationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1397,7 +1397,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           organizationId: S.optional(S.String.pipe(T.Query())),

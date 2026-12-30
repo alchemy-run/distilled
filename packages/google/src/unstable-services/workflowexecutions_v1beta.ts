@@ -128,11 +128,11 @@ export interface CancelProjectsLocationsWorkflowsExecutionsRequest {
 /** Position contains source position information about the stack trace element such as line number, column number and length of the code block in bytes. */
 export interface Position {
   /** The source code column position (of the line) the current instruction was generated from. */
-  column?: string | undefined;
+  column?: bigint | undefined;
   /** The number of bytes of source code making up this stack trace element. */
-  length?: string | undefined;
+  length?: bigint | undefined;
   /** The source code line number the current instruction was generated from. */
-  line?: string | undefined;
+  line?: bigint | undefined;
 }
 /** A single stack element (frame) where an error occurred. */
 export interface StackTraceElement {
@@ -358,9 +358,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          column: S.optional(S.String),
-          length: S.optional(S.String),
-          line: S.optional(S.String),
+          column: S.optional(S.BigInt.pipe(T.BigIntString())),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
+          line: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Position" });
     case 1:

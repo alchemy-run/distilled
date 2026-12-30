@@ -127,19 +127,19 @@ export interface ReportRequestTimeRange {
 }
 export interface ReportRequestReportScope {
   /** DS keyword ID. */
-  keywordId?: string | undefined;
+  keywordId?: bigint | undefined;
   /** DS advertiser ID. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** DS campaign ID. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** DS ad ID. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** DS engine account ID. */
-  engineAccountId?: string | undefined;
+  engineAccountId?: bigint | undefined;
   /** DS ad group ID. */
-  adGroupId?: string | undefined;
+  adGroupId?: bigint | undefined;
   /** DS agency ID. */
-  agencyId?: string | undefined;
+  agencyId?: bigint | undefined;
 }
 /** A request object used to create a DoubleClick Search report. */
 export interface ReportApiColumnSpec {
@@ -224,7 +224,7 @@ export interface ReportFilesItem {
   /** Use this url to download the report file. */
   url?: string | undefined;
   /** The size of this report file in bytes. */
-  byteCount?: string | undefined;
+  byteCount?: bigint | undefined;
 }
 export type ReportFilesItemList = Array<ReportFilesItem>;
 /** A DoubleClick Search report. This object contains the report request, some report metadata such as currency code, and the generated report rows or report files. */
@@ -252,25 +252,25 @@ export interface GetByCustomerIdConversionRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Numeric ID of the criterion. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Numeric ID of the campaign. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** The number of conversions to return per call. */
   rowCount: number;
   /** Numeric ID of the ad. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** Numeric ID of the engine account. */
-  engineAccountId?: string | undefined;
+  engineAccountId?: bigint | undefined;
   /** Numeric ID of the advertiser. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** Customer ID of a client account in the new Search Ads 360 experience. */
   customerId: string;
   /** Numeric ID of the ad group. */
-  adGroupId?: string | undefined;
+  adGroupId?: bigint | undefined;
   /** Last date (inclusive) on which to retrieve conversions. Format is yyyymmdd. */
   endDate: number;
   /** Numeric ID of the agency. */
-  agencyId?: string | undefined;
+  agencyId?: bigint | undefined;
   /** First date (inclusive) on which to retrieve conversions. Format is yyyymmdd. */
   startDate: number;
   /** The 0-based starting index for retrieving conversions results. */
@@ -302,39 +302,39 @@ export interface Conversion {
   /** The product ID (SKU). */
   productId?: string | undefined;
   /** DS campaign ID. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** The ID of the local store for which the product was advertised. Applicable only when the channel is "`local`". */
   storeId?: string | undefined;
   /** DS advertiser ID. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
   /** DS ad group ID. */
-  adGroupId?: string | undefined;
+  adGroupId?: bigint | undefined;
   /** DS click ID for the conversion. */
   clickId?: string | undefined;
   /** The state of the conversion, that is, either `ACTIVE` or `REMOVED`. Note: state DELETED is deprecated. */
   state?: string | undefined;
   /** DS ad ID. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** DS engine account ID. */
-  engineAccountId?: string | undefined;
+  engineAccountId?: bigint | undefined;
   /** The revenue amount of this `TRANSACTION` conversion, in micros (value multiplied by 1000000, no decimal). For example, to specify a revenue value of "10" enter "10000000" (10 million) in your request. */
   revenueMicros?: string | undefined;
   /** ID that DS generates and uses to uniquely identify the inventory account that contains the product. */
-  inventoryAccountId?: string | undefined;
+  inventoryAccountId?: bigint | undefined;
   /** Represents consent for core platform services (CPS) preferences in settings. No default value. Acceptable values are: GRANTED: The desired consent status is to grant. Read the CPS preferences from GTE settings. DENIED: The desired consent status is to deny; CPS list is empty. */
   adUserDataConsent?: ConversionAdUserDataConsentEnum | (string & {}) | undefined;
   /** Available to advertisers only after contacting DoubleClick Search customer support. */
-  countMillis?: string | undefined;
+  countMillis?: bigint | undefined;
   /** DS product group ID. */
-  productGroupId?: string | undefined;
+  productGroupId?: bigint | undefined;
   /** The country registered for the Merchant Center feed that contains the product. Use an ISO 3166 code to specify a country. */
   productCountry?: string | undefined;
   /** ID that DoubleClick Search generates for each conversion. */
-  dsConversionId?: string | undefined;
+  dsConversionId?: bigint | undefined;
   /** The numeric segmentation identifier (for example, DoubleClick Search Floodlight activity ID). */
-  segmentationId?: string | undefined;
+  segmentationId?: bigint | undefined;
   /** The time at which the conversion was last modified, in epoch millis UTC. */
-  conversionModifiedTimestamp?: string | undefined;
+  conversionModifiedTimestamp?: bigint | undefined;
   /** Customer ID of a client account in the new Search Ads 360 experience. */
   customerId?: string | undefined;
   /** The currency code for the conversion's revenue. Should be in ISO 4217 alphabetic (3-char) format. */
@@ -342,13 +342,13 @@ export interface Conversion {
   /** The type of the conversion, that is, either `ACTION` or `TRANSACTION`. An `ACTION` conversion is an action by the user that has no monetarily quantifiable value, while a `TRANSACTION` conversion is an action that does have a monetarily quantifiable value. Examples are email list signups (`ACTION`) versus ecommerce purchases (`TRANSACTION`). */
   type?: string | undefined;
   /** DS agency ID. */
-  agencyId?: string | undefined;
+  agencyId?: bigint | undefined;
   /** The friendly segmentation identifier (for example, DoubleClick Search Floodlight activity name). */
   segmentationName?: string | undefined;
   /** The language registered for the Merchant Center feed that contains the product. Use an ISO 639 code to specify a language. */
   productLanguage?: string | undefined;
   /** DS criterion (keyword) ID. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Available to advertisers only after contacting DoubleClick Search customer support. */
   attributionModel?: string | undefined;
   /** The Floodlight order ID provided by the advertiser for the conversion. */
@@ -362,7 +362,7 @@ export interface Conversion {
   /** Custom metrics for the conversion. */
   customMetric?: CustomMetricList | undefined;
   /** The quantity of this conversion, in millis. */
-  quantityMillis?: string | undefined;
+  quantityMillis?: bigint | undefined;
   /** The segmentation type of this conversion (for example, `FLOODLIGHT`). */
   segmentationType?: string | undefined;
 }
@@ -380,27 +380,27 @@ export interface GetConversionRequest {
   /** Last date (inclusive) on which to retrieve conversions. Format is yyyymmdd. */
   endDate: number;
   /** Numeric ID of the ad group. */
-  adGroupId?: string | undefined;
+  adGroupId?: bigint | undefined;
   /** The number of conversions to return per call. */
   rowCount: number;
   /** Numeric ID of the criterion. */
-  criterionId?: string | undefined;
+  criterionId?: bigint | undefined;
   /** Numeric ID of the advertiser. */
-  advertiserId: string;
+  advertiserId: bigint;
   /** Customer ID of a client account in the new Search Ads 360 experience. */
   customerId?: string | undefined;
   /** First date (inclusive) on which to retrieve conversions. Format is yyyymmdd. */
   startDate: number;
   /** Numeric ID of the agency. */
-  agencyId: string;
+  agencyId: bigint;
   /** Numeric ID of the ad. */
-  adId?: string | undefined;
+  adId?: bigint | undefined;
   /** Numeric ID of the campaign. */
-  campaignId?: string | undefined;
+  campaignId?: bigint | undefined;
   /** The 0-based starting index for retrieving conversions results. */
   startRow: number;
   /** Numeric ID of the engine account. */
-  engineAccountId: string;
+  engineAccountId: bigint;
 }
 export interface GetFileReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -415,9 +415,9 @@ export interface GetIdMappingFileReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Legacy SA360 advertiser ID. */
-  advertiserId: string;
+  advertiserId: bigint;
   /** Legacy SA360 agency ID. */
-  agencyId: string;
+  agencyId: bigint;
 }
 /** File returned to https://developers.google.com/search-ads/v2/reference/reports/getIdMappingFile. */
 export interface IdMappingFile {}
@@ -435,9 +435,9 @@ export interface ListSavedColumnsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** DS ID of the agency. */
-  agencyId: string;
+  agencyId: bigint;
   /** DS ID of the advertiser. */
-  advertiserId: string;
+  advertiserId: bigint;
 }
 /** A saved column */
 export interface SavedColumn {
@@ -463,11 +463,11 @@ export interface RequestReportsRequest extends ReportRequest {
 /** A message containing availability data relevant to DoubleClick Search. */
 export interface Availability {
   /** DS agency ID. */
-  agencyId?: string | undefined;
+  agencyId?: bigint | undefined;
   /** The numeric segmentation identifier (for example, DoubleClick Search Floodlight activity ID). */
-  segmentationId?: string | undefined;
+  segmentationId?: bigint | undefined;
   /** The time by which all conversions have been uploaded, in epoch millis UTC. */
-  availabilityTimestamp?: string | undefined;
+  availabilityTimestamp?: bigint | undefined;
   /** The segmentation type that this availability is for (its default value is `FLOODLIGHT`). */
   segmentationType?: string | undefined;
   /** Customer ID of a client account in the new Search Ads 360 experience. */
@@ -475,7 +475,7 @@ export interface Availability {
   /** The friendly segmentation identifier (for example, DoubleClick Search Floodlight activity name). */
   segmentationName?: string | undefined;
   /** DS advertiser ID. */
-  advertiserId?: string | undefined;
+  advertiserId?: bigint | undefined;
 }
 export type AvailabilityList = Array<Availability>;
 /** The request to update availability. */
@@ -725,8 +725,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          agencyId: S.String.pipe(T.Label()),
-          advertiserId: S.String.pipe(T.Label()),
+          agencyId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          advertiserId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -778,13 +778,13 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          agencyId: S.optional(S.String),
-          segmentationId: S.optional(S.String),
-          availabilityTimestamp: S.optional(S.String),
+          agencyId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          segmentationId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          availabilityTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           segmentationType: S.optional(S.String),
           customerId: S.optional(S.String),
           segmentationName: S.optional(S.String),
-          advertiserId: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Availability" });
     case 1:
@@ -864,13 +864,13 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keywordId: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          campaignId: S.optional(S.String),
-          adId: S.optional(S.String),
-          engineAccountId: S.optional(S.String),
-          adGroupId: S.optional(S.String),
-          agencyId: S.optional(S.String),
+          keywordId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          engineAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          adGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          agencyId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportRequestReportScope" });
     case 2:
@@ -938,7 +938,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          byteCount: S.optional(S.String),
+          byteCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportFilesItem" });
     case 13:
@@ -965,16 +965,16 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          criterionId: S.optional(S.String.pipe(T.Query())),
-          campaignId: S.optional(S.String.pipe(T.Query())),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           rowCount: S.Number.pipe(T.Query()),
-          adId: S.optional(S.String.pipe(T.Query())),
-          engineAccountId: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.optional(S.String.pipe(T.Query())),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          engineAccountId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           customerId: S.String.pipe(T.Label()),
-          adGroupId: S.optional(S.String.pipe(T.Query())),
+          adGroupId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           endDate: S.Number.pipe(T.Query()),
-          agencyId: S.optional(S.String.pipe(T.Query())),
+          agencyId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           startDate: S.Number.pipe(T.Query()),
           startRow: S.Number.pipe(T.Query()),
         }).pipe(
@@ -1013,37 +1013,37 @@ function __c8(j: number): any {
           customDimension: S.optional(__S(129, __c8, 1)),
           deviceType: S.optional(S.String),
           productId: S.optional(S.String),
-          campaignId: S.optional(S.String),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString())),
           storeId: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          adGroupId: S.optional(S.String),
+          advertiserId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          adGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           clickId: S.optional(S.String),
           state: S.optional(S.String),
-          adId: S.optional(S.String),
-          engineAccountId: S.optional(S.String),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          engineAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           revenueMicros: S.optional(S.String),
-          inventoryAccountId: S.optional(S.String),
+          inventoryAccountId: S.optional(S.BigInt.pipe(T.BigIntString())),
           adUserDataConsent: S.optional(S.String),
-          countMillis: S.optional(S.String),
-          productGroupId: S.optional(S.String),
+          countMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          productGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           productCountry: S.optional(S.String),
-          dsConversionId: S.optional(S.String),
-          segmentationId: S.optional(S.String),
-          conversionModifiedTimestamp: S.optional(S.String),
+          dsConversionId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          segmentationId: S.optional(S.BigInt.pipe(T.BigIntString())),
+          conversionModifiedTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
           customerId: S.optional(S.String),
           currencyCode: S.optional(S.String),
           type: S.optional(S.String),
-          agencyId: S.optional(S.String),
+          agencyId: S.optional(S.BigInt.pipe(T.BigIntString())),
           segmentationName: S.optional(S.String),
           productLanguage: S.optional(S.String),
-          criterionId: S.optional(S.String),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           attributionModel: S.optional(S.String),
           floodlightOrderId: S.optional(S.String),
           conversionTimestamp: S.optional(S.String),
           channel: S.optional(S.String),
           conversionId: S.optional(S.String),
           customMetric: S.optional(__S(131, __c8, 3)),
-          quantityMillis: S.optional(S.String),
+          quantityMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           segmentationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Conversion" });
@@ -1065,17 +1065,17 @@ function __c9(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           endDate: S.Number.pipe(T.Query()),
-          adGroupId: S.optional(S.String.pipe(T.Query())),
+          adGroupId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           rowCount: S.Number.pipe(T.Query()),
-          criterionId: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.String.pipe(T.Label()),
+          criterionId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          advertiserId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           customerId: S.optional(S.String.pipe(T.Query())),
           startDate: S.Number.pipe(T.Query()),
-          agencyId: S.String.pipe(T.Label()),
-          adId: S.optional(S.String.pipe(T.Query())),
-          campaignId: S.optional(S.String.pipe(T.Query())),
+          agencyId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          adId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          campaignId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           startRow: S.Number.pipe(T.Query()),
-          engineAccountId: S.String.pipe(T.Label()),
+          engineAccountId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1116,8 +1116,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          advertiserId: S.String.pipe(T.Label()),
-          agencyId: S.String.pipe(T.Label()),
+          advertiserId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
+          agencyId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",

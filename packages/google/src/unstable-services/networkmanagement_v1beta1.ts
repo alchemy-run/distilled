@@ -883,7 +883,7 @@ export interface ForwardingRuleInfo {
 /** For display only. Metadata associated with a Cloud Function. */
 export interface CloudFunctionInfo {
   /** Latest successfully deployed version id of the Cloud Function. */
-  versionId?: string | undefined;
+  versionId?: bigint | undefined;
   /** Location in which the Cloud Function is deployed. */
   location?: string | undefined;
   /** Name of a Cloud Function. */
@@ -1488,7 +1488,7 @@ export interface LatencyPercentile {
   /** Percentage of samples this data point applies to. */
   percent?: number | undefined;
   /** percent-th percentile of latency observed, in microseconds. Fraction of percent/100 of samples have latency lower or equal to the value of this field. */
-  latencyMicros?: string | undefined;
+  latencyMicros?: bigint | undefined;
 }
 export type LatencyPercentileList = Array<LatencyPercentile>;
 /** Describes measured latency distribution. */
@@ -3943,7 +3943,7 @@ function __c43(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          versionId: S.optional(S.String),
+          versionId: S.optional(S.BigInt.pipe(T.BigIntString())),
           location: S.optional(S.String),
           displayName: S.optional(S.String),
           uri: S.optional(S.String),
@@ -4226,7 +4226,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           percent: S.optional(S.Number),
-          latencyMicros: S.optional(S.String),
+          latencyMicros: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LatencyPercentile" });
     case 21:

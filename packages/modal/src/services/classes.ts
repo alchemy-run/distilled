@@ -78,7 +78,7 @@ export interface ClassParameterSpec {
   hasDefault?: boolean | undefined;
   /** Default *values* are only registered for class parameters */
   stringDefault?: string | undefined;
-  intDefault?: string | undefined;
+  intDefault?: bigint | undefined;
   pickleDefault?: string | undefined;
   bytesDefault?: string | undefined;
   boolDefault?: boolean | undefined;
@@ -128,8 +128,8 @@ export interface FunctionHandleMetadata {
   inputPlaneUrl?: string | undefined;
   inputPlaneRegion?: string | undefined;
   /** Use optional to ensure unset values default to None instead of 0 */
-  maxObjectSizeBytes?: string | undefined;
-  maxAsyncObjectSizeBytes?: string | undefined;
+  maxObjectSizeBytes?: bigint | undefined;
+  maxAsyncObjectSizeBytes?: bigint | undefined;
   /** (Optional) urls for flash services */
   ExperimentalFlashUrls?: StringList | undefined;
   supportedInputFormats?: DataFormatList | undefined;
@@ -262,7 +262,7 @@ function __c1(j: number): any {
           type: S.optional(S.String),
           hasDefault: S.optional(S.Boolean),
           stringDefault: S.optional(S.String),
-          intDefault: S.optional(S.String),
+          intDefault: S.optional(S.BigInt.pipe(T.BigIntString())),
           pickleDefault: S.optional(S.String),
           bytesDefault: S.optional(S.String),
           boolDefault: S.optional(S.Boolean),
@@ -309,8 +309,8 @@ function __c1(j: number): any {
           functionSchema: S.optional(__S(22, __c1, 6)),
           inputPlaneUrl: S.optional(S.String),
           inputPlaneRegion: S.optional(S.String),
-          maxObjectSizeBytes: S.optional(S.String),
-          maxAsyncObjectSizeBytes: S.optional(S.String),
+          maxObjectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxAsyncObjectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           ExperimentalFlashUrls: S.optional(__S(23, __c1, 7)),
           supportedInputFormats: S.optional(__S(24, __c1, 8)),
           supportedOutputFormats: S.optional(__S(24, __c1, 8)),

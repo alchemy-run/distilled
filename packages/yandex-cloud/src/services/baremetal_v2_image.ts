@@ -69,13 +69,13 @@ export interface UserCPU {
   /** Vendor of the CPU. */
   vendor?: string | undefined;
   /** Number of physical cores per CPU (socket). */
-  physicalCores?: string | undefined;
+  physicalCores?: bigint | undefined;
   /** Frequency of the CPU in megahertz (MHz). */
-  frequencyMhz?: string | undefined;
+  frequencyMhz?: bigint | undefined;
   /** Number of cpu. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Number of threads (logical cores) per CPU (socket). */
-  threads?: string | undefined;
+  threads?: bigint | undefined;
 }
 /** Disk drive type. */
 export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME" | (string & {});
@@ -83,16 +83,16 @@ export interface DiskDriveConfiguration {
   /** Type of the disk drive. */
   type?: DiskDriveType | undefined;
   /** Number of disk drives. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Size of a single disk drive. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export type DiskDriveConfigurationList = Array<DiskDriveConfiguration>;
 export interface UserRAM {
   /** ID of the RAM from configurator. */
   id?: string | undefined;
   /** Ram size. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 /** Mode of the network interface. */
 export type ConfigurationNetworkInterfaceInterfaceMode =
@@ -105,7 +105,7 @@ export type ConfigurationNetworkInterfaceInterfaceModeList =
 /** MC-LAG aggregation options for the network interface. */
 export interface ConfigurationNetworkInterfaceMCLagAggregationOptions {
   /** Number of interfaces in the MC-LAG aggregation. */
-  interfaceCount?: string | undefined;
+  interfaceCount?: bigint | undefined;
 }
 export interface ConfigurationNetworkInterface {
   /** Id of the network interface Not used while creating interfaces */
@@ -115,7 +115,7 @@ export interface ConfigurationNetworkInterface {
   /** Id of the configuration */
   configurationId?: string | undefined;
   /** Link speed in gigabits per second */
-  linkSpeedGbps?: string | undefined;
+  linkSpeedGbps?: bigint | undefined;
   /** Available modes for the network interface */
   availableModes?: ConfigurationNetworkInterfaceInterfaceModeList | undefined;
   /** MC-LAG configuration options for aggregated interfaces */
@@ -155,6 +155,8 @@ export interface UserConfiguration {
   deviceId?: string | undefined;
   /** Type of server determined by the selected configuration. Ignored on input. */
   serverType?: ServerType | undefined;
+  /** ID of the product selected for the server order. Use the key of a configuration label of type `server_product`. Leave empty to order a general-purpose server. */
+  serverProductId?: string | undefined;
 }
 export interface ListCompatibleImagesRequest {
   /** Folder of the server being configured. Used to check configuration access. */
@@ -166,7 +168,7 @@ export interface ListCompatibleImagesRequest {
   /** Folder containing images. Defaults to "baremetal-standard-images". */
   imageFolderId?: string | undefined;
   /** Maximum number of compatible images to return. Defaults to 20; maximum 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token from the previous response. Keep the configuration and folders unchanged. */
   pageToken?: string | undefined;
 }
@@ -198,7 +200,7 @@ export interface ListImagesRequest {
   /** ID of the parent folder. "baremetal-standard-images" folder contains general images and used by default To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListImagesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListImagesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Sorting order for the listing. Follows the [AIP-132](https://google.aip.dev/132) `order_by` format: `"field [asc|desc]"`, e.g. `"createTime desc"`. Supported fields: `imageId`, `createTime`. Default order: `imageId asc`. */
@@ -216,7 +218,7 @@ export interface ResolveImagesRequest {
   /** ID of the parent folder. "baremetal-standard-images" folder contains general images and used by default To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ResolveImagesResponse.next_page_token] that can be used to get the next page of results in subsequent resolve requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ResolveImagesResponse.next_page_token] returned by a previous resolve request. */
   pageToken?: string | undefined;
   /** Sorting order for the listing. Follows the [AIP-132](https://google.aip.dev/132) `order_by` format: `"field [asc|desc]"`, e.g. `"family desc"`. Supported fields: `family`, `imageId`, `createTime`. Default order: `family asc`. */
@@ -373,18 +375,18 @@ function __c2(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           vendor: S.optional(S.String),
-          physicalCores: S.optional(S.String),
-          frequencyMhz: S.optional(S.String),
-          count: S.optional(S.String),
-          threads: S.optional(S.String),
+          physicalCores: S.optional(S.BigInt.pipe(T.BigIntString())),
+          frequencyMhz: S.optional(S.BigInt.pipe(T.BigIntString())),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          threads: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserCPU" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          count: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DiskDriveConfiguration" });
     case 2:
@@ -393,7 +395,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserRAM" });
     case 4:
@@ -401,7 +403,7 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          interfaceCount: S.optional(S.String),
+          interfaceCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConfigurationNetworkInterfaceMCLagAggregationOptions" });
     case 6:
@@ -410,7 +412,7 @@ function __c2(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           configurationId: S.optional(S.String),
-          linkSpeedGbps: S.optional(S.String),
+          linkSpeedGbps: S.optional(S.BigInt.pipe(T.BigIntString())),
           availableModes: S.optional(__S(36, __c2, 4)),
           mcLagOptions: S.optional(__S(37, __c2, 5)),
           mainMode: S.optional(S.String),
@@ -430,6 +432,7 @@ function __c2(j: number): any {
           mountingAvailability: S.optional(S.String),
           deviceId: S.optional(S.String),
           serverType: S.optional(S.String),
+          serverProductId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserConfiguration" });
     case 9:
@@ -439,7 +442,7 @@ function __c2(j: number): any {
           stockConfigurationId: S.optional(S.String),
           customConfiguration: S.optional(__S(40, __c2, 8)),
           imageFolderId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -471,7 +474,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -492,7 +495,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(

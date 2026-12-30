@@ -115,7 +115,7 @@ export interface ListClusterExtensionsRequest {
   /** ID of the ClickHouse cluster. */
   clusterId: string;
   /** Maximum number of extensions to return per response. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for fetching the next page of results. */
   pageToken?: string | undefined;
 }
@@ -373,7 +373,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

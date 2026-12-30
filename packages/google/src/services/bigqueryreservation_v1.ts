@@ -246,7 +246,7 @@ export interface CapacityCommitment {
   /** Output only. For FAILED commitment plan, provides the reason of failure. */
   failureStatus?: Status | undefined;
   /** Optional. Number of slots in this commitment. */
-  slotCount?: string | undefined;
+  slotCount?: bigint | undefined;
   /** Output only. The resource name of the capacity commitment, e.g., `projects/myproject/locations/US/capacityCommitments/123` The commitment_id must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters. */
   name?: string | undefined;
   /** Optional. Capacity commitment commitment plan. */
@@ -325,16 +325,16 @@ export interface ReplicationStatus {
 /** Auto scaling settings. */
 export interface Autoscale {
   /** Optional. Number of slots to be scaled when needed. */
-  maxSlots?: string | undefined;
+  maxSlots?: bigint | undefined;
   /** Output only. The slot capacity added to this reservation when autoscale happens. Will be between [0, max_slots]. Note: after users reduce max_slots, it may take a while before it can be propagated, so current_slots may stay in the original value and could be larger than max_slots for that brief period (less than one minute) */
-  currentSlots?: string | undefined;
+  currentSlots?: bigint | undefined;
 }
 /** The scheduling policy controls how a reservation's resources are distributed. */
 export interface SchedulingPolicy {
   /** Optional. If present and > 0, the reservation will attempt to limit the concurrency of jobs running for any particular project within it to the given value. This feature is not yet generally available. */
-  concurrency?: string | undefined;
+  concurrency?: bigint | undefined;
   /** Optional. If present and > 0, the reservation will attempt to limit the slot consumption of queries running for any particular project within it to the given value. This feature is not yet generally available. */
-  maxSlots?: string | undefined;
+  maxSlots?: bigint | undefined;
 }
 export type StringList = Array<string>;
 export type ReservationEditionEnum =
@@ -357,7 +357,7 @@ export interface Reservation {
   /** Output only. Information about the most recent failover operation on this reservation. */
   failoverEvent?: FailoverEvent | undefined;
   /** Optional. Baseline slots available to this reservation. A slot is a unit of computational power in BigQuery, and serves as the unit of parallelism. Queries using this reservation might use more slots during runtime if ignore_idle_slots is set to false, or autoscaling is enabled. The total slot_capacity of the reservation and its siblings may exceed the total slot_count of capacity commitments. In that case, the exceeding slots will be charged with the autoscale SKU. You can increase the number of baseline slots in a reservation every few minutes. If you want to decrease your baseline slots, you are limited to once an hour if you have recently changed your baseline slot capacity and your baseline slots exceed your committed slots. Otherwise, you can decrease your baseline slots every few minutes. */
-  slotCapacity?: string | undefined;
+  slotCapacity?: bigint | undefined;
   /** Optional. The scaling mode for the reservation. If the field is present but max_slots is not present, requests will be rejected with error code `google.rpc.Code.INVALID_ARGUMENT`. */
   scalingMode?: ReservationScalingModeEnum | (string & {}) | undefined;
   /** Output only. The Disaster Recovery(DR) replication status of the reservation. This is only available for the primary replicas of DR/failover reservations and provides information about the both the staleness of the secondary and the last error encountered while trying to replicate changes from the primary to the secondary. If this field is blank, it means that the reservation is either not a DR reservation or the reservation is a DR secondary or that any replication operations on the reservation have succeeded. */
@@ -373,11 +373,11 @@ export interface Reservation {
   /** Output only. Last update time of the reservation. */
   updateTime?: string | undefined;
   /** Optional. The overall max slots for the reservation, covering slot_capacity (baseline), idle slots (if ignore_idle_slots is false) and scaled slots. If present, the reservation won't use more than the specified number of slots, even if there is demand and supply (from idle slots). NOTE: capping a reservation's idle slot usage is best effort and its usage may exceed the max_slots value. However, in terms of autoscale.current_slots (which accounts for the additional added slots), it will never exceed the max_slots - baseline. This field must be set together with the scaling_mode enum value, otherwise the request will be rejected with error code `google.rpc.Code.INVALID_ARGUMENT`. If the max_slots and scaling_mode are set, the autoscale or autoscale.max_slots field must be unset. Otherwise the request will be rejected with error code `google.rpc.Code.INVALID_ARGUMENT`. However, the autoscale field may still be in the output. The autopscale.max_slots will always show as 0 and the autoscaler.current_slots will represent the current slots from autoscaler excluding idle slots. For example, if the max_slots is 1000 and scaling_mode is AUTOSCALE_ONLY, then in the output, the autoscaler.max_slots will be 0 and the autoscaler.current_slots may be any value between 0 and 1000. If the max_slots is 1000, scaling_mode is ALL_SLOTS, the baseline is 100 and idle slots usage is 200, then in the output, the autoscaler.max_slots will be 0 and the autoscaler.current_slots will not be higher than 700. If the max_slots is 1000, scaling_mode is IDLE_SLOTS_ONLY, then in the output, the autoscaler field will be null. If the max_slots and scaling_mode are set, then the ignore_idle_slots field must be aligned with the scaling_mode enum value.(See details in ScalingMode comments). Otherwise the request will be rejected with error code `google.rpc.Code.INVALID_ARGUMENT`. Please note, the max_slots is for user to manage the part of slots greater than the baseline. Therefore, we don't allow users to set max_slots smaller or equal to the baseline as it will not be meaningful. If the field is present and slot_capacity>=max_slots, requests will be rejected with error code `google.rpc.Code.INVALID_ARGUMENT`. Please note that if max_slots is set to 0, we will treat it as unset. Customers can set max_slots to 0 and set scaling_mode to SCALING_MODE_UNSPECIFIED to disable the max_slots feature. */
-  maxSlots?: string | undefined;
+  maxSlots?: bigint | undefined;
   /** Output only. The reservation group path of the reservation from root to leaf. The order of elements matters: the first element is the top level group and the last element is the direct parent reservation group. For example, if a reservation is under group-1 -> group-2 -> group-3, then the reservation group path is ["group-1", "group-2", "group-3"]. */
   reservationGroupPath?: StringList | undefined;
   /** Optional. Job concurrency target which sets a soft upper bound on the number of jobs that can run concurrently in this reservation. This is a soft target due to asynchronous nature of the system and various optimizations for small queries. Default value is 0 which means that concurrency target will be automatically computed by the system. NOTE: this field is exposed as target job concurrency in the Information Schema, DDL and BigQuery CLI. */
-  concurrency?: string | undefined;
+  concurrency?: bigint | undefined;
   /** Identifier. The resource name of the reservation, e.g., `projects/*\/locations/*\/reservations/team1-prod`. The reservation_id must only contain lower case alphanumeric characters or dashes. It must start with a letter and must not end with a dash. Its maximum length is 64 characters. */
   name?: string | undefined;
   /** Optional. Edition of the reservation. */
@@ -435,7 +435,7 @@ export interface Assignment {
   /** Optional. The resource which will use the reservation. E.g. `projects/myproject`, `folders/123`, or `organizations/456`. */
   assignee?: string | undefined;
   /** Optional. Specifies the priority precedence for this assignment. Used to resolve ambiguity when multiple assignments match a single job. Higher numerical values represent higher priority (e.g., 20 is higher than 10). If unspecified, it defaults to 0. Multiple assignments can share the same precedence, but it is recommended to use unique precedence values for assignments within the same assignee scope. */
-  precedence?: string | undefined;
+  precedence?: bigint | undefined;
 }
 export interface CreateProjectsLocationsReservationsAssignmentsRequest extends Assignment {
   /** Selector specifying which fields to include in a partial response. */
@@ -507,7 +507,7 @@ export type TableReferenceList = Array<TableReference>;
 /** Represents a BI Reservation. */
 export interface BiReservation {
   /** Optional. Size of a reservation, in bytes. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Identifier. The resource name of the singleton BI reservation. Reservation names have the form `projects/{project_id}/locations/{location_id}/biReservation`. */
   name?: string | undefined;
   /** Output only. The last update timestamp of a reservation. */
@@ -792,7 +792,7 @@ export interface SetIamPolicyProjectsLocationsReservationsAssignmentsRequest ext
 /** The request for ReservationService.SplitCapacityCommitment. */
 export interface SplitCapacityCommitmentRequest {
   /** Number of slots in the capacity commitment after the split. */
-  slotCount?: string | undefined;
+  slotCount?: bigint | undefined;
 }
 export interface SplitProjectsLocationsCapacityCommitmentsRequest extends SplitCapacityCommitmentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1686,7 +1686,7 @@ function __c2(j: number): any {
           state: S.optional(S.String),
           principal: S.optional(S.String),
           assignee: S.optional(S.String),
-          precedence: S.optional(S.String),
+          precedence: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Assignment" });
   }
@@ -1824,7 +1824,7 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
           preferredTables: S.optional(__S(81, __c10, 1)),
@@ -2330,7 +2330,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          slotCount: S.optional(S.String),
+          slotCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SplitCapacityCommitmentRequest" });
     case 1:
@@ -2499,7 +2499,7 @@ function __c43(j: number): any {
           commitmentEndTime: S.optional(S.String),
           multiRegionAuxiliary: S.optional(S.Boolean),
           failureStatus: S.optional(__S(354, __c44, 2)),
-          slotCount: S.optional(S.String),
+          slotCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           plan: S.optional(S.String),
           isFlatRate: S.optional(S.Boolean),
@@ -2584,8 +2584,8 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          concurrency: S.optional(S.String),
-          maxSlots: S.optional(S.String),
+          concurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSlots: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SchedulingPolicy" });
   }
@@ -2625,8 +2625,8 @@ function __c50(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          maxSlots: S.optional(S.String),
-          currentSlots: S.optional(S.String),
+          maxSlots: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currentSlots: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Autoscale" });
     case 5:
@@ -2638,7 +2638,7 @@ function __c50(j: number): any {
           labels: S.optional(__S(400, __c50, 0)),
           ignoreIdleSlots: S.optional(S.Boolean),
           failoverEvent: S.optional(__S(402, __c50, 2)),
-          slotCapacity: S.optional(S.String),
+          slotCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
           scalingMode: S.optional(S.String),
           replicationStatus: S.optional(__S(403, __c50, 3)),
           autoscale: S.optional(__S(404, __c50, 4)),
@@ -2646,9 +2646,9 @@ function __c50(j: number): any {
           creationTime: S.optional(S.String),
           schedulingPolicy: S.optional(__S(384, __c48, 0)),
           updateTime: S.optional(S.String),
-          maxSlots: S.optional(S.String),
+          maxSlots: S.optional(S.BigInt.pipe(T.BigIntString())),
           reservationGroupPath: S.optional(__S(392, __c49, 0)),
-          concurrency: S.optional(S.String),
+          concurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           edition: S.optional(S.String),
           secondaryLocation: S.optional(S.String),

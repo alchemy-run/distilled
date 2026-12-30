@@ -76,14 +76,14 @@ export type ExpirationConfigExpirationPolicy =
   | (string & {});
 export interface ExpirationConfig {
   expirationPolicy: ExpirationConfigExpirationPolicy;
-  ttlDays: string;
+  ttlDays: bigint;
 }
 /** Defines a chunking strategy where chunks are created with a fixed maximum chunk size and an overlap between consecutive chunks. */
 export interface StaticChunkingStrategy {
   /** The maximum number of tokens allowed in a single chunk. Constraints: must be within the range [100, 2048]. Default value: 800 */
-  maxChunkSizeTokens: string;
+  maxChunkSizeTokens: bigint;
   /** The number of tokens that should overlap between consecutive chunks. This allows for some context from the previous chunk to be included in the next chunk. Constraints: must be less than or equal to half of `max_chunk_size_tokens`. Default value: 400 */
-  chunkOverlapTokens: string;
+  chunkOverlapTokens: bigint;
 }
 /** Defines a general strategy for chunking text into smaller segments. Currently, only StaticChunkingStrategy is supported. */
 export interface ChunkingStrategy {
@@ -92,9 +92,9 @@ export interface ChunkingStrategy {
 /** Configuration for the NgramTokenizer, which splits text into overlapping character sequences (n-grams) of specified lengths. Example: Input text: `hello` min_gram = 2, max_gram = 3 Generated tokens: * For n = 2 (2-character n-grams): `he`, `el`, `ll`, `lo` * For n = 3 (3-character n-grams): `hel`, `ell`, `llo` Final tokens: `[he, el, ll, lo, hel, ell, llo]` */
 export interface NgramTokenizer {
   /** Minimum length of characters in a gram. Defaults to 3 */
-  minGram?: string | undefined;
+  minGram?: bigint | undefined;
   /** Maximum length of characters in a gram. Defaults to 4 */
-  maxGram?: string | undefined;
+  maxGram?: bigint | undefined;
 }
 /** A standard tokenizer that splits text on word boundaries and removes punctuation. It follows the Unicode Text Segmentation rules as specified in Unicode Standard Annex #29. Example: Input text: `Hello, world! How are you?` Output tokens: `[Hello, world, How, are, you]` */
 export interface StandardTokenizer {}
@@ -146,7 +146,7 @@ export interface MeanCombinationStrategy {
 /** https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf */
 export interface ReciprocalRankFusionCombinationStrategy {
   /** The parameter k for RRFscore. Default is 60 */
-  k?: string | undefined;
+  k?: bigint | undefined;
 }
 /** Combination strategy for merging rankings from different indices */
 export interface CombinationStrategy {
@@ -389,14 +389,14 @@ function __c1(j: number): any {
           expirationPolicy: S.String.pipe(
             S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
           ),
-          ttlDays: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ttlDays: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          maxChunkSizeTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
-          chunkOverlapTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
+          maxChunkSizeTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          chunkOverlapTokens: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "StaticChunkingStrategy" });
     case 8:
@@ -408,8 +408,8 @@ function __c1(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          minGram: S.optional(S.String),
-          maxGram: S.optional(S.String),
+          minGram: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxGram: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "NgramTokenizer" });
     case 10:
@@ -446,7 +446,7 @@ function __c1(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          k: S.optional(S.String),
+          k: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReciprocalRankFusionCombinationStrategy" });
     case 16:

@@ -216,12 +216,12 @@ export interface CreateEgressPolicyRequest {
 }
 export interface CreateEgressPolicyResponse {
   /** The revision of the created policy. */
-  revision: string;
+  revision: bigint;
 }
 export interface DeleteEgressPolicyRequest {
   tag?: string | undefined;
   /** If set, only delete if the policy revision matches. Obtain the current value from GetEgressPolicy. */
-  matchRevision?: string | undefined;
+  matchRevision?: bigint | undefined;
 }
 export interface DeleteEgressPolicyResponse {}
 export interface GetEgressPolicyRequest {
@@ -230,13 +230,13 @@ export interface GetEgressPolicyRequest {
 export interface GetEgressPolicyResponse {
   policy?: EgressPolicy | undefined;
   /** The current revision of the policy. */
-  revision: string;
+  revision: bigint;
 }
 export interface ListEgressPoliciesRequest {}
 export interface ListEgressPoliciesResponseEgressPolicyEntry {
   policy?: EgressPolicy | undefined;
   /** The current revision of the policy. */
-  revision: string;
+  revision: bigint;
 }
 export type ListEgressPoliciesResponseEgressPolicyEntryList =
   Array<ListEgressPoliciesResponseEgressPolicyEntry>;
@@ -246,11 +246,11 @@ export interface ListEgressPoliciesResponse {
 export interface UpdateEgressPolicyRequest {
   policy?: EgressPolicy | undefined;
   /** Only update if the policy revision matches. Obtain the current value from GetEgressPolicy. */
-  matchRevision?: string | undefined;
+  matchRevision?: bigint | undefined;
 }
 export interface UpdateEgressPolicyResponse {
   /** The revision of the updated policy. */
-  revision: string;
+  revision: bigint;
 }
 export type CreateEgressPolicyError =
   | InvalidArgument
@@ -451,7 +451,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policy: S.optional(__S(91, __c5, 11)),
-          matchRevision: S.optional(S.String),
+          matchRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -483,7 +483,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revision: S.String.pipe(S.withDecodingDefaultKey("0")),
+          revision: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "CreateEgressPolicyResponse" });
   }
@@ -584,7 +584,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tag: S.optional(S.String),
-          matchRevision: S.optional(S.String),
+          matchRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -617,7 +617,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policy: S.optional(__S(91, __c5, 11)),
-          revision: S.String.pipe(S.withDecodingDefaultKey("0")),
+          revision: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetEgressPolicyResponse" });
   }

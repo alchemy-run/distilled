@@ -267,7 +267,7 @@ export interface ActiveZoneMinutes {
   /** Required. Observed interval. */
   interval?: ObservationTimeInterval | undefined;
   /** Required. Number of Active Zone Minutes earned in the given time interval. Note: active_zone_minutes equals to 1 for low intensity (fat burn) zones or 2 for high intensity zones (cardio, peak). */
-  activeZoneMinutes?: string | undefined;
+  activeZoneMinutes?: bigint | undefined;
   /** Required. Heart rate zone in which the active zone minutes have been earned, in the given time interval. */
   heartRateZone?: ActiveZoneMinutesHeartRateZoneEnum | (string & {}) | undefined;
 }
@@ -276,14 +276,14 @@ export interface Altitude {
   /** Required. Observed interval. */
   interval?: ObservationTimeInterval | undefined;
   /** Required. Altitude gain in millimeters over the observed interval. Must be in the range `[-1000000000, 1000000000]`. */
-  gainMillimeters?: string | undefined;
+  gainMillimeters?: bigint | undefined;
 }
 /** Gained elevation measured in floors over the time interval */
 export interface Floors {
   /** Required. Observed interval */
   interval?: ObservationTimeInterval | undefined;
   /** Required. Number of floors in the recorded interval. Must be in the range `[0, 1000000]`. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type SwimLengthsDataSwimStrokeTypeEnum =
   | "SWIM_STROKE_TYPE_UNSPECIFIED"
@@ -298,7 +298,7 @@ export interface SwimLengthsData {
   /** Required. Swim stroke type. */
   swimStrokeType?: SwimLengthsDataSwimStrokeTypeEnum | (string & {}) | undefined;
   /** Required. Number of strokes in the lap. */
-  strokeCount?: string | undefined;
+  strokeCount?: bigint | undefined;
 }
 export type VO2MaxMeasurementMethodEnum =
   | "MEASUREMENT_METHOD_UNSPECIFIED"
@@ -517,7 +517,7 @@ export interface DailyRestingHeartRate {
   /** Optional. Metadata for the daily resting heart rate. */
   dailyRestingHeartRateMetadata?: DailyRestingHeartRateMetadata | undefined;
   /** Required. The resting heart rate value in beats per minute. */
-  beatsPerMinute?: string | undefined;
+  beatsPerMinute?: bigint | undefined;
   /** Required. Date (in the user's timezone) of the resting heart rate measurement. */
   date?: Health_Date | undefined;
 }
@@ -548,11 +548,11 @@ export type HeartRateZoneHeartRateZoneTypeEnum =
 /** The heart rate zone. */
 export interface HeartRateZone {
   /** Required. Minimum heart rate for this zone in beats per minute. */
-  minBeatsPerMinute?: string | undefined;
+  minBeatsPerMinute?: bigint | undefined;
   /** Required. The heart rate zone type. */
   heartRateZoneType?: HeartRateZoneHeartRateZoneTypeEnum | (string & {}) | undefined;
   /** Required. Maximum heart rate for this zone in beats per minute. */
-  maxBeatsPerMinute?: string | undefined;
+  maxBeatsPerMinute?: bigint | undefined;
 }
 export type HeartRateZoneList = Array<HeartRateZone>;
 /** User's heart rate zone thresholds based on the Karvonen algorithm for a specific day. */
@@ -612,23 +612,23 @@ export interface StageSummary {
   /** Output only. Sleep stage type: AWAKE, DEEP, REM, LIGHT etc. */
   type?: StageSummaryTypeEnum | (string & {}) | undefined;
   /** Output only. Number of sleep stages segments. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Output only. Total duration in minutes of a sleep stage. */
-  minutes?: string | undefined;
+  minutes?: bigint | undefined;
 }
 export type StageSummaryList = Array<StageSummary>;
 /** Sleep summary: metrics and stages summary. */
 export interface SleepSummary {
   /** Output only. Minutes after wake up calculated by restlessness algorithm. */
-  minutesAfterWakeUp?: string | undefined;
+  minutesAfterWakeUp?: bigint | undefined;
   /** Output only. Total number of minutes asleep. For classic sleep it is the sum of ASLEEP stages (excluding AWAKE and RESTLESS). For "stages" sleep it is the sum of LIGHT, REM and DEEP stages (excluding AWAKE). */
-  minutesAsleep?: string | undefined;
+  minutesAsleep?: bigint | undefined;
   /** Output only. Minutes to fall asleep calculated by restlessness algorithm. */
-  minutesToFallAsleep?: string | undefined;
+  minutesToFallAsleep?: bigint | undefined;
   /** Output only. Delta between wake time and bedtime. It is the sum of all stages. */
-  minutesInSleepPeriod?: string | undefined;
+  minutesInSleepPeriod?: bigint | undefined;
   /** Output only. Total number of minutes awake. It is a sum of all AWAKE stages. */
-  minutesAwake?: string | undefined;
+  minutesAwake?: bigint | undefined;
   /** Output only. List of summaries (total duration and segment count) per each sleep stage type. */
   stagesSummary?: StageSummaryList | undefined;
 }
@@ -772,7 +772,7 @@ export interface ActiveMinutesByActivityLevel {
   /** Required. The level of activity. */
   activityLevel?: ActiveMinutesByActivityLevelActivityLevelEnum | (string & {}) | undefined;
   /** Required. Number of whole minutes spent in activity. */
-  activeMinutes?: string | undefined;
+  activeMinutes?: bigint | undefined;
 }
 export type ActiveMinutesByActivityLevelList = Array<ActiveMinutesByActivityLevel>;
 /** Record of active minutes in a given time interval. */
@@ -1087,7 +1087,7 @@ export interface Height {
   /** Required. The time at which the height was recorded. */
   sampleTime?: ObservationSampleTime | undefined;
   /** Required. Height of the user in millimeters. Must be in the range `[0, 3000]`. */
-  heightMillimeters?: string | undefined;
+  heightMillimeters?: bigint | undefined;
 }
 export type TimeInHeartRateZoneHeartRateZoneTypeEnum =
   | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
@@ -1144,7 +1144,7 @@ export interface Electrocardiogram {
   /** Optional. The sampling frequency of waveform samples in hertz. */
   samplingFrequencyHertz?: number | undefined;
   /** Optional. Average heart rate recorded during ECG reading in beats per minute. */
-  beatsPerMinuteAvg?: string | undefined;
+  beatsPerMinuteAvg?: bigint | undefined;
   /** Output only. The meta information for the compatible device used to conduct the measurement. ECG measurements typically populate `firmware_version`, `feature_version`, and `device_model`. */
   medicalDeviceInfo?: MedicalDeviceInfo | undefined;
   /** Optional. An array of voltage values representing lead I ECG values. Each sample represents voltage difference in ECG graph. The first value in array corresponds to the start of the reading. */
@@ -1554,11 +1554,11 @@ export interface TimeInHeartRateZones {
 /** Mobility workouts specific metrics */
 export interface MobilityMetrics {
   /** Optional. Distance off the ground your center of mass moves with each stride while running */
-  avgVerticalOscillationMillimeters?: string | undefined;
+  avgVerticalOscillationMillimeters?: bigint | undefined;
   /** Optional. Cadence is a measure of the frequency of your foot strikes. Steps / min in real time during workout. */
   avgCadenceStepsPerMinute?: number | undefined;
   /** Optional. Stride length is a measure of the distance covered by a single stride */
-  avgStrideLengthMillimeters?: string | undefined;
+  avgStrideLengthMillimeters?: bigint | undefined;
   /** Optional. The ground contact time for a particular stride is the amount of time for which the foot was in contact with the ground on that stride */
   avgGroundContactTimeDuration?: string | undefined;
   /** Optional. Vertical oscillation/stride length between [5.0, 11.0]. */
@@ -1567,17 +1567,17 @@ export interface MobilityMetrics {
 /** Summary metrics for an exercise. */
 export interface MetricsSummary {
   /** Optional. Average heart rate during the exercise. */
-  averageHeartRateBeatsPerMinute?: string | undefined;
+  averageHeartRateBeatsPerMinute?: bigint | undefined;
   /** Optional. Total calories burned by the user during the exercise. */
   caloriesKcal?: number | undefined;
   /** Optional. Total steps taken during the exercise. */
-  steps?: string | undefined;
+  steps?: bigint | undefined;
   /** Optional. Total distance covered by the user during the exercise. */
   distanceMillimeters?: number | undefined;
   /** Optional. Time spent in each heart rate zone. */
   heartRateZoneDurations?: TimeInHeartRateZones | undefined;
   /** Optional. Total active zone minutes for the exercise. */
-  activeZoneMinutes?: string | undefined;
+  activeZoneMinutes?: bigint | undefined;
   /** Optional. Mobility workouts specific metrics. Only present in the advanced running exercises. */
   mobilityMetrics?: MobilityMetrics | undefined;
   /** Optional. Average pace in seconds per meter. */
@@ -1614,7 +1614,7 @@ export interface ExerciseMetadata {
   /** Optional. Whether the exercise had GPS tracking. */
   hasGps?: boolean | undefined;
   /** Optional. Pool length in millimeters. Only present in the swimming exercises. */
-  poolLengthMillimeters?: string | undefined;
+  poolLengthMillimeters?: bigint | undefined;
 }
 export type ExerciseEventExerciseEventTypeEnum =
   | "EXERCISE_EVENT_TYPE_UNSPECIFIED"
@@ -1679,7 +1679,7 @@ export interface DailyHeartRateVariability {
   /** Optional. A user's average heart rate variability calculated using the root mean square of successive differences (RMSSD) in times between heartbeats. */
   averageHeartRateVariabilityMilliseconds?: number | undefined;
   /** Optional. Non-REM heart rate */
-  nonRemHeartRateBeatsPerMinute?: string | undefined;
+  nonRemHeartRateBeatsPerMinute?: bigint | undefined;
 }
 export type DailyVO2MaxCardioFitnessLevelEnum =
   | "CARDIO_FITNESS_LEVEL_UNSPECIFIED"
@@ -1770,7 +1770,7 @@ export interface IrregularRhythmNotification {
 /** Step count over the time interval. */
 export interface Steps {
   /** Required. Number of steps in the recorded interval. Must be in the range `[0, 1000000]`. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Required. Observed interval. */
   interval?: ObservationTimeInterval | undefined;
 }
@@ -1779,7 +1779,7 @@ export interface Distance {
   /** Required. Observed interval. */
   interval?: ObservationTimeInterval | undefined;
   /** Required. Distance in millimeters over the observed interval. Must be in the range `[0, 1000000000]`. */
-  millimeters?: string | undefined;
+  millimeters?: bigint | undefined;
 }
 export type NutritionLogMealTypeEnum =
   | "MEAL_TYPE_UNSPECIFIED"
@@ -1875,7 +1875,7 @@ export interface HeartRateMetadata {
 /** A heart rate measurement. */
 export interface HeartRate {
   /** Required. The heart rate value in beats per minute. Must be in the range `[1, 300]`. */
-  beatsPerMinute?: string | undefined;
+  beatsPerMinute?: bigint | undefined;
   /** Required. Observation time */
   sampleTime?: ObservationSampleTime | undefined;
   /** Optional. Metadata about the heart rate sample. */
@@ -2007,16 +2007,16 @@ export interface DailyRollUpUsersDataTypesDataPointsRequest extends DailyRollUpD
 /** Represents the result of the rollup of the active zone minutes data type. */
 export interface ActiveZoneMinutesRollupValue {
   /** Active zone minutes in `HeartRateZone.CARDIO`. */
-  sumInCardioHeartZone?: string | undefined;
+  sumInCardioHeartZone?: bigint | undefined;
   /** Active zone minutes in `HeartRateZone.FAT_BURN`. */
-  sumInFatBurnHeartZone?: string | undefined;
+  sumInFatBurnHeartZone?: bigint | undefined;
   /** Active zone minutes in `HeartRateZone.PEAK`. */
-  sumInPeakHeartZone?: string | undefined;
+  sumInPeakHeartZone?: bigint | undefined;
 }
 /** Represents the result of the rollup of the user's altitude. */
 export interface AltitudeRollupValue {
   /** Sum of the altitude gain in millimeters. */
-  gainMillimetersSum?: string | undefined;
+  gainMillimetersSum?: bigint | undefined;
 }
 export type WeightQuantityRollupUserProvidedUnitLastEnum =
   | "WEIGHT_UNIT_UNSPECIFIED"
@@ -2136,7 +2136,7 @@ export interface HydrationLogRollupValue {
 /** Represents the result of the rollup of the user's floors. */
 export interface FloorsRollupValue {
   /** Sum of the floors count. */
-  countSum?: string | undefined;
+  countSum?: bigint | undefined;
 }
 /** Represents the result of the rollup of active energy burned. */
 export interface ActiveEnergyBurnedRollupValue {
@@ -2155,7 +2155,7 @@ export interface CoreBodyTemperatureRollupValue {
 /** Represents the result of the rollup of the swim lengths data type. */
 export interface SwimLengthsDataRollupValue {
   /** Total number of swim strokes in the interval. */
-  strokeCountSum?: string | undefined;
+  strokeCountSum?: bigint | undefined;
 }
 export type CaloriesInHeartRateZoneValueHeartRateZoneEnum =
   | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
@@ -2194,7 +2194,7 @@ export type ActiveMinutesRollupByActivityLevelActivityLevelEnum =
 /** Active minutes by activity level. */
 export interface ActiveMinutesRollupByActivityLevel {
   /** Number of whole minutes spent in activity. */
-  activeMinutesSum?: string | undefined;
+  activeMinutesSum?: bigint | undefined;
   /** The level of activity. */
   activityLevel?: ActiveMinutesRollupByActivityLevelActivityLevelEnum | undefined;
 }
@@ -2231,7 +2231,7 @@ export interface SedentaryPeriodRollupValue {
 /** Represents the result of the rollup of the steps data type. */
 export interface StepsRollupValue {
   /** Total number of steps in the interval. */
-  countSum?: string | undefined;
+  countSum?: bigint | undefined;
 }
 /** Represents the result of the rollup of the user's daily heart rate variability personal range. */
 export interface HeartRateVariabilityPersonalRangeRollupValue {
@@ -2289,7 +2289,7 @@ export interface RestingHeartRatePersonalRangeRollupValue {
 /** Result of the rollup of the user's distance. */
 export interface DistanceRollupValue {
   /** Sum of the distance in millimeters. */
-  millimetersSum?: string | undefined;
+  millimetersSum?: bigint | undefined;
 }
 /** Represents the result of the rollup of the heart rate data type. */
 export interface HeartRateRollupValue {
@@ -4353,7 +4353,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           samplingFrequencyHertz: S.optional(S.Number),
-          beatsPerMinuteAvg: S.optional(S.String),
+          beatsPerMinuteAvg: S.optional(S.BigInt.pipe(T.BigIntString())),
           medicalDeviceInfo: S.optional(__S(1132, __c35, 12)),
           waveformSamples: S.optional(__S(1133, __c35, 13)),
           leadNumber: S.optional(S.Number),
@@ -4464,7 +4464,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           interval: S.optional(__S(1152, __c36, 0)),
-          activeZoneMinutes: S.optional(S.String),
+          activeZoneMinutes: S.optional(S.BigInt.pipe(T.BigIntString())),
           heartRateZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActiveZoneMinutes" });
@@ -4472,14 +4472,14 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           interval: S.optional(__S(1152, __c36, 0)),
-          gainMillimeters: S.optional(S.String),
+          gainMillimeters: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Altitude" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           interval: S.optional(__S(1152, __c36, 0)),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Floors" });
     case 4:
@@ -4487,7 +4487,7 @@ function __c36(j: number): any {
         S.Struct({
           interval: S.optional(__S(1152, __c36, 0)),
           swimStrokeType: S.optional(S.String),
-          strokeCount: S.optional(S.String),
+          strokeCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SwimLengthsData" });
     case 5:
@@ -4557,7 +4557,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dailyRestingHeartRateMetadata: S.optional(__S(1164, __c36, 12)),
-          beatsPerMinute: S.optional(S.String),
+          beatsPerMinute: S.optional(S.BigInt.pipe(T.BigIntString())),
           date: S.optional(__S(1248, __c39, 0)),
         }),
       ).annotate({ identifier: "DailyRestingHeartRate" });
@@ -4580,9 +4580,9 @@ function __c36(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          minBeatsPerMinute: S.optional(S.String),
+          minBeatsPerMinute: S.optional(S.BigInt.pipe(T.BigIntString())),
           heartRateZoneType: S.optional(S.String),
-          maxBeatsPerMinute: S.optional(S.String),
+          maxBeatsPerMinute: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HeartRateZone" });
     case 17:
@@ -4609,8 +4609,8 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          count: S.optional(S.String),
-          minutes: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minutes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "StageSummary" });
     case 21:
@@ -4618,11 +4618,11 @@ function __c36(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          minutesAfterWakeUp: S.optional(S.String),
-          minutesAsleep: S.optional(S.String),
-          minutesToFallAsleep: S.optional(S.String),
-          minutesInSleepPeriod: S.optional(S.String),
-          minutesAwake: S.optional(S.String),
+          minutesAfterWakeUp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minutesAsleep: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minutesToFallAsleep: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minutesInSleepPeriod: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minutesAwake: S.optional(S.BigInt.pipe(T.BigIntString())),
           stagesSummary: S.optional(__S(1173, __c36, 21)),
         }),
       ).annotate({ identifier: "SleepSummary" });
@@ -4696,7 +4696,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           activityLevel: S.optional(S.String),
-          activeMinutes: S.optional(S.String),
+          activeMinutes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ActiveMinutesByActivityLevel" });
   }
@@ -4757,7 +4757,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sampleTime: S.optional(__S(1157, __c36, 5)),
-          heightMillimeters: S.optional(S.String),
+          heightMillimeters: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Height" });
     case 9:
@@ -4793,9 +4793,9 @@ function __c37(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          avgVerticalOscillationMillimeters: S.optional(S.String),
+          avgVerticalOscillationMillimeters: S.optional(S.BigInt.pipe(T.BigIntString())),
           avgCadenceStepsPerMinute: S.optional(S.Number),
-          avgStrideLengthMillimeters: S.optional(S.String),
+          avgStrideLengthMillimeters: S.optional(S.BigInt.pipe(T.BigIntString())),
           avgGroundContactTimeDuration: S.optional(S.String),
           avgVerticalRatio: S.optional(S.Number),
         }),
@@ -4803,12 +4803,12 @@ function __c37(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          averageHeartRateBeatsPerMinute: S.optional(S.String),
+          averageHeartRateBeatsPerMinute: S.optional(S.BigInt.pipe(T.BigIntString())),
           caloriesKcal: S.optional(S.Number),
-          steps: S.optional(S.String),
+          steps: S.optional(S.BigInt.pipe(T.BigIntString())),
           distanceMillimeters: S.optional(S.Number),
           heartRateZoneDurations: S.optional(__S(1196, __c37, 12)),
-          activeZoneMinutes: S.optional(S.String),
+          activeZoneMinutes: S.optional(S.BigInt.pipe(T.BigIntString())),
           mobilityMetrics: S.optional(__S(1197, __c37, 13)),
           averagePaceSecondsPerMeter: S.optional(S.Number),
           averageSpeedMillimetersPerSecond: S.optional(S.Number),
@@ -4835,7 +4835,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hasGps: S.optional(S.Boolean),
-          poolLengthMillimeters: S.optional(S.String),
+          poolLengthMillimeters: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ExerciseMetadata" });
     case 18:
@@ -4872,7 +4872,7 @@ function __c37(j: number): any {
           entropy: S.optional(S.Number),
           deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds: S.optional(S.Number),
           averageHeartRateVariabilityMilliseconds: S.optional(S.Number),
-          nonRemHeartRateBeatsPerMinute: S.optional(S.String),
+          nonRemHeartRateBeatsPerMinute: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DailyHeartRateVariability" });
     case 22:
@@ -4902,7 +4902,7 @@ function __c37(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           interval: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "Steps" });
@@ -4910,7 +4910,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           interval: S.optional(__S(1152, __c36, 0)),
-          millimeters: S.optional(S.String),
+          millimeters: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Distance" });
     case 27:
@@ -4975,7 +4975,7 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          beatsPerMinute: S.optional(S.String),
+          beatsPerMinute: S.optional(S.BigInt.pipe(T.BigIntString())),
           sampleTime: S.optional(__S(1157, __c36, 5)),
           metadata: S.optional(__S(1216, __c38, 0)),
         }),
@@ -5109,15 +5109,15 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sumInCardioHeartZone: S.optional(S.String),
-          sumInFatBurnHeartZone: S.optional(S.String),
-          sumInPeakHeartZone: S.optional(S.String),
+          sumInCardioHeartZone: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sumInFatBurnHeartZone: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sumInPeakHeartZone: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ActiveZoneMinutesRollupValue" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gainMillimetersSum: S.optional(S.String),
+          gainMillimetersSum: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AltitudeRollupValue" });
     case 2:
@@ -5169,7 +5169,7 @@ function __c42(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          countSum: S.optional(S.String),
+          countSum: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FloorsRollupValue" });
     case 10:
@@ -5189,7 +5189,7 @@ function __c42(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          strokeCountSum: S.optional(S.String),
+          strokeCountSum: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SwimLengthsDataRollupValue" });
     case 13:
@@ -5222,7 +5222,7 @@ function __c42(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          activeMinutesSum: S.optional(S.String),
+          activeMinutesSum: S.optional(S.BigInt.pipe(T.BigIntString())),
           activityLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActiveMinutesRollupByActivityLevel" });
@@ -5287,7 +5287,7 @@ function __c42(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          millimetersSum: S.optional(S.String),
+          millimetersSum: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DistanceRollupValue" });
     case 31:

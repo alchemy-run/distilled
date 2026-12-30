@@ -25,6 +25,14 @@ describe("core/config", () => {
     expect(Option.isNone(out.project)).toBe(true);
   });
 
+  test("reads a variable whose name starts another variable's name", async () => {
+    const provider = ConfigProvider.fromEnv({ env: { TOKEN: "a", TOKEN_ID: "b" } });
+    const value = await Effect.runPromise(
+      Config.String("TOKEN").pipe(Effect.provide(ConfigProvider.layer(provider))),
+    );
+    expect(value).toBe("a");
+  });
+
   test("a missing required value fails with tag ConfigError", async () => {
     const exit = await Effect.runPromise(
       Effect.result(Config.String("NOPE_NOT_SET").pipe(withEnv({}))),

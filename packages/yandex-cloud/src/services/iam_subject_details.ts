@@ -203,7 +203,7 @@ export interface ListSubjectsRequest {
   /** A filter expression in CEL (Common Expression Language) that filters subjects listed in the response. */
   filter?: string | undefined;
   /** The maximum number of subjects to return per response */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token */
   pageToken?: string | undefined;
   /** A mask that specifies which fields of the subjects to return */
@@ -446,7 +446,7 @@ function __c4(j: number): any {
         S.Struct({
           resourceContext: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           fieldMask: S.optional(S.String.pipe(T.Query())),
         }).pipe(

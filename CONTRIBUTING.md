@@ -19,6 +19,8 @@ by number. The ones that most often send a pull request back:
   behaviour, such as credentials and protocols, are welcome (rule 9).
 - A credentials layer calls the provider's token, sign-in or refresh
   endpoint through a generated operation, not a hand-built request (rule 20).
+- An SDK supports only the latest version of its provider's API. Do not add
+  code for older versions (rule 21).
 - Shipped SDK code fails only with typed Effect errors. Run `pnpm lint`
   before you push (rule 4).
 - The pull request body names the operation, the request and the real

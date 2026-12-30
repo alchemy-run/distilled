@@ -354,7 +354,7 @@ export interface Node {
   /** Optional. Boot disk configuration. */
   bootDiskConfig?: BootDiskConfig | undefined;
   /** Output only. The unique identifier for the TPU Node. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** The additional data disks for the Node. */
   dataDisks?: AttachedDiskList | undefined;
   /** Output only. Protection tier for the workload which specifies the workload expectations in the event of infrastructure failures at data center (e.g. power and/or cooling failures). */
@@ -2060,7 +2060,7 @@ function __c28(j: number): any {
           shieldedInstanceConfig: S.optional(__S(458, __c28, 10)),
           multisliceNode: S.optional(S.Boolean),
           bootDiskConfig: S.optional(__S(460, __c28, 12)),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           dataDisks: S.optional(__S(462, __c28, 14)),
           protectionTier: S.optional(S.String),
         }),

@@ -172,7 +172,7 @@ export interface ErrorSummary {
   /** Required. The canonical error code. */
   errorCode?: ErrorSummaryErrorCodeEnum | (string & {}) | undefined;
   /** Required. Number of errors encountered per `error_code`. */
-  errorCount?: string | undefined;
+  errorCount?: bigint | undefined;
   /** Required. Sample error logs. */
   errorLogEntries?: ErrorLogEntryList | undefined;
 }
@@ -357,21 +357,21 @@ export interface LoggingConfig {
 /** Describes details about the progress of the job. */
 export interface Counters {
   /** Output only. The number of objects that failed due to user errors or service errors. */
-  failedObjectCount?: string | undefined;
+  failedObjectCount?: bigint | undefined;
   /** Output only. Number of objects completed. */
-  succeededObjectCount?: string | undefined;
+  succeededObjectCount?: bigint | undefined;
   /** Output only. Number of object custom contexts created. This field is only populated for jobs with the UpdateObjectCustomContext transformation. */
-  objectCustomContextsCreated?: string | undefined;
+  objectCustomContextsCreated?: bigint | undefined;
   /** Output only. Number of object custom contexts updated. This counter tracks custom contexts where the key already existed, but the payload was modified. This field is only populated for jobs with the UpdateObjectCustomContext transformation. */
-  objectCustomContextsUpdated?: string | undefined;
+  objectCustomContextsUpdated?: bigint | undefined;
   /** Output only. Number of bytes found from source. This field is only populated for jobs with a prefix list object configuration. */
-  totalBytesFound?: string | undefined;
+  totalBytesFound?: bigint | undefined;
   /** Output only. Number of object custom contexts deleted. This field is only populated for jobs with the UpdateObjectCustomContext transformation. */
-  objectCustomContextsDeleted?: string | undefined;
+  objectCustomContextsDeleted?: bigint | undefined;
   /** Output only. Number of objects listed. */
-  totalObjectCount?: string | undefined;
+  totalObjectCount?: bigint | undefined;
   /** Output only. The total number of bytes affected by the transformation. For example, this counts bytes deleted for `DeleteObject` operations and bytes rewritten for `RewriteObject` operations. */
-  totalBytesTransformed?: string | undefined;
+  totalBytesTransformed?: bigint | undefined;
 }
 /** Describes options to delete an object. */
 export interface DeleteObject {
@@ -1212,7 +1212,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           errorCode: S.optional(S.String),
-          errorCount: S.optional(S.String),
+          errorCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           errorLogEntries: S.optional(__S(417, __c13, 1)),
         }),
       ).annotate({ identifier: "ErrorSummary" });
@@ -1339,14 +1339,14 @@ function __c13(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          failedObjectCount: S.optional(S.String),
-          succeededObjectCount: S.optional(S.String),
-          objectCustomContextsCreated: S.optional(S.String),
-          objectCustomContextsUpdated: S.optional(S.String),
-          totalBytesFound: S.optional(S.String),
-          objectCustomContextsDeleted: S.optional(S.String),
-          totalObjectCount: S.optional(S.String),
-          totalBytesTransformed: S.optional(S.String),
+          failedObjectCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          succeededObjectCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectCustomContextsCreated: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectCustomContextsUpdated: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalBytesFound: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectCustomContextsDeleted: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalObjectCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalBytesTransformed: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Counters" });
     case 22:

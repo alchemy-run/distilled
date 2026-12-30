@@ -420,7 +420,7 @@ export interface Backup {
   /** Output only. Human-readable description of why the backup is in the current `state`. This field is only meant for human readability and should not be used programmatically as this field is not guaranteed to be consistent. */
   stateReason?: string | undefined;
   /** Output only. The size of the config backup in bytes. */
-  configBackupSizeBytes?: string | undefined;
+  configBackupSizeBytes?: bigint | undefined;
   /** Output only. Whether or not the Backup contains volume data. Controlled by the parent BackupPlan's include_volume_data value. */
   containsVolumeData?: boolean | undefined;
   /** Output only. `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a backup from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform backup updates in order to avoid race conditions: An `etag` is returned in the response to `GetBackup`, and systems are expected to put that etag in the request to `UpdateBackup` or `DeleteBackup` to ensure that their change will be applied to the same version of the resource. */
@@ -446,7 +446,7 @@ export interface Backup {
   /** Output only. The customer managed encryption key that was used to encrypt the Backup's artifacts. Inherited from the parent BackupPlan's encryption_key value. */
   encryptionKey?: EncryptionKey | undefined;
   /** Output only. The total size of the Backup in bytes = config backup size + sum(volume backup sizes) */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** Output only. The total number of user managed namespaces contained in the Backup. */
   namespaceCount?: number | undefined;
   /** Output only. The total number of Kubernetes Pods contained in the Backup. */
@@ -1101,7 +1101,7 @@ export interface VolumeBackup {
   /** Output only. A storage system-specific opaque handle to the underlying volume backup. */
   volumeBackupHandle?: string | undefined;
   /** Output only. The minimum size of the disk to which this VolumeBackup can be restored. */
-  diskSizeBytes?: string | undefined;
+  diskSizeBytes?: bigint | undefined;
   /** Output only. A human readable message explaining why the VolumeBackup is in its current state. This field is only meant for human consumption and should not be used programmatically as this field is not guaranteed to be consistent. */
   stateMessage?: string | undefined;
   /** Output only. The timestamp when the associated underlying volume backup operation completed. */
@@ -1115,7 +1115,7 @@ export interface VolumeBackup {
   /** Output only. The timestamp when this VolumeBackup resource was last updated. */
   updateTime?: string | undefined;
   /** Output only. The aggregate size of the underlying artifacts associated with this VolumeBackup in the backup storage. This may change over time when multiple backups of the same volume share the same backup storage location. In particular, this is likely to increase in size when the immediately preceding backup of the same volume is deleted. */
-  storageBytes?: string | undefined;
+  storageBytes?: bigint | undefined;
   /** Output only. A reference to the source Kubernetes PVC from which this VolumeBackup was created. */
   sourcePvc?: NamespacedName | undefined;
   /** Output only. The timestamp when this VolumeBackup resource was created. */
@@ -3803,14 +3803,14 @@ function __c25(j: number): any {
         S.Struct({
           uid: S.optional(S.String),
           volumeBackupHandle: S.optional(S.String),
-          diskSizeBytes: S.optional(S.String),
+          diskSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           stateMessage: S.optional(S.String),
           completeTime: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
           etag: S.optional(S.String),
           state: S.optional(S.String),
           updateTime: S.optional(S.String),
-          storageBytes: S.optional(S.String),
+          storageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           sourcePvc: S.optional(__S(1136, __c71, 0)),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
@@ -5145,7 +5145,7 @@ function __c87(j: number): any {
           manual: S.optional(S.Boolean),
           satisfiesPzs: S.optional(S.Boolean),
           stateReason: S.optional(S.String),
-          configBackupSizeBytes: S.optional(S.String),
+          configBackupSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           containsVolumeData: S.optional(S.Boolean),
           etag: S.optional(S.String),
           uid: S.optional(S.String),
@@ -5158,7 +5158,7 @@ function __c87(j: number): any {
           description: S.optional(S.String),
           deleteLockExpireTime: S.optional(S.String),
           encryptionKey: S.optional(__S(1088, __c68, 0)),
-          sizeBytes: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           namespaceCount: S.optional(S.Number),
           podCount: S.optional(S.Number),
           resourceCount: S.optional(S.Number),

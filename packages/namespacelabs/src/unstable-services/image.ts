@@ -225,7 +225,7 @@ export interface ImageBlueprint {
   /** Build state per deployment site (e.g. "ord", "iad"). */
   state: ImageBlueprintStatePerSiteMap;
   /** Internal metadata version, incremented on each update. */
-  metadataVersion: string;
+  metadataVersion: bigint;
   /** The most recent build status across all sites. */
   status?: ImageBlueprintStatus | undefined;
   /** Timestamp of when the status was last updated (in UTC). */
@@ -583,7 +583,7 @@ function __c3(j: number): any {
           spec: S.optional(__S(53, __c3, 5)),
           creatorId: S.String.pipe(S.withDecodingDefaultKey("")),
           state: __S(55, __c3, 7).pipe(S.withDecodingDefaultKey({})),
-          metadataVersion: S.String.pipe(S.withDecodingDefaultKey("0")),
+          metadataVersion: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           status: S.optional(__S(56, __c3, 8)),
           statusUpdatedAt: S.optional(S.String),
         }),

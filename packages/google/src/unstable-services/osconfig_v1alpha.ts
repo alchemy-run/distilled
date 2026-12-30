@@ -246,7 +246,7 @@ export interface OSPolicyResourceFileGcs {
   /** Required. Name of the Cloud Storage object. */
   object?: string | undefined;
   /** Generation number of the Cloud Storage object. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 /** Specifies a file available via some URI. */
 export interface OSPolicyResourceFileRemote {
@@ -1947,7 +1947,7 @@ function __c14(j: number): any {
         S.Struct({
           bucket: S.optional(S.String),
           object: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "OSPolicyResourceFileGcs" });
     case 12:

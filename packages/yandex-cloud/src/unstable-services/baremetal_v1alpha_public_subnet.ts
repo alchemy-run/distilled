@@ -32,7 +32,7 @@ const TELEMETRY = {
 /** Automatic CIDR allocation configuration. */
 export interface CreatePublicSubnetRequestAutoAllocation {
   /** Prefix length of the public subnet CIDR block. */
-  prefixLength?: string | undefined;
+  prefixLength?: bigint | undefined;
 }
 /** Manual CIDR allocation configuration. */
 export interface CreatePublicSubnetRequestManualAllocation {
@@ -57,7 +57,7 @@ export interface CreatePublicSubnetRequest {
   /** IDs of the hardware pool that the public subnet belongs to. To get a list of available hardware pools, use the [HardwarePoolService.List] request. */
   hardwarePoolIds?: StringList | undefined;
   /** @deprecated Prefix length of the public subnet CIDR block. */
-  prefixLength?: string | undefined;
+  prefixLength?: bigint | undefined;
   /** Resource labels as `key:value` pairs. */
   labels?: StringMap | undefined;
 }
@@ -167,7 +167,7 @@ export interface GetPublicSubnetResponse {
   /** Type of the public subnet (static or ephemeral). */
   type: PublicSubnetType;
   /** Prefix length of the public subnet CIDR block. */
-  prefixLength: string;
+  prefixLength: bigint;
   /** CIDR block for the public subnet. */
   cidr: string;
   /** DHCP options for the public subnet. */
@@ -187,7 +187,7 @@ export interface ListOperationsRequest {
   /** ID of the PublicSubnet resource to list operations for. */
   publicSubnetId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPublicSubnetResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPublicSubnetOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -223,7 +223,7 @@ export interface ListPublicSubnetRequest {
   /** ID of the folder to list public subnets in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPublicSubnetResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPublicSubnetResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** By which column the listing should be ordered and in which direction, format is "createdAt desc". "id asc" if omitted. Supported fields: ["id", "name", "createdAt"]. Both snake_case and camelCase are supported for fields. */
@@ -250,7 +250,7 @@ export interface PublicSubnet {
   /** Type of the public subnet (static or ephemeral). */
   type: PublicSubnetType;
   /** Prefix length of the public subnet CIDR block. */
-  prefixLength: string;
+  prefixLength: bigint;
   /** CIDR block for the public subnet. */
   cidr: string;
   /** DHCP options for the public subnet. */
@@ -443,7 +443,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          prefixLength: S.optional(S.String),
+          prefixLength: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CreatePublicSubnetRequestAutoAllocation" });
     case 1:
@@ -462,7 +462,7 @@ function __c0(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           hardwarePoolIds: S.optional(__S(16, __c2, 0)),
-          prefixLength: S.optional(S.String),
+          prefixLength: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(17, __c2, 1)),
         }).pipe(
           T.Http({
@@ -582,7 +582,7 @@ function __c5(j: number): any {
           zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           hardwarePoolIds: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey([])),
           type: S.String.pipe(S.withDecodingDefaultKey("PUBLIC_SUBNET_TYPE_UNSPECIFIED")),
-          prefixLength: S.String.pipe(S.withDecodingDefaultKey("0")),
+          prefixLength: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           cidr: S.String.pipe(S.withDecodingDefaultKey("")),
           dhcpOptions: S.optional(__S(43, __c5, 3)),
           gatewayIp: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -600,7 +600,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           publicSubnetId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -628,7 +628,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

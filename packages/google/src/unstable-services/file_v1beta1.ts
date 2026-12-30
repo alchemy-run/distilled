@@ -165,13 +165,13 @@ export type NfsExportOptionsAccessModeEnum = "ACCESS_MODE_UNSPECIFIED" | "READ_O
 /** NFS export options specifications. */
 export interface NfsExportOptions {
   /** An integer representing the anonymous group id with a default value of 65534. Anon_gid may only be set with squash_mode of ROOT_SQUASH. An error will be returned if this field is specified for other squash_mode settings. */
-  anonGid?: string | undefined;
+  anonGid?: bigint | undefined;
   /** The security flavors allowed for mount operations. The default is AUTH_SYS. */
   securityFlavors?: NfsExportOptionsSecurityFlavorsItemEnumList | undefined;
   /** List of either an IPv4 addresses in the format `{octet1}.{octet2}.{octet3}.{octet4}` or CIDR ranges in the format `{octet1}.{octet2}.{octet3}.{octet4}/{mask size}` which may mount the file share. Overlapping IP ranges are not allowed, both within and across NfsExportOptions. An error will be returned. The limit is 64 IP ranges/addresses for each FileShareConfig among all NfsExportOptions. */
   ipRanges?: StringList | undefined;
   /** An integer representing the anonymous user id with a default value of 65534. Anon_uid may only be set with squash_mode of ROOT_SQUASH. An error will be returned if this field is specified for other squash_mode settings. */
-  anonUid?: string | undefined;
+  anonUid?: bigint | undefined;
   /** Optional. The source VPC network for ip_ranges. Required for instances using Private Service Connect, optional otherwise. If provided, must be the same network specified in the `NetworkConfig.network` field. */
   network?: string | undefined;
   /** Either NO_ROOT_SQUASH, for allowing root access on the exported directory, or ROOT_SQUASH, for not allowing root access. The default is NO_ROOT_SQUASH. */
@@ -189,7 +189,7 @@ export interface CreateFromSourceRequest {
   /** Optional. IP ACLs defining permissions/ACLs to apply to the newly created volume. */
   ipAcls?: NfsExportOptionsList | undefined;
   /** Optional. The limit for how much data can be written to this volume, in MiB. */
-  quota?: string | undefined;
+  quota?: bigint | undefined;
   /** The resource name of the backup to create from. Format: projects/{project}/locations/{location}/backups/{backup} */
   backup?: string | undefined;
 }
@@ -245,7 +245,7 @@ export type StringMap = { [key: string]: string | undefined };
 /** A Filestore backup. */
 export interface Backup {
   /** Output only. Amount of bytes that will be downloaded if the backup is restored */
-  downloadBytes?: string | undefined;
+  downloadBytes?: bigint | undefined;
   /** Output only. The service tier of the source Filestore instance that this backup is created from. */
   sourceInstanceTier?: BackupSourceInstanceTierEnum | (string & {}) | undefined;
   /** Output only. Reserved for future use. */
@@ -259,7 +259,7 @@ export interface Backup {
   /** A description of the backup with 2048 characters or less. Requests with longer descriptions will be rejected. */
   description?: string | undefined;
   /** Output only. Capacity of the source file share when the backup was created. */
-  capacityGb?: string | undefined;
+  capacityGb?: bigint | undefined;
   /** Immutable. KMS key name used for data encryption. */
   kmsKeyName?: string | undefined;
   /** The resource name of the source Filestore instance, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}`, used to create this backup. */
@@ -269,7 +269,7 @@ export interface Backup {
   /** Output only. The file system protocol of the source Filestore instance that this backup is created from. */
   fileSystemProtocol?: BackupFileSystemProtocolEnum | (string & {}) | undefined;
   /** Output only. The size of the storage used by the backup. As backups share storage, this number is expected to change with backup creation/deletion. */
-  storageBytes?: string | undefined;
+  storageBytes?: bigint | undefined;
   /** Optional. Input only. Immutable. Tag key-value pairs bound to this resource. Each key must be a namespaced name and each value a short name. Example: "123456789012/environment" : "production", "123456789013/costCenter" : "marketing" See the documentation for more information: - Namespaced name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_key - Short name: https://cloud.google.com/resource-manager/docs/tags/tags-creating-and-managing#retrieving_tag_value */
   tags?: StringMap | undefined;
   /** Output only. The time when the backup was created. */
@@ -290,12 +290,12 @@ export interface CreateProjectsLocationsBackupsRequest extends Backup {
 /** Fixed IOPS (input/output operations per second) parameters. */
 export interface FixedIOPS {
   /** Required. Maximum IOPS. */
-  maxIops?: string | undefined;
+  maxIops?: bigint | undefined;
 }
 /** IOPS per TB. Filestore defines TB as 1024^4 bytes (TiB). */
 export interface IOPSPerTB {
   /** Required. Maximum IOPS per TiB. */
-  maxIopsPerTb?: string | undefined;
+  maxIopsPerTb?: bigint | undefined;
 }
 /** Used for setting the performance configuration. If the user doesn't specify PerformanceConfig, automatically provision the default performance settings as described in https://cloud.google.com/filestore/docs/performance. Larger instances will be linearly set to more IOPS. If the instance's capacity is increased or decreased, its performance will be automatically adjusted upwards or downwards accordingly (respectively). */
 export interface PerformanceConfig {
@@ -415,21 +415,21 @@ export interface FileShareConfig {
   /** The resource name of the backup, in the format `projects/{project_id}/locations/{location_id}/backups/{backup_id}`, that this file share has been restored from. */
   sourceBackup?: string | undefined;
   /** File share capacity in gigabytes (GB). Filestore defines 1 GB as 1024^3 bytes. */
-  capacityGb?: string | undefined;
+  capacityGb?: bigint | undefined;
 }
 export type FileShareConfigList = Array<FileShareConfig>;
 /** The enforced performance limits, calculated from the instance's performance configuration. */
 export interface PerformanceLimits {
   /** Output only. The maximum read throughput in bytes per second. */
-  maxReadThroughputBps?: string | undefined;
+  maxReadThroughputBps?: bigint | undefined;
   /** Output only. The maximum IOPS. */
-  maxIops?: string | undefined;
+  maxIops?: bigint | undefined;
   /** Output only. The maximum write IOPS. */
-  maxWriteIops?: string | undefined;
+  maxWriteIops?: bigint | undefined;
   /** Output only. The maximumwrite throughput in bytes per second. */
-  maxWriteThroughputBps?: string | undefined;
+  maxWriteThroughputBps?: bigint | undefined;
   /** Output only. The maximum read IOPS. */
-  maxReadIops?: string | undefined;
+  maxReadIops?: bigint | undefined;
 }
 export type InstanceTierEnum =
   | "TIER_UNSPECIFIED"
@@ -469,7 +469,7 @@ export interface DirectoryServicesConfig {
 /** A Filestore instance. */
 export interface Instance {
   /** Output only. The minimum capacity of the instance. */
-  minCapacityGb?: string | undefined;
+  minCapacityGb?: bigint | undefined;
   /** Optional. Used to configure performance. */
   performanceConfig?: PerformanceConfig | undefined;
   /** VPC networks to which the instance is connected. For this version, only a single network is supported. */
@@ -483,9 +483,9 @@ export interface Instance {
   /** KMS key name used for data encryption. */
   kmsKeyName?: string | undefined;
   /** The storage capacity of the instance in gigabytes (GB = 1024^3 bytes). This capacity can be increased up to `max_capacity_gb` GB in multipliers of `capacity_step_size_gb` GB. */
-  capacityGb?: string | undefined;
+  capacityGb?: bigint | undefined;
   /** The maximum number of shares allowed. */
-  maxShareCount?: string | undefined;
+  maxShareCount?: bigint | undefined;
   /** Output only. The resource name of the instance, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}`. */
   name?: string | undefined;
   /** Immutable. The protocol indicates the access protocol for all shares in the instance. This field is immutable and it cannot be changed after the instance has been created. Default value: `NFS_V3`. */
@@ -499,7 +499,7 @@ export interface Instance {
   /** Output only. The time when the instance was created. */
   createTime?: string | undefined;
   /** Output only. The maximum capacity of the instance. */
-  maxCapacityGb?: string | undefined;
+  maxCapacityGb?: bigint | undefined;
   /** Server-specified ETag for the instance resource to prevent simultaneous updates from overwriting each other. */
   etag?: string | undefined;
   /** The description of the instance (2048 characters or less). */
@@ -517,7 +517,7 @@ export interface Instance {
   /** Output only. Field indicates all the reasons the instance is in "SUSPENDED" state. */
   suspensionReasons?: InstanceSuspensionReasonsItemEnumList | undefined;
   /** Output only. The incremental increase or decrease in capacity, designated in some number of GB. */
-  capacityStepSizeGb?: string | undefined;
+  capacityStepSizeGb?: bigint | undefined;
   /** File system shares on the instance. For this version, only a single file share is supported. */
   fileShares?: FileShareConfigList | undefined;
   /** Optional. Indicates whether the instance is protected against deletion. */
@@ -549,13 +549,13 @@ export interface Share {
   /** Output only. The share state. */
   state?: ShareStateEnum | (string & {}) | undefined;
   /** Optional. File share capacity in Megabytes (MB). Must be greater than 0. Exactly one of capacity_gb or capacity_mb must be specified. */
-  capacityMb?: string | undefined;
+  capacityMb?: bigint | undefined;
   /** A description of the share with 2048 characters or less. Requests with longer descriptions will be rejected. */
   description?: string | undefined;
   /** Output only. The time when the share was created. */
   createTime?: string | undefined;
   /** Optional. File share capacity in gigabytes (GB). Filestore defines 1 GB as 1024^3 bytes. Must be greater than 0. Exactly one of capacity_gb or capacity_mb must be specified. */
-  capacityGb?: string | undefined;
+  capacityGb?: bigint | undefined;
   /** Resource labels to represent user provided metadata. */
   labels?: StringMap | undefined;
   /** Nfs Export Options. There is a limit of 10 export options per file share. */
@@ -583,7 +583,7 @@ export interface Snapshot {
   /** Output only. The snapshot state. */
   state?: SnapshotStateEnum | (string & {}) | undefined;
   /** Output only. The amount of bytes needed to allocate a full copy of the snapshot content */
-  filesystemUsedBytes?: string | undefined;
+  filesystemUsedBytes?: bigint | undefined;
   /** Output only. The resource name of the snapshot, in the format `projects/{project_id}/locations/{location_id}/instances/{instance_id}/snapshots/{snapshot_id}`. */
   name?: string | undefined;
 }
@@ -657,7 +657,7 @@ export interface Volume {
   /** Optional. Resource labels to represent user provided metadata. */
   labels?: StringMap | undefined;
   /** Optional. The maximum size of the volume in mebibytes (MiB). */
-  quotaMib?: string | undefined;
+  quotaMib?: bigint | undefined;
   /** Optional. User-defined permissions protecting mount points. */
   ipAcls?: NfsExportOptionsList | undefined;
   /** Identifier. The resource name of the volume, in the format `projects/{project}/locations/{location}/volumePools/{volume_pool}/volumes/{volume}`. */
@@ -1095,7 +1095,7 @@ export interface UnfreezeVolumeRequest {
   /** Optional. A unique ID used to identify the request, so retries are idempotent. Must be a valid UUID4; the zero UUID (`00000000-0000-0000-0000-000000000000`) is not supported. */
   requestId?: string | undefined;
   /** Optional. The limit for how much data can be written to this volume, in MiB. */
-  quota?: string | undefined;
+  quota?: bigint | undefined;
   /** Optional. IP ACLs defining permissions/ACLs to apply to the unfrozen volume */
   ipAcls?: NfsExportOptionsList | undefined;
 }
@@ -2127,7 +2127,7 @@ function __c1(j: number): any {
           createTime: S.optional(S.String),
           description: S.optional(S.String),
           state: S.optional(S.String),
-          filesystemUsedBytes: S.optional(S.String),
+          filesystemUsedBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Snapshot" });
@@ -2212,7 +2212,7 @@ function __c5(j: number): any {
           mountPoint: S.optional(__S(160, __c5, 0)),
           createTime: S.optional(S.String),
           labels: S.optional(__S(1696, __c53, 0)),
-          quotaMib: S.optional(S.String),
+          quotaMib: S.optional(S.BigInt.pipe(T.BigIntString())),
           ipAcls: S.optional(__S(1602, __c50, 2)),
           name: S.optional(S.String),
         }),
@@ -3047,7 +3047,7 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           requestId: S.optional(S.String),
-          quota: S.optional(S.String),
+          quota: S.optional(S.BigInt.pipe(T.BigIntString())),
           ipAcls: S.optional(__S(1602, __c50, 2)),
         }),
       ).annotate({ identifier: "UnfreezeVolumeRequest" });
@@ -3101,7 +3101,7 @@ function __c46(j: number): any {
           volumeId: S.optional(S.String),
           requestId: S.optional(S.String),
           ipAcls: S.optional(__S(1602, __c50, 2)),
-          quota: S.optional(S.String),
+          quota: S.optional(S.BigInt.pipe(T.BigIntString())),
           backup: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateFromSourceRequest" });
@@ -3166,10 +3166,10 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          anonGid: S.optional(S.String),
+          anonGid: S.optional(S.BigInt.pipe(T.BigIntString())),
           securityFlavors: S.optional(__S(1600, __c50, 0)),
           ipRanges: S.optional(__S(1568, __c49, 0)),
-          anonUid: S.optional(S.String),
+          anonUid: S.optional(S.BigInt.pipe(T.BigIntString())),
           network: S.optional(S.String),
           squashMode: S.optional(S.String),
           accessMode: S.optional(S.String),
@@ -3205,19 +3205,19 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          downloadBytes: S.optional(S.String),
+          downloadBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           sourceInstanceTier: S.optional(S.String),
           satisfiesPzi: S.optional(S.Boolean),
           sourceVolume: S.optional(S.String),
           name: S.optional(S.String),
           state: S.optional(S.String),
           description: S.optional(S.String),
-          capacityGb: S.optional(S.String),
+          capacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           kmsKeyName: S.optional(S.String),
           sourceInstance: S.optional(S.String),
           sourceFileShare: S.optional(S.String),
           fileSystemProtocol: S.optional(S.String),
-          storageBytes: S.optional(S.String),
+          storageBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           tags: S.optional(__S(1696, __c53, 0)),
           createTime: S.optional(S.String),
           labels: S.optional(__S(1696, __c53, 0)),
@@ -3258,13 +3258,13 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxIops: S.optional(S.String),
+          maxIops: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FixedIOPS" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxIopsPerTb: S.optional(S.String),
+          maxIopsPerTb: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "IOPSPerTB" });
     case 2:
@@ -3327,7 +3327,7 @@ function __c55(j: number): any {
           nfsExportOptions: S.optional(__S(1602, __c50, 2)),
           sourceBackupdrBackup: S.optional(S.String),
           sourceBackup: S.optional(S.String),
-          capacityGb: S.optional(S.String),
+          capacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FileShareConfig" });
     case 11:
@@ -3335,11 +3335,11 @@ function __c55(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          maxReadThroughputBps: S.optional(S.String),
-          maxIops: S.optional(S.String),
-          maxWriteIops: S.optional(S.String),
-          maxWriteThroughputBps: S.optional(S.String),
-          maxReadIops: S.optional(S.String),
+          maxReadThroughputBps: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxIops: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxWriteIops: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxWriteThroughputBps: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxReadIops: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PerformanceLimits" });
     case 13:
@@ -3368,22 +3368,22 @@ function __c55(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          minCapacityGb: S.optional(S.String),
+          minCapacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           performanceConfig: S.optional(__S(1762, __c55, 2)),
           networks: S.optional(__S(1765, __c55, 5)),
           tags: S.optional(__S(1696, __c53, 0)),
           deletionProtectionReason: S.optional(S.String),
           satisfiesPzi: S.optional(S.Boolean),
           kmsKeyName: S.optional(S.String),
-          capacityGb: S.optional(S.String),
-          maxShareCount: S.optional(S.String),
+          capacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxShareCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           protocol: S.optional(S.String),
           labels: S.optional(__S(1696, __c53, 0)),
           satisfiesPzs: S.optional(S.Boolean),
           multiShareEnabled: S.optional(S.Boolean),
           createTime: S.optional(S.String),
-          maxCapacityGb: S.optional(S.String),
+          maxCapacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           etag: S.optional(S.String),
           description: S.optional(S.String),
           statusMessage: S.optional(S.String),
@@ -3392,7 +3392,7 @@ function __c55(j: number): any {
           backendType: S.optional(S.String),
           customPerformanceSupported: S.optional(S.Boolean),
           suspensionReasons: S.optional(__S(1600, __c50, 0)),
-          capacityStepSizeGb: S.optional(S.String),
+          capacityStepSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           fileShares: S.optional(__S(1771, __c55, 11)),
           deletionProtectionEnabled: S.optional(S.Boolean),
           performanceLimits: S.optional(__S(1772, __c55, 12)),
@@ -3432,10 +3432,10 @@ function __c57(j: number): any {
           mountName: S.optional(S.String),
           backup: S.optional(S.String),
           state: S.optional(S.String),
-          capacityMb: S.optional(S.String),
+          capacityMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
           createTime: S.optional(S.String),
-          capacityGb: S.optional(S.String),
+          capacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(1696, __c53, 0)),
           nfsExportOptions: S.optional(__S(1602, __c50, 2)),
         }),

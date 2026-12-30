@@ -121,13 +121,13 @@ export interface FetchReleaseFilterOptionsAppsRequest {
   /** Required. Name of the resource, i.e. app the filtering options are for. Format: apps/{app} */
   name: string;
 }
-export type StringList = Array<string>;
+export type LongList = Array<bigint>;
 /** A representation of an app release. */
 export interface GooglePlayDeveloperReportingV1beta1Release {
   /** Readable identifier of the release. */
   displayName?: string | undefined;
   /** The version codes contained in this release. */
-  versionCodes?: StringList | undefined;
+  versionCodes?: LongList | undefined;
 }
 export type GooglePlayDeveloperReportingV1beta1ReleaseList =
   Array<GooglePlayDeveloperReportingV1beta1Release>;
@@ -383,7 +383,7 @@ export interface GooglePlayDeveloperReportingV1beta1DimensionValue {
   /** Name of the dimension. */
   dimension?: string | undefined;
   /** Actual value, represented as an int64. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
   /** Optional. Human-friendly label for the value, always in English. For example, 'Spain' for the 'ES' country code. Whereas the dimension value is stable, this value label is subject to change. Do not assume that the (value, value_label) relationship is stable. For example, the ISO country code 'MK' changed its name recently to 'North Macedonia'. */
   valueLabel?: string | undefined;
   /** Actual value, represented as a string. */
@@ -418,6 +418,7 @@ export type GooglePlayDeveloperReportingV1beta1QueryAnonRssAndSwapMemoryUsageMet
   | "OS_PUBLIC"
   | "OS_BETA"
   | "APP_TESTERS";
+export type StringList = Array<string>;
 /** Request message for QueryAnonRssAndSwapMemoryUsageMetricSet. */
 export interface GooglePlayDeveloperReportingV1beta1QueryAnonRssAndSwapMemoryUsageMetricSetRequest {
   /** Optional. * Maximum size of the returned data. If unspecified, at most 1000 rows will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
@@ -890,7 +891,7 @@ export interface SearchVitalsErrorsIssuesRequest {
 /** Representations of an app version. */
 export interface GooglePlayDeveloperReportingV1beta1AppVersion {
   /** Optional. Numeric version code of the app version (set by the app's developer). */
-  versionCode?: string | undefined;
+  versionCode?: bigint | undefined;
 }
 /** Representation of an annotation message for an issue. */
 export interface GooglePlayDeveloperReportingV1beta1IssueAnnotation {
@@ -911,7 +912,7 @@ export type GooglePlayDeveloperReportingV1beta1ErrorIssueTypeEnum =
 /** Representation of an OS version. */
 export interface GooglePlayDeveloperReportingV1beta1OsVersion {
   /** Optional. Numeric version code of the OS - API level */
-  apiLevel?: string | undefined;
+  apiLevel?: bigint | undefined;
 }
 /** A group of related ErrorReports received for an app. Similar error reports are grouped together into issues with a likely identical root cause. **Please note:** this resource is currently in Alpha. There could be changes to the issue grouping that would result in similar but more recent error reports being assigned to different issues. This could also cause some issues disappearing entirely and being replaced by new ones. **Required permissions**: to access this resource, the calling user needs the _View app information (read-only)_ permission for the app. */
 export interface GooglePlayDeveloperReportingV1beta1ErrorIssue {
@@ -922,7 +923,7 @@ export interface GooglePlayDeveloperReportingV1beta1ErrorIssue {
   /** The latest (inclusive) app version appearing in this ErrorIssue in the requested time period (only considering occurrences matching the filters). */
   lastAppVersion?: GooglePlayDeveloperReportingV1beta1AppVersion | undefined;
   /** The total number of error reports in this issue (only considering occurrences matching the filters and within the requested time period). */
-  errorReportCount?: string | undefined;
+  errorReportCount?: bigint | undefined;
   /** List of annotations for an issue. Annotations provide additional information that may help in diagnosing and fixing the issue. */
   annotations?: GooglePlayDeveloperReportingV1beta1IssueAnnotationList | undefined;
   /** Link to the issue in Android vitals in the Play Console. */
@@ -932,7 +933,7 @@ export interface GooglePlayDeveloperReportingV1beta1ErrorIssue {
   /** Start of the hour during which the last error report in this issue occurred. */
   lastErrorReportTime?: string | undefined;
   /** An estimate of the number of unique users who have experienced this issue (only considering occurrences matching the filters and within the requested time period). */
-  distinctUsers?: string | undefined;
+  distinctUsers?: bigint | undefined;
   /** Location where the issue happened. Depending on the type this can be either: * APPLICATION_NOT_RESPONDING: the name of the activity or service that stopped responding. * CRASH: the likely method name that caused the error. */
   location?: string | undefined;
   /** Type of the errors grouped in this issue. */
@@ -1066,11 +1067,11 @@ export const fetchReleaseFilterOptionsApps: API.OperationMethod<
   FetchReleaseFilterOptionsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<FetchReleaseFilterOptionsAppsRequest>,
+  input: __S(208, __c26, 0) as any as S.Schema<FetchReleaseFilterOptionsAppsRequest>,
   output: __S(
-    205,
-    __c25,
-    5,
+    214,
+    __c26,
+    6,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1ReleaseFilterOptions>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -1339,8 +1340,8 @@ export const queryVitalsAnonrssandswapmemoryusage: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(65, __c8, 1) as any as S.Schema<QueryVitalsAnonrssandswapmemoryusageRequest>,
   output: __S(
-    80,
-    __c10,
+    88,
+    __c11,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QueryAnonRssAndSwapMemoryUsageMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1359,10 +1360,10 @@ export const queryVitalsAnrrate: API.OperationMethod<
   QueryVitalsAnrrateError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(89, __c11, 1) as any as S.Schema<QueryVitalsAnrrateRequest>,
+  input: __S(97, __c12, 1) as any as S.Schema<QueryVitalsAnrrateRequest>,
   output: __S(
-    80,
-    __c10,
+    88,
+    __c11,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QueryAnrRateMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1386,10 +1387,10 @@ export const queryVitalsBitmapmemoryusage: API.OperationMethod<
   QueryVitalsBitmapmemoryusageError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(97, __c12, 1) as any as S.Schema<QueryVitalsBitmapmemoryusageRequest>,
+  input: __S(105, __c13, 1) as any as S.Schema<QueryVitalsBitmapmemoryusageRequest>,
   output: __S(
-    104,
-    __c13,
+    112,
+    __c14,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QueryBitmapMemoryUsageMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1408,10 +1409,10 @@ export const queryVitalsCrashrate: API.OperationMethod<
   QueryVitalsCrashrateError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(113, __c14, 1) as any as S.Schema<QueryVitalsCrashrateRequest>,
+  input: __S(121, __c15, 1) as any as S.Schema<QueryVitalsCrashrateRequest>,
   output: __S(
-    104,
-    __c13,
+    112,
+    __c14,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QueryCrashRateMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1435,10 +1436,10 @@ export const queryVitalsErrorsCounts: API.OperationMethod<
   QueryVitalsErrorsCountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(121, __c15, 1) as any as S.Schema<QueryVitalsErrorsCountsRequest>,
+  input: __S(129, __c16, 1) as any as S.Schema<QueryVitalsErrorsCountsRequest>,
   output: __S(
-    80,
-    __c10,
+    88,
+    __c11,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QueryErrorCountMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1462,10 +1463,10 @@ export const queryVitalsExcessivewakeuprate: API.OperationMethod<
   QueryVitalsExcessivewakeuprateError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(129, __c16, 1) as any as S.Schema<QueryVitalsExcessivewakeuprateRequest>,
+  input: __S(137, __c17, 1) as any as S.Schema<QueryVitalsExcessivewakeuprateRequest>,
   output: __S(
-    104,
-    __c13,
+    112,
+    __c14,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QueryExcessiveWakeupRateMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1484,10 +1485,10 @@ export const queryVitalsLmkrate: API.OperationMethod<
   QueryVitalsLmkrateError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(137, __c17, 1) as any as S.Schema<QueryVitalsLmkrateRequest>,
+  input: __S(145, __c18, 1) as any as S.Schema<QueryVitalsLmkrateRequest>,
   output: __S(
-    104,
-    __c13,
+    112,
+    __c14,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QueryLmkRateMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1511,10 +1512,10 @@ export const queryVitalsSlowrenderingrate: API.OperationMethod<
   QueryVitalsSlowrenderingrateError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c18, 1) as any as S.Schema<QueryVitalsSlowrenderingrateRequest>,
+  input: __S(153, __c19, 1) as any as S.Schema<QueryVitalsSlowrenderingrateRequest>,
   output: __S(
-    80,
-    __c10,
+    88,
+    __c11,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QuerySlowRenderingRateMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1538,10 +1539,10 @@ export const queryVitalsSlowstartrate: API.OperationMethod<
   QueryVitalsSlowstartrateError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(153, __c19, 1) as any as S.Schema<QueryVitalsSlowstartrateRequest>,
+  input: __S(161, __c20, 1) as any as S.Schema<QueryVitalsSlowstartrateRequest>,
   output: __S(
-    80,
-    __c10,
+    88,
+    __c11,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QuerySlowStartRateMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1565,10 +1566,10 @@ export const queryVitalsStuckbackgroundwakelockrate: API.OperationMethod<
   QueryVitalsStuckbackgroundwakelockrateError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(161, __c20, 1) as any as S.Schema<QueryVitalsStuckbackgroundwakelockrateRequest>,
+  input: __S(169, __c21, 1) as any as S.Schema<QueryVitalsStuckbackgroundwakelockrateRequest>,
   output: __S(
-    80,
-    __c10,
+    88,
+    __c11,
     0,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1QueryStuckBackgroundWakelockRateMetricSetResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1588,10 +1589,10 @@ export const searchApps: API.PaginatedOperationMethod<
   GcpOpContext,
   GooglePlayDeveloperReportingV1beta1SearchAccessibleAppsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<SearchAppsRequest>,
+  input: __S(176, __c22, 0) as any as S.Schema<SearchAppsRequest>,
   output: __S(
-    171,
-    __c21,
+    179,
+    __c22,
     3,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1SearchAccessibleAppsResponse>,
   errors: [NotFound, Forbidden],
@@ -1612,10 +1613,10 @@ export const searchVitalsErrorsIssues: API.PaginatedOperationMethod<
   GcpOpContext,
   GooglePlayDeveloperReportingV1beta1SearchErrorIssuesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<SearchVitalsErrorsIssuesRequest>,
+  input: __S(184, __c23, 0) as any as S.Schema<SearchVitalsErrorsIssuesRequest>,
   output: __S(
-    181,
-    __c22,
+    189,
+    __c23,
     5,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1SearchErrorIssuesResponse>,
   errors: [NotFound, Forbidden],
@@ -1636,10 +1637,10 @@ export const searchVitalsErrorsReports: API.PaginatedOperationMethod<
   GcpOpContext,
   GooglePlayDeveloperReportingV1beta1SearchErrorReportsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<SearchVitalsErrorsReportsRequest>,
+  input: __S(200, __c25, 0) as any as S.Schema<SearchVitalsErrorsReportsRequest>,
   output: __S(
-    197,
-    __c24,
+    205,
+    __c25,
     5,
   ) as any as S.Schema<GooglePlayDeveloperReportingV1beta1SearchErrorReportsResponse>,
   errors: [NotFound, Forbidden],
@@ -1805,7 +1806,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dimension: S.optional(S.String),
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
           valueLabel: S.optional(S.String),
           stringValue: S.optional(S.String),
         }),
@@ -1831,8 +1832,8 @@ function __c8(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number),
           userCohort: S.optional(S.String),
-          metrics: S.optional(__S(208, __c26, 0)),
-          dimensions: S.optional(__S(208, __c26, 0)),
+          metrics: S.optional(__S(80, __c10, 0)),
+          dimensions: S.optional(__S(80, __c10, 0)),
           timelineSpec: S.optional(__S(50, __c6, 2)),
           pageToken: S.optional(S.String),
           filter: S.optional(S.String),
@@ -1879,6 +1880,12 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           rows: S.optional(__S(74, __c9, 2)),
@@ -1890,54 +1897,20 @@ function __c10(j: number): any {
       });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(208, __c26, 0)),
+          metrics: S.optional(__S(80, __c10, 0)),
           pageSize: S.optional(S.Number),
-          dimensions: S.optional(__S(208, __c26, 0)),
+          dimensions: S.optional(__S(80, __c10, 0)),
           timelineSpec: S.optional(__S(50, __c6, 2)),
           pageToken: S.optional(S.String),
           userCohort: S.optional(S.String),
           filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1QueryAnrRateMetricSetRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(88, __c11, 0),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1beta1/{+name}:query",
-            baseUrl: "https://playdeveloperreporting.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "QueryVitalsAnrrateRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number),
-          metrics: S.optional(__S(208, __c26, 0)),
-          dimensions: S.optional(__S(208, __c26, 0)),
-          timelineSpec: S.optional(__S(50, __c6, 2)),
-          userCohort: S.optional(S.String),
-          filter: S.optional(S.String),
-          pageToken: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GooglePlayDeveloperReportingV1beta1QueryBitmapMemoryUsageMetricSetRequest",
-      });
     case 1:
       return S.suspend(() =>
         S.Extend(
@@ -1953,10 +1926,44 @@ function __c12(j: number): any {
             baseUrl: "https://playdeveloperreporting.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "QueryVitalsBitmapmemoryusageRequest" });
+      ).annotate({ identifier: "QueryVitalsAnrrateRequest" });
   }
 }
 function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageSize: S.optional(S.Number),
+          metrics: S.optional(__S(80, __c10, 0)),
+          dimensions: S.optional(__S(80, __c10, 0)),
+          timelineSpec: S.optional(__S(50, __c6, 2)),
+          userCohort: S.optional(S.String),
+          filter: S.optional(S.String),
+          pageToken: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GooglePlayDeveloperReportingV1beta1QueryBitmapMemoryUsageMetricSetRequest",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(104, __c13, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1beta1/{+name}:query",
+            baseUrl: "https://playdeveloperreporting.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "QueryVitalsBitmapmemoryusageRequest" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1969,54 +1976,21 @@ function __c13(j: number): any {
       });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
-          metrics: S.optional(__S(208, __c26, 0)),
+          metrics: S.optional(__S(80, __c10, 0)),
           pageToken: S.optional(S.String),
-          dimensions: S.optional(__S(208, __c26, 0)),
+          dimensions: S.optional(__S(80, __c10, 0)),
           pageSize: S.optional(S.Number),
           timelineSpec: S.optional(__S(50, __c6, 2)),
           userCohort: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GooglePlayDeveloperReportingV1beta1QueryCrashRateMetricSetRequest",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Extend(
-          __S(112, __c14, 0),
-          S.Struct({
-            fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1beta1/{+name}:query",
-            baseUrl: "https://playdeveloperreporting.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "QueryVitalsCrashrateRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimensions: S.optional(__S(208, __c26, 0)),
-          metrics: S.optional(__S(208, __c26, 0)),
-          timelineSpec: S.optional(__S(50, __c6, 2)),
-          pageToken: S.optional(S.String),
-          filter: S.optional(S.String),
-          pageSize: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier: "GooglePlayDeveloperReportingV1beta1QueryErrorCountMetricSetRequest",
       });
     case 1:
       return S.suspend(() =>
@@ -2033,7 +2007,7 @@ function __c15(j: number): any {
             baseUrl: "https://playdeveloperreporting.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "QueryVitalsErrorsCountsRequest" });
+      ).annotate({ identifier: "QueryVitalsCrashrateRequest" });
   }
 }
 function __c16(j: number): any {
@@ -2041,16 +2015,15 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String),
-          userCohort: S.optional(S.String),
-          pageToken: S.optional(S.String),
-          pageSize: S.optional(S.Number),
+          dimensions: S.optional(__S(80, __c10, 0)),
+          metrics: S.optional(__S(80, __c10, 0)),
           timelineSpec: S.optional(__S(50, __c6, 2)),
-          dimensions: S.optional(__S(208, __c26, 0)),
-          metrics: S.optional(__S(208, __c26, 0)),
+          pageToken: S.optional(S.String),
+          filter: S.optional(S.String),
+          pageSize: S.optional(S.Number),
         }),
       ).annotate({
-        identifier: "GooglePlayDeveloperReportingV1beta1QueryExcessiveWakeupRateMetricSetRequest",
+        identifier: "GooglePlayDeveloperReportingV1beta1QueryErrorCountMetricSetRequest",
       });
     case 1:
       return S.suspend(() =>
@@ -2067,7 +2040,7 @@ function __c16(j: number): any {
             baseUrl: "https://playdeveloperreporting.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "QueryVitalsExcessivewakeuprateRequest" });
+      ).annotate({ identifier: "QueryVitalsErrorsCountsRequest" });
   }
 }
 function __c17(j: number): any {
@@ -2075,15 +2048,17 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filter: S.optional(S.String),
           userCohort: S.optional(S.String),
           pageToken: S.optional(S.String),
-          filter: S.optional(S.String),
-          timelineSpec: S.optional(__S(50, __c6, 2)),
-          metrics: S.optional(__S(208, __c26, 0)),
-          dimensions: S.optional(__S(208, __c26, 0)),
           pageSize: S.optional(S.Number),
+          timelineSpec: S.optional(__S(50, __c6, 2)),
+          dimensions: S.optional(__S(80, __c10, 0)),
+          metrics: S.optional(__S(80, __c10, 0)),
         }),
-      ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1QueryLmkRateMetricSetRequest" });
+      ).annotate({
+        identifier: "GooglePlayDeveloperReportingV1beta1QueryExcessiveWakeupRateMetricSetRequest",
+      });
     case 1:
       return S.suspend(() =>
         S.Extend(
@@ -2099,7 +2074,7 @@ function __c17(j: number): any {
             baseUrl: "https://playdeveloperreporting.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "QueryVitalsLmkrateRequest" });
+      ).annotate({ identifier: "QueryVitalsExcessivewakeuprateRequest" });
   }
 }
 function __c18(j: number): any {
@@ -2108,16 +2083,14 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userCohort: S.optional(S.String),
-          filter: S.optional(S.String),
           pageToken: S.optional(S.String),
-          pageSize: S.optional(S.Number),
+          filter: S.optional(S.String),
           timelineSpec: S.optional(__S(50, __c6, 2)),
-          metrics: S.optional(__S(208, __c26, 0)),
-          dimensions: S.optional(__S(208, __c26, 0)),
+          metrics: S.optional(__S(80, __c10, 0)),
+          dimensions: S.optional(__S(80, __c10, 0)),
+          pageSize: S.optional(S.Number),
         }),
-      ).annotate({
-        identifier: "GooglePlayDeveloperReportingV1beta1QuerySlowRenderingRateMetricSetRequest",
-      });
+      ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1QueryLmkRateMetricSetRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
@@ -2133,7 +2106,7 @@ function __c18(j: number): any {
             baseUrl: "https://playdeveloperreporting.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "QueryVitalsSlowrenderingrateRequest" });
+      ).annotate({ identifier: "QueryVitalsLmkrateRequest" });
   }
 }
 function __c19(j: number): any {
@@ -2141,16 +2114,16 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(208, __c26, 0)),
-          pageToken: S.optional(S.String),
-          timelineSpec: S.optional(__S(50, __c6, 2)),
-          metrics: S.optional(__S(208, __c26, 0)),
-          filter: S.optional(S.String),
           userCohort: S.optional(S.String),
+          filter: S.optional(S.String),
+          pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
+          timelineSpec: S.optional(__S(50, __c6, 2)),
+          metrics: S.optional(__S(80, __c10, 0)),
+          dimensions: S.optional(__S(80, __c10, 0)),
         }),
       ).annotate({
-        identifier: "GooglePlayDeveloperReportingV1beta1QuerySlowStartRateMetricSetRequest",
+        identifier: "GooglePlayDeveloperReportingV1beta1QuerySlowRenderingRateMetricSetRequest",
       });
     case 1:
       return S.suspend(() =>
@@ -2167,7 +2140,7 @@ function __c19(j: number): any {
             baseUrl: "https://playdeveloperreporting.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "QueryVitalsSlowstartrateRequest" });
+      ).annotate({ identifier: "QueryVitalsSlowrenderingrateRequest" });
   }
 }
 function __c20(j: number): any {
@@ -2175,17 +2148,16 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(208, __c26, 0)),
-          filter: S.optional(S.String),
-          metrics: S.optional(__S(208, __c26, 0)),
+          dimensions: S.optional(__S(80, __c10, 0)),
           pageToken: S.optional(S.String),
-          pageSize: S.optional(S.Number),
-          userCohort: S.optional(S.String),
           timelineSpec: S.optional(__S(50, __c6, 2)),
+          metrics: S.optional(__S(80, __c10, 0)),
+          filter: S.optional(S.String),
+          userCohort: S.optional(S.String),
+          pageSize: S.optional(S.Number),
         }),
       ).annotate({
-        identifier:
-          "GooglePlayDeveloperReportingV1beta1QueryStuckBackgroundWakelockRateMetricSetRequest",
+        identifier: "GooglePlayDeveloperReportingV1beta1QuerySlowStartRateMetricSetRequest",
       });
     case 1:
       return S.suspend(() =>
@@ -2202,10 +2174,45 @@ function __c20(j: number): any {
             baseUrl: "https://playdeveloperreporting.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "QueryVitalsStuckbackgroundwakelockrateRequest" });
+      ).annotate({ identifier: "QueryVitalsSlowstartrateRequest" });
   }
 }
 function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.optional(__S(80, __c10, 0)),
+          filter: S.optional(S.String),
+          metrics: S.optional(__S(80, __c10, 0)),
+          pageToken: S.optional(S.String),
+          pageSize: S.optional(S.Number),
+          userCohort: S.optional(S.String),
+          timelineSpec: S.optional(__S(50, __c6, 2)),
+        }),
+      ).annotate({
+        identifier:
+          "GooglePlayDeveloperReportingV1beta1QueryStuckBackgroundWakelockRateMetricSetRequest",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Extend(
+          __S(168, __c21, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1beta1/{+name}:query",
+            baseUrl: "https://playdeveloperreporting.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "QueryVitalsStuckbackgroundwakelockrateRequest" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2230,17 +2237,17 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1App" });
     case 2:
-      return S.Array(__S(169, __c21, 1));
+      return S.Array(__S(177, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          apps: S.optional(__S(170, __c21, 2)),
+          apps: S.optional(__S(178, __c22, 2)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1SearchAccessibleAppsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2289,55 +2296,55 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1IssueAnnotation" });
     case 2:
-      return S.Array(__S(177, __c22, 1));
+      return S.Array(__S(185, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           distinctUsersPercent: S.optional(__S(56, __c7, 0)),
-          sampleErrorReports: S.optional(__S(208, __c26, 0)),
-          lastAppVersion: S.optional(__S(184, __c23, 0)),
-          errorReportCount: S.optional(S.String),
-          annotations: S.optional(__S(178, __c22, 2)),
+          sampleErrorReports: S.optional(__S(80, __c10, 0)),
+          lastAppVersion: S.optional(__S(192, __c24, 0)),
+          errorReportCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          annotations: S.optional(__S(186, __c23, 2)),
           issueUri: S.optional(S.String),
-          firstAppVersion: S.optional(__S(184, __c23, 0)),
+          firstAppVersion: S.optional(__S(192, __c24, 0)),
           lastErrorReportTime: S.optional(S.String),
-          distinctUsers: S.optional(S.String),
+          distinctUsers: S.optional(S.BigInt.pipe(T.BigIntString())),
           location: S.optional(S.String),
           type: S.optional(S.String),
           cause: S.optional(S.String),
-          lastOsVersion: S.optional(__S(185, __c23, 1)),
-          firstOsVersion: S.optional(__S(185, __c23, 1)),
+          lastOsVersion: S.optional(__S(193, __c24, 1)),
+          firstOsVersion: S.optional(__S(193, __c24, 1)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1ErrorIssue" });
     case 4:
-      return S.Array(__S(179, __c22, 3));
+      return S.Array(__S(187, __c23, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          errorIssues: S.optional(__S(180, __c22, 4)),
+          errorIssues: S.optional(__S(188, __c23, 4)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1SearchErrorIssuesResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          versionCode: S.optional(S.String),
+          versionCode: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1AppVersion" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apiLevel: S.optional(S.String),
+          apiLevel: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1OsVersion" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2385,7 +2392,7 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.optional(__S(193, __c24, 1)),
+          deviceId: S.optional(__S(201, __c25, 1)),
           marketingName: S.optional(S.String),
           deviceUri: S.optional(S.String),
         }),
@@ -2393,29 +2400,29 @@ function __c24(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          appVersion: S.optional(__S(184, __c23, 0)),
+          appVersion: S.optional(__S(192, __c24, 0)),
           issue: S.optional(S.String),
-          deviceModel: S.optional(__S(194, __c24, 2)),
+          deviceModel: S.optional(__S(202, __c25, 2)),
           type: S.optional(S.String),
           vcsInformation: S.optional(S.String),
           reportText: S.optional(S.String),
-          osVersion: S.optional(__S(185, __c23, 1)),
+          osVersion: S.optional(__S(193, __c24, 1)),
           name: S.optional(S.String),
           eventTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1ErrorReport" });
     case 4:
-      return S.Array(__S(195, __c24, 3));
+      return S.Array(__S(203, __c25, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          errorReports: S.optional(__S(196, __c24, 4)),
+          errorReports: S.optional(__S(204, __c25, 4)),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1SearchErrorReportsResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2431,36 +2438,32 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "FetchReleaseFilterOptionsAppsRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
-          versionCodes: S.optional(__S(208, __c26, 0)),
+          versionCodes: S.optional(__S(209, __c26, 1)),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1Release" });
-    case 2:
-      return S.Array(__S(201, __c25, 1));
     case 3:
+      return S.Array(__S(210, __c26, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
           type: S.optional(S.String),
-          servingReleases: S.optional(__S(202, __c25, 2)),
+          servingReleases: S.optional(__S(211, __c26, 3)),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1Track" });
-    case 4:
-      return S.Array(__S(203, __c25, 3));
     case 5:
+      return S.Array(__S(212, __c26, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          tracks: S.optional(__S(204, __c25, 4)),
+          tracks: S.optional(__S(213, __c26, 5)),
         }),
       ).annotate({ identifier: "GooglePlayDeveloperReportingV1beta1ReleaseFilterOptions" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c27(j: number): any {

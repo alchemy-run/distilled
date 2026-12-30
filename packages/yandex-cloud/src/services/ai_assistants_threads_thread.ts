@@ -70,7 +70,7 @@ export type ExpirationConfigExpirationPolicy =
   | (string & {});
 export interface ExpirationConfig {
   expirationPolicy?: ExpirationConfigExpirationPolicy | undefined;
-  ttlDays?: string | undefined;
+  ttlDays?: bigint | undefined;
 }
 export type StringList = Array<string>;
 /** Options for configuring the rephrasing the last user message for search using context from previous conversation. */
@@ -98,7 +98,7 @@ export interface SearchIndexTool {
   /** A list of search index IDs that this tool will query. Currently, only a single index ID is supported. */
   searchIndexIds?: StringList | undefined;
   /** The maximum number of results to return from the search. Fewer results may be returned if necessary to fit within the prompt's token limit. This ensures that the combined prompt and search results do not exceed the token constraints. */
-  maxNumResults?: string | undefined;
+  maxNumResults?: bigint | undefined;
   /** Options for rephrasing user queries. Used to rewrite the last user message for search, incorporating context from the previous conversation. */
   rephraserOptions?: RephraserOptions | undefined;
   /** Defines the strategy for triggering search. Controls whether search results are always included or returned only when the model explicitly calls the tool. */
@@ -259,7 +259,7 @@ export interface ListThreadsRequest {
   /** Folder ID from which to list threads. */
   folderId?: string | undefined;
   /** Maximum number of threads to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. */
   pageToken?: string | undefined;
 }
@@ -520,7 +520,7 @@ function __c2(j: number): any {
           expirationPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
           ),
-          ttlDays: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          ttlDays: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 2:
@@ -549,7 +549,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           searchIndexIds: S.optional(__S(66, __c2, 2)).pipe(S.withDecodingDefaultKey([])),
-          maxNumResults: S.optional(S.String),
+          maxNumResults: S.optional(S.BigInt.pipe(T.BigIntString())),
           rephraserOptions: S.optional(__S(67, __c2, 3)),
           callStrategy: S.optional(__S(69, __c2, 5)),
         }),
@@ -677,7 +677,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

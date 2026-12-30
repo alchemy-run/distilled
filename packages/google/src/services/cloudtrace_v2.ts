@@ -138,9 +138,9 @@ export interface StackFrame {
   /** Optional. The fully-qualified name that uniquely identifies the function or method that is active in this frame (up to 1024 bytes). */
   functionName?: TruncatableString | undefined;
   /** Optional. The column number where the function call appears, if available. This is important in JavaScript because of its anonymous functions. */
-  columnNumber?: string | undefined;
+  columnNumber?: bigint | undefined;
   /** Optional. The line number in `file_name` where the function call appears. */
-  lineNumber?: string | undefined;
+  lineNumber?: bigint | undefined;
   /** Optional. An un-mangled function name, if `function_name` is mangled. To get information about name mangling, run [this search](https://www.google.com/search?q=cxx+name+mangling). The name can be fully-qualified (up to 1024 bytes). */
   originalFunctionName?: TruncatableString | undefined;
   /** Optional. The version of the deployed source code (up to 128 bytes). */
@@ -157,7 +157,7 @@ export interface StackFrames {
 /** A call stack appearing in a trace. */
 export interface StackTrace {
   /** Optional. The hash ID is used to conserve network bandwidth for duplicate stack traces within a single trace. Often multiple spans will have identical stack traces. The first occurrence of a stack trace should contain both the `stackFrame` content and a value in `stackTraceHashId`. Subsequent spans within the same request can refer to that stack trace by only setting `stackTraceHashId`. */
-  stackTraceHashId?: string | undefined;
+  stackTraceHashId?: bigint | undefined;
   /** Optional. Stack frames in this stack trace. A maximum of 128 frames are allowed. */
   stackFrames?: StackFrames | undefined;
 }
@@ -167,7 +167,7 @@ export interface AttributeValue {
   /** Optional. A string up to 256 bytes long. */
   stringValue?: TruncatableString | undefined;
   /** Optional. A 64-bit signed integer. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Optional. A Boolean value represented by `true` or `false`. */
   boolValue?: boolean | undefined;
 }
@@ -204,11 +204,11 @@ export interface MessageEvent {
   /** Optional. Type of MessageEvent. Indicates whether the message was sent or received. */
   type?: MessageEventTypeEnum | (string & {}) | undefined;
   /** Optional. An identifier for the MessageEvent's message that can be used to match `SENT` and `RECEIVED` MessageEvents. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Optional. The number of uncompressed bytes sent or received. */
-  uncompressedSizeBytes?: string | undefined;
+  uncompressedSizeBytes?: bigint | undefined;
   /** Optional. The number of compressed bytes sent or received. If missing, the compressed size is assumed to be the same size as the uncompressed size. */
-  compressedSizeBytes?: string | undefined;
+  compressedSizeBytes?: bigint | undefined;
 }
 /** Text annotation with a set of attributes. */
 export interface Annotation {
@@ -406,8 +406,8 @@ function __c1(j: number): any {
           fileName: S.optional(__S(32, __c1, 0)),
           loadModule: S.optional(__S(33, __c1, 1)),
           functionName: S.optional(__S(32, __c1, 0)),
-          columnNumber: S.optional(S.String),
-          lineNumber: S.optional(S.String),
+          columnNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lineNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           originalFunctionName: S.optional(__S(32, __c1, 0)),
           sourceVersion: S.optional(__S(32, __c1, 0)),
         }),
@@ -424,7 +424,7 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          stackTraceHashId: S.optional(S.String),
+          stackTraceHashId: S.optional(S.BigInt.pipe(T.BigIntString())),
           stackFrames: S.optional(__S(36, __c1, 4)),
         }),
       ).annotate({ identifier: "StackTrace" });
@@ -432,7 +432,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stringValue: S.optional(__S(32, __c1, 0)),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           boolValue: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AttributeValue" });
@@ -467,9 +467,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          id: S.optional(S.String),
-          uncompressedSizeBytes: S.optional(S.String),
-          compressedSizeBytes: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          uncompressedSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          compressedSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MessageEvent" });
     case 13:

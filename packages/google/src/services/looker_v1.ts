@@ -402,7 +402,7 @@ export interface Instance {
   /** Optional. Whether FIPS is enabled on the Looker instance. */
   fipsEnabled?: boolean | undefined;
   /** Optional. Linked Google Cloud Project Number for Looker Studio Pro. */
-  linkedLspProjectNumber?: string | undefined;
+  linkedLspProjectNumber?: bigint | undefined;
   /** Optional. Configuration for periodic export. */
   periodicExportConfig?: PeriodicExportConfig | undefined;
   /** Optional. Whether controlled egress is enabled on the Looker instance. */
@@ -1664,7 +1664,7 @@ function __c19(j: number): any {
           encryptionConfig: S.optional(__S(640, __c20, 0)),
           satisfiesPzi: S.optional(S.Boolean),
           fipsEnabled: S.optional(S.Boolean),
-          linkedLspProjectNumber: S.optional(S.String),
+          linkedLspProjectNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           periodicExportConfig: S.optional(__S(620, __c19, 12)),
           controlledEgressEnabled: S.optional(S.Boolean),
           releaseChannel: S.optional(S.String),

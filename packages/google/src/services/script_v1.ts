@@ -352,7 +352,7 @@ export interface MetricsValue {
   /** Required field indicating the end time of the interval. */
   endTime?: string | undefined;
   /** Indicates the number of executions counted. */
-  value?: string | undefined;
+  value?: bigint | undefined;
   /** Required field indicating the start time of the interval. */
   startTime?: string | undefined;
 }
@@ -1556,7 +1556,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endTime: S.optional(S.String),
-          value: S.optional(S.String),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())),
           startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricsValue" });

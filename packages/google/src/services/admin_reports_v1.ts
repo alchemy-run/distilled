@@ -146,7 +146,7 @@ export interface UsageReportParametersItem {
   /** The name of the parameter. For the User Usage Report parameter names, see the User Usage parameters reference. */
   name?: string | undefined;
   /** Output only. Integer value of the parameter. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** The RFC 3339 formatted value of the parameter, for example 2010-10-28T10:26:35.000Z. */
   datetimeValue?: string | undefined;
   /** Output only. Boolean value of the parameter. */
@@ -468,7 +468,7 @@ export interface FieldValueUserListValue {
 /** Details of the field value set by the user for the particular label. */
 export interface FieldValue {
   /** Setting an integer value. */
-  integerValue?: string | undefined;
+  integerValue?: bigint | undefined;
   /** Display name of the field */
   displayName?: string | undefined;
   /** Setting a date value. */
@@ -525,13 +525,14 @@ export interface ResourceDetails {
   appliedLabels?: AppliedLabelList | undefined;
 }
 export type ResourceDetailsList = Array<ResourceDetails>;
+export type LongList = Array<bigint>;
 export type BooleanList = Array<boolean>;
 /** JSON template for a parameter used in various reports. */
 export interface NestedParameter {
   /** String value of the parameter. */
   value?: string | undefined;
   /** Integer value of the parameter. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** Multiple boolean values of the parameter. */
   multiBoolValue?: BooleanList | undefined;
   /** Multiple string values of the parameter. */
@@ -541,7 +542,7 @@ export interface NestedParameter {
   /** Boolean value of the parameter. */
   boolValue?: boolean | undefined;
   /** Multiple integer values of the parameter. */
-  multiIntValue?: StringList | undefined;
+  multiIntValue?: LongList | undefined;
 }
 export type NestedParameterList = Array<NestedParameter>;
 export interface ActivityEventsItemParametersItemMultiMessageValueItem {
@@ -554,9 +555,9 @@ export type ActivityEventsItemParametersItemMessageValue =
   ActivityEventsItemParametersItemMultiMessageValueItem;
 export interface ActivityEventsItemParametersItem {
   /** Integer values of the parameter. */
-  multiIntValue?: StringList | undefined;
+  multiIntValue?: LongList | undefined;
   /** Integer value of the parameter. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** String values of the parameter. */
   multiValue?: StringList | undefined;
   /** The name of the parameter. */
@@ -590,7 +591,7 @@ export type ActivityEventsItemSensitiveParametersItemMessageValue =
   ActivityEventsItemParametersItemMultiMessageValueItem;
 export interface ActivityEventsItemSensitiveParametersItem {
   /** Integer value of the parameter. */
-  intValue?: string | undefined;
+  intValue?: bigint | undefined;
   /** The name of the parameter. */
   name?: string | undefined;
   /** List of `messageValue` objects. */
@@ -602,7 +603,7 @@ export interface ActivityEventsItemSensitiveParametersItem {
   /** String values of the parameter. */
   multiValue?: StringList | undefined;
   /** Integer values of the parameter. */
-  multiIntValue?: StringList | undefined;
+  multiIntValue?: LongList | undefined;
   /** String value of the parameter. */
   value?: string | undefined;
   /** Boolean value of the parameter. */
@@ -641,7 +642,7 @@ export interface ActivityId {
   /** Time of occurrence of the activity. This is in UNIX epoch time in seconds. */
   time?: string | undefined;
   /** Unique qualifier if multiple events have the same time. */
-  uniqueQualifier?: string | undefined;
+  uniqueQualifier?: bigint | undefined;
   /** Application name to which the event belongs. For possible values see the list of applications above in `applicationName`. */
   applicationName?: string | undefined;
 }
@@ -694,7 +695,7 @@ export interface Channel {
   /** A Boolean value to indicate whether payload is wanted. A payload is data that is sent in the body of an HTTP POST, PUT, or PATCH message and contains important information about the request. Optional. */
   payload?: boolean | undefined;
   /** Date and time of notification channel expiration, expressed as a Unix timestamp, in milliseconds. Optional. */
-  expiration?: string | undefined;
+  expiration?: bigint | undefined;
   /** The type of delivery mechanism used for this channel. The value should be set to `"web_hook"`. */
   type?: string | undefined;
   /** A UUID or similar unique string that identifies this channel. */
@@ -832,7 +833,7 @@ export const listActivities: API.PaginatedOperationMethod<
   Activity
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<ListActivitiesRequest>,
-  output: __S(173, __c5, 13) as any as S.Schema<Activities>,
+  output: __S(174, __c5, 14) as any as S.Schema<Activities>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -919,7 +920,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           datetimeValue: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),
@@ -1189,7 +1190,7 @@ function __c4(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          integerValue: S.optional(S.String),
+          integerValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           displayName: S.optional(S.String),
           dateValue: S.optional(__S(141, __c4, 13)),
           textListValue: S.optional(__S(143, __c4, 15)),
@@ -1232,49 +1233,51 @@ function __c4(j: number): any {
     case 27:
       return S.Array(__S(154, __c4, 26));
     case 28:
-      return S.Array(S.Boolean);
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 29:
+      return S.Array(S.Boolean);
+    case 30:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
-          intValue: S.optional(S.String),
-          multiBoolValue: S.optional(__S(156, __c4, 28)),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          multiBoolValue: S.optional(__S(157, __c4, 29)),
           multiValue: S.optional(__S(142, __c4, 14)),
           name: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
-          multiIntValue: S.optional(__S(142, __c4, 14)),
+          multiIntValue: S.optional(__S(156, __c4, 28)),
         }),
       ).annotate({ identifier: "NestedParameter" });
-    case 30:
-      return S.Array(__S(157, __c4, 29));
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          parameter: S.optional(__S(158, __c4, 30)),
-        }),
-      ).annotate({ identifier: "ActivityEventsItemParametersItemMultiMessageValueItem" });
+      return S.Array(__S(158, __c4, 30));
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(159, __c4, 31));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          multiIntValue: S.optional(__S(142, __c4, 14)),
-          intValue: S.optional(S.String),
+          parameter: S.optional(__S(159, __c4, 31)),
+        }),
+      ).annotate({ identifier: "ActivityEventsItemParametersItemMultiMessageValueItem" });
+    case 1:
+      return S.Array(__S(160, __c5, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          multiIntValue: S.optional(__S(156, __c4, 28)),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           multiValue: S.optional(__S(142, __c4, 14)),
           name: S.optional(S.String),
           value: S.optional(S.String),
-          multiMessageValue: S.optional(__S(160, __c5, 0)),
+          multiMessageValue: S.optional(__S(161, __c5, 1)),
           boolValue: S.optional(S.Boolean),
-          messageValue: S.optional(__S(159, __c4, 31)),
+          messageValue: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "ActivityEventsItemParametersItem" });
-    case 2:
-      return S.Array(__S(161, __c5, 1));
     case 3:
+      return S.Array(__S(162, __c5, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           httpStatusCode: S.optional(S.Number),
@@ -1283,54 +1286,54 @@ function __c5(j: number): any {
           eventStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivityEventsStatus" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          intValue: S.optional(S.String),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          multiMessageValue: S.optional(__S(160, __c5, 0)),
-          messageValue: S.optional(__S(159, __c4, 31)),
+          multiMessageValue: S.optional(__S(161, __c5, 1)),
+          messageValue: S.optional(__S(160, __c5, 0)),
           multiValue: S.optional(__S(142, __c4, 14)),
-          multiIntValue: S.optional(__S(142, __c4, 14)),
+          multiIntValue: S.optional(__S(156, __c4, 28)),
           value: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ActivityEventsItemSensitiveParametersItem" });
-    case 5:
-      return S.Array(__S(164, __c5, 4));
     case 6:
+      return S.Array(__S(165, __c5, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          parameters: S.optional(__S(162, __c5, 2)),
+          parameters: S.optional(__S(163, __c5, 3)),
           name: S.optional(S.String),
-          status: S.optional(__S(163, __c5, 3)),
+          status: S.optional(__S(164, __c5, 4)),
           resourceIds: S.optional(__S(142, __c4, 14)),
-          sensitiveParameters: S.optional(__S(165, __c5, 5)),
+          sensitiveParameters: S.optional(__S(166, __c5, 6)),
         }),
       ).annotate({ identifier: "ActivityEventsItem" });
-    case 7:
-      return S.Array(__S(166, __c5, 6));
     case 8:
-      return S.Array(S.Number);
+      return S.Array(__S(167, __c5, 7));
     case 9:
+      return S.Array(S.Number);
+    case 10:
       return S.suspend(() =>
         S.Struct({
           regionCode: S.optional(S.String),
-          ipAsn: S.optional(__S(168, __c5, 8)),
+          ipAsn: S.optional(__S(169, __c5, 9)),
           subdivisionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivityNetworkInfo" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           customerId: S.optional(S.String),
           time: S.optional(S.String),
-          uniqueQualifier: S.optional(S.String),
+          uniqueQualifier: S.optional(S.BigInt.pipe(T.BigIntString())),
           applicationName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivityId" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           isAgenticAction: S.optional(S.Boolean),
@@ -1338,20 +1341,20 @@ function __c5(j: number): any {
           userDeviceInfo: S.optional(__S(133, __c4, 5)),
           resourceDetails: S.optional(__S(155, __c4, 27)),
           ipAddress: S.optional(S.String),
-          events: S.optional(__S(167, __c5, 7)),
-          networkInfo: S.optional(__S(169, __c5, 9)),
+          events: S.optional(__S(168, __c5, 8)),
+          networkInfo: S.optional(__S(170, __c5, 10)),
           ownerDomain: S.optional(S.String),
-          id: S.optional(__S(170, __c5, 10)),
+          id: S.optional(__S(171, __c5, 11)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Activity" });
-    case 12:
-      return S.Array(__S(171, __c5, 11));
     case 13:
+      return S.Array(__S(172, __c5, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          items: __S(172, __c5, 12),
+          items: __S(173, __c5, 13),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
@@ -1391,7 +1394,7 @@ function __c7(j: number): any {
           address: S.optional(S.String),
           resourceId: S.optional(S.String),
           payload: S.optional(S.Boolean),
-          expiration: S.optional(S.String),
+          expiration: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
           id: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),

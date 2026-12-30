@@ -171,7 +171,7 @@ export interface Instance {
   /** Output only. A list of IPv4 addresses used for client side configuration. */
   accessPoints?: StringList | undefined;
   /** Required. Immutable. The instance's storage capacity in Gibibytes (GiB). Allowed values are between 12000 and 100000, in multiples of 4000; e.g., 12000, 16000, 20000, ... */
-  capacityGib?: string | undefined;
+  capacityGib?: bigint | undefined;
   /** Output only. The instance state. */
   state?: InstanceStateEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the instance, in the format `projects/{project}/locations/{location}/instances/{instance_id}`. */
@@ -922,7 +922,7 @@ function __c11(j: number): any {
           deploymentType: S.optional(S.String),
           fileStripeLevel: S.optional(S.String),
           accessPoints: S.optional(__S(40, __c10, 0)),
-          capacityGib: S.optional(S.String),
+          capacityGib: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
           name: S.optional(S.String),
         }),

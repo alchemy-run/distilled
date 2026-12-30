@@ -52,7 +52,7 @@ export interface GetPublicPrefixPoolResponse {
   /** CIDR block of the public prefix pool. */
   cidr: string;
   /** Minimal prefix that could be used for subnet creation */
-  minAvailablePrefix?: string | undefined;
+  minAvailablePrefix?: bigint | undefined;
   /** Creation timestamp. */
   createTime?: string | undefined;
   /** Update timestamp. */
@@ -66,7 +66,7 @@ export interface ListPublicPrefixPoolsRequest {
   /** ID of the parent folder. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPublicPrefixPoolsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPublicPrefixPoolsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Sorting order for the listing. Follows the [AIP-132](https://google.aip.dev/132) `order_by` format: `"field [asc|desc]"`, e.g. `"createTime desc"`. Supported fields: `publicPrefixPoolId`, `createTime`, `updateTime`. Default order: `publicPrefixPoolId asc`. */
@@ -88,7 +88,7 @@ export interface PublicPrefixPool {
   /** CIDR block of the public prefix pool. */
   cidr: string;
   /** Minimal prefix that could be used for subnet creation */
-  minAvailablePrefix?: string | undefined;
+  minAvailablePrefix?: bigint | undefined;
   /** Creation timestamp. */
   createTime?: string | undefined;
   /** Update timestamp. */
@@ -182,7 +182,7 @@ function __c1(j: number): any {
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           description: S.String.pipe(S.withDecodingDefaultKey("")),
           cidr: S.String.pipe(S.withDecodingDefaultKey("")),
-          minAvailablePrefix: S.optional(S.String),
+          minAvailablePrefix: S.optional(S.BigInt.pipe(T.BigIntString())),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           annotations: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey({})),
@@ -197,7 +197,7 @@ function __c2(j: number): any {
         S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

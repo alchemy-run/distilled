@@ -719,7 +719,7 @@ export interface GoogleCloudIdentitytoolkitAdminV2MultiTenantConfig {
 /** Temporary quota increase / decrease */
 export interface GoogleCloudIdentitytoolkitAdminV2TemporaryQuota {
   /** Corresponds to the 'refill_token_count' field in QuotaServer config */
-  quota?: string | undefined;
+  quota?: bigint | undefined;
   /** When this quota will take effect */
   startTime?: string | undefined;
   /** How long this quota will be active for */
@@ -3027,7 +3027,7 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          quota: S.optional(S.String),
+          quota: S.optional(S.BigInt.pipe(T.BigIntString())),
           startTime: S.optional(S.String),
           quotaDuration: S.optional(S.String),
         }),

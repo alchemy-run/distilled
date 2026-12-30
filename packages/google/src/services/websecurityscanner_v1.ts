@@ -235,7 +235,7 @@ export interface ScanRun {
   /** Output only. If result_state is an ERROR, this field provides the primary reason for scan's termination and more details, if such are available. */
   errorTrace?: ScanRunErrorTrace | undefined;
   /** Output only. The number of URLs tested during this ScanRun. If the scan is in progress, the value represents the number of URLs tested up to now. The number of URLs tested is usually larger than the number URLS crawled because typically a crawled URL is tested with multiple test payloads. */
-  urlsTestedCount?: string | undefined;
+  urlsTestedCount?: bigint | undefined;
   /** Output only. The result state of the ScanRun. This field is only available after the execution state reaches "FINISHED". */
   resultState?: ScanRunResultStateEnum | (string & {}) | undefined;
   /** Output only. Whether the scan run has found any vulnerabilities. */
@@ -249,7 +249,7 @@ export interface ScanRun {
   /** Output only. The percentage of total completion ranging from 0 to 100. If the scan is in queue, the value is 0. If the scan is running, the value ranges from 0 to 100. If the scan is finished, the value is 100. */
   progressPercent?: number | undefined;
   /** Output only. The number of URLs crawled during this ScanRun. If the scan is in progress, the value represents the number of URLs crawled up to now. */
-  urlsCrawledCount?: string | undefined;
+  urlsCrawledCount?: bigint | undefined;
 }
 export type ScanConfigRiskLevelEnum = "RISK_LEVEL_UNSPECIFIED" | "NORMAL" | "LOW";
 /** Scan schedule configuration. */
@@ -1239,14 +1239,14 @@ function __c10(j: number): any {
           name: S.optional(S.String),
           endTime: S.optional(S.String),
           errorTrace: S.optional(__S(161, __c10, 1)),
-          urlsTestedCount: S.optional(S.String),
+          urlsTestedCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           resultState: S.optional(S.String),
           hasVulnerabilities: S.optional(S.Boolean),
           startTime: S.optional(S.String),
           warningTraces: S.optional(__S(163, __c10, 3)),
           executionState: S.optional(S.String),
           progressPercent: S.optional(S.Number),
-          urlsCrawledCount: S.optional(S.String),
+          urlsCrawledCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ScanRun" });
   }

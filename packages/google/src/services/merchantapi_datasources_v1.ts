@@ -278,7 +278,7 @@ export interface DataSource {
   /** Required. Identifier. The name of the data source. Format: `accounts/{account}/dataSources/{datasource}` */
   name?: string | undefined;
   /** Output only. The data source id. */
-  dataSourceId?: string | undefined;
+  dataSourceId?: bigint | undefined;
   /** The [promotion](https://support.google.com/merchants/answer/2906014) data source. */
   promotionDataSource?: PromotionDataSource | undefined;
   /** The [product review](https://support.google.com/merchants/answer/7045996) data source. */
@@ -338,7 +338,7 @@ export interface Issue {
   /** Output only. The title of the issue, for example, "Item too big". */
   title?: string | undefined;
   /** Output only. The number of occurrences of the error in the file upload. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** Output only. The code of the error, for example, "validation/invalid_value". Returns "?" if the code is unknown. */
   code?: string | undefined;
   /** Output only. Link to the documentation explaining the issue in more details, if available. */
@@ -355,19 +355,19 @@ export interface FileUpload {
   /** Output only. The list of issues occurring in the data source. */
   issues?: IssueList | undefined;
   /** Output only. The number of items in the data source that were processed. */
-  itemsTotal?: string | undefined;
+  itemsTotal?: bigint | undefined;
   /** Output only. The number of items in the data source that were created. */
-  itemsCreated?: string | undefined;
+  itemsCreated?: bigint | undefined;
   /** Output only. The processing state of the data source. */
   processingState?: FileUploadProcessingStateEnum | undefined;
   /** Output only. The data source id. */
-  dataSourceId?: string | undefined;
+  dataSourceId?: bigint | undefined;
   /** Identifier. The name of the data source file upload. Format: `{datasource.name=accounts/{account}/dataSources/{datasource}/fileUploads/{fileupload}}` */
   name?: string | undefined;
   /** Output only. The date at which the file of the data source was uploaded. */
   uploadTime?: string | undefined;
   /** Output only. The number of items in the data source that were updated. */
-  itemsUpdated?: string | undefined;
+  itemsUpdated?: bigint | undefined;
 }
 export interface ListAccountsDataSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -699,7 +699,7 @@ function __c3(j: number): any {
           primaryProductDataSource: S.optional(__S(55, __c3, 7)),
           regionalInventoryDataSource: S.optional(__S(56, __c3, 8)),
           name: S.optional(S.String),
-          dataSourceId: S.optional(S.String),
+          dataSourceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           promotionDataSource: S.optional(__S(57, __c3, 9)),
           productReviewDataSource: S.optional(__S(32, __c2, 0)),
           displayName: S.optional(S.String),
@@ -783,7 +783,7 @@ function __c7(j: number): any {
           severity: S.optional(S.String),
           description: S.optional(S.String),
           title: S.optional(S.String),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           code: S.optional(S.String),
           documentationUri: S.optional(S.String),
         }),
@@ -794,13 +794,13 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           issues: S.optional(__S(114, __c7, 2)),
-          itemsTotal: S.optional(S.String),
-          itemsCreated: S.optional(S.String),
+          itemsTotal: S.optional(S.BigInt.pipe(T.BigIntString())),
+          itemsCreated: S.optional(S.BigInt.pipe(T.BigIntString())),
           processingState: S.optional(S.String),
-          dataSourceId: S.optional(S.String),
+          dataSourceId: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           uploadTime: S.optional(S.String),
-          itemsUpdated: S.optional(S.String),
+          itemsUpdated: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "FileUpload" });
   }

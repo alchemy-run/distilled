@@ -357,7 +357,7 @@ export interface RowCountTest {
   /** Required. The comparison to apply between the number of rows returned by the query and the threshold. */
   comparison?: RowCountTestComparisonEnum | (string & {}) | undefined;
   /** Required. The value against which to compare the row count. */
-  threshold?: string | undefined;
+  threshold?: bigint | undefined;
 }
 /** Used to schedule the query to run every so many minutes. */
 export interface Minutes {
@@ -490,6 +490,7 @@ export interface Range {
   /** The maximum of the population values. */
   max?: number | undefined;
 }
+export type LongList = Array<bigint>;
 /** Specifies a linear sequence of buckets that all have the same width (except overflow and underflow). Each bucket represents a constant absolute uncertainty on the specific value in the bucket.There are num_finite_buckets + 2 (= N) buckets. Bucket i has the following boundaries:Upper bound (0 <= i < N-1): offset + (width * i).Lower bound (1 <= i < N): offset + (width * (i - 1)). */
 export interface Linear {
   /** Must be greater than 0. */
@@ -538,13 +539,13 @@ export interface Distribution {
   /** If specified, contains the range of the population values. The field must not be present if the count is zero. This field is presently ignored by the Cloud Monitoring API v3. */
   range?: Range | undefined;
   /** Required in the Cloud Monitoring API v3. The values for each bucket specified in bucket_options. The sum of the values in bucketCounts must equal the value in the count field of the Distribution object. The order of the bucket counts follows the numbering schemes described for the three bucket types. The underflow bucket has number 0; the finite buckets, if any, have numbers 1 through N-2; and the overflow bucket has number N-1. The size of bucket_counts must not be greater than N. If the size is less than N, then the remaining buckets are assigned values of zero. */
-  bucketCounts?: StringList | undefined;
+  bucketCounts?: LongList | undefined;
   /** Required in the Cloud Monitoring API v3. Defines the histogram bucket boundaries. */
   bucketOptions?: BucketOptions | undefined;
   /** Must be in increasing order of value field. */
   exemplars?: ExemplarList | undefined;
   /** The number of values in the population. Must be non-negative. This value must equal the sum of the values in bucket_counts if a histogram is provided. */
-  count?: string | undefined;
+  count?: bigint | undefined;
   /** The arithmetic mean of the values in the population. If count is zero then this field must be zero. */
   mean?: number | undefined;
   /** The sum of squared deviations from the mean of the values in the population. For values x_i this is: Sum[i=1..n]((x_i - mean)^2) Knuth, "The Art of Computer Programming", Vol. 2, page 232, 3rd edition describes Welford's method for accumulating this sum in one pass.If count is zero then this field must be zero. */
@@ -555,7 +556,7 @@ export interface TypedValue {
   /** A 64-bit double-precision floating-point number. Its magnitude is approximately ±10±300 and it has 16 significant digits of precision. */
   doubleValue?: number | undefined;
   /** A 64-bit integer. Its range is approximately ±9.2x1018. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
   /** A distribution value. */
   distributionValue?: Distribution | undefined;
   /** A Boolean value: true or false. */
@@ -2391,7 +2392,7 @@ export interface LabelValue {
   /** A bool label value. */
   boolValue?: boolean | undefined;
   /** An int64 label value. */
-  int64Value?: string | undefined;
+  int64Value?: bigint | undefined;
 }
 export type LabelValueList = Array<LabelValue>;
 export type TypedValueList = Array<TypedValue>;
@@ -3695,7 +3696,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
-          policies: S.optional(__S(1888, __c59, 0)),
+          policies: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "Criteria" });
     case 1:
@@ -3751,13 +3752,13 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           systemLabels: S.optional(__S(1792, __c56, 0)),
-          userLabels: S.optional(__S(1920, __c60, 0)),
+          userLabels: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "MonitoredResourceMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(1920, __c60, 0)),
+          labels: S.optional(__S(1888, __c59, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Metric" });
@@ -3768,7 +3769,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(2440, __c76, 8)),
+          value: S.optional(__S(2441, __c76, 9)),
           interval: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "Point" });
@@ -3856,7 +3857,7 @@ function __c9(j: number): any {
           acceptedResponseStatusCodes: S.optional(__S(292, __c9, 4)),
           path: S.optional(S.String),
           body: S.optional(S.String),
-          headers: S.optional(__S(1920, __c60, 0)),
+          headers: S.optional(__S(1888, __c59, 0)),
           validateSsl: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "HttpCheck" });
@@ -3936,7 +3937,7 @@ function __c9(j: number): any {
           disabled: S.optional(S.Boolean),
           timeout: S.optional(S.String),
           monitoredResource: S.optional(__S(2368, __c74, 0)),
-          userLabels: S.optional(__S(1920, __c60, 0)),
+          userLabels: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "UptimeCheckConfig" });
   }
@@ -4047,7 +4048,7 @@ function __c12(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          serviceLabels: S.optional(__S(1920, __c60, 0)),
+          serviceLabels: S.optional(__S(1888, __c59, 0)),
           serviceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "BasicService" });
@@ -4083,7 +4084,7 @@ function __c12(j: number): any {
           custom: S.optional(__S(160, __c5, 0)),
           telemetry: S.optional(__S(389, __c12, 5)),
           name: S.optional(S.String),
-          userLabels: S.optional(__S(1920, __c60, 0)),
+          userLabels: S.optional(__S(1888, __c59, 0)),
           cloudRun: S.optional(__S(390, __c12, 6)),
           gkeService: S.optional(__S(391, __c12, 7)),
           basicService: S.optional(__S(392, __c12, 8)),
@@ -4133,9 +4134,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           availability: S.optional(__S(160, __c5, 0)),
-          method: S.optional(__S(1888, __c59, 0)),
-          location: S.optional(__S(1888, __c59, 0)),
-          version: S.optional(__S(1888, __c59, 0)),
+          method: S.optional(__S(1920, __c60, 0)),
+          location: S.optional(__S(1920, __c60, 0)),
+          version: S.optional(__S(1920, __c60, 0)),
           latency: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "BasicSli" });
@@ -4190,7 +4191,7 @@ function __c14(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          userLabels: S.optional(__S(1920, __c60, 0)),
+          userLabels: S.optional(__S(1888, __c59, 0)),
           name: S.optional(S.String),
           rollingPeriod: S.optional(S.String),
           calendarPeriod: S.optional(S.String),
@@ -4361,7 +4362,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extractedLabels: S.optional(__S(1920, __c60, 0)),
+          extractedLabels: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "LogMetadata" });
     case 1:
@@ -4370,7 +4371,7 @@ function __c24(j: number): any {
           displayName: S.optional(S.String),
           severity: S.optional(S.String),
           name: S.optional(S.String),
-          userLabels: S.optional(__S(1920, __c60, 0)),
+          userLabels: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "PolicySnapshot" });
     case 2:
@@ -4613,14 +4614,14 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "secondaryAggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
+          "secondaryAggregation.groupByFields": S.optional(__S(1920, __c60, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           "aggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
           "aggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
           "interval.endTime": S.optional(S.String.pipe(T.Query())),
           "interval.startTime": S.optional(S.String.pipe(T.Query())),
-          "aggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
+          "aggregation.groupByFields": S.optional(__S(1920, __c60, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "secondaryAggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
           "secondaryAggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
@@ -4645,7 +4646,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unit: S.optional(S.String),
-          unreachable: S.optional(__S(1888, __c59, 0)),
+          unreachable: S.optional(__S(1920, __c60, 0)),
           nextPageToken: S.optional(S.String),
           executionErrors: S.optional(__S(1248, __c39, 0)),
           timeSeries: S.optional(__S(227, __c7, 3)),
@@ -4671,7 +4672,7 @@ function __c40(j: number): any {
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "secondaryAggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
-          "aggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
+          "aggregation.groupByFields": S.optional(__S(1920, __c60, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           "secondaryAggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
           "aggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
@@ -4679,7 +4680,7 @@ function __c40(j: number): any {
           "secondaryAggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          "secondaryAggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
+          "secondaryAggregation.groupByFields": S.optional(__S(1920, __c60, 0).pipe(T.Query())),
           "aggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4976,7 +4977,7 @@ function __c50(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           "secondaryAggregation.alignmentPeriod": S.optional(S.String.pipe(T.Query())),
           "aggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
-          "aggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
+          "aggregation.groupByFields": S.optional(__S(1920, __c60, 0).pipe(T.Query())),
           "secondaryAggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
           "secondaryAggregation.perSeriesAligner": S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -4984,7 +4985,7 @@ function __c50(j: number): any {
           view: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           "aggregation.crossSeriesReducer": S.optional(S.String.pipe(T.Query())),
-          "secondaryAggregation.groupByFields": S.optional(__S(1888, __c59, 0).pipe(T.Query())),
+          "secondaryAggregation.groupByFields": S.optional(__S(1920, __c60, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5110,7 +5111,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           renotifyInterval: S.optional(S.String),
-          notificationChannelNames: S.optional(__S(1888, __c59, 0)),
+          notificationChannelNames: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "NotificationChannelStrategy" });
     case 1:
@@ -5152,7 +5153,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           perSeriesAligner: S.optional(S.String),
-          groupByFields: S.optional(__S(1888, __c59, 0)),
+          groupByFields: S.optional(__S(1920, __c60, 0)),
           crossSeriesReducer: S.optional(S.String),
           alignmentPeriod: S.optional(S.String),
         }),
@@ -5201,7 +5202,7 @@ function __c55(j: number): any {
         S.Struct({
           disableMetricValidation: S.optional(S.Boolean),
           duration: S.optional(S.String),
-          labels: S.optional(__S(1920, __c60, 0)),
+          labels: S.optional(__S(1888, __c59, 0)),
           evaluationInterval: S.optional(S.String),
           query: S.optional(S.String),
           alertRule: S.optional(S.String),
@@ -5212,14 +5213,14 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
-          labelExtractors: S.optional(__S(1920, __c60, 0)),
+          labelExtractors: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "LogMatch" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           comparison: S.optional(S.String),
-          threshold: S.optional(S.String),
+          threshold: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "RowCountTest" });
     case 16:
@@ -5306,8 +5307,8 @@ function __c55(j: number): any {
           enabled: S.optional(S.Boolean),
           name: S.optional(S.String),
           conditions: S.optional(__S(1784, __c55, 24)),
-          notificationChannels: S.optional(__S(1888, __c59, 0)),
-          userLabels: S.optional(__S(1920, __c60, 0)),
+          notificationChannels: S.optional(__S(1920, __c60, 0)),
+          userLabels: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "AlertPolicy" });
   }
@@ -5339,13 +5340,13 @@ function __c58(j: number): any {
 function __c59(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Record(S.String, S.String);
   }
 }
 function __c60(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Array(S.String);
   }
 }
 function __c61(j: number): any {
@@ -5575,13 +5576,13 @@ function __c70(j: number): any {
         S.Struct({
           stringValue: S.optional(S.String),
           boolValue: S.optional(S.Boolean),
-          int64Value: S.optional(S.String),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LabelValue" });
     case 6:
       return S.Array(__S(2245, __c70, 5));
     case 7:
-      return S.Array(__S(2440, __c76, 8));
+      return S.Array(__S(2441, __c76, 9));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -5653,12 +5654,12 @@ function __c72(j: number): any {
 function __c73(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(2440, __c76, 8));
+      return S.Record(S.String, __S(2441, __c76, 9));
     case 1:
       return S.suspend(() =>
         S.Struct({
           dataSourceName: S.optional(S.String),
-          value: S.optional(__S(2440, __c76, 8)),
+          value: S.optional(__S(2441, __c76, 9)),
           dataSourceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CollectdValue" });
@@ -5754,7 +5755,7 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          labels: S.optional(__S(1920, __c60, 0)),
+          labels: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "MonitoredResource" });
   }
@@ -5773,6 +5774,8 @@ function __c75(j: number): any {
 function __c76(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           width: S.optional(S.Number),
@@ -5780,15 +5783,15 @@ function __c76(j: number): any {
           numFiniteBuckets: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Linear" });
-    case 1:
-      return S.Array(S.Number);
     case 2:
+      return S.Array(S.Number);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          bounds: S.optional(__S(2433, __c76, 1)),
+          bounds: S.optional(__S(2434, __c76, 2)),
         }),
       ).annotate({ identifier: "Explicit" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           numFiniteBuckets: S.optional(S.Number),
@@ -5796,15 +5799,15 @@ function __c76(j: number): any {
           growthFactor: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Exponential" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          linearBuckets: S.optional(__S(2432, __c76, 0)),
-          explicitBuckets: S.optional(__S(2434, __c76, 2)),
-          exponentialBuckets: S.optional(__S(2435, __c76, 3)),
+          linearBuckets: S.optional(__S(2433, __c76, 1)),
+          explicitBuckets: S.optional(__S(2435, __c76, 3)),
+          exponentialBuckets: S.optional(__S(2436, __c76, 4)),
         }),
       ).annotate({ identifier: "BucketOptions" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
@@ -5812,26 +5815,26 @@ function __c76(j: number): any {
           value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Exemplar" });
-    case 6:
-      return S.Array(__S(2437, __c76, 5));
     case 7:
+      return S.Array(__S(2438, __c76, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           range: S.optional(__S(2400, __c75, 0)),
-          bucketCounts: S.optional(__S(1888, __c59, 0)),
-          bucketOptions: S.optional(__S(2436, __c76, 4)),
-          exemplars: S.optional(__S(2438, __c76, 6)),
-          count: S.optional(S.String),
+          bucketCounts: S.optional(__S(2432, __c76, 0)),
+          bucketOptions: S.optional(__S(2437, __c76, 5)),
+          exemplars: S.optional(__S(2439, __c76, 7)),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
           mean: S.optional(S.Number),
           sumOfSquaredDeviation: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Distribution" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           doubleValue: S.optional(S.Number),
-          int64Value: S.optional(S.String),
-          distributionValue: S.optional(__S(2439, __c76, 7)),
+          int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
+          distributionValue: S.optional(__S(2440, __c76, 8)),
           boolValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),
         }),
@@ -5956,7 +5959,7 @@ function __c82(j: number): any {
           launchStage: S.optional(S.String),
           metadata: S.optional(__S(2624, __c82, 0)),
           labels: S.optional(__S(2593, __c81, 1)),
-          monitoredResourceTypes: S.optional(__S(1888, __c59, 0)),
+          monitoredResourceTypes: S.optional(__S(1920, __c60, 0)),
           valueType: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricDescriptor" });
@@ -5995,10 +5998,10 @@ function __c84(j: number): any {
           verificationStatus: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          userLabels: S.optional(__S(1920, __c60, 0)),
+          userLabels: S.optional(__S(1888, __c59, 0)),
           enabled: S.optional(S.Boolean),
           displayName: S.optional(S.String),
-          labels: S.optional(__S(1920, __c60, 0)),
+          labels: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "NotificationChannel" });
   }

@@ -189,7 +189,7 @@ export interface GdataObjectId {
   /** gdata */
   objectName?: string | undefined;
   /** gdata */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** gdata */
   bucketName?: string | undefined;
 }
@@ -214,7 +214,7 @@ export interface GdataBlobstore2Info {
   /** gdata */
   downloadReadHandle?: string | undefined;
   /** gdata */
-  blobGeneration?: string | undefined;
+  blobGeneration?: bigint | undefined;
 }
 /** gdata */
 export interface GdataCompositeMedia {
@@ -239,7 +239,7 @@ export interface GdataCompositeMedia {
   /** gdata */
   objectId?: GdataObjectId | undefined;
   /** gdata */
-  length?: string | undefined;
+  length?: bigint | undefined;
 }
 /** gdata */
 export interface GdataDiffUploadResponse {
@@ -251,7 +251,7 @@ export interface GdataDiffUploadResponse {
 /** gdata */
 export interface GdataDiffVersionResponse {
   /** gdata */
-  objectSizeBytes?: string | undefined;
+  objectSizeBytes?: bigint | undefined;
   /** gdata */
   objectVersion?: string | undefined;
 }
@@ -271,9 +271,9 @@ export interface GdataDiffChecksumsResponse {
   /** gdata */
   checksumsLocation?: GdataCompositeMedia | undefined;
   /** gdata */
-  chunkSizeBytes?: string | undefined;
+  chunkSizeBytes?: bigint | undefined;
   /** gdata */
-  objectSizeBytes?: string | undefined;
+  objectSizeBytes?: bigint | undefined;
   /** gdata */
   objectLocation?: GdataCompositeMedia | undefined;
 }
@@ -351,9 +351,9 @@ export interface GdataMedia {
   /** gdata */
   sha512Hash?: string | undefined;
   /** gdata */
-  timestamp?: string | undefined;
+  timestamp?: bigint | undefined;
   /** gdata */
-  length?: string | undefined;
+  length?: bigint | undefined;
 }
 export interface GetJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -770,7 +770,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           objectName: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GdataObjectId" });
@@ -783,7 +783,7 @@ function __c5(j: number): any {
           uploadFragmentListCreationInfo: S.optional(S.String),
           blobId: S.optional(S.String),
           downloadReadHandle: S.optional(S.String),
-          blobGeneration: S.optional(S.String),
+          blobGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GdataBlobstore2Info" });
     case 4:
@@ -799,7 +799,7 @@ function __c5(j: number): any {
           path: S.optional(S.String),
           blobstore2Info: S.optional(__S(83, __c5, 3)),
           objectId: S.optional(__S(82, __c5, 2)),
-          length: S.optional(S.String),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GdataCompositeMedia" });
     case 5:
@@ -812,7 +812,7 @@ function __c5(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          objectSizeBytes: S.optional(S.String),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           objectVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GdataDiffVersionResponse" });
@@ -829,8 +829,8 @@ function __c5(j: number): any {
         S.Struct({
           objectVersion: S.optional(S.String),
           checksumsLocation: S.optional(__S(84, __c5, 4)),
-          chunkSizeBytes: S.optional(S.String),
-          objectSizeBytes: S.optional(S.String),
+          chunkSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           objectLocation: S.optional(__S(84, __c5, 4)),
         }),
       ).annotate({ identifier: "GdataDiffChecksumsResponse" });
@@ -881,8 +881,8 @@ function __c5(j: number): any {
           downloadParameters: S.optional(__S(91, __c5, 11)),
           isPotentialRetry: S.optional(S.Boolean),
           sha512Hash: S.optional(S.String),
-          timestamp: S.optional(S.String),
-          length: S.optional(S.String),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GdataMedia" });
   }

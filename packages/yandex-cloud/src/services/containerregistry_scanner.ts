@@ -37,17 +37,17 @@ export type ScanResultStatus = "STATUS_UNSPECIFIED" | "RUNNING" | "READY" | "ERR
 /** A VulnerabilityStats resource. */
 export interface VulnerabilityStats {
   /** Count of CRITICAL vulnerabilities. */
-  critical: string;
+  critical: bigint;
   /** Count of HIGH vulnerabilities. */
-  high: string;
+  high: bigint;
   /** Count of MEDIUM vulnerabilities. */
-  medium: string;
+  medium: bigint;
   /** Count of LOW vulnerabilities. */
-  low: string;
+  low: bigint;
   /** Count of NEGLIGIBLE vulnerabilities. */
-  negligible: string;
+  negligible: bigint;
   /** Count of other vulnerabilities. */
-  undefined: string;
+  undefined: bigint;
 }
 export interface GetLastResponse {
   /** Output only. ID of the ScanResult. */
@@ -82,7 +82,7 @@ export interface ListScanResultsRequest {
   imageId?: string | undefined;
   repositoryId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListRegistriesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListRegistriesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [ScanResult.status] field. 2. An `=` operator. 3. The value in double quotes (`"`). */
@@ -114,7 +114,7 @@ export interface ListVulnerabilitiesRequest {
   /** ID of the ScanResult to get list of vulnerabilities for. */
   scanResultId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListRegistriesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListRegistriesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Vulnerability.severity] and [PackageVulnerability.name] fields. 2. An `=` operator. 3. The value in double quotes (`"`). */
@@ -331,12 +331,12 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          critical: S.String.pipe(S.withDecodingDefaultKey("0")),
-          high: S.String.pipe(S.withDecodingDefaultKey("0")),
-          medium: S.String.pipe(S.withDecodingDefaultKey("0")),
-          low: S.String.pipe(S.withDecodingDefaultKey("0")),
-          negligible: S.String.pipe(S.withDecodingDefaultKey("0")),
-          undefined: S.String.pipe(S.withDecodingDefaultKey("0")),
+          critical: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          high: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          medium: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          low: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          negligible: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          undefined: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "VulnerabilityStats" });
     case 1:
@@ -375,7 +375,7 @@ function __c3(j: number): any {
         S.Struct({
           imageId: S.optional(S.String.pipe(T.Query())),
           repositoryId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -405,7 +405,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scanResultId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),

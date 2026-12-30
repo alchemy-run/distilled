@@ -127,7 +127,7 @@ export interface SecretPayload {
   /** The secret data. Must be no larger than 64KiB. */
   data?: Redacted.Redacted<string> | undefined;
   /** Optional. If specified, SecretManagerService will verify the integrity of the received data on SecretManagerService.AddSecretVersion calls using the crc32c checksum and store it to include in future SecretManagerService.AccessSecretVersion responses. If a checksum is not provided in the SecretManagerService.AddSecretVersion request, the SecretManagerService will generate and store one for you. The CRC32C value is encoded as a Int64 for compatibility, and can be safely downconverted to uint32 in languages that support this type. https://cloud.google.com/apis/design/design_patterns#integer_types */
-  dataCrc32c?: string | undefined;
+  dataCrc32c?: bigint | undefined;
 }
 /** Response message for SecretManagerService.AccessSecretVersion. */
 export interface AccessSecretVersionResponse {
@@ -216,7 +216,7 @@ export interface CustomerManagedEncryption {
   /** Required. The resource name of the Cloud KMS CryptoKey used to encrypt secret payloads. For secrets using the UserManaged replication policy type, Cloud KMS CryptoKeys must reside in the same location as the replica location. For secrets using the Automatic replication policy type, Cloud KMS CryptoKeys must reside in `global`. The expected format is `projects/*\/locations/*\/keyRings/*\/cryptoKeys/*`. */
   kmsKeyName?: string | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
+export type LongMap = { [key: string]: bigint | undefined };
 /** Represents a Replica for this Secret. */
 export interface Replica {
   /** Optional. The customer-managed encryption configuration of the User-Managed Replica. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. */
@@ -242,6 +242,7 @@ export interface Replication {
   /** The Secret will automatically be replicated without any restrictions. */
   automatic?: Automatic | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
 /** A Pub/Sub topic which Secret Manager will publish to when control plane events occur on this secret. */
 export interface Topic {
   /** Required. The resource name of the Pub/Sub topic that will be published to, in the following format: `projects/*\/topics/*`. For publication to succeed, the Secret Manager service agent must have the `pubsub.topic.publish` permission on the topic. The Pub/Sub Publisher role (`roles/pubsub.publisher`) includes this permission. */
@@ -266,7 +267,7 @@ export interface Secret {
   /** Optional. The customer-managed encryption configuration of the Regionalised Secrets. If no configuration is provided, Google-managed default encryption is used. Updates to the Secret encryption configuration only apply to SecretVersions added afterwards. They do not apply retroactively to existing SecretVersions. */
   customerManagedEncryption?: CustomerManagedEncryption | undefined;
   /** Optional. Mapping from version alias to version name. A version alias is a string with a maximum length of 63 characters and can contain uppercase and lowercase letters, numerals, and the hyphen (`-`) and underscore ('_') characters. An alias string must start with a letter and cannot be the string 'latest' or 'NEW'. No more than 50 aliases can be assigned to a given secret. Version-Alias pairs will be viewable via GetSecret and modifiable via UpdateSecret. Access by alias is only supported for GetSecretVersion and AccessSecretVersion. */
-  versionAliases?: StringMap | undefined;
+  versionAliases?: LongMap | undefined;
   /** Optional. Immutable. The replication policy of the secret data attached to the Secret. The replication policy cannot be changed after the Secret has been created. */
   replication?: Replication | undefined;
   /** Output only. The time at which the Secret was created. */
@@ -726,7 +727,7 @@ export const createProjectsLocationsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(688, __c43, 0) as any as S.Schema<CreateProjectsLocationsSecretsRequest>,
-  output: __S(729, __c45, 9) as any as S.Schema<Secret>,
+  output: __S(730, __c45, 10) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -745,7 +746,7 @@ export const createProjectsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c46, 0) as any as S.Schema<CreateProjectsSecretsRequest>,
-  output: __S(729, __c45, 9) as any as S.Schema<Secret>,
+  output: __S(730, __c45, 10) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1005,7 +1006,7 @@ export const getProjectsLocationsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<GetProjectsLocationsSecretsRequest>,
-  output: __S(729, __c45, 9) as any as S.Schema<Secret>,
+  output: __S(730, __c45, 10) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1041,7 +1042,7 @@ export const getProjectsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<GetProjectsSecretsRequest>,
-  output: __S(729, __c45, 9) as any as S.Schema<Secret>,
+  output: __S(730, __c45, 10) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1182,7 +1183,7 @@ export const patchProjectsLocationsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(432, __c27, 0) as any as S.Schema<PatchProjectsLocationsSecretsRequest>,
-  output: __S(729, __c45, 9) as any as S.Schema<Secret>,
+  output: __S(730, __c45, 10) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1201,7 +1202,7 @@ export const patchProjectsSecrets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c28, 0) as any as S.Schema<PatchProjectsSecretsRequest>,
-  output: __S(729, __c45, 9) as any as S.Schema<Secret>,
+  output: __S(730, __c45, 10) as any as S.Schema<Secret>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1726,7 +1727,7 @@ function __c21(j: number): any {
 function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(729, __c45, 9));
+      return S.Array(__S(730, __c45, 10));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1816,7 +1817,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(729, __c45, 9),
+          __S(730, __c45, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1837,7 +1838,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(729, __c45, 9),
+          __S(730, __c45, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -1988,7 +1989,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          dataCrc32c: S.optional(S.String),
+          dataCrc32c: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SecretPayload" });
   }
@@ -2117,7 +2118,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(729, __c45, 9),
+          __S(730, __c45, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2148,65 +2149,67 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "CustomerManagedEncryption" });
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           customerManagedEncryption: S.optional(__S(720, __c45, 0)),
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Replica" });
-    case 2:
-      return S.Array(__S(721, __c45, 1));
     case 3:
+      return S.Array(__S(722, __c45, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          replicas: S.optional(__S(722, __c45, 2)),
+          replicas: S.optional(__S(723, __c45, 3)),
         }),
       ).annotate({ identifier: "UserManaged" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           customerManagedEncryption: S.optional(__S(720, __c45, 0)),
         }),
       ).annotate({ identifier: "Automatic" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          userManaged: S.optional(__S(723, __c45, 3)),
-          automatic: S.optional(__S(724, __c45, 4)),
+          userManaged: S.optional(__S(724, __c45, 4)),
+          automatic: S.optional(__S(725, __c45, 5)),
         }),
       ).annotate({ identifier: "Replication" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Topic" });
-    case 7:
-      return S.Array(__S(726, __c45, 6));
     case 8:
+      return S.Array(__S(727, __c45, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           rotationPeriod: S.optional(S.String),
           nextRotationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Rotation" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           expireTime: S.optional(S.String),
           versionDestroyTtl: S.optional(S.String),
           ttl: S.optional(S.String),
           customerManagedEncryption: S.optional(__S(720, __c45, 0)),
-          versionAliases: S.optional(__S(704, __c44, 0)),
-          replication: S.optional(__S(725, __c45, 5)),
+          versionAliases: S.optional(__S(721, __c45, 1)),
+          replication: S.optional(__S(726, __c45, 6)),
           createTime: S.optional(S.String),
           etag: S.optional(S.String),
           labels: S.optional(__S(704, __c44, 0)),
           tags: S.optional(__S(704, __c44, 0)),
-          topics: S.optional(__S(727, __c45, 7)),
+          topics: S.optional(__S(728, __c45, 8)),
           annotations: S.optional(__S(704, __c44, 0)),
           name: S.optional(S.String),
-          rotation: S.optional(__S(728, __c45, 8)),
+          rotation: S.optional(__S(729, __c45, 9)),
         }),
       ).annotate({ identifier: "Secret" });
   }
@@ -2216,7 +2219,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(729, __c45, 9),
+          __S(730, __c45, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             secretId: S.optional(S.String.pipe(T.Query())),

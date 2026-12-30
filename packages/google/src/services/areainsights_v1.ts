@@ -232,7 +232,7 @@ export interface ComputeInsightsResponse {
   /** Result for Insights.INSIGHT_PLACES. */
   placeInsights?: PlaceInsightList | undefined;
   /** Result for Insights.INSIGHT_COUNT. */
-  count?: string | undefined;
+  count?: bigint | undefined;
 }
 export type ComputeInsightsV1Error = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** This method lets you retrieve insights about areas using a variety of filter such as: area, place type, operating status, price level and ratings. Currently "count" and "places" insights are supported. With "count" insights you can answer questions such as "How many restaurant are located in California that are operational, are inexpensive and have an average rating of at least 4 stars" (see `insight` enum for more details). With "places" insights, you can determine which places match the requested filter. Clients can then use those place resource names to fetch more details about each individual place using the Places API. */
@@ -356,7 +356,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           placeInsights: S.optional(__S(14, __c0, 14)),
-          count: S.optional(S.String),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ComputeInsightsResponse" });
   }

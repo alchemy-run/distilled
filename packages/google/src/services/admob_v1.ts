@@ -280,9 +280,9 @@ export interface ReportRowMetricValue {
   /** Double precision (approximate) decimal values. Rates are from 0 to 1. */
   doubleValue?: number | undefined;
   /** Metric integer value. */
-  integerValue?: string | undefined;
+  integerValue?: bigint | undefined;
   /** Amount in micros. One million is equivalent to one unit. Currency value is in the unit (USD, EUR or other) specified by the request. For example, $6.50 whould be represented as 6500000 micros. */
-  microsValue?: string | undefined;
+  microsValue?: bigint | undefined;
 }
 export type ReportRowMetricValueMap = { [key: string]: ReportRowMetricValue | undefined };
 /** Representation of a dimension value. */
@@ -317,7 +317,7 @@ export type ReportWarningList = Array<ReportWarning>;
 /** Groups data available after report generation, for example, warnings and row counts. Always sent as the last message in the stream response. */
 export interface ReportFooter {
   /** Total number of rows that matched the request. Warning: This count does NOT always match the number of rows in the response. Do not make that assumption when processing the response. */
-  matchingRowCount?: string | undefined;
+  matchingRowCount?: bigint | undefined;
   /** Warnings associated with generation of the report. */
   warnings?: ReportWarningList | undefined;
 }
@@ -816,8 +816,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           doubleValue: S.optional(S.Number),
-          integerValue: S.optional(S.String),
-          microsValue: S.optional(S.String),
+          integerValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          microsValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ReportRowMetricValue" });
     case 6:
@@ -850,7 +850,7 @@ function __c1(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          matchingRowCount: S.optional(S.String),
+          matchingRowCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           warnings: S.optional(__S(27, __c1, 11)),
         }),
       ).annotate({ identifier: "ReportFooter" });

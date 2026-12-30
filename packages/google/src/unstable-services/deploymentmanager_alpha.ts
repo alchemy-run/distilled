@@ -144,13 +144,13 @@ export type MicroVmsImportOperationMetadataPhaseEnum =
 /** [Output Only] Operation metadata for microVms.import. */
 export interface MicroVmsImportOperationMetadata {
   /** Output only. [Output Only] Size of the source object in bytes. Unset for DIRECTORY_SYNC. */
-  totalBytes?: string | undefined;
+  totalBytes?: bigint | undefined;
   /** Output only. [Output Only] Total files imported. */
-  filesTransferred?: string | undefined;
+  filesTransferred?: bigint | undefined;
   /** Output only. [Output Only] Source Cloud Storage bucket name. */
   bucketName?: string | undefined;
   /** Output only. [Output Only] Total bytes transferred from Cloud Storage. */
-  bytesTransferred?: string | undefined;
+  bytesTransferred?: bigint | undefined;
   /** Output only. [Output Only] The current phase of the import operation. */
   phase?: MicroVmsImportOperationMetadataPhaseEnum | (string & {}) | undefined;
   /** Output only. [Output Only] SHA-256 hex digest of the imported archive. */
@@ -277,9 +277,9 @@ export interface MicroVmsExportOperationMetadata {
   /** Output only. [Output Only] Target Cloud Storage object name or prefix. */
   objectName?: string | undefined;
   /** Output only. [Output Only] Total bytes transferred to Cloud Storage. */
-  bytesTransferred?: string | undefined;
+  bytesTransferred?: bigint | undefined;
   /** Output only. [Output Only] Total files archived. */
-  filesTransferred?: string | undefined;
+  filesTransferred?: bigint | undefined;
 }
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
@@ -464,11 +464,13 @@ export interface OperationError {
   /** [Output Only] The array of errors encountered while processing this operation. */
   errors?: OperationErrorErrorsItemList | undefined;
 }
+export type LongList = Array<bigint>;
+export type LongMap = { [key: string]: bigint | undefined };
 export interface SetAutoscalerLinkOperationMetadata {
   /** List of zonal IGM IDs part of the RMIG. */
-  zonalIgmIds?: StringList | undefined;
+  zonalIgmIds?: LongList | undefined;
   /** Map of zone to an ID of the zonal IGM belonging to the RMIG. */
-  zoneToIgmIds?: StringMap | undefined;
+  zoneToIgmIds?: LongMap | undefined;
 }
 /** Represents an Operation resource. Google Compute Engine has three Operation resources: * [Global](/compute/docs/reference/rest/{$api_version}/globalOperations) * [Regional](/compute/docs/reference/rest/{$api_version}/regionOperations) * [Zonal](/compute/docs/reference/rest/{$api_version}/zoneOperations) You can use an operation resource to manage asynchronous API requests. For more information, read Handling API responses. Operations can be global, regional or zonal. - For global operations, use the `globalOperations` resource. - For regional operations, use the `regionOperations` resource. - For zonal operations, use the `zoneOperations` resource. For more information, read Global, Regional, and Zonal Resources. Note that completed Operation resources have a limited retention period. */
 export interface Operation {
@@ -495,7 +497,7 @@ export interface Operation {
   /** [Output Only] If the operation fails, this field contains the HTTP error message that was returned, such as `NOT FOUND`. */
   httpErrorMessage?: string | undefined;
   /** [Output Only] The unique identifier for the operation. This identifier is defined by the server. */
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** [Output Only] If the operation fails, this field contains the HTTP error status code that was returned. For example, a `404` means the resource was not found. */
   httpErrorStatusCode?: number | undefined;
   /** [Output Only] User who requested the operation, for example: `user@example.com` or `alice_smith_identifier (global/workforcePools/example-com-us-employees)`. */
@@ -545,7 +547,7 @@ export interface Operation {
   /** This field is used internally by the Autoscaler team and should not be promoted to "alpha/beta/v1". */
   setAutoscalerLinkOperationMetadata?: SetAutoscalerLinkOperationMetadata | undefined;
   /** [Output Only] The unique target ID, which identifies a specific incarnation of the target resource. */
-  targetId?: string | undefined;
+  targetId?: bigint | undefined;
 }
 export interface DeleteCompositeTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -629,7 +631,7 @@ export interface CompositeType {
   status?: CompositeTypeStatusEnum | (string & {}) | undefined;
   /** Name of the composite type, must follow the expression: `[a-z]([-a-z0-9_.]{0,61}[a-z0-9])?`. */
   name?: string | undefined;
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Map of labels; provided by the client when the resource is created or updated. Specifically: Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?` Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. */
   labels?: CompositeTypeLabelEntryList | undefined;
   /** Files for the template type. */
@@ -723,7 +725,7 @@ export interface Deployment {
   insertTime?: string | undefined;
   /** Output only. The Operation that most recently ran, or is currently running, on this deployment. */
   operation?: Operation | undefined;
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** User provided default credential for the deployment. */
   credential?: Credential | undefined;
   /** Map of One Platform labels; provided by the client when the resource is created or updated. Specifically: Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?` Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. */
@@ -820,7 +822,7 @@ export interface Manifest {
   /** Output only. The YAML layout for this manifest. */
   layout?: string | undefined;
   /** Output only. The computed size of the fully expanded manifest. */
-  manifestSizeBytes?: string | undefined;
+  manifestSizeBytes?: bigint | undefined;
   /** Output only. The fully-expanded configuration file, including any templates and references. */
   expandedConfig?: string | undefined;
   /** Output only. Self link for the manifest. */
@@ -828,8 +830,8 @@ export interface Manifest {
   /** Output only. Creation timestamp in RFC3339 text format. */
   insertTime?: string | undefined;
   /** Output only. The size limit for expanded manifests in the project. */
-  manifestSizeLimitBytes?: string | undefined;
-  id?: string | undefined;
+  manifestSizeLimitBytes?: bigint | undefined;
+  id?: bigint | undefined;
 }
 export interface GetOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1071,7 +1073,7 @@ export interface Resource {
   update?: ResourceUpdate | undefined;
   /** Output only. Update timestamp in RFC3339 text format. */
   updateTime?: string | undefined;
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. The name of the resource as it appears in the YAML config. */
   name?: string | undefined;
 }
@@ -1206,7 +1208,7 @@ export interface TypeProvider {
   /** Output only. Self link for the type provider. */
   selfLink?: string | undefined;
   /** Output only. Unique identifier for the resource defined by the server. */
-  id?: string | undefined;
+  id?: bigint | undefined;
 }
 export interface GetTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1243,7 +1245,7 @@ export interface Type {
   name?: string | undefined;
   /** Map of One Platform labels; provided by the client when the resource is created or updated. Specifically: Label keys must be between 1 and 63 characters long and must conform to the following regular expression: `[a-z]([-a-z0-9]*[a-z0-9])?` Label values must be between 0 and 63 characters long and must conform to the regular expression `([a-z]([-a-z0-9]*[a-z0-9])?)?`. */
   labels?: TypeLabelEntryList | undefined;
-  id?: string | undefined;
+  id?: bigint | undefined;
   /** Output only. Server defined URL for the resource. */
   selfLink?: string | undefined;
   /** An optional textual description of the resource; provided by the client when the resource is created. */
@@ -1621,7 +1623,7 @@ export const cancelPreviewDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<CancelPreviewDeploymentsRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1638,8 +1640,8 @@ export const deleteCompositeTypes: API.OperationMethod<
   DeleteCompositeTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DeleteCompositeTypesRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteCompositeTypesRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1656,8 +1658,8 @@ export const deleteDeployments: API.OperationMethod<
   DeleteDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteDeploymentsRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DeleteDeploymentsRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1674,8 +1676,8 @@ export const deleteTypeProviders: API.OperationMethod<
   DeleteTypeProvidersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DeleteTypeProvidersRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  input: __S(1344, __c42, 0) as any as S.Schema<DeleteTypeProvidersRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1692,8 +1694,8 @@ export const getCompositeTypes: API.OperationMethod<
   GetCompositeTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetCompositeTypesRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<CompositeType>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetCompositeTypesRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<CompositeType>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1710,8 +1712,8 @@ export const getDeployments: API.OperationMethod<
   GetDeploymentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetDeploymentsRequest>,
-  output: __S(1538, __c48, 2) as any as S.Schema<Deployment>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetDeploymentsRequest>,
+  output: __S(1570, __c49, 2) as any as S.Schema<Deployment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1765,7 +1767,7 @@ export const getOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetOperationsRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1851,7 +1853,7 @@ export const insertCompositeTypes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<InsertCompositeTypesRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1869,7 +1871,7 @@ export const insertDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<InsertDeploymentsRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1887,7 +1889,7 @@ export const insertTypeProviders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<InsertTypeProvidersRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2065,7 +2067,7 @@ export const patchCompositeTypes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<PatchCompositeTypesRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2083,7 +2085,7 @@ export const patchDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<PatchDeploymentsRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2101,7 +2103,7 @@ export const patchTypeProviders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<PatchTypeProvidersRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2142,7 +2144,7 @@ export const stopDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<StopDeploymentsRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2183,7 +2185,7 @@ export const updateCompositeTypes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<UpdateCompositeTypesRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2201,7 +2203,7 @@ export const updateDeployments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<UpdateDeploymentsRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2219,7 +2221,7 @@ export const updateTypeProviders: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<UpdateTypeProvidersRequest>,
-  output: __S(1246, __c38, 30) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2324,16 +2326,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imports: S.optional(__S(1409, __c44, 1)),
+          imports: S.optional(__S(1441, __c45, 1)),
           name: S.optional(S.String),
-          config: S.optional(__S(1472, __c46, 0)),
+          config: S.optional(__S(1504, __c47, 0)),
           layout: S.optional(S.String),
-          manifestSizeBytes: S.optional(S.String),
+          manifestSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           expandedConfig: S.optional(S.String),
           selfLink: S.optional(S.String),
           insertTime: S.optional(S.String),
-          manifestSizeLimitBytes: S.optional(S.String),
-          id: S.optional(S.String),
+          manifestSizeLimitBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Manifest" });
   }
@@ -2382,7 +2384,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1505, __c47, 1)),
+          data: S.optional(__S(1537, __c48, 1)),
           message: S.optional(S.String),
           code: S.optional(S.String),
         }),
@@ -2448,7 +2450,7 @@ function __c6(j: number): any {
           runtimePolicies: S.optional(__S(195, __c6, 3)),
           warnings: S.optional(__S(202, __c6, 10)),
           state: S.optional(S.String),
-          credential: S.optional(__S(1508, __c47, 4)),
+          credential: S.optional(__S(1540, __c48, 4)),
           properties: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceUpdate" });
@@ -2463,11 +2465,11 @@ function __c6(j: number): any {
           runtimePolicies: S.optional(__S(195, __c6, 3)),
           properties: S.optional(S.String),
           manifest: S.optional(S.String),
-          lastUsedCredential: S.optional(__S(1508, __c47, 4)),
+          lastUsedCredential: S.optional(__S(1540, __c48, 4)),
           url: S.optional(S.String),
           update: S.optional(__S(203, __c6, 11)),
           updateTime: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Resource" });
@@ -2578,16 +2580,16 @@ function __c9(j: number): any {
         S.Struct({
           description: S.optional(S.String),
           descriptorUrl: S.optional(S.String),
-          credential: S.optional(__S(1508, __c47, 4)),
+          credential: S.optional(__S(1540, __c48, 4)),
           customCertificateAuthorityRoots: S.optional(__S(1152, __c36, 0)),
           insertTime: S.optional(S.String),
-          labels: S.optional(__S(1505, __c47, 1)),
+          labels: S.optional(__S(1537, __c48, 1)),
           options: S.optional(__S(264, __c8, 8)),
           name: S.optional(S.String),
           collectionOverrides: S.optional(__S(267, __c8, 11)),
-          operation: S.optional(__S(1246, __c38, 30)),
+          operation: S.optional(__S(1248, __c39, 0)),
           selfLink: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "TypeProvider" });
   }
@@ -2619,7 +2621,7 @@ function __c11(j: number): any {
           options: S.optional(__S(264, __c8, 8)),
           collectionOverrides: S.optional(__S(267, __c8, 11)),
           descriptorUrl: S.optional(S.String),
-          credential: S.optional(__S(1508, __c47, 4)),
+          credential: S.optional(__S(1540, __c48, 4)),
         }),
       ).annotate({ identifier: "BaseType" });
     case 1:
@@ -2627,10 +2629,10 @@ function __c11(j: number): any {
         S.Struct({
           base: S.optional(__S(352, __c11, 0)),
           insertTime: S.optional(S.String),
-          operation: S.optional(__S(1246, __c38, 30)),
+          operation: S.optional(__S(1248, __c39, 0)),
           name: S.optional(S.String),
-          labels: S.optional(__S(1505, __c47, 1)),
-          id: S.optional(S.String),
+          labels: S.optional(__S(1537, __c48, 1)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           selfLink: S.optional(S.String),
           description: S.optional(S.String),
         }),
@@ -2685,7 +2687,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1377, __c43, 1),
+          __S(1409, __c44, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
@@ -2706,7 +2708,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1538, __c48, 2),
+          __S(1570, __c49, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -2765,7 +2767,7 @@ function __c17(j: number): any {
         ),
       ).annotate({ identifier: "ListCompositeTypesRequest" });
     case 1:
-      return S.Array(__S(1377, __c43, 1));
+      return S.Array(__S(1409, __c44, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2795,7 +2797,7 @@ function __c18(j: number): any {
         ),
       ).annotate({ identifier: "ListDeploymentsRequest" });
     case 1:
-      return S.Array(__S(1538, __c48, 2));
+      return S.Array(__S(1570, __c49, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2856,7 +2858,7 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "ListOperationsRequest" });
     case 1:
-      return S.Array(__S(1246, __c38, 30));
+      return S.Array(__S(1248, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2993,7 +2995,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1377, __c43, 1),
+          __S(1409, __c44, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
@@ -3015,7 +3017,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1538, __c48, 2),
+          __S(1570, __c49, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             "header.bypassBillingFilter": S.optional(S.Boolean.pipe(T.Query())),
@@ -3141,7 +3143,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1377, __c43, 1),
+          __S(1409, __c44, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             project: S.String.pipe(T.Label()),
@@ -3163,7 +3165,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1538, __c48, 2),
+          __S(1570, __c49, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             createPolicy: S.optional(S.String.pipe(T.Query())),
@@ -3319,10 +3321,10 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          totalBytes: S.optional(S.String),
-          filesTransferred: S.optional(S.String),
+          totalBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          filesTransferred: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketName: S.optional(S.String),
-          bytesTransferred: S.optional(S.String),
+          bytesTransferred: S.optional(S.BigInt.pipe(T.BigIntString())),
           phase: S.optional(S.String),
           archiveSha256: S.optional(S.String),
           objectName: S.optional(S.String),
@@ -3411,8 +3413,8 @@ function __c38(j: number): any {
           bucketName: S.optional(S.String),
           archiveSha256: S.optional(S.String),
           objectName: S.optional(S.String),
-          bytesTransferred: S.optional(S.String),
-          filesTransferred: S.optional(S.String),
+          bytesTransferred: S.optional(S.BigInt.pipe(T.BigIntString())),
+          filesTransferred: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "MicroVmsExportOperationMetadata" });
     case 16:
@@ -3490,13 +3492,21 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "OperationError" });
     case 29:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 30:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          zonalIgmIds: S.optional(__S(1152, __c36, 0)),
-          zoneToIgmIds: S.optional(__S(1184, __c37, 0)),
+          zonalIgmIds: S.optional(__S(1245, __c38, 29)),
+          zoneToIgmIds: S.optional(__S(1246, __c38, 30)),
         }),
       ).annotate({ identifier: "SetAutoscalerLinkOperationMetadata" });
-    case 30:
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           details: S.optional(__S(1217, __c38, 1)),
@@ -3509,7 +3519,7 @@ function __c38(j: number): any {
           status: S.optional(S.String),
           agentConversationsSendMessageOperationMetadata: S.optional(__S(1221, __c38, 5)),
           httpErrorMessage: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           httpErrorStatusCode: S.optional(S.Number),
           user: S.optional(S.String),
           firewallPolicyRuleOperationMetadata: S.optional(__S(1222, __c38, 6)),
@@ -3533,13 +3543,13 @@ function __c38(j: number): any {
           endTime: S.optional(S.String),
           operationType: S.optional(S.String),
           zone: S.optional(S.String),
-          setAutoscalerLinkOperationMetadata: S.optional(__S(1245, __c38, 29)),
-          targetId: S.optional(S.String),
+          setAutoscalerLinkOperationMetadata: S.optional(__S(1247, __c38, 31)),
+          targetId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3558,7 +3568,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeleteCompositeTypesRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3578,7 +3588,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteDeploymentsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3597,7 +3607,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DeleteTypeProvidersRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3616,12 +3626,12 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetCompositeTypesRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imports: S.optional(__S(1409, __c44, 1)),
+          imports: S.optional(__S(1441, __c45, 1)),
           template: S.optional(S.String),
           mainTemplate: S.optional(S.String),
           interpreter: S.optional(S.String),
@@ -3635,16 +3645,16 @@ function __c43(j: number): any {
           selfLink: S.optional(S.String),
           status: S.optional(S.String),
           name: S.optional(S.String),
-          id: S.optional(S.String),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
           labels: S.optional(__S(1186, __c37, 2)),
-          templateContents: S.optional(__S(1376, __c43, 0)),
-          operation: S.optional(__S(1246, __c38, 30)),
+          templateContents: S.optional(__S(1408, __c44, 0)),
+          operation: S.optional(__S(1248, __c39, 0)),
           insertTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompositeType" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3654,10 +3664,10 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "ImportFile" });
     case 1:
-      return S.Array(__S(1408, __c44, 0));
+      return S.Array(__S(1440, __c45, 0));
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3676,7 +3686,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetDeploymentsRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3686,7 +3696,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ConfigFile" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3696,7 +3706,7 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentUpdateLabelEntry" });
     case 1:
-      return S.Array(__S(1504, __c47, 0));
+      return S.Array(__S(1536, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3713,29 +3723,29 @@ function __c47(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          serviceAccount: S.optional(__S(1506, __c47, 2)),
-          basicAuth: S.optional(__S(1507, __c47, 3)),
+          serviceAccount: S.optional(__S(1538, __c48, 2)),
+          basicAuth: S.optional(__S(1539, __c48, 3)),
           useProjectDefault: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Credential" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           manifest: S.optional(S.String),
-          labels: S.optional(__S(1505, __c47, 1)),
-          credential: S.optional(__S(1508, __c47, 4)),
+          labels: S.optional(__S(1537, __c48, 1)),
+          credential: S.optional(__S(1540, __c48, 4)),
         }),
       ).annotate({ identifier: "DeploymentUpdate" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          imports: S.optional(__S(1409, __c44, 1)),
-          config: S.optional(__S(1472, __c46, 0)),
+          imports: S.optional(__S(1441, __c45, 1)),
+          config: S.optional(__S(1504, __c47, 0)),
         }),
       ).annotate({ identifier: "TargetConfiguration" });
     case 2:
@@ -3745,12 +3755,12 @@ function __c48(j: number): any {
           manifest: S.optional(S.String),
           selfLink: S.optional(S.String),
           description: S.optional(S.String),
-          update: S.optional(__S(1536, __c48, 0)),
-          target: S.optional(__S(1537, __c48, 1)),
+          update: S.optional(__S(1568, __c49, 0)),
+          target: S.optional(__S(1569, __c49, 1)),
           insertTime: S.optional(S.String),
-          operation: S.optional(__S(1246, __c38, 30)),
-          id: S.optional(S.String),
-          credential: S.optional(__S(1508, __c47, 4)),
+          operation: S.optional(__S(1248, __c39, 0)),
+          id: S.optional(S.BigInt.pipe(T.BigIntString())),
+          credential: S.optional(__S(1540, __c48, 4)),
           labels: S.optional(__S(1186, __c37, 2)),
           updateTime: S.optional(S.String),
           fingerprint: S.optional(S.String),

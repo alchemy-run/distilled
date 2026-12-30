@@ -1047,6 +1047,8 @@ export interface CanvasSourceResponse {
   project: CanvasSourceProject;
   /** The live source version this project reflects -- pass as expected_current_version_id when publishing an edit. Null before the first publish. */
   current_version_id: string | null;
+  /** True when the requesting user saved every version of this canvas. False when anyone else saved one, when an author is unknown, or when no version is saved. Without a build, the source must not read data or act as the user unless this is true. */
+  viewer_is_only_author: boolean;
 }
 export type GetCanvasesStateRequestScope = "user" | "shared";
 export interface GetCanvasesStateRequest {
@@ -1187,6 +1189,8 @@ export interface CanvasViewResponse {
   has_active_build: boolean;
   /** The head source project, present only when the canvas has no live build to render (the client-side fallback tier). Null otherwise, and always null for grid canvases. */
   source?: CanvasSourceProject | null | undefined;
+  /** True when the requesting user saved every version of this canvas. False when anyone else saved one, when an author is unknown, or when no version is saved. Always false when `source` is null. Without a build, the source must not read data or act as the user unless this is true. */
+  viewer_is_only_author: boolean;
   /** For grid canvases: the head layout document. Null for other kinds. */
   layout?: CanvasLayout | null | undefined;
   /** For grid canvases: the renderable build of every component the layout's live placements reference, so the grid renders from this one call. Absent for other kinds. */
@@ -2700,6 +2704,7 @@ function __c28(j: number): any {
           canvas: __S(368, __c46, 0),
           project: __S(450, __c56, 2),
           current_version_id: S.NullOr(S.String),
+          viewer_is_only_author: S.Boolean,
         }),
       ).annotate({ identifier: "CanvasSourceResponse" });
   }
@@ -2855,6 +2860,7 @@ function __c33(j: number): any {
           current_version_id: S.NullOr(S.String),
           has_active_build: S.Boolean,
           source: S.optional(S.NullOr(__S(450, __c56, 2))),
+          viewer_is_only_author: S.Boolean,
           layout: S.optional(S.NullOr(__S(411, __c51, 3))),
           component_lifecycles: S.optional(__S(217, __c27, 1)),
           sandbox_document_url: S.NullOr(S.String),

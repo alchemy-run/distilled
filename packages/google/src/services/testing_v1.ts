@@ -864,7 +864,7 @@ export interface ApkManifest {
   /** Services contained in the tag. */
   services?: ServiceList | undefined;
   /** Version number used internally by the app. */
-  versionCode?: string | undefined;
+  versionCode?: bigint | undefined;
 }
 /** Android application details based on application manifest and archive contents. */
 export interface ApkDetail {
@@ -2413,7 +2413,7 @@ function __c16(j: number): any {
           applicationLabel: S.optional(S.String),
           versionName: S.optional(S.String),
           services: S.optional(__S(522, __c16, 10)),
-          versionCode: S.optional(S.String),
+          versionCode: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ApkManifest" });
     case 12:

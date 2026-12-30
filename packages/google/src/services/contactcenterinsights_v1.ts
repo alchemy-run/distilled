@@ -435,7 +435,7 @@ export interface GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsReq
   /** Optional. Add whitespace to the JSON file. Makes easier to read, but increases file size. Only applicable for JSON format. */
   addWhitespace?: boolean | undefined;
   /** Optional. The number of records per file. Applicable for either format. */
-  recordsPerFileCount?: string | undefined;
+  recordsPerFileCount?: bigint | undefined;
   /** Required. The Google Cloud Storage URI to write the feedback labels to. The file name will be used as a prefix for the files written to the bucket if the output needs to be split across multiple files, otherwise it will be used as is. The file extension will be appended to the file name based on the format selected. E.g. `gs://bucket_name/object_uri_prefix` */
   objectUri?: string | undefined;
   /** Optional. Always print fields with no presence. This is useful for printing fields that are not set, like implicit 0 value or empty lists/maps. Only applicable for JSON format. */
@@ -542,7 +542,7 @@ export interface GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStat
   /** Issue resource. Format: projects/{project}/locations/{location}/issueModels/{issue_model}/issues/{issue} */
   issue?: string | undefined;
   /** Number of conversations attached to the issue at this point in time. */
-  labeledConversationsCount?: string | undefined;
+  labeledConversationsCount?: bigint | undefined;
 }
 export type GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStatsMap = {
   [key: string]: GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats | undefined;
@@ -550,11 +550,11 @@ export type GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStatsMap 
 /** Aggregated statistics about an issue model. */
 export interface GoogleCloudContactcenterinsightsV1IssueModelLabelStats {
   /** Number of analyzed conversations for which no issue was applicable at this point in time. */
-  unclassifiedConversationsCount?: string | undefined;
+  unclassifiedConversationsCount?: bigint | undefined;
   /** Statistics on each issue. Key is the issue's resource name. */
   issueStats?: GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStatsMap | undefined;
   /** Number of conversations the issue model has analyzed at this point in time. */
-  analyzedConversationsCount?: string | undefined;
+  analyzedConversationsCount?: bigint | undefined;
 }
 /** Response of querying an issue model's statistics. */
 export interface GoogleCloudContactcenterinsightsV1CalculateIssueModelStatsResponse {
@@ -676,7 +676,7 @@ export interface CreateProjectsLocationsAnalysisRulesRequest extends GoogleCloud
 /** Message for sampling conversations. */
 export interface GoogleCloudContactcenterinsightsV1SampleRule {
   /** Number of the conversations that we should sample based on the dimension. */
-  sampleRow?: string | undefined;
+  sampleRow?: bigint | undefined;
   /** To specify the filter for the conversions that should apply this sample rule. An empty filter means this sample rule applies to all conversations. */
   conversationFilter?: string | undefined;
   /** Optional. Group by dimension to sample the conversation. If no dimension is provided, the sampling will be applied to the project level. Current supported dimensions is 'quality_metadata.agent_info.agent_id'. */
@@ -1094,7 +1094,7 @@ export interface GoogleTypeMoney {
   /** The three-letter currency code defined in ISO 4217. */
   currencyCode?: string | undefined;
   /** The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar. */
-  units?: string | undefined;
+  units?: bigint | undefined;
   /** Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000. */
   nanos?: number | undefined;
 }
@@ -2076,7 +2076,7 @@ export type GoogleCloudContactcenterinsightsV1DateRangeConfigRelativeDateRangeUn
 /** Relative date range configuration. */
 export interface GoogleCloudContactcenterinsightsV1DateRangeConfigRelativeDateRange {
   /** Required. The quantity of units in the past. */
-  quantity?: string | undefined;
+  quantity?: bigint | undefined;
   /** Required. The unit of time. */
   unit?:
     | GoogleCloudContactcenterinsightsV1DateRangeConfigRelativeDateRangeUnitEnum
@@ -2256,7 +2256,7 @@ export interface GoogleCloudContactcenterinsightsV1IssueModelInputDataConfig {
   /** A filter to reduce the conversations used for training the model to a specific subset. Refer to https://cloud.google.com/contact-center/insights/docs/filtering for details. */
   filter?: string | undefined;
   /** Output only. Number of conversations used in training. Output only. */
-  trainingConversationsCount?: string | undefined;
+  trainingConversationsCount?: bigint | undefined;
   /** Medium of conversations used in training data. This field is being deprecated. To specify the medium to be used in training a new issue model, set the `medium` field on `filter`. */
   medium?:
     | GoogleCloudContactcenterinsightsV1IssueModelInputDataConfigMediumEnum
@@ -2270,7 +2270,7 @@ export interface GoogleCloudContactcenterinsightsV1IssueModel {
   /** Output only. The time at which this issue model was created. */
   createTime?: string | undefined;
   /** Output only. Number of issues in this issue model. */
-  issueCount?: string | undefined;
+  issueCount?: bigint | undefined;
   /** Type of the model. */
   modelType?: GoogleCloudContactcenterinsightsV1IssueModelModelTypeEnum | (string & {}) | undefined;
   /** Output only. Immutable. The issue model's label statistics on its training data. */
@@ -2553,7 +2553,7 @@ export interface GoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata {
   /** Error status of the tuning operation for the question. Will only be set if the tuning operation failed. */
   tuningError?: string | undefined;
   /** Total number of valid labels provided for the question at the time of tuining. */
-  totalValidLabelCount?: string | undefined;
+  totalValidLabelCount?: bigint | undefined;
   /** A list of any applicable data validation warnings about the question's feedback labels. */
   datasetValidationWarnings?:
     | GoogleCloudContactcenterinsightsV1QaQuestionTuningMetadataDatasetValidationWarningsItemEnumList
@@ -10481,7 +10481,7 @@ function __c57(j: number): any {
         S.Struct({
           format: S.optional(S.String),
           addWhitespace: S.optional(S.Boolean),
-          recordsPerFileCount: S.optional(S.String),
+          recordsPerFileCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           objectUri: S.optional(S.String),
           alwaysPrintEmptyFields: S.optional(S.Boolean),
         }),
@@ -11714,7 +11714,7 @@ function __c106(j: number): any {
         S.Struct({
           displayName: S.optional(S.String),
           issue: S.optional(S.String),
-          labeledConversationsCount: S.optional(S.String),
+          labeledConversationsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({
         identifier: "GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats",
@@ -11728,9 +11728,9 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          unclassifiedConversationsCount: S.optional(S.String),
+          unclassifiedConversationsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           issueStats: S.optional(__S(3393, __c106, 1)),
-          analyzedConversationsCount: S.optional(S.String),
+          analyzedConversationsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudContactcenterinsightsV1IssueModelLabelStats" });
   }
@@ -12206,7 +12206,7 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sampleRow: S.optional(S.String),
+          sampleRow: S.optional(S.BigInt.pipe(T.BigIntString())),
           conversationFilter: S.optional(S.String),
           dimension: S.optional(S.String),
           samplePercentage: S.optional(S.Number),
@@ -12895,7 +12895,7 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currencyCode: S.optional(S.String),
-          units: S.optional(S.String),
+          units: S.optional(S.BigInt.pipe(T.BigIntString())),
           nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeMoney" });
@@ -13489,7 +13489,7 @@ function __c154(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          quantity: S.optional(S.String),
+          quantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           unit: S.optional(S.String),
         }),
       ).annotate({
@@ -13659,7 +13659,7 @@ function __c160(j: number): any {
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
-          trainingConversationsCount: S.optional(S.String),
+          trainingConversationsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           medium: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudContactcenterinsightsV1IssueModelInputDataConfig" });
@@ -13668,7 +13668,7 @@ function __c160(j: number): any {
         S.Struct({
           languageCode: S.optional(S.String),
           createTime: S.optional(S.String),
-          issueCount: S.optional(S.String),
+          issueCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           modelType: S.optional(S.String),
           trainingStats: S.optional(__S(3424, __c107, 0)),
           updateTime: S.optional(S.String),
@@ -13968,7 +13968,7 @@ function __c172(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tuningError: S.optional(S.String),
-          totalValidLabelCount: S.optional(S.String),
+          totalValidLabelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           datasetValidationWarnings: S.optional(__S(4608, __c144, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata" });
