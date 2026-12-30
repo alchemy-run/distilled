@@ -1,0 +1,191 @@
+{
+  "description": "Secrets the name rules miss, by the spec's own words (https://openrouter.ai/openapi.json). `createApiKey` answers \"The actual API key string (only shown once)\" and `exchangeAuthCode` \"The API key to use for OpenRouter requests\". `createBYOKKey` and `updateBYOKKey` take \"The raw provider API key or credential. This value is encrypted at rest and never returned\". An MCP server's `authorization` is an \"OAuth access token sent as the Authorization bearer to the server\", and its `headers` go on every request to it. The headers of an observability destination carry its key: \"For Axiom, use {\"Authorization\": \"Bearer xaat-xxx\", ...}\".",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#CreateKeysResponse/members/key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ExchangeAuthCodeForAPIKeyResponse/members/key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#CreateBYOKKeyRequest/members/key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#UpdateBYOKKeyRequest/members/key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#McpServerTool/members/authorization/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#McpServerToolParameters/members/authorization/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#McpServerToolHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityArizeDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityBraintrustDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityClickhouseDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityDatadogDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityGrafanaDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityLangfuseDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityLangsmithDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityNewrelicDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityOpikDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityOtelCollectorDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityPosthogDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityRampDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityS3DestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilitySentryDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilitySnowflakeDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityWeaveDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#ObservabilityWebhookDestinationConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#CreateObservabilityDestinationResponseDataConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#GetObservabilityDestinationResponseDataConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#UpdateObservabilityDestinationResponseDataConfigHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#McpServerToolParametersHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}
