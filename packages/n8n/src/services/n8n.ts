@@ -52,7 +52,7 @@ export class Conflict
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(42, __c1, 10)),
           /*@__PURE__*/ S.suspend(() => __S(96, __c3, 0)),
           /*@__PURE__*/ S.suspend(() => __S(72, __c2, 8)),
           /*@__PURE__*/ S.suspend(() => __S(97, __c3, 1)),
@@ -76,7 +76,7 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(4480, __c140, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(4704, __c147, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
@@ -112,7 +112,7 @@ export class UnprocessableEntity
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(42, __c1, 10)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -128,7 +128,7 @@ export class UnprocessableEntity
 export interface AddProjectToPromotionEnvironmentRequest {
   /** The ID of the promotion environment. */
   promotionEnvironmentId: string;
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
@@ -138,7 +138,7 @@ export interface AddProjectToPromotionEnvironmentResponse {
   environmentId: string;
 }
 export interface AddUsersToProjectRequestRelationsItem {
-  /** The unique identifier of the user. */
+  /** The unique identifier of the user */
   userId: string;
   /** The role assigned to the user in the project. */
   role: string;
@@ -146,7 +146,7 @@ export interface AddUsersToProjectRequestRelationsItem {
 /** A list of userIds and roles to add to the project. */
 export type AddUsersToProjectRequestRelationsList = Array<AddUsersToProjectRequestRelationsItem>;
 export interface AddUsersToProjectRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
@@ -168,18 +168,18 @@ export interface ApplyPackageRequest {
   /** The `revision` of the reviewed preview. The operation builds the preview again. When it differs, the operation returns status `preview-changed` and changes nothing. */
   expectedPreviewRevision?: string | undefined;
 }
-export interface ApplyPackageResultDtoGeneratedCase0Git {
+export interface PromotionAppliedResultGeneratedGit {
   commitSha: string;
   branchName: string;
 }
-export type ApplyPackageResultDtoGeneratedCase0Status = "applied";
-export interface ApplyPackageResultDtoGeneratedCase0CountsProjects {
+export type PromotionAppliedResultGeneratedStatus = "applied";
+export interface PromotionAppliedResultGeneratedCountsProjects {
   created: number;
   updated: number;
   skipped: number;
   deleted: number;
 }
-export interface ApplyPackageResultDtoGeneratedCase0CountsFolders {
+export interface PromotionAppliedResultGeneratedCountsFolders {
   created: number;
   /** Existing folders that Apply moved or renamed to match the branch. */
   updated: number;
@@ -190,14 +190,14 @@ export interface ApplyPackageResultDtoGeneratedCase0CountsFolders {
   renamed: number;
   removed: number;
 }
-export interface ApplyPackageResultDtoGeneratedCase0CountsWorkflowsPublishing {
+export interface PromotionAppliedResultGeneratedCountsWorkflowsPublishing {
   published: number;
   unpublished: number;
   unchanged: number;
   blocked: number;
   failed: number;
 }
-export interface ApplyPackageResultDtoGeneratedCase0CountsWorkflows {
+export interface PromotionAppliedResultGeneratedCountsWorkflows {
   created: number;
   updated: number;
   skipped: number;
@@ -205,79 +205,143 @@ export interface ApplyPackageResultDtoGeneratedCase0CountsWorkflows {
   moved: number;
   archived: number;
   deleted: number;
-  publishing: ApplyPackageResultDtoGeneratedCase0CountsWorkflowsPublishing;
+  publishing: PromotionAppliedResultGeneratedCountsWorkflowsPublishing;
 }
-export interface ApplyPackageResultDtoGeneratedCase0CountsCredentials {
+export interface PromotionAppliedResultGeneratedCountsCredentials {
   matched: number;
   stubbed: number;
   updated: number;
 }
-export interface ApplyPackageResultDtoGeneratedCase0CountsDataTables {
+export interface PromotionAppliedResultGeneratedCountsDataTables {
   matched: number;
   created: number;
   updated: number;
 }
-export interface ApplyPackageResultDtoGeneratedCase0CountsVariables {
+export interface PromotionAppliedResultGeneratedCountsVariables {
   matched: number;
   created: number;
   updated: number;
   stubbed: number;
   missing: number;
 }
-export interface ApplyPackageResultDtoGeneratedCase0CountsTags {
+export interface PromotionAppliedResultGeneratedCountsTags {
   matched: number;
   created: number;
   renamed: number;
   reconciled: number;
   skipped: number;
 }
-export interface ApplyPackageResultDtoGeneratedCase0Counts {
-  projects: ApplyPackageResultDtoGeneratedCase0CountsProjects;
-  folders: ApplyPackageResultDtoGeneratedCase0CountsFolders;
-  workflows: ApplyPackageResultDtoGeneratedCase0CountsWorkflows;
-  credentials: ApplyPackageResultDtoGeneratedCase0CountsCredentials;
-  dataTables: ApplyPackageResultDtoGeneratedCase0CountsDataTables;
-  variables: ApplyPackageResultDtoGeneratedCase0CountsVariables;
-  tags: ApplyPackageResultDtoGeneratedCase0CountsTags;
+export interface PromotionAppliedResultGeneratedCounts {
+  projects: PromotionAppliedResultGeneratedCountsProjects;
+  folders: PromotionAppliedResultGeneratedCountsFolders;
+  workflows: PromotionAppliedResultGeneratedCountsWorkflows;
+  credentials: PromotionAppliedResultGeneratedCountsCredentials;
+  dataTables: PromotionAppliedResultGeneratedCountsDataTables;
+  variables: PromotionAppliedResultGeneratedCountsVariables;
+  tags: PromotionAppliedResultGeneratedCountsTags;
 }
-export type ApplyPackageResultDtoGeneratedCase0WarningsItemKind = "variable";
-export type ApplyPackageResultDtoGeneratedCase0WarningsItemCode = "variable-shadowed";
-export type ApplyPackageResultDtoGeneratedCase0WarningsItemScopeKind = "global";
-export interface ApplyPackageResultDtoGeneratedCase0WarningsItemScope {
-  kind: ApplyPackageResultDtoGeneratedCase0WarningsItemScopeKind;
+export type PromotionVariableShadowedWarningGeneratedKind = "variable";
+export type PromotionVariableShadowedWarningGeneratedCode = "variable-shadowed";
+export type PromotionVariableShadowedWarningGeneratedScopeKind = "global";
+export interface PromotionVariableShadowedWarningGeneratedScope {
+  kind: PromotionVariableShadowedWarningGeneratedScopeKind;
 }
-export interface ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject {
+export interface PromotionVariableShadowedWarningGeneratedConsumersItemProject {
   id: string;
   name: string;
 }
-export type ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemWorkflowsList;
+export type PromotionVariableShadowedWarningGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionVariableShadowedWarningGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionVariableShadowedWarningGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionVariableShadowedWarningGeneratedConsumersItemWorkflowsList;
 }
-export type ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItem>;
-export interface ApplyPackageResultDtoGeneratedCase0WarningsItem {
-  kind: ApplyPackageResultDtoGeneratedCase0WarningsItemKind;
-  code: ApplyPackageResultDtoGeneratedCase0WarningsItemCode;
+export type PromotionVariableShadowedWarningGeneratedConsumersList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItem>;
+export interface PromotionVariableShadowedWarningGenerated {
+  kind: PromotionVariableShadowedWarningGeneratedKind;
+  code: PromotionVariableShadowedWarningGeneratedCode;
   name: string;
-  scope: ApplyPackageResultDtoGeneratedCase0WarningsItemScope;
-  consumers: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersList;
+  scope: PromotionVariableShadowedWarningGeneratedScope;
+  consumers: PromotionVariableShadowedWarningGeneratedConsumersList;
 }
-export type ApplyPackageResultDtoGeneratedCase0WarningsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItem>;
-export interface ApplyPackageResultDtoGeneratedCase0 {
+export type PromotionAppliedResultGeneratedWarningsList =
+  Array<PromotionVariableShadowedWarningGenerated>;
+/** A sub-workflow and an error workflow are both `workflow`. */
+export type PromotionMissingDependencyGeneratedKind = "credential" | "variable" | "workflow";
+/** `needs-action` (Apply): you can resolve it on this instance. `outside-access`: it is in a project that you cannot access, or (Apply, reason `not-on-branch`) the branch does not hold it under a project. `other-project` (Promote): it is in another project that you can access, and this Promote does not include it. `personal` (Promote): it is in a personal project, which a promotion does not carry. */
+export type PromotionMissingDependencyGeneratedGroup =
+  | "needs-action"
+  | "outside-access"
+  | "other-project"
+  | "personal";
+export type PromotionMissingDependencyGeneratedReason =
+  | "not-on-branch"
+  | "personal-project"
+  | "not-on-instance"
+  | "not-shared"
+  | "type-mismatch"
+  | "unknown-type"
+  | "incompatible-usage-scope"
+  | "archived"
+  | "caller-policy";
+/** The team project that holds the dependency. Only an entry of the group `other-project` has it, because you can access that project. */
+export type PromotionMissingDependencyGeneratedProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+/** Only in the Apply preview of a project, for a workflow entry. The entry holds only when the selection includes (`target-selected`) or does not include (`target-not-selected`) the workflow with this `id`. Without it, the entry holds for every selection. */
+export type PromotionMissingDependencyGeneratedCondition =
+  | "target-selected"
+  | "target-not-selected";
+export type PromotionMissingDependencyGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionMissingDependencyGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionMissingDependencyGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionMissingDependencyGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionMissingDependencyGeneratedConsumersItemWorkflowsList;
+}
+/** Workflows that use the dependency. Empty only for a selected credential that no workflow uses. */
+export type PromotionMissingDependencyGeneratedConsumersList =
+  Array<PromotionMissingDependencyGeneratedConsumersItem>;
+export interface PromotionMissingDependencyGenerated {
+  /** A sub-workflow and an error workflow are both `workflow`. */
+  kind: PromotionMissingDependencyGeneratedKind;
+  /** The id that the workflows reference. A variable has no id. */
+  id?: string | undefined;
+  name: string;
+  credentialType?: string | undefined;
+  /** `needs-action` (Apply): you can resolve it on this instance. `outside-access`: it is in a project that you cannot access, or (Apply, reason `not-on-branch`) the branch does not hold it under a project. `other-project` (Promote): it is in another project that you can access, and this Promote does not include it. `personal` (Promote): it is in a personal project, which a promotion does not carry. */
+  group: PromotionMissingDependencyGeneratedGroup;
+  reason: PromotionMissingDependencyGeneratedReason;
+  /** Whether you can access the project that holds the dependency. */
+  accessible: boolean;
+  /** The team project that holds the dependency. Only an entry of the group `other-project` has it, because you can access that project. */
+  project?: PromotionVariableShadowedWarningGeneratedConsumersItemProject | undefined;
+  /** Whether the dependency stops the operation. When false, the operation continues without it if the request has `confirmMissingDependencies: true`. Always false for a Promote. */
+  blocking: boolean;
+  /** Only in the Apply preview of a project, for a workflow entry. The entry holds only when the selection includes (`target-selected`) or does not include (`target-not-selected`) the workflow with this `id`. Without it, the entry holds for every selection. */
+  condition?: PromotionMissingDependencyGeneratedCondition | undefined;
+  /** Workflows that use the dependency. Empty only for a selected credential that no workflow uses. */
+  consumers: PromotionMissingDependencyGeneratedConsumersList;
+}
+/** The confirmed missing dependencies. They are still missing on this instance. */
+export type PromotionAppliedResultGeneratedMissingDependenciesList =
+  Array<PromotionMissingDependencyGenerated>;
+export interface PromotionAppliedResultGenerated {
   environmentId: string;
-  git: ApplyPackageResultDtoGeneratedCase0Git;
-  status: ApplyPackageResultDtoGeneratedCase0Status;
-  counts: ApplyPackageResultDtoGeneratedCase0Counts;
-  warnings: ApplyPackageResultDtoGeneratedCase0WarningsList;
+  git: PromotionAppliedResultGeneratedGit;
+  status: PromotionAppliedResultGeneratedStatus;
+  counts: PromotionAppliedResultGeneratedCounts;
+  warnings: PromotionAppliedResultGeneratedWarningsList;
+  /** The confirmed missing dependencies. They are still missing on this instance. */
+  missingDependencies: PromotionAppliedResultGeneratedMissingDependenciesList;
 }
-export type ApplyPackageResultDtoGeneratedCase1Git = ApplyPackageResultDtoGeneratedCase0Git;
-export type ApplyPackageResultDtoGeneratedCase1Status = "blocked";
+export type PromotionApplyBlockedResultGeneratedGit = PromotionAppliedResultGeneratedGit;
+export type PromotionApplyBlockedResultGeneratedStatus = "blocked";
 export type PromotionApplyCheckGeneratedMissingProjectsItemIconType = "emoji" | "icon";
 export interface PromotionApplyCheckGeneratedMissingProjectsItemIcon {
   type: PromotionApplyCheckGeneratedMissingProjectsItemIconType;
@@ -301,98 +365,99 @@ export interface PromotionApplyCheckGeneratedMissingProjectsItem {
 /** Projects in the package that do not exist on this instance. The check keeps their metadata without checking project creation rules. The project creation API can reject invalid values. */
 export type PromotionApplyCheckGeneratedMissingProjectsList =
   Array<PromotionApplyCheckGeneratedMissingProjectsItem>;
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase0Kind = "credential";
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase0ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase0ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase0ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedMissingBindingsItemCase0ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedMissingBindingsItemCase0ConsumersItemWorkflowsList;
+export type PromotionMissingCredentialBindingGeneratedKind = "credential";
+export type PromotionMissingCredentialBindingGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionMissingCredentialBindingGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionMissingCredentialBindingGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionMissingCredentialBindingGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionMissingCredentialBindingGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase0ConsumersList =
-  Array<PromotionApplyCheckGeneratedMissingBindingsItemCase0ConsumersItem>;
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase0OwnerProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionCredentialExpressionValueGeneratedCase2List =
-  Array<PromotionCredentialExpressionValueGenerated>;
-export type PromotionCredentialExpressionValueGeneratedCase3Map = {
-  [key: string]: PromotionCredentialExpressionValueGenerated | undefined;
+/** Workflows that use the credential. Empty for a selected credential that no workflow uses. */
+export type PromotionMissingCredentialBindingGeneratedConsumersList =
+  Array<PromotionMissingCredentialBindingGeneratedConsumersItem>;
+export type PromotionMissingCredentialBindingGeneratedOwnerProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialDataValueGeneratedCase3List =
+  Array<PromotionCredentialDataValueGenerated>;
+export type PromotionCredentialDataValueGeneratedCase4Map = {
+  [key: string]: PromotionCredentialDataValueGenerated | undefined;
 };
-/** Values can be strings, booleans, arrays, or nested objects. A string leaf is an expression, except the plain value of a field that decides which other fields show. */
-export type PromotionCredentialExpressionValueGenerated =
+/** Values can be strings, numbers, booleans, arrays, or nested objects. A string leaf is an expression, except a setting of the credential type or the allowed domains list. */
+export type PromotionCredentialDataValueGenerated =
   | string
+  | number
   | boolean
-  | PromotionCredentialExpressionValueGeneratedCase2List
-  | PromotionCredentialExpressionValueGeneratedCase3Map;
+  | PromotionCredentialDataValueGeneratedCase3List
+  | PromotionCredentialDataValueGeneratedCase4Map;
 /** Credential expressions. */
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase0ExpressionDataMap = {
-  [key: string]: PromotionCredentialExpressionValueGenerated | undefined;
+export type PromotionMissingCredentialBindingGeneratedExpressionDataMap = {
+  [key: string]: PromotionCredentialDataValueGenerated | undefined;
 };
-export interface PromotionApplyCheckGeneratedMissingBindingsItemCase0 {
-  kind: PromotionApplyCheckGeneratedMissingBindingsItemCase0Kind;
+export interface PromotionMissingCredentialBindingGenerated {
+  kind: PromotionMissingCredentialBindingGeneratedKind;
   sourceId: string;
   name: string;
   credentialType: string;
-  consumers: PromotionApplyCheckGeneratedMissingBindingsItemCase0ConsumersList;
-  ownerProject: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  /** Workflows that use the credential. Empty for a selected credential that no workflow uses. */
+  consumers: PromotionMissingCredentialBindingGeneratedConsumersList;
+  ownerProject: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
   /** Credential expressions. */
-  expressionData?:
-    | PromotionApplyCheckGeneratedMissingBindingsItemCase0ExpressionDataMap
-    | undefined;
+  expressionData?: PromotionMissingCredentialBindingGeneratedExpressionDataMap | undefined;
 }
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1Kind = "variable";
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1VariableType = "string";
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1ScopeCase0Kind = "global";
-export interface PromotionApplyCheckGeneratedMissingBindingsItemCase1ScopeCase0 {
-  kind: PromotionApplyCheckGeneratedMissingBindingsItemCase1ScopeCase0Kind;
+export type PromotionMissingVariableBindingGeneratedKind = "variable";
+export type PromotionMissingVariableBindingGeneratedVariableType = "string";
+export type PromotionGlobalVariableScopeGeneratedKind = "global";
+export interface PromotionGlobalVariableScopeGenerated {
+  kind: PromotionGlobalVariableScopeGeneratedKind;
 }
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1ScopeCase1Kind = "project";
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1ScopeCase1Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface PromotionApplyCheckGeneratedMissingBindingsItemCase1ScopeCase1 {
-  kind: PromotionApplyCheckGeneratedMissingBindingsItemCase1ScopeCase1Kind;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+export type PromotionProjectVariableScopeGeneratedKind = "project";
+export type PromotionProjectVariableScopeGeneratedProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export interface PromotionProjectVariableScopeGenerated {
+  kind: PromotionProjectVariableScopeGeneratedKind;
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 }
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1Scope =
-  | PromotionApplyCheckGeneratedMissingBindingsItemCase1ScopeCase0
-  | PromotionApplyCheckGeneratedMissingBindingsItemCase1ScopeCase1;
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedMissingBindingsItemCase1ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedMissingBindingsItemCase1ConsumersItemWorkflowsList;
+export type PromotionMissingVariableBindingGeneratedScope =
+  | PromotionGlobalVariableScopeGenerated
+  | PromotionProjectVariableScopeGenerated;
+export type PromotionMissingVariableBindingGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionMissingVariableBindingGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionMissingVariableBindingGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionMissingVariableBindingGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionMissingVariableBindingGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedMissingBindingsItemCase1ConsumersList =
-  Array<PromotionApplyCheckGeneratedMissingBindingsItemCase1ConsumersItem>;
-export interface PromotionApplyCheckGeneratedMissingBindingsItemCase1 {
-  kind: PromotionApplyCheckGeneratedMissingBindingsItemCase1Kind;
+export type PromotionMissingVariableBindingGeneratedConsumersList =
+  Array<PromotionMissingVariableBindingGeneratedConsumersItem>;
+export interface PromotionMissingVariableBindingGenerated {
+  kind: PromotionMissingVariableBindingGeneratedKind;
   name: string;
-  variableType?: PromotionApplyCheckGeneratedMissingBindingsItemCase1VariableType | undefined;
-  scope: PromotionApplyCheckGeneratedMissingBindingsItemCase1Scope;
+  variableType?: PromotionMissingVariableBindingGeneratedVariableType | undefined;
+  scope: PromotionMissingVariableBindingGeneratedScope;
   sourceValue?: string | undefined;
-  consumers: PromotionApplyCheckGeneratedMissingBindingsItemCase1ConsumersList;
+  consumers: PromotionMissingVariableBindingGeneratedConsumersList;
 }
 export type PromotionApplyCheckGeneratedMissingBindingsItem =
-  | PromotionApplyCheckGeneratedMissingBindingsItemCase0
-  | PromotionApplyCheckGeneratedMissingBindingsItemCase1;
+  | PromotionMissingCredentialBindingGenerated
+  | PromotionMissingVariableBindingGenerated;
 export type PromotionApplyCheckGeneratedMissingBindingsList =
   Array<PromotionApplyCheckGeneratedMissingBindingsItem>;
 export type PromotionApplyCheckGeneratedAccessRequirementsItemKind = "credential";
 export type PromotionApplyCheckGeneratedAccessRequirementsItemConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type PromotionApplyCheckGeneratedAccessRequirementsItemConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type PromotionApplyCheckGeneratedAccessRequirementsItemConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
 export interface PromotionApplyCheckGeneratedAccessRequirementsItemConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
   workflows: PromotionApplyCheckGeneratedAccessRequirementsItemConsumersItemWorkflowsList;
 }
 export type PromotionApplyCheckGeneratedAccessRequirementsItemConsumersList =
@@ -408,331 +473,330 @@ export interface PromotionApplyCheckGeneratedAccessRequirementsItem {
 }
 export type PromotionApplyCheckGeneratedAccessRequirementsList =
   Array<PromotionApplyCheckGeneratedAccessRequirementsItem>;
-export type PromotionApplyCheckGeneratedConflictsItemCase0Kind = "credential";
-export type PromotionApplyCheckGeneratedConflictsItemCase0ExpectedTypesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase0ReferenceFilesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase0ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase0ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase0ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase0ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase0ConsumersItemWorkflowsList;
+export type PromotionCredentialMissingIdConflictGeneratedKind = "credential";
+export type PromotionCredentialMissingIdConflictGeneratedExpectedTypesList = Array<string>;
+export type PromotionCredentialMissingIdConflictGeneratedReferenceFilesList = Array<string>;
+export type PromotionCredentialMissingIdConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialMissingIdConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialMissingIdConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionCredentialMissingIdConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionCredentialMissingIdConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase0ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase0ConsumersItem>;
-export type PromotionApplyCheckGeneratedConflictsItemCase0Code = "missing-id";
-export interface PromotionApplyCheckGeneratedConflictsItemCase0 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase0Kind;
+export type PromotionCredentialMissingIdConflictGeneratedConsumersList =
+  Array<PromotionCredentialMissingIdConflictGeneratedConsumersItem>;
+export type PromotionCredentialMissingIdConflictGeneratedCode = "missing-id";
+export interface PromotionCredentialMissingIdConflictGenerated {
+  kind: PromotionCredentialMissingIdConflictGeneratedKind;
   sourceId: string | null;
   name: string;
-  expectedTypes: PromotionApplyCheckGeneratedConflictsItemCase0ExpectedTypesList;
+  expectedTypes: PromotionCredentialMissingIdConflictGeneratedExpectedTypesList;
   filePath?: string | undefined;
-  referenceFiles: PromotionApplyCheckGeneratedConflictsItemCase0ReferenceFilesList;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase0ConsumersList;
-  code: PromotionApplyCheckGeneratedConflictsItemCase0Code;
+  referenceFiles: PromotionCredentialMissingIdConflictGeneratedReferenceFilesList;
+  consumers: PromotionCredentialMissingIdConflictGeneratedConsumersList;
+  code: PromotionCredentialMissingIdConflictGeneratedCode;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase1Kind = "credential";
-export type PromotionApplyCheckGeneratedConflictsItemCase1ExpectedTypesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase1ReferenceFilesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase1ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase1ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase1ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase1ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase1ConsumersItemWorkflowsList;
+export type PromotionCredentialConflictingTypesConflictGeneratedKind = "credential";
+export type PromotionCredentialConflictingTypesConflictGeneratedExpectedTypesList = Array<string>;
+export type PromotionCredentialConflictingTypesConflictGeneratedReferenceFilesList = Array<string>;
+export type PromotionCredentialConflictingTypesConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialConflictingTypesConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialConflictingTypesConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionCredentialConflictingTypesConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionCredentialConflictingTypesConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase1ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase1ConsumersItem>;
-export type PromotionApplyCheckGeneratedConflictsItemCase1Code = "conflicting-types";
-export interface PromotionApplyCheckGeneratedConflictsItemCase1 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase1Kind;
+export type PromotionCredentialConflictingTypesConflictGeneratedConsumersList =
+  Array<PromotionCredentialConflictingTypesConflictGeneratedConsumersItem>;
+export type PromotionCredentialConflictingTypesConflictGeneratedCode = "conflicting-types";
+export interface PromotionCredentialConflictingTypesConflictGenerated {
+  kind: PromotionCredentialConflictingTypesConflictGeneratedKind;
   sourceId: string | null;
   name: string;
-  expectedTypes: PromotionApplyCheckGeneratedConflictsItemCase1ExpectedTypesList;
+  expectedTypes: PromotionCredentialConflictingTypesConflictGeneratedExpectedTypesList;
   filePath?: string | undefined;
-  referenceFiles: PromotionApplyCheckGeneratedConflictsItemCase1ReferenceFilesList;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase1ConsumersList;
-  code: PromotionApplyCheckGeneratedConflictsItemCase1Code;
+  referenceFiles: PromotionCredentialConflictingTypesConflictGeneratedReferenceFilesList;
+  consumers: PromotionCredentialConflictingTypesConflictGeneratedConsumersList;
+  code: PromotionCredentialConflictingTypesConflictGeneratedCode;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase2Kind = "credential";
-export type PromotionApplyCheckGeneratedConflictsItemCase2ExpectedTypesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase2ReferenceFilesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase2ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase2ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase2ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase2ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase2ConsumersItemWorkflowsList;
+export type PromotionCredentialUnknownTypeConflictGeneratedKind = "credential";
+export type PromotionCredentialUnknownTypeConflictGeneratedExpectedTypesList = Array<string>;
+export type PromotionCredentialUnknownTypeConflictGeneratedReferenceFilesList = Array<string>;
+export type PromotionCredentialUnknownTypeConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialUnknownTypeConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialUnknownTypeConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionCredentialUnknownTypeConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionCredentialUnknownTypeConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase2ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase2ConsumersItem>;
-export type PromotionApplyCheckGeneratedConflictsItemCase2Code = "unknown-type";
-export interface PromotionApplyCheckGeneratedConflictsItemCase2 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase2Kind;
+export type PromotionCredentialUnknownTypeConflictGeneratedConsumersList =
+  Array<PromotionCredentialUnknownTypeConflictGeneratedConsumersItem>;
+export type PromotionCredentialUnknownTypeConflictGeneratedCode = "unknown-type";
+export interface PromotionCredentialUnknownTypeConflictGenerated {
+  kind: PromotionCredentialUnknownTypeConflictGeneratedKind;
   sourceId: string | null;
   name: string;
-  expectedTypes: PromotionApplyCheckGeneratedConflictsItemCase2ExpectedTypesList;
+  expectedTypes: PromotionCredentialUnknownTypeConflictGeneratedExpectedTypesList;
   filePath?: string | undefined;
-  referenceFiles: PromotionApplyCheckGeneratedConflictsItemCase2ReferenceFilesList;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase2ConsumersList;
-  code: PromotionApplyCheckGeneratedConflictsItemCase2Code;
+  referenceFiles: PromotionCredentialUnknownTypeConflictGeneratedReferenceFilesList;
+  consumers: PromotionCredentialUnknownTypeConflictGeneratedConsumersList;
+  code: PromotionCredentialUnknownTypeConflictGeneratedCode;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase3Kind = "credential";
-export type PromotionApplyCheckGeneratedConflictsItemCase3ExpectedTypesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase3ReferenceFilesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase3ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase3ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase3ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase3ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase3ConsumersItemWorkflowsList;
+export type PromotionCredentialTypeMismatchConflictGeneratedKind = "credential";
+export type PromotionCredentialTypeMismatchConflictGeneratedExpectedTypesList = Array<string>;
+export type PromotionCredentialTypeMismatchConflictGeneratedReferenceFilesList = Array<string>;
+export type PromotionCredentialTypeMismatchConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialTypeMismatchConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialTypeMismatchConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionCredentialTypeMismatchConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionCredentialTypeMismatchConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase3ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase3ConsumersItem>;
-export type PromotionApplyCheckGeneratedConflictsItemCase3Code = "unknown-owner";
-export interface PromotionApplyCheckGeneratedConflictsItemCase3 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase3Kind;
+export type PromotionCredentialTypeMismatchConflictGeneratedConsumersList =
+  Array<PromotionCredentialTypeMismatchConflictGeneratedConsumersItem>;
+export type PromotionCredentialTypeMismatchConflictGeneratedCode = "type-mismatch";
+export interface PromotionCredentialTypeMismatchConflictGenerated {
+  kind: PromotionCredentialTypeMismatchConflictGeneratedKind;
   sourceId: string | null;
   name: string;
-  expectedTypes: PromotionApplyCheckGeneratedConflictsItemCase3ExpectedTypesList;
+  expectedTypes: PromotionCredentialTypeMismatchConflictGeneratedExpectedTypesList;
   filePath?: string | undefined;
-  referenceFiles: PromotionApplyCheckGeneratedConflictsItemCase3ReferenceFilesList;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase3ConsumersList;
-  code: PromotionApplyCheckGeneratedConflictsItemCase3Code;
-}
-export type PromotionApplyCheckGeneratedConflictsItemCase4Kind = "credential";
-export type PromotionApplyCheckGeneratedConflictsItemCase4ExpectedTypesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase4ReferenceFilesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase4ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase4ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase4ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase4ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase4ConsumersItemWorkflowsList;
-}
-export type PromotionApplyCheckGeneratedConflictsItemCase4ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase4ConsumersItem>;
-export type PromotionApplyCheckGeneratedConflictsItemCase4Code = "type-mismatch";
-export interface PromotionApplyCheckGeneratedConflictsItemCase4 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase4Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: PromotionApplyCheckGeneratedConflictsItemCase4ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: PromotionApplyCheckGeneratedConflictsItemCase4ReferenceFilesList;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase4ConsumersList;
-  code: PromotionApplyCheckGeneratedConflictsItemCase4Code;
+  referenceFiles: PromotionCredentialTypeMismatchConflictGeneratedReferenceFilesList;
+  consumers: PromotionCredentialTypeMismatchConflictGeneratedConsumersList;
+  code: PromotionCredentialTypeMismatchConflictGeneratedCode;
   targetType: string;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase5Kind = "credential";
-export type PromotionApplyCheckGeneratedConflictsItemCase5ExpectedTypesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase5ReferenceFilesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase5ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase5ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase5ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase5ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase5ConsumersItemWorkflowsList;
+export type PromotionCredentialIncompatibleUsageScopeConflictGeneratedKind = "credential";
+export type PromotionCredentialIncompatibleUsageScopeConflictGeneratedExpectedTypesList =
+  Array<string>;
+export type PromotionCredentialIncompatibleUsageScopeConflictGeneratedReferenceFilesList =
+  Array<string>;
+export type PromotionCredentialIncompatibleUsageScopeConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialIncompatibleUsageScopeConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionCredentialIncompatibleUsageScopeConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionCredentialIncompatibleUsageScopeConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionCredentialIncompatibleUsageScopeConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase5ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase5ConsumersItem>;
-export type PromotionApplyCheckGeneratedConflictsItemCase5Code = "incompatible-usage-scope";
-export interface PromotionApplyCheckGeneratedConflictsItemCase5 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase5Kind;
+export type PromotionCredentialIncompatibleUsageScopeConflictGeneratedConsumersList =
+  Array<PromotionCredentialIncompatibleUsageScopeConflictGeneratedConsumersItem>;
+export type PromotionCredentialIncompatibleUsageScopeConflictGeneratedCode =
+  "incompatible-usage-scope";
+export interface PromotionCredentialIncompatibleUsageScopeConflictGenerated {
+  kind: PromotionCredentialIncompatibleUsageScopeConflictGeneratedKind;
   sourceId: string | null;
   name: string;
-  expectedTypes: PromotionApplyCheckGeneratedConflictsItemCase5ExpectedTypesList;
+  expectedTypes: PromotionCredentialIncompatibleUsageScopeConflictGeneratedExpectedTypesList;
   filePath?: string | undefined;
-  referenceFiles: PromotionApplyCheckGeneratedConflictsItemCase5ReferenceFilesList;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase5ConsumersList;
-  code: PromotionApplyCheckGeneratedConflictsItemCase5Code;
+  referenceFiles: PromotionCredentialIncompatibleUsageScopeConflictGeneratedReferenceFilesList;
+  consumers: PromotionCredentialIncompatibleUsageScopeConflictGeneratedConsumersList;
+  code: PromotionCredentialIncompatibleUsageScopeConflictGeneratedCode;
   usageScope: string;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase6Kind = "variable";
-export type PromotionApplyCheckGeneratedConflictsItemCase6Code = "missing-definition";
-export type PromotionApplyCheckGeneratedConflictsItemCase6ReferenceFilesList = Array<string>;
-export type PromotionApplyCheckGeneratedConflictsItemCase6ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase6ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase6ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase6ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase6ConsumersItemWorkflowsList;
+export type PromotionVariableMissingDefinitionConflictGeneratedKind = "variable";
+export type PromotionVariableMissingDefinitionConflictGeneratedCode = "missing-definition";
+export type PromotionVariableMissingDefinitionConflictGeneratedReferenceFilesList = Array<string>;
+export type PromotionVariableMissingDefinitionConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionVariableMissingDefinitionConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionVariableMissingDefinitionConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionVariableMissingDefinitionConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionVariableMissingDefinitionConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase6ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase6ConsumersItem>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase6 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase6Kind;
-  code: PromotionApplyCheckGeneratedConflictsItemCase6Code;
+export type PromotionVariableMissingDefinitionConflictGeneratedConsumersList =
+  Array<PromotionVariableMissingDefinitionConflictGeneratedConsumersItem>;
+export interface PromotionVariableMissingDefinitionConflictGenerated {
+  kind: PromotionVariableMissingDefinitionConflictGeneratedKind;
+  code: PromotionVariableMissingDefinitionConflictGeneratedCode;
   name: string;
-  referenceFiles: PromotionApplyCheckGeneratedConflictsItemCase6ReferenceFilesList;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase6ConsumersList;
+  referenceFiles: PromotionVariableMissingDefinitionConflictGeneratedReferenceFilesList;
+  consumers: PromotionVariableMissingDefinitionConflictGeneratedConsumersList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase7Kind = "project";
-export type PromotionApplyCheckGeneratedConflictsItemCase7Code = "project-not-team";
-export type PromotionApplyCheckGeneratedConflictsItemCase7Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase7WorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase7WorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase7 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase7Kind;
-  code: PromotionApplyCheckGeneratedConflictsItemCase7Code;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+export type PromotionProjectNotTeamConflictGeneratedKind = "project";
+export type PromotionProjectNotTeamConflictGeneratedCode = "project-not-team";
+export type PromotionProjectNotTeamConflictGeneratedProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionProjectNotTeamConflictGeneratedWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionProjectNotTeamConflictGeneratedWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionProjectNotTeamConflictGenerated {
+  kind: PromotionProjectNotTeamConflictGeneratedKind;
+  code: PromotionProjectNotTeamConflictGeneratedCode;
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
   filePath: string;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase7WorkflowsList;
+  workflows: PromotionProjectNotTeamConflictGeneratedWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase8Kind = "project";
-export type PromotionApplyCheckGeneratedConflictsItemCase8Code = "project-deletion";
-export type PromotionApplyCheckGeneratedConflictsItemCase8Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface PromotionApplyCheckGeneratedConflictsItemCase8 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase8Kind;
-  code: PromotionApplyCheckGeneratedConflictsItemCase8Code;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+export type PromotionProjectDeletionConflictGeneratedKind = "project";
+export type PromotionProjectDeletionConflictGeneratedCode = "project-deletion";
+export type PromotionProjectDeletionConflictGeneratedProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export interface PromotionProjectDeletionConflictGenerated {
+  kind: PromotionProjectDeletionConflictGeneratedKind;
+  code: PromotionProjectDeletionConflictGeneratedCode;
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase9Kind = "data-table";
-export type PromotionApplyCheckGeneratedConflictsItemCase9Code = "destructive-change";
-export type PromotionApplyCheckGeneratedConflictsItemCase9ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase9ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase9ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase9ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase9ConsumersItemWorkflowsList;
+export type PromotionDataTableDestructiveChangeConflictGeneratedKind = "data-table";
+export type PromotionDataTableDestructiveChangeConflictGeneratedCode = "destructive-change";
+export type PromotionDataTableDestructiveChangeConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionDataTableDestructiveChangeConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionDataTableDestructiveChangeConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionDataTableDestructiveChangeConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionDataTableDestructiveChangeConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase9ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase9ConsumersItem>;
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase0Kind = "add-column";
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase0Type =
+export type PromotionDataTableDestructiveChangeConflictGeneratedConsumersList =
+  Array<PromotionDataTableDestructiveChangeConflictGeneratedConsumersItem>;
+export type PromotionDataTableAddColumnChangeGeneratedKind = "add-column";
+export type PromotionDataTableAddColumnChangeGeneratedType =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export interface PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase0 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase0Kind;
+export interface PromotionDataTableAddColumnChangeGenerated {
+  kind: PromotionDataTableAddColumnChangeGeneratedKind;
   column: string;
-  type: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase0Type;
+  type: PromotionDataTableAddColumnChangeGeneratedType;
   destructive: boolean;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase1Kind = "remove-column";
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase1Type =
+export type PromotionDataTableRemoveColumnChangeGeneratedKind = "remove-column";
+export type PromotionDataTableRemoveColumnChangeGeneratedType =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export interface PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase1 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase1Kind;
+export interface PromotionDataTableRemoveColumnChangeGenerated {
+  kind: PromotionDataTableRemoveColumnChangeGeneratedKind;
   column: string;
-  type: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase1Type;
+  type: PromotionDataTableRemoveColumnChangeGeneratedType;
   destructive: boolean;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase2Kind =
-  "change-column-type";
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase2From =
+export type PromotionDataTableChangeColumnTypeChangeGeneratedKind = "change-column-type";
+export type PromotionDataTableChangeColumnTypeChangeGeneratedFrom =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase2To =
+export type PromotionDataTableChangeColumnTypeChangeGeneratedTo =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export interface PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase2 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase2Kind;
+export interface PromotionDataTableChangeColumnTypeChangeGenerated {
+  kind: PromotionDataTableChangeColumnTypeChangeGeneratedKind;
   column: string;
-  from: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase2From;
-  to: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase2To;
+  from: PromotionDataTableChangeColumnTypeChangeGeneratedFrom;
+  to: PromotionDataTableChangeColumnTypeChangeGeneratedTo;
   destructive: boolean;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase3Kind = "rename-column";
-export interface PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase3 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase3Kind;
+export type PromotionDataTableRenameColumnChangeGeneratedKind = "rename-column";
+export interface PromotionDataTableRenameColumnChangeGenerated {
+  kind: PromotionDataTableRenameColumnChangeGeneratedKind;
   from: string;
   to: string;
   destructive: boolean;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase4Kind = "reorder-columns";
-export interface PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase4 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase4Kind;
+export type PromotionDataTableReorderColumnsChangeGeneratedKind = "reorder-columns";
+export interface PromotionDataTableReorderColumnsChangeGenerated {
+  kind: PromotionDataTableReorderColumnsChangeGeneratedKind;
   destructive: boolean;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase5Kind = "rename-table";
-export interface PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase5 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase5Kind;
+export type PromotionDataTableRenameTableChangeGeneratedKind = "rename-table";
+export interface PromotionDataTableRenameTableChangeGenerated {
+  kind: PromotionDataTableRenameTableChangeGeneratedKind;
   from: string;
   to: string;
   destructive: boolean;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesItem =
-  | PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase0
-  | PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase1
-  | PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase2
-  | PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase3
-  | PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase4
-  | PromotionApplyCheckGeneratedConflictsItemCase9ChangesItemCase5;
-export type PromotionApplyCheckGeneratedConflictsItemCase9ChangesList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase9ChangesItem>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase9 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase9Kind;
-  code: PromotionApplyCheckGeneratedConflictsItemCase9Code;
+export type PromotionDataTableDestructiveChangeConflictGeneratedChangesItem =
+  | PromotionDataTableAddColumnChangeGenerated
+  | PromotionDataTableRemoveColumnChangeGenerated
+  | PromotionDataTableChangeColumnTypeChangeGenerated
+  | PromotionDataTableRenameColumnChangeGenerated
+  | PromotionDataTableReorderColumnsChangeGenerated
+  | PromotionDataTableRenameTableChangeGenerated;
+export type PromotionDataTableDestructiveChangeConflictGeneratedChangesList =
+  Array<PromotionDataTableDestructiveChangeConflictGeneratedChangesItem>;
+export interface PromotionDataTableDestructiveChangeConflictGenerated {
+  kind: PromotionDataTableDestructiveChangeConflictGeneratedKind;
+  code: PromotionDataTableDestructiveChangeConflictGeneratedCode;
   id: string;
   name: string;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase9ConsumersList;
-  changes: PromotionApplyCheckGeneratedConflictsItemCase9ChangesList;
+  consumers: PromotionDataTableDestructiveChangeConflictGeneratedConsumersList;
+  changes: PromotionDataTableDestructiveChangeConflictGeneratedChangesList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase10Kind = "workflow";
-export type PromotionApplyCheckGeneratedConflictsItemCase10Code =
+export type PromotionWorkflowConflictGeneratedKind = "workflow";
+export type PromotionWorkflowConflictGeneratedCode =
   | "workflow-id-conflict"
   | "lineage-conflict"
   | "policy-violation"
   | "missing-node-type"
   | "workflow-forbidden";
-export type PromotionApplyCheckGeneratedConflictsItemCase10ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase10ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase10ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase10ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase10ConsumersItemWorkflowsList;
+export type PromotionWorkflowConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionWorkflowConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionWorkflowConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionWorkflowConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionWorkflowConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase10ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase10ConsumersItem>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase10 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase10Kind;
-  code: PromotionApplyCheckGeneratedConflictsItemCase10Code;
+export type PromotionWorkflowConflictGeneratedConsumersList =
+  Array<PromotionWorkflowConflictGeneratedConsumersItem>;
+export interface PromotionWorkflowConflictGenerated {
+  kind: PromotionWorkflowConflictGeneratedKind;
+  code: PromotionWorkflowConflictGeneratedCode;
   reason?: string | undefined;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase10ConsumersList;
+  consumers: PromotionWorkflowConflictGeneratedConsumersList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase11Kind = "data-table";
-export type PromotionApplyCheckGeneratedConflictsItemCase11Code = "data-table-conflict";
-export type PromotionApplyCheckGeneratedConflictsItemCase11Reason =
+export type PromotionFolderForbiddenConflictGeneratedKind = "folder";
+export type PromotionFolderForbiddenConflictGeneratedCode = "folder-forbidden";
+export type PromotionFolderForbiddenConflictGeneratedReason = "create" | "update";
+export type PromotionFolderForbiddenConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionFolderForbiddenConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionFolderForbiddenConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionFolderForbiddenConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionFolderForbiddenConflictGeneratedConsumersItemWorkflowsList;
+}
+export type PromotionFolderForbiddenConflictGeneratedConsumersList =
+  Array<PromotionFolderForbiddenConflictGeneratedConsumersItem>;
+export interface PromotionFolderForbiddenConflictGenerated {
+  kind: PromotionFolderForbiddenConflictGeneratedKind;
+  code: PromotionFolderForbiddenConflictGeneratedCode;
+  id: string;
+  name: string;
+  reason: PromotionFolderForbiddenConflictGeneratedReason;
+  consumers: PromotionFolderForbiddenConflictGeneratedConsumersList;
+}
+export type PromotionDataTableConflictGeneratedKind = "data-table";
+export type PromotionDataTableConflictGeneratedCode = "data-table-conflict";
+export type PromotionDataTableConflictGeneratedReason =
   | "missing"
   | "id-conflict"
   | "name-conflict"
@@ -740,130 +804,108 @@ export type PromotionApplyCheckGeneratedConflictsItemCase11Reason =
   | "module-disabled"
   | "permission-denied"
   | "column-id-conflict";
-export type PromotionApplyCheckGeneratedConflictsItemCase11ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase11ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase11ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase11ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase11ConsumersItemWorkflowsList;
+export type PromotionDataTableConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionDataTableConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionDataTableConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionDataTableConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionDataTableConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase11ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase11ConsumersItem>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase11 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase11Kind;
-  code: PromotionApplyCheckGeneratedConflictsItemCase11Code;
+export type PromotionDataTableConflictGeneratedConsumersList =
+  Array<PromotionDataTableConflictGeneratedConsumersItem>;
+export interface PromotionDataTableConflictGenerated {
+  kind: PromotionDataTableConflictGeneratedKind;
+  code: PromotionDataTableConflictGeneratedCode;
   id?: string | undefined;
   name?: string | undefined;
-  reason: PromotionApplyCheckGeneratedConflictsItemCase11Reason;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase11ConsumersList;
+  reason: PromotionDataTableConflictGeneratedReason;
+  consumers: PromotionDataTableConflictGeneratedConsumersList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase12Kind = "tag";
-export type PromotionApplyCheckGeneratedConflictsItemCase12Code = "tag-conflict";
-export type PromotionApplyCheckGeneratedConflictsItemCase12Reason =
+export type PromotionTagConflictGeneratedKind = "tag";
+export type PromotionTagConflictGeneratedCode = "tag-conflict";
+export type PromotionTagConflictGeneratedReason =
   | "rename-drift"
   | "name-collision"
   | "invalid-name"
   | "invalid-id"
   | "permission-denied";
-export type PromotionApplyCheckGeneratedConflictsItemCase12ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase12ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedConflictsItemCase12ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase12ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedConflictsItemCase12ConsumersItemWorkflowsList;
+export type PromotionTagConflictGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionTagConflictGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionTagConflictGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionTagConflictGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionTagConflictGeneratedConsumersItemWorkflowsList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase12ConsumersList =
-  Array<PromotionApplyCheckGeneratedConflictsItemCase12ConsumersItem>;
-export interface PromotionApplyCheckGeneratedConflictsItemCase12 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase12Kind;
-  code: PromotionApplyCheckGeneratedConflictsItemCase12Code;
+export type PromotionTagConflictGeneratedConsumersList =
+  Array<PromotionTagConflictGeneratedConsumersItem>;
+export interface PromotionTagConflictGenerated {
+  kind: PromotionTagConflictGeneratedKind;
+  code: PromotionTagConflictGeneratedCode;
   id?: string | undefined;
   name?: string | undefined;
-  reason: PromotionApplyCheckGeneratedConflictsItemCase12Reason;
-  consumers: PromotionApplyCheckGeneratedConflictsItemCase12ConsumersList;
+  reason: PromotionTagConflictGeneratedReason;
+  consumers: PromotionTagConflictGeneratedConsumersList;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase13Kind = "project";
-export type PromotionApplyCheckGeneratedConflictsItemCase13Code =
+export type PromotionProjectConflictGeneratedKind = "project";
+export type PromotionProjectConflictGeneratedCode =
   | "project-conflict"
   | "check-not-run"
   | "import-blocked"
   | "project-not-on-branch";
-export type PromotionApplyCheckGeneratedConflictsItemCase13Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface PromotionApplyCheckGeneratedConflictsItemCase13 {
-  kind: PromotionApplyCheckGeneratedConflictsItemCase13Kind;
-  code: PromotionApplyCheckGeneratedConflictsItemCase13Code;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+export type PromotionProjectConflictGeneratedProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export interface PromotionProjectConflictGenerated {
+  kind: PromotionProjectConflictGeneratedKind;
+  code: PromotionProjectConflictGeneratedCode;
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
   reason?: string | undefined;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase14Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject {
+export type PromotionMovedConflictGeneratedProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export interface PromotionMovedConflictGeneratedInstanceProject {
   id: string;
   name?: string | undefined;
 }
-export type PromotionApplyCheckGeneratedConflictsItemCase14Kind = "workflow" | "folder";
-export type PromotionApplyCheckGeneratedConflictsItemCase14Code = "moved";
-export interface PromotionApplyCheckGeneratedConflictsItemCase14 {
+export type PromotionMovedConflictGeneratedKind = "workflow" | "folder";
+export type PromotionMovedConflictGeneratedCode = "moved";
+export interface PromotionMovedConflictGenerated {
   id: string;
   name: string;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
   projectExists: boolean;
-  instanceProject: PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
-  kind: PromotionApplyCheckGeneratedConflictsItemCase14Kind;
-  code: PromotionApplyCheckGeneratedConflictsItemCase14Code;
+  instanceProject: PromotionMovedConflictGeneratedInstanceProject;
+  kind: PromotionMovedConflictGeneratedKind;
+  code: PromotionMovedConflictGeneratedCode;
 }
 export type PromotionApplyCheckGeneratedConflictsItem =
-  | PromotionApplyCheckGeneratedConflictsItemCase0
-  | PromotionApplyCheckGeneratedConflictsItemCase1
-  | PromotionApplyCheckGeneratedConflictsItemCase2
-  | PromotionApplyCheckGeneratedConflictsItemCase3
-  | PromotionApplyCheckGeneratedConflictsItemCase4
-  | PromotionApplyCheckGeneratedConflictsItemCase5
-  | PromotionApplyCheckGeneratedConflictsItemCase6
-  | PromotionApplyCheckGeneratedConflictsItemCase7
-  | PromotionApplyCheckGeneratedConflictsItemCase8
-  | PromotionApplyCheckGeneratedConflictsItemCase9
-  | PromotionApplyCheckGeneratedConflictsItemCase10
-  | PromotionApplyCheckGeneratedConflictsItemCase11
-  | PromotionApplyCheckGeneratedConflictsItemCase12
-  | PromotionApplyCheckGeneratedConflictsItemCase13
-  | PromotionApplyCheckGeneratedConflictsItemCase14;
+  | PromotionCredentialMissingIdConflictGenerated
+  | PromotionCredentialConflictingTypesConflictGenerated
+  | PromotionCredentialUnknownTypeConflictGenerated
+  | PromotionCredentialTypeMismatchConflictGenerated
+  | PromotionCredentialIncompatibleUsageScopeConflictGenerated
+  | PromotionVariableMissingDefinitionConflictGenerated
+  | PromotionProjectNotTeamConflictGenerated
+  | PromotionProjectDeletionConflictGenerated
+  | PromotionDataTableDestructiveChangeConflictGenerated
+  | PromotionWorkflowConflictGenerated
+  | PromotionFolderForbiddenConflictGenerated
+  | PromotionDataTableConflictGenerated
+  | PromotionTagConflictGenerated
+  | PromotionProjectConflictGenerated
+  | PromotionMovedConflictGenerated;
 export type PromotionApplyCheckGeneratedConflictsList =
   Array<PromotionApplyCheckGeneratedConflictsItem>;
-export type PromotionApplyCheckGeneratedWarningsItemKind = "variable";
-export type PromotionApplyCheckGeneratedWarningsItemCode = "variable-shadowed";
-export type PromotionApplyCheckGeneratedWarningsItemScopeKind = "global";
-export interface PromotionApplyCheckGeneratedWarningsItemScope {
-  kind: PromotionApplyCheckGeneratedWarningsItemScopeKind;
-}
-export type PromotionApplyCheckGeneratedWarningsItemConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedWarningsItemConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionApplyCheckGeneratedWarningsItemConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface PromotionApplyCheckGeneratedWarningsItemConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: PromotionApplyCheckGeneratedWarningsItemConsumersItemWorkflowsList;
-}
-export type PromotionApplyCheckGeneratedWarningsItemConsumersList =
-  Array<PromotionApplyCheckGeneratedWarningsItemConsumersItem>;
-export interface PromotionApplyCheckGeneratedWarningsItem {
-  kind: PromotionApplyCheckGeneratedWarningsItemKind;
-  code: PromotionApplyCheckGeneratedWarningsItemCode;
-  name: string;
-  scope: PromotionApplyCheckGeneratedWarningsItemScope;
-  consumers: PromotionApplyCheckGeneratedWarningsItemConsumersList;
-}
 export type PromotionApplyCheckGeneratedWarningsList =
-  Array<PromotionApplyCheckGeneratedWarningsItem>;
+  Array<PromotionVariableShadowedWarningGenerated>;
+/** Every credential, variable, sub-workflow and error workflow that the applied workflows use, and that is not usable on this instance after the Apply. An entry of the group `needs-action` can also be in `missingBindings`, `accessRequirements` or `conflicts`, which hold the details to resolve it. An entry of the group `outside-access` is only in this list. */
+export type PromotionApplyCheckGeneratedMissingDependenciesList =
+  Array<PromotionMissingDependencyGenerated>;
 export interface PromotionApplyCheckGenerated {
   /** Projects in the package that do not exist on this instance. The check keeps their metadata without checking project creation rules. The project creation API can reject invalid values. */
   missingProjects: PromotionApplyCheckGeneratedMissingProjectsList;
@@ -871,45 +913,51 @@ export interface PromotionApplyCheckGenerated {
   accessRequirements: PromotionApplyCheckGeneratedAccessRequirementsList;
   conflicts: PromotionApplyCheckGeneratedConflictsList;
   warnings: PromotionApplyCheckGeneratedWarningsList;
+  /** Every credential, variable, sub-workflow and error workflow that the applied workflows use, and that is not usable on this instance after the Apply. An entry of the group `needs-action` can also be in `missingBindings`, `accessRequirements` or `conflicts`, which hold the details to resolve it. An entry of the group `outside-access` is only in this list. */
+  missingDependencies: PromotionApplyCheckGeneratedMissingDependenciesList;
 }
-export interface ApplyPackageResultDtoGeneratedCase1 {
+export interface PromotionApplyBlockedResultGenerated {
   environmentId: string;
-  git: ApplyPackageResultDtoGeneratedCase0Git;
-  status: ApplyPackageResultDtoGeneratedCase1Status;
+  git: PromotionAppliedResultGeneratedGit;
+  status: PromotionApplyBlockedResultGeneratedStatus;
   check: PromotionApplyCheckGenerated;
 }
-export type ApplyPackageResultDtoGeneratedCase2Git = ApplyPackageResultDtoGeneratedCase0Git;
-export type ApplyPackageResultDtoGeneratedCase2Status = "source-changed";
-export interface ApplyPackageResultDtoGeneratedCase2 {
+export type PromotionApplySourceChangedResultGeneratedGit = PromotionAppliedResultGeneratedGit;
+export type PromotionApplySourceChangedResultGeneratedStatus = "source-changed";
+export interface PromotionApplySourceChangedResultGenerated {
   environmentId: string;
-  git: ApplyPackageResultDtoGeneratedCase0Git;
-  status: ApplyPackageResultDtoGeneratedCase2Status;
+  git: PromotionAppliedResultGeneratedGit;
+  status: PromotionApplySourceChangedResultGeneratedStatus;
 }
-export type ApplyPackageResultDtoGeneratedCase3Git = ApplyPackageResultDtoGeneratedCase0Git;
-export type ApplyPackageResultDtoGeneratedCase3Status = "preview-changed";
-export interface ApplyPackageResultDtoGeneratedCase3 {
+export type PromotionApplyPreviewChangedResultGeneratedGit = PromotionAppliedResultGeneratedGit;
+export type PromotionApplyPreviewChangedResultGeneratedStatus = "preview-changed";
+export interface PromotionApplyPreviewChangedResultGenerated {
   environmentId: string;
-  git: ApplyPackageResultDtoGeneratedCase0Git;
-  status: ApplyPackageResultDtoGeneratedCase3Status;
+  git: PromotionAppliedResultGeneratedGit;
+  status: PromotionApplyPreviewChangedResultGeneratedStatus;
 }
 export type ApplyPackageResultDtoGenerated =
-  | ApplyPackageResultDtoGeneratedCase0
-  | ApplyPackageResultDtoGeneratedCase1
-  | ApplyPackageResultDtoGeneratedCase2
-  | ApplyPackageResultDtoGeneratedCase3;
+  | PromotionAppliedResultGenerated
+  | PromotionApplyBlockedResultGenerated
+  | PromotionApplySourceChangedResultGenerated
+  | PromotionApplyPreviewChangedResultGenerated;
 export type ApplyPackageResponse = ApplyPackageResultDtoGenerated;
 export type ApplyProjectSelectionRequestWorkflowIdsList = Array<string>;
 /** Folders of the project on the branch. Apply creates a selected folder, or moves and renames it to match the branch. */
 export type ApplyProjectSelectionRequestFolderIdsList = Array<string>;
+/** Credentials of the project on the branch. Apply updates only the name, description and expressions of a selected credential, so its secrets stay. A credential that does not exist in the project blocks Apply. */
+export type ApplyProjectSelectionRequestCredentialIdsList = Array<string>;
 export type ApplyProjectSelectionRequestExpectedSource = ApplyPackageRequestExpectedSource;
 export interface ApplyProjectSelectionRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
   workflowIds?: ApplyProjectSelectionRequestWorkflowIdsList | undefined;
   /** Folders of the project on the branch. Apply creates a selected folder, or moves and renames it to match the branch. */
   folderIds?: ApplyProjectSelectionRequestFolderIdsList | undefined;
+  /** Credentials of the project on the branch. Apply updates only the name, description and expressions of a selected credential, so its secrets stay. A credential that does not exist in the project blocks Apply. */
+  credentialIds?: ApplyProjectSelectionRequestCredentialIdsList | undefined;
   expectedSource?: ApplyPackageRequestExpectedSource | undefined;
   /** The `revision` of the reviewed preview. The operation builds the preview again. When it differs, the operation returns status `preview-changed` and changes nothing. */
   expectedPreviewRevision?: string | undefined;
@@ -1257,6 +1305,17 @@ export interface WorkflowPublicDtoGenerated {
   shared: WorkflowPublicDtoGeneratedSharedList;
   activeVersion: WorkflowPublicDtoGeneratedActiveVersion | null;
 }
+/** The IDs of the team projects. A request accepts at most 100 projects. */
+export type AssignExecutionLimitPolicyProjectsRequestProjectIdsList = Array<string>;
+export interface AssignExecutionLimitPolicyProjectsRequest {
+  /** The ID of the execution limit policy. */
+  policyId: string;
+  /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
+  idempotencyKey?: string | undefined;
+  /** The IDs of the team projects. A request accepts at most 100 projects. */
+  projectIds: AssignExecutionLimitPolicyProjectsRequestProjectIdsList;
+}
+export interface AssignExecutionLimitPolicyProjectsResponse {}
 export interface CancelTestRunRequest {
   /** The ID of the workflow */
   workflowId: string;
@@ -1282,7 +1341,7 @@ export interface ChangeRoleRequest {
 }
 export interface ChangeRoleResponse {}
 export interface ChangeUserRoleInProjectRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** The ID of the user. */
   userId: string;
@@ -1322,33 +1381,39 @@ export interface ContinueApplyPackageRequest {
   expectedPreviewRevision?: string | undefined;
   /** Also applies destructive data table changes, which a `destructive-change` conflict reports: removed or retyped columns. The values in those columns are removed. Rows and other columns are kept. On a full apply, also deletes the team projects that a `project-deletion` conflict reports, with everything in them. Without `expectedPreviewRevision`, the confirmation covers every such change and deletion when Continue runs, including those that are not in the reviewed result. */
   confirmDestructiveChanges?: boolean | undefined;
+  /** Continues without the entries of `check.missingDependencies` that have `blocking: false`. Without it, such an entry returns status `blocked`. Without `expectedPreviewRevision`, it covers every such entry when Continue runs, including those that are not in the reviewed result. */
+  confirmMissingDependencies?: boolean | undefined;
 }
 export type ContinueApplyPackageResponse = ApplyPackageResultDtoGenerated;
 export type ContinueApplyProjectSelectionRequestWorkflowIdsList = Array<string>;
 /** Folders of the project on the branch. Apply creates a selected folder, or moves and renames it to match the branch. */
 export type ContinueApplyProjectSelectionRequestFolderIdsList = Array<string>;
+/** Credentials of the project on the branch. Apply updates only the name, description and expressions of a selected credential, so its secrets stay. A credential that does not exist in the project blocks Apply. */
+export type ContinueApplyProjectSelectionRequestCredentialIdsList = Array<string>;
 export type ContinueApplyProjectSelectionRequestExpectedSource = ApplyPackageRequestExpectedSource;
 export interface ContinueApplyProjectSelectionRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
   workflowIds?: ContinueApplyProjectSelectionRequestWorkflowIdsList | undefined;
   /** Folders of the project on the branch. Apply creates a selected folder, or moves and renames it to match the branch. */
   folderIds?: ContinueApplyProjectSelectionRequestFolderIdsList | undefined;
+  /** Credentials of the project on the branch. Apply updates only the name, description and expressions of a selected credential, so its secrets stay. A credential that does not exist in the project blocks Apply. */
+  credentialIds?: ContinueApplyProjectSelectionRequestCredentialIdsList | undefined;
   expectedSource: ApplyPackageRequestExpectedSource;
   /** The `revision` of the reviewed preview. The operation builds the preview again. When it differs, the operation returns status `preview-changed` and changes nothing. */
   expectedPreviewRevision?: string | undefined;
   /** Also applies destructive data table changes, which a `destructive-change` conflict reports: removed or retyped columns. The values in those columns are removed. Rows and other columns are kept. On a full apply, also deletes the team projects that a `project-deletion` conflict reports, with everything in them. Without `expectedPreviewRevision`, the confirmation covers every such change and deletion when Continue runs, including those that are not in the reviewed result. */
   confirmDestructiveChanges?: boolean | undefined;
+  /** Continues without the entries of `check.missingDependencies` that have `blocking: false`. Without it, such an entry returns status `blocked`. Without `expectedPreviewRevision`, it covers every such entry when Continue runs, including those that are not in the reviewed result. */
+  confirmMissingDependencies?: boolean | undefined;
 }
 export type ContinueApplyProjectSelectionResponse = ApplyPackageResultDtoGenerated;
-export interface CreateAgentRequestToolsValueDescriptor {
-  name: string;
-}
+export type CreateAgentRequestToolsValueDescriptor = AgentPublicDtoGeneratedToolsValueDescriptor;
 export interface CreateAgentRequestToolsValue {
   code: string;
-  descriptor: CreateAgentRequestToolsValueDescriptor;
+  descriptor: AgentPublicDtoGeneratedToolsValueDescriptor;
 }
 export type CreateAgentRequestToolsMap = {
   [key: string]: CreateAgentRequestToolsValue | undefined;
@@ -1427,9 +1492,11 @@ export interface CreateCredentialRequest {
   idempotencyKey?: string | undefined;
   /** An unused credential ID of 1-16 letters, digits, underscores, or hyphens. The supplied ID is preserved exactly. Omit to generate an ID. */
   id?: string | undefined;
+  /** The name of the credential */
   name: string;
-  /** Plain text, up to 512 characters. A blank value is saved as null. Ignored when credential descriptions are disabled. */
+  /** Plain text, up to 512 characters. A blank value is saved as null. */
   description?: string | null | undefined;
+  /** The credential type */
   type: string;
   /** The credential data. Fields also accept n8n expressions, which are strings that start with "=". */
   data: CreateCredentialRequestDataMap;
@@ -1449,33 +1516,33 @@ export interface CredentialPublicDtoGenerated {
   resolverId: string | null;
   createdAt: string;
   updatedAt: string;
-  /** Present only when credential descriptions are enabled. */
-  description?: string | null | undefined;
+  /** Plain text description of the credential, or null. */
+  description: string | null;
 }
 export type CreateCredentialTypePolicyDocumentRequestRulesItemAction =
   | "allow"
   | "deny"
   | "delegate";
-export type CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase0Kind = "name";
-export interface CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase0 {
-  kind: CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase0Kind;
+export type PolicyNameSelectorGeneratedKind = "name";
+export interface PolicyNameSelectorGenerated {
+  kind: PolicyNameSelectorGeneratedKind;
   value: string;
 }
-export type CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase1Kind = "package";
-export interface CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase1 {
-  kind: CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase1Kind;
+export type PolicyPackageSelectorGeneratedKind = "package";
+export interface PolicyPackageSelectorGenerated {
+  kind: PolicyPackageSelectorGeneratedKind;
   value: string;
 }
-export type CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase2Kind = "extends";
+export type PolicyExtendsSelectorGeneratedKind = "extends";
 /** Matches the named credential type and every type that extends it */
-export interface CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase2 {
-  kind: CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase2Kind;
+export interface PolicyExtendsSelectorGenerated {
+  kind: PolicyExtendsSelectorGeneratedKind;
   value: string;
 }
 export type CreateCredentialTypePolicyDocumentRequestRulesItemSelector =
-  | CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase0
-  | CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase1
-  | CreateCredentialTypePolicyDocumentRequestRulesItemSelectorCase2;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated
+  | PolicyExtendsSelectorGenerated;
 export interface CreateCredentialTypePolicyDocumentRequestRulesItem {
   id: string;
   action: CreateCredentialTypePolicyDocumentRequestRulesItemAction | (string & {});
@@ -1492,29 +1559,10 @@ export type CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRules
   | "allow"
   | "deny"
   | "delegate";
-export type CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase0Kind =
-  "name";
-export interface CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase0 {
-  kind: CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase1Kind =
-  "package";
-export interface CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase1 {
-  kind: CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase2Kind =
-  "extends";
-/** Matches the named credential type and every type that extends it */
-export interface CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase2 {
-  kind: CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase2Kind;
-  value: string;
-}
 export type CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelector =
-  | CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase0
-  | CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase1
-  | CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase2;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated
+  | PolicyExtendsSelectorGenerated;
 export interface CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItem {
   id: string;
   action: CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemAction;
@@ -1531,22 +1579,26 @@ export interface CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicy
   createdAt: string;
   updatedAt: string;
 }
-export type CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase0Kind =
-  "shadowed";
-export interface CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase0 {
-  kind: CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase0Kind;
+export type PolicyRuleShadowedWarningGeneratedKind = "shadowed";
+export interface PolicyRuleShadowedWarningGenerated {
+  kind: PolicyRuleShadowedWarningGeneratedKind;
   ruleId: string;
   shadowedByRuleId: string;
 }
-export type CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase1Kind =
-  "notLoaded";
-export interface CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase1 {
-  kind: CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase1Kind;
+export type PolicyRuleNotLoadedWarningGeneratedKind = "notLoaded";
+export interface PolicyRuleNotLoadedWarningGenerated {
+  kind: PolicyRuleNotLoadedWarningGeneratedKind;
+  ruleId: string;
+}
+export type PolicyRuleBlockedByInstanceWarningGeneratedKind = "blockedByInstance";
+export interface PolicyRuleBlockedByInstanceWarningGenerated {
+  kind: PolicyRuleBlockedByInstanceWarningGeneratedKind;
   ruleId: string;
 }
 export type CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItem =
-  | CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase0
-  | CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase1;
+  | PolicyRuleShadowedWarningGenerated
+  | PolicyRuleNotLoadedWarningGenerated
+  | PolicyRuleBlockedByInstanceWarningGenerated;
 export type CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsList =
   Array<CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItem>;
 export interface CredentialTypePolicyDocumentWriteResultPublicDtoGenerated {
@@ -1688,6 +1740,7 @@ export interface CreateDataTableRowsResponseBodyCase2Item {
   createdAt: string;
   /** The date and time the row was last updated */
   updatedAt: string;
+  [key: string]: unknown;
 }
 /** Returned when returnType is 'all' */
 export type CreateDataTableRowsResponseBodyCase2List =
@@ -1697,6 +1750,32 @@ export type CreateDataTableRowsResponseBody =
   | CreateDataTableRowsResponseBodyCase1List
   | CreateDataTableRowsResponseBodyCase2List;
 export type CreateDataTableRowsResponse = CreateDataTableRowsResponseBody;
+/** The period over which each project counts its executions. */
+export type CreateExecutionLimitPolicyRequestPeriodUnit = "day" | "week" | "month";
+export interface CreateExecutionLimitPolicyRequest {
+  /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
+  idempotencyKey?: string | undefined;
+  /** The name of the policy. Each policy has a different name. */
+  name: string;
+  /** The period over which each project counts its executions. */
+  periodUnit: CreateExecutionLimitPolicyRequestPeriodUnit | (string & {});
+  /** Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number. */
+  maxExecutions: number | null;
+}
+/** The period over which each project counts its executions. */
+export type ExecutionLimitPolicyDtoGeneratedPeriodUnit = "day" | "week" | "month";
+export interface ExecutionLimitPolicyDtoGenerated {
+  /** The ID of the policy. */
+  id: string;
+  /** The name of the policy. Each policy has a different name. */
+  name: string;
+  /** The period over which each project counts its executions. */
+  periodUnit: ExecutionLimitPolicyDtoGeneratedPeriodUnit;
+  /** Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number. */
+  maxExecutions: number | null;
+  /** The number of projects that have this policy. */
+  projectCount: number;
+}
 export interface CreateFolderRequest {
   /** The ID of the project, or `personal` for the calling user's own personal project. */
   projectId: string;
@@ -1713,83 +1792,85 @@ export interface CreateFolderResponse {
   updatedAt: string;
 }
 /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type CreateLogStreamingDestinationRequestBodyCase0SubscribedEventsList = Array<string>;
+export type CreateLogStreamingWebhookDestinationGeneratedInputSubscribedEventsList = Array<string>;
 /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export interface CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker {
+export interface CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker {
   /** Maximum failures within the sliding window before the breaker opens. */
   maxFailures?: number | undefined;
   /** Sliding window, in milliseconds, over which failures are counted. */
   failureWindow?: number | undefined;
 }
 /** Sends each event as an HTTP request to a URL. */
-export type CreateLogStreamingDestinationRequestBodyCase0Type = "webhook";
+export type CreateLogStreamingWebhookDestinationGeneratedInputType = "webhook";
 /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-export type CreateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersItemValue =
+export type CreateLogStreamingWebhookDestinationGeneratedInputHeaderParametersParametersItemValue =
   | string
   | number
   | boolean
   | unknown;
-export interface CreateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersItem {
+export interface CreateLogStreamingWebhookDestinationGeneratedInputHeaderParametersParametersItem {
   name: string;
   /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-  value: CreateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersItemValue;
+  value: CreateLogStreamingWebhookDestinationGeneratedInputHeaderParametersParametersItemValue;
 }
-export type CreateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersList =
-  Array<CreateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersItem>;
+export type CreateLogStreamingWebhookDestinationGeneratedInputHeaderParametersParametersList =
+  Array<CreateLogStreamingWebhookDestinationGeneratedInputHeaderParametersParametersItem>;
 /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-export interface CreateLogStreamingDestinationRequestBodyCase0HeaderParameters {
-  parameters: CreateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersList;
+export interface CreateLogStreamingWebhookDestinationGeneratedInputHeaderParameters {
+  parameters: CreateLogStreamingWebhookDestinationGeneratedInputHeaderParametersParametersList;
 }
 /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-export type CreateLogStreamingDestinationRequestBodyCase0QueryParametersParametersItemValue =
+export type CreateLogStreamingWebhookDestinationGeneratedInputQueryParametersParametersItemValue =
   | string
   | number
   | boolean
   | unknown;
-export interface CreateLogStreamingDestinationRequestBodyCase0QueryParametersParametersItem {
+export interface CreateLogStreamingWebhookDestinationGeneratedInputQueryParametersParametersItem {
   name: string;
   /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-  value: CreateLogStreamingDestinationRequestBodyCase0QueryParametersParametersItemValue;
+  value: CreateLogStreamingWebhookDestinationGeneratedInputQueryParametersParametersItemValue;
 }
-export type CreateLogStreamingDestinationRequestBodyCase0QueryParametersParametersList =
-  Array<CreateLogStreamingDestinationRequestBodyCase0QueryParametersParametersItem>;
+export type CreateLogStreamingWebhookDestinationGeneratedInputQueryParametersParametersList =
+  Array<CreateLogStreamingWebhookDestinationGeneratedInputQueryParametersParametersItem>;
 /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-export interface CreateLogStreamingDestinationRequestBodyCase0QueryParameters {
-  parameters: CreateLogStreamingDestinationRequestBodyCase0QueryParametersParametersList;
+export interface CreateLogStreamingWebhookDestinationGeneratedInputQueryParameters {
+  parameters: CreateLogStreamingWebhookDestinationGeneratedInputQueryParametersParametersList;
 }
 /** How array-valued query parameters are serialized into the query string. */
-export type CreateLogStreamingDestinationRequestBodyCase0OptionsQueryParameterArrays =
+export type CreateLogStreamingWebhookDestinationGeneratedInputOptionsQueryParameterArrays =
   | "indices"
   | "brackets"
   | "repeat";
-export interface CreateLogStreamingDestinationRequestBodyCase0OptionsRedirectRedirect {
+export interface CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirectRedirect {
   /** Whether to follow HTTP redirects. */
   followRedirects?: boolean | undefined;
   /** Maximum number of redirects to follow. */
   maxRedirects?: number | undefined;
 }
 /** Redirect-following behaviour. */
-export interface CreateLogStreamingDestinationRequestBodyCase0OptionsRedirect {
-  redirect: CreateLogStreamingDestinationRequestBodyCase0OptionsRedirectRedirect;
+export interface CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirect {
+  redirect: CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirectRedirect;
 }
 /** Proxy protocol. */
-export type CreateLogStreamingDestinationRequestBodyCase0OptionsProxyProxyProtocol =
+export type CreateLogStreamingWebhookDestinationGeneratedInputOptionsProxyProxyProtocol =
   | "https"
   | "http";
-export interface CreateLogStreamingDestinationRequestBodyCase0OptionsProxyProxy {
+export interface CreateLogStreamingWebhookDestinationGeneratedInputOptionsProxyProxy {
   /** Proxy protocol. */
-  protocol: CreateLogStreamingDestinationRequestBodyCase0OptionsProxyProxyProtocol | (string & {});
+  protocol:
+    | CreateLogStreamingWebhookDestinationGeneratedInputOptionsProxyProxyProtocol
+    | (string & {});
   /** Proxy host, without protocol or port. */
   host: string;
   /** Proxy port. */
   port: number;
 }
 /** Outbound proxy configuration. */
-export interface CreateLogStreamingDestinationRequestBodyCase0OptionsProxy {
-  proxy: CreateLogStreamingDestinationRequestBodyCase0OptionsProxyProxy;
+export interface CreateLogStreamingWebhookDestinationGeneratedInputOptionsProxy {
+  proxy: CreateLogStreamingWebhookDestinationGeneratedInputOptionsProxyProxy;
 }
 /** Connection socket options. */
-export interface CreateLogStreamingDestinationRequestBodyCase0OptionsSocket {
+export interface CreateLogStreamingWebhookDestinationGeneratedInputOptionsSocket {
   /** Whether to keep sockets open for reuse. */
   keepAlive?: boolean | undefined;
   /** Maximum sockets per host kept open at once. */
@@ -1798,36 +1879,38 @@ export interface CreateLogStreamingDestinationRequestBodyCase0OptionsSocket {
   maxFreeSockets?: number | undefined;
 }
 /** Additional HTTP request options. */
-export interface CreateLogStreamingDestinationRequestBodyCase0Options {
+export interface CreateLogStreamingWebhookDestinationGeneratedInputOptions {
   /** Request timeout in milliseconds. */
   timeout?: number | undefined;
   /** Accept self-signed or otherwise invalid TLS certificates. */
   allowUnauthorizedCerts?: boolean | undefined;
   /** How array-valued query parameters are serialized into the query string. */
   queryParameterArrays?:
-    | CreateLogStreamingDestinationRequestBodyCase0OptionsQueryParameterArrays
+    | CreateLogStreamingWebhookDestinationGeneratedInputOptionsQueryParameterArrays
     | (string & {})
     | undefined;
   /** Redirect-following behaviour. */
-  redirect?: CreateLogStreamingDestinationRequestBodyCase0OptionsRedirect | undefined;
+  redirect?: CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirect | undefined;
   /** Outbound proxy configuration. */
-  proxy?: CreateLogStreamingDestinationRequestBodyCase0OptionsProxy | undefined;
+  proxy?: CreateLogStreamingWebhookDestinationGeneratedInputOptionsProxy | undefined;
   /** Connection socket options. */
-  socket?: CreateLogStreamingDestinationRequestBodyCase0OptionsSocket | undefined;
+  socket?: CreateLogStreamingWebhookDestinationGeneratedInputOptionsSocket | undefined;
 }
-export interface CreateLogStreamingDestinationRequestBodyCase0 {
+export interface CreateLogStreamingWebhookDestinationGeneratedInput {
   /** Human-readable name shown in the UI. */
   label?: string | undefined;
   /** Whether the destination currently receives events. */
   enabled?: boolean | undefined;
   /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?: CreateLogStreamingDestinationRequestBodyCase0SubscribedEventsList | undefined;
+  subscribedEvents?:
+    | CreateLogStreamingWebhookDestinationGeneratedInputSubscribedEventsList
+    | undefined;
   /** Whether audit message payloads are anonymized before being sent. */
   anonymizeAuditMessages?: boolean | undefined;
   /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
+  circuitBreaker?: CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker | undefined;
   /** Sends each event as an HTTP request to a URL. */
-  type: CreateLogStreamingDestinationRequestBodyCase0Type;
+  type: CreateLogStreamingWebhookDestinationGeneratedInputType;
   /** Target URL that receives the event payload. */
   url: string;
   /** HTTP method used for the request. */
@@ -1837,7 +1920,7 @@ export interface CreateLogStreamingDestinationRequestBodyCase0 {
   /** How custom headers are provided -- `keypair` or `json`. */
   specifyHeaders?: string | undefined;
   /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-  headerParameters?: CreateLogStreamingDestinationRequestBodyCase0HeaderParameters | undefined;
+  headerParameters?: CreateLogStreamingWebhookDestinationGeneratedInputHeaderParameters | undefined;
   /** Custom headers as a JSON string when `specifyHeaders` is `json`. */
   jsonHeaders?: string | undefined;
   /** Whether to attach query parameters to the request. */
@@ -1845,40 +1928,42 @@ export interface CreateLogStreamingDestinationRequestBodyCase0 {
   /** How query parameters are provided -- `keypair` or `json`. */
   specifyQuery?: string | undefined;
   /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-  queryParameters?: CreateLogStreamingDestinationRequestBodyCase0QueryParameters | undefined;
+  queryParameters?: CreateLogStreamingWebhookDestinationGeneratedInputQueryParameters | undefined;
   /** Query parameters as a JSON string when `specifyQuery` is `json`. */
   jsonQuery?: string | undefined;
   /** Additional HTTP request options. */
-  options?: CreateLogStreamingDestinationRequestBodyCase0Options | undefined;
+  options?: CreateLogStreamingWebhookDestinationGeneratedInputOptions | undefined;
 }
 /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type CreateLogStreamingDestinationRequestBodyCase1SubscribedEventsList = Array<string>;
+export type CreateLogStreamingSyslogDestinationGeneratedInputSubscribedEventsList = Array<string>;
 /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type CreateLogStreamingDestinationRequestBodyCase1CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
+export type CreateLogStreamingSyslogDestinationGeneratedInputCircuitBreaker =
+  CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker;
 /** Sends each event to a syslog server. */
-export type CreateLogStreamingDestinationRequestBodyCase1Type = "syslog";
+export type CreateLogStreamingSyslogDestinationGeneratedInputType = "syslog";
 /** Transport protocol. */
-export type CreateLogStreamingDestinationRequestBodyCase1Protocol = "udp" | "tcp" | "tls";
-export interface CreateLogStreamingDestinationRequestBodyCase1 {
+export type CreateLogStreamingSyslogDestinationGeneratedInputProtocol = "udp" | "tcp" | "tls";
+export interface CreateLogStreamingSyslogDestinationGeneratedInput {
   /** Human-readable name shown in the UI. */
   label?: string | undefined;
   /** Whether the destination currently receives events. */
   enabled?: boolean | undefined;
   /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?: CreateLogStreamingDestinationRequestBodyCase1SubscribedEventsList | undefined;
+  subscribedEvents?:
+    | CreateLogStreamingSyslogDestinationGeneratedInputSubscribedEventsList
+    | undefined;
   /** Whether audit message payloads are anonymized before being sent. */
   anonymizeAuditMessages?: boolean | undefined;
   /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
+  circuitBreaker?: CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker | undefined;
   /** Sends each event to a syslog server. */
-  type: CreateLogStreamingDestinationRequestBodyCase1Type;
+  type: CreateLogStreamingSyslogDestinationGeneratedInputType;
   /** Syslog server host. */
   host: string;
   /** Syslog server port. */
   port?: number | undefined;
   /** Transport protocol. */
-  protocol?: CreateLogStreamingDestinationRequestBodyCase1Protocol | (string & {}) | undefined;
+  protocol?: CreateLogStreamingSyslogDestinationGeneratedInputProtocol | (string & {}) | undefined;
   /** Syslog facility code (0-23, per RFC 5424). Common values: 0 Kernel, 1 User, 3 System, 13 Audit, 14 Alert, 16 Local0, 17 Local1, 18 Local2, 19 Local3, 20 Local4, 21 Local5, 22 Local6, 23 Local7. */
   facility?: number | undefined;
   /** Application name reported in the syslog message. */
@@ -1887,138 +1972,138 @@ export interface CreateLogStreamingDestinationRequestBodyCase1 {
   tlsCa?: string | undefined;
 }
 /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type CreateLogStreamingDestinationRequestBodyCase2SubscribedEventsList = Array<string>;
+export type CreateLogStreamingSentryDestinationGeneratedInputSubscribedEventsList = Array<string>;
 /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type CreateLogStreamingDestinationRequestBodyCase2CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
+export type CreateLogStreamingSentryDestinationGeneratedInputCircuitBreaker =
+  CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker;
 /** Sends each event to a Sentry project. */
-export type CreateLogStreamingDestinationRequestBodyCase2Type = "sentry";
-export interface CreateLogStreamingDestinationRequestBodyCase2 {
+export type CreateLogStreamingSentryDestinationGeneratedInputType = "sentry";
+export interface CreateLogStreamingSentryDestinationGeneratedInput {
   /** Human-readable name shown in the UI. */
   label?: string | undefined;
   /** Whether the destination currently receives events. */
   enabled?: boolean | undefined;
   /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?: CreateLogStreamingDestinationRequestBodyCase2SubscribedEventsList | undefined;
+  subscribedEvents?:
+    | CreateLogStreamingSentryDestinationGeneratedInputSubscribedEventsList
+    | undefined;
   /** Whether audit message payloads are anonymized before being sent. */
   anonymizeAuditMessages?: boolean | undefined;
   /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
+  circuitBreaker?: CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker | undefined;
   /** Sends each event to a Sentry project. */
-  type: CreateLogStreamingDestinationRequestBodyCase2Type;
+  type: CreateLogStreamingSentryDestinationGeneratedInputType;
   /** Sentry DSN the events are sent to. */
   dsn: string;
 }
 /** A log streaming destination. The `type` field selects the variant and its type-specific fields: `webhook`, `syslog`, or `sentry`. */
 export type CreateLogStreamingDestinationRequestBody =
-  | CreateLogStreamingDestinationRequestBodyCase0
-  | CreateLogStreamingDestinationRequestBodyCase1
-  | CreateLogStreamingDestinationRequestBodyCase2;
+  | CreateLogStreamingWebhookDestinationGeneratedInput
+  | CreateLogStreamingSyslogDestinationGeneratedInput
+  | CreateLogStreamingSentryDestinationGeneratedInput;
 export interface CreateLogStreamingDestinationRequest {
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
   body: CreateLogStreamingDestinationRequestBody;
 }
 /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type LogStreamingDestinationPublicDtoGeneratedCase0SubscribedEventsList = Array<string>;
+export type LogStreamingWebhookDestinationGeneratedSubscribedEventsList = Array<string>;
 /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type LogStreamingDestinationPublicDtoGeneratedCase0CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
+export type LogStreamingWebhookDestinationGeneratedCircuitBreaker =
+  CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker;
 /** Sends each event as an HTTP request to a URL. */
-export type LogStreamingDestinationPublicDtoGeneratedCase0Type = "webhook";
+export type LogStreamingWebhookDestinationGeneratedType = "webhook";
 /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-export type LogStreamingDestinationPublicDtoGeneratedCase0HeaderParametersParametersItemValue =
+export type LogStreamingWebhookDestinationGeneratedHeaderParametersParametersItemValue =
   | string
   | number
   | boolean
   | unknown;
-export interface LogStreamingDestinationPublicDtoGeneratedCase0HeaderParametersParametersItem {
+export interface LogStreamingWebhookDestinationGeneratedHeaderParametersParametersItem {
   name: string;
   /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-  value: LogStreamingDestinationPublicDtoGeneratedCase0HeaderParametersParametersItemValue;
+  value: LogStreamingWebhookDestinationGeneratedHeaderParametersParametersItemValue;
 }
-export type LogStreamingDestinationPublicDtoGeneratedCase0HeaderParametersParametersList =
-  Array<LogStreamingDestinationPublicDtoGeneratedCase0HeaderParametersParametersItem>;
+export type LogStreamingWebhookDestinationGeneratedHeaderParametersParametersList =
+  Array<LogStreamingWebhookDestinationGeneratedHeaderParametersParametersItem>;
 /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-export interface LogStreamingDestinationPublicDtoGeneratedCase0HeaderParameters {
-  parameters: LogStreamingDestinationPublicDtoGeneratedCase0HeaderParametersParametersList;
+export interface LogStreamingWebhookDestinationGeneratedHeaderParameters {
+  parameters: LogStreamingWebhookDestinationGeneratedHeaderParametersParametersList;
 }
 /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-export type LogStreamingDestinationPublicDtoGeneratedCase0QueryParametersParametersItemValue =
+export type LogStreamingWebhookDestinationGeneratedQueryParametersParametersItemValue =
   | string
   | number
   | boolean
   | unknown;
-export interface LogStreamingDestinationPublicDtoGeneratedCase0QueryParametersParametersItem {
+export interface LogStreamingWebhookDestinationGeneratedQueryParametersParametersItem {
   name: string;
   /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-  value: LogStreamingDestinationPublicDtoGeneratedCase0QueryParametersParametersItemValue;
+  value: LogStreamingWebhookDestinationGeneratedQueryParametersParametersItemValue;
 }
-export type LogStreamingDestinationPublicDtoGeneratedCase0QueryParametersParametersList =
-  Array<LogStreamingDestinationPublicDtoGeneratedCase0QueryParametersParametersItem>;
+export type LogStreamingWebhookDestinationGeneratedQueryParametersParametersList =
+  Array<LogStreamingWebhookDestinationGeneratedQueryParametersParametersItem>;
 /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-export interface LogStreamingDestinationPublicDtoGeneratedCase0QueryParameters {
-  parameters: LogStreamingDestinationPublicDtoGeneratedCase0QueryParametersParametersList;
+export interface LogStreamingWebhookDestinationGeneratedQueryParameters {
+  parameters: LogStreamingWebhookDestinationGeneratedQueryParametersParametersList;
 }
 /** How array-valued query parameters are serialized into the query string. */
-export type LogStreamingDestinationPublicDtoGeneratedCase0OptionsQueryParameterArrays =
+export type LogStreamingWebhookDestinationGeneratedOptionsQueryParameterArrays =
   | "indices"
   | "brackets"
   | "repeat";
-export type LogStreamingDestinationPublicDtoGeneratedCase0OptionsRedirectRedirect =
-  CreateLogStreamingDestinationRequestBodyCase0OptionsRedirectRedirect;
+export type LogStreamingWebhookDestinationGeneratedOptionsRedirectRedirect =
+  CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirectRedirect;
 /** Redirect-following behaviour. */
-export type LogStreamingDestinationPublicDtoGeneratedCase0OptionsRedirect =
-  CreateLogStreamingDestinationRequestBodyCase0OptionsRedirect;
+export type LogStreamingWebhookDestinationGeneratedOptionsRedirect =
+  CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirect;
 /** Proxy protocol. */
-export type LogStreamingDestinationPublicDtoGeneratedCase0OptionsProxyProxyProtocol =
-  | "https"
-  | "http";
-export interface LogStreamingDestinationPublicDtoGeneratedCase0OptionsProxyProxy {
+export type LogStreamingWebhookDestinationGeneratedOptionsProxyProxyProtocol = "https" | "http";
+export interface LogStreamingWebhookDestinationGeneratedOptionsProxyProxy {
   /** Proxy protocol. */
-  protocol: LogStreamingDestinationPublicDtoGeneratedCase0OptionsProxyProxyProtocol;
+  protocol: LogStreamingWebhookDestinationGeneratedOptionsProxyProxyProtocol;
   /** Proxy host, without protocol or port. */
   host: string;
   /** Proxy port. */
   port: number;
 }
 /** Outbound proxy configuration. */
-export interface LogStreamingDestinationPublicDtoGeneratedCase0OptionsProxy {
-  proxy: LogStreamingDestinationPublicDtoGeneratedCase0OptionsProxyProxy;
+export interface LogStreamingWebhookDestinationGeneratedOptionsProxy {
+  proxy: LogStreamingWebhookDestinationGeneratedOptionsProxyProxy;
 }
 /** Connection socket options. */
-export type LogStreamingDestinationPublicDtoGeneratedCase0OptionsSocket =
-  CreateLogStreamingDestinationRequestBodyCase0OptionsSocket;
+export type LogStreamingWebhookDestinationGeneratedOptionsSocket =
+  CreateLogStreamingWebhookDestinationGeneratedInputOptionsSocket;
 /** Additional HTTP request options. */
-export interface LogStreamingDestinationPublicDtoGeneratedCase0Options {
+export interface LogStreamingWebhookDestinationGeneratedOptions {
   /** Request timeout in milliseconds. */
   timeout?: number | undefined;
   /** Accept self-signed or otherwise invalid TLS certificates. */
   allowUnauthorizedCerts?: boolean | undefined;
   /** How array-valued query parameters are serialized into the query string. */
   queryParameterArrays?:
-    | LogStreamingDestinationPublicDtoGeneratedCase0OptionsQueryParameterArrays
+    | LogStreamingWebhookDestinationGeneratedOptionsQueryParameterArrays
     | undefined;
   /** Redirect-following behaviour. */
-  redirect?: CreateLogStreamingDestinationRequestBodyCase0OptionsRedirect | undefined;
+  redirect?: CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirect | undefined;
   /** Outbound proxy configuration. */
-  proxy?: LogStreamingDestinationPublicDtoGeneratedCase0OptionsProxy | undefined;
+  proxy?: LogStreamingWebhookDestinationGeneratedOptionsProxy | undefined;
   /** Connection socket options. */
-  socket?: CreateLogStreamingDestinationRequestBodyCase0OptionsSocket | undefined;
+  socket?: CreateLogStreamingWebhookDestinationGeneratedInputOptionsSocket | undefined;
 }
-export interface LogStreamingDestinationPublicDtoGeneratedCase0 {
+export interface LogStreamingWebhookDestinationGenerated {
   /** Human-readable name shown in the UI. */
   label?: string | undefined;
   /** Whether the destination currently receives events. */
   enabled?: boolean | undefined;
   /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?: LogStreamingDestinationPublicDtoGeneratedCase0SubscribedEventsList | undefined;
+  subscribedEvents?: LogStreamingWebhookDestinationGeneratedSubscribedEventsList | undefined;
   /** Whether audit message payloads are anonymized before being sent. */
   anonymizeAuditMessages?: boolean | undefined;
   /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
+  circuitBreaker?: CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker | undefined;
   /** Sends each event as an HTTP request to a URL. */
-  type: LogStreamingDestinationPublicDtoGeneratedCase0Type;
+  type: LogStreamingWebhookDestinationGeneratedType;
   /** Target URL that receives the event payload. */
   url: string;
   /** HTTP method used for the request. */
@@ -2028,7 +2113,7 @@ export interface LogStreamingDestinationPublicDtoGeneratedCase0 {
   /** How custom headers are provided -- `keypair` or `json`. */
   specifyHeaders?: string | undefined;
   /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-  headerParameters?: LogStreamingDestinationPublicDtoGeneratedCase0HeaderParameters | undefined;
+  headerParameters?: LogStreamingWebhookDestinationGeneratedHeaderParameters | undefined;
   /** Custom headers as a JSON string when `specifyHeaders` is `json`. */
   jsonHeaders?: string | undefined;
   /** Whether to attach query parameters to the request. */
@@ -2036,42 +2121,42 @@ export interface LogStreamingDestinationPublicDtoGeneratedCase0 {
   /** How query parameters are provided -- `keypair` or `json`. */
   specifyQuery?: string | undefined;
   /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-  queryParameters?: LogStreamingDestinationPublicDtoGeneratedCase0QueryParameters | undefined;
+  queryParameters?: LogStreamingWebhookDestinationGeneratedQueryParameters | undefined;
   /** Query parameters as a JSON string when `specifyQuery` is `json`. */
   jsonQuery?: string | undefined;
   /** Additional HTTP request options. */
-  options?: LogStreamingDestinationPublicDtoGeneratedCase0Options | undefined;
+  options?: LogStreamingWebhookDestinationGeneratedOptions | undefined;
   /** Server-generated unique id of the destination. Returned in responses; not accepted in requests. */
   id: string;
 }
 /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type LogStreamingDestinationPublicDtoGeneratedCase1SubscribedEventsList = Array<string>;
+export type LogStreamingSyslogDestinationGeneratedSubscribedEventsList = Array<string>;
 /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type LogStreamingDestinationPublicDtoGeneratedCase1CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
+export type LogStreamingSyslogDestinationGeneratedCircuitBreaker =
+  CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker;
 /** Sends each event to a syslog server. */
-export type LogStreamingDestinationPublicDtoGeneratedCase1Type = "syslog";
+export type LogStreamingSyslogDestinationGeneratedType = "syslog";
 /** Transport protocol. */
-export type LogStreamingDestinationPublicDtoGeneratedCase1Protocol = "udp" | "tcp" | "tls";
-export interface LogStreamingDestinationPublicDtoGeneratedCase1 {
+export type LogStreamingSyslogDestinationGeneratedProtocol = "udp" | "tcp" | "tls";
+export interface LogStreamingSyslogDestinationGenerated {
   /** Human-readable name shown in the UI. */
   label?: string | undefined;
   /** Whether the destination currently receives events. */
   enabled?: boolean | undefined;
   /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?: LogStreamingDestinationPublicDtoGeneratedCase1SubscribedEventsList | undefined;
+  subscribedEvents?: LogStreamingSyslogDestinationGeneratedSubscribedEventsList | undefined;
   /** Whether audit message payloads are anonymized before being sent. */
   anonymizeAuditMessages?: boolean | undefined;
   /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
+  circuitBreaker?: CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker | undefined;
   /** Sends each event to a syslog server. */
-  type: LogStreamingDestinationPublicDtoGeneratedCase1Type;
+  type: LogStreamingSyslogDestinationGeneratedType;
   /** Syslog server host. */
   host: string;
   /** Syslog server port. */
   port?: number | undefined;
   /** Transport protocol. */
-  protocol?: LogStreamingDestinationPublicDtoGeneratedCase1Protocol | undefined;
+  protocol?: LogStreamingSyslogDestinationGeneratedProtocol | undefined;
   /** Syslog facility code (0-23, per RFC 5424). Common values: 0 Kernel, 1 User, 3 System, 13 Audit, 14 Alert, 16 Local0, 17 Local1, 18 Local2, 19 Local3, 20 Local4, 21 Local5, 22 Local6, 23 Local7. */
   facility?: number | undefined;
   /** Application name reported in the syslog message. */
@@ -2082,25 +2167,25 @@ export interface LogStreamingDestinationPublicDtoGeneratedCase1 {
   id: string;
 }
 /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type LogStreamingDestinationPublicDtoGeneratedCase2SubscribedEventsList = Array<string>;
+export type LogStreamingSentryDestinationGeneratedSubscribedEventsList = Array<string>;
 /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type LogStreamingDestinationPublicDtoGeneratedCase2CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
+export type LogStreamingSentryDestinationGeneratedCircuitBreaker =
+  CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker;
 /** Sends each event to a Sentry project. */
-export type LogStreamingDestinationPublicDtoGeneratedCase2Type = "sentry";
-export interface LogStreamingDestinationPublicDtoGeneratedCase2 {
+export type LogStreamingSentryDestinationGeneratedType = "sentry";
+export interface LogStreamingSentryDestinationGenerated {
   /** Human-readable name shown in the UI. */
   label?: string | undefined;
   /** Whether the destination currently receives events. */
   enabled?: boolean | undefined;
   /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?: LogStreamingDestinationPublicDtoGeneratedCase2SubscribedEventsList | undefined;
+  subscribedEvents?: LogStreamingSentryDestinationGeneratedSubscribedEventsList | undefined;
   /** Whether audit message payloads are anonymized before being sent. */
   anonymizeAuditMessages?: boolean | undefined;
   /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
+  circuitBreaker?: CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker | undefined;
   /** Sends each event to a Sentry project. */
-  type: LogStreamingDestinationPublicDtoGeneratedCase2Type;
+  type: LogStreamingSentryDestinationGeneratedType;
   /** Sentry DSN the events are sent to. */
   dsn: string;
   /** Server-generated unique id of the destination. Returned in responses; not accepted in requests. */
@@ -2108,24 +2193,14 @@ export interface LogStreamingDestinationPublicDtoGeneratedCase2 {
 }
 /** A log streaming destination. The `type` field selects the variant and its type-specific fields: `webhook`, `syslog`, or `sentry`. */
 export type LogStreamingDestinationPublicDtoGenerated =
-  | LogStreamingDestinationPublicDtoGeneratedCase0
-  | LogStreamingDestinationPublicDtoGeneratedCase1
-  | LogStreamingDestinationPublicDtoGeneratedCase2;
+  | LogStreamingWebhookDestinationGenerated
+  | LogStreamingSyslogDestinationGenerated
+  | LogStreamingSentryDestinationGenerated;
 export type CreateLogStreamingDestinationResponse = LogStreamingDestinationPublicDtoGenerated;
 export type CreateNodeTypePolicyDocumentRequestRulesItemAction = "allow" | "deny" | "delegate";
-export type CreateNodeTypePolicyDocumentRequestRulesItemSelectorCase0Kind = "name";
-export interface CreateNodeTypePolicyDocumentRequestRulesItemSelectorCase0 {
-  kind: CreateNodeTypePolicyDocumentRequestRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type CreateNodeTypePolicyDocumentRequestRulesItemSelectorCase1Kind = "package";
-export interface CreateNodeTypePolicyDocumentRequestRulesItemSelectorCase1 {
-  kind: CreateNodeTypePolicyDocumentRequestRulesItemSelectorCase1Kind;
-  value: string;
-}
 export type CreateNodeTypePolicyDocumentRequestRulesItemSelector =
-  | CreateNodeTypePolicyDocumentRequestRulesItemSelectorCase0
-  | CreateNodeTypePolicyDocumentRequestRulesItemSelectorCase1;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated;
 export interface CreateNodeTypePolicyDocumentRequestRulesItem {
   id: string;
   action: CreateNodeTypePolicyDocumentRequestRulesItemAction | (string & {});
@@ -2142,19 +2217,9 @@ export type PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemAction =
   | "allow"
   | "deny"
   | "delegate";
-export type PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase0Kind = "name";
-export interface PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase0 {
-  kind: PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase1Kind = "package";
-export interface PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase1 {
-  kind: PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase1Kind;
-  value: string;
-}
 export type PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelector =
-  | PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase0
-  | PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorCase1;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated;
 export interface PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItem {
   id: string;
   action: PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemAction;
@@ -2171,20 +2236,10 @@ export interface PolicyDocumentWriteResultPublicDtoGeneratedPolicy {
   createdAt: string;
   updatedAt: string;
 }
-export type PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase0Kind = "shadowed";
-export interface PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase0 {
-  kind: PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase0Kind;
-  ruleId: string;
-  shadowedByRuleId: string;
-}
-export type PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase1Kind = "notLoaded";
-export interface PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase1 {
-  kind: PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase1Kind;
-  ruleId: string;
-}
 export type PolicyDocumentWriteResultPublicDtoGeneratedWarningsItem =
-  | PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase0
-  | PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemCase1;
+  | PolicyRuleShadowedWarningGenerated
+  | PolicyRuleNotLoadedWarningGenerated
+  | PolicyRuleBlockedByInstanceWarningGenerated;
 export type PolicyDocumentWriteResultPublicDtoGeneratedWarningsList =
   Array<PolicyDocumentWriteResultPublicDtoGeneratedWarningsItem>;
 export interface PolicyDocumentWriteResultPublicDtoGenerated {
@@ -2241,155 +2296,169 @@ export interface CreateProjectResponse {
   /** Scopes the caller holds in the new project. */
   scopes: CreateProjectResponseScopesList;
 }
-export type CreatePromotionEnvironmentRequestBodyCase0Scope = "instance" | "projects";
-export type CreatePromotionEnvironmentRequestBodyCase0RemoteSchemaVersion = 1;
-export interface CreatePromotionEnvironmentRequestBodyCase0Remote {
-  schemaVersion: CreatePromotionEnvironmentRequestBodyCase0RemoteSchemaVersion | (number & {});
+export type CreatePromotionApplyEnvironmentGeneratedScope = "instance" | "projects";
+export type CreatePromotionApplyEnvironmentGeneratedRemoteSchemaVersion = 1;
+export interface CreatePromotionApplyEnvironmentGeneratedRemote {
+  schemaVersion: CreatePromotionApplyEnvironmentGeneratedRemoteSchemaVersion | (number & {});
   remoteUrl: string;
 }
-export type CreatePromotionEnvironmentRequestBodyCase0Direction = "apply";
-export type CreatePromotionEnvironmentRequestBodyCase0SettingsSchemaVersion = 1;
-export interface CreatePromotionEnvironmentRequestBodyCase0Settings {
-  schemaVersion: CreatePromotionEnvironmentRequestBodyCase0SettingsSchemaVersion | (number & {});
+export type CreatePromotionApplyEnvironmentGeneratedDirection = "apply";
+export type CreatePromotionApplyEnvironmentGeneratedSettingsSchemaVersion = 1;
+export interface CreatePromotionApplyEnvironmentGeneratedSettings {
+  schemaVersion: CreatePromotionApplyEnvironmentGeneratedSettingsSchemaVersion | (number & {});
   branchName: string;
 }
-export interface CreatePromotionEnvironmentRequestBodyCase0 {
+export interface CreatePromotionApplyEnvironmentGenerated {
   name: string;
-  scope: CreatePromotionEnvironmentRequestBodyCase0Scope | (string & {});
+  scope: CreatePromotionApplyEnvironmentGeneratedScope | (string & {});
   providerId: string;
-  remote: CreatePromotionEnvironmentRequestBodyCase0Remote;
-  direction: CreatePromotionEnvironmentRequestBodyCase0Direction;
-  settings: CreatePromotionEnvironmentRequestBodyCase0Settings;
+  remote: CreatePromotionApplyEnvironmentGeneratedRemote;
+  direction: CreatePromotionApplyEnvironmentGeneratedDirection;
+  settings: CreatePromotionApplyEnvironmentGeneratedSettings;
 }
-export type CreatePromotionEnvironmentRequestBodyCase1Scope = "instance" | "projects";
-export type CreatePromotionEnvironmentRequestBodyCase1RemoteSchemaVersion = 1;
-export interface CreatePromotionEnvironmentRequestBodyCase1Remote {
-  schemaVersion: CreatePromotionEnvironmentRequestBodyCase1RemoteSchemaVersion | (number & {});
+export type CreatePromotionPromoteEnvironmentGeneratedScope = "instance" | "projects";
+export type CreatePromotionPromoteEnvironmentGeneratedRemoteSchemaVersion = 1;
+export interface CreatePromotionPromoteEnvironmentGeneratedRemote {
+  schemaVersion: CreatePromotionPromoteEnvironmentGeneratedRemoteSchemaVersion | (number & {});
   remoteUrl: string;
 }
-export type CreatePromotionEnvironmentRequestBodyCase1Direction = "promote";
-export type CreatePromotionEnvironmentRequestBodyCase1SettingsSchemaVersion = 1;
-export interface CreatePromotionEnvironmentRequestBodyCase1Settings {
-  schemaVersion: CreatePromotionEnvironmentRequestBodyCase1SettingsSchemaVersion | (number & {});
+export type CreatePromotionPromoteEnvironmentGeneratedDirection = "promote";
+export type CreatePromotionPromoteEnvironmentGeneratedSettingsSchemaVersion = 1;
+export interface CreatePromotionPromoteEnvironmentGeneratedSettings {
+  schemaVersion: CreatePromotionPromoteEnvironmentGeneratedSettingsSchemaVersion | (number & {});
   baseBranchName: string;
   createBranchOnPromotion: boolean;
 }
-export interface CreatePromotionEnvironmentRequestBodyCase1 {
+export interface CreatePromotionPromoteEnvironmentGenerated {
   name: string;
-  scope: CreatePromotionEnvironmentRequestBodyCase1Scope | (string & {});
+  scope: CreatePromotionPromoteEnvironmentGeneratedScope | (string & {});
   providerId: string;
-  remote: CreatePromotionEnvironmentRequestBodyCase1Remote;
-  direction: CreatePromotionEnvironmentRequestBodyCase1Direction;
-  settings: CreatePromotionEnvironmentRequestBodyCase1Settings;
+  remote: CreatePromotionPromoteEnvironmentGeneratedRemote;
+  direction: CreatePromotionPromoteEnvironmentGeneratedDirection;
+  settings: CreatePromotionPromoteEnvironmentGeneratedSettings;
 }
 export type CreatePromotionEnvironmentRequestBody =
-  | CreatePromotionEnvironmentRequestBodyCase0
-  | CreatePromotionEnvironmentRequestBodyCase1;
+  | CreatePromotionApplyEnvironmentGenerated
+  | CreatePromotionPromoteEnvironmentGenerated;
 export interface CreatePromotionEnvironmentRequest {
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
   body: CreatePromotionEnvironmentRequestBody;
 }
-export type PromotionEnvironmentPublicDtoGeneratedCase0Scope = "instance" | "projects";
-export type PromotionEnvironmentPublicDtoGeneratedCase0RemoteSchemaVersion = 1;
-export interface PromotionEnvironmentPublicDtoGeneratedCase0Remote {
-  schemaVersion: PromotionEnvironmentPublicDtoGeneratedCase0RemoteSchemaVersion;
+export type PromotionApplyEnvironmentGeneratedScope = "instance" | "projects";
+export type PromotionApplyEnvironmentGeneratedRemoteSchemaVersion = 1;
+export interface PromotionApplyEnvironmentGeneratedRemote {
+  schemaVersion: PromotionApplyEnvironmentGeneratedRemoteSchemaVersion;
   remoteUrl: string;
   /** The stored repository path of a Git host remote. URL-encode it before you use it as repositoryId to list branches. Requests do not accept it. */
   repositoryPath?: string | undefined;
 }
-export type PromotionEnvironmentPublicDtoGeneratedCase0ProviderType = "git" | "gitlab";
-export type PromotionEnvironmentPublicDtoGeneratedCase0ProviderAuthType = "ssh-key" | "token";
-export interface PromotionEnvironmentPublicDtoGeneratedCase0Provider {
+export type PromotionApplyEnvironmentGeneratedProviderType = "git" | "gitlab";
+export type PromotionApplyEnvironmentGeneratedProviderAuthType = "ssh-key" | "token";
+export interface PromotionApplyEnvironmentGeneratedProvider {
   id: string;
   name: string;
-  type: PromotionEnvironmentPublicDtoGeneratedCase0ProviderType;
-  authType: PromotionEnvironmentPublicDtoGeneratedCase0ProviderAuthType;
+  type: PromotionApplyEnvironmentGeneratedProviderType;
+  authType: PromotionApplyEnvironmentGeneratedProviderAuthType;
   createdAt: string;
   updatedAt: string;
 }
-export type PromotionEnvironmentPublicDtoGeneratedCase0Direction = "apply";
-export type PromotionEnvironmentPublicDtoGeneratedCase0SettingsSchemaVersion = 1;
-export interface PromotionEnvironmentPublicDtoGeneratedCase0Settings {
-  schemaVersion: PromotionEnvironmentPublicDtoGeneratedCase0SettingsSchemaVersion;
+export type PromotionApplyEnvironmentGeneratedProjectsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+/** The linked team projects with their names, ordered by project ID. Always empty for scope instance. */
+export type PromotionApplyEnvironmentGeneratedProjectsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export type PromotionApplyEnvironmentGeneratedDirection = "apply";
+export type PromotionApplyEnvironmentGeneratedSettingsSchemaVersion = 1;
+export interface PromotionApplyEnvironmentGeneratedSettings {
+  schemaVersion: PromotionApplyEnvironmentGeneratedSettingsSchemaVersion;
   branchName: string;
 }
-export interface PromotionEnvironmentPublicDtoGeneratedCase0Checkout {
+export interface PromotionApplyEnvironmentGeneratedCheckout {
   hasCheckout: boolean;
   matchesEnvironment: boolean;
 }
-export interface PromotionEnvironmentPublicDtoGeneratedCase0 {
+export interface PromotionApplyEnvironmentGenerated {
   id: string;
   name: string;
-  scope: PromotionEnvironmentPublicDtoGeneratedCase0Scope;
-  remote: PromotionEnvironmentPublicDtoGeneratedCase0Remote;
-  provider: PromotionEnvironmentPublicDtoGeneratedCase0Provider;
+  scope: PromotionApplyEnvironmentGeneratedScope;
+  remote: PromotionApplyEnvironmentGeneratedRemote;
+  provider: PromotionApplyEnvironmentGeneratedProvider;
+  /** The linked team projects with their names, ordered by project ID. Always empty for scope instance. */
+  projects: PromotionApplyEnvironmentGeneratedProjectsList;
   createdAt: string;
   updatedAt: string;
-  direction: PromotionEnvironmentPublicDtoGeneratedCase0Direction;
-  settings: PromotionEnvironmentPublicDtoGeneratedCase0Settings;
-  checkout: PromotionEnvironmentPublicDtoGeneratedCase0Checkout;
+  direction: PromotionApplyEnvironmentGeneratedDirection;
+  settings: PromotionApplyEnvironmentGeneratedSettings;
+  checkout: PromotionApplyEnvironmentGeneratedCheckout;
 }
-export type PromotionEnvironmentPublicDtoGeneratedCase1Scope = "instance" | "projects";
-export type PromotionEnvironmentPublicDtoGeneratedCase1RemoteSchemaVersion = 1;
-export interface PromotionEnvironmentPublicDtoGeneratedCase1Remote {
-  schemaVersion: PromotionEnvironmentPublicDtoGeneratedCase1RemoteSchemaVersion;
+export type PromotionPromoteEnvironmentGeneratedScope = "instance" | "projects";
+export type PromotionPromoteEnvironmentGeneratedRemoteSchemaVersion = 1;
+export interface PromotionPromoteEnvironmentGeneratedRemote {
+  schemaVersion: PromotionPromoteEnvironmentGeneratedRemoteSchemaVersion;
   remoteUrl: string;
   /** The stored repository path of a Git host remote. URL-encode it before you use it as repositoryId to list branches. Requests do not accept it. */
   repositoryPath?: string | undefined;
 }
-export type PromotionEnvironmentPublicDtoGeneratedCase1ProviderType = "git" | "gitlab";
-export type PromotionEnvironmentPublicDtoGeneratedCase1ProviderAuthType = "ssh-key" | "token";
-export interface PromotionEnvironmentPublicDtoGeneratedCase1Provider {
+export type PromotionPromoteEnvironmentGeneratedProviderType = "git" | "gitlab";
+export type PromotionPromoteEnvironmentGeneratedProviderAuthType = "ssh-key" | "token";
+export interface PromotionPromoteEnvironmentGeneratedProvider {
   id: string;
   name: string;
-  type: PromotionEnvironmentPublicDtoGeneratedCase1ProviderType;
-  authType: PromotionEnvironmentPublicDtoGeneratedCase1ProviderAuthType;
+  type: PromotionPromoteEnvironmentGeneratedProviderType;
+  authType: PromotionPromoteEnvironmentGeneratedProviderAuthType;
   createdAt: string;
   updatedAt: string;
 }
-export type PromotionEnvironmentPublicDtoGeneratedCase1Direction = "promote";
-export type PromotionEnvironmentPublicDtoGeneratedCase1SettingsSchemaVersion = 1;
-export interface PromotionEnvironmentPublicDtoGeneratedCase1Settings {
-  schemaVersion: PromotionEnvironmentPublicDtoGeneratedCase1SettingsSchemaVersion;
+export type PromotionPromoteEnvironmentGeneratedProjectsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+/** The linked team projects with their names, ordered by project ID. Always empty for scope instance. */
+export type PromotionPromoteEnvironmentGeneratedProjectsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export type PromotionPromoteEnvironmentGeneratedDirection = "promote";
+export type PromotionPromoteEnvironmentGeneratedSettingsSchemaVersion = 1;
+export interface PromotionPromoteEnvironmentGeneratedSettings {
+  schemaVersion: PromotionPromoteEnvironmentGeneratedSettingsSchemaVersion;
   baseBranchName: string;
   createBranchOnPromotion: boolean;
 }
-export type PromotionEnvironmentPublicDtoGeneratedCase1Checkout =
-  PromotionEnvironmentPublicDtoGeneratedCase0Checkout;
-export interface PromotionEnvironmentPublicDtoGeneratedCase1 {
+export type PromotionPromoteEnvironmentGeneratedCheckout =
+  PromotionApplyEnvironmentGeneratedCheckout;
+export interface PromotionPromoteEnvironmentGenerated {
   id: string;
   name: string;
-  scope: PromotionEnvironmentPublicDtoGeneratedCase1Scope;
-  remote: PromotionEnvironmentPublicDtoGeneratedCase1Remote;
-  provider: PromotionEnvironmentPublicDtoGeneratedCase1Provider;
+  scope: PromotionPromoteEnvironmentGeneratedScope;
+  remote: PromotionPromoteEnvironmentGeneratedRemote;
+  provider: PromotionPromoteEnvironmentGeneratedProvider;
+  /** The linked team projects with their names, ordered by project ID. Always empty for scope instance. */
+  projects: PromotionPromoteEnvironmentGeneratedProjectsList;
   createdAt: string;
   updatedAt: string;
-  direction: PromotionEnvironmentPublicDtoGeneratedCase1Direction;
-  settings: PromotionEnvironmentPublicDtoGeneratedCase1Settings;
-  checkout: PromotionEnvironmentPublicDtoGeneratedCase0Checkout;
+  direction: PromotionPromoteEnvironmentGeneratedDirection;
+  settings: PromotionPromoteEnvironmentGeneratedSettings;
+  checkout: PromotionApplyEnvironmentGeneratedCheckout;
 }
 export type PromotionEnvironmentPublicDtoGenerated =
-  | PromotionEnvironmentPublicDtoGeneratedCase0
-  | PromotionEnvironmentPublicDtoGeneratedCase1;
+  | PromotionApplyEnvironmentGenerated
+  | PromotionPromoteEnvironmentGenerated;
 export type CreatePromotionEnvironmentResponse = PromotionEnvironmentPublicDtoGenerated;
 export type CreatePromotionProviderRequestType = "git" | "gitlab";
-export type CreatePromotionProviderRequestAuthCase0AuthType = "ssh-key";
-export type CreatePromotionProviderRequestAuthCase0KeyType = "ed25519" | "rsa";
-export interface CreatePromotionProviderRequestAuthCase0 {
-  authType: CreatePromotionProviderRequestAuthCase0AuthType;
-  keyType?: CreatePromotionProviderRequestAuthCase0KeyType | (string & {}) | undefined;
+export type PromotionGitSshKeyAuthGeneratedAuthType = "ssh-key";
+export type PromotionGitSshKeyAuthGeneratedKeyType = "ed25519" | "rsa";
+export interface PromotionGitSshKeyAuthGenerated {
+  authType: PromotionGitSshKeyAuthGeneratedAuthType;
+  keyType?: PromotionGitSshKeyAuthGeneratedKeyType | (string & {}) | undefined;
 }
-export type CreatePromotionProviderRequestAuthCase1AuthType = "token";
-export interface CreatePromotionProviderRequestAuthCase1 {
-  authType: CreatePromotionProviderRequestAuthCase1AuthType;
+export type PromotionGitTokenAuthGeneratedAuthType = "token";
+export interface PromotionGitTokenAuthGenerated {
+  authType: PromotionGitTokenAuthGeneratedAuthType;
   /** Required for plain Git token authentication. For GitLab, the service ignores this field and uses n8n for Git transport. */
   username?: string | undefined;
   password: Redacted.Redacted<string>;
 }
 export type CreatePromotionProviderRequestAuth =
-  | CreatePromotionProviderRequestAuthCase0
-  | CreatePromotionProviderRequestAuthCase1;
+  | PromotionGitSshKeyAuthGenerated
+  | PromotionGitTokenAuthGenerated;
 export type CreatePromotionProviderRequestConfigSchemaVersion = 1;
 export interface CreatePromotionProviderRequestConfig {
   schemaVersion: CreatePromotionProviderRequestConfigSchemaVersion | (number & {});
@@ -2482,6 +2551,52 @@ export interface RoleMappingRulePublicDtoGenerated {
   projectIds: RoleMappingRulePublicDtoGeneratedProjectIdsList;
   createdAt: string;
   updatedAt: string;
+}
+export interface CreateSkillRequestReferencesItem {
+  path: string;
+  content: string;
+  isBinary?: boolean | undefined;
+}
+export type CreateSkillRequestReferencesList = Array<CreateSkillRequestReferencesItem>;
+export type CreateSkillRequestScope = "project" | "instance";
+export interface CreateSkillRequest {
+  /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
+  idempotencyKey?: string | undefined;
+  name: string;
+  description: string;
+  instructions: string;
+  references?: CreateSkillRequestReferencesList | undefined;
+  scope: CreateSkillRequestScope | (string & {});
+  projectId?: string | null | undefined;
+  availableToAssistant?: boolean | undefined;
+  availableToMCP?: boolean | undefined;
+}
+export type SkillPublicDtoGeneratedScope = "project" | "instance";
+export type SkillPublicDtoGeneratedSource =
+  | "ui"
+  | "agent"
+  | "mcp"
+  | "assistant"
+  | "import"
+  | "github"
+  | "api";
+export type SkillPublicDtoGeneratedReferencesItem = CreateSkillRequestReferencesItem;
+export type SkillPublicDtoGeneratedReferencesList = Array<CreateSkillRequestReferencesItem>;
+export interface SkillPublicDtoGenerated {
+  id: string;
+  name: string;
+  description: string;
+  scope: SkillPublicDtoGeneratedScope;
+  projectId: string | null;
+  source: SkillPublicDtoGeneratedSource;
+  latestVersion: number;
+  availableToAssistant: boolean;
+  availableToMCP: boolean;
+  createdAt: string;
+  updatedAt: string;
+  instructions: string;
+  references: SkillPublicDtoGeneratedReferencesList;
+  skillHash: string;
 }
 export interface CreateTagRequest {
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
@@ -2664,6 +2779,7 @@ export type CreateWorkflowRequestStaticData =
 export type CreateWorkflowRequestPinDataMap = { [key: string]: unknown | undefined };
 export interface CreateWorkflowRequestSharedItemProject {
   name?: string | undefined;
+  [key: string]: unknown;
 }
 export interface CreateWorkflowRequestSharedItem {
   role?: string | undefined;
@@ -2981,7 +3097,7 @@ export interface DeleteAiPreferenceRequest {
 }
 export interface DeleteAiPreferenceResponse {}
 export interface DeleteCredentialRequest {
-  /** The ID of the credential. */
+  /** The ID of the credential */
   credentialId: string;
 }
 export type DeleteCredentialResponseUsageScope = "project" | "instance";
@@ -2996,8 +3112,8 @@ export interface DeleteCredentialResponse {
   resolverId: string | null;
   createdAt: string;
   updatedAt: string;
-  /** Present only when credential descriptions are enabled. */
-  description?: string | null | undefined;
+  /** Plain text description of the credential, or null. */
+  description: string | null;
   usageScope: DeleteCredentialResponseUsageScope;
 }
 export interface DeleteCredentialTypePolicyDocumentRequest {
@@ -3038,6 +3154,7 @@ export interface DeleteDataTableRowsResponseBodyCase1Item {
   updatedAt: string | null;
   /** Whether this entry shows the row state before or after the change */
   dryRunState: DeleteDataTableRowsResponseBodyCase1ItemDryRunState;
+  [key: string]: unknown;
 }
 /** Returned when dryRun is true: one entry per row per before/after state */
 export type DeleteDataTableRowsResponseBodyCase1List =
@@ -3053,7 +3170,7 @@ export type DeleteDataTableRowsResponseBody =
   | DeleteDataTableRowsResponseBodyCase2List;
 export type DeleteDataTableRowsResponse = DeleteDataTableRowsResponseBody;
 export interface DeleteExecutionRequest {
-  /** The ID of the execution. */
+  /** The ID of the execution */
   executionId: number;
 }
 export type DeleteExecutionResponseMode =
@@ -3120,11 +3237,17 @@ export interface DeleteExecutionResponse {
   /** Whether the execution used credentials that are not shared with the project. */
   usedPrivateCredentials: boolean;
 }
+export interface DeleteExecutionLimitPolicyRequest {
+  /** The ID of the execution limit policy. */
+  policyId: string;
+}
+export interface DeleteExecutionLimitPolicyResponse {}
 export interface DeleteFolderRequest {
   /** The ID of the project, or `personal` for the calling user's own personal project. */
   projectId: string;
   /** The ID of the folder. */
   folderId: string;
+  /** Optional target folder ID to move workflows and sub-folders into before deleting. */
   transferToFolderId?: string | undefined;
 }
 export interface DeleteFolderResponse {}
@@ -3139,10 +3262,15 @@ export interface DeleteNodeTypePolicyDocumentRequest {
 }
 export interface DeleteNodeTypePolicyDocumentResponse {}
 export interface DeleteProjectRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
 }
 export interface DeleteProjectResponse {}
+export interface DeleteProjectExecutionLimitRequest {
+  /** The ID of the project */
+  projectId: string;
+}
+export interface DeleteProjectExecutionLimitResponse {}
 export interface DeletePromotionEnvironmentRequest {
   /** The ID of the promotion environment. */
   promotionEnvironmentId: string;
@@ -3167,6 +3295,11 @@ export interface DeleteRoleMappingRuleRequest {
   /** The ID of the role mapping rule. */
   roleMappingRuleId: string;
 }
+export interface DeleteSkillRequest {
+  /** The ID of the skill. */
+  skillId: string;
+}
+export interface DeleteSkillResponse {}
 export interface DeleteTagRequest {
   /** The ID of the tag. */
   tagId: string;
@@ -3174,11 +3307,12 @@ export interface DeleteTagRequest {
 export interface DeleteUserRequest {
   /** The ID of the user. */
   userId: string;
+  /** ID of the project to transfer the deleted user's workflows and credentials to. Omit to delete those resources instead of transferring them. */
   transferId?: string | undefined;
 }
 export interface DeleteUserResponse {}
 export interface DeleteUserFromProjectRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** The ID of the user. */
   userId: string;
@@ -3457,6 +3591,18 @@ export interface DisconnectPromotionCheckoutRequest {
   /** The ID of the promotion environment. */
   promotionEnvironmentId: string;
 }
+export interface DuplicateExecutionLimitPolicyRequest {
+  /** The ID of the execution limit policy. */
+  policyId: string;
+  /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
+  idempotencyKey?: string | undefined;
+  /** The name of the policy. Each policy has a different name. */
+  name: string;
+}
+/** Preference IDs to export. Personal Preferences must belong to the caller. Project Preferences can belong to team or personal projects and require project access. Requires aiPreference:export. */
+export type ExportPackageRequestPreferenceIdsList = Array<string>;
+/** Project or instance Skill IDs to export at their latest saved version. No Agent is required. */
+export type ExportPackageRequestSkillIdsList = Array<string>;
 /** IDs of the agents to include. Requires the agents module. */
 export type ExportPackageRequestAgentIdsList = Array<string>;
 /** IDs of the workflows to include in the exported package. */
@@ -3473,11 +3619,22 @@ export type ExportPackageRequestVersionPolicy =
   | "prefer-published"
   | "ignore-unpublished"
   | "latest";
-/** Whether expression values from credential data are bundled into the package. `expression-values-only` includes credential fields whose value is an n8n expression (for example `={{ $secrets.apiKey }}`). A literal value travels only when it decides whether another credential field shows (a toggle or an auth type, for example) and an exported expression sits in that field. No other literal value travels. `no-values` keeps credential data out of the package entirely, so each credential file carries only its id, name and type. */
-export type ExportPackageRequestCredentialExportPolicy = "expression-values-only" | "no-values";
+/** Which credential data travels in the package. `expression-values-only` (the default) includes credential fields whose value is an n8n expression (for example `={{ $secrets.apiKey }}`). A literal value travels only when it decides whether another credential field shows and an exported expression sits in that field. Packages that use it stay readable by older n8n versions. `expressions-and-settings` also includes settings: the values of toggle, dropdown, multi-select and number fields that the credential type declares, that are not password fields, and that hold a valid value for the field. The allowed domains list travels together with its mode. Secrets and other text stay out of the package, and the file lists the names of those fields in `omittedFields`, never their values. Older n8n versions cannot read files with `omittedFields`. `no-values` keeps credential data out of the package entirely, so each credential file carries only its id, name, type and description. */
+export type ExportPackageRequestCredentialExportPolicy =
+  | "expression-values-only"
+  | "expressions-and-settings"
+  | "no-values";
 export interface ExportPackageRequest {
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
+  /** Preference IDs to export. Personal Preferences must belong to the caller. Project Preferences can belong to team or personal projects and require project access. Requires aiPreference:export. */
+  preferenceIds?: ExportPackageRequestPreferenceIdsList | undefined;
+  /** Include the Preferences of selected team or personal projects. Requires projectIds. Defaults to false. Instance and user-scoped Preferences require explicit preferenceIds. Requires package format 2 support on the destination. */
+  includePreferences?: boolean | undefined;
+  /** Project or instance Skill IDs to export at their latest saved version. No Agent is required. */
+  skillIds?: ExportPackageRequestSkillIdsList | undefined;
+  /** Include all Skills owned by the selected projects. Requires projectIds and Skill read access. */
+  includeSkills?: boolean | undefined;
   /** IDs of the agents to include. Requires the agents module. */
   agentIds?: ExportPackageRequestAgentIdsList | undefined;
   /** IDs of the workflows to include in the exported package. */
@@ -3494,7 +3651,7 @@ export interface ExportPackageRequest {
   dependencyPolicy?: ExportPackageRequestDependencyPolicy | (string & {}) | undefined;
   /** Which version of each workflow and agent travels in the package. `latest` exports the current draft. `published-strict` requires a published version. `prefer-published` uses the published version when available and the draft otherwise. `ignore-unpublished` skips unpublished selections. Dependencies that cannot be included cause the export to fail only when `dependencyPolicy` is `fail` or `include-in-package`. With `reference-only`, the export records them as external requirements. The selected version supplies the definition and its references. Workflow names, settings, and tags always use their current values. Agent IDs, names, and MCP availability always use their current values. Skills have no published versions. The package always contains the latest saved version of each skill, also under `published-strict`. The package does not pin skill versions. */
   versionPolicy?: ExportPackageRequestVersionPolicy | (string & {}) | undefined;
-  /** Whether expression values from credential data are bundled into the package. `expression-values-only` includes credential fields whose value is an n8n expression (for example `={{ $secrets.apiKey }}`). A literal value travels only when it decides whether another credential field shows (a toggle or an auth type, for example) and an exported expression sits in that field. No other literal value travels. `no-values` keeps credential data out of the package entirely, so each credential file carries only its id, name and type. */
+  /** Which credential data travels in the package. `expression-values-only` (the default) includes credential fields whose value is an n8n expression (for example `={{ $secrets.apiKey }}`). A literal value travels only when it decides whether another credential field shows and an exported expression sits in that field. Packages that use it stay readable by older n8n versions. `expressions-and-settings` also includes settings: the values of toggle, dropdown, multi-select and number fields that the credential type declares, that are not password fields, and that hold a valid value for the field. The allowed domains list travels together with its mode. Secrets and other text stay out of the package, and the file lists the names of those fields in `omittedFields`, never their values. Older n8n versions cannot read files with `omittedFields`. `no-values` keeps credential data out of the package entirely, so each credential file carries only its id, name, type and description. */
   credentialExportPolicy?: ExportPackageRequestCredentialExportPolicy | (string & {}) | undefined;
   /** Whether folder exports include archived workflows and project exports include archived workflows and agents. When `false` (default) they are left out. When `true` they travel with `isArchived: true` and are archived on import. Workflows listed in `workflowIds` and agents listed in `agentIds` always export, also when archived. */
   includeArchived?: boolean | undefined;
@@ -3529,42 +3686,38 @@ export type GenerateAuditResponseBodyCase0CredentialsRiskReportRisk =
   | "nodes"
   | "filesystem"
   | "instance";
-export type GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase0Kind =
-  "node";
-export interface GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase0 {
-  kind: GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase0Kind;
+export type AuditNodeRiskLocationGeneratedKind = "node";
+export interface AuditNodeRiskLocationGenerated {
+  kind: AuditNodeRiskLocationGeneratedKind;
   workflowId: string;
   workflowName: string;
   nodeId: string;
   nodeName: string;
   nodeType: string;
 }
-export type GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase1Kind =
-  "credential";
-export interface GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase1 {
-  kind: GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase1Kind;
+export type AuditCredentialRiskLocationGeneratedKind = "credential";
+export interface AuditCredentialRiskLocationGenerated {
+  kind: AuditCredentialRiskLocationGeneratedKind;
   id: string;
   name: string;
 }
-export type GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase2Kind =
-  "community";
-export interface GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase2 {
-  kind: GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase2Kind;
+export type AuditCommunityNodeRiskLocationGeneratedKind = "community";
+export interface AuditCommunityNodeRiskLocationGenerated {
+  kind: AuditCommunityNodeRiskLocationGeneratedKind;
   nodeType: string;
   packageUrl: string;
 }
-export type GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase3Kind =
-  "custom";
-export interface GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase3 {
-  kind: GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase3Kind;
+export type AuditCustomNodeRiskLocationGeneratedKind = "custom";
+export interface AuditCustomNodeRiskLocationGenerated {
+  kind: AuditCustomNodeRiskLocationGeneratedKind;
   nodeType: string;
   filePath: string;
 }
 export type GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItem =
-  | GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase0
-  | GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase1
-  | GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase2
-  | GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItemCase3;
+  | AuditNodeRiskLocationGenerated
+  | AuditCredentialRiskLocationGenerated
+  | AuditCommunityNodeRiskLocationGenerated
+  | AuditCustomNodeRiskLocationGenerated;
 export type GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationList =
   Array<GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemLocationItem>;
 export type GenerateAuditResponseBodyCase0CredentialsRiskReportSectionsItemSettingsMap = {
@@ -3608,42 +3761,11 @@ export type GenerateAuditResponseBodyCase0DatabaseRiskReportRisk =
   | "nodes"
   | "filesystem"
   | "instance";
-export type GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase0Kind =
-  "node";
-export interface GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase0 {
-  kind: GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase0Kind;
-  workflowId: string;
-  workflowName: string;
-  nodeId: string;
-  nodeName: string;
-  nodeType: string;
-}
-export type GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase1Kind =
-  "credential";
-export interface GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase1 {
-  kind: GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase1Kind;
-  id: string;
-  name: string;
-}
-export type GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase2Kind =
-  "community";
-export interface GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase2 {
-  kind: GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase2Kind;
-  nodeType: string;
-  packageUrl: string;
-}
-export type GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase3Kind =
-  "custom";
-export interface GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase3 {
-  kind: GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase3Kind;
-  nodeType: string;
-  filePath: string;
-}
 export type GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItem =
-  | GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase0
-  | GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase1
-  | GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase2
-  | GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItemCase3;
+  | AuditNodeRiskLocationGenerated
+  | AuditCredentialRiskLocationGenerated
+  | AuditCommunityNodeRiskLocationGenerated
+  | AuditCustomNodeRiskLocationGenerated;
 export type GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationList =
   Array<GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemLocationItem>;
 export type GenerateAuditResponseBodyCase0DatabaseRiskReportSectionsItemSettingsMap = {
@@ -3673,42 +3795,11 @@ export type GenerateAuditResponseBodyCase0FilesystemRiskReportRisk =
   | "nodes"
   | "filesystem"
   | "instance";
-export type GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase0Kind =
-  "node";
-export interface GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase0 {
-  kind: GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase0Kind;
-  workflowId: string;
-  workflowName: string;
-  nodeId: string;
-  nodeName: string;
-  nodeType: string;
-}
-export type GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase1Kind =
-  "credential";
-export interface GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase1 {
-  kind: GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase1Kind;
-  id: string;
-  name: string;
-}
-export type GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase2Kind =
-  "community";
-export interface GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase2 {
-  kind: GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase2Kind;
-  nodeType: string;
-  packageUrl: string;
-}
-export type GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase3Kind =
-  "custom";
-export interface GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase3 {
-  kind: GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase3Kind;
-  nodeType: string;
-  filePath: string;
-}
 export type GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItem =
-  | GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase0
-  | GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase1
-  | GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase2
-  | GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItemCase3;
+  | AuditNodeRiskLocationGenerated
+  | AuditCredentialRiskLocationGenerated
+  | AuditCommunityNodeRiskLocationGenerated
+  | AuditCustomNodeRiskLocationGenerated;
 export type GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationList =
   Array<GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemLocationItem>;
 export type GenerateAuditResponseBodyCase0FilesystemRiskReportSectionsItemSettingsMap = {
@@ -3738,41 +3829,11 @@ export type GenerateAuditResponseBodyCase0NodesRiskReportRisk =
   | "nodes"
   | "filesystem"
   | "instance";
-export type GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase0Kind = "node";
-export interface GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase0 {
-  kind: GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase0Kind;
-  workflowId: string;
-  workflowName: string;
-  nodeId: string;
-  nodeName: string;
-  nodeType: string;
-}
-export type GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase1Kind =
-  "credential";
-export interface GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase1 {
-  kind: GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase1Kind;
-  id: string;
-  name: string;
-}
-export type GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase2Kind =
-  "community";
-export interface GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase2 {
-  kind: GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase2Kind;
-  nodeType: string;
-  packageUrl: string;
-}
-export type GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase3Kind =
-  "custom";
-export interface GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase3 {
-  kind: GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase3Kind;
-  nodeType: string;
-  filePath: string;
-}
 export type GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItem =
-  | GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase0
-  | GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase1
-  | GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase2
-  | GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItemCase3;
+  | AuditNodeRiskLocationGenerated
+  | AuditCredentialRiskLocationGenerated
+  | AuditCommunityNodeRiskLocationGenerated
+  | AuditCustomNodeRiskLocationGenerated;
 export type GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationList =
   Array<GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemLocationItem>;
 export type GenerateAuditResponseBodyCase0NodesRiskReportSectionsItemSettingsMap = {
@@ -3802,42 +3863,11 @@ export type GenerateAuditResponseBodyCase0InstanceRiskReportRisk =
   | "nodes"
   | "filesystem"
   | "instance";
-export type GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase0Kind =
-  "node";
-export interface GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase0 {
-  kind: GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase0Kind;
-  workflowId: string;
-  workflowName: string;
-  nodeId: string;
-  nodeName: string;
-  nodeType: string;
-}
-export type GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase1Kind =
-  "credential";
-export interface GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase1 {
-  kind: GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase1Kind;
-  id: string;
-  name: string;
-}
-export type GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase2Kind =
-  "community";
-export interface GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase2 {
-  kind: GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase2Kind;
-  nodeType: string;
-  packageUrl: string;
-}
-export type GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase3Kind =
-  "custom";
-export interface GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase3 {
-  kind: GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase3Kind;
-  nodeType: string;
-  filePath: string;
-}
 export type GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItem =
-  | GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase0
-  | GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase1
-  | GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase2
-  | GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItemCase3;
+  | AuditNodeRiskLocationGenerated
+  | AuditCredentialRiskLocationGenerated
+  | AuditCommunityNodeRiskLocationGenerated
+  | AuditCustomNodeRiskLocationGenerated;
 export type GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationList =
   Array<GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemLocationItem>;
 export type GenerateAuditResponseBodyCase0InstanceRiskReportSectionsItemSettingsMap = {
@@ -3876,6 +3906,45 @@ export type GenerateAuditResponse = GenerateAuditResponseBody;
 export interface GetAgentRequest {
   /** The ID of the agent. */
   agentId: string;
+}
+export interface GetAgentVersionRequest {
+  /** The ID of the agent. */
+  agentId: string;
+  /** The ID of the agent version. */
+  versionId: string;
+}
+export interface GetAgentVersionResponseLastPublished {
+  author: string;
+  createdAt: string;
+  isLegacy: boolean;
+}
+/** The tool descriptor. `name` is required; other fields pass through. */
+export type GetAgentVersionResponseToolsValueDescriptor =
+  AgentPublicDtoGeneratedToolsValueDescriptor;
+/** A custom tool: the code it runs and its descriptor. */
+export type GetAgentVersionResponseToolsValue = AgentPublicDtoGeneratedToolsValue;
+export type GetAgentVersionResponseToolsMap = {
+  [key: string]: AgentPublicDtoGeneratedToolsValue | undefined;
+};
+/** A skill body saved with this version. */
+export type GetAgentVersionResponseSkillsValueMap = { [key: string]: unknown | undefined };
+export type GetAgentVersionResponseSkillsMap = {
+  [key: string]: GetAgentVersionResponseSkillsValueMap | undefined;
+};
+export interface GetAgentVersionResponse {
+  versionId: string;
+  agentId: string;
+  name: string | null;
+  description: string | null;
+  author: string;
+  createdAt: string;
+  updatedAt: string;
+  isActive: boolean;
+  isCurrent: boolean;
+  lastPublished?: GetAgentVersionResponseLastPublished | undefined;
+  config: unknown | null;
+  tools: GetAgentVersionResponseToolsMap;
+  skills: GetAgentVersionResponseSkillsMap;
 }
 export interface GetAiPreferenceRequest {
   /** The ID of the AI preference. */
@@ -3921,11 +3990,11 @@ export interface GetAllRolesResponse {
   project: GetAllRolesResponseProjectList;
 }
 export interface GetCredentialRequest {
-  /** The ID of the credential. */
+  /** The ID of the credential */
   credentialId: string;
 }
 export interface GetCredentialDependenciesRequest {
-  /** The ID of the credential. */
+  /** The ID of the credential */
   credentialId: string;
   /** The maximum number of items to return. */
   limit?: number | undefined;
@@ -3985,50 +4054,34 @@ export interface GetCredentialsResponse {
   data: GetCredentialsResponseDataList;
   nextCursor: string | null;
 }
-export interface GetCredentialTypeRequest {
+export interface GetCredentialSchemaRequest {
   /** The credential type name that you want to get the schema for */
   credentialTypeName: string;
 }
-export type GetCredentialTypeResponseType = "object";
+export type GetCredentialSchemaResponseType = "object";
 /** JSON Schema fragment for each of the credential type's fields, keyed by field name. */
-export type GetCredentialTypeResponsePropertiesMap = { [key: string]: unknown | undefined };
+export type GetCredentialSchemaResponsePropertiesMap = { [key: string]: unknown | undefined };
 /** Names of the fields that a request must include. A field with a default value is not listed. */
-export type GetCredentialTypeResponseRequiredList = Array<string>;
-export type GetCredentialTypeResponseAllOfList = Array<unknown>;
-export interface GetCredentialTypeResponse {
+export type GetCredentialSchemaResponseRequiredList = Array<string>;
+export type GetCredentialSchemaResponseAllOfList = Array<unknown>;
+export interface GetCredentialSchemaResponse {
   additionalProperties: boolean;
-  type: GetCredentialTypeResponseType;
+  type: GetCredentialSchemaResponseType;
   /** JSON Schema fragment for each of the credential type's fields, keyed by field name. */
-  properties: GetCredentialTypeResponsePropertiesMap;
+  properties: GetCredentialSchemaResponsePropertiesMap;
   /** Names of the fields that a request must include. A field with a default value is not listed. */
-  required: GetCredentialTypeResponseRequiredList;
-  allOf?: GetCredentialTypeResponseAllOfList | undefined;
+  required: GetCredentialSchemaResponseRequiredList;
+  allOf?: GetCredentialSchemaResponseAllOfList | undefined;
 }
 export interface GetCredentialTypeInstancePolicyRequest {}
 export type CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemAction =
   | "allow"
   | "deny"
   | "delegate";
-export type CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase0Kind = "name";
-export interface CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase0 {
-  kind: CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase1Kind = "package";
-export interface CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase1 {
-  kind: CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase2Kind = "extends";
-/** Matches the named credential type and every type that extends it */
-export interface CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase2 {
-  kind: CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase2Kind;
-  value: string;
-}
 export type CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelector =
-  | CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase0
-  | CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase1
-  | CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemSelectorCase2;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated
+  | PolicyExtendsSelectorGenerated;
 export interface CredentialTypePolicyEffectivePublicDtoGeneratedRulesItem {
   id: string;
   action: CredentialTypePolicyEffectivePublicDtoGeneratedRulesItemAction;
@@ -4040,11 +4093,18 @@ export type CredentialTypePolicyEffectivePublicDtoGeneratedDefaultAction =
   | "allow"
   | "deny"
   | "delegate";
+export type CredentialTypePolicyEffectivePublicDtoGeneratedWarningsItem =
+  | PolicyRuleShadowedWarningGenerated
+  | PolicyRuleNotLoadedWarningGenerated
+  | PolicyRuleBlockedByInstanceWarningGenerated;
+export type CredentialTypePolicyEffectivePublicDtoGeneratedWarningsList =
+  Array<CredentialTypePolicyEffectivePublicDtoGeneratedWarningsItem>;
 export interface CredentialTypePolicyEffectivePublicDtoGenerated {
   scopeId: string | null;
   rules: CredentialTypePolicyEffectivePublicDtoGeneratedRulesList;
   defaultAction: CredentialTypePolicyEffectivePublicDtoGeneratedDefaultAction;
   version: number;
+  warnings: CredentialTypePolicyEffectivePublicDtoGeneratedWarningsList;
 }
 export interface GetCredentialTypePolicyAttachmentsRequest {
   /** The ID of the credential type policy scope. */
@@ -4054,29 +4114,10 @@ export type CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRule
   | "allow"
   | "deny"
   | "delegate";
-export type CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase0Kind =
-  "name";
-export interface CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase0 {
-  kind: CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase1Kind =
-  "package";
-export interface CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase1 {
-  kind: CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase2Kind =
-  "extends";
-/** Matches the named credential type and every type that extends it */
-export interface CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase2 {
-  kind: CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase2Kind;
-  value: string;
-}
 export type CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelector =
-  | CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase0
-  | CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase1
-  | CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase2;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated
+  | PolicyExtendsSelectorGenerated;
 export interface CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItem {
   id: string;
   action: CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemAction;
@@ -4101,26 +4142,10 @@ export interface GetCredentialTypePolicyDocumentRequest {
   policyId: string;
 }
 export type GetCredentialTypePolicyDocumentResponseRulesItemAction = "allow" | "deny" | "delegate";
-export type GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase0Kind = "name";
-export interface GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase0 {
-  kind: GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase1Kind = "package";
-export interface GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase1 {
-  kind: GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase2Kind = "extends";
-/** Matches the named credential type and every type that extends it */
-export interface GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase2 {
-  kind: GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase2Kind;
-  value: string;
-}
 export type GetCredentialTypePolicyDocumentResponseRulesItemSelector =
-  | GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase0
-  | GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase1
-  | GetCredentialTypePolicyDocumentResponseRulesItemSelectorCase2;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated
+  | PolicyExtendsSelectorGenerated;
 export interface GetCredentialTypePolicyDocumentResponseRulesItem {
   id: string;
   action: GetCredentialTypePolicyDocumentResponseRulesItemAction;
@@ -4138,7 +4163,7 @@ export interface GetCredentialTypePolicyDocumentResponse {
   updatedAt: string;
 }
 export interface GetCredentialTypeProjectPolicyRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
 }
 export interface GetDataTableRequest {
@@ -4156,8 +4181,11 @@ export interface GetDataTableDependenciesRequest {
 /** Include additional data. Use "schemas" to inline request body schemas per endpoint, eliminating the need to fetch the full OpenAPI spec. */
 export type GetDiscoverRequestInclude = "schemas";
 export interface GetDiscoverRequest {
+  /** Include additional data. Use "schemas" to inline request body schemas per endpoint, eliminating the need to fetch the full OpenAPI spec. */
   include?: GetDiscoverRequestInclude | (string & {}) | undefined;
+  /** Filter to a specific resource (e.g. "workflow", "tags", "credential"). */
   resource?: string | undefined;
+  /** Filter to endpoints with a specific operation (e.g. "read", "create", "list"). */
   operation?: string | undefined;
 }
 /** The API key's active scopes */
@@ -4201,10 +4229,13 @@ export interface GetDiscoverResponse {
   data: GetDiscoverResponseData;
 }
 export interface GetExecutionRequest {
-  /** The ID of the execution. */
+  /** The ID of the execution */
   executionId: number;
+  /** Whether or not to include the execution's detailed data */
   includeData?: boolean | undefined;
+  /** Whether to return the full execution data even if it exceeds the configured size limit (EXECUTIONS_DATA_MAX_DISPLAY_SIZE). Oversized executions are otherwise returned without their data. */
   ignoreDataSizeLimit?: boolean | undefined;
+  /** Whether to redact execution data. When `true`, execution output data is always redacted. When `false`, requests unredacted (revealed) data -- requires the `execution:reveal` scope. When omitted, follows the workflow redaction policy. */
   redactExecutionData?: boolean | undefined;
 }
 export type GetExecutionResponseMode =
@@ -4294,7 +4325,22 @@ export interface GetExecutionResponse {
   /** Present and true when the execution data was larger than `EXECUTIONS_DATA_MAX_DISPLAY_SIZE`. `data` is then empty and `jsonSizeBytes` holds the real size. Use `ignoreDataSizeLimit` to read it anyway. */
   dataTooLargeToDisplay?: boolean | undefined;
 }
-/** Status to filter the executions by. */
+export interface GetExecutionLimitPolicyRequest {
+  /** The ID of the execution limit policy. */
+  policyId: string;
+}
+export type GetExecutionLimitScopePolicyRequestScope = "newProjects" | "personalProjects";
+export interface GetExecutionLimitScopePolicyRequest {
+  /** The scope of the policy. `newProjects` holds the policy of new team projects. `personalProjects` holds the policy of all personal projects. */
+  scope: GetExecutionLimitScopePolicyRequestScope | (string & {});
+}
+export interface ExecutionLimitScopePolicyDtoGenerated {
+  /** The ID of the policy, or null for no policy. */
+  policyId: string | null;
+  /** The name of the policy, or null for no policy. */
+  policyName: string | null;
+}
+/** Status to filter the executions by */
 export type GetExecutionsRequestStatus =
   | "canceled"
   | "crashed"
@@ -4309,13 +4355,20 @@ export interface GetExecutionsRequest {
   limit?: number | undefined;
   /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
   cursor?: string | undefined;
+  /** Whether or not to include the execution's detailed data */
   includeData?: boolean | undefined;
+  /** Whether to return the full execution data even if it exceeds the configured size limit (EXECUTIONS_DATA_MAX_DISPLAY_SIZE). Oversized executions are otherwise returned without their data. */
   ignoreDataSizeLimit?: boolean | undefined;
+  /** Whether to redact execution data. When `true`, execution output data is always redacted. When `false`, requests unredacted (revealed) data -- requires the `execution:reveal` scope. When omitted, follows the workflow redaction policy. */
   redactExecutionData?: boolean | undefined;
+  /** Status to filter the executions by */
   status?: GetExecutionsRequestStatus | (string & {}) | undefined;
+  /** Workflow to filter the executions by */
   workflowId?: string | undefined;
   projectId?: string | undefined;
+  /** Only return executions that started after this time */
   startedAfter?: string | undefined;
+  /** Only return executions that started before this time */
   startedBefore?: string | undefined;
 }
 export type GetExecutionsResponseDataItemMode =
@@ -4388,7 +4441,7 @@ export interface GetExecutionsResponse {
   nextCursor: string | null;
 }
 export interface GetExecutionTagsRequest {
-  /** The ID of the execution. */
+  /** The ID of the execution */
   executionId: number;
 }
 export type ExecutionTagsPublicDtoGeneratedItem = WorkflowPublicDtoGeneratedTagsItem;
@@ -4412,8 +4465,11 @@ export interface GetFolderResponse {
   totalWorkflows: number;
 }
 export interface GetInsightsSummaryRequest {
+  /** ISO 8601 start date. Defaults to 7 days ago. */
   startDate?: string | undefined;
+  /** ISO 8601 end date. Defaults to now. */
   endDate?: string | undefined;
+  /** Project identifier to filter insights by project. */
   projectId?: string | undefined;
 }
 export type GetInsightsSummaryResponseTotalUnit = "count";
@@ -4458,6 +4514,7 @@ export interface GetInstalledPackagesResponseBodyItemInstalledNodesItem {
   name?: string | undefined;
   type?: string | undefined;
   latestVersion?: number | undefined;
+  [key: string]: unknown;
 }
 /** Nodes included in this package */
 export type GetInstalledPackagesResponseBodyItemInstalledNodesList =
@@ -4494,99 +4551,101 @@ export interface GetInstanceApplyChangeDetailsRequest {
   /** The `key` of each resource to read, from the preview. */
   keys: GetInstanceApplyChangeDetailsRequestKeysList;
 }
-export type PromotionResourceDetailGeneratedCase0Type = "project";
-export type PromotionResourceDetailGeneratedCase0BeforeIconType = "emoji" | "icon";
-export interface PromotionResourceDetailGeneratedCase0BeforeIcon {
-  type: PromotionResourceDetailGeneratedCase0BeforeIconType;
+export type PromotionProjectResourceDetailGeneratedType = "project";
+export type PromotionProjectResourceDetailGeneratedBeforeIconType = "emoji" | "icon";
+export interface PromotionProjectResourceDetailGeneratedBeforeIcon {
+  type: PromotionProjectResourceDetailGeneratedBeforeIconType;
   value: string;
 }
-export type PromotionResourceDetailGeneratedCase0BeforeCustomTelemetryTagsItem =
+export type PromotionProjectResourceDetailGeneratedBeforeCustomTelemetryTagsItem =
   PromotionApplyCheckGeneratedMissingProjectsItemCustomTelemetryTagsItem;
-export type PromotionResourceDetailGeneratedCase0BeforeCustomTelemetryTagsList =
+export type PromotionProjectResourceDetailGeneratedBeforeCustomTelemetryTagsList =
   Array<PromotionApplyCheckGeneratedMissingProjectsItemCustomTelemetryTagsItem>;
-export interface PromotionResourceDetailGeneratedCase0Before {
+export interface PromotionProjectResourceDetailGeneratedBefore {
   id: string;
   name: string;
   description?: string | undefined;
-  icon?: PromotionResourceDetailGeneratedCase0BeforeIcon | undefined;
+  icon?: PromotionProjectResourceDetailGeneratedBeforeIcon | undefined;
   customTelemetryTags?:
-    | PromotionResourceDetailGeneratedCase0BeforeCustomTelemetryTagsList
+    | PromotionProjectResourceDetailGeneratedBeforeCustomTelemetryTagsList
     | undefined;
 }
-export type PromotionResourceDetailGeneratedCase0AfterIconType = "emoji" | "icon";
-export interface PromotionResourceDetailGeneratedCase0AfterIcon {
-  type: PromotionResourceDetailGeneratedCase0AfterIconType;
+export type PromotionProjectResourceDetailGeneratedAfterIconType = "emoji" | "icon";
+export interface PromotionProjectResourceDetailGeneratedAfterIcon {
+  type: PromotionProjectResourceDetailGeneratedAfterIconType;
   value: string;
 }
-export type PromotionResourceDetailGeneratedCase0AfterCustomTelemetryTagsItem =
+export type PromotionProjectResourceDetailGeneratedAfterCustomTelemetryTagsItem =
   PromotionApplyCheckGeneratedMissingProjectsItemCustomTelemetryTagsItem;
-export type PromotionResourceDetailGeneratedCase0AfterCustomTelemetryTagsList =
+export type PromotionProjectResourceDetailGeneratedAfterCustomTelemetryTagsList =
   Array<PromotionApplyCheckGeneratedMissingProjectsItemCustomTelemetryTagsItem>;
-export interface PromotionResourceDetailGeneratedCase0After {
+export interface PromotionProjectResourceDetailGeneratedAfter {
   id: string;
   name: string;
   description?: string | undefined;
-  icon?: PromotionResourceDetailGeneratedCase0AfterIcon | undefined;
+  icon?: PromotionProjectResourceDetailGeneratedAfterIcon | undefined;
   customTelemetryTags?:
-    | PromotionResourceDetailGeneratedCase0AfterCustomTelemetryTagsList
+    | PromotionProjectResourceDetailGeneratedAfterCustomTelemetryTagsList
     | undefined;
 }
-export interface PromotionResourceDetailGeneratedCase0Revision {
+export interface PromotionProjectResourceDetailGeneratedRevision {
   before: string | null;
   after: string | null;
 }
-export interface PromotionResourceDetailGeneratedCase0 {
+export interface PromotionProjectResourceDetailGenerated {
   key: string;
-  type: PromotionResourceDetailGeneratedCase0Type;
-  before: PromotionResourceDetailGeneratedCase0Before | null;
-  after: PromotionResourceDetailGeneratedCase0After | null;
-  revision: PromotionResourceDetailGeneratedCase0Revision;
+  type: PromotionProjectResourceDetailGeneratedType;
+  before: PromotionProjectResourceDetailGeneratedBefore | null;
+  after: PromotionProjectResourceDetailGeneratedAfter | null;
+  revision: PromotionProjectResourceDetailGeneratedRevision;
 }
-export type PromotionResourceDetailGeneratedCase1Type = "folder";
-export type PromotionResourceDetailGeneratedCase1BeforeResourceType = "workflow" | "agent";
-export interface PromotionResourceDetailGeneratedCase1Before {
+export type PromotionFolderResourceDetailGeneratedType = "folder";
+export type PromotionFolderResourceDetailGeneratedBeforeResourceType = "workflow" | "agent";
+export interface PromotionFolderResourceDetailGeneratedBefore {
   id: string;
   name: string;
-  resourceType?: PromotionResourceDetailGeneratedCase1BeforeResourceType | undefined;
+  resourceType?: PromotionFolderResourceDetailGeneratedBeforeResourceType | undefined;
   parentFolderId: string | null;
 }
-export type PromotionResourceDetailGeneratedCase1AfterResourceType = "workflow" | "agent";
-export interface PromotionResourceDetailGeneratedCase1After {
+export type PromotionFolderResourceDetailGeneratedAfterResourceType = "workflow" | "agent";
+export interface PromotionFolderResourceDetailGeneratedAfter {
   id: string;
   name: string;
-  resourceType?: PromotionResourceDetailGeneratedCase1AfterResourceType | undefined;
+  resourceType?: PromotionFolderResourceDetailGeneratedAfterResourceType | undefined;
   parentFolderId: string | null;
 }
-export type PromotionResourceDetailGeneratedCase1Revision =
-  PromotionResourceDetailGeneratedCase0Revision;
-export interface PromotionResourceDetailGeneratedCase1 {
+export type PromotionFolderResourceDetailGeneratedRevision =
+  PromotionProjectResourceDetailGeneratedRevision;
+export interface PromotionFolderResourceDetailGenerated {
   key: string;
-  type: PromotionResourceDetailGeneratedCase1Type;
-  before: PromotionResourceDetailGeneratedCase1Before | null;
-  after: PromotionResourceDetailGeneratedCase1After | null;
-  revision: PromotionResourceDetailGeneratedCase0Revision;
+  type: PromotionFolderResourceDetailGeneratedType;
+  before: PromotionFolderResourceDetailGeneratedBefore | null;
+  after: PromotionFolderResourceDetailGeneratedAfter | null;
+  revision: PromotionProjectResourceDetailGeneratedRevision;
 }
-export type PromotionResourceDetailGeneratedCase2Type = "workflow";
-export type PromotionResourceDetailGeneratedCase2BeforeNodesItemPositionList = Array<number>;
-export type PromotionResourceDetailGeneratedCase2BeforeNodesItemParametersMap = {
+export type PromotionWorkflowResourceDetailGeneratedType = "workflow";
+export type PromotionWorkflowResourceDetailGeneratedBeforeNodesItemPositionList = Array<number>;
+export type PromotionWorkflowResourceDetailGeneratedBeforeNodesItemParametersMap = {
   [key: string]: unknown | undefined;
 };
-export interface PromotionResourceDetailGeneratedCase2BeforeNodesItemCredentialsValue {
+export interface PromotionWorkflowResourceDetailGeneratedBeforeNodesItemCredentialsValue {
   id: string | null;
   name?: string | undefined;
   __aiGatewayManaged?: boolean | undefined;
 }
-export type PromotionResourceDetailGeneratedCase2BeforeNodesItemCredentialsMap = {
-  [key: string]: PromotionResourceDetailGeneratedCase2BeforeNodesItemCredentialsValue | undefined;
+export type PromotionWorkflowResourceDetailGeneratedBeforeNodesItemCredentialsMap = {
+  [key: string]:
+    | PromotionWorkflowResourceDetailGeneratedBeforeNodesItemCredentialsValue
+    | undefined;
 };
-export interface PromotionResourceDetailGeneratedCase2BeforeNodesItem {
+export interface PromotionWorkflowResourceDetailGeneratedBeforeNodesItem {
   id: string;
   name: string;
   type: string;
   typeVersion: number;
-  position: PromotionResourceDetailGeneratedCase2BeforeNodesItemPositionList;
-  parameters: PromotionResourceDetailGeneratedCase2BeforeNodesItemParametersMap;
-  credentials?: PromotionResourceDetailGeneratedCase2BeforeNodesItemCredentialsMap | undefined;
+  position: PromotionWorkflowResourceDetailGeneratedBeforeNodesItemPositionList;
+  parameters: PromotionWorkflowResourceDetailGeneratedBeforeNodesItemParametersMap;
+  credentials?: PromotionWorkflowResourceDetailGeneratedBeforeNodesItemCredentialsMap | undefined;
   disabled?: boolean | undefined;
   notes?: string | undefined;
   notesInFlow?: boolean | undefined;
@@ -4599,65 +4658,69 @@ export interface PromotionResourceDetailGeneratedCase2BeforeNodesItem {
   onError?: string | undefined;
   webhookId?: string | undefined;
 }
-export type PromotionResourceDetailGeneratedCase2BeforeNodesList =
-  Array<PromotionResourceDetailGeneratedCase2BeforeNodesItem>;
-export interface PromotionResourceDetailGeneratedCase2BeforeConnectionsValueValueItemItem {
+export type PromotionWorkflowResourceDetailGeneratedBeforeNodesList =
+  Array<PromotionWorkflowResourceDetailGeneratedBeforeNodesItem>;
+export interface PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueValueItemItem {
   node: string;
   type: string;
   index: number;
 }
-export type PromotionResourceDetailGeneratedCase2BeforeConnectionsValueValueItemList =
-  Array<PromotionResourceDetailGeneratedCase2BeforeConnectionsValueValueItemItem>;
-export type PromotionResourceDetailGeneratedCase2BeforeConnectionsValueValueList =
-  Array<PromotionResourceDetailGeneratedCase2BeforeConnectionsValueValueItemList | null>;
-export type PromotionResourceDetailGeneratedCase2BeforeConnectionsValueMap = {
-  [key: string]: PromotionResourceDetailGeneratedCase2BeforeConnectionsValueValueList | undefined;
+export type PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueValueItemList =
+  Array<PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueValueItemItem>;
+export type PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueValueList =
+  Array<PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueValueItemList | null>;
+export type PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueMap = {
+  [key: string]:
+    | PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueValueList
+    | undefined;
 };
-export type PromotionResourceDetailGeneratedCase2BeforeConnectionsMap = {
-  [key: string]: PromotionResourceDetailGeneratedCase2BeforeConnectionsValueMap | undefined;
+export type PromotionWorkflowResourceDetailGeneratedBeforeConnectionsMap = {
+  [key: string]: PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueMap | undefined;
 };
-export type PromotionResourceDetailGeneratedCase2BeforeNodeGroupsItemNodeIdsList = Array<string>;
-export interface PromotionResourceDetailGeneratedCase2BeforeNodeGroupsItem {
+export type PromotionWorkflowResourceDetailGeneratedBeforeNodeGroupsItemNodeIdsList = Array<string>;
+export interface PromotionWorkflowResourceDetailGeneratedBeforeNodeGroupsItem {
   id: string;
   name: string;
-  nodeIds: PromotionResourceDetailGeneratedCase2BeforeNodeGroupsItemNodeIdsList;
+  nodeIds: PromotionWorkflowResourceDetailGeneratedBeforeNodeGroupsItemNodeIdsList;
   description?: string | undefined;
 }
-export type PromotionResourceDetailGeneratedCase2BeforeNodeGroupsList =
-  Array<PromotionResourceDetailGeneratedCase2BeforeNodeGroupsItem>;
-export type PromotionResourceDetailGeneratedCase2BeforeSettingsMap = {
+export type PromotionWorkflowResourceDetailGeneratedBeforeNodeGroupsList =
+  Array<PromotionWorkflowResourceDetailGeneratedBeforeNodeGroupsItem>;
+export type PromotionWorkflowResourceDetailGeneratedBeforeSettingsMap = {
   [key: string]: unknown | undefined;
 };
-export type PromotionResourceDetailGeneratedCase2BeforeTagIdsList = Array<string>;
-export interface PromotionResourceDetailGeneratedCase2Before {
+export type PromotionWorkflowResourceDetailGeneratedBeforeTagIdsList = Array<string>;
+export interface PromotionWorkflowResourceDetailGeneratedBefore {
   id: string;
   name: string;
   description?: string | null | undefined;
-  nodes: PromotionResourceDetailGeneratedCase2BeforeNodesList;
-  connections: PromotionResourceDetailGeneratedCase2BeforeConnectionsMap;
-  nodeGroups?: PromotionResourceDetailGeneratedCase2BeforeNodeGroupsList | undefined;
-  settings?: PromotionResourceDetailGeneratedCase2BeforeSettingsMap | undefined;
+  nodes: PromotionWorkflowResourceDetailGeneratedBeforeNodesList;
+  connections: PromotionWorkflowResourceDetailGeneratedBeforeConnectionsMap;
+  nodeGroups?: PromotionWorkflowResourceDetailGeneratedBeforeNodeGroupsList | undefined;
+  settings?: PromotionWorkflowResourceDetailGeneratedBeforeSettingsMap | undefined;
   parentFolderId: string | null;
   isArchived: boolean;
-  tagIds?: PromotionResourceDetailGeneratedCase2BeforeTagIdsList | undefined;
+  tagIds?: PromotionWorkflowResourceDetailGeneratedBeforeTagIdsList | undefined;
 }
-export type PromotionResourceDetailGeneratedCase2AfterNodesItemPositionList = Array<number>;
-export type PromotionResourceDetailGeneratedCase2AfterNodesItemParametersMap = {
+export type PromotionWorkflowResourceDetailGeneratedAfterNodesItemPositionList = Array<number>;
+export type PromotionWorkflowResourceDetailGeneratedAfterNodesItemParametersMap = {
   [key: string]: unknown | undefined;
 };
-export type PromotionResourceDetailGeneratedCase2AfterNodesItemCredentialsValue =
-  PromotionResourceDetailGeneratedCase2BeforeNodesItemCredentialsValue;
-export type PromotionResourceDetailGeneratedCase2AfterNodesItemCredentialsMap = {
-  [key: string]: PromotionResourceDetailGeneratedCase2BeforeNodesItemCredentialsValue | undefined;
+export type PromotionWorkflowResourceDetailGeneratedAfterNodesItemCredentialsValue =
+  PromotionWorkflowResourceDetailGeneratedBeforeNodesItemCredentialsValue;
+export type PromotionWorkflowResourceDetailGeneratedAfterNodesItemCredentialsMap = {
+  [key: string]:
+    | PromotionWorkflowResourceDetailGeneratedBeforeNodesItemCredentialsValue
+    | undefined;
 };
-export interface PromotionResourceDetailGeneratedCase2AfterNodesItem {
+export interface PromotionWorkflowResourceDetailGeneratedAfterNodesItem {
   id: string;
   name: string;
   type: string;
   typeVersion: number;
-  position: PromotionResourceDetailGeneratedCase2AfterNodesItemPositionList;
-  parameters: PromotionResourceDetailGeneratedCase2AfterNodesItemParametersMap;
-  credentials?: PromotionResourceDetailGeneratedCase2AfterNodesItemCredentialsMap | undefined;
+  position: PromotionWorkflowResourceDetailGeneratedAfterNodesItemPositionList;
+  parameters: PromotionWorkflowResourceDetailGeneratedAfterNodesItemParametersMap;
+  credentials?: PromotionWorkflowResourceDetailGeneratedAfterNodesItemCredentialsMap | undefined;
   disabled?: boolean | undefined;
   notes?: string | undefined;
   notesInFlow?: boolean | undefined;
@@ -4670,249 +4733,191 @@ export interface PromotionResourceDetailGeneratedCase2AfterNodesItem {
   onError?: string | undefined;
   webhookId?: string | undefined;
 }
-export type PromotionResourceDetailGeneratedCase2AfterNodesList =
-  Array<PromotionResourceDetailGeneratedCase2AfterNodesItem>;
-export type PromotionResourceDetailGeneratedCase2AfterConnectionsValueValueItemItem =
-  PromotionResourceDetailGeneratedCase2BeforeConnectionsValueValueItemItem;
-export type PromotionResourceDetailGeneratedCase2AfterConnectionsValueValueItemList =
-  Array<PromotionResourceDetailGeneratedCase2BeforeConnectionsValueValueItemItem>;
-export type PromotionResourceDetailGeneratedCase2AfterConnectionsValueValueList =
-  Array<PromotionResourceDetailGeneratedCase2AfterConnectionsValueValueItemList | null>;
-export type PromotionResourceDetailGeneratedCase2AfterConnectionsValueMap = {
-  [key: string]: PromotionResourceDetailGeneratedCase2AfterConnectionsValueValueList | undefined;
+export type PromotionWorkflowResourceDetailGeneratedAfterNodesList =
+  Array<PromotionWorkflowResourceDetailGeneratedAfterNodesItem>;
+export type PromotionWorkflowResourceDetailGeneratedAfterConnectionsValueValueItemItem =
+  PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueValueItemItem;
+export type PromotionWorkflowResourceDetailGeneratedAfterConnectionsValueValueItemList =
+  Array<PromotionWorkflowResourceDetailGeneratedBeforeConnectionsValueValueItemItem>;
+export type PromotionWorkflowResourceDetailGeneratedAfterConnectionsValueValueList =
+  Array<PromotionWorkflowResourceDetailGeneratedAfterConnectionsValueValueItemList | null>;
+export type PromotionWorkflowResourceDetailGeneratedAfterConnectionsValueMap = {
+  [key: string]: PromotionWorkflowResourceDetailGeneratedAfterConnectionsValueValueList | undefined;
 };
-export type PromotionResourceDetailGeneratedCase2AfterConnectionsMap = {
-  [key: string]: PromotionResourceDetailGeneratedCase2AfterConnectionsValueMap | undefined;
+export type PromotionWorkflowResourceDetailGeneratedAfterConnectionsMap = {
+  [key: string]: PromotionWorkflowResourceDetailGeneratedAfterConnectionsValueMap | undefined;
 };
-export type PromotionResourceDetailGeneratedCase2AfterNodeGroupsItemNodeIdsList = Array<string>;
-export interface PromotionResourceDetailGeneratedCase2AfterNodeGroupsItem {
+export type PromotionWorkflowResourceDetailGeneratedAfterNodeGroupsItemNodeIdsList = Array<string>;
+export interface PromotionWorkflowResourceDetailGeneratedAfterNodeGroupsItem {
   id: string;
   name: string;
-  nodeIds: PromotionResourceDetailGeneratedCase2AfterNodeGroupsItemNodeIdsList;
+  nodeIds: PromotionWorkflowResourceDetailGeneratedAfterNodeGroupsItemNodeIdsList;
   description?: string | undefined;
 }
-export type PromotionResourceDetailGeneratedCase2AfterNodeGroupsList =
-  Array<PromotionResourceDetailGeneratedCase2AfterNodeGroupsItem>;
-export type PromotionResourceDetailGeneratedCase2AfterSettingsMap = {
+export type PromotionWorkflowResourceDetailGeneratedAfterNodeGroupsList =
+  Array<PromotionWorkflowResourceDetailGeneratedAfterNodeGroupsItem>;
+export type PromotionWorkflowResourceDetailGeneratedAfterSettingsMap = {
   [key: string]: unknown | undefined;
 };
-export type PromotionResourceDetailGeneratedCase2AfterTagIdsList = Array<string>;
-export interface PromotionResourceDetailGeneratedCase2After {
+export type PromotionWorkflowResourceDetailGeneratedAfterTagIdsList = Array<string>;
+export interface PromotionWorkflowResourceDetailGeneratedAfter {
   id: string;
   name: string;
   description?: string | null | undefined;
-  nodes: PromotionResourceDetailGeneratedCase2AfterNodesList;
-  connections: PromotionResourceDetailGeneratedCase2AfterConnectionsMap;
-  nodeGroups?: PromotionResourceDetailGeneratedCase2AfterNodeGroupsList | undefined;
-  settings?: PromotionResourceDetailGeneratedCase2AfterSettingsMap | undefined;
+  nodes: PromotionWorkflowResourceDetailGeneratedAfterNodesList;
+  connections: PromotionWorkflowResourceDetailGeneratedAfterConnectionsMap;
+  nodeGroups?: PromotionWorkflowResourceDetailGeneratedAfterNodeGroupsList | undefined;
+  settings?: PromotionWorkflowResourceDetailGeneratedAfterSettingsMap | undefined;
   parentFolderId: string | null;
   isArchived: boolean;
-  tagIds?: PromotionResourceDetailGeneratedCase2AfterTagIdsList | undefined;
+  tagIds?: PromotionWorkflowResourceDetailGeneratedAfterTagIdsList | undefined;
 }
-export type PromotionResourceDetailGeneratedCase2Revision =
-  PromotionResourceDetailGeneratedCase0Revision;
-export interface PromotionResourceDetailGeneratedCase2 {
+export type PromotionWorkflowResourceDetailGeneratedRevision =
+  PromotionProjectResourceDetailGeneratedRevision;
+export interface PromotionWorkflowResourceDetailGenerated {
   key: string;
-  type: PromotionResourceDetailGeneratedCase2Type;
-  before: PromotionResourceDetailGeneratedCase2Before | null;
-  after: PromotionResourceDetailGeneratedCase2After | null;
-  revision: PromotionResourceDetailGeneratedCase0Revision;
+  type: PromotionWorkflowResourceDetailGeneratedType;
+  before: PromotionWorkflowResourceDetailGeneratedBefore | null;
+  after: PromotionWorkflowResourceDetailGeneratedAfter | null;
+  revision: PromotionProjectResourceDetailGeneratedRevision;
 }
-export type PromotionResourceDetailGeneratedCase3Type = "credential";
-export type PromotionResourceDetailGeneratedCase3BeforeDataMap = {
-  [key: string]: PromotionCredentialExpressionValueGenerated | undefined;
+export type PromotionCredentialResourceDetailGeneratedType = "credential";
+export type PromotionCredentialResourceDetailGeneratedBeforeDataMap = {
+  [key: string]: PromotionCredentialDataValueGenerated | undefined;
 };
-export interface PromotionResourceDetailGeneratedCase3Before {
+export type PromotionCredentialResourceDetailGeneratedBeforeOmittedFieldsList = Array<string>;
+export interface PromotionCredentialResourceDetailGeneratedBefore {
   id: string;
   name: string;
   type: string;
   description?: string | null | undefined;
-  data?: PromotionResourceDetailGeneratedCase3BeforeDataMap | undefined;
+  data?: PromotionCredentialResourceDetailGeneratedBeforeDataMap | undefined;
+  omittedFields?: PromotionCredentialResourceDetailGeneratedBeforeOmittedFieldsList | undefined;
   dataIsComplete?: boolean | undefined;
 }
-export type PromotionResourceDetailGeneratedCase3AfterDataMap = {
-  [key: string]: PromotionCredentialExpressionValueGenerated | undefined;
+export type PromotionCredentialResourceDetailGeneratedAfterDataMap = {
+  [key: string]: PromotionCredentialDataValueGenerated | undefined;
 };
-export interface PromotionResourceDetailGeneratedCase3After {
+export type PromotionCredentialResourceDetailGeneratedAfterOmittedFieldsList = Array<string>;
+export interface PromotionCredentialResourceDetailGeneratedAfter {
   id: string;
   name: string;
   type: string;
   description?: string | null | undefined;
-  data?: PromotionResourceDetailGeneratedCase3AfterDataMap | undefined;
+  data?: PromotionCredentialResourceDetailGeneratedAfterDataMap | undefined;
+  omittedFields?: PromotionCredentialResourceDetailGeneratedAfterOmittedFieldsList | undefined;
   dataIsComplete?: boolean | undefined;
 }
-export type PromotionResourceDetailGeneratedCase3Revision =
-  PromotionResourceDetailGeneratedCase0Revision;
-export interface PromotionResourceDetailGeneratedCase3 {
+export type PromotionCredentialResourceDetailGeneratedRevision =
+  PromotionProjectResourceDetailGeneratedRevision;
+export interface PromotionCredentialResourceDetailGenerated {
   key: string;
-  type: PromotionResourceDetailGeneratedCase3Type;
-  before: PromotionResourceDetailGeneratedCase3Before | null;
-  after: PromotionResourceDetailGeneratedCase3After | null;
-  revision: PromotionResourceDetailGeneratedCase0Revision;
+  type: PromotionCredentialResourceDetailGeneratedType;
+  before: PromotionCredentialResourceDetailGeneratedBefore | null;
+  after: PromotionCredentialResourceDetailGeneratedAfter | null;
+  revision: PromotionProjectResourceDetailGeneratedRevision;
 }
-export type PromotionResourceDetailGeneratedCase4Type = "dataTable";
-export type PromotionResourceDetailGeneratedCase4BeforeColumnsItemType =
+export type PromotionDataTableResourceDetailGeneratedType = "dataTable";
+export type PromotionDataTableResourceDetailGeneratedBeforeColumnsItemType =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export interface PromotionResourceDetailGeneratedCase4BeforeColumnsItem {
+export interface PromotionDataTableResourceDetailGeneratedBeforeColumnsItem {
   id?: string | undefined;
   name: string;
-  type: PromotionResourceDetailGeneratedCase4BeforeColumnsItemType;
+  type: PromotionDataTableResourceDetailGeneratedBeforeColumnsItemType;
   index: number;
 }
-export type PromotionResourceDetailGeneratedCase4BeforeColumnsList =
-  Array<PromotionResourceDetailGeneratedCase4BeforeColumnsItem>;
-export interface PromotionResourceDetailGeneratedCase4Before {
+export type PromotionDataTableResourceDetailGeneratedBeforeColumnsList =
+  Array<PromotionDataTableResourceDetailGeneratedBeforeColumnsItem>;
+export interface PromotionDataTableResourceDetailGeneratedBefore {
   id: string;
   name: string;
-  columns: PromotionResourceDetailGeneratedCase4BeforeColumnsList;
+  columns: PromotionDataTableResourceDetailGeneratedBeforeColumnsList;
 }
-export type PromotionResourceDetailGeneratedCase4AfterColumnsItemType =
+export type PromotionDataTableResourceDetailGeneratedAfterColumnsItemType =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export interface PromotionResourceDetailGeneratedCase4AfterColumnsItem {
+export interface PromotionDataTableResourceDetailGeneratedAfterColumnsItem {
   id?: string | undefined;
   name: string;
-  type: PromotionResourceDetailGeneratedCase4AfterColumnsItemType;
+  type: PromotionDataTableResourceDetailGeneratedAfterColumnsItemType;
   index: number;
 }
-export type PromotionResourceDetailGeneratedCase4AfterColumnsList =
-  Array<PromotionResourceDetailGeneratedCase4AfterColumnsItem>;
-export interface PromotionResourceDetailGeneratedCase4After {
+export type PromotionDataTableResourceDetailGeneratedAfterColumnsList =
+  Array<PromotionDataTableResourceDetailGeneratedAfterColumnsItem>;
+export interface PromotionDataTableResourceDetailGeneratedAfter {
   id: string;
   name: string;
-  columns: PromotionResourceDetailGeneratedCase4AfterColumnsList;
+  columns: PromotionDataTableResourceDetailGeneratedAfterColumnsList;
 }
-export type PromotionResourceDetailGeneratedCase4Revision =
-  PromotionResourceDetailGeneratedCase0Revision;
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase0Kind = "add-column";
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase0Type =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export interface PromotionResourceDetailGeneratedCase4DataTableChangesItemCase0 {
-  kind: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase0Kind;
-  column: string;
-  type: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase0Type;
-  destructive: boolean;
-}
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase1Kind = "remove-column";
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase1Type =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export interface PromotionResourceDetailGeneratedCase4DataTableChangesItemCase1 {
-  kind: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase1Kind;
-  column: string;
-  type: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase1Type;
-  destructive: boolean;
-}
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase2Kind =
-  "change-column-type";
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase2From =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase2To =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export interface PromotionResourceDetailGeneratedCase4DataTableChangesItemCase2 {
-  kind: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase2Kind;
-  column: string;
-  from: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase2From;
-  to: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase2To;
-  destructive: boolean;
-}
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase3Kind = "rename-column";
-export interface PromotionResourceDetailGeneratedCase4DataTableChangesItemCase3 {
-  kind: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase3Kind;
-  from: string;
-  to: string;
-  destructive: boolean;
-}
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase4Kind = "reorder-columns";
-export interface PromotionResourceDetailGeneratedCase4DataTableChangesItemCase4 {
-  kind: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase4Kind;
-  destructive: boolean;
-}
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItemCase5Kind = "rename-table";
-export interface PromotionResourceDetailGeneratedCase4DataTableChangesItemCase5 {
-  kind: PromotionResourceDetailGeneratedCase4DataTableChangesItemCase5Kind;
-  from: string;
-  to: string;
-  destructive: boolean;
-}
-export type PromotionResourceDetailGeneratedCase4DataTableChangesItem =
-  | PromotionResourceDetailGeneratedCase4DataTableChangesItemCase0
-  | PromotionResourceDetailGeneratedCase4DataTableChangesItemCase1
-  | PromotionResourceDetailGeneratedCase4DataTableChangesItemCase2
-  | PromotionResourceDetailGeneratedCase4DataTableChangesItemCase3
-  | PromotionResourceDetailGeneratedCase4DataTableChangesItemCase4
-  | PromotionResourceDetailGeneratedCase4DataTableChangesItemCase5;
-export type PromotionResourceDetailGeneratedCase4DataTableChangesList =
-  Array<PromotionResourceDetailGeneratedCase4DataTableChangesItem>;
-export interface PromotionResourceDetailGeneratedCase4 {
+export type PromotionDataTableResourceDetailGeneratedRevision =
+  PromotionProjectResourceDetailGeneratedRevision;
+export type PromotionDataTableResourceDetailGeneratedDataTableChangesItem =
+  | PromotionDataTableAddColumnChangeGenerated
+  | PromotionDataTableRemoveColumnChangeGenerated
+  | PromotionDataTableChangeColumnTypeChangeGenerated
+  | PromotionDataTableRenameColumnChangeGenerated
+  | PromotionDataTableReorderColumnsChangeGenerated
+  | PromotionDataTableRenameTableChangeGenerated;
+export type PromotionDataTableResourceDetailGeneratedDataTableChangesList =
+  Array<PromotionDataTableResourceDetailGeneratedDataTableChangesItem>;
+export interface PromotionDataTableResourceDetailGenerated {
   key: string;
-  type: PromotionResourceDetailGeneratedCase4Type;
-  before: PromotionResourceDetailGeneratedCase4Before | null;
-  after: PromotionResourceDetailGeneratedCase4After | null;
-  revision: PromotionResourceDetailGeneratedCase0Revision;
-  dataTableChanges?: PromotionResourceDetailGeneratedCase4DataTableChangesList | undefined;
+  type: PromotionDataTableResourceDetailGeneratedType;
+  before: PromotionDataTableResourceDetailGeneratedBefore | null;
+  after: PromotionDataTableResourceDetailGeneratedAfter | null;
+  revision: PromotionProjectResourceDetailGeneratedRevision;
+  dataTableChanges?: PromotionDataTableResourceDetailGeneratedDataTableChangesList | undefined;
 }
-export type PromotionResourceDetailGeneratedCase5Type = "variable";
-export type PromotionResourceDetailGeneratedCase5BeforeType = "string";
-export interface PromotionResourceDetailGeneratedCase5Before {
+export type PromotionVariableResourceDetailGeneratedType = "variable";
+export type PromotionVariableResourceDetailGeneratedBeforeType = "string";
+export interface PromotionVariableResourceDetailGeneratedBefore {
   name: string;
-  type?: PromotionResourceDetailGeneratedCase5BeforeType | undefined;
+  type?: PromotionVariableResourceDetailGeneratedBeforeType | undefined;
   value?: string | undefined;
 }
-export type PromotionResourceDetailGeneratedCase5AfterType = "string";
-export interface PromotionResourceDetailGeneratedCase5After {
+export type PromotionVariableResourceDetailGeneratedAfterType = "string";
+export interface PromotionVariableResourceDetailGeneratedAfter {
   name: string;
-  type?: PromotionResourceDetailGeneratedCase5AfterType | undefined;
+  type?: PromotionVariableResourceDetailGeneratedAfterType | undefined;
   value?: string | undefined;
 }
-export type PromotionResourceDetailGeneratedCase5Revision =
-  PromotionResourceDetailGeneratedCase0Revision;
-export interface PromotionResourceDetailGeneratedCase5 {
+export type PromotionVariableResourceDetailGeneratedRevision =
+  PromotionProjectResourceDetailGeneratedRevision;
+export interface PromotionVariableResourceDetailGenerated {
   key: string;
-  type: PromotionResourceDetailGeneratedCase5Type;
-  before: PromotionResourceDetailGeneratedCase5Before | null;
-  after: PromotionResourceDetailGeneratedCase5After | null;
-  revision: PromotionResourceDetailGeneratedCase0Revision;
+  type: PromotionVariableResourceDetailGeneratedType;
+  before: PromotionVariableResourceDetailGeneratedBefore | null;
+  after: PromotionVariableResourceDetailGeneratedAfter | null;
+  revision: PromotionProjectResourceDetailGeneratedRevision;
   valueHidden?: boolean | undefined;
 }
-export type PromotionResourceDetailGeneratedCase6Type = "tag";
-export type PromotionResourceDetailGeneratedCase6Before =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionResourceDetailGeneratedCase6After =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionResourceDetailGeneratedCase6Revision =
-  PromotionResourceDetailGeneratedCase0Revision;
-export interface PromotionResourceDetailGeneratedCase6 {
+export type PromotionTagResourceDetailGeneratedType = "tag";
+export type PromotionTagResourceDetailGeneratedBefore =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionTagResourceDetailGeneratedAfter =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionTagResourceDetailGeneratedRevision =
+  PromotionProjectResourceDetailGeneratedRevision;
+export interface PromotionTagResourceDetailGenerated {
   key: string;
-  type: PromotionResourceDetailGeneratedCase6Type;
-  before: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject | null;
-  after: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject | null;
-  revision: PromotionResourceDetailGeneratedCase0Revision;
+  type: PromotionTagResourceDetailGeneratedType;
+  before: PromotionVariableShadowedWarningGeneratedConsumersItemProject | null;
+  after: PromotionVariableShadowedWarningGeneratedConsumersItemProject | null;
+  revision: PromotionProjectResourceDetailGeneratedRevision;
 }
 export type PromotionResourceDetailGenerated =
-  | PromotionResourceDetailGeneratedCase0
-  | PromotionResourceDetailGeneratedCase1
-  | PromotionResourceDetailGeneratedCase2
-  | PromotionResourceDetailGeneratedCase3
-  | PromotionResourceDetailGeneratedCase4
-  | PromotionResourceDetailGeneratedCase5
-  | PromotionResourceDetailGeneratedCase6;
+  | PromotionProjectResourceDetailGenerated
+  | PromotionFolderResourceDetailGenerated
+  | PromotionWorkflowResourceDetailGenerated
+  | PromotionCredentialResourceDetailGenerated
+  | PromotionDataTableResourceDetailGenerated
+  | PromotionVariableResourceDetailGenerated
+  | PromotionTagResourceDetailGenerated;
 export type PromotionResourceDetailsDtoGeneratedDetailsList =
   Array<PromotionResourceDetailGenerated>;
 export type PromotionResourceDetailsDtoGeneratedMissingKeysList = Array<string>;
@@ -4951,10 +4956,10 @@ export type PromotionResourceGeneratedChange =
   | "deleted"
   | "unchanged";
 export type PromotionResourceGeneratedMovedToProject =
-  PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
+  PromotionMovedConflictGeneratedInstanceProject;
 export type PromotionResourceGeneratedMovedFromProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type PromotionResourceGeneratedRevision = PromotionResourceDetailGeneratedCase0Revision;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionResourceGeneratedRevision = PromotionProjectResourceDetailGeneratedRevision;
 export interface PromotionResourceGenerated {
   key: string;
   type: PromotionResourceGeneratedType;
@@ -4969,11 +4974,9 @@ export interface PromotionResourceGenerated {
   change: PromotionResourceGeneratedChange;
   /** Whether the resource can be selected for Promote or Apply: a workflow, a project or folder that is added or modified, or on Promote a credential that the project owns and that is added or modified. Other credentials, data tables, variables and tags come with the workflows that use them. */
   selectable: boolean;
-  movedToProject?: PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject | undefined;
-  movedFromProject?:
-    | ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject
-    | undefined;
-  revision: PromotionResourceDetailGeneratedCase0Revision;
+  movedToProject?: PromotionMovedConflictGeneratedInstanceProject | undefined;
+  movedFromProject?: PromotionVariableShadowedWarningGeneratedConsumersItemProject | undefined;
+  revision: PromotionProjectResourceDetailGeneratedRevision;
 }
 export type GetInstanceApplyChangesResponseResourcesList = Array<PromotionResourceGenerated>;
 export interface GetInstanceApplyChangesResponseDependenciesItem {
@@ -5005,89 +5008,20 @@ export interface GetInstanceApplyChangesResponseCheckMissingProjectsItem {
 /** Projects in the package that do not exist on this instance. The check keeps their metadata without checking project creation rules. The project creation API can reject invalid values. */
 export type GetInstanceApplyChangesResponseCheckMissingProjectsList =
   Array<GetInstanceApplyChangesResponseCheckMissingProjectsItem>;
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0Kind = "credential";
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ConsumersItem>;
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0OwnerProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-/** Credential expressions. */
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ExpressionDataMap = {
-  [key: string]: PromotionCredentialExpressionValueGenerated | undefined;
-};
-export interface GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0 {
-  kind: GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0Kind;
-  sourceId: string;
-  name: string;
-  credentialType: string;
-  consumers: GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ConsumersList;
-  ownerProject: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  /** Credential expressions. */
-  expressionData?:
-    | GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0ExpressionDataMap
-    | undefined;
-}
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1Kind = "variable";
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1VariableType = "string";
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ScopeCase0Kind = "global";
-export interface GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ScopeCase0 {
-  kind: GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ScopeCase0Kind;
-}
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ScopeCase1Kind = "project";
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ScopeCase1Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ScopeCase1 {
-  kind: GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ScopeCase1Kind;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-}
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1Scope =
-  | GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ScopeCase0
-  | GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ScopeCase1;
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ConsumersItem>;
-export interface GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1 {
-  kind: GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1Kind;
-  name: string;
-  variableType?:
-    | GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1VariableType
-    | undefined;
-  scope: GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1Scope;
-  sourceValue?: string | undefined;
-  consumers: GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1ConsumersList;
-}
 export type GetInstanceApplyChangesResponseCheckMissingBindingsItem =
-  | GetInstanceApplyChangesResponseCheckMissingBindingsItemCase0
-  | GetInstanceApplyChangesResponseCheckMissingBindingsItemCase1;
+  | PromotionMissingCredentialBindingGenerated
+  | PromotionMissingVariableBindingGenerated;
 export type GetInstanceApplyChangesResponseCheckMissingBindingsList =
   Array<GetInstanceApplyChangesResponseCheckMissingBindingsItem>;
 export type GetInstanceApplyChangesResponseCheckAccessRequirementsItemKind = "credential";
 export type GetInstanceApplyChangesResponseCheckAccessRequirementsItemConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type GetInstanceApplyChangesResponseCheckAccessRequirementsItemConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type GetInstanceApplyChangesResponseCheckAccessRequirementsItemConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
 export interface GetInstanceApplyChangesResponseCheckAccessRequirementsItemConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
   workflows: GetInstanceApplyChangesResponseCheckAccessRequirementsItemConsumersItemWorkflowsList;
 }
 export type GetInstanceApplyChangesResponseCheckAccessRequirementsItemConsumersList =
@@ -5103,489 +5037,46 @@ export interface GetInstanceApplyChangesResponseCheckAccessRequirementsItem {
 }
 export type GetInstanceApplyChangesResponseCheckAccessRequirementsList =
   Array<GetInstanceApplyChangesResponseCheckAccessRequirementsItem>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase0Kind = "credential";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase0ExpectedTypesList = Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase0ReferenceFilesList =
-  Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase0ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase0ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase0ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase0ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase0ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase0ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase0ConsumersItem>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase0Code = "missing-id";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase0 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase0Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetInstanceApplyChangesResponseCheckConflictsItemCase0ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetInstanceApplyChangesResponseCheckConflictsItemCase0ReferenceFilesList;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase0ConsumersList;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase0Code;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase1Kind = "credential";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase1ExpectedTypesList = Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase1ReferenceFilesList =
-  Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase1ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase1ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase1ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase1ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase1ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase1ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase1ConsumersItem>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase1Code = "conflicting-types";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase1 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase1Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetInstanceApplyChangesResponseCheckConflictsItemCase1ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetInstanceApplyChangesResponseCheckConflictsItemCase1ReferenceFilesList;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase1ConsumersList;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase1Code;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase2Kind = "credential";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase2ExpectedTypesList = Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase2ReferenceFilesList =
-  Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase2ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase2ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase2ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase2ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase2ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase2ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase2ConsumersItem>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase2Code = "unknown-type";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase2 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase2Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetInstanceApplyChangesResponseCheckConflictsItemCase2ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetInstanceApplyChangesResponseCheckConflictsItemCase2ReferenceFilesList;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase2ConsumersList;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase2Code;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase3Kind = "credential";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase3ExpectedTypesList = Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase3ReferenceFilesList =
-  Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase3ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase3ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase3ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase3ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase3ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase3ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase3ConsumersItem>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase3Code = "unknown-owner";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase3 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase3Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetInstanceApplyChangesResponseCheckConflictsItemCase3ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetInstanceApplyChangesResponseCheckConflictsItemCase3ReferenceFilesList;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase3ConsumersList;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase3Code;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase4Kind = "credential";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase4ExpectedTypesList = Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase4ReferenceFilesList =
-  Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase4ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase4ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase4ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase4ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase4ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase4ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase4ConsumersItem>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase4Code = "type-mismatch";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase4 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase4Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetInstanceApplyChangesResponseCheckConflictsItemCase4ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetInstanceApplyChangesResponseCheckConflictsItemCase4ReferenceFilesList;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase4ConsumersList;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase4Code;
-  targetType: string;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase5Kind = "credential";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase5ExpectedTypesList = Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase5ReferenceFilesList =
-  Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase5ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase5ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase5ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase5ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase5ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase5ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase5ConsumersItem>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase5Code = "incompatible-usage-scope";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase5 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase5Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetInstanceApplyChangesResponseCheckConflictsItemCase5ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetInstanceApplyChangesResponseCheckConflictsItemCase5ReferenceFilesList;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase5ConsumersList;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase5Code;
-  usageScope: string;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase6Kind = "variable";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase6Code = "missing-definition";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase6ReferenceFilesList =
-  Array<string>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase6ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase6ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase6ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase6ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase6ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase6ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase6ConsumersItem>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase6 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase6Kind;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase6Code;
-  name: string;
-  referenceFiles: GetInstanceApplyChangesResponseCheckConflictsItemCase6ReferenceFilesList;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase6ConsumersList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase7Kind = "project";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase7Code = "project-not-team";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase7Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase7WorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase7WorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase7 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase7Kind;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase7Code;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  filePath: string;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase7WorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase8Kind = "project";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase8Code = "project-deletion";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase8Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase8 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase8Kind;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase8Code;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9Kind = "data-table";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9Code = "destructive-change";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase9ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase9ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase9ConsumersItem>;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase0Kind =
-  "add-column";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase0Type =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase0 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase0Kind;
-  column: string;
-  type: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase0Type;
-  destructive: boolean;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase1Kind =
-  "remove-column";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase1Type =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase1 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase1Kind;
-  column: string;
-  type: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase1Type;
-  destructive: boolean;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase2Kind =
-  "change-column-type";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase2From =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase2To =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase2 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase2Kind;
-  column: string;
-  from: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase2From;
-  to: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase2To;
-  destructive: boolean;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase3Kind =
-  "rename-column";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase3 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase3Kind;
-  from: string;
-  to: string;
-  destructive: boolean;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase4Kind =
-  "reorder-columns";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase4 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase4Kind;
-  destructive: boolean;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase5Kind =
-  "rename-table";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase5 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase5Kind;
-  from: string;
-  to: string;
-  destructive: boolean;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItem =
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase0
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase1
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase2
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase3
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase4
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItemCase5;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesItem>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase9 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase9Kind;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase9Code;
-  id: string;
-  name: string;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase9ConsumersList;
-  changes: GetInstanceApplyChangesResponseCheckConflictsItemCase9ChangesList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase10Kind = "workflow";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase10Code =
-  | "workflow-id-conflict"
-  | "lineage-conflict"
-  | "policy-violation"
-  | "missing-node-type"
-  | "workflow-forbidden";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase10ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase10ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase10ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase10ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase10ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase10ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase10ConsumersItem>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase10 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase10Kind;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase10Code;
-  reason?: string | undefined;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase10ConsumersList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase11Kind = "data-table";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase11Code = "data-table-conflict";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase11Reason =
-  | "missing"
-  | "id-conflict"
-  | "name-conflict"
-  | "schema-incompatible"
-  | "module-disabled"
-  | "permission-denied"
-  | "column-id-conflict";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase11ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase11ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase11ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase11ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase11ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase11ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase11ConsumersItem>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase11 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase11Kind;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase11Code;
-  id?: string | undefined;
-  name?: string | undefined;
-  reason: GetInstanceApplyChangesResponseCheckConflictsItemCase11Reason;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase11ConsumersList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase12Kind = "tag";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase12Code = "tag-conflict";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase12Reason =
-  | "rename-drift"
-  | "name-collision"
-  | "invalid-name"
-  | "invalid-id"
-  | "permission-denied";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase12ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase12ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase12ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase12ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckConflictsItemCase12ConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase12ConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckConflictsItemCase12ConsumersItem>;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase12 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase12Kind;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase12Code;
-  id?: string | undefined;
-  name?: string | undefined;
-  reason: GetInstanceApplyChangesResponseCheckConflictsItemCase12Reason;
-  consumers: GetInstanceApplyChangesResponseCheckConflictsItemCase12ConsumersList;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase13Kind = "project";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase13Code =
-  | "project-conflict"
-  | "check-not-run"
-  | "import-blocked"
-  | "project-not-on-branch";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase13Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase13 {
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase13Kind;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase13Code;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  reason?: string | undefined;
-}
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase14Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase14InstanceProject =
-  PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase14Kind = "workflow" | "folder";
-export type GetInstanceApplyChangesResponseCheckConflictsItemCase14Code = "moved";
-export interface GetInstanceApplyChangesResponseCheckConflictsItemCase14 {
-  id: string;
-  name: string;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  projectExists: boolean;
-  instanceProject: PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
-  kind: GetInstanceApplyChangesResponseCheckConflictsItemCase14Kind;
-  code: GetInstanceApplyChangesResponseCheckConflictsItemCase14Code;
-}
 export type GetInstanceApplyChangesResponseCheckConflictsItem =
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase0
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase1
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase2
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase3
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase4
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase5
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase6
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase7
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase8
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase9
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase10
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase11
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase12
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase13
-  | GetInstanceApplyChangesResponseCheckConflictsItemCase14;
+  | PromotionCredentialMissingIdConflictGenerated
+  | PromotionCredentialConflictingTypesConflictGenerated
+  | PromotionCredentialUnknownTypeConflictGenerated
+  | PromotionCredentialTypeMismatchConflictGenerated
+  | PromotionCredentialIncompatibleUsageScopeConflictGenerated
+  | PromotionVariableMissingDefinitionConflictGenerated
+  | PromotionProjectNotTeamConflictGenerated
+  | PromotionProjectDeletionConflictGenerated
+  | PromotionDataTableDestructiveChangeConflictGenerated
+  | PromotionWorkflowConflictGenerated
+  | PromotionFolderForbiddenConflictGenerated
+  | PromotionDataTableConflictGenerated
+  | PromotionTagConflictGenerated
+  | PromotionProjectConflictGenerated
+  | PromotionMovedConflictGenerated;
 export type GetInstanceApplyChangesResponseCheckConflictsList =
   Array<GetInstanceApplyChangesResponseCheckConflictsItem>;
-export type GetInstanceApplyChangesResponseCheckWarningsItemKind = "variable";
-export type GetInstanceApplyChangesResponseCheckWarningsItemCode = "variable-shadowed";
-export type GetInstanceApplyChangesResponseCheckWarningsItemScopeKind = "global";
-export interface GetInstanceApplyChangesResponseCheckWarningsItemScope {
-  kind: GetInstanceApplyChangesResponseCheckWarningsItemScopeKind;
-}
-export type GetInstanceApplyChangesResponseCheckWarningsItemConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckWarningsItemConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetInstanceApplyChangesResponseCheckWarningsItemConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetInstanceApplyChangesResponseCheckWarningsItemConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetInstanceApplyChangesResponseCheckWarningsItemConsumersItemWorkflowsList;
-}
-export type GetInstanceApplyChangesResponseCheckWarningsItemConsumersList =
-  Array<GetInstanceApplyChangesResponseCheckWarningsItemConsumersItem>;
-export interface GetInstanceApplyChangesResponseCheckWarningsItem {
-  kind: GetInstanceApplyChangesResponseCheckWarningsItemKind;
-  code: GetInstanceApplyChangesResponseCheckWarningsItemCode;
-  name: string;
-  scope: GetInstanceApplyChangesResponseCheckWarningsItemScope;
-  consumers: GetInstanceApplyChangesResponseCheckWarningsItemConsumersList;
-}
 export type GetInstanceApplyChangesResponseCheckWarningsList =
-  Array<GetInstanceApplyChangesResponseCheckWarningsItem>;
+  Array<PromotionVariableShadowedWarningGenerated>;
+/** Every credential, variable, sub-workflow and error workflow that the applied workflows use, and that is not usable on this instance after the Apply. An entry of the group `needs-action` can also be in `missingBindings`, `accessRequirements` or `conflicts`, which hold the details to resolve it. An entry of the group `outside-access` is only in this list. */
+export type GetInstanceApplyChangesResponseCheckMissingDependenciesList =
+  Array<PromotionMissingDependencyGenerated>;
 export type GetInstanceApplyChangesResponseCheckMovedWorkflowsItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type GetInstanceApplyChangesResponseCheckMovedWorkflowsItemInstanceProject =
-  PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
+  PromotionMovedConflictGeneratedInstanceProject;
 export interface GetInstanceApplyChangesResponseCheckMovedWorkflowsItem {
   id: string;
   name: string;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
   projectExists: boolean;
-  instanceProject: PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
+  instanceProject: PromotionMovedConflictGeneratedInstanceProject;
 }
 export type GetInstanceApplyChangesResponseCheckMovedWorkflowsList =
   Array<GetInstanceApplyChangesResponseCheckMovedWorkflowsItem>;
 export type GetInstanceApplyChangesResponseCheckMovedFoldersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type GetInstanceApplyChangesResponseCheckMovedFoldersItemInstanceProject =
-  PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
+  PromotionMovedConflictGeneratedInstanceProject;
 export type GetInstanceApplyChangesResponseCheckMovedFoldersItem =
   GetInstanceApplyChangesResponseCheckMovedWorkflowsItem;
 export type GetInstanceApplyChangesResponseCheckMovedFoldersList =
@@ -5597,6 +5088,8 @@ export interface GetInstanceApplyChangesResponseCheck {
   accessRequirements: GetInstanceApplyChangesResponseCheckAccessRequirementsList;
   conflicts: GetInstanceApplyChangesResponseCheckConflictsList;
   warnings: GetInstanceApplyChangesResponseCheckWarningsList;
+  /** Every credential, variable, sub-workflow and error workflow that the applied workflows use, and that is not usable on this instance after the Apply. An entry of the group `needs-action` can also be in `missingBindings`, `accessRequirements` or `conflicts`, which hold the details to resolve it. An entry of the group `outside-access` is only in this list. */
+  missingDependencies: GetInstanceApplyChangesResponseCheckMissingDependenciesList;
   movedWorkflows: GetInstanceApplyChangesResponseCheckMovedWorkflowsList;
   movedFolders: GetInstanceApplyChangesResponseCheckMovedFoldersList;
 }
@@ -5609,6 +5102,32 @@ export interface GetInstanceApplyChangesResponse {
   check: GetInstanceApplyChangesResponseCheck;
   /** Send it as `expectedPreviewRevision` to apply only when this instance still matches the preview. */
   revision: string;
+}
+export interface GetInstanceExecutionLimitRequest {}
+/** The period over which executions are counted. */
+export type InstanceExecutionLimitDtoGeneratedPeriodUnit = "day" | "week" | "month";
+export interface InstanceExecutionLimitDtoGenerated {
+  /** The period over which executions are counted. */
+  periodUnit: InstanceExecutionLimitDtoGeneratedPeriodUnit;
+  /** Maximum executions allowed across the instance per period, or null for no limit. */
+  maxExecutions: number | null;
+}
+export interface GetInstanceExecutionUsageRequest {}
+/** The period over which executions are counted. */
+export type GetInstanceExecutionUsageResponsePeriodUnit = "day" | "week" | "month";
+export interface GetInstanceExecutionUsageResponse {
+  /** The period over which executions are counted. */
+  periodUnit: GetInstanceExecutionUsageResponsePeriodUnit;
+  /** The first UTC day of the current period. */
+  periodStart: string;
+  /** Start of the next period, at 00:00 UTC. */
+  resetsAt: string;
+  /** Maximum executions allowed for the scope per period, or null when the scope has no limit. */
+  maxExecutions: number | null;
+  /** Workflow executions counted in the current period. */
+  workflowExecutions: number;
+  /** Executions left before the limit is reached, never below 0, or null when the scope has no limit. */
+  remaining: number | null;
 }
 export interface GetLdapConfigurationRequest {}
 /** TLS/SSL security mode for the LDAP connection. */
@@ -5701,204 +5220,11 @@ export interface GetLogStreamingDestinationRequest {
 }
 export type GetLogStreamingDestinationResponse = LogStreamingDestinationPublicDtoGenerated;
 export interface GetLogStreamingDestinationsRequest {}
-/** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type GetLogStreamingDestinationsResponseDataItemCase0SubscribedEventsList = Array<string>;
-/** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type GetLogStreamingDestinationsResponseDataItemCase0CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
-/** Sends each event as an HTTP request to a URL. */
-export type GetLogStreamingDestinationsResponseDataItemCase0Type = "webhook";
-/** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-export type GetLogStreamingDestinationsResponseDataItemCase0HeaderParametersParametersItemValue =
-  | string
-  | number
-  | boolean
-  | unknown;
-export interface GetLogStreamingDestinationsResponseDataItemCase0HeaderParametersParametersItem {
-  name: string;
-  /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-  value: GetLogStreamingDestinationsResponseDataItemCase0HeaderParametersParametersItemValue;
-}
-export type GetLogStreamingDestinationsResponseDataItemCase0HeaderParametersParametersList =
-  Array<GetLogStreamingDestinationsResponseDataItemCase0HeaderParametersParametersItem>;
-/** Key-value pairs used when the matching `specify*` field is `keypair`. */
-export interface GetLogStreamingDestinationsResponseDataItemCase0HeaderParameters {
-  parameters: GetLogStreamingDestinationsResponseDataItemCase0HeaderParametersParametersList;
-}
-/** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-export type GetLogStreamingDestinationsResponseDataItemCase0QueryParametersParametersItemValue =
-  | string
-  | number
-  | boolean
-  | unknown;
-export interface GetLogStreamingDestinationsResponseDataItemCase0QueryParametersParametersItem {
-  name: string;
-  /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-  value: GetLogStreamingDestinationsResponseDataItemCase0QueryParametersParametersItemValue;
-}
-export type GetLogStreamingDestinationsResponseDataItemCase0QueryParametersParametersList =
-  Array<GetLogStreamingDestinationsResponseDataItemCase0QueryParametersParametersItem>;
-/** Key-value pairs used when the matching `specify*` field is `keypair`. */
-export interface GetLogStreamingDestinationsResponseDataItemCase0QueryParameters {
-  parameters: GetLogStreamingDestinationsResponseDataItemCase0QueryParametersParametersList;
-}
-/** How array-valued query parameters are serialized into the query string. */
-export type GetLogStreamingDestinationsResponseDataItemCase0OptionsQueryParameterArrays =
-  | "indices"
-  | "brackets"
-  | "repeat";
-export type GetLogStreamingDestinationsResponseDataItemCase0OptionsRedirectRedirect =
-  CreateLogStreamingDestinationRequestBodyCase0OptionsRedirectRedirect;
-/** Redirect-following behaviour. */
-export type GetLogStreamingDestinationsResponseDataItemCase0OptionsRedirect =
-  CreateLogStreamingDestinationRequestBodyCase0OptionsRedirect;
-/** Proxy protocol. */
-export type GetLogStreamingDestinationsResponseDataItemCase0OptionsProxyProxyProtocol =
-  | "https"
-  | "http";
-export interface GetLogStreamingDestinationsResponseDataItemCase0OptionsProxyProxy {
-  /** Proxy protocol. */
-  protocol: GetLogStreamingDestinationsResponseDataItemCase0OptionsProxyProxyProtocol;
-  /** Proxy host, without protocol or port. */
-  host: string;
-  /** Proxy port. */
-  port: number;
-}
-/** Outbound proxy configuration. */
-export interface GetLogStreamingDestinationsResponseDataItemCase0OptionsProxy {
-  proxy: GetLogStreamingDestinationsResponseDataItemCase0OptionsProxyProxy;
-}
-/** Connection socket options. */
-export type GetLogStreamingDestinationsResponseDataItemCase0OptionsSocket =
-  CreateLogStreamingDestinationRequestBodyCase0OptionsSocket;
-/** Additional HTTP request options. */
-export interface GetLogStreamingDestinationsResponseDataItemCase0Options {
-  /** Request timeout in milliseconds. */
-  timeout?: number | undefined;
-  /** Accept self-signed or otherwise invalid TLS certificates. */
-  allowUnauthorizedCerts?: boolean | undefined;
-  /** How array-valued query parameters are serialized into the query string. */
-  queryParameterArrays?:
-    | GetLogStreamingDestinationsResponseDataItemCase0OptionsQueryParameterArrays
-    | undefined;
-  /** Redirect-following behaviour. */
-  redirect?: CreateLogStreamingDestinationRequestBodyCase0OptionsRedirect | undefined;
-  /** Outbound proxy configuration. */
-  proxy?: GetLogStreamingDestinationsResponseDataItemCase0OptionsProxy | undefined;
-  /** Connection socket options. */
-  socket?: CreateLogStreamingDestinationRequestBodyCase0OptionsSocket | undefined;
-}
-export interface GetLogStreamingDestinationsResponseDataItemCase0 {
-  /** Human-readable name shown in the UI. */
-  label?: string | undefined;
-  /** Whether the destination currently receives events. */
-  enabled?: boolean | undefined;
-  /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?:
-    | GetLogStreamingDestinationsResponseDataItemCase0SubscribedEventsList
-    | undefined;
-  /** Whether audit message payloads are anonymized before being sent. */
-  anonymizeAuditMessages?: boolean | undefined;
-  /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
-  /** Sends each event as an HTTP request to a URL. */
-  type: GetLogStreamingDestinationsResponseDataItemCase0Type;
-  /** Target URL that receives the event payload. */
-  url: string;
-  /** HTTP method used for the request. */
-  method?: string | undefined;
-  /** Whether to attach custom headers to the request. */
-  sendHeaders?: boolean | undefined;
-  /** How custom headers are provided -- `keypair` or `json`. */
-  specifyHeaders?: string | undefined;
-  /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-  headerParameters?: GetLogStreamingDestinationsResponseDataItemCase0HeaderParameters | undefined;
-  /** Custom headers as a JSON string when `specifyHeaders` is `json`. */
-  jsonHeaders?: string | undefined;
-  /** Whether to attach query parameters to the request. */
-  sendQuery?: boolean | undefined;
-  /** How query parameters are provided -- `keypair` or `json`. */
-  specifyQuery?: string | undefined;
-  /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-  queryParameters?: GetLogStreamingDestinationsResponseDataItemCase0QueryParameters | undefined;
-  /** Query parameters as a JSON string when `specifyQuery` is `json`. */
-  jsonQuery?: string | undefined;
-  /** Additional HTTP request options. */
-  options?: GetLogStreamingDestinationsResponseDataItemCase0Options | undefined;
-  /** Server-generated unique id of the destination. Returned in responses; not accepted in requests. */
-  id: string;
-}
-/** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type GetLogStreamingDestinationsResponseDataItemCase1SubscribedEventsList = Array<string>;
-/** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type GetLogStreamingDestinationsResponseDataItemCase1CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
-/** Sends each event to a syslog server. */
-export type GetLogStreamingDestinationsResponseDataItemCase1Type = "syslog";
-/** Transport protocol. */
-export type GetLogStreamingDestinationsResponseDataItemCase1Protocol = "udp" | "tcp" | "tls";
-export interface GetLogStreamingDestinationsResponseDataItemCase1 {
-  /** Human-readable name shown in the UI. */
-  label?: string | undefined;
-  /** Whether the destination currently receives events. */
-  enabled?: boolean | undefined;
-  /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?:
-    | GetLogStreamingDestinationsResponseDataItemCase1SubscribedEventsList
-    | undefined;
-  /** Whether audit message payloads are anonymized before being sent. */
-  anonymizeAuditMessages?: boolean | undefined;
-  /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
-  /** Sends each event to a syslog server. */
-  type: GetLogStreamingDestinationsResponseDataItemCase1Type;
-  /** Syslog server host. */
-  host: string;
-  /** Syslog server port. */
-  port?: number | undefined;
-  /** Transport protocol. */
-  protocol?: GetLogStreamingDestinationsResponseDataItemCase1Protocol | undefined;
-  /** Syslog facility code (0-23, per RFC 5424). Common values: 0 Kernel, 1 User, 3 System, 13 Audit, 14 Alert, 16 Local0, 17 Local1, 18 Local2, 19 Local3, 20 Local4, 21 Local5, 22 Local6, 23 Local7. */
-  facility?: number | undefined;
-  /** Application name reported in the syslog message. */
-  app_name?: string | undefined;
-  /** PEM-encoded CA certificate used when `protocol` is `tls`. */
-  tlsCa?: string | undefined;
-  /** Server-generated unique id of the destination. Returned in responses; not accepted in requests. */
-  id: string;
-}
-/** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type GetLogStreamingDestinationsResponseDataItemCase2SubscribedEventsList = Array<string>;
-/** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type GetLogStreamingDestinationsResponseDataItemCase2CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
-/** Sends each event to a Sentry project. */
-export type GetLogStreamingDestinationsResponseDataItemCase2Type = "sentry";
-export interface GetLogStreamingDestinationsResponseDataItemCase2 {
-  /** Human-readable name shown in the UI. */
-  label?: string | undefined;
-  /** Whether the destination currently receives events. */
-  enabled?: boolean | undefined;
-  /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?:
-    | GetLogStreamingDestinationsResponseDataItemCase2SubscribedEventsList
-    | undefined;
-  /** Whether audit message payloads are anonymized before being sent. */
-  anonymizeAuditMessages?: boolean | undefined;
-  /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
-  /** Sends each event to a Sentry project. */
-  type: GetLogStreamingDestinationsResponseDataItemCase2Type;
-  /** Sentry DSN the events are sent to. */
-  dsn: string;
-  /** Server-generated unique id of the destination. Returned in responses; not accepted in requests. */
-  id: string;
-}
 /** A log streaming destination. The `type` field selects the variant and its type-specific fields: `webhook`, `syslog`, or `sentry`. */
 export type GetLogStreamingDestinationsResponseDataItem =
-  | GetLogStreamingDestinationsResponseDataItemCase0
-  | GetLogStreamingDestinationsResponseDataItemCase1
-  | GetLogStreamingDestinationsResponseDataItemCase2;
+  | LogStreamingWebhookDestinationGenerated
+  | LogStreamingSyslogDestinationGenerated
+  | LogStreamingSentryDestinationGenerated;
 /** The configured log streaming destinations. */
 export type GetLogStreamingDestinationsResponseDataList =
   Array<GetLogStreamingDestinationsResponseDataItem>;
@@ -5915,19 +5241,9 @@ export interface GetLogStreamingEventTypesResponse {
 }
 export interface GetNodeTypeInstancePolicyRequest {}
 export type PolicyEffectivePublicDtoGeneratedRulesItemAction = "allow" | "deny" | "delegate";
-export type PolicyEffectivePublicDtoGeneratedRulesItemSelectorCase0Kind = "name";
-export interface PolicyEffectivePublicDtoGeneratedRulesItemSelectorCase0 {
-  kind: PolicyEffectivePublicDtoGeneratedRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type PolicyEffectivePublicDtoGeneratedRulesItemSelectorCase1Kind = "package";
-export interface PolicyEffectivePublicDtoGeneratedRulesItemSelectorCase1 {
-  kind: PolicyEffectivePublicDtoGeneratedRulesItemSelectorCase1Kind;
-  value: string;
-}
 export type PolicyEffectivePublicDtoGeneratedRulesItemSelector =
-  | PolicyEffectivePublicDtoGeneratedRulesItemSelectorCase0
-  | PolicyEffectivePublicDtoGeneratedRulesItemSelectorCase1;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated;
 export interface PolicyEffectivePublicDtoGeneratedRulesItem {
   id: string;
   action: PolicyEffectivePublicDtoGeneratedRulesItemAction;
@@ -5936,11 +5252,18 @@ export interface PolicyEffectivePublicDtoGeneratedRulesItem {
 export type PolicyEffectivePublicDtoGeneratedRulesList =
   Array<PolicyEffectivePublicDtoGeneratedRulesItem>;
 export type PolicyEffectivePublicDtoGeneratedDefaultAction = "allow" | "deny" | "delegate";
+export type PolicyEffectivePublicDtoGeneratedWarningsItem =
+  | PolicyRuleShadowedWarningGenerated
+  | PolicyRuleNotLoadedWarningGenerated
+  | PolicyRuleBlockedByInstanceWarningGenerated;
+export type PolicyEffectivePublicDtoGeneratedWarningsList =
+  Array<PolicyEffectivePublicDtoGeneratedWarningsItem>;
 export interface PolicyEffectivePublicDtoGenerated {
   scopeId: string | null;
   rules: PolicyEffectivePublicDtoGeneratedRulesList;
   defaultAction: PolicyEffectivePublicDtoGeneratedDefaultAction;
   version: number;
+  warnings: PolicyEffectivePublicDtoGeneratedWarningsList;
 }
 export interface GetNodeTypePolicyAttachmentsRequest {
   /** The ID of the node type policy scope. */
@@ -5950,20 +5273,9 @@ export type PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemAction =
   | "allow"
   | "deny"
   | "delegate";
-export type PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase0Kind = "name";
-export interface PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase0 {
-  kind: PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase1Kind =
-  "package";
-export interface PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase1 {
-  kind: PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase1Kind;
-  value: string;
-}
 export type PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelector =
-  | PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase0
-  | PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorCase1;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated;
 export interface PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItem {
   id: string;
   action: PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemAction;
@@ -5988,19 +5300,9 @@ export interface GetNodeTypePolicyDocumentRequest {
   policyId: string;
 }
 export type GetNodeTypePolicyDocumentResponseRulesItemAction = "allow" | "deny" | "delegate";
-export type GetNodeTypePolicyDocumentResponseRulesItemSelectorCase0Kind = "name";
-export interface GetNodeTypePolicyDocumentResponseRulesItemSelectorCase0 {
-  kind: GetNodeTypePolicyDocumentResponseRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type GetNodeTypePolicyDocumentResponseRulesItemSelectorCase1Kind = "package";
-export interface GetNodeTypePolicyDocumentResponseRulesItemSelectorCase1 {
-  kind: GetNodeTypePolicyDocumentResponseRulesItemSelectorCase1Kind;
-  value: string;
-}
 export type GetNodeTypePolicyDocumentResponseRulesItemSelector =
-  | GetNodeTypePolicyDocumentResponseRulesItemSelectorCase0
-  | GetNodeTypePolicyDocumentResponseRulesItemSelectorCase1;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated;
 export interface GetNodeTypePolicyDocumentResponseRulesItem {
   id: string;
   action: GetNodeTypePolicyDocumentResponseRulesItemAction;
@@ -6018,7 +5320,7 @@ export interface GetNodeTypePolicyDocumentResponse {
   updatedAt: string;
 }
 export interface GetNodeTypeProjectPolicyRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
 }
 export interface GetOidcConfigurationRequest {}
@@ -6084,6 +5386,56 @@ export interface OtelSettingsPublicDtoGenerated {
   /** When true, only production executions of published (active) workflows are traced, not manual/test runs. */
   productionExecutionsOnly: boolean;
 }
+export interface GetProjectExecutionLimitRequest {
+  /** The ID of the project */
+  projectId: string;
+}
+/** Where the limit of the project comes from: `none` (no limit), `project` (the limits of this project only) or `policy` (a named policy). */
+export type ProjectExecutionLimitDtoGeneratedSource = "none" | "project" | "policy";
+/** The period over which the project counts its executions. Null when `source` is `none`. */
+export type ProjectExecutionLimitDtoGeneratedPeriodUnit = "day" | "week" | "month";
+export interface ProjectExecutionLimitDtoGenerated {
+  /** Where the limit of the project comes from: `none` (no limit), `project` (the limits of this project only) or `policy` (a named policy). */
+  source: ProjectExecutionLimitDtoGeneratedSource;
+  /** The ID of the named policy when `source` is `policy`, else null. */
+  policyId: string | null;
+  /** The name of the named policy when `source` is `policy`, else null. */
+  policyName: string | null;
+  /** The period over which the project counts its executions. Null when `source` is `none`. */
+  periodUnit: ProjectExecutionLimitDtoGeneratedPeriodUnit | null;
+  /** Maximum executions of the project per period, or null for no limit. */
+  maxExecutions: number | null;
+}
+export interface GetProjectExecutionUsageRequest {
+  /** The ID of the project */
+  projectId: string;
+}
+/** The period of the policy of the project. Null when the project has no policy. */
+export type GetProjectExecutionUsageResponsePeriodUnit = "day" | "week" | "month";
+/** Where the limit of the project comes from: `none` (no policy), `project` (the limits of this project only) or `policy` (a named policy). */
+export type GetProjectExecutionUsageResponseSource = "none" | "project" | "policy";
+export interface GetProjectExecutionUsageResponse {
+  /** The period of the policy of the project. Null when the project has no policy. */
+  periodUnit: GetProjectExecutionUsageResponsePeriodUnit | null;
+  /** The first UTC day of the current period. Null when the project has no policy. */
+  periodStart: string | null;
+  /** Start of the next period, at 00:00 UTC. Null when the project has no policy. */
+  resetsAt: string | null;
+  /** Maximum executions allowed for the project per period. Null when the policy has no maximum, or the project has no policy. */
+  maxExecutions: number | null;
+  /** Workflow executions counted in the current period. Null when the project has no policy. */
+  workflowExecutions: number | null;
+  /** Executions left before the limit is reached, never below 0. Null when the policy has no maximum, or the project has no policy. */
+  remaining: number | null;
+  /** The ID of the project. */
+  projectId: string;
+  /** Where the limit of the project comes from: `none` (no policy), `project` (the limits of this project only) or `policy` (a named policy). */
+  source: GetProjectExecutionUsageResponseSource;
+  /** The ID of the named policy when `source` is `policy`, else null. */
+  policyId: string | null;
+  /** The name of the named policy when `source` is `policy`, else null. */
+  policyName: string | null;
+}
 export interface GetProjectsRequest {
   /** The maximum number of items to return. */
   limit?: number | undefined;
@@ -6121,7 +5473,7 @@ export interface GetProjectsResponse {
   nextCursor: string | null;
 }
 export interface GetProjectUsersRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** The maximum number of items to return. */
   limit?: number | undefined;
@@ -6151,11 +5503,45 @@ export interface GetProjectUsersResponse {
   /** Paginate through project members by setting the cursor parameter to the nextCursor attribute returned by a previous request. Default value fetches the first page of the collection. */
   nextCursor: string | null;
 }
+export interface GetPromoteCheckRequest {
+  /** The ID of the promotion environment. */
+  promotionEnvironmentId: string;
+}
+export type GetPromoteCheckResponseMissingDependenciesList =
+  Array<PromotionMissingDependencyGenerated>;
+export type PromotionDependencyWarningGeneratedKind = "credential" | "variable" | "workflow";
+export type PromotionDependencyWarningGeneratedCode = "missing-on-source";
+export type PromotionDependencyWarningGeneratedConsumersItemProject =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionDependencyWarningGeneratedConsumersItemWorkflowsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type PromotionDependencyWarningGeneratedConsumersItemWorkflowsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export interface PromotionDependencyWarningGeneratedConsumersItem {
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+  workflows: PromotionDependencyWarningGeneratedConsumersItemWorkflowsList;
+}
+export type PromotionDependencyWarningGeneratedConsumersList =
+  Array<PromotionDependencyWarningGeneratedConsumersItem>;
+export interface PromotionDependencyWarningGenerated {
+  kind: PromotionDependencyWarningGeneratedKind;
+  code: PromotionDependencyWarningGeneratedCode;
+  id?: string | undefined;
+  name: string;
+  consumers: PromotionDependencyWarningGeneratedConsumersList;
+}
+export type GetPromoteCheckResponseWarningsList = Array<PromotionDependencyWarningGenerated>;
+export interface GetPromoteCheckResponse {
+  missingDependencies: GetPromoteCheckResponseMissingDependenciesList;
+  warnings: GetPromoteCheckResponseWarningsList;
+  /** A hash of the two lists. It changes when one of them changes. */
+  revision: string;
+}
 export type GetPromotionChangeDetailsRequestDirection = "apply" | "promote";
 /** The `key` of each resource to read, from the preview. */
 export type GetPromotionChangeDetailsRequestKeysList = Array<string>;
 export interface GetPromotionChangeDetailsRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** The direction of the promotion: apply or promote. */
   direction: GetPromotionChangeDetailsRequestDirection | (string & {});
@@ -6168,7 +5554,7 @@ export interface GetPromotionChangeDetailsRequest {
 }
 export type GetPromotionChangesRequestDirection = "apply" | "promote";
 export interface GetPromotionChangesRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** The direction of the promotion: apply or promote. */
   direction: GetPromotionChangesRequestDirection | (string & {});
@@ -6191,6 +5577,8 @@ export type GetPromotionChangesResponseBlockerCode = "reviewOpen";
 export interface GetPromotionChangesResponseBlocker {
   code: GetPromotionChangesResponseBlockerCode;
   reviewId: string;
+  /** Whether the user, or the owner of the API key, can read the open review in the Inbox. Reading it through the API also needs the `promotions:readReviews` key scope. A review of a whole-instance promotion can block a project, and only instance owners and admins can read it. */
+  viewerCanRead: boolean;
 }
 export type GetPromotionChangesResponseCheckMissingProjectsItemIconType = "emoji" | "icon";
 export interface GetPromotionChangesResponseCheckMissingProjectsItemIcon {
@@ -6213,87 +5601,20 @@ export interface GetPromotionChangesResponseCheckMissingProjectsItem {
 /** Projects in the package that do not exist on this instance. The check keeps their metadata without checking project creation rules. The project creation API can reject invalid values. */
 export type GetPromotionChangesResponseCheckMissingProjectsList =
   Array<GetPromotionChangesResponseCheckMissingProjectsItem>;
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase0Kind = "credential";
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase0ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase0ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase0ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckMissingBindingsItemCase0ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckMissingBindingsItemCase0ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase0ConsumersList =
-  Array<GetPromotionChangesResponseCheckMissingBindingsItemCase0ConsumersItem>;
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase0OwnerProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-/** Credential expressions. */
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase0ExpressionDataMap = {
-  [key: string]: PromotionCredentialExpressionValueGenerated | undefined;
-};
-export interface GetPromotionChangesResponseCheckMissingBindingsItemCase0 {
-  kind: GetPromotionChangesResponseCheckMissingBindingsItemCase0Kind;
-  sourceId: string;
-  name: string;
-  credentialType: string;
-  consumers: GetPromotionChangesResponseCheckMissingBindingsItemCase0ConsumersList;
-  ownerProject: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  /** Credential expressions. */
-  expressionData?:
-    | GetPromotionChangesResponseCheckMissingBindingsItemCase0ExpressionDataMap
-    | undefined;
-}
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1Kind = "variable";
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1VariableType = "string";
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1ScopeCase0Kind = "global";
-export interface GetPromotionChangesResponseCheckMissingBindingsItemCase1ScopeCase0 {
-  kind: GetPromotionChangesResponseCheckMissingBindingsItemCase1ScopeCase0Kind;
-}
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1ScopeCase1Kind = "project";
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1ScopeCase1Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface GetPromotionChangesResponseCheckMissingBindingsItemCase1ScopeCase1 {
-  kind: GetPromotionChangesResponseCheckMissingBindingsItemCase1ScopeCase1Kind;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-}
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1Scope =
-  | GetPromotionChangesResponseCheckMissingBindingsItemCase1ScopeCase0
-  | GetPromotionChangesResponseCheckMissingBindingsItemCase1ScopeCase1;
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckMissingBindingsItemCase1ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckMissingBindingsItemCase1ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckMissingBindingsItemCase1ConsumersList =
-  Array<GetPromotionChangesResponseCheckMissingBindingsItemCase1ConsumersItem>;
-export interface GetPromotionChangesResponseCheckMissingBindingsItemCase1 {
-  kind: GetPromotionChangesResponseCheckMissingBindingsItemCase1Kind;
-  name: string;
-  variableType?: GetPromotionChangesResponseCheckMissingBindingsItemCase1VariableType | undefined;
-  scope: GetPromotionChangesResponseCheckMissingBindingsItemCase1Scope;
-  sourceValue?: string | undefined;
-  consumers: GetPromotionChangesResponseCheckMissingBindingsItemCase1ConsumersList;
-}
 export type GetPromotionChangesResponseCheckMissingBindingsItem =
-  | GetPromotionChangesResponseCheckMissingBindingsItemCase0
-  | GetPromotionChangesResponseCheckMissingBindingsItemCase1;
+  | PromotionMissingCredentialBindingGenerated
+  | PromotionMissingVariableBindingGenerated;
 export type GetPromotionChangesResponseCheckMissingBindingsList =
   Array<GetPromotionChangesResponseCheckMissingBindingsItem>;
 export type GetPromotionChangesResponseCheckAccessRequirementsItemKind = "credential";
 export type GetPromotionChangesResponseCheckAccessRequirementsItemConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type GetPromotionChangesResponseCheckAccessRequirementsItemConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type GetPromotionChangesResponseCheckAccessRequirementsItemConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
 export interface GetPromotionChangesResponseCheckAccessRequirementsItemConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  project: PromotionVariableShadowedWarningGeneratedConsumersItemProject;
   workflows: GetPromotionChangesResponseCheckAccessRequirementsItemConsumersItemWorkflowsList;
 }
 export type GetPromotionChangesResponseCheckAccessRequirementsItemConsumersList =
@@ -6309,475 +5630,41 @@ export interface GetPromotionChangesResponseCheckAccessRequirementsItem {
 }
 export type GetPromotionChangesResponseCheckAccessRequirementsList =
   Array<GetPromotionChangesResponseCheckAccessRequirementsItem>;
-export type GetPromotionChangesResponseCheckConflictsItemCase0Kind = "credential";
-export type GetPromotionChangesResponseCheckConflictsItemCase0ExpectedTypesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase0ReferenceFilesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase0ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase0ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase0ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase0ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase0ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase0ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase0ConsumersItem>;
-export type GetPromotionChangesResponseCheckConflictsItemCase0Code = "missing-id";
-export interface GetPromotionChangesResponseCheckConflictsItemCase0 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase0Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetPromotionChangesResponseCheckConflictsItemCase0ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetPromotionChangesResponseCheckConflictsItemCase0ReferenceFilesList;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase0ConsumersList;
-  code: GetPromotionChangesResponseCheckConflictsItemCase0Code;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase1Kind = "credential";
-export type GetPromotionChangesResponseCheckConflictsItemCase1ExpectedTypesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase1ReferenceFilesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase1ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase1ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase1ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase1ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase1ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase1ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase1ConsumersItem>;
-export type GetPromotionChangesResponseCheckConflictsItemCase1Code = "conflicting-types";
-export interface GetPromotionChangesResponseCheckConflictsItemCase1 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase1Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetPromotionChangesResponseCheckConflictsItemCase1ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetPromotionChangesResponseCheckConflictsItemCase1ReferenceFilesList;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase1ConsumersList;
-  code: GetPromotionChangesResponseCheckConflictsItemCase1Code;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase2Kind = "credential";
-export type GetPromotionChangesResponseCheckConflictsItemCase2ExpectedTypesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase2ReferenceFilesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase2ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase2ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase2ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase2ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase2ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase2ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase2ConsumersItem>;
-export type GetPromotionChangesResponseCheckConflictsItemCase2Code = "unknown-type";
-export interface GetPromotionChangesResponseCheckConflictsItemCase2 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase2Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetPromotionChangesResponseCheckConflictsItemCase2ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetPromotionChangesResponseCheckConflictsItemCase2ReferenceFilesList;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase2ConsumersList;
-  code: GetPromotionChangesResponseCheckConflictsItemCase2Code;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase3Kind = "credential";
-export type GetPromotionChangesResponseCheckConflictsItemCase3ExpectedTypesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase3ReferenceFilesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase3ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase3ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase3ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase3ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase3ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase3ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase3ConsumersItem>;
-export type GetPromotionChangesResponseCheckConflictsItemCase3Code = "unknown-owner";
-export interface GetPromotionChangesResponseCheckConflictsItemCase3 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase3Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetPromotionChangesResponseCheckConflictsItemCase3ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetPromotionChangesResponseCheckConflictsItemCase3ReferenceFilesList;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase3ConsumersList;
-  code: GetPromotionChangesResponseCheckConflictsItemCase3Code;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase4Kind = "credential";
-export type GetPromotionChangesResponseCheckConflictsItemCase4ExpectedTypesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase4ReferenceFilesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase4ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase4ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase4ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase4ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase4ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase4ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase4ConsumersItem>;
-export type GetPromotionChangesResponseCheckConflictsItemCase4Code = "type-mismatch";
-export interface GetPromotionChangesResponseCheckConflictsItemCase4 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase4Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetPromotionChangesResponseCheckConflictsItemCase4ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetPromotionChangesResponseCheckConflictsItemCase4ReferenceFilesList;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase4ConsumersList;
-  code: GetPromotionChangesResponseCheckConflictsItemCase4Code;
-  targetType: string;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase5Kind = "credential";
-export type GetPromotionChangesResponseCheckConflictsItemCase5ExpectedTypesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase5ReferenceFilesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase5ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase5ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase5ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase5ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase5ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase5ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase5ConsumersItem>;
-export type GetPromotionChangesResponseCheckConflictsItemCase5Code = "incompatible-usage-scope";
-export interface GetPromotionChangesResponseCheckConflictsItemCase5 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase5Kind;
-  sourceId: string | null;
-  name: string;
-  expectedTypes: GetPromotionChangesResponseCheckConflictsItemCase5ExpectedTypesList;
-  filePath?: string | undefined;
-  referenceFiles: GetPromotionChangesResponseCheckConflictsItemCase5ReferenceFilesList;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase5ConsumersList;
-  code: GetPromotionChangesResponseCheckConflictsItemCase5Code;
-  usageScope: string;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase6Kind = "variable";
-export type GetPromotionChangesResponseCheckConflictsItemCase6Code = "missing-definition";
-export type GetPromotionChangesResponseCheckConflictsItemCase6ReferenceFilesList = Array<string>;
-export type GetPromotionChangesResponseCheckConflictsItemCase6ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase6ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase6ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase6ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase6ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase6ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase6ConsumersItem>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase6 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase6Kind;
-  code: GetPromotionChangesResponseCheckConflictsItemCase6Code;
-  name: string;
-  referenceFiles: GetPromotionChangesResponseCheckConflictsItemCase6ReferenceFilesList;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase6ConsumersList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase7Kind = "project";
-export type GetPromotionChangesResponseCheckConflictsItemCase7Code = "project-not-team";
-export type GetPromotionChangesResponseCheckConflictsItemCase7Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase7WorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase7WorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase7 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase7Kind;
-  code: GetPromotionChangesResponseCheckConflictsItemCase7Code;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  filePath: string;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase7WorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase8Kind = "project";
-export type GetPromotionChangesResponseCheckConflictsItemCase8Code = "project-deletion";
-export type GetPromotionChangesResponseCheckConflictsItemCase8Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface GetPromotionChangesResponseCheckConflictsItemCase8 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase8Kind;
-  code: GetPromotionChangesResponseCheckConflictsItemCase8Code;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase9Kind = "data-table";
-export type GetPromotionChangesResponseCheckConflictsItemCase9Code = "destructive-change";
-export type GetPromotionChangesResponseCheckConflictsItemCase9ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase9ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase9ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase9ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase9ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase9ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase9ConsumersItem>;
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase0Kind = "add-column";
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase0Type =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export interface GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase0 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase0Kind;
-  column: string;
-  type: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase0Type;
-  destructive: boolean;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase1Kind =
-  "remove-column";
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase1Type =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export interface GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase1 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase1Kind;
-  column: string;
-  type: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase1Type;
-  destructive: boolean;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase2Kind =
-  "change-column-type";
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase2From =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase2To =
-  | "string"
-  | "number"
-  | "boolean"
-  | "date";
-export interface GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase2 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase2Kind;
-  column: string;
-  from: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase2From;
-  to: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase2To;
-  destructive: boolean;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase3Kind =
-  "rename-column";
-export interface GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase3 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase3Kind;
-  from: string;
-  to: string;
-  destructive: boolean;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase4Kind =
-  "reorder-columns";
-export interface GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase4 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase4Kind;
-  destructive: boolean;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase5Kind = "rename-table";
-export interface GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase5 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase5Kind;
-  from: string;
-  to: string;
-  destructive: boolean;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesItem =
-  | GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase0
-  | GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase1
-  | GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase2
-  | GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase3
-  | GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase4
-  | GetPromotionChangesResponseCheckConflictsItemCase9ChangesItemCase5;
-export type GetPromotionChangesResponseCheckConflictsItemCase9ChangesList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase9ChangesItem>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase9 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase9Kind;
-  code: GetPromotionChangesResponseCheckConflictsItemCase9Code;
-  id: string;
-  name: string;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase9ConsumersList;
-  changes: GetPromotionChangesResponseCheckConflictsItemCase9ChangesList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase10Kind = "workflow";
-export type GetPromotionChangesResponseCheckConflictsItemCase10Code =
-  | "workflow-id-conflict"
-  | "lineage-conflict"
-  | "policy-violation"
-  | "missing-node-type"
-  | "workflow-forbidden";
-export type GetPromotionChangesResponseCheckConflictsItemCase10ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase10ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase10ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase10ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase10ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase10ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase10ConsumersItem>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase10 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase10Kind;
-  code: GetPromotionChangesResponseCheckConflictsItemCase10Code;
-  reason?: string | undefined;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase10ConsumersList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase11Kind = "data-table";
-export type GetPromotionChangesResponseCheckConflictsItemCase11Code = "data-table-conflict";
-export type GetPromotionChangesResponseCheckConflictsItemCase11Reason =
-  | "missing"
-  | "id-conflict"
-  | "name-conflict"
-  | "schema-incompatible"
-  | "module-disabled"
-  | "permission-denied"
-  | "column-id-conflict";
-export type GetPromotionChangesResponseCheckConflictsItemCase11ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase11ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase11ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase11ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase11ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase11ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase11ConsumersItem>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase11 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase11Kind;
-  code: GetPromotionChangesResponseCheckConflictsItemCase11Code;
-  id?: string | undefined;
-  name?: string | undefined;
-  reason: GetPromotionChangesResponseCheckConflictsItemCase11Reason;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase11ConsumersList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase12Kind = "tag";
-export type GetPromotionChangesResponseCheckConflictsItemCase12Code = "tag-conflict";
-export type GetPromotionChangesResponseCheckConflictsItemCase12Reason =
-  | "rename-drift"
-  | "name-collision"
-  | "invalid-name"
-  | "invalid-id"
-  | "permission-denied";
-export type GetPromotionChangesResponseCheckConflictsItemCase12ConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase12ConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase12ConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase12ConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckConflictsItemCase12ConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase12ConsumersList =
-  Array<GetPromotionChangesResponseCheckConflictsItemCase12ConsumersItem>;
-export interface GetPromotionChangesResponseCheckConflictsItemCase12 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase12Kind;
-  code: GetPromotionChangesResponseCheckConflictsItemCase12Code;
-  id?: string | undefined;
-  name?: string | undefined;
-  reason: GetPromotionChangesResponseCheckConflictsItemCase12Reason;
-  consumers: GetPromotionChangesResponseCheckConflictsItemCase12ConsumersList;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase13Kind = "project";
-export type GetPromotionChangesResponseCheckConflictsItemCase13Code =
-  | "project-conflict"
-  | "check-not-run"
-  | "import-blocked"
-  | "project-not-on-branch";
-export type GetPromotionChangesResponseCheckConflictsItemCase13Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export interface GetPromotionChangesResponseCheckConflictsItemCase13 {
-  kind: GetPromotionChangesResponseCheckConflictsItemCase13Kind;
-  code: GetPromotionChangesResponseCheckConflictsItemCase13Code;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  reason?: string | undefined;
-}
-export type GetPromotionChangesResponseCheckConflictsItemCase14Project =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase14InstanceProject =
-  PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
-export type GetPromotionChangesResponseCheckConflictsItemCase14Kind = "workflow" | "folder";
-export type GetPromotionChangesResponseCheckConflictsItemCase14Code = "moved";
-export interface GetPromotionChangesResponseCheckConflictsItemCase14 {
-  id: string;
-  name: string;
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  projectExists: boolean;
-  instanceProject: PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
-  kind: GetPromotionChangesResponseCheckConflictsItemCase14Kind;
-  code: GetPromotionChangesResponseCheckConflictsItemCase14Code;
-}
 export type GetPromotionChangesResponseCheckConflictsItem =
-  | GetPromotionChangesResponseCheckConflictsItemCase0
-  | GetPromotionChangesResponseCheckConflictsItemCase1
-  | GetPromotionChangesResponseCheckConflictsItemCase2
-  | GetPromotionChangesResponseCheckConflictsItemCase3
-  | GetPromotionChangesResponseCheckConflictsItemCase4
-  | GetPromotionChangesResponseCheckConflictsItemCase5
-  | GetPromotionChangesResponseCheckConflictsItemCase6
-  | GetPromotionChangesResponseCheckConflictsItemCase7
-  | GetPromotionChangesResponseCheckConflictsItemCase8
-  | GetPromotionChangesResponseCheckConflictsItemCase9
-  | GetPromotionChangesResponseCheckConflictsItemCase10
-  | GetPromotionChangesResponseCheckConflictsItemCase11
-  | GetPromotionChangesResponseCheckConflictsItemCase12
-  | GetPromotionChangesResponseCheckConflictsItemCase13
-  | GetPromotionChangesResponseCheckConflictsItemCase14;
+  | PromotionCredentialMissingIdConflictGenerated
+  | PromotionCredentialConflictingTypesConflictGenerated
+  | PromotionCredentialUnknownTypeConflictGenerated
+  | PromotionCredentialTypeMismatchConflictGenerated
+  | PromotionCredentialIncompatibleUsageScopeConflictGenerated
+  | PromotionVariableMissingDefinitionConflictGenerated
+  | PromotionProjectNotTeamConflictGenerated
+  | PromotionProjectDeletionConflictGenerated
+  | PromotionDataTableDestructiveChangeConflictGenerated
+  | PromotionWorkflowConflictGenerated
+  | PromotionFolderForbiddenConflictGenerated
+  | PromotionDataTableConflictGenerated
+  | PromotionTagConflictGenerated
+  | PromotionProjectConflictGenerated
+  | PromotionMovedConflictGenerated;
 export type GetPromotionChangesResponseCheckConflictsList =
   Array<GetPromotionChangesResponseCheckConflictsItem>;
-export type GetPromotionChangesResponseCheckWarningsItemKind = "variable";
-export type GetPromotionChangesResponseCheckWarningsItemCode = "variable-shadowed";
-export type GetPromotionChangesResponseCheckWarningsItemScopeKind = "global";
-export interface GetPromotionChangesResponseCheckWarningsItemScope {
-  kind: GetPromotionChangesResponseCheckWarningsItemScopeKind;
-}
-export type GetPromotionChangesResponseCheckWarningsItemConsumersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckWarningsItemConsumersItemWorkflowsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type GetPromotionChangesResponseCheckWarningsItemConsumersItemWorkflowsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
-export interface GetPromotionChangesResponseCheckWarningsItemConsumersItem {
-  project: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-  workflows: GetPromotionChangesResponseCheckWarningsItemConsumersItemWorkflowsList;
-}
-export type GetPromotionChangesResponseCheckWarningsItemConsumersList =
-  Array<GetPromotionChangesResponseCheckWarningsItemConsumersItem>;
-export interface GetPromotionChangesResponseCheckWarningsItem {
-  kind: GetPromotionChangesResponseCheckWarningsItemKind;
-  code: GetPromotionChangesResponseCheckWarningsItemCode;
-  name: string;
-  scope: GetPromotionChangesResponseCheckWarningsItemScope;
-  consumers: GetPromotionChangesResponseCheckWarningsItemConsumersList;
-}
 export type GetPromotionChangesResponseCheckWarningsList =
-  Array<GetPromotionChangesResponseCheckWarningsItem>;
+  Array<PromotionVariableShadowedWarningGenerated>;
+/** Every credential, variable, sub-workflow and error workflow that the applied workflows use, and that is not usable on this instance after the Apply. An entry of the group `needs-action` can also be in `missingBindings`, `accessRequirements` or `conflicts`, which hold the details to resolve it. An entry of the group `outside-access` is only in this list. */
+export type GetPromotionChangesResponseCheckMissingDependenciesList =
+  Array<PromotionMissingDependencyGenerated>;
 export type GetPromotionChangesResponseCheckMovedWorkflowsItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type GetPromotionChangesResponseCheckMovedWorkflowsItemInstanceProject =
-  PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
+  PromotionMovedConflictGeneratedInstanceProject;
 export type GetPromotionChangesResponseCheckMovedWorkflowsItem =
   GetInstanceApplyChangesResponseCheckMovedWorkflowsItem;
 export type GetPromotionChangesResponseCheckMovedWorkflowsList =
   Array<GetInstanceApplyChangesResponseCheckMovedWorkflowsItem>;
 export type GetPromotionChangesResponseCheckMovedFoldersItemProject =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type GetPromotionChangesResponseCheckMovedFoldersItemInstanceProject =
-  PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject;
+  PromotionMovedConflictGeneratedInstanceProject;
 export type GetPromotionChangesResponseCheckMovedFoldersItem =
   GetInstanceApplyChangesResponseCheckMovedWorkflowsItem;
 export type GetPromotionChangesResponseCheckMovedFoldersList =
@@ -6789,9 +5676,16 @@ export interface GetPromotionChangesResponseCheck {
   accessRequirements: GetPromotionChangesResponseCheckAccessRequirementsList;
   conflicts: GetPromotionChangesResponseCheckConflictsList;
   warnings: GetPromotionChangesResponseCheckWarningsList;
+  /** Every credential, variable, sub-workflow and error workflow that the applied workflows use, and that is not usable on this instance after the Apply. An entry of the group `needs-action` can also be in `missingBindings`, `accessRequirements` or `conflicts`, which hold the details to resolve it. An entry of the group `outside-access` is only in this list. */
+  missingDependencies: GetPromotionChangesResponseCheckMissingDependenciesList;
   movedWorkflows: GetPromotionChangesResponseCheckMovedWorkflowsList;
   movedFolders: GetPromotionChangesResponseCheckMovedFoldersList;
 }
+/** Promote only. The credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that are not on the branch after the Promote. Use `consumers` to find the entries of a selection. */
+export type GetPromotionChangesResponseMissingDependenciesList =
+  Array<PromotionMissingDependencyGenerated>;
+/** Promote only. References from the workflows of this project to a credential, workflow or variable that does not exist on this instance. */
+export type GetPromotionChangesResponseWarningsList = Array<PromotionDependencyWarningGenerated>;
 export interface GetPromotionChangesResponse {
   commitSha: string | null;
   source: GetInstanceApplyChangesResponseSource;
@@ -6801,6 +5695,10 @@ export interface GetPromotionChangesResponse {
   /** Set when an open review already holds the changes of this project. The preview then lists no resources. Only a Promote that opens a review on a new branch sets it. */
   blocker?: GetPromotionChangesResponseBlocker | undefined;
   check?: GetPromotionChangesResponseCheck | undefined;
+  /** Promote only. The credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that are not on the branch after the Promote. Use `consumers` to find the entries of a selection. */
+  missingDependencies?: GetPromotionChangesResponseMissingDependenciesList | undefined;
+  /** Promote only. References from the workflows of this project to a credential, workflow or variable that does not exist on this instance. */
+  warnings?: GetPromotionChangesResponseWarningsList | undefined;
   /** A hash of what this preview shows. Send it as `expectedPreviewRevision` with Promote or Apply to run only when the preview did not change. */
   revision: string;
 }
@@ -6813,8 +5711,7 @@ export interface GetPromotionEnvironmentMissingProjectsRequest {
   /** The ID of the promotion environment. */
   promotionEnvironmentId: string;
 }
-export type GetPromotionEnvironmentMissingProjectsResponseGit =
-  ApplyPackageResultDtoGeneratedCase0Git;
+export type GetPromotionEnvironmentMissingProjectsResponseGit = PromotionAppliedResultGeneratedGit;
 export type GetPromotionEnvironmentMissingProjectsResponseDataItemIconType = "emoji" | "icon";
 export interface GetPromotionEnvironmentMissingProjectsResponseDataItemIcon {
   type: GetPromotionEnvironmentMissingProjectsResponseDataItemIconType;
@@ -6837,7 +5734,7 @@ export type GetPromotionEnvironmentMissingProjectsResponseDataList =
   Array<GetPromotionEnvironmentMissingProjectsResponseDataItem>;
 export interface GetPromotionEnvironmentMissingProjectsResponse {
   environmentId: string;
-  git: ApplyPackageResultDtoGeneratedCase0Git | null;
+  git: PromotionAppliedResultGeneratedGit | null;
   data: GetPromotionEnvironmentMissingProjectsResponseDataList;
 }
 export interface GetPromotionEnvironmentProjectsRequest {
@@ -6859,80 +5756,94 @@ export interface GetPromotionEnvironmentsRequest {
   direction?: GetPromotionEnvironmentsRequestDirection | (string & {}) | undefined;
   providerId?: string | undefined;
 }
-export type GetPromotionEnvironmentsResponseDataItemCase0Scope = "instance" | "projects";
-export type GetPromotionEnvironmentsResponseDataItemCase0RemoteSchemaVersion = 1;
-export interface GetPromotionEnvironmentsResponseDataItemCase0Remote {
-  schemaVersion: GetPromotionEnvironmentsResponseDataItemCase0RemoteSchemaVersion;
+export type PromotionApplyEnvironmentSummaryGeneratedScope = "instance" | "projects";
+export type PromotionApplyEnvironmentSummaryGeneratedRemoteSchemaVersion = 1;
+export interface PromotionApplyEnvironmentSummaryGeneratedRemote {
+  schemaVersion: PromotionApplyEnvironmentSummaryGeneratedRemoteSchemaVersion;
   remoteUrl: string;
   /** The stored repository path of a Git host remote. URL-encode it before you use it as repositoryId to list branches. Requests do not accept it. */
   repositoryPath?: string | undefined;
 }
-export type GetPromotionEnvironmentsResponseDataItemCase0ProviderType = "git" | "gitlab";
-export type GetPromotionEnvironmentsResponseDataItemCase0ProviderAuthType = "ssh-key" | "token";
-export interface GetPromotionEnvironmentsResponseDataItemCase0Provider {
+export type PromotionApplyEnvironmentSummaryGeneratedProviderType = "git" | "gitlab";
+export type PromotionApplyEnvironmentSummaryGeneratedProviderAuthType = "ssh-key" | "token";
+export interface PromotionApplyEnvironmentSummaryGeneratedProvider {
   id: string;
   name: string;
-  type: GetPromotionEnvironmentsResponseDataItemCase0ProviderType;
-  authType: GetPromotionEnvironmentsResponseDataItemCase0ProviderAuthType;
+  type: PromotionApplyEnvironmentSummaryGeneratedProviderType;
+  authType: PromotionApplyEnvironmentSummaryGeneratedProviderAuthType;
   createdAt: string;
   updatedAt: string;
 }
-export type GetPromotionEnvironmentsResponseDataItemCase0Direction = "apply";
-export type GetPromotionEnvironmentsResponseDataItemCase0SettingsSchemaVersion = 1;
-export interface GetPromotionEnvironmentsResponseDataItemCase0Settings {
-  schemaVersion: GetPromotionEnvironmentsResponseDataItemCase0SettingsSchemaVersion;
+export type PromotionApplyEnvironmentSummaryGeneratedProjectsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+/** The linked team projects with their names, ordered by project ID. Always empty for scope instance. */
+export type PromotionApplyEnvironmentSummaryGeneratedProjectsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export type PromotionApplyEnvironmentSummaryGeneratedDirection = "apply";
+export type PromotionApplyEnvironmentSummaryGeneratedSettingsSchemaVersion = 1;
+export interface PromotionApplyEnvironmentSummaryGeneratedSettings {
+  schemaVersion: PromotionApplyEnvironmentSummaryGeneratedSettingsSchemaVersion;
   branchName: string;
 }
-export interface GetPromotionEnvironmentsResponseDataItemCase0 {
+export interface PromotionApplyEnvironmentSummaryGenerated {
   id: string;
   name: string;
-  scope: GetPromotionEnvironmentsResponseDataItemCase0Scope;
-  remote: GetPromotionEnvironmentsResponseDataItemCase0Remote;
-  provider: GetPromotionEnvironmentsResponseDataItemCase0Provider;
+  scope: PromotionApplyEnvironmentSummaryGeneratedScope;
+  remote: PromotionApplyEnvironmentSummaryGeneratedRemote;
+  provider: PromotionApplyEnvironmentSummaryGeneratedProvider;
+  /** The linked team projects with their names, ordered by project ID. Always empty for scope instance. */
+  projects: PromotionApplyEnvironmentSummaryGeneratedProjectsList;
   createdAt: string;
   updatedAt: string;
-  direction: GetPromotionEnvironmentsResponseDataItemCase0Direction;
-  settings: GetPromotionEnvironmentsResponseDataItemCase0Settings;
+  direction: PromotionApplyEnvironmentSummaryGeneratedDirection;
+  settings: PromotionApplyEnvironmentSummaryGeneratedSettings;
 }
-export type GetPromotionEnvironmentsResponseDataItemCase1Scope = "instance" | "projects";
-export type GetPromotionEnvironmentsResponseDataItemCase1RemoteSchemaVersion = 1;
-export interface GetPromotionEnvironmentsResponseDataItemCase1Remote {
-  schemaVersion: GetPromotionEnvironmentsResponseDataItemCase1RemoteSchemaVersion;
+export type PromotionPromoteEnvironmentSummaryGeneratedScope = "instance" | "projects";
+export type PromotionPromoteEnvironmentSummaryGeneratedRemoteSchemaVersion = 1;
+export interface PromotionPromoteEnvironmentSummaryGeneratedRemote {
+  schemaVersion: PromotionPromoteEnvironmentSummaryGeneratedRemoteSchemaVersion;
   remoteUrl: string;
   /** The stored repository path of a Git host remote. URL-encode it before you use it as repositoryId to list branches. Requests do not accept it. */
   repositoryPath?: string | undefined;
 }
-export type GetPromotionEnvironmentsResponseDataItemCase1ProviderType = "git" | "gitlab";
-export type GetPromotionEnvironmentsResponseDataItemCase1ProviderAuthType = "ssh-key" | "token";
-export interface GetPromotionEnvironmentsResponseDataItemCase1Provider {
+export type PromotionPromoteEnvironmentSummaryGeneratedProviderType = "git" | "gitlab";
+export type PromotionPromoteEnvironmentSummaryGeneratedProviderAuthType = "ssh-key" | "token";
+export interface PromotionPromoteEnvironmentSummaryGeneratedProvider {
   id: string;
   name: string;
-  type: GetPromotionEnvironmentsResponseDataItemCase1ProviderType;
-  authType: GetPromotionEnvironmentsResponseDataItemCase1ProviderAuthType;
+  type: PromotionPromoteEnvironmentSummaryGeneratedProviderType;
+  authType: PromotionPromoteEnvironmentSummaryGeneratedProviderAuthType;
   createdAt: string;
   updatedAt: string;
 }
-export type GetPromotionEnvironmentsResponseDataItemCase1Direction = "promote";
-export type GetPromotionEnvironmentsResponseDataItemCase1SettingsSchemaVersion = 1;
-export interface GetPromotionEnvironmentsResponseDataItemCase1Settings {
-  schemaVersion: GetPromotionEnvironmentsResponseDataItemCase1SettingsSchemaVersion;
+export type PromotionPromoteEnvironmentSummaryGeneratedProjectsItem =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+/** The linked team projects with their names, ordered by project ID. Always empty for scope instance. */
+export type PromotionPromoteEnvironmentSummaryGeneratedProjectsList =
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
+export type PromotionPromoteEnvironmentSummaryGeneratedDirection = "promote";
+export type PromotionPromoteEnvironmentSummaryGeneratedSettingsSchemaVersion = 1;
+export interface PromotionPromoteEnvironmentSummaryGeneratedSettings {
+  schemaVersion: PromotionPromoteEnvironmentSummaryGeneratedSettingsSchemaVersion;
   baseBranchName: string;
   createBranchOnPromotion: boolean;
 }
-export interface GetPromotionEnvironmentsResponseDataItemCase1 {
+export interface PromotionPromoteEnvironmentSummaryGenerated {
   id: string;
   name: string;
-  scope: GetPromotionEnvironmentsResponseDataItemCase1Scope;
-  remote: GetPromotionEnvironmentsResponseDataItemCase1Remote;
-  provider: GetPromotionEnvironmentsResponseDataItemCase1Provider;
+  scope: PromotionPromoteEnvironmentSummaryGeneratedScope;
+  remote: PromotionPromoteEnvironmentSummaryGeneratedRemote;
+  provider: PromotionPromoteEnvironmentSummaryGeneratedProvider;
+  /** The linked team projects with their names, ordered by project ID. Always empty for scope instance. */
+  projects: PromotionPromoteEnvironmentSummaryGeneratedProjectsList;
   createdAt: string;
   updatedAt: string;
-  direction: GetPromotionEnvironmentsResponseDataItemCase1Direction;
-  settings: GetPromotionEnvironmentsResponseDataItemCase1Settings;
+  direction: PromotionPromoteEnvironmentSummaryGeneratedDirection;
+  settings: PromotionPromoteEnvironmentSummaryGeneratedSettings;
 }
 export type GetPromotionEnvironmentsResponseDataItem =
-  | GetPromotionEnvironmentsResponseDataItemCase0
-  | GetPromotionEnvironmentsResponseDataItemCase1;
+  | PromotionApplyEnvironmentSummaryGenerated
+  | PromotionPromoteEnvironmentSummaryGenerated;
 export type GetPromotionEnvironmentsResponseDataList =
   Array<GetPromotionEnvironmentsResponseDataItem>;
 export interface GetPromotionEnvironmentsResponse {
@@ -7038,6 +5949,108 @@ export interface GetPromotionProvidersResponse {
   data: GetPromotionProvidersResponseDataList;
   nextCursor: string | null;
 }
+export interface GetPromotionReviewRequest {
+  /** The ID of the promotion review. */
+  promotionReviewId: string;
+}
+/** The Inbox tab of the review. `closed` covers the merged and the closed reviews. */
+export type GetPromotionReviewResponseState = "open" | "closed";
+/** The state of the review. `open` and `changes_requested` come from the Git host. `merged` and `closed` are final. */
+export type GetPromotionReviewResponseReviewState =
+  | "open"
+  | "changes_requested"
+  | "merged"
+  | "closed";
+export type GetPromotionReviewResponseReviewType = "gitlab";
+export interface GetPromotionReviewResponseRequester {
+  id: string;
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+}
+export type GetPromotionReviewResponseApprover = GetPromotionReviewResponseRequester;
+/** Why the Git host data is missing. Then `title`, `webUrl` and `headCommitSha` are NULL, and `hasConflicts` is false without a check. NULL when the Git host answered. */
+export type GetPromotionReviewResponseRemoteError =
+  | "not_found"
+  | "auth"
+  | "unreachable"
+  | "no_connection";
+export interface GetPromotionReviewResponse {
+  id: string;
+  /** The Inbox tab of the review. `closed` covers the merged and the closed reviews. */
+  state: GetPromotionReviewResponseState;
+  /** The state of the review. `open` and `changes_requested` come from the Git host. `merged` and `closed` are final. */
+  reviewState: GetPromotionReviewResponseReviewState;
+  reviewType: GetPromotionReviewResponseReviewType;
+  title: string | null;
+  webUrl: string | null;
+  branchName: string | null;
+  environmentName: string | null;
+  requester: GetPromotionReviewResponseRequester | null;
+  approver: GetPromotionReviewResponseRequester | null;
+  /** Why the Git host data is missing. Then `title`, `webUrl` and `headCommitSha` are NULL, and `hasConflicts` is false without a check. NULL when the Git host answered. */
+  remoteError: GetPromotionReviewResponseRemoteError | null;
+  /** The head of the merge request on the Git host. It differs from `runCommitSha` after a push on the Git host. */
+  headCommitSha: string | null;
+  /** The commit that n8n pushed in the newest promotion. */
+  runCommitSha: string | null;
+  hasConflicts: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+export type GetPromotionReviewsRequestState = "open" | "closed";
+export interface GetPromotionReviewsRequest {
+  /** The maximum number of items to return. */
+  limit?: number | undefined;
+  /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
+  cursor?: string | undefined;
+  state?: GetPromotionReviewsRequestState | (string & {}) | undefined;
+}
+/** The Inbox tab of the review. `closed` covers the merged and the closed reviews. */
+export type GetPromotionReviewsResponseDataItemState = "open" | "closed";
+/** The state of the review. `open` and `changes_requested` come from the Git host. `merged` and `closed` are final. */
+export type GetPromotionReviewsResponseDataItemReviewState =
+  | "open"
+  | "changes_requested"
+  | "merged"
+  | "closed";
+export type GetPromotionReviewsResponseDataItemReviewType = "gitlab";
+export type GetPromotionReviewsResponseDataItemRequester = GetPromotionReviewResponseRequester;
+export type GetPromotionReviewsResponseDataItemApprover = GetPromotionReviewResponseRequester;
+/** Why the Git host data is missing. Then `title`, `webUrl` and `headCommitSha` are NULL, and `hasConflicts` is false without a check. NULL when the Git host answered. */
+export type GetPromotionReviewsResponseDataItemRemoteError =
+  | "not_found"
+  | "auth"
+  | "unreachable"
+  | "no_connection";
+export interface GetPromotionReviewsResponseDataItem {
+  id: string;
+  /** The Inbox tab of the review. `closed` covers the merged and the closed reviews. */
+  state: GetPromotionReviewsResponseDataItemState;
+  /** The state of the review. `open` and `changes_requested` come from the Git host. `merged` and `closed` are final. */
+  reviewState: GetPromotionReviewsResponseDataItemReviewState;
+  reviewType: GetPromotionReviewsResponseDataItemReviewType;
+  title: string | null;
+  webUrl: string | null;
+  branchName: string | null;
+  environmentName: string | null;
+  requester: GetPromotionReviewResponseRequester | null;
+  approver: GetPromotionReviewResponseRequester | null;
+  /** Why the Git host data is missing. Then `title`, `webUrl` and `headCommitSha` are NULL, and `hasConflicts` is false without a check. NULL when the Git host answered. */
+  remoteError: GetPromotionReviewsResponseDataItemRemoteError | null;
+  /** The head of the merge request on the Git host. It differs from `runCommitSha` after a push on the Git host. */
+  headCommitSha: string | null;
+  /** The commit that n8n pushed in the newest promotion. */
+  runCommitSha: string | null;
+  hasConflicts: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+export type GetPromotionReviewsResponseDataList = Array<GetPromotionReviewsResponseDataItem>;
+export interface GetPromotionReviewsResponse {
+  data: GetPromotionReviewsResponseDataList;
+  nextCursor: string | null;
+}
 export interface GetPromotionSettingsRequest {}
 /** Who can promote a project and see its promotion reviews. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects. */
 export type PromotionSettingsPublicDtoGeneratedWhoCanPromote =
@@ -7054,6 +6067,10 @@ export type PromotionSettingsPublicDtoGeneratedWhoCanApply =
   | "instanceAdmins"
   | "projectAdmins"
   | "projectAdminsAndEditors";
+/** Whether a promote needs a review. `whenConfigured`: each Promote environment uses its own review setting. `alwaysRequired`: every promote with a `gitlab` provider pushes a new branch and opens a merge request. A `git` provider has no reviews, so each Promote environment keeps its own setting. */
+export type PromotionSettingsPublicDtoGeneratedRequireApproval =
+  | "whenConfigured"
+  | "alwaysRequired";
 export interface PromotionSettingsPublicDtoGenerated {
   /** Who can promote a project and see its promotion reviews. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects. */
   whoCanPromote: PromotionSettingsPublicDtoGeneratedWhoCanPromote;
@@ -7061,6 +6078,12 @@ export interface PromotionSettingsPublicDtoGenerated {
   whoCanApprove: PromotionSettingsPublicDtoGeneratedWhoCanApprove;
   /** Who can apply changes into a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects. */
   whoCanApply: PromotionSettingsPublicDtoGeneratedWhoCanApply;
+  /** Whether promotion reviews are on. `false`: every promote pushes to the base branch, whatever the Promote environment and `requireApproval` say. The default is `true`. */
+  reviewsEnabled: boolean;
+  /** Whether a promote needs a review. `whenConfigured`: each Promote environment uses its own review setting. `alwaysRequired`: every promote with a `gitlab` provider pushes a new branch and opens a merge request. A `git` provider has no reviews, so each Promote environment keeps its own setting. */
+  requireApproval: PromotionSettingsPublicDtoGeneratedRequireApproval;
+  /** Whether project environments are on for this instance. */
+  projectEnvironments: boolean;
 }
 export interface GetRateLimitSettingsRequest {}
 export type RateLimitSettingsPublicDtoGeneratedEnvManagedFieldsItem =
@@ -7242,6 +6265,10 @@ export interface SecurityPolicyPublicDtoGenerated {
   sharedPersonalCredentialsCount: number;
   redactionEnforcement: SecurityPolicyPublicDtoGeneratedRedactionEnforcement;
 }
+export interface GetSkillRequest {
+  /** The ID of the skill. */
+  skillId: string;
+}
 export type GetSourceControlStatusRequestDirection = "push" | "pull";
 export interface GetSourceControlStatusRequest {
   direction: GetSourceControlStatusRequestDirection | (string & {});
@@ -7295,6 +6322,11 @@ export interface GetSourceControlStatusResponseDataItemContentImportPolicyViolat
   matchedRuleId?: string | undefined;
   projectId?: string | undefined;
   optInAvailable?: boolean | undefined;
+  limit?: number | undefined;
+  usage?: number | undefined;
+  resetsAt?: string | undefined;
+  policyId?: string | undefined;
+  policyName?: string | null | undefined;
 }
 export type GetSourceControlStatusResponseDataItemContentImportPolicyViolationsList =
   Array<GetSourceControlStatusResponseDataItemContentImportPolicyViolationsItem>;
@@ -7324,6 +6356,7 @@ export interface GetSourceControlStatusResponseDataItem {
   folderPath?: GetSourceControlStatusResponseDataItemFolderPathList | undefined;
   remoteFolderPath?: GetSourceControlStatusResponseDataItemRemoteFolderPathList | undefined;
   owner?: GetSourceControlStatusResponseDataItemOwner | undefined;
+  transferTo?: string | null | undefined;
   publishingError?: string | undefined;
   publishingErrorDetails?: GetSourceControlStatusResponseDataItemPublishingErrorDetails | undefined;
   contentImportPolicy?: GetSourceControlStatusResponseDataItemContentImportPolicy | undefined;
@@ -7431,6 +6464,7 @@ export interface GetTestRunsRequest {
   limit?: number | undefined;
   /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
   cursor?: string | undefined;
+  /** Status to filter the test runs by. */
   status?: GetTestRunsRequestStatus | (string & {}) | undefined;
 }
 export type GetTestRunsResponseDataItemStatus =
@@ -7466,7 +6500,7 @@ export interface GetTestRunsResponse {
   nextCursor: string | null;
 }
 export interface GetUserRequest {
-  /** The ID or email of the user. */
+  /** The ID or email of the user */
   userId: string;
   includeRole?: boolean | undefined;
 }
@@ -7854,6 +6888,60 @@ export interface GetWorkflowHistoryResponse {
   data: GetWorkflowHistoryResponseDataList;
   nextCursor: string | null;
 }
+export interface GetWorkflowPublicationStatusRequest {
+  /** The ID of the workflow */
+  workflowId: string;
+}
+/** `in_progress`: n8n is registering the triggers. `published`: all triggers are active. `partial`: some triggers failed. `failed`: the publication failed. The triggers of `liveVersionId` stay active, if any. `not_published`: no version is live. */
+export type GetWorkflowPublicationStatusResponseStatus =
+  | "in_progress"
+  | "published"
+  | "partial"
+  | "failed"
+  | "not_published";
+/** `activated`: the trigger is active. `failed`: n8n could not activate the trigger. */
+export type GetWorkflowPublicationStatusResponseTriggersItemStatus = "activated" | "failed";
+export interface GetWorkflowPublicationStatusResponseTriggersItem {
+  /** ID of the trigger node. */
+  nodeId: string;
+  /** `activated`: the trigger is active. `failed`: n8n could not activate the trigger. */
+  status: GetWorkflowPublicationStatusResponseTriggersItemStatus;
+  /** Why the trigger failed. `null` when the trigger is active. */
+  errorMessage: string | null;
+}
+/** The status of each trigger in the workflow. */
+export type GetWorkflowPublicationStatusResponseTriggersList =
+  Array<GetWorkflowPublicationStatusResponseTriggersItem>;
+export interface GetWorkflowPublicationStatusResponse {
+  /** `in_progress`: n8n is registering the triggers. `published`: all triggers are active. `partial`: some triggers failed. `failed`: the publication failed. The triggers of `liveVersionId` stay active, if any. `not_published`: no version is live. */
+  status: GetWorkflowPublicationStatusResponseStatus;
+  /** ID of the version in the latest publication request. If the request record is gone, the version of the trigger rows. `null` if the workflow was never published, and after an unpublish. */
+  versionId: string | null;
+  /** ID of the version whose triggers are active. `null` when no trigger is active. */
+  liveVersionId: string | null;
+  /** ID of the version that n8n is publishing now. `null` unless `status` is `in_progress`, and `null` while an unpublish is in progress. */
+  pendingVersionId: string | null;
+  /** Why the publication failed or is partial. `null` otherwise. */
+  errorMessage: string | null;
+  /** The status of each trigger in the workflow. */
+  triggers: GetWorkflowPublicationStatusResponseTriggersList;
+}
+/** Workflow field to sort by. The default is the workflow ID. Sorting by `name` ignores letter case. */
+export type GetWorkflowsRequestSortBy =
+  | "id"
+  | "name"
+  | "createdAt"
+  | "updatedAt"
+  | "active"
+  | "isArchived"
+  | "triggerCount"
+  | "activeVersionId"
+  | "versionId"
+  | "versionCounter"
+  | "description"
+  | "sourceWorkflowId";
+/** `asc` sorts ascending and `desc` sorts descending. The default is `asc`. */
+export type GetWorkflowsRequestSortOrder = "asc" | "desc";
 export interface GetWorkflowsRequest {
   /** The number of items to skip before starting to collect the result set. */
   offset?: number | undefined;
@@ -7862,11 +6950,18 @@ export interface GetWorkflowsRequest {
   /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
   cursor?: string | undefined;
   active?: boolean | undefined;
+  /** Whether the workflows are archived. Leave this parameter unset to return archived and non-archived workflows. */
+  isArchived?: boolean | undefined;
   tags?: string | undefined;
   name?: string | undefined;
   projectId?: string | undefined;
   excludePinnedData?: boolean | undefined;
+  /** Whether to add `parentFolder` to each workflow. `parentFolder` holds the ID of the folder that contains the workflow, or is `null` at the project root. */
   includeParentFolder?: boolean | undefined;
+  /** Workflow field to sort by. The default is the workflow ID. Sorting by `name` ignores letter case. */
+  sortBy?: GetWorkflowsRequestSortBy | (string & {}) | undefined;
+  /** `asc` sorts ascending and `desc` sorts descending. The default is `asc`. */
+  sortOrder?: GetWorkflowsRequestSortOrder | (string & {}) | undefined;
 }
 export type GetWorkflowsResponseDataItemNodesItemPositionList = Array<number>;
 export type GetWorkflowsResponseDataItemNodesItemParametersMap = {
@@ -8185,6 +7280,8 @@ export interface GetWorkflowVersionResponse {
   createdAt: string;
   updatedAt: string;
 }
+/** For Preferences with changed content: fail blocks import, skip keeps the destination, and replace explicitly replaces its content. Identical content is always skipped. Defaults to fail. Source and creator stay unchanged on replacement. Personal Preferences belong to the importing user. */
+export type ImportPackageRequestPreferenceConflictPolicy = "fail" | "skip" | "replace";
 /** How credential references in `requirements.credentials` are matched on the target instance. `id-only` (default) matches by id. `name-and-type` matches credentials with the exact same name and type. `type-only` matches any credential of the same type. For `name-and-type` and `type-only`, candidates are ranked by scope -- a credential owned by the target project wins over one merely shared into it, which in turn wins over a global credential; if several candidates remain in the winning scope, the most recently updated one is chosen. */
 export type ImportPackageRequestCredentialMatchingMode = "id-only" | "name-and-type" | "type-only";
 /** What to do when a credential reference cannot be resolved. `create-stub` (default) creates empty credential placeholders in the target project for missing references. `create-with-values` also creates them, seeded from the expression data bundled in the package (see the export option `credentialExportPolicy`); a reference the package carries no data for falls back to an empty stub. A credential created with package data is listed under `credentials.seeded` when the package confirms that all source data was retained. Otherwise, also when the package has no completeness flag, it is listed under `credentials.incomplete` and blocks workflow publishing with `incomplete-credential`. `create-stub` and `create-with-values` require the `credential:create` scope when the import creates a credential. `must-preexist` requires every referenced credential to already exist. */
@@ -8194,7 +7291,7 @@ export type ImportPackageRequestCredentialMissingMode =
   | "create-with-values";
 /** What to do when a credential reference matches an existing credential and the package has different values for it. `keep-existing` (default) never changes a matched credential. `overwrite` writes the package name and the expression values from the package to a matched credential that a project of the import owns. It keeps all other stored values: secrets, other fields, the OAuth connection, and array fields. It never changes a global credential that a different project owns, or a managed, end-user (resolvable) or instance-level credential. The import lists the source ids of changed credentials under `credentials.updated`. An API key needs the `credential:update` scope when the import changes a credential. `fail` rejects the import with a 409 (`credential-conflict`) when `overwrite` would change a matched credential. Every policy leaves a matched credential alone when the package values are the same as the stored values. `overwrite` and `fail` compare stored values, so they need the `credential:update` permission on each matched credential that a project of the import owns, also when it would not change. Without it, the import is rejected with `credential-update-forbidden`. */
 export type ImportPackageRequestCredentialConflictPolicy = "keep-existing" | "overwrite" | "fail";
-/** Applies to Agents, workflows and the skills of imported Agents. `new-version` replaces matched definitions and saves a changed skill as a new version. `fail` rejects the import when an Agent or workflow matches, or when a matched skill has other content. A matched skill with the same content is kept. `skip` leaves matched definitions and skills unchanged. All policies create entities and skills that have no match. A new version of a project or instance skill applies to all Agents on the instance that follow the skill, also Agents that are not in the package. A skill conflict under `fail` is an `agent-invalid` issue, so it returns 422. Matched workflows also follow the package archive state under `new-version`; this change needs `workflow:delete`. This required field replaces `workflowConflictPolicy`. The old field is rejected. */
+/** Applies to Agents, workflows, and Skills. `new-version` replaces matched definitions and saves a changed skill as a new version. `fail` rejects the import when an Agent or workflow matches, or when a matched skill has other content. A matched skill with the same content is kept. `skip` leaves matched definitions and skills unchanged. All policies create entities and skills that have no match. A new version of a project or instance skill applies to all Agents on the instance that follow the skill, also Agents that are not in the package. A standalone Skill conflict returns 409 with a `skill-conflict` issue. An Agent Skill dependency conflict returns 422 with an `agent-invalid` issue. Matched workflows also follow the package archive state under `new-version`; this change needs `workflow:delete`. This required field replaces `workflowConflictPolicy`. The old field is rejected. */
 export type ImportPackageRequestConflictPolicy = "new-version" | "fail" | "skip";
 /** Controls publication of imported Agents and workflows after definitions are saved. `preserve-published-state` (default) keeps new entities unpublished. It republishes an updated entity only if it was published and the package contains the version published at the source. `match-source` publishes the imported definition when the source publishes it. It unpublishes the destination when the source has no published version. Both policies leave publication unchanged when the source publishes a version absent from the package. `publish-all` requests publication of imported entities. `unpublish-all` leaves new entities unpublished and unpublishes updated entities. Skipped entities remain unchanged. Archived workflows remain unpublished. Publication failures do not undo saved definitions. Only the Agent revision saved by the import can be published or unpublished. This field replaces `workflowPublishingPolicy` and `agentPublishingPolicy`. The old fields are rejected. */
 export type ImportPackageRequestPublishingPolicy =
@@ -8239,9 +7336,20 @@ export type ImportPackageRequestTagConflictPolicy = "skip" | "fail" | "rename";
 export interface ImportPackageRequest {
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
+  /** For Preferences with changed content: fail blocks import, skip keeps the destination, and replace explicitly replaces its content. Identical content is always skipped. Defaults to fail. Source and creator stay unchanged on replacement. Personal Preferences belong to the importing user. */
+  preferenceConflictPolicy?:
+    | ImportPackageRequestPreferenceConflictPolicy
+    | (string & {})
+    | undefined;
+  /** JSON array of destination Preference UUIDs to remove. Personal Preferences must belong to the caller. Other Preferences remain unchanged. Requires a Preferences collection. Project IDs must belong to the destination project or package projects. */
+  deletedPreferenceIds?: string | undefined;
   /** Gzip-compressed tar package (`.n8np`). */
   package: Blob | Uint8Array | ArrayBuffer;
-  /** Target project id. Omit or send empty to import into the caller's personal project. */
+  /** Import only these Skills. Send a JSON array. An empty array selects none. Omit to use the package selection. */
+  skillIds?: string | undefined;
+  /** Explicit destination Skill removals as a JSON array. Consumers and source-managed Skills prevent removal. */
+  deletedSkillIds?: string | undefined;
+  /** Target project id. Omit or send empty to import workflows and Agents into the caller's personal project. Standalone project Preferences require an explicit projectId, which can name a team or personal project. */
   projectId?: string | undefined;
   /** Optional folder within the target project. Omit or send empty for project root. */
   folderId?: string | undefined;
@@ -8256,7 +7364,7 @@ export interface ImportPackageRequest {
     | undefined;
   /** Optional JSON object of explicit source->target id bindings, keyed by entity type. Only `credentials` is supported today: send `{"credentials":{"<packageCredentialId>":"<targetCredentialId>"}}` to map credential ids from the package to credential ids on the target instance. These explicit bindings are validated on type and applied before `credentialMatchingMode` resolution runs. */
   bindings?: string | undefined;
-  /** Applies to Agents, workflows and the skills of imported Agents. `new-version` replaces matched definitions and saves a changed skill as a new version. `fail` rejects the import when an Agent or workflow matches, or when a matched skill has other content. A matched skill with the same content is kept. `skip` leaves matched definitions and skills unchanged. All policies create entities and skills that have no match. A new version of a project or instance skill applies to all Agents on the instance that follow the skill, also Agents that are not in the package. A skill conflict under `fail` is an `agent-invalid` issue, so it returns 422. Matched workflows also follow the package archive state under `new-version`; this change needs `workflow:delete`. This required field replaces `workflowConflictPolicy`. The old field is rejected. */
+  /** Applies to Agents, workflows, and Skills. `new-version` replaces matched definitions and saves a changed skill as a new version. `fail` rejects the import when an Agent or workflow matches, or when a matched skill has other content. A matched skill with the same content is kept. `skip` leaves matched definitions and skills unchanged. All policies create entities and skills that have no match. A new version of a project or instance skill applies to all Agents on the instance that follow the skill, also Agents that are not in the package. A standalone Skill conflict returns 409 with a `skill-conflict` issue. An Agent Skill dependency conflict returns 422 with an `agent-invalid` issue. Matched workflows also follow the package archive state under `new-version`; this change needs `workflow:delete`. This required field replaces `workflowConflictPolicy`. The old field is rejected. */
   conflictPolicy: ImportPackageRequestConflictPolicy | (string & {});
   /** Controls publication of imported Agents and workflows after definitions are saved. `preserve-published-state` (default) keeps new entities unpublished. It republishes an updated entity only if it was published and the package contains the version published at the source. `match-source` publishes the imported definition when the source publishes it. It unpublishes the destination when the source has no published version. Both policies leave publication unchanged when the source publishes a version absent from the package. `publish-all` requests publication of imported entities. `unpublish-all` leaves new entities unpublished and unpublishes updated entities. Skipped entities remain unchanged. Archived workflows remain unpublished. Publication failures do not undo saved definitions. Only the Agent revision saved by the import can be published or unpublished. This field replaces `workflowPublishingPolicy` and `agentPublishingPolicy`. The old fields are rejected. */
   publishingPolicy?: ImportPackageRequestPublishingPolicy | (string & {}) | undefined;
@@ -8294,6 +7402,46 @@ export interface ImportResultDtoGeneratedPackage {
   sourceN8nVersion: string;
   sourceId: string;
 }
+export type ImportResultDtoGeneratedSkillsItemStatus =
+  | "created"
+  | "updated"
+  | "unchanged"
+  | "skipped"
+  | "deleted";
+export interface SkillSnapshotImportSummaryGeneratedMappingsItem {
+  originVersionId: string;
+  versionId: string;
+  version: number;
+}
+export type SkillSnapshotImportSummaryGeneratedMappingsList =
+  Array<SkillSnapshotImportSummaryGeneratedMappingsItem>;
+export type SkillSnapshotImportSummaryGeneratedAddedVersionIdsList = Array<string>;
+export type SkillSnapshotImportSummaryGeneratedCopyPolicy = "independent-unsynced";
+export interface SkillSnapshotImportSummaryGenerated {
+  mappings: SkillSnapshotImportSummaryGeneratedMappingsList;
+  addedVersionIds: SkillSnapshotImportSummaryGeneratedAddedVersionIdsList;
+  preservationVersionId: string | null;
+  currentVersionId: string;
+  copyPolicy: SkillSnapshotImportSummaryGeneratedCopyPolicy;
+}
+export interface ImportResultDtoGeneratedSkillsItem {
+  sourceSkillId: string;
+  localId: string;
+  name: string;
+  projectId: string | null;
+  status: ImportResultDtoGeneratedSkillsItemStatus;
+  followingAgentCount: number;
+  snapshots?: SkillSnapshotImportSummaryGenerated | undefined;
+}
+export type ImportResultDtoGeneratedSkillsList = Array<ImportResultDtoGeneratedSkillsItem>;
+export type ImportResultDtoGeneratedAgentsItemSkillRefsItemType = "skill";
+export interface ImportResultDtoGeneratedAgentsItemSkillRefsItem {
+  type: ImportResultDtoGeneratedAgentsItemSkillRefsItemType;
+  id: string;
+  versionId?: string | undefined;
+}
+export type ImportResultDtoGeneratedAgentsItemSkillRefsList =
+  Array<ImportResultDtoGeneratedAgentsItemSkillRefsItem>;
 export type ImportResultDtoGeneratedAgentsItemStatus = "created" | "updated" | "skipped";
 /** `blocked` means the imported version could not be published and no version is active (for example because the Agent or workflow uses an empty or incomplete credential, or a node type this instance does not have, or an Agent channel needs setup while publication is requested). When a prior published version remains active, `state` is `unchanged` with `skippedPublishReason` instead. `failed` means publish or unpublish was attempted but did not succeed. */
 export type ImportResultDtoGeneratedAgentsItemPublishingState =
@@ -8328,36 +7476,35 @@ export interface ImportResultDtoGeneratedAgentsItemPublishing {
     | undefined;
 }
 /** The import kept the channel connection that the destination Agent already had. */
-export type ImportResultDtoGeneratedAgentsItemChannelsItemCase0Status = "reused";
-export interface ImportResultDtoGeneratedAgentsItemChannelsItemCase0 {
+export type ImportedAgentReusedChannelGeneratedStatus = "reused";
+export interface ImportedAgentReusedChannelGenerated {
   /** Channel type, for example `slack`. */
   type: string;
   /** The import kept the channel connection that the destination Agent already had. */
-  status: ImportResultDtoGeneratedAgentsItemChannelsItemCase0Status;
+  status: ImportedAgentReusedChannelGeneratedStatus;
 }
 /** The import saved the channel settings without a connection. Set up the channel in the destination before the Agent can be published. */
-export type ImportResultDtoGeneratedAgentsItemChannelsItemCase1Status = "setup-required";
+export type ImportedAgentSetupRequiredChannelGeneratedStatus = "setup-required";
 /** `new-channel`: the destination Agent had no connection for this channel. `destination-draft`: the destination Agent has this channel, but its setup is not complete. */
-export type ImportResultDtoGeneratedAgentsItemChannelsItemCase1Reason =
-  | "new-channel"
-  | "destination-draft";
-export interface ImportResultDtoGeneratedAgentsItemChannelsItemCase1 {
+export type ImportedAgentSetupRequiredChannelGeneratedReason = "new-channel" | "destination-draft";
+export interface ImportedAgentSetupRequiredChannelGenerated {
   /** Channel type, for example `slack`. */
   type: string;
   /** The import saved the channel settings without a connection. Set up the channel in the destination before the Agent can be published. */
-  status: ImportResultDtoGeneratedAgentsItemChannelsItemCase1Status;
+  status: ImportedAgentSetupRequiredChannelGeneratedStatus;
   /** `new-channel`: the destination Agent had no connection for this channel. `destination-draft`: the destination Agent has this channel, but its setup is not complete. */
-  reason: ImportResultDtoGeneratedAgentsItemChannelsItemCase1Reason;
+  reason: ImportedAgentSetupRequiredChannelGeneratedReason;
   /** Link to the destination Agent, where you can set up the channel. */
   setupUrl: string;
 }
 export type ImportResultDtoGeneratedAgentsItemChannelsItem =
-  | ImportResultDtoGeneratedAgentsItemChannelsItemCase0
-  | ImportResultDtoGeneratedAgentsItemChannelsItemCase1;
+  | ImportedAgentReusedChannelGenerated
+  | ImportedAgentSetupRequiredChannelGenerated;
 /** Channel outcome for each external channel in the imported definition. A credential from the package never connects a channel. Empty for skipped Agents. */
 export type ImportResultDtoGeneratedAgentsItemChannelsList =
   Array<ImportResultDtoGeneratedAgentsItemChannelsItem>;
 export interface ImportResultDtoGeneratedAgentsItem {
+  skillRefs?: ImportResultDtoGeneratedAgentsItemSkillRefsList | undefined;
   /** Agent ID in the package. */
   sourceAgentId: string;
   /** Agent ID on the target instance. New Agents use the package ID. Updated and skipped Agents keep their destination ID. */
@@ -8373,12 +7520,55 @@ export interface ImportResultDtoGeneratedAgentsItem {
   channels: ImportResultDtoGeneratedAgentsItemChannelsList;
 }
 export type ImportResultDtoGeneratedAgentsList = Array<ImportResultDtoGeneratedAgentsItem>;
+export type ImportedProjectPreferenceGeneratedScope = "project";
+export type ImportedProjectPreferenceGeneratedStatus =
+  | "created"
+  | "updated"
+  | "deleted"
+  | "skipped";
+export interface ImportedProjectPreferenceGenerated {
+  id: string;
+  scope: ImportedProjectPreferenceGeneratedScope;
+  projectId: string;
+  status: ImportedProjectPreferenceGeneratedStatus;
+}
+export type ImportedInstanceOrUserPreferenceGeneratedScope = "instance" | "user";
+export type ImportedInstanceOrUserPreferenceGeneratedStatus =
+  | "created"
+  | "updated"
+  | "deleted"
+  | "skipped";
+export interface ImportedInstanceOrUserPreferenceGenerated {
+  id: string;
+  scope: ImportedInstanceOrUserPreferenceGeneratedScope;
+  status: ImportedInstanceOrUserPreferenceGeneratedStatus;
+}
+export type ImportResultDtoGeneratedPreferencesItem =
+  | ImportedProjectPreferenceGenerated
+  | ImportedInstanceOrUserPreferenceGenerated;
+export type ImportResultDtoGeneratedPreferencesList =
+  Array<ImportResultDtoGeneratedPreferencesItem>;
+export interface ImportResultDtoGeneratedCountsPreferences {
+  created: number;
+  updated: number;
+  removed: number;
+  skipped: number;
+}
+export interface ImportResultDtoGeneratedCountsSkills {
+  created: number;
+  updated: number;
+  unchanged: number;
+  skipped: number;
+  deleted: number;
+}
 export interface ImportResultDtoGeneratedCountsAgents {
   created: number;
   updated: number;
   skipped: number;
 }
 export interface ImportResultDtoGeneratedCounts {
+  preferences?: ImportResultDtoGeneratedCountsPreferences | undefined;
+  skills?: ImportResultDtoGeneratedCountsSkills | undefined;
   agents: ImportResultDtoGeneratedCountsAgents;
 }
 /** `blocked` means the imported version could not be published and no version is active (for example because the Agent or workflow uses an empty or incomplete credential, or a node type this instance does not have, or an Agent channel needs setup while publication is requested). When a prior published version remains active, `state` is `unchanged` with `skippedPublishReason` instead. `failed` means publish or unpublish was attempted but did not succeed. */
@@ -8524,8 +7714,7 @@ export interface ImportResultDtoGeneratedCredentials {
   /** Source credential ids whose matched credential this import changed under `credentialConflictPolicy=overwrite`. These ids are not listed under `matched`. Empty for other policies. */
   updated: ImportResultDtoGeneratedCredentialsUpdatedList;
 }
-export type ImportResultDtoGeneratedDataTables =
-  ApplyPackageResultDtoGeneratedCase0CountsDataTables;
+export type ImportResultDtoGeneratedDataTables = PromotionAppliedResultGeneratedCountsDataTables;
 /** Variable names that resolved to an existing variable (importing project's scope first, then global) and were left untouched. A resolved variable this import rewrote is listed under `updated` instead. */
 export type ImportResultDtoGeneratedVariablesMatchedList = Array<string>;
 /** Variable names still unresolved after import. Under `variableMissingMode=do-nothing` these are warnings -- the import still succeeds and nothing is created. A successful `create-stub` or `create-with-value` import normally leaves this empty. */
@@ -8574,7 +7763,9 @@ export interface ImportResultDtoGeneratedTags {
 }
 export interface ImportResultDtoGenerated {
   package: ImportResultDtoGeneratedPackage;
+  skills?: ImportResultDtoGeneratedSkillsList | undefined;
   agents: ImportResultDtoGeneratedAgentsList;
+  preferences?: ImportResultDtoGeneratedPreferencesList | undefined;
   counts: ImportResultDtoGeneratedCounts;
   workflows: ImportResultDtoGeneratedWorkflowsList;
   /** Workflows removed from the target during this import. */
@@ -8589,12 +7780,14 @@ export interface ImportResultDtoGenerated {
   bindings: ImportResultDtoGeneratedBindings;
   /** Source credential ids grouped by whether they matched an existing credential, were created as empty stubs, seeded credentials, or incomplete credentials, or matched a credential that this import updated. Full source->target id mapping is in `bindings.credentials`. */
   credentials: ImportResultDtoGeneratedCredentials;
-  dataTables: ApplyPackageResultDtoGeneratedCase0CountsDataTables;
+  dataTables: PromotionAppliedResultGeneratedCountsDataTables;
   /** Resolution of the package's variable requirements. Names only -- values never travel in the response. For project packages these arrays are package-level unions of per-destination outcomes and may overlap (for example, a name may be created with a value in one project and stubbed in another); classification under concurrent external writes is best-effort. */
   variables: ImportResultDtoGeneratedVariables;
   /** Resolution of the tags referenced by the imported workflows, matched by source id. Tag names only. */
   tags: ImportResultDtoGeneratedTags;
 }
+/** For Preferences with changed content: fail blocks import, skip keeps the destination, and replace explicitly replaces its content. Identical content is always skipped. Defaults to fail. Source and creator stay unchanged on replacement. Personal Preferences belong to the importing user. */
+export type ImportPackageSelectionRequestPreferenceConflictPolicy = "fail" | "skip" | "replace";
 /** What happens when a selected workflow matches an existing workflow by source id in the target project. `new-version` (default) updates it and creates a new version; `fail` rejects the import when any matching workflow exists; `skip` leaves matching workflows unchanged. An archive state change also needs the `workflow:delete` scope. */
 export type ImportPackageSelectionRequestConflictPolicy = "new-version" | "fail" | "skip";
 /** Controls IDs for newly created workflows. Only `source` is supported. It uses the package ID. An ID already used by an unmatched workflow, in any project, blocks the import. Matched workflows keep their destination ID. */
@@ -8604,8 +7797,21 @@ export type ImportPackageSelectionRequestOverwriteDeletionPolicy = "archive" | "
 export interface ImportPackageSelectionRequest {
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
+  /** For Preferences with changed content: fail blocks import, skip keeps the destination, and replace explicitly replaces its content. Identical content is always skipped. Defaults to fail. Source and creator stay unchanged on replacement. Personal Preferences belong to the importing user. */
+  preferenceConflictPolicy?:
+    | ImportPackageSelectionRequestPreferenceConflictPolicy
+    | (string & {})
+    | undefined;
+  /** JSON array of destination Preference UUIDs to remove. Personal Preferences must belong to the caller. Other Preferences remain unchanged. Requires a Preferences collection. Project IDs must belong to the destination project or package projects. */
+  deletedPreferenceIds?: string | undefined;
   /** Gzip-compressed tar package (`.n8np`). */
   package: Blob | Uint8Array | ArrayBuffer;
+  /** JSON array of Preference UUIDs to import. Omit to import no Preferences. Project Preferences must belong to selectedProjectId. Instance and personal Preferences can be selected explicitly. */
+  selectedPreferenceIds?: string | undefined;
+  /** Source Skill IDs to import as a JSON array. Omit or send an empty array to leave Skills unselected. */
+  selectedSkillIds?: string | undefined;
+  /** Destination Skill IDs to remove as a JSON array. Consumer references and source-managed destinations block removal. */
+  deletedSkillIds?: string | undefined;
   /** Id of the single source project the selection is scoped to, as it appears in the package. */
   selectedProjectId: string;
   /** JSON-encoded array of source workflow ids to import from `selectedProjectId`, e.g. `["wf-1","wf-2"]`. An empty array (`[]`) is allowed -- useful for a delete-only request. Ids outside the scoped project are dropped. */
@@ -8675,6 +7881,51 @@ export interface InstallPackageResponse {
   /** Node types from this package that a node type policy blocks. The install does not fail because of a policy. Absent when no policy was evaluated, for example when node type policies are not licensed. An empty nodeTypes list means that no policy blocks a node type from this package. */
   policyRestrictions?: InstallPackageResponsePolicyRestrictions | undefined;
 }
+export type ListAgentExecutionsRequestStatus =
+  | "running"
+  | "success"
+  | "error"
+  | "cancelled"
+  | "interrupted"
+  | "awaiting";
+export interface ListAgentExecutionsRequest {
+  /** The ID of the agent. */
+  agentId: string;
+  /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
+  cursor?: string | undefined;
+  /** The maximum number of items to return. */
+  limit?: number | undefined;
+  sessionId?: string | undefined;
+  status?: ListAgentExecutionsRequestStatus | (string & {}) | undefined;
+}
+export type ListAgentExecutionsResponseDataItemStatus =
+  | "running"
+  | "success"
+  | "error"
+  | "cancelled"
+  | "interrupted"
+  | "awaiting";
+export interface ListAgentExecutionsResponseDataItemUsage {
+  promptTokens: number | null;
+  completionTokens: number | null;
+  totalTokens: number | null;
+  cost: number | null;
+}
+export interface ListAgentExecutionsResponseDataItem {
+  executionId: string;
+  sessionId: string;
+  status: ListAgentExecutionsResponseDataItemStatus;
+  source: string | null;
+  createdAt: string;
+  startedAt: string | null;
+  stoppedAt: string | null;
+  usage: ListAgentExecutionsResponseDataItemUsage;
+}
+export type ListAgentExecutionsResponseDataList = Array<ListAgentExecutionsResponseDataItem>;
+export interface ListAgentExecutionsResponse {
+  data: ListAgentExecutionsResponseDataList;
+  nextCursor: string | null;
+}
 export interface ListAgentsRequest {
   /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
   cursor?: string | undefined;
@@ -8696,6 +7947,32 @@ export interface ListAgentsResponseDataItem {
 export type ListAgentsResponseDataList = Array<ListAgentsResponseDataItem>;
 export interface ListAgentsResponse {
   data: ListAgentsResponseDataList;
+  nextCursor: string | null;
+}
+export interface ListAgentVersionsRequest {
+  /** The ID of the agent. */
+  agentId: string;
+  /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
+  cursor?: string | undefined;
+  /** The maximum number of items to return. */
+  limit?: number | undefined;
+}
+export type ListAgentVersionsResponseDataItemLastPublished = GetAgentVersionResponseLastPublished;
+export interface ListAgentVersionsResponseDataItem {
+  versionId: string;
+  agentId: string;
+  name: string | null;
+  description: string | null;
+  author: string;
+  createdAt: string;
+  updatedAt: string;
+  isActive: boolean;
+  isCurrent: boolean;
+  lastPublished?: GetAgentVersionResponseLastPublished | undefined;
+}
+export type ListAgentVersionsResponseDataList = Array<ListAgentVersionsResponseDataItem>;
+export interface ListAgentVersionsResponse {
+  data: ListAgentVersionsResponseDataList;
   nextCursor: string | null;
 }
 export type ListAiPreferencesRequestScope = "user" | "project" | "instance";
@@ -8734,26 +8011,10 @@ export type ListCredentialTypePolicyDocumentsResponseDataItemRulesItemAction =
   | "allow"
   | "deny"
   | "delegate";
-export type ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase0Kind = "name";
-export interface ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase0 {
-  kind: ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase1Kind = "package";
-export interface ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase1 {
-  kind: ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase2Kind = "extends";
-/** Matches the named credential type and every type that extends it */
-export interface ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase2 {
-  kind: ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase2Kind;
-  value: string;
-}
 export type ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelector =
-  | ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase0
-  | ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase1
-  | ListCredentialTypePolicyDocumentsResponseDataItemRulesItemSelectorCase2;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated
+  | PolicyExtendsSelectorGenerated;
 export interface ListCredentialTypePolicyDocumentsResponseDataItemRulesItem {
   id: string;
   action: ListCredentialTypePolicyDocumentsResponseDataItemRulesItemAction;
@@ -8886,6 +8147,52 @@ export interface ListDataTablesResponse {
   /** Paginate through data tables by setting the cursor parameter to a nextCursor attribute returned by a previous request. Default value fetches the first "page" of the collection. */
   nextCursor: string | null;
 }
+export interface ListExecutionLimitPoliciesRequest {
+  /** The maximum number of items to return. */
+  limit?: number | undefined;
+  /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
+  cursor?: string | undefined;
+}
+/** The period over which each project counts its executions. */
+export type ListExecutionLimitPoliciesResponseDataItemPeriodUnit = "day" | "week" | "month";
+export interface ListExecutionLimitPoliciesResponseDataItem {
+  /** The ID of the policy. */
+  id: string;
+  /** The name of the policy. Each policy has a different name. */
+  name: string;
+  /** The period over which each project counts its executions. */
+  periodUnit: ListExecutionLimitPoliciesResponseDataItemPeriodUnit;
+  /** Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number. */
+  maxExecutions: number | null;
+  /** The number of projects that have this policy. */
+  projectCount: number;
+}
+export type ListExecutionLimitPoliciesResponseDataList =
+  Array<ListExecutionLimitPoliciesResponseDataItem>;
+export interface ListExecutionLimitPoliciesResponse {
+  data: ListExecutionLimitPoliciesResponseDataList;
+  nextCursor: string | null;
+}
+export interface ListExecutionLimitPolicyProjectsRequest {
+  /** The ID of the execution limit policy. */
+  policyId: string;
+  /** The maximum number of items to return. */
+  limit?: number | undefined;
+  /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
+  cursor?: string | undefined;
+}
+export interface ListExecutionLimitPolicyProjectsResponseDataItem {
+  /** The ID of the project. */
+  id: string;
+  /** The name of the project. */
+  name: string;
+}
+export type ListExecutionLimitPolicyProjectsResponseDataList =
+  Array<ListExecutionLimitPolicyProjectsResponseDataItem>;
+export interface ListExecutionLimitPolicyProjectsResponse {
+  data: ListExecutionLimitPolicyProjectsResponseDataList;
+  nextCursor: string | null;
+}
 /** Sort order for results. */
 export type ListFoldersRequestSortBy =
   | "name:asc"
@@ -8897,10 +8204,15 @@ export type ListFoldersRequestSortBy =
 export interface ListFoldersRequest {
   /** The ID of the project, or `personal` for the calling user's own personal project. */
   projectId: string;
+  /** JSON-encoded filter object. Supported fields -- parentFolderId, name, tags (array of tag names), excludeFolderIdAndDescendants. */
   filter?: string | undefined;
+  /** JSON-encoded array of fields to include. Valid fields -- id, name, createdAt, updatedAt, project, tags, parentFolder, workflowCount, subFolderCount, path. */
   select?: string | undefined;
+  /** Sort order for results. */
   sortBy?: ListFoldersRequestSortBy | (string & {}) | undefined;
+  /** Number of items to skip for pagination. Defaults to 0. */
   skip?: string | undefined;
+  /** Number of items to return. Defaults to 10. */
   take?: string | undefined;
 }
 export type ListFoldersResponseDataItemHomeProjectType = "personal" | "team";
@@ -8924,9 +8236,9 @@ export interface ListFoldersResponseDataItemParentFolder {
   parentFolderId: string | null;
 }
 export type ListFoldersResponseDataItemTagsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type ListFoldersResponseDataItemTagsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
 /** Names of every folder from the project root down to this folder. */
 export type ListFoldersResponseDataItemPathList = Array<string>;
 export interface ListFoldersResponseDataItem {
@@ -8961,19 +8273,9 @@ export type ListNodeTypePolicyDocumentsResponseDataItemRulesItemAction =
   | "allow"
   | "deny"
   | "delegate";
-export type ListNodeTypePolicyDocumentsResponseDataItemRulesItemSelectorCase0Kind = "name";
-export interface ListNodeTypePolicyDocumentsResponseDataItemRulesItemSelectorCase0 {
-  kind: ListNodeTypePolicyDocumentsResponseDataItemRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type ListNodeTypePolicyDocumentsResponseDataItemRulesItemSelectorCase1Kind = "package";
-export interface ListNodeTypePolicyDocumentsResponseDataItemRulesItemSelectorCase1 {
-  kind: ListNodeTypePolicyDocumentsResponseDataItemRulesItemSelectorCase1Kind;
-  value: string;
-}
 export type ListNodeTypePolicyDocumentsResponseDataItemRulesItemSelector =
-  | ListNodeTypePolicyDocumentsResponseDataItemRulesItemSelectorCase0
-  | ListNodeTypePolicyDocumentsResponseDataItemRulesItemSelectorCase1;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated;
 export interface ListNodeTypePolicyDocumentsResponseDataItemRulesItem {
   id: string;
   action: ListNodeTypePolicyDocumentsResponseDataItemRulesItemAction;
@@ -8996,6 +8298,78 @@ export interface ListNodeTypePolicyDocumentsResponse {
   data: ListNodeTypePolicyDocumentsResponseDataList;
   nextCursor: string | null;
 }
+export interface ListProjectExecutionUsageRequest {
+  /** The maximum number of items to return. */
+  limit?: number | undefined;
+  /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
+  cursor?: string | undefined;
+}
+/** The period of the policy of the project. */
+export type ListProjectExecutionUsageResponseDataItemPeriodUnit = "day" | "week" | "month";
+/** Where the limit of the project comes from: `project` (the limits of this project only) or `policy` (a named policy). */
+export type ListProjectExecutionUsageResponseDataItemSource = "project" | "policy";
+export interface ListProjectExecutionUsageResponseDataItem {
+  /** The period of the policy of the project. */
+  periodUnit: ListProjectExecutionUsageResponseDataItemPeriodUnit;
+  /** The first UTC day of the current period. */
+  periodStart: string;
+  /** Start of the next period, at 00:00 UTC. */
+  resetsAt: string;
+  /** Maximum executions allowed for the project per period. Null when the policy has no maximum. */
+  maxExecutions: number | null;
+  /** Workflow executions counted in the current period. */
+  workflowExecutions: number;
+  /** Executions left before the limit is reached, never below 0. Null when the policy has no maximum. */
+  remaining: number | null;
+  /** The ID of the team project. */
+  projectId: string;
+  /** Where the limit of the project comes from: `project` (the limits of this project only) or `policy` (a named policy). */
+  source: ListProjectExecutionUsageResponseDataItemSource;
+  /** The ID of the named policy when `source` is `policy`, else null. */
+  policyId: string | null;
+  /** The name of the named policy when `source` is `policy`, else null. */
+  policyName: string | null;
+}
+export type ListProjectExecutionUsageResponseDataList =
+  Array<ListProjectExecutionUsageResponseDataItem>;
+export interface ListProjectExecutionUsageResponse {
+  data: ListProjectExecutionUsageResponseDataList;
+  nextCursor: string | null;
+}
+export interface ListSkillsRequest {
+  /** Paginate by setting the cursor parameter to the nextCursor attribute returned by the previous request's response. Default value fetches the first "page" of the collection. See pagination for more detail. */
+  cursor?: string | undefined;
+  /** The maximum number of items to return. */
+  limit?: number | undefined;
+  projectId?: string | undefined;
+}
+export type ListSkillsResponseDataItemScope = "project" | "instance";
+export type ListSkillsResponseDataItemSource =
+  | "ui"
+  | "agent"
+  | "mcp"
+  | "assistant"
+  | "import"
+  | "github"
+  | "api";
+export interface ListSkillsResponseDataItem {
+  id: string;
+  name: string;
+  description: string;
+  scope: ListSkillsResponseDataItemScope;
+  projectId: string | null;
+  source: ListSkillsResponseDataItemSource;
+  latestVersion: number;
+  availableToAssistant: boolean;
+  availableToMCP: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+export type ListSkillsResponseDataList = Array<ListSkillsResponseDataItem>;
+export interface ListSkillsResponse {
+  data: ListSkillsResponseDataList;
+  nextCursor: string | null;
+}
 export interface MoveRoleMappingRuleRequest {
   /** The ID of the role mapping rule. */
   roleMappingRuleId: string;
@@ -9011,8 +8385,13 @@ export interface PromotePackageRequest {
   /** Message for the promotion commit. If you omit it, the commit uses a generated message. */
   commitMessage?: string | undefined;
   force?: boolean | undefined;
+  /** The `revision` of the reviewed Promote check. The Promote reads the check again. When it differs, the Promote returns status `preview-changed` and pushes nothing. */
+  expectedPreviewRevision?: string | undefined;
+  /** Promotes without the dependencies in `missingDependencies`. Without it, a Promote that has missing dependencies returns status `missing-dependencies` and pushes nothing. Without `expectedPreviewRevision`, it covers every missing dependency when the Promote runs, including those that are not in the reviewed result. */
+  confirmMissingDependencies?: boolean | undefined;
 }
-export interface PromotePackageResponseCounts {
+export type PromotionPromotedResultGeneratedStatus = "promoted";
+export interface PromotionPromotedResultGeneratedCounts {
   workflows: number;
   folders: number;
   credentials: number;
@@ -9020,31 +8399,59 @@ export interface PromotePackageResponseCounts {
   variables: number;
   tags: number;
 }
-export type PromotePackageResponseGit = ApplyPackageResultDtoGeneratedCase0Git;
-export interface PromotePackageResponseReview {
+export type PromotionPromotedResultGeneratedGit = PromotionAppliedResultGeneratedGit;
+export interface PromotionPromotedResultGeneratedReview {
   reviewId: string;
   number: number;
   webUrl: string;
 }
-export interface PromotePackageResponseWarningsItem {
+export interface PromotionPromotedResultGeneratedWarningsItem {
   message: string;
   linkUrl?: string | undefined;
 }
-export type PromotePackageResponseWarningsList = Array<PromotePackageResponseWarningsItem>;
-export interface PromotePackageResponse {
+export type PromotionPromotedResultGeneratedWarningsList =
+  Array<PromotionPromotedResultGeneratedWarningsItem>;
+/** The confirmed missing dependencies. The branch does not hold them. */
+export type PromotionPromotedResultGeneratedMissingDependenciesList =
+  Array<PromotionMissingDependencyGenerated>;
+export interface PromotionPromotedResultGenerated {
+  status: PromotionPromotedResultGeneratedStatus;
   environmentId: string;
-  counts: PromotePackageResponseCounts;
-  git: ApplyPackageResultDtoGeneratedCase0Git;
-  review?: PromotePackageResponseReview | undefined;
-  warnings?: PromotePackageResponseWarningsList | undefined;
+  counts: PromotionPromotedResultGeneratedCounts;
+  git: PromotionAppliedResultGeneratedGit;
+  review?: PromotionPromotedResultGeneratedReview | undefined;
+  warnings?: PromotionPromotedResultGeneratedWarningsList | undefined;
+  /** The confirmed missing dependencies. The branch does not hold them. */
+  missingDependencies: PromotionPromotedResultGeneratedMissingDependenciesList;
 }
+export type PromotionPromotePreviewChangedResultGeneratedStatus = "preview-changed";
+export interface PromotionPromotePreviewChangedResultGenerated {
+  status: PromotionPromotePreviewChangedResultGeneratedStatus;
+  environmentId: string;
+}
+export type PromotionPromoteMissingDependenciesResultGeneratedStatus = "missing-dependencies";
+export type PromotionPromoteMissingDependenciesResultGeneratedMissingDependenciesList =
+  Array<PromotionMissingDependencyGenerated>;
+export type PromotionPromoteMissingDependenciesResultGeneratedDependencyWarningsList =
+  Array<PromotionDependencyWarningGenerated>;
+export interface PromotionPromoteMissingDependenciesResultGenerated {
+  status: PromotionPromoteMissingDependenciesResultGeneratedStatus;
+  environmentId: string;
+  missingDependencies: PromotionPromoteMissingDependenciesResultGeneratedMissingDependenciesList;
+  dependencyWarnings: PromotionPromoteMissingDependenciesResultGeneratedDependencyWarningsList;
+}
+export type PromotePackageResultDtoGenerated =
+  | PromotionPromotedResultGenerated
+  | PromotionPromotePreviewChangedResultGenerated
+  | PromotionPromoteMissingDependenciesResultGenerated;
+export type PromotePackageResponse = PromotePackageResultDtoGenerated;
 export type PromoteProjectSelectionRequestWorkflowIdsList = Array<string>;
 /** Folders of the project to promote. Promote writes a selected folder with its current name and place, even when it is empty. */
 export type PromoteProjectSelectionRequestFolderIdsList = Array<string>;
 /** Credentials that the project owns, to promote without a selected workflow that uses them. Promote writes a credential under the folder of its owner project. It never writes secret values. */
 export type PromoteProjectSelectionRequestCredentialIdsList = Array<string>;
 export interface PromoteProjectSelectionRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
@@ -9057,32 +8464,10 @@ export interface PromoteProjectSelectionRequest {
   commitMessage?: string | undefined;
   /** The `revision` of the reviewed preview. The operation builds the preview again. When it differs, the operation returns status `preview-changed` and changes nothing. */
   expectedPreviewRevision?: string | undefined;
+  /** Promotes without the dependencies in `missingDependencies`. Without it, a Promote that has missing dependencies returns status `missing-dependencies` and pushes nothing. Without `expectedPreviewRevision`, it covers every missing dependency when the Promote runs, including those that are not in the reviewed result. */
+  confirmMissingDependencies?: boolean | undefined;
 }
-export type PromoteProjectSelectionResponseBodyCase0Counts = PromotePackageResponseCounts;
-export type PromoteProjectSelectionResponseBodyCase0Git = ApplyPackageResultDtoGeneratedCase0Git;
-export type PromoteProjectSelectionResponseBodyCase0Review = PromotePackageResponseReview;
-export type PromoteProjectSelectionResponseBodyCase0WarningsItem =
-  PromotePackageResponseWarningsItem;
-export type PromoteProjectSelectionResponseBodyCase0WarningsList =
-  Array<PromotePackageResponseWarningsItem>;
-export type PromoteProjectSelectionResponseBodyCase0Status = "promoted";
-export interface PromoteProjectSelectionResponseBodyCase0 {
-  environmentId: string;
-  counts: PromotePackageResponseCounts;
-  git: ApplyPackageResultDtoGeneratedCase0Git;
-  review?: PromotePackageResponseReview | undefined;
-  warnings?: PromoteProjectSelectionResponseBodyCase0WarningsList | undefined;
-  status: PromoteProjectSelectionResponseBodyCase0Status;
-}
-export type PromoteProjectSelectionResponseBodyCase1Status = "preview-changed";
-export interface PromoteProjectSelectionResponseBodyCase1 {
-  status: PromoteProjectSelectionResponseBodyCase1Status;
-  environmentId: string;
-}
-export type PromoteProjectSelectionResponseBody =
-  | PromoteProjectSelectionResponseBodyCase0
-  | PromoteProjectSelectionResponseBodyCase1;
-export type PromoteProjectSelectionResponse = PromoteProjectSelectionResponseBody;
+export type PromoteProjectSelectionResponse = PromotePackageResultDtoGenerated;
 export interface PublishAgentRequest {
   /** The ID of the agent. */
   agentId: string;
@@ -9424,6 +8809,7 @@ export interface PullSourceControlResponseBodyItem {
   folderPath?: PullSourceControlResponseBodyItemFolderPathList | undefined;
   remoteFolderPath?: PullSourceControlResponseBodyItemRemoteFolderPathList | undefined;
   owner?: PullSourceControlResponseBodyItemOwner | undefined;
+  transferTo?: string | null | undefined;
   publishingError?: string | undefined;
   publishingErrorDetails?: PullSourceControlResponseBodyItemPublishingErrorDetails | undefined;
   contentImportPolicy?: PullSourceControlResponseBodyItemContentImportPolicy | undefined;
@@ -9518,6 +8904,7 @@ export interface PushSourceControlResponseDataItem {
   folderPath?: PushSourceControlResponseDataItemFolderPathList | undefined;
   remoteFolderPath?: PushSourceControlResponseDataItemRemoteFolderPathList | undefined;
   owner?: PushSourceControlResponseDataItemOwner | undefined;
+  transferTo?: string | null | undefined;
   publishingError?: string | undefined;
   publishingErrorDetails?: PushSourceControlResponseDataItemPublishingErrorDetails | undefined;
   contentImportPolicy?: PushSourceControlResponseDataItemContentImportPolicy | undefined;
@@ -9527,26 +8914,10 @@ export interface PushSourceControlResponse {
   data: PushSourceControlResponseDataList;
 }
 export type PutCredentialTypeInstancePolicyRequestRulesItemAction = "allow" | "deny" | "delegate";
-export type PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase0Kind = "name";
-export interface PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase0 {
-  kind: PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase1Kind = "package";
-export interface PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase1 {
-  kind: PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase2Kind = "extends";
-/** Matches the named credential type and every type that extends it */
-export interface PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase2 {
-  kind: PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase2Kind;
-  value: string;
-}
 export type PutCredentialTypeInstancePolicyRequestRulesItemSelector =
-  | PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase0
-  | PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase1
-  | PutCredentialTypeInstancePolicyRequestRulesItemSelectorCase2;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated
+  | PolicyExtendsSelectorGenerated;
 export interface PutCredentialTypeInstancePolicyRequestRulesItem {
   id: string;
   action: PutCredentialTypeInstancePolicyRequestRulesItemAction | (string & {});
@@ -9560,90 +8931,11 @@ export interface PutCredentialTypeInstancePolicyRequest {
   defaultAction: PutCredentialTypeInstancePolicyRequestDefaultAction | (string & {});
   version: number;
 }
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemAction =
-  | "allow"
-  | "deny"
-  | "delegate";
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase0Kind =
-  "name";
-export interface CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase0 {
-  kind: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase1Kind =
-  "package";
-export interface CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase1 {
-  kind: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase2Kind =
-  "extends";
-/** Matches the named credential type and every type that extends it */
-export interface CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase2 {
-  kind: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase2Kind;
-  value: string;
-}
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelector =
-  | CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase0
-  | CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase1
-  | CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase2;
-export interface CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItem {
-  id: string;
-  action: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemAction;
-  selector: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelector;
-}
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesList =
-  Array<CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItem>;
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedDefaultAction =
-  | "allow"
-  | "deny"
-  | "delegate";
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase0Kind =
-  "shadowed";
-export interface CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase0 {
-  kind: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase0Kind;
-  ruleId: string;
-  shadowedByRuleId: string;
-}
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase1Kind =
-  "notLoaded";
-export interface CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase1 {
-  kind: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase1Kind;
-  ruleId: string;
-}
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItem =
-  | CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase0
-  | CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase1;
-export type CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsList =
-  Array<CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItem>;
-export interface CredentialTypePolicyEffectiveWriteResultPublicDtoGenerated {
-  scopeId: string | null;
-  rules: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesList;
-  defaultAction: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedDefaultAction;
-  version: number;
-  warnings: CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsList;
-}
 export type PutCredentialTypeProjectPolicyRequestRulesItemAction = "allow" | "deny";
-export type PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase0Kind = "name";
-export interface PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase0 {
-  kind: PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase1Kind = "package";
-export interface PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase1 {
-  kind: PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase2Kind = "extends";
-/** Matches the named credential type and every type that extends it */
-export interface PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase2 {
-  kind: PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase2Kind;
-  value: string;
-}
 export type PutCredentialTypeProjectPolicyRequestRulesItemSelector =
-  | PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase0
-  | PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase1
-  | PutCredentialTypeProjectPolicyRequestRulesItemSelectorCase2;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated
+  | PolicyExtendsSelectorGenerated;
 export interface PutCredentialTypeProjectPolicyRequestRulesItem {
   id: string;
   action: PutCredentialTypeProjectPolicyRequestRulesItemAction | (string & {});
@@ -9653,26 +8945,31 @@ export type PutCredentialTypeProjectPolicyRequestRulesList =
   Array<PutCredentialTypeProjectPolicyRequestRulesItem>;
 export type PutCredentialTypeProjectPolicyRequestDefaultAction = "allow" | "deny";
 export interface PutCredentialTypeProjectPolicyRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   rules: PutCredentialTypeProjectPolicyRequestRulesList;
   defaultAction: PutCredentialTypeProjectPolicyRequestDefaultAction | (string & {});
   version: number;
 }
+export type PutExecutionLimitScopePolicyRequestScope = "newProjects" | "personalProjects";
+export interface PutExecutionLimitScopePolicyRequest {
+  /** The scope of the policy. `newProjects` holds the policy of new team projects. `personalProjects` holds the policy of all personal projects. */
+  scope: PutExecutionLimitScopePolicyRequestScope | (string & {});
+  /** The ID of a named policy, or null to remove the policy of the scope. */
+  policyId: string | null;
+}
+/** The period over which executions are counted. */
+export type PutInstanceExecutionLimitRequestPeriodUnit = "day" | "week" | "month";
+export interface PutInstanceExecutionLimitRequest {
+  /** The period over which executions are counted. */
+  periodUnit: PutInstanceExecutionLimitRequestPeriodUnit | (string & {});
+  /** Maximum executions allowed across the instance per period, or null for no limit. */
+  maxExecutions: number | null;
+}
 export type PutNodeTypeInstancePolicyRequestRulesItemAction = "allow" | "deny" | "delegate";
-export type PutNodeTypeInstancePolicyRequestRulesItemSelectorCase0Kind = "name";
-export interface PutNodeTypeInstancePolicyRequestRulesItemSelectorCase0 {
-  kind: PutNodeTypeInstancePolicyRequestRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type PutNodeTypeInstancePolicyRequestRulesItemSelectorCase1Kind = "package";
-export interface PutNodeTypeInstancePolicyRequestRulesItemSelectorCase1 {
-  kind: PutNodeTypeInstancePolicyRequestRulesItemSelectorCase1Kind;
-  value: string;
-}
 export type PutNodeTypeInstancePolicyRequestRulesItemSelector =
-  | PutNodeTypeInstancePolicyRequestRulesItemSelectorCase0
-  | PutNodeTypeInstancePolicyRequestRulesItemSelectorCase1;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated;
 export interface PutNodeTypeInstancePolicyRequestRulesItem {
   id: string;
   action: PutNodeTypeInstancePolicyRequestRulesItemAction | (string & {});
@@ -9686,71 +8983,10 @@ export interface PutNodeTypeInstancePolicyRequest {
   defaultAction: PutNodeTypeInstancePolicyRequestDefaultAction | (string & {});
   version: number;
 }
-export type PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemAction =
-  | "allow"
-  | "deny"
-  | "delegate";
-export type PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase0Kind = "name";
-export interface PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase0 {
-  kind: PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase1Kind = "package";
-export interface PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase1 {
-  kind: PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelector =
-  | PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase0
-  | PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelectorCase1;
-export interface PolicyEffectiveWriteResultPublicDtoGeneratedRulesItem {
-  id: string;
-  action: PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemAction;
-  selector: PolicyEffectiveWriteResultPublicDtoGeneratedRulesItemSelector;
-}
-export type PolicyEffectiveWriteResultPublicDtoGeneratedRulesList =
-  Array<PolicyEffectiveWriteResultPublicDtoGeneratedRulesItem>;
-export type PolicyEffectiveWriteResultPublicDtoGeneratedDefaultAction =
-  | "allow"
-  | "deny"
-  | "delegate";
-export type PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase0Kind = "shadowed";
-export interface PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase0 {
-  kind: PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase0Kind;
-  ruleId: string;
-  shadowedByRuleId: string;
-}
-export type PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase1Kind = "notLoaded";
-export interface PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase1 {
-  kind: PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase1Kind;
-  ruleId: string;
-}
-export type PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItem =
-  | PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase0
-  | PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemCase1;
-export type PolicyEffectiveWriteResultPublicDtoGeneratedWarningsList =
-  Array<PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItem>;
-export interface PolicyEffectiveWriteResultPublicDtoGenerated {
-  scopeId: string | null;
-  rules: PolicyEffectiveWriteResultPublicDtoGeneratedRulesList;
-  defaultAction: PolicyEffectiveWriteResultPublicDtoGeneratedDefaultAction;
-  version: number;
-  warnings: PolicyEffectiveWriteResultPublicDtoGeneratedWarningsList;
-}
 export type PutNodeTypeProjectPolicyRequestRulesItemAction = "allow" | "deny";
-export type PutNodeTypeProjectPolicyRequestRulesItemSelectorCase0Kind = "name";
-export interface PutNodeTypeProjectPolicyRequestRulesItemSelectorCase0 {
-  kind: PutNodeTypeProjectPolicyRequestRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type PutNodeTypeProjectPolicyRequestRulesItemSelectorCase1Kind = "package";
-export interface PutNodeTypeProjectPolicyRequestRulesItemSelectorCase1 {
-  kind: PutNodeTypeProjectPolicyRequestRulesItemSelectorCase1Kind;
-  value: string;
-}
 export type PutNodeTypeProjectPolicyRequestRulesItemSelector =
-  | PutNodeTypeProjectPolicyRequestRulesItemSelectorCase0
-  | PutNodeTypeProjectPolicyRequestRulesItemSelectorCase1;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated;
 export interface PutNodeTypeProjectPolicyRequestRulesItem {
   id: string;
   action: PutNodeTypeProjectPolicyRequestRulesItemAction | (string & {});
@@ -9760,16 +8996,42 @@ export type PutNodeTypeProjectPolicyRequestRulesList =
   Array<PutNodeTypeProjectPolicyRequestRulesItem>;
 export type PutNodeTypeProjectPolicyRequestDefaultAction = "allow" | "deny";
 export interface PutNodeTypeProjectPolicyRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   rules: PutNodeTypeProjectPolicyRequestRulesList;
   defaultAction: PutNodeTypeProjectPolicyRequestDefaultAction | (string & {});
   version: number;
 }
+export type PutProjectExecutionLimitFromProjectGeneratedSource = "project";
+/** The period over which the project counts its executions. */
+export type PutProjectExecutionLimitFromProjectGeneratedPeriodUnit = "day" | "week" | "month";
+/** Limits for this project only. */
+export interface PutProjectExecutionLimitFromProjectGenerated {
+  source: PutProjectExecutionLimitFromProjectGeneratedSource;
+  /** The period over which the project counts its executions. */
+  periodUnit: PutProjectExecutionLimitFromProjectGeneratedPeriodUnit | (string & {});
+  /** Maximum executions of the project per period, or null for no limit. */
+  maxExecutions: number | null;
+}
+export type PutProjectExecutionLimitFromPolicyGeneratedSource = "policy";
+/** A named policy. */
+export interface PutProjectExecutionLimitFromPolicyGenerated {
+  source: PutProjectExecutionLimitFromPolicyGeneratedSource;
+  /** The ID of the named policy to give to the project. */
+  policyId: string;
+}
+export type PutProjectExecutionLimitRequestBody =
+  | PutProjectExecutionLimitFromProjectGenerated
+  | PutProjectExecutionLimitFromPolicyGenerated;
+export interface PutProjectExecutionLimitRequest {
+  /** The ID of the project */
+  projectId: string;
+  body: PutProjectExecutionLimitRequestBody;
+}
 export interface RemoveProjectFromPromotionEnvironmentRequest {
   /** The ID of the promotion environment. */
   promotionEnvironmentId: string;
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
 }
 export interface RemoveProjectFromPromotionEnvironmentResponse {}
@@ -9797,7 +9059,7 @@ export interface ReplaceNodeTypePolicyAttachmentsRequest {
   version: number;
 }
 export interface RetryExecutionRequest {
-  /** The ID of the execution. */
+  /** The ID of the execution */
   executionId: number;
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
@@ -9836,9 +9098,9 @@ export type RetryExecutionResponseCustomDataMap = { [key: string]: string | unde
 /** Vote left on the original execution. */
 export type RetryExecutionResponseAnnotationVote = "up" | "down";
 export type RetryExecutionResponseAnnotationTagsItem =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
 export type RetryExecutionResponseAnnotationTagsList =
-  Array<ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject>;
+  Array<PromotionVariableShadowedWarningGeneratedConsumersItemProject>;
 /** Annotation on the original execution. Absent when it carries none, or when the API key's user cannot read the executions of the workflow. */
 export interface RetryExecutionResponseAnnotation {
   id: number;
@@ -9873,6 +9135,35 @@ export interface RetryExecutionResponse {
   /** Where the execution data is stored. */
   storedAt: RetryExecutionResponseStoredAt;
 }
+export interface RunAgentRequest {
+  /** The ID of the agent. */
+  agentId: string;
+  /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
+  idempotencyKey?: string | undefined;
+  /** The message to send to the agent. */
+  message: string;
+  /** The session to continue. */
+  sessionId?: string | undefined;
+}
+export type RunAgentResponseStatus =
+  | "running"
+  | "success"
+  | "error"
+  | "cancelled"
+  | "interrupted"
+  | "awaiting";
+export type RunAgentResponseUsage = ListAgentExecutionsResponseDataItemUsage;
+export interface RunAgentResponse {
+  /** The final text of the run. */
+  response: string;
+  /** The session this run belongs to. */
+  sessionId: string;
+  /** The execution id of this run. */
+  executionId: string;
+  status: RunAgentResponseStatus;
+  usage: ListAgentExecutionsResponseDataItemUsage;
+  error?: string | null | undefined;
+}
 /** Type of synchronization. 'live' applies changes to the database. 'dry' performs a test run and does not persist changes. */
 export type RunLdapSyncRequestType = "live" | "dry";
 export interface RunLdapSyncRequest {
@@ -9905,35 +9196,6 @@ export interface RunLdapSyncResponse {
   /** Error message if the synchronization failed. Empty string if successful. */
   error: string;
 }
-/** Run data to reuse, keyed by node name. Use `data.resultData.runData` from `GET /executions/{id}?includeData=true`. n8n reuses the output of these nodes and runs the other nodes up to the destination node. If the run data does not reach the destination node from a trigger, n8n runs the workflow from its trigger. If that trigger needs an external event to start, the API returns `409`. */
-export type RunWorkflowRequestRunDataMap = { [key: string]: unknown | undefined };
-/** `inclusive` runs the destination node. `exclusive` stops before the destination node. */
-export type RunWorkflowRequestDestinationNodeMode = "inclusive" | "exclusive";
-/** The node where the run stops. */
-export interface RunWorkflowRequestDestinationNode {
-  /** Name of the node to run to. */
-  nodeName: string;
-  /** `inclusive` runs the destination node. `exclusive` stops before the destination node. */
-  mode: RunWorkflowRequestDestinationNodeMode | (string & {});
-}
-/** Names of nodes that changed since the run data was made. n8n runs these nodes again and does not reuse their run data. */
-export type RunWorkflowRequestDirtyNodeNamesList = Array<string>;
-export interface RunWorkflowRequest {
-  /** The ID of the workflow */
-  workflowId: string;
-  /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
-  idempotencyKey?: string | undefined;
-  /** Run data to reuse, keyed by node name. Use `data.resultData.runData` from `GET /executions/{id}?includeData=true`. n8n reuses the output of these nodes and runs the other nodes up to the destination node. If the run data does not reach the destination node from a trigger, n8n runs the workflow from its trigger. If that trigger needs an external event to start, the API returns `409`. */
-  runData: RunWorkflowRequestRunDataMap;
-  /** The node where the run stops. */
-  destinationNode: RunWorkflowRequestDestinationNode;
-  /** Names of nodes that changed since the run data was made. n8n runs these nodes again and does not reuse their run data. */
-  dirtyNodeNames?: RunWorkflowRequestDirtyNodeNamesList | undefined;
-}
-export interface RunWorkflowResponse {
-  /** ID of the new execution. Use `GET /executions/{id}` to read its status. */
-  executionId: string;
-}
 /** The prompt parameter to use when authenticating. */
 export type SetOidcConfigurationRequestPrompt =
   | "none"
@@ -9963,8 +9225,31 @@ export interface SetOidcConfigurationRequest {
   /** Whether signing out of n8n also ends the session at the OIDC provider via RP-Initiated Logout. When disabled, sign-out is local to n8n only. */
   rpInitiatedLogoutEnabled: boolean;
 }
+export interface StopAgentExecutionRequest {
+  /** The ID of the agent. */
+  agentId: string;
+  /** The ID of the agent execution. */
+  executionId: string;
+  /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
+  idempotencyKey?: string | undefined;
+}
+export type StopAgentExecutionResponseStatusCase0 =
+  | "running"
+  | "success"
+  | "error"
+  | "cancelled"
+  | "interrupted"
+  | "awaiting";
+export type StopAgentExecutionResponseStatusCase1 = "cancel_requested";
+export type StopAgentExecutionResponseStatus =
+  | StopAgentExecutionResponseStatusCase0
+  | StopAgentExecutionResponseStatusCase1;
+export interface StopAgentExecutionResponse {
+  executionId: string;
+  status: StopAgentExecutionResponseStatus;
+}
 export interface StopExecutionRequest {
-  /** The ID of the execution. */
+  /** The ID of the execution */
   executionId: number;
   /** Safe retry key for this POST. Use 1 to 128 visible ASCII characters. The same key and the same request return the first successful response. A different request with this key returns 422. A retry while the first request is in progress returns 409. */
   idempotencyKey?: string | undefined;
@@ -10022,7 +9307,7 @@ export interface StopManyExecutionsResponse {
   stopped: number;
 }
 export interface TestCredentialRequest {
-  /** The ID of the credential. */
+  /** The ID of the credential */
   credentialId: string;
 }
 export type TestCredentialResponseStatus = "OK" | "Error";
@@ -10061,7 +9346,7 @@ export interface TestOtelTraceResponse {
   error?: string | undefined;
 }
 export interface TransferCredentialRequest {
-  /** The ID of the credential. */
+  /** The ID of the credential */
   credentialId: string;
   /** The ID of the project to transfer the credential to. */
   destinationProjectId: string;
@@ -10081,6 +9366,13 @@ export interface UnarchiveWorkflowRequest {
   /** The ID of the workflow */
   workflowId: string;
 }
+export interface UnassignExecutionLimitPolicyProjectsRequest {
+  /** The ID of the execution limit policy. */
+  policyId: string;
+  /** Comma-separated IDs of the team projects. A request accepts at most 100 projects. */
+  projectIds: string;
+}
+export interface UnassignExecutionLimitPolicyProjectsResponse {}
 export interface UninstallPackageRequest {
   /** npm package name */
   name: string;
@@ -10121,6 +9413,7 @@ export interface UpdateAgentRequest {
   skillHashes?: unknown | undefined;
   outdatedSkillIds?: unknown | undefined;
   skillVersions?: unknown | undefined;
+  collectTraces?: unknown | undefined;
   adopted?: unknown | undefined;
 }
 export type UpdateAiPreferenceRequestScope = "user" | "project" | "instance";
@@ -10136,11 +9429,11 @@ export interface UpdateAiPreferenceRequest {
 /** The credential data. Required when changing credential type. Fields also accept n8n expressions, which are strings that start with "=". */
 export type UpdateCredentialRequestDataMap = { [key: string]: unknown | undefined };
 export interface UpdateCredentialRequest {
-  /** The ID of the credential. */
+  /** The ID of the credential */
   credentialId: string;
   /** The name of the credential */
   name?: string | undefined;
-  /** Plain text, up to 512 characters. Send null or a blank value to clear it. Omit it to keep the stored value. Ignored when credential descriptions are disabled. */
+  /** Plain text, up to 512 characters. Send null or a blank value to clear it. Omit it to keep the stored value. */
   description?: string | null | undefined;
   /** The credential type. If changing type, data must also be provided. */
   type?: string | undefined;
@@ -10157,26 +9450,10 @@ export type UpdateCredentialTypePolicyDocumentRequestRulesItemAction =
   | "allow"
   | "deny"
   | "delegate";
-export type UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase0Kind = "name";
-export interface UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase0 {
-  kind: UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase1Kind = "package";
-export interface UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase1 {
-  kind: UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase1Kind;
-  value: string;
-}
-export type UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase2Kind = "extends";
-/** Matches the named credential type and every type that extends it */
-export interface UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase2 {
-  kind: UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase2Kind;
-  value: string;
-}
 export type UpdateCredentialTypePolicyDocumentRequestRulesItemSelector =
-  | UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase0
-  | UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase1
-  | UpdateCredentialTypePolicyDocumentRequestRulesItemSelectorCase2;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated
+  | PolicyExtendsSelectorGenerated;
 export interface UpdateCredentialTypePolicyDocumentRequestRulesItem {
   id: string;
   action: UpdateCredentialTypePolicyDocumentRequestRulesItemAction | (string & {});
@@ -10269,6 +9546,7 @@ export interface UpdateDataTableRowsResponseBodyCase1Item {
   updatedAt: string | null;
   /** Whether this entry shows the row state before or after the change */
   dryRunState: UpdateDataTableRowsResponseBodyCase1ItemDryRunState;
+  [key: string]: unknown;
 }
 /** Returned when dryRun is true: one entry per row per before/after state */
 export type UpdateDataTableRowsResponseBodyCase1List =
@@ -10283,10 +9561,22 @@ export type UpdateDataTableRowsResponseBody =
   | UpdateDataTableRowsResponseBodyCase1List
   | UpdateDataTableRowsResponseBodyCase2List;
 export type UpdateDataTableRowsResponse = UpdateDataTableRowsResponseBody;
+/** The period over which each project counts its executions. */
+export type UpdateExecutionLimitPolicyRequestPeriodUnit = "day" | "week" | "month";
+export interface UpdateExecutionLimitPolicyRequest {
+  /** The ID of the execution limit policy. */
+  policyId: string;
+  /** The name of the policy. Each policy has a different name. */
+  name?: string | undefined;
+  /** The period over which each project counts its executions. */
+  periodUnit?: UpdateExecutionLimitPolicyRequestPeriodUnit | (string & {}) | undefined;
+  /** Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number. */
+  maxExecutions?: number | null | undefined;
+}
 export type UpdateExecutionTagsRequestBodyItem = GetWorkflowsResponseDataItemParentFolder;
 export type UpdateExecutionTagsRequestBodyList = Array<GetWorkflowsResponseDataItemParentFolder>;
 export interface UpdateExecutionTagsRequest {
-  /** The ID of the execution. */
+  /** The ID of the execution */
   executionId: number;
   body: UpdateExecutionTagsRequestBodyList;
 }
@@ -10354,106 +9644,106 @@ export interface UpdateLdapConfigurationRequest {
   linkExistingAccountsByEmail?: boolean | undefined;
 }
 /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type UpdateLogStreamingDestinationRequestBodyCase0SubscribedEventsList = Array<string>;
+export type UpdateLogStreamingWebhookDestinationGeneratedSubscribedEventsList = Array<string>;
 /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type UpdateLogStreamingDestinationRequestBodyCase0CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
+export type UpdateLogStreamingWebhookDestinationGeneratedCircuitBreaker =
+  CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker;
 /** Sends each event as an HTTP request to a URL. */
-export type UpdateLogStreamingDestinationRequestBodyCase0Type = "webhook";
+export type UpdateLogStreamingWebhookDestinationGeneratedType = "webhook";
 /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-export type UpdateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersItemValue =
+export type UpdateLogStreamingWebhookDestinationGeneratedHeaderParametersParametersItemValue =
   | string
   | number
   | boolean
   | unknown;
-export interface UpdateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersItem {
+export interface UpdateLogStreamingWebhookDestinationGeneratedHeaderParametersParametersItem {
   name: string;
   /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-  value: UpdateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersItemValue;
+  value: UpdateLogStreamingWebhookDestinationGeneratedHeaderParametersParametersItemValue;
 }
-export type UpdateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersList =
-  Array<UpdateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersItem>;
+export type UpdateLogStreamingWebhookDestinationGeneratedHeaderParametersParametersList =
+  Array<UpdateLogStreamingWebhookDestinationGeneratedHeaderParametersParametersItem>;
 /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-export interface UpdateLogStreamingDestinationRequestBodyCase0HeaderParameters {
-  parameters: UpdateLogStreamingDestinationRequestBodyCase0HeaderParametersParametersList;
+export interface UpdateLogStreamingWebhookDestinationGeneratedHeaderParameters {
+  parameters: UpdateLogStreamingWebhookDestinationGeneratedHeaderParametersParametersList;
 }
 /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-export type UpdateLogStreamingDestinationRequestBodyCase0QueryParametersParametersItemValue =
+export type UpdateLogStreamingWebhookDestinationGeneratedQueryParametersParametersItemValue =
   | string
   | number
   | boolean
   | unknown;
-export interface UpdateLogStreamingDestinationRequestBodyCase0QueryParametersParametersItem {
+export interface UpdateLogStreamingWebhookDestinationGeneratedQueryParametersParametersItem {
   name: string;
   /** Parameter value. Usually a string; numbers, booleans and null are also accepted. */
-  value: UpdateLogStreamingDestinationRequestBodyCase0QueryParametersParametersItemValue;
+  value: UpdateLogStreamingWebhookDestinationGeneratedQueryParametersParametersItemValue;
 }
-export type UpdateLogStreamingDestinationRequestBodyCase0QueryParametersParametersList =
-  Array<UpdateLogStreamingDestinationRequestBodyCase0QueryParametersParametersItem>;
+export type UpdateLogStreamingWebhookDestinationGeneratedQueryParametersParametersList =
+  Array<UpdateLogStreamingWebhookDestinationGeneratedQueryParametersParametersItem>;
 /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-export interface UpdateLogStreamingDestinationRequestBodyCase0QueryParameters {
-  parameters: UpdateLogStreamingDestinationRequestBodyCase0QueryParametersParametersList;
+export interface UpdateLogStreamingWebhookDestinationGeneratedQueryParameters {
+  parameters: UpdateLogStreamingWebhookDestinationGeneratedQueryParametersParametersList;
 }
 /** How array-valued query parameters are serialized into the query string. */
-export type UpdateLogStreamingDestinationRequestBodyCase0OptionsQueryParameterArrays =
+export type UpdateLogStreamingWebhookDestinationGeneratedOptionsQueryParameterArrays =
   | "indices"
   | "brackets"
   | "repeat";
-export type UpdateLogStreamingDestinationRequestBodyCase0OptionsRedirectRedirect =
-  CreateLogStreamingDestinationRequestBodyCase0OptionsRedirectRedirect;
+export type UpdateLogStreamingWebhookDestinationGeneratedOptionsRedirectRedirect =
+  CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirectRedirect;
 /** Redirect-following behaviour. */
-export type UpdateLogStreamingDestinationRequestBodyCase0OptionsRedirect =
-  CreateLogStreamingDestinationRequestBodyCase0OptionsRedirect;
+export type UpdateLogStreamingWebhookDestinationGeneratedOptionsRedirect =
+  CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirect;
 /** Proxy protocol. */
-export type UpdateLogStreamingDestinationRequestBodyCase0OptionsProxyProxyProtocol =
+export type UpdateLogStreamingWebhookDestinationGeneratedOptionsProxyProxyProtocol =
   | "https"
   | "http";
-export interface UpdateLogStreamingDestinationRequestBodyCase0OptionsProxyProxy {
+export interface UpdateLogStreamingWebhookDestinationGeneratedOptionsProxyProxy {
   /** Proxy protocol. */
-  protocol: UpdateLogStreamingDestinationRequestBodyCase0OptionsProxyProxyProtocol | (string & {});
+  protocol: UpdateLogStreamingWebhookDestinationGeneratedOptionsProxyProxyProtocol | (string & {});
   /** Proxy host, without protocol or port. */
   host: string;
   /** Proxy port. */
   port: number;
 }
 /** Outbound proxy configuration. */
-export interface UpdateLogStreamingDestinationRequestBodyCase0OptionsProxy {
-  proxy: UpdateLogStreamingDestinationRequestBodyCase0OptionsProxyProxy;
+export interface UpdateLogStreamingWebhookDestinationGeneratedOptionsProxy {
+  proxy: UpdateLogStreamingWebhookDestinationGeneratedOptionsProxyProxy;
 }
 /** Connection socket options. */
-export type UpdateLogStreamingDestinationRequestBodyCase0OptionsSocket =
-  CreateLogStreamingDestinationRequestBodyCase0OptionsSocket;
+export type UpdateLogStreamingWebhookDestinationGeneratedOptionsSocket =
+  CreateLogStreamingWebhookDestinationGeneratedInputOptionsSocket;
 /** Additional HTTP request options. */
-export interface UpdateLogStreamingDestinationRequestBodyCase0Options {
+export interface UpdateLogStreamingWebhookDestinationGeneratedOptions {
   /** Request timeout in milliseconds. */
   timeout?: number | undefined;
   /** Accept self-signed or otherwise invalid TLS certificates. */
   allowUnauthorizedCerts?: boolean | undefined;
   /** How array-valued query parameters are serialized into the query string. */
   queryParameterArrays?:
-    | UpdateLogStreamingDestinationRequestBodyCase0OptionsQueryParameterArrays
+    | UpdateLogStreamingWebhookDestinationGeneratedOptionsQueryParameterArrays
     | (string & {})
     | undefined;
   /** Redirect-following behaviour. */
-  redirect?: CreateLogStreamingDestinationRequestBodyCase0OptionsRedirect | undefined;
+  redirect?: CreateLogStreamingWebhookDestinationGeneratedInputOptionsRedirect | undefined;
   /** Outbound proxy configuration. */
-  proxy?: UpdateLogStreamingDestinationRequestBodyCase0OptionsProxy | undefined;
+  proxy?: UpdateLogStreamingWebhookDestinationGeneratedOptionsProxy | undefined;
   /** Connection socket options. */
-  socket?: CreateLogStreamingDestinationRequestBodyCase0OptionsSocket | undefined;
+  socket?: CreateLogStreamingWebhookDestinationGeneratedInputOptionsSocket | undefined;
 }
-export interface UpdateLogStreamingDestinationRequestBodyCase0 {
+export interface UpdateLogStreamingWebhookDestinationGenerated {
   /** Human-readable name shown in the UI. */
   label?: string | undefined;
   /** Whether the destination currently receives events. */
   enabled?: boolean | undefined;
   /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?: UpdateLogStreamingDestinationRequestBodyCase0SubscribedEventsList | undefined;
+  subscribedEvents?: UpdateLogStreamingWebhookDestinationGeneratedSubscribedEventsList | undefined;
   /** Whether audit message payloads are anonymized before being sent. */
   anonymizeAuditMessages?: boolean | undefined;
   /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
+  circuitBreaker?: CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker | undefined;
   /** Sends each event as an HTTP request to a URL. */
-  type: UpdateLogStreamingDestinationRequestBodyCase0Type;
+  type: UpdateLogStreamingWebhookDestinationGeneratedType;
   /** Target URL that receives the event payload. */
   url: string;
   /** HTTP method used for the request. */
@@ -10463,7 +9753,7 @@ export interface UpdateLogStreamingDestinationRequestBodyCase0 {
   /** How custom headers are provided -- `keypair` or `json`. */
   specifyHeaders?: string | undefined;
   /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-  headerParameters?: UpdateLogStreamingDestinationRequestBodyCase0HeaderParameters | undefined;
+  headerParameters?: UpdateLogStreamingWebhookDestinationGeneratedHeaderParameters | undefined;
   /** Custom headers as a JSON string when `specifyHeaders` is `json`. */
   jsonHeaders?: string | undefined;
   /** Whether to attach query parameters to the request. */
@@ -10471,40 +9761,40 @@ export interface UpdateLogStreamingDestinationRequestBodyCase0 {
   /** How query parameters are provided -- `keypair` or `json`. */
   specifyQuery?: string | undefined;
   /** Key-value pairs used when the matching `specify*` field is `keypair`. */
-  queryParameters?: UpdateLogStreamingDestinationRequestBodyCase0QueryParameters | undefined;
+  queryParameters?: UpdateLogStreamingWebhookDestinationGeneratedQueryParameters | undefined;
   /** Query parameters as a JSON string when `specifyQuery` is `json`. */
   jsonQuery?: string | undefined;
   /** Additional HTTP request options. */
-  options?: UpdateLogStreamingDestinationRequestBodyCase0Options | undefined;
+  options?: UpdateLogStreamingWebhookDestinationGeneratedOptions | undefined;
 }
 /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type UpdateLogStreamingDestinationRequestBodyCase1SubscribedEventsList = Array<string>;
+export type UpdateLogStreamingSyslogDestinationGeneratedSubscribedEventsList = Array<string>;
 /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type UpdateLogStreamingDestinationRequestBodyCase1CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
+export type UpdateLogStreamingSyslogDestinationGeneratedCircuitBreaker =
+  CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker;
 /** Sends each event to a syslog server. */
-export type UpdateLogStreamingDestinationRequestBodyCase1Type = "syslog";
+export type UpdateLogStreamingSyslogDestinationGeneratedType = "syslog";
 /** Transport protocol. */
-export type UpdateLogStreamingDestinationRequestBodyCase1Protocol = "udp" | "tcp" | "tls";
-export interface UpdateLogStreamingDestinationRequestBodyCase1 {
+export type UpdateLogStreamingSyslogDestinationGeneratedProtocol = "udp" | "tcp" | "tls";
+export interface UpdateLogStreamingSyslogDestinationGenerated {
   /** Human-readable name shown in the UI. */
   label?: string | undefined;
   /** Whether the destination currently receives events. */
   enabled?: boolean | undefined;
   /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?: UpdateLogStreamingDestinationRequestBodyCase1SubscribedEventsList | undefined;
+  subscribedEvents?: UpdateLogStreamingSyslogDestinationGeneratedSubscribedEventsList | undefined;
   /** Whether audit message payloads are anonymized before being sent. */
   anonymizeAuditMessages?: boolean | undefined;
   /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
+  circuitBreaker?: CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker | undefined;
   /** Sends each event to a syslog server. */
-  type: UpdateLogStreamingDestinationRequestBodyCase1Type;
+  type: UpdateLogStreamingSyslogDestinationGeneratedType;
   /** Syslog server host. */
   host: string;
   /** Syslog server port. */
   port?: number | undefined;
   /** Transport protocol. */
-  protocol?: UpdateLogStreamingDestinationRequestBodyCase1Protocol | (string & {}) | undefined;
+  protocol?: UpdateLogStreamingSyslogDestinationGeneratedProtocol | (string & {}) | undefined;
   /** Syslog facility code (0-23, per RFC 5424). Common values: 0 Kernel, 1 User, 3 System, 13 Audit, 14 Alert, 16 Local0, 17 Local1, 18 Local2, 19 Local3, 20 Local4, 21 Local5, 22 Local6, 23 Local7. */
   facility?: number | undefined;
   /** Application name reported in the syslog message. */
@@ -10513,33 +9803,33 @@ export interface UpdateLogStreamingDestinationRequestBodyCase1 {
   tlsCa?: string | undefined;
 }
 /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-export type UpdateLogStreamingDestinationRequestBodyCase2SubscribedEventsList = Array<string>;
+export type UpdateLogStreamingSentryDestinationGeneratedSubscribedEventsList = Array<string>;
 /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-export type UpdateLogStreamingDestinationRequestBodyCase2CircuitBreaker =
-  CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker;
+export type UpdateLogStreamingSentryDestinationGeneratedCircuitBreaker =
+  CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker;
 /** Sends each event to a Sentry project. */
-export type UpdateLogStreamingDestinationRequestBodyCase2Type = "sentry";
-export interface UpdateLogStreamingDestinationRequestBodyCase2 {
+export type UpdateLogStreamingSentryDestinationGeneratedType = "sentry";
+export interface UpdateLogStreamingSentryDestinationGenerated {
   /** Human-readable name shown in the UI. */
   label?: string | undefined;
   /** Whether the destination currently receives events. */
   enabled?: boolean | undefined;
   /** Event names (or group prefixes, e.g. `n8n.workflow`, which matches all `n8n.workflow.*` events) this destination receives. Retrieve the full list of streamable event names from `GET /settings/log-streaming/event-types`. */
-  subscribedEvents?: UpdateLogStreamingDestinationRequestBodyCase2SubscribedEventsList | undefined;
+  subscribedEvents?: UpdateLogStreamingSentryDestinationGeneratedSubscribedEventsList | undefined;
   /** Whether audit message payloads are anonymized before being sent. */
   anonymizeAuditMessages?: boolean | undefined;
   /** Circuit-breaker tuning for delivery. After repeated failures the destination stops sending for a cool-down window instead of hammering an unhealthy target. All fields are optional; sensible defaults apply when omitted. */
-  circuitBreaker?: CreateLogStreamingDestinationRequestBodyCase0CircuitBreaker | undefined;
+  circuitBreaker?: CreateLogStreamingWebhookDestinationGeneratedInputCircuitBreaker | undefined;
   /** Sends each event to a Sentry project. */
-  type: UpdateLogStreamingDestinationRequestBodyCase2Type;
+  type: UpdateLogStreamingSentryDestinationGeneratedType;
   /** Sentry DSN the events are sent to. */
   dsn: string;
 }
 /** A log streaming destination. The `type` field selects the variant and its type-specific fields: `webhook`, `syslog`, or `sentry`. */
 export type UpdateLogStreamingDestinationRequestBody =
-  | UpdateLogStreamingDestinationRequestBodyCase0
-  | UpdateLogStreamingDestinationRequestBodyCase1
-  | UpdateLogStreamingDestinationRequestBodyCase2;
+  | UpdateLogStreamingWebhookDestinationGenerated
+  | UpdateLogStreamingSyslogDestinationGenerated
+  | UpdateLogStreamingSentryDestinationGenerated;
 export interface UpdateLogStreamingDestinationRequest {
   /** The id of the log streaming destination. */
   destinationId: string;
@@ -10547,19 +9837,9 @@ export interface UpdateLogStreamingDestinationRequest {
 }
 export type UpdateLogStreamingDestinationResponse = LogStreamingDestinationPublicDtoGenerated;
 export type UpdateNodeTypePolicyDocumentRequestRulesItemAction = "allow" | "deny" | "delegate";
-export type UpdateNodeTypePolicyDocumentRequestRulesItemSelectorCase0Kind = "name";
-export interface UpdateNodeTypePolicyDocumentRequestRulesItemSelectorCase0 {
-  kind: UpdateNodeTypePolicyDocumentRequestRulesItemSelectorCase0Kind;
-  value: string;
-}
-export type UpdateNodeTypePolicyDocumentRequestRulesItemSelectorCase1Kind = "package";
-export interface UpdateNodeTypePolicyDocumentRequestRulesItemSelectorCase1 {
-  kind: UpdateNodeTypePolicyDocumentRequestRulesItemSelectorCase1Kind;
-  value: string;
-}
 export type UpdateNodeTypePolicyDocumentRequestRulesItemSelector =
-  | UpdateNodeTypePolicyDocumentRequestRulesItemSelectorCase0
-  | UpdateNodeTypePolicyDocumentRequestRulesItemSelectorCase1;
+  | PolicyNameSelectorGenerated
+  | PolicyPackageSelectorGenerated;
 export interface UpdateNodeTypePolicyDocumentRequestRulesItem {
   id: string;
   action: UpdateNodeTypePolicyDocumentRequestRulesItemAction | (string & {});
@@ -10633,7 +9913,7 @@ export interface UpdatePackageResponse {
   failedLoading?: boolean | undefined;
 }
 export interface UpdateProjectRequest {
-  /** The ID of the project. */
+  /** The ID of the project */
   projectId: string;
   name: string;
 }
@@ -10666,22 +9946,15 @@ export interface UpdatePromotionEnvironmentRequest {
   settings?: UpdatePromotionEnvironmentRequestSettings | undefined;
 }
 export type UpdatePromotionEnvironmentResponse = PromotionEnvironmentPublicDtoGenerated;
-export type UpdatePromotionProviderRequestAuthCase0AuthType = "ssh-key";
-export type UpdatePromotionProviderRequestAuthCase0KeyType = "ed25519" | "rsa";
-export interface UpdatePromotionProviderRequestAuthCase0 {
-  authType: UpdatePromotionProviderRequestAuthCase0AuthType;
-  keyType?: UpdatePromotionProviderRequestAuthCase0KeyType | (string & {}) | undefined;
-}
-export type UpdatePromotionProviderRequestAuthCase1AuthType = "token";
-export interface UpdatePromotionProviderRequestAuthCase1 {
-  authType: UpdatePromotionProviderRequestAuthCase1AuthType;
-  /** Required for plain Git token authentication. For GitLab, the service ignores this field and uses n8n for Git transport. */
-  username?: string | undefined;
-  password: Redacted.Redacted<string>;
+export type PromotionGitSshKeyAuthUpdateGeneratedAuthType = "ssh-key";
+export type PromotionGitSshKeyAuthUpdateGeneratedKeyType = "ed25519" | "rsa";
+export interface PromotionGitSshKeyAuthUpdateGenerated {
+  authType: PromotionGitSshKeyAuthUpdateGeneratedAuthType;
+  keyType?: PromotionGitSshKeyAuthUpdateGeneratedKeyType | (string & {}) | undefined;
 }
 export type UpdatePromotionProviderRequestAuth =
-  | UpdatePromotionProviderRequestAuthCase0
-  | UpdatePromotionProviderRequestAuthCase1;
+  | PromotionGitSshKeyAuthUpdateGenerated
+  | PromotionGitTokenAuthGenerated;
 export type UpdatePromotionProviderRequestConfigSchemaVersion = 1;
 export interface UpdatePromotionProviderRequestConfig {
   schemaVersion: UpdatePromotionProviderRequestConfigSchemaVersion | (number & {});
@@ -10709,13 +9982,21 @@ export type UpdatePromotionSettingsRequestWhoCanApply =
   | "instanceAdmins"
   | "projectAdmins"
   | "projectAdminsAndEditors";
+/** Whether a promote needs a review. `whenConfigured`: each Promote environment uses its own review setting. `alwaysRequired`: every promote with a `gitlab` provider pushes a new branch and opens a merge request. A `git` provider has no reviews, so each Promote environment keeps its own setting. */
+export type UpdatePromotionSettingsRequestRequireApproval = "whenConfigured" | "alwaysRequired";
 export interface UpdatePromotionSettingsRequest {
   /** Who can promote a project and see its promotion reviews. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects. */
-  whoCanPromote: UpdatePromotionSettingsRequestWhoCanPromote | (string & {});
+  whoCanPromote?: UpdatePromotionSettingsRequestWhoCanPromote | (string & {}) | undefined;
   /** Who can see and approve the promotion reviews of a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects. */
-  whoCanApprove: UpdatePromotionSettingsRequestWhoCanApprove | (string & {});
+  whoCanApprove?: UpdatePromotionSettingsRequestWhoCanApprove | (string & {}) | undefined;
   /** Who can apply changes into a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects. */
-  whoCanApply: UpdatePromotionSettingsRequestWhoCanApply | (string & {});
+  whoCanApply?: UpdatePromotionSettingsRequestWhoCanApply | (string & {}) | undefined;
+  /** Whether promotion reviews are on. `false`: every promote pushes to the base branch, whatever the Promote environment and `requireApproval` say. The default is `true`. */
+  reviewsEnabled?: boolean | undefined;
+  /** Whether a promote needs a review. `whenConfigured`: each Promote environment uses its own review setting. `alwaysRequired`: every promote with a `gitlab` provider pushes a new branch and opens a merge request. A `git` provider has no reviews, so each Promote environment keeps its own setting. */
+  requireApproval?: UpdatePromotionSettingsRequestRequireApproval | (string & {}) | undefined;
+  /** Whether project environments are on for this instance. */
+  projectEnvironments?: boolean | undefined;
 }
 export interface UpdateRateLimitSettingsRequest {
   /** Whether Public API rate limiting is enabled. */
@@ -10846,6 +10127,35 @@ export interface UpdateSecurityPolicyRequest {
   sharedPersonalWorkflowsCount?: number | undefined;
   /** Read-only usage count returned by GET. Ignored on write so a GET response can be sent back as a PUT body. */
   sharedPersonalCredentialsCount?: number | undefined;
+}
+export type UpdateSkillRequestReferencesItem = CreateSkillRequestReferencesItem;
+export type UpdateSkillRequestReferencesList = Array<CreateSkillRequestReferencesItem>;
+export type UpdateSkillRequestScope = "project" | "instance";
+export type UpdateSkillRequestSource =
+  | "ui"
+  | "agent"
+  | "mcp"
+  | "assistant"
+  | "import"
+  | "github"
+  | "api";
+export interface UpdateSkillRequest {
+  /** The ID of the skill. */
+  skillId: string;
+  name: string;
+  description: string;
+  instructions: string;
+  references: UpdateSkillRequestReferencesList;
+  scope: UpdateSkillRequestScope | (string & {});
+  projectId: string | null;
+  availableToAssistant: boolean;
+  availableToMCP: boolean;
+  skillHash: string;
+  id?: string | undefined;
+  source?: UpdateSkillRequestSource | (string & {}) | undefined;
+  latestVersion?: number | undefined;
+  createdAt?: string | undefined;
+  updatedAt?: string | undefined;
 }
 export interface UpdateTagRequest {
   /** The ID of the tag. */
@@ -10990,6 +10300,7 @@ export type UpdateWorkflowRequestSharedList = Array<CreateWorkflowRequestSharedI
 export interface UpdateWorkflowRequest {
   /** The ID of the workflow */
   workflowId: string;
+  /** Whether to publish the update if the workflow is currently published. Set to `false` to save the change as a draft on the existing published version instead of releasing it. Has no effect on a workflow that isn't currently published. */
   publishIfActive?: boolean | undefined;
   name: string;
   /** Nodes that make up the workflow */
@@ -11311,6 +10622,7 @@ export interface UpsertDataTableRowResponseBodyCase1Item {
   updatedAt: string | null;
   /** Whether this entry shows the row state before or after the change */
   dryRunState: UpsertDataTableRowResponseBodyCase1ItemDryRunState;
+  [key: string]: unknown;
 }
 /** Returned when dryRun is true: one entry per row per before/after state */
 export type UpsertDataTableRowResponseBodyCase1List =
@@ -11325,78 +10637,99 @@ export type UpsertDataTableRowResponseBody =
   | UpsertDataTableRowResponseBodyCase1List
   | UpsertDataTableRowResponseBodyCase2List;
 export type UpsertDataTableRowResponse = UpsertDataTableRowResponseBody;
-export type ImportBlockingIssueGeneratedCase0Type = "agent-conflict";
-export type ImportBlockingIssueGeneratedCase0Kind = "existing" | "id" | "task-id";
-export type ImportBlockingIssueGeneratedCase0TargetIdsList = Array<string>;
-export interface ImportBlockingIssueGeneratedCase0 {
-  type: ImportBlockingIssueGeneratedCase0Type;
-  kind: ImportBlockingIssueGeneratedCase0Kind;
+export type ImportSkillIssueGeneratedType = "skill-conflict";
+export interface ImportSkillIssueGenerated {
+  type: ImportSkillIssueGeneratedType;
+  skillId: string;
+  message: string;
+}
+export type ImportPreferenceConflictIssueGeneratedType = "preference-conflict";
+export type ImportPreferenceConflictIssueGeneratedKind =
+  | "conflict"
+  | "forbidden"
+  | "invalid"
+  | "unavailable";
+export interface ImportPreferenceConflictIssueGenerated {
+  type: ImportPreferenceConflictIssueGeneratedType;
+  kind: ImportPreferenceConflictIssueGeneratedKind;
+  preferenceId?: string | undefined;
+  message: string;
+}
+export type ImportAgentConflictIssueGeneratedType = "agent-conflict";
+export type ImportAgentConflictIssueGeneratedKind = "existing" | "id" | "task-id";
+export type ImportAgentConflictIssueGeneratedTargetIdsList = Array<string>;
+export interface ImportAgentConflictIssueGenerated {
+  type: ImportAgentConflictIssueGeneratedType;
+  kind: ImportAgentConflictIssueGeneratedKind;
   sourceAgentId: string;
   projectId: string;
   sourceTaskId?: string | undefined;
-  targetIds: ImportBlockingIssueGeneratedCase0TargetIdsList;
+  targetIds: ImportAgentConflictIssueGeneratedTargetIdsList;
 }
-export type ImportBlockingIssueGeneratedCase1Type = "agent-invalid";
-export interface ImportBlockingIssueGeneratedCase1 {
-  type: ImportBlockingIssueGeneratedCase1Type;
+export type ImportAgentInvalidIssueGeneratedType = "agent-invalid";
+export interface ImportAgentInvalidIssueGenerated {
+  type: ImportAgentInvalidIssueGeneratedType;
   sourceAgentId: string;
   path: string;
   message: string;
 }
-export type ImportBlockingIssueGeneratedCase2Type = "agent-dependency-unresolved";
-export type ImportBlockingIssueGeneratedCase2DependencyType = "agent" | "workflow" | "credential";
-export type ImportBlockingIssueGeneratedCase2Reason =
+export type ImportAgentDependencyUnresolvedIssueGeneratedType = "agent-dependency-unresolved";
+export type ImportAgentDependencyUnresolvedIssueGeneratedDependencyType =
+  | "agent"
+  | "workflow"
+  | "credential";
+export type ImportAgentDependencyUnresolvedIssueGeneratedReason =
   | "missing"
   | "inaccessible"
   | "ambiguous"
   | "unsupported";
-export interface ImportBlockingIssueGeneratedCase2 {
-  type: ImportBlockingIssueGeneratedCase2Type;
+export interface ImportAgentDependencyUnresolvedIssueGenerated {
+  type: ImportAgentDependencyUnresolvedIssueGeneratedType;
   sourceAgentId: string;
   projectId: string;
-  dependencyType: ImportBlockingIssueGeneratedCase2DependencyType;
+  dependencyType: ImportAgentDependencyUnresolvedIssueGeneratedDependencyType;
   referenceId: string;
   path: string;
-  reason: ImportBlockingIssueGeneratedCase2Reason;
+  reason: ImportAgentDependencyUnresolvedIssueGeneratedReason;
 }
-export type ImportBlockingIssueGeneratedCase3Type = "agent-policy-violation";
-export type ImportBlockingIssueGeneratedCase3ViolationsItem =
+export type ImportAgentPolicyViolationIssueGeneratedType = "agent-policy-violation";
+export type ImportAgentPolicyViolationIssueGeneratedViolationsItem =
   GetSourceControlStatusResponseDataItemContentImportPolicyViolationsItem;
-export type ImportBlockingIssueGeneratedCase3ViolationsList =
+export type ImportAgentPolicyViolationIssueGeneratedViolationsList =
   Array<GetSourceControlStatusResponseDataItemContentImportPolicyViolationsItem>;
-export interface ImportBlockingIssueGeneratedCase3 {
-  type: ImportBlockingIssueGeneratedCase3Type;
+export interface ImportAgentPolicyViolationIssueGenerated {
+  type: ImportAgentPolicyViolationIssueGeneratedType;
   sourceAgentId: string;
   name: string;
-  violations: ImportBlockingIssueGeneratedCase3ViolationsList;
+  violations: ImportAgentPolicyViolationIssueGeneratedViolationsList;
 }
-export type ImportBlockingIssueGeneratedCase4Type = "workflow-conflict";
+export type ImportWorkflowConflictIssueGeneratedType = "workflow-conflict";
 /** A workflow whose source id already matches one in the target project, under the `fail` conflict policy. */
-export interface ImportBlockingIssueGeneratedCase4 {
-  type: ImportBlockingIssueGeneratedCase4Type;
+export interface ImportWorkflowConflictIssueGenerated {
+  type: ImportWorkflowConflictIssueGeneratedType;
   sourceWorkflowId: string;
   existingWorkflowId: string;
   name: string;
 }
-export type ImportBlockingIssueGeneratedCase5Type = "workflow-lineage-conflict";
-export interface ImportBlockingIssueGeneratedCase5ExistingWorkflowsItem {
+export type ImportWorkflowLineageConflictIssueGeneratedType = "workflow-lineage-conflict";
+export interface ImportWorkflowLineageConflictIssueGeneratedExistingWorkflowsItem {
   id: string;
   name: string;
   isArchived: boolean;
 }
-export type ImportBlockingIssueGeneratedCase5ExistingWorkflowsList =
-  Array<ImportBlockingIssueGeneratedCase5ExistingWorkflowsItem>;
+export type ImportWorkflowLineageConflictIssueGeneratedExistingWorkflowsList =
+  Array<ImportWorkflowLineageConflictIssueGeneratedExistingWorkflowsItem>;
 /** A package workflow whose source id matches multiple workflows in the target project. The import cannot choose a workflow safely. */
-export interface ImportBlockingIssueGeneratedCase5 {
-  type: ImportBlockingIssueGeneratedCase5Type;
+export interface ImportWorkflowLineageConflictIssueGenerated {
+  type: ImportWorkflowLineageConflictIssueGeneratedType;
   sourceWorkflowId: string;
   projectId: string;
-  existingWorkflows: ImportBlockingIssueGeneratedCase5ExistingWorkflowsList;
+  existingWorkflows: ImportWorkflowLineageConflictIssueGeneratedExistingWorkflowsList;
 }
-export type ImportBlockingIssueGeneratedCase6Type = "workflow-id-conflict";
+export type ImportWorkflowIdConflictIssueGeneratedType = "workflow-id-conflict";
 /** A `source`-policy workflow whose id is already taken on the instance. Workflow ids are globally unique, so the id cannot be created in the target project. The existing workflow can be in another project, can lack an owner share, or can use a different source id. It can also be archived. */
-export interface ImportBlockingIssueGeneratedCase6 {
-  type: ImportBlockingIssueGeneratedCase6Type;
+export interface ImportWorkflowIdConflictIssueGenerated {
+  type: ImportWorkflowIdConflictIssueGeneratedType;
   sourceWorkflowId: string;
   existingWorkflowId: string;
   /** Project that owns the existing workflow, or null when no owning project could be determined. */
@@ -11405,10 +10738,10 @@ export interface ImportBlockingIssueGeneratedCase6 {
   isArchived: boolean;
   name: string;
 }
-export type ImportBlockingIssueGeneratedCase7Type = "workflow-folder-conflict";
+export type ImportWorkflowFolderConflictIssueGeneratedType = "workflow-folder-conflict";
 /** A workflow whose source id already matches one in the target project but lives in a different folder than the import target. An import cannot move a workflow while it updates it in place. For a project package, the project root is a target too. */
-export interface ImportBlockingIssueGeneratedCase7 {
-  type: ImportBlockingIssueGeneratedCase7Type;
+export interface ImportWorkflowFolderConflictIssueGenerated {
+  type: ImportWorkflowFolderConflictIssueGeneratedType;
   sourceWorkflowId: string;
   existingWorkflowId: string;
   /** Folder that currently contains the matched workflow, or null when it lives at the project root. */
@@ -11417,28 +10750,43 @@ export interface ImportBlockingIssueGeneratedCase7 {
   targetFolderId: string | null;
   name: string;
 }
-export type ImportBlockingIssueGeneratedCase8Type = "workflow-archive-forbidden";
+export type ImportWorkflowArchiveForbiddenIssueGeneratedType = "workflow-archive-forbidden";
 /** The step the import needs to bring the workflow to the package's state. */
-export type ImportBlockingIssueGeneratedCase8Transition = "archive" | "unarchive";
+export type ImportWorkflowArchiveForbiddenIssueGeneratedTransition = "archive" | "unarchive";
 /** A matched workflow whose archived state differs from the package, so the import must archive or unarchive it, but the caller lacks `workflow:delete` on it. Reported at plan time so nothing is written. */
-export interface ImportBlockingIssueGeneratedCase8 {
-  type: ImportBlockingIssueGeneratedCase8Type;
+export interface ImportWorkflowArchiveForbiddenIssueGenerated {
+  type: ImportWorkflowArchiveForbiddenIssueGeneratedType;
   sourceWorkflowId: string;
   existingWorkflowId: string;
   name: string;
   /** Project that owns the matched workflow. */
   projectId: string;
   /** The step the import needs to bring the workflow to the package's state. */
-  transition: ImportBlockingIssueGeneratedCase8Transition;
+  transition: ImportWorkflowArchiveForbiddenIssueGeneratedTransition;
 }
-export type ImportBlockingIssueGeneratedCase9Type = "credential-unresolved";
-export type ImportBlockingIssueGeneratedCase9Kind =
+export type ImportWorkflowWriteForbiddenIssueGeneratedType = "workflow-write-forbidden";
+/** The write that the project role does not allow: `create` needs `workflow:create`, and `update` needs `workflow:update`. */
+export type ImportWorkflowWriteForbiddenIssueGeneratedAction = "create" | "update";
+/** A workflow that the import must create or update, but the caller's role in the target project does not allow it. Reported at plan time, so nothing is written. */
+export interface ImportWorkflowWriteForbiddenIssueGenerated {
+  type: ImportWorkflowWriteForbiddenIssueGeneratedType;
+  sourceWorkflowId: string;
+  /** For `update`: the matched workflow on this instance. */
+  existingWorkflowId?: string | undefined;
+  name: string;
+  /** Project that the import writes the workflow into. */
+  projectId: string;
+  /** The write that the project role does not allow: `create` needs `workflow:create`, and `update` needs `workflow:update`. */
+  action: ImportWorkflowWriteForbiddenIssueGeneratedAction;
+}
+export type ImportCredentialUnresolvedIssueGeneratedType = "credential-unresolved";
+export type ImportCredentialUnresolvedIssueGeneratedKind =
   | "not_found"
   | "unknown_type"
   | "source_not_found"
   | "type_mismatch";
 /** For `not_found` of a credential named by id, when the caller can read all credentials: `not-on-instance` (no credential has the id), `access-required` (the credential exists, but it is not shared with the target project), or `incompatible-usage-scope` (the credential is not a project credential). */
-export type ImportBlockingIssueGeneratedCase9Reason =
+export type ImportCredentialUnresolvedIssueGeneratedReason =
   | "not-on-instance"
   | "access-required"
   | "incompatible-usage-scope";
@@ -11447,14 +10795,14 @@ export interface PackageRequirementConsumerGenerated {
   kind: PackageRequirementConsumerGeneratedKind;
   id: string;
 }
-export type ImportBlockingIssueGeneratedCase9UsedByList =
+export type ImportCredentialUnresolvedIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
 /** A credential reference that could not be resolved in the target project. */
-export interface ImportBlockingIssueGeneratedCase9 {
-  type: ImportBlockingIssueGeneratedCase9Type;
-  kind: ImportBlockingIssueGeneratedCase9Kind;
+export interface ImportCredentialUnresolvedIssueGenerated {
+  type: ImportCredentialUnresolvedIssueGeneratedType;
+  kind: ImportCredentialUnresolvedIssueGeneratedKind;
   /** For `not_found` of a credential named by id, when the caller can read all credentials: `not-on-instance` (no credential has the id), `access-required` (the credential exists, but it is not shared with the target project), or `incompatible-usage-scope` (the credential is not a project credential). */
-  reason?: ImportBlockingIssueGeneratedCase9Reason | undefined;
+  reason?: ImportCredentialUnresolvedIssueGeneratedReason | undefined;
   sourceId: string;
   /** Target credential id: for `not_found`, the explicit binding that could not be resolved; for `type_mismatch`, the credential id that was resolved -- via an explicit binding or automatic matching -- but has the wrong type. */
   targetId?: string | undefined;
@@ -11462,74 +10810,74 @@ export interface ImportBlockingIssueGeneratedCase9 {
   expectedType?: string | undefined;
   /** For `type_mismatch`: the actual type of the resolved target credential. */
   actualType?: string | undefined;
-  usedBy: ImportBlockingIssueGeneratedCase9UsedByList;
+  usedBy: ImportCredentialUnresolvedIssueGeneratedUsedByList;
 }
-export type ImportBlockingIssueGeneratedCase10Type = "credential-conflict";
+export type ImportCredentialConflictIssueGeneratedType = "credential-conflict";
 /** `differs`: under `credentialConflictPolicy=fail`, the package would change the name or values of the destination credential. `divergent`: under `overwrite`, two or more package credentials with different names or values resolve to one destination credential. The import does not select one of them. */
-export type ImportBlockingIssueGeneratedCase10Kind = "differs" | "divergent";
+export type ImportCredentialConflictIssueGeneratedKind = "differs" | "divergent";
 /** Ids of the package credentials that resolve to the destination credential. For `differs`, the package credentials that would change it. */
-export type ImportBlockingIssueGeneratedCase10SourceIdsList = Array<string>;
+export type ImportCredentialConflictIssueGeneratedSourceIdsList = Array<string>;
 /** Package consumers that use the listed package credentials. */
-export type ImportBlockingIssueGeneratedCase10UsedByList =
+export type ImportCredentialConflictIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
 /** A matched credential that the credential conflict policy does not let the import change. Only a credential that the import can update is checked: a credential owned by a project of the import. Values are never reported. */
-export interface ImportBlockingIssueGeneratedCase10 {
-  type: ImportBlockingIssueGeneratedCase10Type;
+export interface ImportCredentialConflictIssueGenerated {
+  type: ImportCredentialConflictIssueGeneratedType;
   /** `differs`: under `credentialConflictPolicy=fail`, the package would change the name or values of the destination credential. `divergent`: under `overwrite`, two or more package credentials with different names or values resolve to one destination credential. The import does not select one of them. */
-  kind: ImportBlockingIssueGeneratedCase10Kind;
+  kind: ImportCredentialConflictIssueGeneratedKind;
   /** Id of the destination credential. */
   targetId: string;
   /** Ids of the package credentials that resolve to the destination credential. For `differs`, the package credentials that would change it. */
-  sourceIds: ImportBlockingIssueGeneratedCase10SourceIdsList;
+  sourceIds: ImportCredentialConflictIssueGeneratedSourceIdsList;
   /** Name of the destination credential. */
   name: string;
   /** Package consumers that use the listed package credentials. */
-  usedBy: ImportBlockingIssueGeneratedCase10UsedByList;
+  usedBy: ImportCredentialConflictIssueGeneratedUsedByList;
 }
-export type ImportBlockingIssueGeneratedCase11Type = "credential-update-forbidden";
+export type ImportCredentialUpdateForbiddenIssueGeneratedType = "credential-update-forbidden";
 /** Ids of the package credentials that resolve to it. */
-export type ImportBlockingIssueGeneratedCase11SourceIdsList = Array<string>;
+export type ImportCredentialUpdateForbiddenIssueGeneratedSourceIdsList = Array<string>;
 /** Package consumers that use the listed package credentials. */
-export type ImportBlockingIssueGeneratedCase11UsedByList =
+export type ImportCredentialUpdateForbiddenIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
 /** A matched credential that the import can update, but the caller has no `credential:update` permission on it. Only under `credentialConflictPolicy` `overwrite` or `fail`. The import does not read its values, so this blocks also when the package would not change it. Use `keep-existing` to bind it without a change. */
-export interface ImportBlockingIssueGeneratedCase11 {
-  type: ImportBlockingIssueGeneratedCase11Type;
+export interface ImportCredentialUpdateForbiddenIssueGenerated {
+  type: ImportCredentialUpdateForbiddenIssueGeneratedType;
   /** Id of the destination credential. */
   targetId: string;
   /** Ids of the package credentials that resolve to it. */
-  sourceIds: ImportBlockingIssueGeneratedCase11SourceIdsList;
+  sourceIds: ImportCredentialUpdateForbiddenIssueGeneratedSourceIdsList;
   /** Name of the destination credential. */
   name: string;
   /** Package consumers that use the listed package credentials. */
-  usedBy: ImportBlockingIssueGeneratedCase11UsedByList;
+  usedBy: ImportCredentialUpdateForbiddenIssueGeneratedUsedByList;
 }
-export type ImportBlockingIssueGeneratedCase12Type = "project-conflict";
+export type ImportProjectConflictIssueGeneratedType = "project-conflict";
 /** `fail-policy`: the project exists and `projectConflictPolicy` is `fail`. The import endpoints return only this kind. They report the other kinds as a 403 error: `not-team` (the id belongs to a personal project), `update-forbidden`, `create-forbidden`, and `license` (the license does not allow team projects). */
-export type ImportBlockingIssueGeneratedCase12Kind =
+export type ImportProjectConflictIssueGeneratedKind =
   | "fail-policy"
   | "not-team"
   | "update-forbidden"
   | "create-forbidden"
   | "license";
 /** A project defined by the package that already exists on this instance, under `projectConflictPolicy=fail`. */
-export interface ImportBlockingIssueGeneratedCase12 {
-  type: ImportBlockingIssueGeneratedCase12Type;
+export interface ImportProjectConflictIssueGenerated {
+  type: ImportProjectConflictIssueGeneratedType;
   /** `fail-policy`: the project exists and `projectConflictPolicy` is `fail`. The import endpoints return only this kind. They report the other kinds as a 403 error: `not-team` (the id belongs to a personal project), `update-forbidden`, `create-forbidden`, and `license` (the license does not allow team projects). */
-  kind: ImportBlockingIssueGeneratedCase12Kind;
+  kind: ImportProjectConflictIssueGeneratedKind;
   sourceProjectId: string;
   /** The project's name as it appears in the package. */
   name: string;
 }
-export type ImportBlockingIssueGeneratedCase13Type = "folder-conflict";
-export type ImportBlockingIssueGeneratedCase13Kind =
+export type ImportFolderConflictIssueGeneratedType = "folder-conflict";
+export type ImportFolderConflictIssueGeneratedKind =
   | "parent-mismatch"
   | "id-in-other-project"
   | "fail-policy";
 /** A package folder that cannot be imported as-is. `kind` distinguishes the cause: `parent-mismatch` (a folder matched by id sits under a different parent than the package places it), `id-in-other-project` (the folder id already exists in a different project -- ids are globally unique), or `fail-policy` (the folder already exists and `folderConflictPolicy` is `fail`). */
-export interface ImportBlockingIssueGeneratedCase13 {
-  type: ImportBlockingIssueGeneratedCase13Type;
-  kind: ImportBlockingIssueGeneratedCase13Kind;
+export interface ImportFolderConflictIssueGenerated {
+  type: ImportFolderConflictIssueGeneratedType;
+  kind: ImportFolderConflictIssueGeneratedKind;
   sourceFolderId: string;
   name: string;
   /** For `parent-mismatch`: the matched folder's current parent in the target. */
@@ -11539,35 +10887,53 @@ export interface ImportBlockingIssueGeneratedCase13 {
   /** For `id-in-other-project`: the project that already owns the id. */
   existingProjectId?: string | null | undefined;
 }
-export type ImportBlockingIssueGeneratedCase14Type = "workflow-removal-forbidden";
+export type ImportWorkflowRemovalForbiddenIssueGeneratedType = "workflow-removal-forbidden";
 /** A workflow the import would remove but the caller lacks `workflow:delete` on: either `folderConflictPolicy=overwrite` would remove it because the package does not contain it, or it is named in the selection's `deletedWorkflowIds`. Reported instead of removing a subset, which would leave the project matching neither the package nor its previous state. */
-export interface ImportBlockingIssueGeneratedCase14 {
-  type: ImportBlockingIssueGeneratedCase14Type;
+export interface ImportWorkflowRemovalForbiddenIssueGenerated {
+  type: ImportWorkflowRemovalForbiddenIssueGeneratedType;
   workflowId: string;
   name: string;
   /** Project the workflow was being reconciled against. */
   projectId: string;
 }
-export type ImportBlockingIssueGeneratedCase15Type = "workflow-removal-conflict";
+export type ImportWorkflowRemovalConflictIssueGeneratedType = "workflow-removal-conflict";
 /** A selected workflow resolves to a destination id in `deletedWorkflowIds`. The import stops before any writes, including when the conflict policy is `skip`. */
-export interface ImportBlockingIssueGeneratedCase15 {
-  type: ImportBlockingIssueGeneratedCase15Type;
+export interface ImportWorkflowRemovalConflictIssueGenerated {
+  type: ImportWorkflowRemovalConflictIssueGeneratedType;
   sourceWorkflowId: string;
   /** The destination id of the selected workflow. */
   workflowId: string;
   projectId: string;
 }
-export type ImportBlockingIssueGeneratedCase16Type = "folder-removal-forbidden";
+export type ImportFolderRemovalForbiddenIssueGeneratedType = "folder-removal-forbidden";
 /** A folder that `folderConflictPolicy=overwrite` would delete -- the package does not define it and reconciliation leaves it empty -- but the caller lacks `folder:delete` on the target project. Reported instead of removing a subset, which would leave the project matching neither the package nor its previous state. */
-export interface ImportBlockingIssueGeneratedCase16 {
-  type: ImportBlockingIssueGeneratedCase16Type;
+export interface ImportFolderRemovalForbiddenIssueGenerated {
+  type: ImportFolderRemovalForbiddenIssueGeneratedType;
   folderId: string;
   name: string;
   /** Project the folder was being reconciled against. */
   projectId: string;
 }
-export type ImportBlockingIssueGeneratedCase17Type = "data-table-unresolved";
-export type ImportBlockingIssueGeneratedCase17Kind =
+export type ImportFolderWriteForbiddenIssueGeneratedType = "folder-write-forbidden";
+/** The write that the project role does not allow: `create` needs `folder:create`, and `update` (a move or a rename) needs `folder:update`. */
+export type ImportFolderWriteForbiddenIssueGeneratedAction = "create" | "update";
+/** The workflows that the import writes into this folder or a folder below it. */
+export type ImportFolderWriteForbiddenIssueGeneratedUsedByList =
+  Array<PackageRequirementConsumerGenerated>;
+/** A folder that the import must create, move or rename, but the caller's role in the target project does not allow it. Reported at plan time, so nothing is written. */
+export interface ImportFolderWriteForbiddenIssueGenerated {
+  type: ImportFolderWriteForbiddenIssueGeneratedType;
+  sourceFolderId: string;
+  name: string;
+  /** Project that the import writes the folder into. */
+  projectId: string;
+  /** The write that the project role does not allow: `create` needs `folder:create`, and `update` (a move or a rename) needs `folder:update`. */
+  action: ImportFolderWriteForbiddenIssueGeneratedAction;
+  /** The workflows that the import writes into this folder or a folder below it. */
+  usedBy: ImportFolderWriteForbiddenIssueGeneratedUsedByList;
+}
+export type ImportDataTableUnresolvedIssueGeneratedType = "data-table-unresolved";
+export type ImportDataTableUnresolvedIssueGeneratedKind =
   | "missing"
   | "id-conflict"
   | "name-conflict"
@@ -11576,185 +10942,185 @@ export type ImportBlockingIssueGeneratedCase17Kind =
   | "permission-denied"
   | "column-id-conflict";
 /** For `schema-incompatible`: package columns absent from the target table. */
-export type ImportBlockingIssueGeneratedCase17MissingColumnsList = Array<string>;
-export interface ImportBlockingIssueGeneratedCase17TypeMismatchesItem {
+export type ImportDataTableUnresolvedIssueGeneratedMissingColumnsList = Array<string>;
+export interface ImportDataTableUnresolvedIssueGeneratedTypeMismatchesItem {
   column: string;
   expectedType: string;
   actualType: string;
 }
 /** For `schema-incompatible`: package columns whose target type differs. */
-export type ImportBlockingIssueGeneratedCase17TypeMismatchesList =
-  Array<ImportBlockingIssueGeneratedCase17TypeMismatchesItem>;
+export type ImportDataTableUnresolvedIssueGeneratedTypeMismatchesList =
+  Array<ImportDataTableUnresolvedIssueGeneratedTypeMismatchesItem>;
 /** For `schema-incompatible` under the `fail` policy: target columns not in the package schema. */
-export type ImportBlockingIssueGeneratedCase17ExtraColumnsList = Array<string>;
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase0Kind = "add-column";
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase0Type =
+export type ImportDataTableUnresolvedIssueGeneratedExtraColumnsList = Array<string>;
+export type ImportDataTableAddColumnOperationGeneratedKind = "add-column";
+export type ImportDataTableAddColumnOperationGeneratedType =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export interface ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase0 {
-  kind: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase0Kind;
+export interface ImportDataTableAddColumnOperationGenerated {
+  kind: ImportDataTableAddColumnOperationGeneratedKind;
   column: string;
-  type: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase0Type;
+  type: ImportDataTableAddColumnOperationGeneratedType;
   destructive: boolean;
 }
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase1Kind = "remove-column";
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase1Type =
+export type ImportDataTableRemoveColumnOperationGeneratedKind = "remove-column";
+export type ImportDataTableRemoveColumnOperationGeneratedType =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export interface ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase1 {
-  kind: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase1Kind;
+export interface ImportDataTableRemoveColumnOperationGenerated {
+  kind: ImportDataTableRemoveColumnOperationGeneratedKind;
   column: string;
-  type: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase1Type;
+  type: ImportDataTableRemoveColumnOperationGeneratedType;
   destructive: boolean;
 }
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase2Kind = "change-column-type";
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase2From =
+export type ImportDataTableChangeColumnTypeOperationGeneratedKind = "change-column-type";
+export type ImportDataTableChangeColumnTypeOperationGeneratedFrom =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase2To =
+export type ImportDataTableChangeColumnTypeOperationGeneratedTo =
   | "string"
   | "number"
   | "boolean"
   | "date";
-export interface ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase2 {
-  kind: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase2Kind;
+export interface ImportDataTableChangeColumnTypeOperationGenerated {
+  kind: ImportDataTableChangeColumnTypeOperationGeneratedKind;
   column: string;
-  from: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase2From;
-  to: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase2To;
+  from: ImportDataTableChangeColumnTypeOperationGeneratedFrom;
+  to: ImportDataTableChangeColumnTypeOperationGeneratedTo;
   destructive: boolean;
 }
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase3Kind = "rename-column";
-export interface ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase3 {
-  kind: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase3Kind;
+export type ImportDataTableRenameColumnOperationGeneratedKind = "rename-column";
+export interface ImportDataTableRenameColumnOperationGenerated {
+  kind: ImportDataTableRenameColumnOperationGeneratedKind;
   from: string;
   to: string;
   destructive: boolean;
 }
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase4Kind = "reorder-columns";
-export interface ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase4 {
-  kind: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase4Kind;
+export type ImportDataTableReorderColumnsOperationGeneratedKind = "reorder-columns";
+export interface ImportDataTableReorderColumnsOperationGenerated {
+  kind: ImportDataTableReorderColumnsOperationGeneratedKind;
   destructive: boolean;
 }
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase5Kind = "rename-table";
-export interface ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase5 {
-  kind: ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase5Kind;
+export type ImportDataTableRenameTableOperationGeneratedKind = "rename-table";
+export interface ImportDataTableRenameTableOperationGenerated {
+  kind: ImportDataTableRenameTableOperationGeneratedKind;
   from: string;
   to: string;
   destructive: boolean;
 }
 /** A single change `dataTableSchemaConflictPolicy=overwrite` would make (or made) to a matched target table's schema. `destructive` operations remove the values in a column. */
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesItem =
-  | ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase0
-  | ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase1
-  | ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase2
-  | ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase3
-  | ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase4
-  | ImportBlockingIssueGeneratedCase17OverwriteChangesItemCase5;
+export type ImportDataTableUnresolvedIssueGeneratedOverwriteChangesItem =
+  | ImportDataTableAddColumnOperationGenerated
+  | ImportDataTableRemoveColumnOperationGenerated
+  | ImportDataTableChangeColumnTypeOperationGenerated
+  | ImportDataTableRenameColumnOperationGenerated
+  | ImportDataTableReorderColumnsOperationGenerated
+  | ImportDataTableRenameTableOperationGenerated;
 /** For `schema-incompatible`: the changes `overwrite` would make to the target table. */
-export type ImportBlockingIssueGeneratedCase17OverwriteChangesList =
-  Array<ImportBlockingIssueGeneratedCase17OverwriteChangesItem>;
+export type ImportDataTableUnresolvedIssueGeneratedOverwriteChangesList =
+  Array<ImportDataTableUnresolvedIssueGeneratedOverwriteChangesItem>;
 /** For `permission-denied`: the project scope the user lacks. */
-export type ImportBlockingIssueGeneratedCase17MissingScope =
+export type ImportDataTableUnresolvedIssueGeneratedMissingScope =
   | "dataTable:create"
   | "dataTable:update";
 /** For `column-id-conflict`: the package column whose id a column of another table already uses. The import endpoints do not return this. They fail with an error. */
-export type ImportBlockingIssueGeneratedCase17Column =
-  ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject;
-export type ImportBlockingIssueGeneratedCase17UsedByList =
+export type ImportDataTableUnresolvedIssueGeneratedColumn =
+  PromotionVariableShadowedWarningGeneratedConsumersItemProject;
+export type ImportDataTableUnresolvedIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
 /** A data table referenced by the package's workflows that could not be resolved against the target project -- under `dataTableMissingMode=must-preexist` or `dataTableSchemaConflictPolicy`, or because the data table module is disabled on this instance, or the caller lacks the scope the resolution needs. */
-export interface ImportBlockingIssueGeneratedCase17 {
-  type: ImportBlockingIssueGeneratedCase17Type;
-  kind: ImportBlockingIssueGeneratedCase17Kind;
+export interface ImportDataTableUnresolvedIssueGenerated {
+  type: ImportDataTableUnresolvedIssueGeneratedType;
+  kind: ImportDataTableUnresolvedIssueGeneratedKind;
   /** Absent for import-wide failures (`module-disabled`, `permission-denied`). */
   sourceId?: string | undefined;
   name?: string | undefined;
   /** For `id-conflict`: the project owning the conflicting target table. */
   existingProjectId?: string | undefined;
   /** For `schema-incompatible`: package columns absent from the target table. */
-  missingColumns?: ImportBlockingIssueGeneratedCase17MissingColumnsList | undefined;
+  missingColumns?: ImportDataTableUnresolvedIssueGeneratedMissingColumnsList | undefined;
   /** For `schema-incompatible`: package columns whose target type differs. */
-  typeMismatches?: ImportBlockingIssueGeneratedCase17TypeMismatchesList | undefined;
+  typeMismatches?: ImportDataTableUnresolvedIssueGeneratedTypeMismatchesList | undefined;
   /** For `schema-incompatible` under the `fail` policy: target columns not in the package schema. */
-  extraColumns?: ImportBlockingIssueGeneratedCase17ExtraColumnsList | undefined;
+  extraColumns?: ImportDataTableUnresolvedIssueGeneratedExtraColumnsList | undefined;
   /** For `schema-incompatible`: the changes `overwrite` would make to the target table. */
-  overwriteChanges?: ImportBlockingIssueGeneratedCase17OverwriteChangesList | undefined;
+  overwriteChanges?: ImportDataTableUnresolvedIssueGeneratedOverwriteChangesList | undefined;
   /** For `permission-denied`: the project scope the user lacks. */
-  missingScope?: ImportBlockingIssueGeneratedCase17MissingScope | undefined;
+  missingScope?: ImportDataTableUnresolvedIssueGeneratedMissingScope | undefined;
   /** For `name-conflict`: the other table that holds or claims the name. */
   conflictingTableId?: string | undefined;
   /** For a rename `name-conflict`: the matched table's current name. */
   currentName?: string | undefined;
   /** For `column-id-conflict`: the package column whose id a column of another table already uses. The import endpoints do not return this. They fail with an error. */
-  column?: ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject | undefined;
-  usedBy: ImportBlockingIssueGeneratedCase17UsedByList;
+  column?: PromotionVariableShadowedWarningGeneratedConsumersItemProject | undefined;
+  usedBy: ImportDataTableUnresolvedIssueGeneratedUsedByList;
 }
-export type ImportBlockingIssueGeneratedCase18Type = "tag-unresolved";
-export type ImportBlockingIssueGeneratedCase18Kind =
+export type ImportTagUnresolvedIssueGeneratedType = "tag-unresolved";
+export type ImportTagUnresolvedIssueGeneratedKind =
   | "rename-drift"
   | "name-collision"
   | "invalid-name"
   | "invalid-id"
   | "permission-denied";
 /** For `permission-denied`: the global scope the importing user lacks. */
-export type ImportBlockingIssueGeneratedCase18MissingScope = "tag:create" | "tag:update";
+export type ImportTagUnresolvedIssueGeneratedMissingScope = "tag:create" | "tag:update";
 /** Package consumers that reference the source tag. This excludes skipped consumers and workflows attached to the contested target tag. */
-export type ImportBlockingIssueGeneratedCase18UsedByList =
+export type ImportTagUnresolvedIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
 /** A tag referenced by the package's workflows that could not be resolved on the target instance. `kind` distinguishes the cause: `rename-drift` (the same-id target tag carries a different name -- under `tagConflictPolicy=fail`, or `rename` when the package name is held by another tag), `name-collision` (the id is free but the name belongs to a different tag under `tagMissingMode=create` with `tagConflictPolicy=fail`; also raised when two package tags collide with each other, or when the target tag a reconcile would re-key is claimed by another package tag), `invalid-name` / `invalid-id` (the package tag's name or id cannot be written on this instance), or `permission-denied` (the importing user lacks the global `tag:create` / `tag:update` scope the plan needs). */
-export interface ImportBlockingIssueGeneratedCase18 {
-  type: ImportBlockingIssueGeneratedCase18Type;
-  kind: ImportBlockingIssueGeneratedCase18Kind;
+export interface ImportTagUnresolvedIssueGenerated {
+  type: ImportTagUnresolvedIssueGeneratedType;
+  kind: ImportTagUnresolvedIssueGeneratedKind;
   /** Tag id as it appears in the package. Absent for `permission-denied`. */
   sourceId?: string | undefined;
   /** The (trimmed) package tag name. Absent for `permission-denied`. */
   name?: string | undefined;
   /** For `permission-denied`: the global scope the importing user lacks. */
-  missingScope?: ImportBlockingIssueGeneratedCase18MissingScope | undefined;
+  missingScope?: ImportTagUnresolvedIssueGeneratedMissingScope | undefined;
   /** Id of the contested target tag -- the different tag currently holding the wanted name, or the target tag a blocked reconcile would re-key. Absent when two package tags collide with each other rather than over a target tag. */
   existingTagId?: string | undefined;
   /** For `rename-drift`: the current name of the same-id target tag. */
   existingName?: string | undefined;
   /** Package consumers that reference the source tag. This excludes skipped consumers and workflows attached to the contested target tag. */
-  usedBy: ImportBlockingIssueGeneratedCase18UsedByList;
+  usedBy: ImportTagUnresolvedIssueGeneratedUsedByList;
 }
-export type ImportBlockingIssueGeneratedCase19Type = "variable-unresolved";
-export type ImportBlockingIssueGeneratedCase19UsedByList =
+export type ImportVariableUnresolvedIssueGeneratedType = "variable-unresolved";
+export type ImportVariableUnresolvedIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
 /** A variable reference that could not be resolved in the target project or the global scope, under `variableMissingMode=must-preexist`. */
-export interface ImportBlockingIssueGeneratedCase19 {
-  type: ImportBlockingIssueGeneratedCase19Type;
+export interface ImportVariableUnresolvedIssueGenerated {
+  type: ImportVariableUnresolvedIssueGeneratedType;
   /** Requirement name with no match in the target project or global scope. */
   name: string;
-  usedBy: ImportBlockingIssueGeneratedCase19UsedByList;
+  usedBy: ImportVariableUnresolvedIssueGeneratedUsedByList;
 }
-export type ImportBlockingIssueGeneratedCase20Type = "variable-conflict";
-export type ImportBlockingIssueGeneratedCase20UsedByList =
+export type ImportVariableConflictIssueGeneratedType = "variable-conflict";
+export type ImportVariableConflictIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
 /** A variable that resolved in the target project or the global scope, but whose value differs from the one the package bundles for it, under `variableConflictPolicy=fail`. Also reported under `overwrite`, once per scope, when the projects of a package resolve one row and disagree about the value it should hold. Values are never reported -- only the name and the scope the variable was found in. */
-export interface ImportBlockingIssueGeneratedCase20 {
-  type: ImportBlockingIssueGeneratedCase20Type;
+export interface ImportVariableConflictIssueGenerated {
+  type: ImportVariableConflictIssueGeneratedType;
   /** Name of the variable whose value differs. */
   name: string;
   /** Project owning the resolved variable. Absent when it resolved at the global scope. */
   projectId?: string | undefined;
-  usedBy: ImportBlockingIssueGeneratedCase20UsedByList;
+  usedBy: ImportVariableConflictIssueGeneratedUsedByList;
 }
-export type ImportBlockingIssueGeneratedCase21Type = "variable-limit-exceeded";
+export type ImportVariableLimitExceededIssueGeneratedType = "variable-limit-exceeded";
 /** The unique variable names the import would create. */
-export type ImportBlockingIssueGeneratedCase21NamesList = Array<string>;
+export type ImportVariableLimitExceededIssueGeneratedNamesList = Array<string>;
 /** Package consumers that reference any of the listed variables. */
-export type ImportBlockingIssueGeneratedCase21UsedByList =
+export type ImportVariableLimitExceededIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
 /** Creating the package's variables under `create-stub` or `create-with-value` would exceed the instance variable quota (`quota:maxVariables`). Reported once for the whole import; nothing is created. */
-export interface ImportBlockingIssueGeneratedCase21 {
-  type: ImportBlockingIssueGeneratedCase21Type;
+export interface ImportVariableLimitExceededIssueGenerated {
+  type: ImportVariableLimitExceededIssueGeneratedType;
   /** The instance variable quota. */
   limit: number;
   /** Variable rows still available under the quota. The import is blocked because `requested` exceeds this, not because it exceeds `limit`. */
@@ -11762,55 +11128,55 @@ export interface ImportBlockingIssueGeneratedCase21 {
   /** Number of new variable rows the import would create (destination-deduplicated). */
   requested: number;
   /** The unique variable names the import would create. */
-  names: ImportBlockingIssueGeneratedCase21NamesList;
+  names: ImportVariableLimitExceededIssueGeneratedNamesList;
   /** Package consumers that reference any of the listed variables. */
-  usedBy: ImportBlockingIssueGeneratedCase21UsedByList;
+  usedBy: ImportVariableLimitExceededIssueGeneratedUsedByList;
 }
-export type ImportBlockingIssueGeneratedCase22Type = "missing-node-type";
+export type ImportMissingNodeTypeIssueGeneratedType = "missing-node-type";
 /** Package consumers that use this node type and version. */
-export type ImportBlockingIssueGeneratedCase22UsedByList =
+export type ImportMissingNodeTypeIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
 /** A node type -- or a version of a node type -- used by a package workflow that this instance does not have, under `missingNodeTypeMode=fail`. One issue is reported per missing `(nodeType, typeVersion)` pair. */
-export interface ImportBlockingIssueGeneratedCase22 {
-  type: ImportBlockingIssueGeneratedCase22Type;
+export interface ImportMissingNodeTypeIssueGenerated {
+  type: ImportMissingNodeTypeIssueGeneratedType;
   /** Full node type name as used by the package's workflows. */
   nodeType: string;
   /** Node type version the package's workflows use. */
   typeVersion: number;
   /** Package consumers that use this node type and version. */
-  usedBy: ImportBlockingIssueGeneratedCase22UsedByList;
+  usedBy: ImportMissingNodeTypeIssueGeneratedUsedByList;
 }
-export type ImportBlockingIssueGeneratedCase23Type = "policy-violation";
-export type ImportBlockingIssueGeneratedCase23ViolationsItem =
+export type ImportPolicyViolationIssueGeneratedType = "policy-violation";
+export type ImportPolicyViolationIssueGeneratedViolationsItem =
   GetSourceControlStatusResponseDataItemContentImportPolicyViolationsItem;
-export type ImportBlockingIssueGeneratedCase23ViolationsList =
+export type ImportPolicyViolationIssueGeneratedViolationsList =
   Array<GetSourceControlStatusResponseDataItemContentImportPolicyViolationsItem>;
 /** A workflow the content-import policy refused. Takes down the whole package rather than skipping the workflow: the import rewrites cross-workflow references to the ids each workflow would get, so dropping one leaves the workflows that call it pointing at a row nothing ever wrote. */
-export interface ImportBlockingIssueGeneratedCase23 {
-  type: ImportBlockingIssueGeneratedCase23Type;
+export interface ImportPolicyViolationIssueGenerated {
+  type: ImportPolicyViolationIssueGeneratedType;
   /** Workflow id as it appears in the package. */
   sourceWorkflowId: string;
   name: string;
-  violations: ImportBlockingIssueGeneratedCase23ViolationsList;
+  violations: ImportPolicyViolationIssueGeneratedViolationsList;
 }
-export type ImportBlockingIssueGeneratedCase24Type = "policy-check-failed";
-export type ImportBlockingIssueGeneratedCase24Point = "contentImport" | "credentialSave";
+export type ImportPolicyCheckFailedIssueGeneratedType = "policy-check-failed";
+export type ImportPolicyCheckFailedIssueGeneratedPoint = "contentImport" | "credentialSave";
 /** A policy check that could not run. The import endpoints do not return this. They fail with an error. */
-export interface ImportBlockingIssueGeneratedCase24 {
-  type: ImportBlockingIssueGeneratedCase24Type;
-  point: ImportBlockingIssueGeneratedCase24Point;
+export interface ImportPolicyCheckFailedIssueGenerated {
+  type: ImportPolicyCheckFailedIssueGeneratedType;
+  point: ImportPolicyCheckFailedIssueGeneratedPoint;
 }
-export type ImportBlockingIssueGeneratedCase25Type = "credential-policy-violation";
+export type ImportCredentialPolicyViolationIssueGeneratedType = "credential-policy-violation";
 /** Package consumers that use this credential. */
-export type ImportBlockingIssueGeneratedCase25UsedByList =
+export type ImportCredentialPolicyViolationIssueGeneratedUsedByList =
   Array<PackageRequirementConsumerGenerated>;
-export type ImportBlockingIssueGeneratedCase25ViolationsItem =
+export type ImportCredentialPolicyViolationIssueGeneratedViolationsItem =
   GetSourceControlStatusResponseDataItemContentImportPolicyViolationsItem;
-export type ImportBlockingIssueGeneratedCase25ViolationsList =
+export type ImportCredentialPolicyViolationIssueGeneratedViolationsList =
   Array<GetSourceControlStatusResponseDataItemContentImportPolicyViolationsItem>;
 /** A credential the import would write that a credential-save or content-import policy refused, for example a stub of a credential type this instance does not allow, or an update of a matched credential. The import stops before any writes. */
-export interface ImportBlockingIssueGeneratedCase25 {
-  type: ImportBlockingIssueGeneratedCase25Type;
+export interface ImportCredentialPolicyViolationIssueGenerated {
+  type: ImportCredentialPolicyViolationIssueGeneratedType;
   /** Credential id as it appears in the package. */
   sourceId: string;
   /** Id of the matched credential on the target instance. Set when the policy refused an update of this credential under `credentialConflictPolicy=overwrite`. Absent when the policy refused a credential that the import would create. */
@@ -11818,40 +11184,73 @@ export interface ImportBlockingIssueGeneratedCase25 {
   name?: string | undefined;
   credentialType: string;
   /** Package consumers that use this credential. */
-  usedBy: ImportBlockingIssueGeneratedCase25UsedByList;
-  violations: ImportBlockingIssueGeneratedCase25ViolationsList;
+  usedBy: ImportCredentialPolicyViolationIssueGeneratedUsedByList;
+  violations: ImportCredentialPolicyViolationIssueGeneratedViolationsList;
 }
 export type ImportBlockingIssueGenerated =
-  | ImportBlockingIssueGeneratedCase0
-  | ImportBlockingIssueGeneratedCase1
-  | ImportBlockingIssueGeneratedCase2
-  | ImportBlockingIssueGeneratedCase3
-  | ImportBlockingIssueGeneratedCase4
-  | ImportBlockingIssueGeneratedCase5
-  | ImportBlockingIssueGeneratedCase6
-  | ImportBlockingIssueGeneratedCase7
-  | ImportBlockingIssueGeneratedCase8
-  | ImportBlockingIssueGeneratedCase9
-  | ImportBlockingIssueGeneratedCase10
-  | ImportBlockingIssueGeneratedCase11
-  | ImportBlockingIssueGeneratedCase12
-  | ImportBlockingIssueGeneratedCase13
-  | ImportBlockingIssueGeneratedCase14
-  | ImportBlockingIssueGeneratedCase15
-  | ImportBlockingIssueGeneratedCase16
-  | ImportBlockingIssueGeneratedCase17
-  | ImportBlockingIssueGeneratedCase18
-  | ImportBlockingIssueGeneratedCase19
-  | ImportBlockingIssueGeneratedCase20
-  | ImportBlockingIssueGeneratedCase21
-  | ImportBlockingIssueGeneratedCase22
-  | ImportBlockingIssueGeneratedCase23
-  | ImportBlockingIssueGeneratedCase24
-  | ImportBlockingIssueGeneratedCase25;
+  | ImportSkillIssueGenerated
+  | ImportPreferenceConflictIssueGenerated
+  | ImportAgentConflictIssueGenerated
+  | ImportAgentInvalidIssueGenerated
+  | ImportAgentDependencyUnresolvedIssueGenerated
+  | ImportAgentPolicyViolationIssueGenerated
+  | ImportWorkflowConflictIssueGenerated
+  | ImportWorkflowLineageConflictIssueGenerated
+  | ImportWorkflowIdConflictIssueGenerated
+  | ImportWorkflowFolderConflictIssueGenerated
+  | ImportWorkflowArchiveForbiddenIssueGenerated
+  | ImportWorkflowWriteForbiddenIssueGenerated
+  | ImportCredentialUnresolvedIssueGenerated
+  | ImportCredentialConflictIssueGenerated
+  | ImportCredentialUpdateForbiddenIssueGenerated
+  | ImportProjectConflictIssueGenerated
+  | ImportFolderConflictIssueGenerated
+  | ImportWorkflowRemovalForbiddenIssueGenerated
+  | ImportWorkflowRemovalConflictIssueGenerated
+  | ImportFolderRemovalForbiddenIssueGenerated
+  | ImportFolderWriteForbiddenIssueGenerated
+  | ImportDataTableUnresolvedIssueGenerated
+  | ImportTagUnresolvedIssueGenerated
+  | ImportVariableUnresolvedIssueGenerated
+  | ImportVariableConflictIssueGenerated
+  | ImportVariableLimitExceededIssueGenerated
+  | ImportMissingNodeTypeIssueGenerated
+  | ImportPolicyViolationIssueGenerated
+  | ImportPolicyCheckFailedIssueGenerated
+  | ImportCredentialPolicyViolationIssueGenerated;
 export type Error409BodyIssuesList = Array<ImportBlockingIssueGenerated>;
+export type Error409BodyPreferencesItem =
+  | ImportedProjectPreferenceGenerated
+  | ImportedInstanceOrUserPreferenceGenerated;
+export type Error409BodyPreferencesList = Array<Error409BodyPreferencesItem>;
+export type Error409BodySkillsItemStatus =
+  | "created"
+  | "updated"
+  | "unchanged"
+  | "skipped"
+  | "deleted";
+export interface Error409BodySkillsItem {
+  sourceSkillId: string;
+  localId: string;
+  name: string;
+  projectId: string | null;
+  status: Error409BodySkillsItemStatus;
+  followingAgentCount: number;
+  snapshots?: SkillSnapshotImportSummaryGenerated | undefined;
+}
+export type Error409BodySkillsList = Array<Error409BodySkillsItem>;
+export type Error409BodyCountsPreferences = ImportResultDtoGeneratedCountsPreferences;
+export type Error409BodyCountsSkills = ImportResultDtoGeneratedCountsSkills;
+export interface Error409BodyCounts {
+  preferences?: ImportResultDtoGeneratedCountsPreferences | undefined;
+  skills?: ImportResultDtoGeneratedCountsSkills | undefined;
+}
 export interface Error409Body {
   message: string;
-  issues: Error409BodyIssuesList;
+  issues?: Error409BodyIssuesList | undefined;
+  preferences?: Error409BodyPreferencesList | undefined;
+  skills?: Error409BodySkillsList | undefined;
+  counts?: Error409BodyCounts | undefined;
 }
 export type Error409BodyReason = "review_pending" | "changes_requested" | "review_required";
 export interface Error409Body3 {
@@ -11927,6 +11326,7 @@ export interface Error409BodyItem {
   folderPath?: Error409BodyItemFolderPathList | undefined;
   remoteFolderPath?: Error409BodyItemRemoteFolderPathList | undefined;
   owner?: Error409BodyItemOwner | undefined;
+  transferTo?: string | null | undefined;
   publishingError?: string | undefined;
   publishingErrorDetails?: Error409BodyItemPublishingErrorDetails | undefined;
   contentImportPolicy?: Error409BodyItemContentImportPolicy | undefined;
@@ -11999,6 +11399,7 @@ export interface Error409BodyConflictsItem {
   folderPath?: Error409BodyConflictsItemFolderPathList | undefined;
   remoteFolderPath?: Error409BodyConflictsItemRemoteFolderPathList | undefined;
   owner?: Error409BodyConflictsItemOwner | undefined;
+  transferTo?: string | null | undefined;
   publishingError?: string | undefined;
   publishingErrorDetails?: Error409BodyConflictsItemPublishingErrorDetails | undefined;
   contentImportPolicy?: Error409BodyConflictsItemContentImportPolicy | undefined;
@@ -12006,7 +11407,7 @@ export interface Error409BodyConflictsItem {
 export type Error409BodyConflictsList = Array<Error409BodyConflictsItem>;
 export interface Error409Body2 {
   message: string;
-  conflicts: Error409BodyConflictsList;
+  conflicts?: Error409BodyConflictsList | undefined;
 }
 export type Error403BodyReason = "insufficient_api_key_scope" | "insufficient_permissions";
 export interface Error403Body {
@@ -12021,15 +11422,15 @@ export type AddProjectToPromotionEnvironmentError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Link a project to a promotion environment **Beta** -- breaking changes may still occur without major version bump. Links a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment. Requires the `promotions:manageEnvironments` API key scope. */
+/** Beta: Link a project to a promotion environment **Beta** -- breaking changes may still occur without major version bump. Links a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment. A link to a Promote environment first removes the project from the repository of the instance Promote environment, when that repository holds the project. n8n commits the removal to the base branch and pushes it. This commit does not use a promotion branch (`createBranchOnPromotion`) and does not wait for an approval. Another operation on the instance Promote environment returns 423. The provider credentials need push access to the base branch of the instance Promote environment. When the Git host rejects the push, for example on a protected branch, the link fails with 400 and nothing is saved. Other Git errors are those of a Promote (400 or 503). Requires the `promotions:manageEnvironments` API key scope. */
 export const addProjectToPromotionEnvironment: API.OperationMethod<
   AddProjectToPromotionEnvironmentRequest,
   AddProjectToPromotionEnvironmentResponse,
   AddProjectToPromotionEnvironmentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<AddProjectToPromotionEnvironmentRequest>,
-  output: __S(5857, __c183, 1) as any as S.Schema<AddProjectToPromotionEnvironmentResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<AddProjectToPromotionEnvironmentRequest>,
+  output: __S(7137, __c223, 1) as any as S.Schema<AddProjectToPromotionEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12052,8 +11453,8 @@ export const addUsersToProject: API.OperationMethod<
   AddUsersToProjectError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6210, __c194, 2) as any as S.Schema<AddUsersToProjectRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<AddUsersToProjectResponse>,
+  input: __S(7490, __c234, 2) as any as S.Schema<AddUsersToProjectRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<AddUsersToProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12069,15 +11470,15 @@ export type ApplyPackageError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Apply a package to the instance **Beta** -- breaking changes may still occur without major version bump. Checks the full package at the configured branch tip. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview; status `source-changed` means the branch moved since that review and nothing was imported. Optionally send expectedPreviewRevision with the `revision` of the reviewed preview; status `preview-changed` means this instance changed since that review and nothing was imported. Returns status `blocked` before import writes if bindings need setup, if the import conflicts with this instance, or if the apply would delete team projects that the package does not hold. Retain environmentId and git for Continue. Status `applied` includes counts and warnings. Inspect status before reading counts. Existing target variable values, including empty strings, are preserved. Workflows and folders move within their project to match the branch, and folders take the name on the branch. Apply cannot move a workflow or folder between projects. It returns a `moved` conflict in `blocked` with both projects. For a personal project, the conflict gives only the ID. Requires an Apply environment with instance scope. The importer checks user write permissions; granular API-key write scopes are not passed to it. Another operation on the same environment returns 423. Requires the `promotions:apply` API key scope. */
+/** Beta: Apply a package to the instance **Beta** -- breaking changes may still occur without major version bump. Checks the full package at the configured branch tip. While project environments are on, projects that apply from their own environment are left out. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview; status `source-changed` means the branch moved since that review and nothing was imported. Optionally send expectedPreviewRevision with the `revision` of the reviewed preview; status `preview-changed` means this instance changed since that review and nothing was imported. Returns status `blocked` before import writes if bindings need setup, if the import conflicts with this instance, if the apply would delete team projects that the package does not hold, or if a dependency is missing: an entry of `check.missingDependencies` with `blocking: true`, or an entry with `blocking: false` that Continue did not confirm. `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). Resolve an entry with `blocking: true` before you apply again. To apply without an entry with `blocking: false`, send `confirmMissingDependencies: true` with Continue. Apply never creates a credential of another project. The workflow keeps its reference to the credential. Retain environmentId and git for Continue. Status `applied` includes counts, warnings and `missingDependencies`: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Existing target variable values, including empty strings, are preserved. Workflows and folders move within their project to match the branch, and folders take the name on the branch. Apply cannot move a workflow or folder between projects. It returns a `moved` conflict in `blocked` with both projects, unless both projects apply from their own environment. For a personal project, the conflict gives only the ID. Requires an Apply environment with instance scope. Only instance owners and admins can apply the whole instance. Apply returns `blocked` for a folder or workflow that the role in the project cannot create or change. Granular API-key write scopes are not passed to the importer. Another operation on the same environment returns 423. Requires the `promotions:apply` API key scope. */
 export const applyPackage: API.OperationMethod<
   ApplyPackageRequest,
   ApplyPackageResponse,
   ApplyPackageError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<ApplyPackageRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<ApplyPackageResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<ApplyPackageRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<ApplyPackageResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12093,15 +11494,15 @@ export type ApplyProjectSelectionError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Apply a selection of a project's workflows and folders **Beta** -- breaking changes may still occur without major version bump. Applies selected changes from the project's Apply branch. The project's name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status `source-changed` means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status `preview-changed` means this instance changed since that review and nothing was imported. Status `blocked` returns the blockers before import writes: bindings that need setup and conflicts with this instance. Apply cannot move a selected workflow or a folder of this project between projects. It returns a `moved` conflict in `blocked` with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status `applied` includes counts and warnings. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Another operation on the same environment returns 423. Requires the `promotions:apply` API key scope. */
+/** Beta: Apply a selection of a project's workflows and folders **Beta** -- breaking changes may still occur without major version bump. Applies selected changes from the project's Apply branch. The project's name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status `source-changed` means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status `preview-changed` means this instance changed since that review and nothing was imported. Status `blocked` returns the blockers before import writes: bindings that need setup, conflicts with this instance, and missing dependencies (an entry of `check.missingDependencies` with `blocking: true`, or an entry with `blocking: false` that Continue did not confirm). `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). Resolve an entry with `blocking: true` before you apply again. To apply without an entry with `blocking: false`, send `confirmMissingDependencies: true` with Continue. Apply never creates a credential of another project. The workflow keeps its reference to the credential. Apply cannot move a selected workflow or a folder of this project between projects. It returns a `moved` conflict in `blocked` with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status `applied` includes counts, warnings and `missingDependencies`: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Instance owners and admins can always apply. Project admins and editors can apply into their project when the whoCanApply setting allows their role. A custom project role with the promotions:apply scope can apply into its project, whatever the setting says. Another operation on the same environment returns 423. Requires the `promotions:apply` API key scope. */
 export const applyProjectSelection: API.OperationMethod<
   ApplyProjectSelectionRequest,
   ApplyProjectSelectionResponse,
   ApplyProjectSelectionError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<ApplyProjectSelectionRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<ApplyProjectSelectionResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<ApplyProjectSelectionRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<ApplyProjectSelectionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12118,8 +11519,8 @@ export const archiveAgent: API.OperationMethod<
   ArchiveAgentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<ArchiveAgentRequest>,
-  output: __S(7943, __c248, 7) as any as S.Schema<AgentPublicDtoGenerated>,
+  input: __S(8928, __c279, 0) as any as S.Schema<ArchiveAgentRequest>,
+  output: __S(8996, __c281, 4) as any as S.Schema<AgentPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12146,6 +11547,30 @@ export const archiveWorkflow: API.OperationMethod<
   span: "ArchiveWorkflow",
 }));
 
+export type AssignExecutionLimitPolicyProjectsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | N8nOpError;
+/** Preview: Assign an execution limit policy to projects **Preview** -- breaking changes may still occur without major version bump. Gives this policy to each team project. It replaces the policy or the project-specific limits that a project has. An unknown project fails the full request with 404, and a personal project with 400. Requires the `executionLimit:update` API key scope. */
+export const assignExecutionLimitPolicyProjects: API.OperationMethod<
+  AssignExecutionLimitPolicyProjectsRequest,
+  AssignExecutionLimitPolicyProjectsResponse,
+  AssignExecutionLimitPolicyProjectsError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1024, __c32, 0) as any as S.Schema<AssignExecutionLimitPolicyProjectsRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<AssignExecutionLimitPolicyProjectsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AssignExecutionLimitPolicyProjects",
+}));
+
 export type CancelTestRunError =
   | BadRequest
   | Forbidden
@@ -12160,8 +11585,8 @@ export const cancelTestRun: API.OperationMethod<
   CancelTestRunError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<CancelTestRunRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<CancelTestRunResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<CancelTestRunRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<CancelTestRunResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12178,8 +11603,8 @@ export const changeRole: API.OperationMethod<
   ChangeRoleError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<ChangeRoleRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<ChangeRoleResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ChangeRoleRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<ChangeRoleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12196,8 +11621,8 @@ export const changeUserRoleInProject: API.OperationMethod<
   ChangeUserRoleInProjectError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<ChangeUserRoleInProjectRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<ChangeUserRoleInProjectResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ChangeUserRoleInProjectRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<ChangeUserRoleInProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12214,8 +11639,8 @@ export const clearDataTableRows: API.OperationMethod<
   ClearDataTableRowsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ClearDataTableRowsRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<ClearDataTableRowsResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<ClearDataTableRowsRequest>,
+  output: __S(2817, __c88, 1) as any as S.Schema<ClearDataTableRowsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12238,8 +11663,8 @@ export const connectPromotionCheckout: API.OperationMethod<
   ConnectPromotionCheckoutError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ConnectPromotionCheckoutRequest>,
-  output: __S(2720, __c85, 0) as any as S.Schema<PromotionCheckoutPublicDtoGenerated>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ConnectPromotionCheckoutRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<PromotionCheckoutPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12255,15 +11680,15 @@ export type ContinueApplyPackageError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Continue Apply after binding setup **Beta** -- breaking changes may still occur without major version bump. Rechecks the configured source and current target bindings. Send expectedSource with the environmentId, branchName, and full commitSha from the reviewed Apply result. Send `confirmDestructiveChanges: true` to also apply destructive data table changes and delete the reported team projects. Send expectedPreviewRevision to confirm only what the reviewed preview showed. Status `source-changed` or `preview-changed` requires a new Apply review. Status `blocked` returns every blocker again, without import writes. Status `applied` includes counts and warnings. Inspect status before reading counts. Existing target variable values are preserved. Requires the same instance environment and permissions as Apply. The importer checks user write permissions; granular API-key write scopes are not passed to it. No server session or exactly-once guarantee is provided. Another operation on the same environment returns 423. Requires the `promotions:apply` API key scope. */
+/** Beta: Continue Apply after binding setup **Beta** -- breaking changes may still occur without major version bump. Rechecks the configured source and current target bindings. While project environments are on, projects that apply from their own environment are left out. Send expectedSource with the environmentId, branchName, and full commitSha from the reviewed Apply result. Send `confirmDestructiveChanges: true` to also apply destructive data table changes and delete the reported team projects. Send `confirmMissingDependencies: true` to continue without the entries of `check.missingDependencies` that have `blocking: false`. Without it, an Apply that has such an entry returns `blocked` and changes nothing. An entry with `blocking: true` stops the Apply with or without the confirmation. Apply never creates a credential of another project. The workflow keeps its reference to the credential, and the credential stays missing. The two confirmations are independent. Send expectedPreviewRevision to confirm only what the reviewed preview showed. Status `source-changed` or `preview-changed` requires a new Apply review. Status `blocked` returns every blocker again, without import writes. Status `applied` includes counts, warnings and `missingDependencies`: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Existing target variable values are preserved. Requires the same instance environment and permissions as Apply. Apply returns `blocked` for a folder or workflow that the role in the project cannot create or change. Granular API-key write scopes are not passed to the importer. No server session or exactly-once guarantee is provided. Another operation on the same environment returns 423. Requires the `promotions:apply` API key scope. */
 export const continueApplyPackage: API.OperationMethod<
   ContinueApplyPackageRequest,
   ContinueApplyPackageResponse,
   ContinueApplyPackageError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ContinueApplyPackageRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<ContinueApplyPackageResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<ContinueApplyPackageRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<ContinueApplyPackageResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12279,15 +11704,15 @@ export type ContinueApplyProjectSelectionError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Continue applying a selection after binding setup **Beta** -- breaking changes may still occur without major version bump. Rechecks the project's Apply source and the current bindings for the selection. Resend the full selection: workflowIds and folderIds. Send the required expectedSource with the environmentId, branchName, and full commitSha from the reviewed Apply result. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Send `confirmDestructiveChanges: true` to also apply destructive data table changes. The server does not keep a session. Status `source-changed` or `preview-changed` requires a new Apply review. Status `blocked` returns every blocker again, before import writes. Status `applied` includes counts and warnings. Inspect status before reading counts. Unselected content stays unchanged. Requires the same Apply environment and permissions as the initial selection apply. The importer checks user write permissions. Another operation on the same environment returns 423. Requires the `promotions:apply` API key scope. */
+/** Beta: Continue applying a selection after binding setup **Beta** -- breaking changes may still occur without major version bump. Rechecks the project's Apply source and the current bindings for the selection. Resend the full selection: workflowIds and folderIds. Send the required expectedSource with the environmentId, branchName, and full commitSha from the reviewed Apply result. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Send `confirmDestructiveChanges: true` to also apply destructive data table changes. Send `confirmMissingDependencies: true` to continue without the entries of `check.missingDependencies` that have `blocking: false`. Without it, an Apply that has such an entry returns `blocked` and changes nothing. An entry with `blocking: true` stops the Apply with or without the confirmation. Apply never creates a credential of another project. The workflow keeps its reference to the credential, and the credential stays missing. The two confirmations are independent. With expectedPreviewRevision, they cover only what the reviewed preview showed. The server does not keep a session. Status `source-changed` or `preview-changed` requires a new Apply review. Status `blocked` returns every blocker again, before import writes. Status `applied` includes counts, warnings and `missingDependencies`: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Unselected content stays unchanged. Requires the same Apply environment and permissions as the initial selection apply. The importer checks user write permissions. Another operation on the same environment returns 423. Requires the `promotions:apply` API key scope. */
 export const continueApplyProjectSelection: API.OperationMethod<
   ContinueApplyProjectSelectionRequest,
   ContinueApplyProjectSelectionResponse,
   ContinueApplyProjectSelectionError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<ContinueApplyProjectSelectionRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<ContinueApplyProjectSelectionResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<ContinueApplyProjectSelectionRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<ContinueApplyProjectSelectionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12310,8 +11735,8 @@ export const createAgent: API.OperationMethod<
   CreateAgentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3843, __c120, 3) as any as S.Schema<CreateAgentRequest>,
-  output: __S(7943, __c248, 7) as any as S.Schema<CreateAgentResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<CreateAgentRequest>,
+  output: __S(8996, __c281, 4) as any as S.Schema<CreateAgentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12334,8 +11759,8 @@ export const createAiPreference: API.OperationMethod<
   CreateAiPreferenceError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<CreateAiPreferenceRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<AiPreferencePublicDtoGenerated>,
+  input: __S(4736, __c148, 0) as any as S.Schema<CreateAiPreferenceRequest>,
+  output: __S(4768, __c149, 0) as any as S.Schema<AiPreferencePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12358,8 +11783,8 @@ export const createCredential: API.OperationMethod<
   CreateCredentialError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<CreateCredentialRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<CredentialPublicDtoGenerated>,
+  input: __S(5152, __c161, 0) as any as S.Schema<CreateCredentialRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<CredentialPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12381,10 +11806,10 @@ export const createCredentialTypePolicyDocument: API.OperationMethod<
   CreateCredentialTypePolicyDocumentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4578, __c143, 2) as any as S.Schema<CreateCredentialTypePolicyDocumentRequest>,
+  input: __S(5538, __c173, 2) as any as S.Schema<CreateCredentialTypePolicyDocumentRequest>,
   output: __S(
-    4612,
-    __c144,
+    5572,
+    __c174,
     4,
   ) as any as S.Schema<CredentialTypePolicyDocumentWriteResultPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
@@ -12408,8 +11833,8 @@ export const createDataTable: API.OperationMethod<
   CreateDataTableError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4642, __c145, 2) as any as S.Schema<CreateDataTableRequest>,
-  output: __S(4674, __c146, 2) as any as S.Schema<DataTablePublicDtoGenerated>,
+  input: __S(5890, __c184, 2) as any as S.Schema<CreateDataTableRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<DataTablePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12432,8 +11857,8 @@ export const createDataTableColumn: API.OperationMethod<
   CreateDataTableColumnError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<CreateDataTableColumnRequest>,
-  output: __S(4736, __c148, 0) as any as S.Schema<DataTableColumnPublicDtoGenerated>,
+  input: __S(5952, __c186, 0) as any as S.Schema<CreateDataTableColumnRequest>,
+  output: __S(5984, __c187, 0) as any as S.Schema<DataTableColumnPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12456,14 +11881,37 @@ export const createDataTableRows: API.OperationMethod<
   CreateDataTableRowsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4770, __c149, 2) as any as S.Schema<CreateDataTableRowsRequest>,
-  output: __S(4771, __c149, 3) as any as S.Schema<CreateDataTableRowsResponse>,
+  input: __S(6018, __c188, 2) as any as S.Schema<CreateDataTableRowsRequest>,
+  output: __S(6019, __c188, 3) as any as S.Schema<CreateDataTableRowsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDataTableRows",
+}));
+
+export type CreateExecutionLimitPolicyError =
+  | BadRequest
+  | Forbidden
+  | Conflict
+  | UnprocessableEntity
+  | N8nOpError;
+/** Preview: Create an execution limit policy **Preview** -- breaking changes may still occur without major version bump. Creates a named policy with no projects. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy. Requires the `executionLimit:update` API key scope. */
+export const createExecutionLimitPolicy: API.OperationMethod<
+  CreateExecutionLimitPolicyRequest,
+  ExecutionLimitPolicyDtoGenerated,
+  CreateExecutionLimitPolicyError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6048, __c189, 0) as any as S.Schema<CreateExecutionLimitPolicyRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<ExecutionLimitPolicyDtoGenerated>,
+  errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateExecutionLimitPolicy",
 }));
 
 export type CreateFolderError =
@@ -12480,8 +11928,8 @@ export const createFolder: API.OperationMethod<
   CreateFolderError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<CreateFolderRequest>,
-  output: __S(7904, __c247, 0) as any as S.Schema<CreateFolderResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<CreateFolderRequest>,
+  output: __S(8960, __c280, 0) as any as S.Schema<CreateFolderResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12503,8 +11951,8 @@ export const createLogStreamingDestination: API.OperationMethod<
   CreateLogStreamingDestinationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<CreateLogStreamingDestinationRequest>,
-  output: __S(4864, __c152, 0) as any as S.Schema<CreateLogStreamingDestinationResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<CreateLogStreamingDestinationRequest>,
+  output: __S(6176, __c193, 0) as any as S.Schema<CreateLogStreamingDestinationResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12526,8 +11974,8 @@ export const createNodeTypePolicyDocument: API.OperationMethod<
   CreateNodeTypePolicyDocumentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4898, __c153, 2) as any as S.Schema<CreateNodeTypePolicyDocumentRequest>,
-  output: __S(4932, __c154, 4) as any as S.Schema<PolicyDocumentWriteResultPublicDtoGenerated>,
+  input: __S(6210, __c194, 2) as any as S.Schema<CreateNodeTypePolicyDocumentRequest>,
+  output: __S(6244, __c195, 4) as any as S.Schema<PolicyDocumentWriteResultPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12549,8 +11997,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(4961, __c155, 1) as any as S.Schema<CreateProjectResponse>,
+  input: __S(6272, __c196, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(6273, __c196, 1) as any as S.Schema<CreateProjectResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12566,15 +12014,15 @@ export type CreatePromotionEnvironmentError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Create a promotion environment **Beta** -- breaking changes may still occur without major version bump. Creates an environment for one direction on an existing provider. The settings must match the direction. A GitLab remote URL must belong to the saved provider. The environment stores only the repository path and derives remoteUrl from the current provider base URL. Plain Git environments keep the full remote URL. The instance can have one environment for each direction. Requires the `promotions:manageEnvironments` API key scope. */
+/** Beta: Create a promotion environment **Beta** -- breaking changes may still occur without major version bump. Creates an environment for one direction on an existing provider. The settings must match the direction. A GitLab remote URL must belong to the saved provider. The environment stores only the repository path and derives remoteUrl from the current provider base URL. Plain Git environments keep the full remote URL. The instance can have one environment for each direction. An environment with scope projects needs project environments on. Otherwise the request returns 403. Requires the `promotions:manageEnvironments` API key scope. */
 export const createPromotionEnvironment: API.OperationMethod<
   CreatePromotionEnvironmentRequest,
   CreatePromotionEnvironmentResponse,
   CreatePromotionEnvironmentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<CreatePromotionEnvironmentRequest>,
-  output: __S(5024, __c157, 0) as any as S.Schema<CreatePromotionEnvironmentResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<CreatePromotionEnvironmentRequest>,
+  output: __S(6336, __c198, 0) as any as S.Schema<CreatePromotionEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12596,8 +12044,8 @@ export const createPromotionProvider: API.OperationMethod<
   CreatePromotionProviderError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<CreatePromotionProviderRequest>,
-  output: __S(5058, __c158, 2) as any as S.Schema<CreatePromotionProviderResponse>,
+  input: __S(6368, __c199, 0) as any as S.Schema<CreatePromotionProviderRequest>,
+  output: __S(6370, __c199, 2) as any as S.Schema<CreatePromotionProviderResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12614,8 +12062,8 @@ export const createRole: API.OperationMethod<
   CreateRoleError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<CreateRoleRequest>,
-  output: __S(5152, __c161, 0) as any as S.Schema<RolePublicDtoGenerated>,
+  input: __S(6432, __c201, 0) as any as S.Schema<CreateRoleRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<RolePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12638,14 +12086,38 @@ export const createRoleMappingRule: API.OperationMethod<
   CreateRoleMappingRuleError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<CreateRoleMappingRuleRequest>,
-  output: __S(5216, __c163, 0) as any as S.Schema<RoleMappingRulePublicDtoGenerated>,
+  input: __S(6496, __c203, 0) as any as S.Schema<CreateRoleMappingRuleRequest>,
+  output: __S(6528, __c204, 0) as any as S.Schema<RoleMappingRulePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRoleMappingRule",
+}));
+
+export type CreateSkillError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | N8nOpError;
+/** Create a skill Create an instance skill, or a skill in a project you have access to. A project skill needs projectId. A name that another skill in the same scope uses fails with 409. Requires the `skill:create` API key scope. */
+export const createSkill: API.OperationMethod<
+  CreateSkillRequest,
+  SkillPublicDtoGenerated,
+  CreateSkillError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6560, __c205, 0) as any as S.Schema<CreateSkillRequest>,
+  output: __S(6594, __c206, 2) as any as S.Schema<SkillPublicDtoGenerated>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSkill",
 }));
 
 export type CreateTagError = BadRequest | Forbidden | Conflict | UnprocessableEntity | N8nOpError;
@@ -12656,7 +12128,7 @@ export const createTag: API.OperationMethod<
   CreateTagError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<CreateTagRequest>,
+  input: __S(6624, __c207, 0) as any as S.Schema<CreateTagRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<TagPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
@@ -12680,8 +12152,8 @@ export const createTestRun: API.OperationMethod<
   CreateTestRunError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<CreateTestRunRequest>,
-  output: __S(5281, __c165, 1) as any as S.Schema<CreateTestRunResponse>,
+  input: __S(6656, __c208, 0) as any as S.Schema<CreateTestRunRequest>,
+  output: __S(6657, __c208, 1) as any as S.Schema<CreateTestRunResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12698,8 +12170,8 @@ export const createUser: API.OperationMethod<
   CreateUserError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5314, __c166, 2) as any as S.Schema<CreateUserRequest>,
-  output: __S(5318, __c166, 6) as any as S.Schema<CreateUserResponse>,
+  input: __S(6690, __c209, 2) as any as S.Schema<CreateUserRequest>,
+  output: __S(6694, __c209, 6) as any as S.Schema<CreateUserResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12721,8 +12193,8 @@ export const createVariable: API.OperationMethod<
   CreateVariableError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<CreateVariableRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<CreateVariableResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<CreateVariableRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<CreateVariableResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12745,8 +12217,8 @@ export const createWorkflow: API.OperationMethod<
   CreateWorkflowError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<CreateWorkflowRequest>,
-  output: __S(5378, __c168, 2) as any as S.Schema<CreateWorkflowResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<CreateWorkflowRequest>,
+  output: __S(6754, __c211, 2) as any as S.Schema<CreateWorkflowResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12763,8 +12235,8 @@ export const deleteAgent: API.OperationMethod<
   DeleteAgentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<DeleteAgentRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<DeleteAgentResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<DeleteAgentRequest>,
+  output: __S(6817, __c213, 1) as any as S.Schema<DeleteAgentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12781,8 +12253,8 @@ export const deleteAiPreference: API.OperationMethod<
   DeleteAiPreferenceError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<DeleteAiPreferenceRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteAiPreferenceResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<DeleteAiPreferenceRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteAiPreferenceResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12799,8 +12271,8 @@ export const deleteCredential: API.OperationMethod<
   DeleteCredentialError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<DeleteCredentialRequest>,
-  output: __S(5505, __c172, 1) as any as S.Schema<DeleteCredentialResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<DeleteCredentialRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<DeleteCredentialResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12817,8 +12289,8 @@ export const deleteCredentialTypePolicyDocument: API.OperationMethod<
   DeleteCredentialTypePolicyDocumentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<DeleteCredentialTypePolicyDocumentRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteCredentialTypePolicyDocumentResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<DeleteCredentialTypePolicyDocumentRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteCredentialTypePolicyDocumentResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12835,8 +12307,8 @@ export const deleteDataTable: API.OperationMethod<
   DeleteDataTableError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<DeleteDataTableRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteDataTableResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<DeleteDataTableRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteDataTableResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12853,8 +12325,8 @@ export const deleteDataTableColumn: API.OperationMethod<
   DeleteDataTableColumnError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<DeleteDataTableColumnRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteDataTableColumnResponse>,
+  input: __S(6976, __c218, 0) as any as S.Schema<DeleteDataTableColumnRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteDataTableColumnResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12871,8 +12343,8 @@ export const deleteDataTableRows: API.OperationMethod<
   DeleteDataTableRowsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<DeleteDataTableRowsRequest>,
-  output: __S(5633, __c176, 1) as any as S.Schema<DeleteDataTableRowsResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<DeleteDataTableRowsRequest>,
+  output: __S(7009, __c219, 1) as any as S.Schema<DeleteDataTableRowsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12889,14 +12361,32 @@ export const deleteExecution: API.OperationMethod<
   DeleteExecutionError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<DeleteExecutionRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<DeleteExecutionResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<DeleteExecutionRequest>,
+  output: __S(7041, __c220, 1) as any as S.Schema<DeleteExecutionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteExecution",
+}));
+
+export type DeleteExecutionLimitPolicyError = Forbidden | NotFound | Conflict | N8nOpError;
+/** Preview: Delete an execution limit policy **Preview** -- breaking changes may still occur without major version bump. Deletes a policy. A policy that a project or the new-projects scope uses is rejected with 409. Remove the policy from them first. Requires the `executionLimit:update` API key scope. */
+export const deleteExecutionLimitPolicy: API.OperationMethod<
+  DeleteExecutionLimitPolicyRequest,
+  DeleteExecutionLimitPolicyResponse,
+  DeleteExecutionLimitPolicyError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7104, __c222, 0) as any as S.Schema<DeleteExecutionLimitPolicyRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteExecutionLimitPolicyResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteExecutionLimitPolicy",
 }));
 
 export type DeleteFolderError = BadRequest | Forbidden | NotFound | N8nOpError;
@@ -12907,8 +12397,8 @@ export const deleteFolder: API.OperationMethod<
   DeleteFolderError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<DeleteFolderRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteFolderResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<DeleteFolderRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteFolderResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12925,8 +12415,8 @@ export const deleteLogStreamingDestination: API.OperationMethod<
   DeleteLogStreamingDestinationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<DeleteLogStreamingDestinationRequest>,
-  output: __S(4864, __c152, 0) as any as S.Schema<DeleteLogStreamingDestinationResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<DeleteLogStreamingDestinationRequest>,
+  output: __S(6176, __c193, 0) as any as S.Schema<DeleteLogStreamingDestinationResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12943,8 +12433,8 @@ export const deleteNodeTypePolicyDocument: API.OperationMethod<
   DeleteNodeTypePolicyDocumentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<DeleteNodeTypePolicyDocumentRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteNodeTypePolicyDocumentResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<DeleteNodeTypePolicyDocumentRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteNodeTypePolicyDocumentResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12961,14 +12451,32 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteProjectResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<DeleteProjectRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteProject",
+}));
+
+export type DeleteProjectExecutionLimitError = BadRequest | Forbidden | NotFound | N8nOpError;
+/** Preview: Remove the execution limits of a project **Preview** -- breaking changes may still occur without major version bump. Removes the named policy or the limits of a team project. The project then has no limit. A personal project is rejected with 400. Requires the `executionLimit:update` API key scope. */
+export const deleteProjectExecutionLimit: API.OperationMethod<
+  DeleteProjectExecutionLimitRequest,
+  DeleteProjectExecutionLimitResponse,
+  DeleteProjectExecutionLimitError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7296, __c228, 0) as any as S.Schema<DeleteProjectExecutionLimitRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteProjectExecutionLimitResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteProjectExecutionLimit",
 }));
 
 export type DeletePromotionEnvironmentError = Forbidden | NotFound | N8nOpError;
@@ -12979,8 +12487,8 @@ export const deletePromotionEnvironment: API.OperationMethod<
   DeletePromotionEnvironmentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<DeletePromotionEnvironmentRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeletePromotionEnvironmentResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<DeletePromotionEnvironmentRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeletePromotionEnvironmentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -12997,8 +12505,8 @@ export const deletePromotionProvider: API.OperationMethod<
   DeletePromotionProviderError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<DeletePromotionProviderRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeletePromotionProviderResponse>,
+  input: __S(7360, __c230, 0) as any as S.Schema<DeletePromotionProviderRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeletePromotionProviderResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13015,8 +12523,8 @@ export const deleteRole: API.OperationMethod<
   DeleteRoleError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<DeleteRoleRequest>,
-  output: __S(5152, __c161, 0) as any as S.Schema<RolePublicDtoGenerated>,
+  input: __S(7392, __c231, 0) as any as S.Schema<DeleteRoleRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<RolePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13033,14 +12541,32 @@ export const deleteRoleMappingRule: API.OperationMethod<
   DeleteRoleMappingRuleError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<DeleteRoleMappingRuleRequest>,
-  output: __S(5216, __c163, 0) as any as S.Schema<RoleMappingRulePublicDtoGenerated>,
+  input: __S(7424, __c232, 0) as any as S.Schema<DeleteRoleMappingRuleRequest>,
+  output: __S(6528, __c204, 0) as any as S.Schema<RoleMappingRulePublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRoleMappingRule",
+}));
+
+export type DeleteSkillError = Forbidden | NotFound | Conflict | N8nOpError;
+/** Delete a skill Delete a skill with all its versions. A skill that an agent uses cannot be deleted. Requires the `skill:delete` API key scope. */
+export const deleteSkill: API.OperationMethod<
+  DeleteSkillRequest,
+  DeleteSkillResponse,
+  DeleteSkillError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7456, __c233, 0) as any as S.Schema<DeleteSkillRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteSkillResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSkill",
 }));
 
 export type DeleteTagError = Forbidden | NotFound | N8nOpError;
@@ -13051,7 +12577,7 @@ export const deleteTag: API.OperationMethod<
   DeleteTagError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<DeleteTagRequest>,
+  input: __S(7552, __c236, 0) as any as S.Schema<DeleteTagRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<TagPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
@@ -13069,8 +12595,8 @@ export const deleteUser: API.OperationMethod<
   DeleteUserError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteUserResponse>,
+  input: __S(7584, __c237, 0) as any as S.Schema<DeleteUserRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteUserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13087,8 +12613,8 @@ export const deleteUserFromProject: API.OperationMethod<
   DeleteUserFromProjectError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<DeleteUserFromProjectRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteUserFromProjectResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<DeleteUserFromProjectRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteUserFromProjectResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13105,8 +12631,8 @@ export const deleteVariable: API.OperationMethod<
   DeleteVariableError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<DeleteVariableRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<DeleteVariableResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<DeleteVariableRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DeleteVariableResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13123,8 +12649,8 @@ export const deleteWorkflow: API.OperationMethod<
   DeleteWorkflowError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<DeleteWorkflowRequest>,
-  output: __S(6146, __c192, 2) as any as S.Schema<DeleteWorkflowResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<DeleteWorkflowRequest>,
+  output: __S(7682, __c240, 2) as any as S.Schema<DeleteWorkflowResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13141,14 +12667,38 @@ export const disconnectPromotionCheckout: API.OperationMethod<
   DisconnectPromotionCheckoutError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<DisconnectPromotionCheckoutRequest>,
-  output: __S(2720, __c85, 0) as any as S.Schema<PromotionCheckoutPublicDtoGenerated>,
+  input: __S(7712, __c241, 0) as any as S.Schema<DisconnectPromotionCheckoutRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<PromotionCheckoutPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DisconnectPromotionCheckout",
+}));
+
+export type DuplicateExecutionLimitPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | N8nOpError;
+/** Preview: Duplicate an execution limit policy **Preview** -- breaking changes may still occur without major version bump. Creates a policy with the period and maximum of this policy and a new name. The copy has no projects. Requires the `executionLimit:update` API key scope. */
+export const duplicateExecutionLimitPolicy: API.OperationMethod<
+  DuplicateExecutionLimitPolicyRequest,
+  ExecutionLimitPolicyDtoGenerated,
+  DuplicateExecutionLimitPolicyError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7744, __c242, 0) as any as S.Schema<DuplicateExecutionLimitPolicyRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<ExecutionLimitPolicyDtoGenerated>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DuplicateExecutionLimitPolicy",
 }));
 
 export type ExportPackageError =
@@ -13158,15 +12708,15 @@ export type ExportPackageError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Export agents, workflows, folders, or projects as an n8n package **Beta** -- breaking changes may still occur without major version bump. Export agents, workflows, and folders, or whole projects, as a gzipped tar archive (.n8np). Provide `agentIds`/`workflowIds`/`folderIds`, or `projectIds`. Do not combine these two groups. Each exported folder includes its nested folders. Whole projects include their agents when the agents module is enabled. Explicit agent selections require the agents module. Empty projects export project metadata only. `versionPolicy` selects the version for both agents and workflows and defaults to `latest`. `dependencyPolicy` applies to both entity types and defaults to `fail` when a required definition is absent from the package. The response is streamed as `application/gzip` with a `Content-Disposition` attachment header. Requires the n8n Packages feature to be licensed. API key scopes: `agent:export` is required for explicitly selected agents. `workflow:export` is required for explicitly selected workflows or folders. `project:export` is sufficient for whole-project exports, including their agents and workflows. Included dependencies need no additional API key scope. The caller's project permissions apply to all included entities. When `includeVariableValues` is true (the default) and exported entities reference variables, `variable:list` is also required. Exports that reference no variables do not need it. Agent definitions include referenced skills, custom tools, and schedules. Knowledge base files and runtime data are excluded. Requires one of these API key scopes: `project:export`, `workflow:export`, `agent:export`. */
+/** Beta: Export agents, workflows, Skills, folders, projects, or Preferences as an n8n package **Beta** -- breaking changes may still occur without major version bump. Export agents, workflows, and folders, or whole projects, as a gzipped tar archive (.n8np). Provide `agentIds`/`workflowIds`/`folderIds`, or `projectIds`. Do not combine these two groups. Each exported folder includes its nested folders. Whole projects include their agents when the agents module is enabled. Explicit agent selections require the agents module. Empty projects export project metadata only. `versionPolicy` selects the version for both agents and workflows and defaults to `latest`. `dependencyPolicy` applies to both entity types and defaults to `fail` when a required definition is absent from the package. The response is streamed as `application/gzip` with a `Content-Disposition` attachment header. Requires the n8n Packages feature to be licensed. API key scopes: `agent:export` is required for explicitly selected agents. `workflow:export` is required for explicitly selected workflows or folders. `project:export` is sufficient for whole-project exports, including their agents and workflows. Included dependencies need no additional API key scope. The caller's project permissions apply to all included entities. When `includeVariableValues` is true (the default) and exported entities reference variables, `variable:list` is also required. Exports that reference no variables do not need it. Agent definitions include referenced skills, custom tools, and schedules. Knowledge base files and runtime data are excluded. Select Preferences with `preferenceIds`, or include project Preferences with `includePreferences=true`. Personal Preferences require explicit IDs and must belong to the caller. Project Preferences can belong to team or personal projects. Preference export also needs `aiPreference:export`. Packages with Preferences use format 2 and require a destination that supports this format. Older readers reject them. Packages without Preferences or explicit Skill selections keep format 1. Use `skillIds` for selected project or instance Skills. Use `includeSkills` with `projectIds` to include all project Skills. These options require `skill:export`. Skills always export their latest saved content, frontmatter, and supported reference files. Source connections and credentials do not travel. Explicit selection uses package format 2. Older destinations reject that format. Requires one of these API key scopes: `project:export`, `workflow:export`, `agent:export`, `aiPreference:export`, `skill:export`. */
 export const exportPackage: API.OperationMethod<
   ExportPackageRequest,
   ExportPackageResponse,
   ExportPackageError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<ExportPackageRequest>,
-  output: __S(6273, __c196, 1) as any as S.Schema<ExportPackageResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<ExportPackageRequest>,
+  output: __S(7777, __c243, 1) as any as S.Schema<ExportPackageResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13188,8 +12738,8 @@ export const generateAudit: API.OperationMethod<
   GenerateAuditError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6305, __c197, 1) as any as S.Schema<GenerateAuditRequest>,
-  output: __S(6306, __c197, 2) as any as S.Schema<GenerateAuditResponse>,
+  input: __S(7809, __c244, 1) as any as S.Schema<GenerateAuditRequest>,
+  output: __S(7810, __c244, 2) as any as S.Schema<GenerateAuditResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13206,14 +12756,32 @@ export const getAgent: API.OperationMethod<
   GetAgentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetAgentRequest>,
-  output: __S(7943, __c248, 7) as any as S.Schema<AgentPublicDtoGenerated>,
+  input: __S(7872, __c246, 0) as any as S.Schema<GetAgentRequest>,
+  output: __S(8996, __c281, 4) as any as S.Schema<AgentPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAgent",
+}));
+
+export type GetAgentVersionError = Forbidden | NotFound | N8nOpError;
+/** Retrieve an agent version Retrieve one saved version of an agent, including its configuration, tools, and skills. Requires the `agent:read` API key scope. */
+export const getAgentVersion: API.OperationMethod<
+  GetAgentVersionRequest,
+  GetAgentVersionResponse,
+  GetAgentVersionError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7968, __c249, 0) as any as S.Schema<GetAgentVersionRequest>,
+  output: __S(7970, __c249, 2) as any as S.Schema<GetAgentVersionResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAgentVersion",
 }));
 
 export type GetAiPreferenceError = Forbidden | NotFound | N8nOpError;
@@ -13224,8 +12792,8 @@ export const getAiPreference: API.OperationMethod<
   GetAiPreferenceError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<GetAiPreferenceRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<AiPreferencePublicDtoGenerated>,
+  input: __S(8032, __c251, 0) as any as S.Schema<GetAiPreferenceRequest>,
+  output: __S(4768, __c149, 0) as any as S.Schema<AiPreferencePublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13242,8 +12810,8 @@ export const getAllRoles: API.OperationMethod<
   GetAllRolesError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<GetAllRolesRequest>,
-  output: __S(6434, __c201, 2) as any as S.Schema<GetAllRolesResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<GetAllRolesRequest>,
+  output: __S(8066, __c252, 2) as any as S.Schema<GetAllRolesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13260,8 +12828,8 @@ export const getCredential: API.OperationMethod<
   GetCredentialError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<GetCredentialRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<CredentialPublicDtoGenerated>,
+  input: __S(8128, __c254, 0) as any as S.Schema<GetCredentialRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<CredentialPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13280,8 +12848,8 @@ export const getCredentialDependencies: API.PaginatedOperationMethod<
   DependencyListPublicDtoGeneratedDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6528, __c204, 0) as any as S.Schema<GetCredentialDependenciesRequest>,
-    output: __S(6562, __c205, 2) as any as S.Schema<DependencyListPublicDtoGenerated>,
+    input: __S(8160, __c255, 0) as any as S.Schema<GetCredentialDependenciesRequest>,
+    output: __S(8194, __c256, 2) as any as S.Schema<DependencyListPublicDtoGenerated>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -13309,8 +12877,8 @@ export const getCredentials: API.PaginatedOperationMethod<
   GetCredentialsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6592, __c206, 0) as any as S.Schema<GetCredentialsRequest>,
-    output: __S(6597, __c206, 5) as any as S.Schema<GetCredentialsResponse>,
+    input: __S(8224, __c257, 0) as any as S.Schema<GetCredentialsRequest>,
+    output: __S(8229, __c257, 5) as any as S.Schema<GetCredentialsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -13328,34 +12896,34 @@ export const getCredentials: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type GetCredentialTypeError = NotFound | N8nOpError;
+export type GetCredentialSchemaError = NotFound | N8nOpError;
 /** Show credential data schema */
-export const getCredentialType: API.OperationMethod<
-  GetCredentialTypeRequest,
-  GetCredentialTypeResponse,
-  GetCredentialTypeError,
+export const getCredentialSchema: API.OperationMethod<
+  GetCredentialSchemaRequest,
+  GetCredentialSchemaResponse,
+  GetCredentialSchemaError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6625, __c207, 1) as any as S.Schema<GetCredentialTypeRequest>,
-  output: __S(6626, __c207, 2) as any as S.Schema<GetCredentialTypeResponse>,
+  input: __S(8257, __c258, 1) as any as S.Schema<GetCredentialSchemaRequest>,
+  output: __S(8258, __c258, 2) as any as S.Schema<GetCredentialSchemaResponse>,
   errors: [NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetCredentialType",
+  span: "GetCredentialSchema",
 }));
 
 export type GetCredentialTypeInstancePolicyError = Forbidden | N8nOpError;
-/** Preview: Retrieve the instance credential type policy **Preview** -- breaking changes may still occur without major version bump. Returns the composed instance-scope policy: its default action and the rules of every attached policy document in evaluation order. An instance that was never configured reports `scopeId: null`, no rules, `defaultAction: allow`, and `version: 0`. Requires the `credentialTypePolicy:manage` API key scope. */
+/** Preview: Retrieve the instance credential type policy **Preview** -- breaking changes may still occur without major version bump. Returns the composed instance-scope policy: its default action and the rules of every attached policy document in evaluation order. An instance that was never configured reports `scopeId: null`, no rules, `defaultAction: allow`, and `version: 0`. `warnings` is the list that a `PUT` of the same rules returns. Requires the `credentialTypePolicy:manage` API key scope. */
 export const getCredentialTypeInstancePolicy: API.OperationMethod<
   GetCredentialTypeInstancePolicyRequest,
   CredentialTypePolicyEffectivePublicDtoGenerated,
   GetCredentialTypeInstancePolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<GetCredentialTypeInstancePolicyRequest>,
-  output: __S(6690, __c209, 2) as any as S.Schema<CredentialTypePolicyEffectivePublicDtoGenerated>,
+  input: __S(8288, __c259, 0) as any as S.Schema<GetCredentialTypeInstancePolicyRequest>,
+  output: __S(8323, __c260, 3) as any as S.Schema<CredentialTypePolicyEffectivePublicDtoGenerated>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13372,10 +12940,10 @@ export const getCredentialTypePolicyAttachments: API.OperationMethod<
   GetCredentialTypePolicyAttachmentsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetCredentialTypePolicyAttachmentsRequest>,
+  input: __S(8352, __c261, 0) as any as S.Schema<GetCredentialTypePolicyAttachmentsRequest>,
   output: __S(
-    6820,
-    __c213,
+    8388,
+    __c262,
     4,
   ) as any as S.Schema<CredentialTypePolicyAttachmentsPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
@@ -13394,8 +12962,8 @@ export const getCredentialTypePolicyDocument: API.OperationMethod<
   GetCredentialTypePolicyDocumentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<GetCredentialTypePolicyDocumentRequest>,
-  output: __S(6851, __c214, 3) as any as S.Schema<GetCredentialTypePolicyDocumentResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<GetCredentialTypePolicyDocumentRequest>,
+  output: __S(8419, __c263, 3) as any as S.Schema<GetCredentialTypePolicyDocumentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13405,15 +12973,15 @@ export const getCredentialTypePolicyDocument: API.OperationMethod<
 }));
 
 export type GetCredentialTypeProjectPolicyError = Forbidden | N8nOpError;
-/** Preview: Retrieve a project's credential type policy **Preview** -- breaking changes may still occur without major version bump. Returns the project's own composed policy, not the result of combining it with the instance policy. A project that was never configured reports `scopeId: null`, no rules, `defaultAction: allow`, and `version: 0`. Requires the `credentialTypePolicy:manage` API key scope. */
+/** Preview: Retrieve a project's credential type policy **Preview** -- breaking changes may still occur without major version bump. Returns the project's own composed policy, not the result of combining it with the instance policy. A project that was never configured reports `scopeId: null`, no rules, `defaultAction: allow`, and `version: 0`. `warnings` is the list that a `PUT` of the same rules returns, computed from the current instance policy. It includes `blockedByInstance` for an `allow` rule that the instance policy denies. Requires the `credentialTypePolicy:manage` API key scope. */
 export const getCredentialTypeProjectPolicy: API.OperationMethod<
   GetCredentialTypeProjectPolicyRequest,
   CredentialTypePolicyEffectivePublicDtoGenerated,
   GetCredentialTypeProjectPolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<GetCredentialTypeProjectPolicyRequest>,
-  output: __S(6690, __c209, 2) as any as S.Schema<CredentialTypePolicyEffectivePublicDtoGenerated>,
+  input: __S(8480, __c265, 0) as any as S.Schema<GetCredentialTypeProjectPolicyRequest>,
+  output: __S(8323, __c260, 3) as any as S.Schema<CredentialTypePolicyEffectivePublicDtoGenerated>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13430,8 +12998,8 @@ export const getDataTable: API.OperationMethod<
   GetDataTableError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<GetDataTableRequest>,
-  output: __S(4674, __c146, 2) as any as S.Schema<DataTablePublicDtoGenerated>,
+  input: __S(8512, __c266, 0) as any as S.Schema<GetDataTableRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<DataTablePublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13450,8 +13018,8 @@ export const getDataTableDependencies: API.PaginatedOperationMethod<
   DependencyListPublicDtoGeneratedDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6944, __c217, 0) as any as S.Schema<GetDataTableDependenciesRequest>,
-    output: __S(6562, __c205, 2) as any as S.Schema<DependencyListPublicDtoGenerated>,
+    input: __S(8544, __c267, 0) as any as S.Schema<GetDataTableDependenciesRequest>,
+    output: __S(8194, __c256, 2) as any as S.Schema<DependencyListPublicDtoGenerated>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -13477,8 +13045,8 @@ export const getDiscover: API.OperationMethod<
   GetDiscoverError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<GetDiscoverRequest>,
-  output: __S(6984, __c218, 8) as any as S.Schema<GetDiscoverResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<GetDiscoverRequest>,
+  output: __S(8584, __c268, 8) as any as S.Schema<GetDiscoverResponse>,
   errors: [BadRequest],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13495,14 +13063,50 @@ export const getExecution: API.OperationMethod<
   GetExecutionError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<GetExecutionRequest>,
-  output: __S(7009, __c219, 1) as any as S.Schema<GetExecutionResponse>,
+  input: __S(8608, __c269, 0) as any as S.Schema<GetExecutionRequest>,
+  output: __S(8609, __c269, 1) as any as S.Schema<GetExecutionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetExecution",
+}));
+
+export type GetExecutionLimitPolicyError = Forbidden | NotFound | N8nOpError;
+/** Preview: Retrieve an execution limit policy **Preview** -- breaking changes may still occur without major version bump. Returns one named policy and the number of projects that have it. Requires the `executionLimit:read` API key scope. */
+export const getExecutionLimitPolicy: API.OperationMethod<
+  GetExecutionLimitPolicyRequest,
+  ExecutionLimitPolicyDtoGenerated,
+  GetExecutionLimitPolicyError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8704, __c272, 0) as any as S.Schema<GetExecutionLimitPolicyRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<ExecutionLimitPolicyDtoGenerated>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetExecutionLimitPolicy",
+}));
+
+export type GetExecutionLimitScopePolicyError = BadRequest | Forbidden | N8nOpError;
+/** Preview: Retrieve the execution limit policy of a scope **Preview** -- breaking changes may still occur without major version bump. Returns the ID and name of the named policy of the scope. When the scope has no policy, both values are `null`. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400. Requires the `executionLimit:read` API key scope. */
+export const getExecutionLimitScopePolicy: API.OperationMethod<
+  GetExecutionLimitScopePolicyRequest,
+  ExecutionLimitScopePolicyDtoGenerated,
+  GetExecutionLimitScopePolicyError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8736, __c273, 0) as any as S.Schema<GetExecutionLimitScopePolicyRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<ExecutionLimitScopePolicyDtoGenerated>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetExecutionLimitScopePolicy",
 }));
 
 export type GetExecutionsError = BadRequest | Forbidden | NotFound | N8nOpError;
@@ -13515,8 +13119,8 @@ export const getExecutions: API.PaginatedOperationMethod<
   GetExecutionsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7104, __c222, 0) as any as S.Schema<GetExecutionsRequest>,
-    output: __S(7107, __c222, 3) as any as S.Schema<GetExecutionsResponse>,
+    input: __S(8800, __c275, 0) as any as S.Schema<GetExecutionsRequest>,
+    output: __S(8803, __c275, 3) as any as S.Schema<GetExecutionsResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -13542,8 +13146,8 @@ export const getExecutionTags: API.OperationMethod<
   GetExecutionTagsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<GetExecutionTagsRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<GetExecutionTagsResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<GetExecutionTagsRequest>,
+  output: __S(8864, __c277, 0) as any as S.Schema<GetExecutionTagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13560,8 +13164,8 @@ export const getFolder: API.OperationMethod<
   GetFolderError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<GetFolderRequest>,
-  output: __S(7201, __c225, 1) as any as S.Schema<GetFolderResponse>,
+  input: __S(8896, __c278, 0) as any as S.Schema<GetFolderRequest>,
+  output: __S(8897, __c278, 1) as any as S.Schema<GetFolderResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13578,8 +13182,8 @@ export const getInsightsSummary: API.OperationMethod<
   GetInsightsSummaryError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<GetInsightsSummaryRequest>,
-  output: __S(7266, __c227, 2) as any as S.Schema<GetInsightsSummaryResponse>,
+  input: __S(9056, __c283, 0) as any as S.Schema<GetInsightsSummaryRequest>,
+  output: __S(9058, __c283, 2) as any as S.Schema<GetInsightsSummaryResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13596,8 +13200,8 @@ export const getInstalledPackages: API.OperationMethod<
   GetInstalledPackagesError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<GetInstalledPackagesRequest>,
-  output: __S(7298, __c228, 2) as any as S.Schema<GetInstalledPackagesResponse>,
+  input: __S(9088, __c284, 0) as any as S.Schema<GetInstalledPackagesRequest>,
+  output: __S(9090, __c284, 2) as any as S.Schema<GetInstalledPackagesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13620,8 +13224,8 @@ export const getInstanceApplyChangeDetails: API.OperationMethod<
   GetInstanceApplyChangeDetailsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<GetInstanceApplyChangeDetailsRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<PromotionResourceDetailsDtoGenerated>,
+  input: __S(9184, __c287, 0) as any as S.Schema<GetInstanceApplyChangeDetailsRequest>,
+  output: __S(9217, __c288, 1) as any as S.Schema<PromotionResourceDetailsDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13631,21 +13235,57 @@ export const getInstanceApplyChangeDetails: API.OperationMethod<
 }));
 
 export type GetInstanceApplyChangesError = BadRequest | Forbidden | NotFound | N8nOpError;
-/** Beta: Preview the Apply of the whole instance **Beta** -- breaking changes may still occur without major version bump. Shows what applying the branch tip of an instance Apply environment changes on this instance, for every project of the package. `resources` and `dependencies` have the same shape as the project change preview. Resources are not selectable: Apply applies the whole package. A team project that the package does not hold is listed as `deleted`, with the folders, workflows, credentials, data tables and variables that it owns. Workflows and folders that a kept project no longer holds are listed as `deleted` too. `check` lists what blocks the Apply. A `project-deletion` conflict needs `confirmDestructiveChanges` on Continue. Send `revision` as expectedPreviewRevision and `commitSha` in expectedSource to apply only what this preview shows. Requires an Apply environment with instance scope. Requires the `promotions:apply` API key scope. */
+/** Beta: Preview the Apply of the whole instance **Beta** -- breaking changes may still occur without major version bump. Shows what applying the branch tip of an instance Apply environment changes on this instance, for every project of the package. While project environments are on, projects that apply from their own environment are left out. The preview lists no change or deletion for them. `resources` and `dependencies` have the same shape as the project change preview. Resources are not selectable: Apply applies the whole package. A team project that the package does not hold is listed as `deleted`, with the folders, workflows, credentials, data tables and variables that it owns. Workflows and folders that a kept project no longer holds are listed as `deleted` too. `check` lists what blocks the Apply. `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). A `project-deletion` conflict needs `confirmDestructiveChanges` on Continue. Send `revision` as expectedPreviewRevision and `commitSha` in expectedSource to apply only what this preview shows. Requires an Apply environment with instance scope. Only instance owners and admins can see it. Requires the `promotions:apply` API key scope. */
 export const getInstanceApplyChanges: API.OperationMethod<
   GetInstanceApplyChangesRequest,
   GetInstanceApplyChangesResponse,
   GetInstanceApplyChangesError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<GetInstanceApplyChangesRequest>,
-  output: __S(7460, __c233, 4) as any as S.Schema<GetInstanceApplyChangesResponse>,
+  input: __S(9248, __c289, 0) as any as S.Schema<GetInstanceApplyChangesRequest>,
+  output: __S(9252, __c289, 4) as any as S.Schema<GetInstanceApplyChangesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInstanceApplyChanges",
+}));
+
+export type GetInstanceExecutionLimitError = Forbidden | N8nOpError;
+/** Preview: Retrieve the instance execution limit **Preview** -- breaking changes may still occur without major version bump. Returns the instance execution limit and the period unit. If no limit was ever set, returns `periodUnit: month` and `maxExecutions: null`. Requires the `executionLimit:read` API key scope. */
+export const getInstanceExecutionLimit: API.OperationMethod<
+  GetInstanceExecutionLimitRequest,
+  InstanceExecutionLimitDtoGenerated,
+  GetInstanceExecutionLimitError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(9408, __c294, 0) as any as S.Schema<GetInstanceExecutionLimitRequest>,
+  output: __S(9440, __c295, 0) as any as S.Schema<InstanceExecutionLimitDtoGenerated>,
+  errors: [Forbidden],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceExecutionLimit",
+}));
+
+export type GetInstanceExecutionUsageError = Forbidden | N8nOpError;
+/** Preview: Retrieve the instance execution usage **Preview** -- breaking changes may still occur without major version bump. Returns the instance execution usage for the current period: the period unit, the start date of the period, the time of the next reset, the instance execution limit, the workflow executions counted, and the executions that remain. Executions that the limit blocked are not counted. When the instance has no limit, `maxExecutions` and `remaining` are `null`. Requires the `executionLimit:read` API key scope. */
+export const getInstanceExecutionUsage: API.OperationMethod<
+  GetInstanceExecutionUsageRequest,
+  GetInstanceExecutionUsageResponse,
+  GetInstanceExecutionUsageError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(9472, __c296, 0) as any as S.Schema<GetInstanceExecutionUsageRequest>,
+  output: __S(9473, __c296, 1) as any as S.Schema<GetInstanceExecutionUsageResponse>,
+  errors: [Forbidden],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceExecutionUsage",
 }));
 
 export type GetLdapConfigurationError = Forbidden | N8nOpError;
@@ -13656,8 +13296,8 @@ export const getLdapConfiguration: API.OperationMethod<
   GetLdapConfigurationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<GetLdapConfigurationRequest>,
-  output: __S(7616, __c238, 0) as any as S.Schema<LdapConfigurationPublicDtoGenerated>,
+  input: __S(9504, __c297, 0) as any as S.Schema<GetLdapConfigurationRequest>,
+  output: __S(9536, __c298, 0) as any as S.Schema<LdapConfigurationPublicDtoGenerated>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13676,8 +13316,8 @@ export const getLdapSync: API.PaginatedOperationMethod<
   GetLdapSyncResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(7648, __c239, 0) as any as S.Schema<GetLdapSyncRequest>,
-    output: __S(7650, __c239, 2) as any as S.Schema<GetLdapSyncResponse>,
+    input: __S(9568, __c299, 0) as any as S.Schema<GetLdapSyncRequest>,
+    output: __S(9570, __c299, 2) as any as S.Schema<GetLdapSyncResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -13703,8 +13343,8 @@ export const getLogStreamingDestination: API.OperationMethod<
   GetLogStreamingDestinationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<GetLogStreamingDestinationRequest>,
-  output: __S(4864, __c152, 0) as any as S.Schema<GetLogStreamingDestinationResponse>,
+  input: __S(9632, __c301, 0) as any as S.Schema<GetLogStreamingDestinationRequest>,
+  output: __S(6176, __c193, 0) as any as S.Schema<GetLogStreamingDestinationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13721,8 +13361,8 @@ export const getLogStreamingDestinations: API.OperationMethod<
   GetLogStreamingDestinationsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<GetLogStreamingDestinationsRequest>,
-  output: __S(7746, __c242, 2) as any as S.Schema<GetLogStreamingDestinationsResponse>,
+  input: __S(9664, __c302, 0) as any as S.Schema<GetLogStreamingDestinationsRequest>,
+  output: __S(9666, __c302, 2) as any as S.Schema<GetLogStreamingDestinationsResponse>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13739,8 +13379,8 @@ export const getLogStreamingEventTypes: API.OperationMethod<
   GetLogStreamingEventTypesError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<GetLogStreamingEventTypesRequest>,
-  output: __S(7777, __c243, 1) as any as S.Schema<GetLogStreamingEventTypesResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetLogStreamingEventTypesRequest>,
+  output: __S(545, __c17, 1) as any as S.Schema<GetLogStreamingEventTypesResponse>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13750,15 +13390,15 @@ export const getLogStreamingEventTypes: API.OperationMethod<
 }));
 
 export type GetNodeTypeInstancePolicyError = Forbidden | N8nOpError;
-/** Preview: Retrieve the instance node type policy **Preview** -- breaking changes may still occur without major version bump. Returns the composed instance-scope policy: its default action and the rules of every attached policy document in evaluation order. An instance that was never configured reports `scopeId: null`, no rules, `defaultAction: allow`, and `version: 0`. Requires the `nodeTypePolicy:manage` API key scope. */
+/** Preview: Retrieve the instance node type policy **Preview** -- breaking changes may still occur without major version bump. Returns the composed instance-scope policy: its default action and the rules of every attached policy document in evaluation order. An instance that was never configured reports `scopeId: null`, no rules, `defaultAction: allow`, and `version: 0`. `warnings` is the list that a `PUT` of the same rules returns. Requires the `nodeTypePolicy:manage` API key scope. */
 export const getNodeTypeInstancePolicy: API.OperationMethod<
   GetNodeTypeInstancePolicyRequest,
   PolicyEffectivePublicDtoGenerated,
   GetNodeTypeInstancePolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<GetNodeTypeInstancePolicyRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<PolicyEffectivePublicDtoGenerated>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetNodeTypeInstancePolicyRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<PolicyEffectivePublicDtoGenerated>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13775,8 +13415,8 @@ export const getNodeTypePolicyAttachments: API.OperationMethod<
   GetNodeTypePolicyAttachmentsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<GetNodeTypePolicyAttachmentsRequest>,
-  output: __S(8004, __c250, 4) as any as S.Schema<PolicyAttachmentsPublicDtoGenerated>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetNodeTypePolicyAttachmentsRequest>,
+  output: __S(676, __c21, 4) as any as S.Schema<PolicyAttachmentsPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13793,8 +13433,8 @@ export const getNodeTypePolicyDocument: API.OperationMethod<
   GetNodeTypePolicyDocumentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<GetNodeTypePolicyDocumentRequest>,
-  output: __S(8035, __c251, 3) as any as S.Schema<GetNodeTypePolicyDocumentResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetNodeTypePolicyDocumentRequest>,
+  output: __S(707, __c22, 3) as any as S.Schema<GetNodeTypePolicyDocumentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13804,15 +13444,15 @@ export const getNodeTypePolicyDocument: API.OperationMethod<
 }));
 
 export type GetNodeTypeProjectPolicyError = Forbidden | N8nOpError;
-/** Preview: Retrieve a project's node type policy **Preview** -- breaking changes may still occur without major version bump. Returns the project's own composed policy, not the result of combining it with the instance policy. A project that was never configured reports `scopeId: null`, no rules, `defaultAction: allow`, and `version: 0`. Requires the `nodeTypePolicy:manage` API key scope. */
+/** Preview: Retrieve a project's node type policy **Preview** -- breaking changes may still occur without major version bump. Returns the project's own composed policy, not the result of combining it with the instance policy. A project that was never configured reports `scopeId: null`, no rules, `defaultAction: allow`, and `version: 0`. `warnings` is the list that a `PUT` of the same rules returns, computed from the current instance policy. It includes `blockedByInstance` for an `allow` rule that the instance policy denies. Requires the `nodeTypePolicy:manage` API key scope. */
 export const getNodeTypeProjectPolicy: API.OperationMethod<
   GetNodeTypeProjectPolicyRequest,
   PolicyEffectivePublicDtoGenerated,
   GetNodeTypeProjectPolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<GetNodeTypeProjectPolicyRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<PolicyEffectivePublicDtoGenerated>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetNodeTypeProjectPolicyRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<PolicyEffectivePublicDtoGenerated>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13829,8 +13469,8 @@ export const getOidcConfiguration: API.OperationMethod<
   GetOidcConfigurationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<GetOidcConfigurationRequest>,
-  output: __S(8128, __c254, 0) as any as S.Schema<OidcConfigurationPublicDtoGenerated>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetOidcConfigurationRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<OidcConfigurationPublicDtoGenerated>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13847,14 +13487,50 @@ export const getOtelSettings: API.OperationMethod<
   GetOtelSettingsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<GetOtelSettingsRequest>,
-  output: __S(8192, __c256, 0) as any as S.Schema<OtelSettingsPublicDtoGenerated>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetOtelSettingsRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<OtelSettingsPublicDtoGenerated>,
   errors: [BadRequest, Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOtelSettings",
+}));
+
+export type GetProjectExecutionLimitError = Forbidden | NotFound | N8nOpError;
+/** Preview: Retrieve the execution limit of a project **Preview** -- breaking changes may still occur without major version bump. Returns the limit that applies to a project. A team project has `source` `policy` (a named policy, with its ID and name), `project` (its own limits), or `none`. A personal project uses the `personalProjects` scope policy: `policy` when that scope has one, otherwise `none`. Returns 404 for an unknown project. Requires the `executionLimit:read` API key scope. */
+export const getProjectExecutionLimit: API.OperationMethod<
+  GetProjectExecutionLimitRequest,
+  ProjectExecutionLimitDtoGenerated,
+  GetProjectExecutionLimitError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<GetProjectExecutionLimitRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<ProjectExecutionLimitDtoGenerated>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectExecutionLimit",
+}));
+
+export type GetProjectExecutionUsageError = Forbidden | NotFound | N8nOpError;
+/** Preview: Retrieve the execution usage of a project **Preview** -- breaking changes may still occur without major version bump. Returns the execution usage of one project for the current period of its policy: the period unit, the start date, the next reset, the limit, the executions counted, the executions that remain, and the policy. A personal project uses the policy of the `personalProjects` scope. - Only workflow executions in the trigger, webhook, CLI, retry, and evaluation modes count. Each one counts one time, when it starts. Manual, chat, sub-workflow, error workflow, and agent executions do not count, and neither do executions that n8n Assistant starts. An execution that the limit blocks does not count. - A period uses UTC days. A day starts at 00:00 UTC, a week starts on Monday, and a month is the calendar month. Each project counts over the period of its own policy, so `periodUnit`, `periodStart`, and `resetsAt` can be different for each project. - `source` shows where the limit comes from: `policy` for a named policy, with its `policyId` and `policyName`, or `project` for the limits of this project only. `policyId` and `policyName` are `null` when `source` is not `policy`. - When the policy has no maximum, `maxExecutions` and `remaining` are `null`. - `workflowExecutions` can be above `maxExecutions`, for example after the limit was lowered. `remaining` is then 0. - A project with no executions in the period has `workflowExecutions: 0`. - The count can be a few seconds behind the latest executions. - With no policy, returns 200 with `source: none`, and every field except `source` and `projectId` is `null`. - Returns 404 for an unknown project. Requires the `executionLimit:read` API key scope. */
+export const getProjectExecutionUsage: API.OperationMethod<
+  GetProjectExecutionUsageRequest,
+  GetProjectExecutionUsageResponse,
+  GetProjectExecutionUsageError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(960, __c30, 0) as any as S.Schema<GetProjectExecutionUsageRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<GetProjectExecutionUsageResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectExecutionUsage",
 }));
 
 export type GetProjectsError = BadRequest | Forbidden | N8nOpError;
@@ -13867,8 +13543,8 @@ export const getProjects: API.PaginatedOperationMethod<
   GetProjectsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8224, __c257, 0) as any as S.Schema<GetProjectsRequest>,
-    output: __S(8226, __c257, 2) as any as S.Schema<GetProjectsResponse>,
+    input: __S(992, __c31, 0) as any as S.Schema<GetProjectsRequest>,
+    output: __S(994, __c31, 2) as any as S.Schema<GetProjectsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -13896,8 +13572,8 @@ export const getProjectUsers: API.PaginatedOperationMethod<
   GetProjectUsersResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8256, __c258, 0) as any as S.Schema<GetProjectUsersRequest>,
-    output: __S(8259, __c258, 3) as any as S.Schema<GetProjectUsersResponse>,
+    input: __S(1056, __c33, 0) as any as S.Schema<GetProjectUsersRequest>,
+    output: __S(1059, __c33, 3) as any as S.Schema<GetProjectUsersResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -13915,6 +13591,24 @@ export const getProjectUsers: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type GetPromoteCheckError = BadRequest | Forbidden | NotFound | N8nOpError;
+/** Beta: Check the dependencies of a Promote of all team projects **Beta** -- breaking changes may still occur without major version bump. Lists what the workflows of the team projects use and the branch does not hold after a Promote of all team projects. It changes nothing. While project environments are on, each team project that promotes to its own environment is left out. `missingDependencies` lists the credentials, sub-workflows and error workflows of personal projects and of left-out team projects, which a promotion does not carry. `warnings` lists the references to a credential, workflow or variable that does not exist on this instance. Each entry gives its name, its type and the workflows that use it in `consumers`. It never gives the owner of the dependency. It gives the project only for a dependency of a left-out team project, in the `other-project` group. `accessible` tells whether you can read it. An entry does not stop the Promote, but the Promote needs confirmMissingDependencies when `missingDependencies` is not empty. A warning needs no confirmation. References in expressions are not checked. `revision` changes when one of the two lists changes. Send it as expectedPreviewRevision with the Promote. Requires a Promote environment with instance scope. Requires the `promotions:promote` API key scope. */
+export const getPromoteCheck: API.OperationMethod<
+  GetPromoteCheckRequest,
+  GetPromoteCheckResponse,
+  GetPromoteCheckError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c34, 0) as any as S.Schema<GetPromoteCheckRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<GetPromoteCheckResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPromoteCheck",
+}));
+
 export type GetPromotionChangeDetailsError =
   | BadRequest
   | Forbidden
@@ -13922,15 +13616,15 @@ export type GetPromotionChangeDetailsError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Read the content of changed resources **Beta** -- breaking changes may still occur without major version bump. Returns the content before and after the change for up to 50 resources of a change preview. Send the `commitSha` and the resource `key` values from the preview. The branch side is read at that commit. The instance side is read now, so a `revision` that differs from the preview means the resource changed after the preview. `missingKeys` lists requested resources that neither side holds anymore. Credential content holds expressions only. Variable values are left out, and `valueHidden` is true, unless the role of the user has the variable:list scope. The key needs the same scope as the preview for that direction. Requires one of these API key scopes: `promotions:promote`, `promotions:apply`. */
+/** Beta: Read the content of changed resources **Beta** -- breaking changes may still occur without major version bump. Returns the content before and after the change for up to 50 resources of a change preview. Send the `commitSha` and the resource `key` values from the preview. The branch side is read at that commit. The instance side is read now, so a `revision` that differs from the preview means the resource changed after the preview. `missingKeys` lists requested resources that neither side holds anymore, and credentials that the user cannot read. Credential content holds expressions only. On Apply, variable values are shown. The instance side holds only the variables that the role of the user can list. On Promote, variable values are left out, and `valueHidden` is true, unless the role of the user has the variable:list scope. The key and the role of the user need the same access as the preview for that direction. Requires one of these API key scopes: `promotions:promote`, `promotions:apply`. */
 export const getPromotionChangeDetails: API.OperationMethod<
   GetPromotionChangeDetailsRequest,
   PromotionResourceDetailsDtoGenerated,
   GetPromotionChangeDetailsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<GetPromotionChangeDetailsRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<PromotionResourceDetailsDtoGenerated>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetPromotionChangeDetailsRequest>,
+  output: __S(9217, __c288, 1) as any as S.Schema<PromotionResourceDetailsDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13940,15 +13634,15 @@ export const getPromotionChangeDetails: API.OperationMethod<
 }));
 
 export type GetPromotionChangesError = BadRequest | Forbidden | NotFound | Conflict | N8nOpError;
-/** Beta: Preview the changes of a project in one direction **Beta** -- breaking changes may still occur without major version bump. Compares a team project on this instance with the branch of its promotion environment for that direction. For `promote` the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. For `apply` the preview is what applying the branch changes on this instance, and the key needs the promotions:apply scope. `resources` lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its `key`, `type`, `id`, `change` and the `parentKey` of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where `selectable` is true by `workflowIds` and `folderIds`; the project itself is always included. `dependencies` links each workflow to the resources it uses; selecting the workflow sends a dependency when `included` is true. A deleted promote workflow with `movedToProject`, or an added one with `movedFromProject`, moved between projects; promoting it is refused until it moves back. `blocker` is set when an open review holds the changes of a Promote. For `apply`, `check` lists what blocks the Apply. `revision` identifies this preview: send it as expectedPreviewRevision with Promote or Apply. `commitSha` is the commit the preview was read from. Requires one of these API key scopes: `promotions:promote`, `promotions:apply`. */
+/** Beta: Preview the changes of a project in one direction **Beta** -- breaking changes may still occur without major version bump. Compares a team project on this instance with the branch of its promotion environment for that direction. For `promote` the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. A custom project role with the promotions:promote scope can promote its project, whatever the setting says. For `apply` the preview is what applying the branch changes on this instance, and the key needs the promotions:apply scope. Instance owners and admins can always apply. Project admins and editors can apply into their project when the whoCanApply setting allows their role. A custom project role with the promotions:apply scope can apply into its project, whatever the setting says. `resources` lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its `key`, `type`, `id`, `change` and the `parentKey` of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where `selectable` is true by `workflowIds` and `folderIds`; the project itself is always included. `dependencies` links each workflow to the resources it uses; selecting the workflow sends a dependency when `included` is true. A deleted promote workflow with `movedToProject`, or an added one with `movedFromProject`, moved between projects; promoting it is refused until it moves back. `blocker` is set when an open review holds the changes of a Promote. For `promote`, `missingDependencies` lists the credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that the branch does not hold after the Promote. `warnings` lists the references to a credential, workflow or variable that does not exist on this instance. The two lists cover the whole project, so use `consumers` to find the entries of a selection. An entry never gives the owner of the dependency. It gives the project in `project` only when you can access that project. A Promote of workflows that have an entry in `missingDependencies` needs confirmMissingDependencies. A warning needs no confirmation. For `apply`, `check` lists what blocks the Apply. `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that a workflow of the project on the branch uses and that is not usable on this instance after the Apply. The list covers every workflow of the project on the branch, so use `consumers` to find the entries of a selection. An entry with `condition` depends on the selection: it holds only when the selection includes (`target-selected`) or does not include (`target-not-selected`) the workflow with the `id` of the entry. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). `revision` identifies this preview: send it as expectedPreviewRevision with Promote or Apply. `commitSha` is the commit the preview was read from. Requires one of these API key scopes: `promotions:promote`, `promotions:apply`. */
 export const getPromotionChanges: API.OperationMethod<
   GetPromotionChangesRequest,
   GetPromotionChangesResponse,
   GetPromotionChangesError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<GetPromotionChangesRequest>,
-  output: __S(8325, __c260, 5) as any as S.Schema<GetPromotionChangesResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetPromotionChangesRequest>,
+  output: __S(1189, __c37, 5) as any as S.Schema<GetPromotionChangesResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13965,8 +13659,8 @@ export const getPromotionEnvironment: API.OperationMethod<
   GetPromotionEnvironmentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<GetPromotionEnvironmentRequest>,
-  output: __S(5024, __c157, 0) as any as S.Schema<GetPromotionEnvironmentResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetPromotionEnvironmentRequest>,
+  output: __S(6336, __c198, 0) as any as S.Schema<GetPromotionEnvironmentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -13987,8 +13681,8 @@ export const getPromotionEnvironmentMissingProjects: API.OperationMethod<
   GetPromotionEnvironmentMissingProjectsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetPromotionEnvironmentMissingProjectsRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<GetPromotionEnvironmentMissingProjectsResponse>,
+  input: __S(1249, __c39, 1) as any as S.Schema<GetPromotionEnvironmentMissingProjectsRequest>,
+  output: __S(1250, __c39, 2) as any as S.Schema<GetPromotionEnvironmentMissingProjectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14005,8 +13699,8 @@ export const getPromotionEnvironmentProjects: API.OperationMethod<
   GetPromotionEnvironmentProjectsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetPromotionEnvironmentProjectsRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<GetPromotionEnvironmentProjectsResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetPromotionEnvironmentProjectsRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<GetPromotionEnvironmentProjectsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14016,7 +13710,7 @@ export const getPromotionEnvironmentProjects: API.OperationMethod<
 }));
 
 export type GetPromotionEnvironmentsError = BadRequest | Forbidden | N8nOpError;
-/** Beta: List promotion environments **Beta** -- breaking changes may still occur without major version bump. Returns a cursor-paginated list of environments. Filter by `scope` and `direction` for the instance environments, or by `providerId` to see which environments a provider edit affects. Requires the `promotions:readEnvironments` API key scope. */
+/** Beta: List promotion environments **Beta** -- breaking changes may still occur without major version bump. Returns a cursor-paginated list of environments. Filter by `scope` and `direction` for the instance environments, or by `providerId` to see which environments a provider edit affects. Each environment lists its linked team projects in `projects`. Requires the `promotions:readEnvironments` API key scope. */
 export const getPromotionEnvironments: API.PaginatedOperationMethod<
   GetPromotionEnvironmentsRequest,
   GetPromotionEnvironmentsResponse,
@@ -14025,8 +13719,8 @@ export const getPromotionEnvironments: API.PaginatedOperationMethod<
   GetPromotionEnvironmentsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c20, 0) as any as S.Schema<GetPromotionEnvironmentsRequest>,
-    output: __S(642, __c20, 2) as any as S.Schema<GetPromotionEnvironmentsResponse>,
+    input: __S(1312, __c41, 0) as any as S.Schema<GetPromotionEnvironmentsRequest>,
+    output: __S(1314, __c41, 2) as any as S.Schema<GetPromotionEnvironmentsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14052,8 +13746,8 @@ export const getPromotionProvider: API.OperationMethod<
   GetPromotionProviderError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetPromotionProviderRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<PromotionProviderPublicDtoGenerated>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetPromotionProviderRequest>,
+  output: __S(1376, __c43, 0) as any as S.Schema<PromotionProviderPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14072,8 +13766,8 @@ export const getPromotionProviderRepositories: API.PaginatedOperationMethod<
   GetPromotionProviderRepositoriesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c23, 0) as any as S.Schema<GetPromotionProviderRepositoriesRequest>,
-    output: __S(739, __c23, 3) as any as S.Schema<GetPromotionProviderRepositoriesResponse>,
+    input: __S(1408, __c44, 0) as any as S.Schema<GetPromotionProviderRepositoriesRequest>,
+    output: __S(1411, __c44, 3) as any as S.Schema<GetPromotionProviderRepositoriesResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14105,8 +13799,8 @@ export const getPromotionProviderRepositoryBranches: API.PaginatedOperationMetho
   GetPromotionProviderRepositoryBranchesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(768, __c24, 0) as any as S.Schema<GetPromotionProviderRepositoryBranchesRequest>,
-    output: __S(771, __c24, 3) as any as S.Schema<GetPromotionProviderRepositoryBranchesResponse>,
+    input: __S(1472, __c46, 0) as any as S.Schema<GetPromotionProviderRepositoryBranchesRequest>,
+    output: __S(1475, __c46, 3) as any as S.Schema<GetPromotionProviderRepositoryBranchesResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14134,8 +13828,8 @@ export const getPromotionProviders: API.PaginatedOperationMethod<
   GetPromotionProvidersResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(801, __c25, 1) as any as S.Schema<GetPromotionProvidersRequest>,
-    output: __S(803, __c25, 3) as any as S.Schema<GetPromotionProvidersResponse>,
+    input: __S(1505, __c47, 1) as any as S.Schema<GetPromotionProvidersRequest>,
+    output: __S(1507, __c47, 3) as any as S.Schema<GetPromotionProvidersResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14153,16 +13847,63 @@ export const getPromotionProviders: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type GetPromotionReviewError = Forbidden | NotFound | N8nOpError;
+/** Beta: Retrieve a promotion review **Beta** -- breaking changes may still occur without major version bump. Returns one promotion review with the same fields as the list. Reads the merge request from the Git host now. Returns 404 when the Inbox of the key owner does not show the review. Requires the `promotions:readReviews` API key scope. */
+export const getPromotionReview: API.OperationMethod<
+  GetPromotionReviewRequest,
+  GetPromotionReviewResponse,
+  GetPromotionReviewError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1536, __c48, 0) as any as S.Schema<GetPromotionReviewRequest>,
+  output: __S(1569, __c49, 1) as any as S.Schema<GetPromotionReviewResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPromotionReview",
+}));
+
+export type GetPromotionReviewsError = BadRequest | Forbidden | N8nOpError;
+/** Beta: List promotion reviews **Beta** -- breaking changes may still occur without major version bump. Returns the promotion reviews that the Inbox of the key owner shows. Instance owners and admins see all reviews. Other users see the reviews of the projects where their project role can read reviews, through the whoCanPromote or whoCanApprove setting, or through a custom project role with the promotions:readReviews scope. Only instance owners and admins see a review of a whole-instance promotion. `state` selects the open or the closed reviews, as the Inbox tabs do. The list starts with the newest activity. The first page reads all open reviews from the Git host and records their new states. The next pages read only their own reviews and record no state, so paging does not move a review. An approval or a close between two pages can still move a review. `title`, `webUrl`, `headCommitSha` and `hasConflicts` come from the Git host. `remoteError` tells why they are missing. Returns 403 when the instance does not use promotion reviews. Requires the `promotions:readReviews` API key scope. */
+export const getPromotionReviews: API.PaginatedOperationMethod<
+  GetPromotionReviewsRequest,
+  GetPromotionReviewsResponse,
+  GetPromotionReviewsError,
+  N8nOpContext,
+  GetPromotionReviewsResponseDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1600, __c50, 0) as any as S.Schema<GetPromotionReviewsRequest>,
+    output: __S(1602, __c50, 2) as any as S.Schema<GetPromotionReviewsResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: N8nServiceErrors,
+    protocol: N8nProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetPromotionReviews",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "nextCursor",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type GetPromotionSettingsError = Forbidden | N8nOpError;
-/** Beta: Get the promotion settings **Beta** -- breaking changes may still occur without major version bump. Returns who can promote, approve, and apply in their own projects. Instance owners and admins can always do all three. Requires the `securitySettings:manage` API key scope. */
+/** Beta: Get the promotion settings **Beta** -- breaking changes may still occur without major version bump. Returns who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Instance owners and admins can always promote, approve, and apply. Requires the `promotions:manageEnvironments` API key scope. */
 export const getPromotionSettings: API.OperationMethod<
   GetPromotionSettingsRequest,
   PromotionSettingsPublicDtoGenerated,
   GetPromotionSettingsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetPromotionSettingsRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<PromotionSettingsPublicDtoGenerated>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetPromotionSettingsRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<PromotionSettingsPublicDtoGenerated>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14179,8 +13920,8 @@ export const getRateLimitSettings: API.OperationMethod<
   GetRateLimitSettingsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetRateLimitSettingsRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<RateLimitSettingsPublicDtoGenerated>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetRateLimitSettingsRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<RateLimitSettingsPublicDtoGenerated>,
   errors: [BadRequest, Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14197,8 +13938,8 @@ export const getRole: API.OperationMethod<
   GetRoleError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetRoleRequest>,
-  output: __S(6464, __c202, 0) as any as S.Schema<GetRoleResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetRoleRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<GetRoleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14217,8 +13958,8 @@ export const getRoleMappingRules: API.PaginatedOperationMethod<
   GetRoleMappingRulesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1024, __c32, 0) as any as S.Schema<GetRoleMappingRulesRequest>,
-    output: __S(1026, __c32, 2) as any as S.Schema<GetRoleMappingRulesResponse>,
+    input: __S(1792, __c56, 0) as any as S.Schema<GetRoleMappingRulesRequest>,
+    output: __S(1794, __c56, 2) as any as S.Schema<GetRoleMappingRulesResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14244,8 +13985,8 @@ export const getSamlConfiguration: API.OperationMethod<
   GetSamlConfigurationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetSamlConfigurationRequest>,
-  output: __S(1091, __c34, 3) as any as S.Schema<SamlConfigurationPublicDtoGenerated>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetSamlConfigurationRequest>,
+  output: __S(1859, __c58, 3) as any as S.Schema<SamlConfigurationPublicDtoGenerated>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14262,14 +14003,32 @@ export const getSecurityPolicy: API.OperationMethod<
   GetSecurityPolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetSecurityPolicyRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<SecurityPolicyPublicDtoGenerated>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetSecurityPolicyRequest>,
+  output: __S(1921, __c60, 1) as any as S.Schema<SecurityPolicyPublicDtoGenerated>,
   errors: [Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSecurityPolicy",
+}));
+
+export type GetSkillError = Forbidden | NotFound | N8nOpError;
+/** Retrieve a skill Retrieve one skill by ID with the content of its latest version. The source field tells how the skill was created. A synced skill has the source github. Requires the `skill:read` API key scope. */
+export const getSkill: API.OperationMethod<
+  GetSkillRequest,
+  SkillPublicDtoGenerated,
+  GetSkillError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1984, __c62, 0) as any as S.Schema<GetSkillRequest>,
+  output: __S(6594, __c206, 2) as any as S.Schema<SkillPublicDtoGenerated>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSkill",
 }));
 
 export type GetSourceControlStatusError = BadRequest | Forbidden | N8nOpError;
@@ -14280,8 +14039,8 @@ export const getSourceControlStatus: API.OperationMethod<
   GetSourceControlStatusError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetSourceControlStatusRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<GetSourceControlStatusResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetSourceControlStatusRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<GetSourceControlStatusResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14298,7 +14057,7 @@ export const getTag: API.OperationMethod<
   GetTagError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetTagRequest>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetTagRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<TagPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
@@ -14318,8 +14077,8 @@ export const getTags: API.PaginatedOperationMethod<
   WorkflowPublicDtoGeneratedTagsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1280, __c40, 0) as any as S.Schema<GetTagsRequest>,
-    output: __S(1281, __c40, 1) as any as S.Schema<GetTagsResponse>,
+    input: __S(2112, __c66, 0) as any as S.Schema<GetTagsRequest>,
+    output: __S(2113, __c66, 1) as any as S.Schema<GetTagsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14347,8 +14106,8 @@ export const getTestCases: API.PaginatedOperationMethod<
   GetTestCasesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1312, __c41, 0) as any as S.Schema<GetTestCasesRequest>,
-    output: __S(1315, __c41, 3) as any as S.Schema<GetTestCasesResponse>,
+    input: __S(2144, __c67, 0) as any as S.Schema<GetTestCasesRequest>,
+    output: __S(2147, __c67, 3) as any as S.Schema<GetTestCasesResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14374,8 +14133,8 @@ export const getTestRun: API.OperationMethod<
   GetTestRunError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetTestRunRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<GetTestRunResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetTestRunRequest>,
+  output: __S(2208, __c69, 0) as any as S.Schema<GetTestRunResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14394,8 +14153,8 @@ export const getTestRuns: API.PaginatedOperationMethod<
   GetTestRunsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1408, __c44, 0) as any as S.Schema<GetTestRunsRequest>,
-    output: __S(1410, __c44, 2) as any as S.Schema<GetTestRunsResponse>,
+    input: __S(2240, __c70, 0) as any as S.Schema<GetTestRunsRequest>,
+    output: __S(2242, __c70, 2) as any as S.Schema<GetTestRunsResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14421,8 +14180,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<GetUserResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<GetUserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14441,8 +14200,8 @@ export const getUsers: API.PaginatedOperationMethod<
   GetUsersResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1536, __c48, 0) as any as S.Schema<GetUsersRequest>,
-    output: __S(1538, __c48, 2) as any as S.Schema<GetUsersResponse>,
+    input: __S(2336, __c73, 0) as any as S.Schema<GetUsersRequest>,
+    output: __S(2338, __c73, 2) as any as S.Schema<GetUsersResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14470,8 +14229,8 @@ export const getVariables: API.PaginatedOperationMethod<
   GetVariablesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1568, __c49, 0) as any as S.Schema<GetVariablesRequest>,
-    output: __S(1571, __c49, 3) as any as S.Schema<GetVariablesResponse>,
+    input: __S(2368, __c74, 0) as any as S.Schema<GetVariablesRequest>,
+    output: __S(2371, __c74, 3) as any as S.Schema<GetVariablesResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14497,8 +14256,8 @@ export const getWorkflow: API.OperationMethod<
   GetWorkflowError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetWorkflowRequest>,
-  output: __S(1602, __c50, 2) as any as S.Schema<GetWorkflowResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetWorkflowRequest>,
+  output: __S(2434, __c76, 2) as any as S.Schema<GetWorkflowResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14517,8 +14276,8 @@ export const getWorkflowDependencies: API.PaginatedOperationMethod<
   DependencyListPublicDtoGeneratedDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1632, __c51, 0) as any as S.Schema<GetWorkflowDependenciesRequest>,
-    output: __S(6562, __c205, 2) as any as S.Schema<DependencyListPublicDtoGenerated>,
+    input: __S(2464, __c77, 0) as any as S.Schema<GetWorkflowDependenciesRequest>,
+    output: __S(8194, __c256, 2) as any as S.Schema<DependencyListPublicDtoGenerated>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14546,8 +14305,8 @@ export const getWorkflowHistory: API.PaginatedOperationMethod<
   GetWorkflowHistoryResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1664, __c52, 0) as any as S.Schema<GetWorkflowHistoryRequest>,
-    output: __S(1667, __c52, 3) as any as S.Schema<GetWorkflowHistoryResponse>,
+    input: __S(2496, __c78, 0) as any as S.Schema<GetWorkflowHistoryRequest>,
+    output: __S(2499, __c78, 3) as any as S.Schema<GetWorkflowHistoryResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14565,6 +14324,24 @@ export const getWorkflowHistory: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type GetWorkflowPublicationStatusError = Forbidden | NotFound | N8nOpError;
+/** Retrieve the publication status of a workflow Retrieve the result of the latest publication of a workflow. n8n activates the triggers of a published workflow in the background, so `POST /workflows/{workflowId}/publish` can return before the triggers are active. Use this endpoint to find out if the triggers are active, and which triggers failed. If the instance publishes workflows synchronously, this endpoint returns `404`, and a failed publication returns an error from the publish endpoint. Requires the `workflow:read` API key scope. */
+export const getWorkflowPublicationStatus: API.OperationMethod<
+  GetWorkflowPublicationStatusRequest,
+  GetWorkflowPublicationStatusResponse,
+  GetWorkflowPublicationStatusError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2528, __c79, 0) as any as S.Schema<GetWorkflowPublicationStatusRequest>,
+  output: __S(2531, __c79, 3) as any as S.Schema<GetWorkflowPublicationStatusResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWorkflowPublicationStatus",
+}));
+
 export type GetWorkflowsError = BadRequest | Forbidden | N8nOpError;
 /** Retrieve all workflows Retrieve all workflows from your instance. Requires the `workflow:list` API key scope. */
 export const getWorkflows: API.PaginatedOperationMethod<
@@ -14575,8 +14352,8 @@ export const getWorkflows: API.PaginatedOperationMethod<
   GetWorkflowsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1696, __c53, 0) as any as S.Schema<GetWorkflowsRequest>,
-    output: __S(1703, __c53, 7) as any as S.Schema<GetWorkflowsResponse>,
+    input: __S(2560, __c80, 0) as any as S.Schema<GetWorkflowsRequest>,
+    output: __S(2567, __c80, 7) as any as S.Schema<GetWorkflowsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14602,8 +14379,8 @@ export const getWorkflowTags: API.OperationMethod<
   GetWorkflowTagsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetWorkflowTagsRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<GetWorkflowTagsResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<GetWorkflowTagsRequest>,
+  output: __S(8864, __c277, 0) as any as S.Schema<GetWorkflowTagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14620,8 +14397,8 @@ export const getWorkflowVersion: API.OperationMethod<
   GetWorkflowVersionError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetWorkflowVersionRequest>,
-  output: __S(1793, __c56, 1) as any as S.Schema<GetWorkflowVersionResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<GetWorkflowVersionRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<GetWorkflowVersionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14637,15 +14414,15 @@ export type ImportPackageError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Import an n8n package into a project **Beta** -- breaking changes may still occur without major version bump. Imports Agent-only, workflow-only, mixed, and whole-project packages. The Agents module must be active for packages that contain Agents. Send the gzip-compressed tar archive (`.n8np`) as the multipart field `package`. Optional routing uses form fields `projectId` and `folderId` (omit or send empty for defaults). Every optional mode/policy field (credential, Agent, workflow, project, folder, data table, variable, and tag) takes its default when omitted; the one non-fixed default is `folderConflictPolicy`, which follows `projectConflictPolicy` on a project package. The required `conflictPolicy` field controls matches for both Agents and workflows. It replaces `workflowConflictPolicy`; the old field is rejected. `idPolicy` and `publishingPolicy` also apply to both kinds. They replace the workflow-specific and Agent-specific fields, which are rejected. Maximum upload size is `N8N_ENDPOINTS_PAYLOAD_SIZE_MAX` MB (default 16). The package must declare its manifest at `manifest.json` and include every file the manifest references. Credential and dependency references are resolved before writes. Request bindings support credential overrides only. Agent and workflow identities are matched automatically. Agent packages require `agent:import` and `agent:read`. Workflow packages require `workflow:import`. Mixed packages require both import grants. A project package requires `project:create` when it creates a project, and `project:update` when `projectConflictPolicy=overwrite` changes the details of an existing project. An import requires `folder:create` only when it creates a folder, and a license that supports folders only when it creates, changes or removes a folder. It requires `dataTable:create` only when it creates a data table. Planned Agent actions also require `agent:create`, `agent:update`, `agent:publish`, or `agent:unpublish`. Skipped Agents do not require write grants. Creating a project or instance skill requires `skill:create`, and saving a new version of one requires `skill:update`. When the import publishes a workflow, including a republish under `preserve-published-state`, the API key needs `workflow:activate`. When it unpublishes one, the key needs `workflow:deactivate`. Skipped workflows and workflows marked as archived in the package need neither publication scope. Archiving or restoring a matched workflow needs `workflow:delete`. Restoring and publishing a workflow requires both `workflow:delete` and `workflow:activate`. Archiving or restoring a matched Agent needs `agent:delete`. Creating a missing credential requires `credential:create`. Destination-project permissions and dependency scopes still apply. The response contains Agent summaries in `agents`, source IDs in `bindings.agents`, and totals in `counts.agents`. Definition import and publication have separate outcomes. Check `agents[].publishing.state` and `workflows[].publishing.state` for publication results, including `failed`. A publication failure retains the imported definition and returns HTTP 200. Selected-Agent exports use this endpoint. Agent content is rejected by `/import-selection`, directory imports, and Promotions before writes. Example multipart fields: `conflictPolicy=new-version`, `idPolicy=source`, `publishingPolicy=match-source`, and `bindings={"credentials":{"source-credential":"target-credential"}}`. Requires one of these API key scopes: `workflow:import`, `agent:import`. */
+/** Beta: Import an n8n package into a project **Beta** -- breaking changes may still occur without major version bump. Imports Agent-only, workflow-only, Preference-only, Skill-only, mixed, and whole-project packages. The Agents module must be active for packages that contain Agents. Send the gzip-compressed tar archive (`.n8np`) as the multipart field `package`. Optional routing uses form fields `projectId` and `folderId` (omit or send empty for defaults). Every optional mode/policy field (credential, Agent, workflow, project, folder, data table, variable, and tag) takes its default when omitted; the one non-fixed default is `folderConflictPolicy`, which follows `projectConflictPolicy` on a project package. The required `conflictPolicy` field controls matches for both Agents and workflows. It replaces `workflowConflictPolicy`; the old field is rejected. `idPolicy` and `publishingPolicy` also apply to both kinds. They replace the workflow-specific and Agent-specific fields, which are rejected. Maximum upload size is `N8N_ENDPOINTS_PAYLOAD_SIZE_MAX` MB (default 16). The package must declare its manifest at `manifest.json` and include every file the manifest references. Credential and dependency references are resolved before writes. Request bindings support credential overrides only. Agent and workflow identities are matched automatically. Agent packages require `agent:import` and `agent:read`. Workflow packages require `workflow:import`. Mixed packages require both import grants. A project package requires `project:create` when it creates a project, and `project:update` when `projectConflictPolicy=overwrite` changes the details of an existing project. An import requires `folder:create` only when it creates a folder, and a license that supports folders only when it creates, changes or removes a folder. It requires `dataTable:create` only when it creates a data table. Planned Agent actions also require `agent:create`, `agent:update`, `agent:publish`, or `agent:unpublish`. Skipped Agents do not require write grants. Creating a project or instance skill requires `skill:create`, saving a new version requires `skill:update`, and explicit removal requires `skill:delete`. When the import publishes a workflow, including a republish under `preserve-published-state`, the API key needs `workflow:activate`. When it unpublishes one, the key needs `workflow:deactivate`. Skipped workflows and workflows marked as archived in the package need neither publication scope. Archiving or restoring a matched workflow needs `workflow:delete`. Restoring and publishing a workflow requires both `workflow:delete` and `workflow:activate`. Archiving or restoring a matched Agent needs `agent:delete`. Creating a missing credential requires `credential:create`. Destination-project permissions and dependency scopes still apply. The caller's role in the target project must allow each folder and workflow that the import creates or changes. Otherwise the import returns `folder-write-forbidden` or `workflow-write-forbidden` before any write. A workflow package with folders checks `folder:create` and `folder:update` first, and returns 403 when the role lacks them. The response contains Agent summaries in `agents`, source IDs in `bindings.agents`, and totals in `counts.agents`. Definition import and publication have separate outcomes. Check `agents[].publishing.state` and `workflows[].publishing.state` for publication results, including `failed`. A publication failure retains the imported definition and returns HTTP 200. Selected Skill imports require `skill:import` and need no Agent or workflow grants. Send `skillIds` as a JSON array to select Skills, or omit it to use the package selection. Send `deletedSkillIds` for explicit removals. Unselected Skills remain unchanged. Instance Skills need no destination project. Project Skills use the destination project of the import. Skill conflicts are checked before writes. Source-managed destinations and Skills used by consumers cannot be removed. In formats 1 and 2, identical Skill content creates no version. `new-version` updates followers of latest and keeps published pins unchanged. Results include `skills` and `counts.skills`. Error metadata includes saved Skill outcomes if a later step fails. Protected instances reject ordinary Skill writes. The importer accepts formats 1, 2, and 3. Unsupported files or unavailable Skills fail. Format 3 imports selected Skill snapshots and maps source version UUIDs to local UUIDs. Agent pins keep their exact content. Under `skip`, missing pinned snapshots can still add versions; the import appends a preservation copy when needed to keep destination content current. The highest local version remains current. Retries reuse saved mappings. Source snapshots become editable, unsynced copies. External-source updates do not update these copies. A destination Skill with a sync link blocks the import. Results include `skills[].snapshots` and successful Agents include their committed `skillRefs`. Workflow mentions within snapshots retain their source IDs. Selected-Agent exports use this endpoint. Agent content is rejected by `/import-selection`, directory imports, and Promotions before writes. Preferences keep their UUIDs. Identical content is a no-op. Changed content requires `preferenceConflictPolicy=replace`; the default is `fail`. `deletedPreferenceIds` removes only explicit UUIDs. Personal Preferences belong to the importing user. An ID owned by another user blocks the import. Standalone project Preferences use the requested team or personal project. Missing collections and unselected rows stay local. Preferences must be available, and protected environments reject ordinary shared writes. Preference import requires `aiPreference:import`, plus `aiPreference:create`, `aiPreference:update`, or `aiPreference:delete` for the planned writes. Skipped Preferences need no write grant. Results include `preferences` and `counts.preferences`. Conflicts appear as `preference-conflict` issues. Preferences are validated before package writes and applied after other content writes. Later failures retain earlier changes and return completed Preference results and counts. Example multipart fields: `conflictPolicy=new-version`, `idPolicy=source`, `publishingPolicy=match-source`, and `bindings={"credentials":{"source-credential":"target-credential"}}`. Requires one of these API key scopes: `workflow:import`, `agent:import`, `aiPreference:import`, `skill:import`. */
 export const importPackage: API.OperationMethod<
   ImportPackageRequest,
   ImportResultDtoGenerated,
   ImportPackageError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ImportPackageRequest>,
-  output: __S(1878, __c58, 22) as any as S.Schema<ImportResultDtoGenerated>,
+  input: __S(2688, __c84, 0) as any as S.Schema<ImportPackageRequest>,
+  output: __S(2745, __c85, 25) as any as S.Schema<ImportResultDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14661,15 +14438,15 @@ export type ImportPackageSelectionError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Import a selected subset of workflows from an n8n package **Beta** -- breaking changes may still occur without major version bump. Imports a chosen subset of workflows from one source project of a gzip-compressed tar package (`.n8np`), instead of the whole package. Send the archive as the multipart field `package`. The import is **additive** (cherry-pick): it never removes a workflow the selection omits. It creates or updates only the workflows named in `selectedWorkflowIds`, and deletes only the destination workflows named in `deletedWorkflowIds`. `selectedProjectId` names the single source project the selection is scoped to (its id as it appears in the package). The selected workflows are written into the instance project whose id matches that source project, which is created if it does not yet exist; there is no separate target-project field. `selectedWorkflowIds` are source ids within that project; ids that belong to another project are dropped. `deletedWorkflowIds` are destination ids in the same project; an absent id is a tolerated no-op, and a delete needs the `workflow:delete` scope. A delete id must not match the destination id of a selected workflow, including when `conflictPolicy=skip`. This overlap returns a 409 before any writes. The package must be a project package (a workflow package is rejected with a 400). The cherry-pick conflict policies (folder, tag, and project) are fixed and are not accepted here; only `conflictPolicy`, `idPolicy`, and `overwriteDeletionPolicy` are configurable. Maximum upload size is `N8N_ENDPOINTS_PAYLOAD_SIZE_MAX` MB (default 16). The API key also needs `project:create` when the selected project does not exist. The import never changes an existing project, so it never needs `project:update`. It needs `folder:create` and a license that supports folders only when it creates a folder for a selected workflow, or a folder above it. Packages that contain Agents are rejected before writes. Use the ordinary import endpoint for selected-Agent exports. `conflictPolicy` replaces `workflowConflictPolicy`, and `idPolicy` replaces `workflowIdPolicy`. The old fields are rejected. Publication remains fixed to `match-source`. When `match-source` publishes a selected workflow, the API key also needs `workflow:activate`. When it unpublishes one, the key needs `workflow:deactivate`. Archiving or restoring a matched workflow also needs `workflow:delete`. Restoring and publishing a workflow requires both `workflow:delete` and `workflow:activate`. Requires the `workflow:import` API key scope. */
+/** Beta: Import selected workflows and Skills from an n8n package **Beta** -- breaking changes may still occur without major version bump. Imports chosen workflows and Skills from one source project of a gzip-compressed tar package (`.n8np`), instead of the whole package. Send the archive as the multipart field `package`. The import is **additive** (cherry-pick): it never removes a workflow the selection omits. It creates or updates only the workflows named in `selectedWorkflowIds`, and deletes only the destination workflows named in `deletedWorkflowIds`. Use `selectedSkillIds` to import selected Skills and `deletedSkillIds` for explicit removals. These fields are JSON arrays. Omitted Skill lists leave Skills unchanged. Skill selections require `skill:import`. Skill actions require `skill:create`, `skill:update`, or `skill:delete`. Unchanged Skills need no write scope. No workflow grant is needed for a Skill-only selection. Instance Skills keep instance scope. Project Skills must belong to the selected project. `selectedProjectId` names the single source project the selection is scoped to (its id as it appears in the package). The selected workflows are written into the instance project whose id matches that source project, which is created if it does not yet exist; there is no separate target-project field. `selectedWorkflowIds` are source ids within that project; ids that belong to another project are dropped. `deletedWorkflowIds` are destination ids in the same project; an absent id is a tolerated no-op, and a delete needs the `workflow:delete` scope. A delete id must not match the destination id of a selected workflow, including when `conflictPolicy=skip`. This overlap returns a 409 before any writes. The package must be a project package (a workflow package is rejected with a 400). The cherry-pick conflict policies (folder, tag, and project) are fixed and are not accepted here; only `conflictPolicy`, `idPolicy`, and `overwriteDeletionPolicy` are configurable. Maximum upload size is `N8N_ENDPOINTS_PAYLOAD_SIZE_MAX` MB (default 16). The API key also needs `project:create` when the selected project does not exist. The import never changes an existing project, so it never needs `project:update`. It needs `folder:create` and a license that supports folders only when it creates a folder for a selected workflow, or a folder above it. Packages that contain Agents are rejected before writes. Use the ordinary import endpoint for selected-Agent exports. `conflictPolicy` replaces `workflowConflictPolicy`, and `idPolicy` replaces `workflowIdPolicy`. The old fields are rejected. Publication remains fixed to `match-source`. When `match-source` publishes a selected workflow, the API key also needs `workflow:activate`. When it unpublishes one, the key needs `workflow:deactivate`. Archiving or restoring a matched workflow also needs `workflow:delete`. Restoring and publishing a workflow requires both `workflow:delete` and `workflow:activate`. Preference selection requires `aiPreference:import`, plus `aiPreference:create`, `aiPreference:update`, or `aiPreference:delete` for the planned writes. Skipped Preferences need no write grant. Requires one of these API key scopes: `workflow:import`, `aiPreference:import`, `skill:import`. */
 export const importPackageSelection: API.OperationMethod<
   ImportPackageSelectionRequest,
   ImportResultDtoGenerated,
   ImportPackageSelectionError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ImportPackageSelectionRequest>,
-  output: __S(1878, __c58, 22) as any as S.Schema<ImportResultDtoGenerated>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ImportPackageSelectionRequest>,
+  output: __S(2745, __c85, 25) as any as S.Schema<ImportResultDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14691,8 +14468,8 @@ export const installPackage: API.OperationMethod<
   InstallPackageError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<InstallPackageRequest>,
-  output: __S(1956, __c61, 4) as any as S.Schema<InstallPackageResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<InstallPackageRequest>,
+  output: __S(2788, __c87, 4) as any as S.Schema<InstallPackageResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14700,6 +14477,35 @@ export const installPackage: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "InstallPackage",
 }));
+
+export type ListAgentExecutionsError = BadRequest | Forbidden | NotFound | N8nOpError;
+/** List agent executions List the runs of one agent that you can see, newest first. Project sessions are visible to every project member, private sessions only to their owner. The response is one cursor page: read the next page with the cursor query parameter. Narrow the list to one session with sessionId, or to one run status with status. Runs of a sub-agent do not appear in this list. Requires the `agent:read` API key scope. */
+export const listAgentExecutions: API.PaginatedOperationMethod<
+  ListAgentExecutionsRequest,
+  ListAgentExecutionsResponse,
+  ListAgentExecutionsError,
+  N8nOpContext,
+  ListAgentExecutionsResponseDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2848, __c89, 0) as any as S.Schema<ListAgentExecutionsRequest>,
+    output: __S(2851, __c89, 3) as any as S.Schema<ListAgentExecutionsResponse>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: N8nServiceErrors,
+    protocol: N8nProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAgentExecutions",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "nextCursor",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListAgentsError = BadRequest | Forbidden | N8nOpError;
 /** List agents List the agents in the projects where you hold the agent:list permission. The response is one cursor page: read the next page with the cursor query parameter. Narrow the list to one project with projectId. Requires the `agent:list` API key scope. */
@@ -14711,14 +14517,43 @@ export const listAgents: API.PaginatedOperationMethod<
   ListAgentsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1984, __c62, 0) as any as S.Schema<ListAgentsRequest>,
-    output: __S(1987, __c62, 3) as any as S.Schema<ListAgentsResponse>,
+    input: __S(2912, __c91, 0) as any as S.Schema<ListAgentsRequest>,
+    output: __S(2915, __c91, 3) as any as S.Schema<ListAgentsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListAgents",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "nextCursor",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListAgentVersionsError = BadRequest | Forbidden | NotFound | N8nOpError;
+/** Retrieve agent version history Returns a paginated list of saved agent versions for an agent. The response is one cursor page: read the next page with the cursor query parameter. Requires the `agent:read` API key scope. */
+export const listAgentVersions: API.PaginatedOperationMethod<
+  ListAgentVersionsRequest,
+  ListAgentVersionsResponse,
+  ListAgentVersionsError,
+  N8nOpContext,
+  ListAgentVersionsResponseDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2944, __c92, 0) as any as S.Schema<ListAgentVersionsRequest>,
+    output: __S(2947, __c92, 3) as any as S.Schema<ListAgentVersionsResponse>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: N8nServiceErrors,
+    protocol: N8nProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAgentVersions",
     pagination: {
       mode: "cursor",
       inputToken: "cursor",
@@ -14740,8 +14575,8 @@ export const listAiPreferences: API.PaginatedOperationMethod<
   ListAiPreferencesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2016, __c63, 0) as any as S.Schema<ListAiPreferencesRequest>,
-    output: __S(2018, __c63, 2) as any as S.Schema<ListAiPreferencesResponse>,
+    input: __S(2976, __c93, 0) as any as S.Schema<ListAiPreferencesRequest>,
+    output: __S(2978, __c93, 2) as any as S.Schema<ListAiPreferencesResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14769,8 +14604,8 @@ export const listCredentialTypePolicyDocuments: API.PaginatedOperationMethod<
   ListCredentialTypePolicyDocumentsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2048, __c64, 0) as any as S.Schema<ListCredentialTypePolicyDocumentsRequest>,
-    output: __S(2053, __c64, 5) as any as S.Schema<ListCredentialTypePolicyDocumentsResponse>,
+    input: __S(3008, __c94, 0) as any as S.Schema<ListCredentialTypePolicyDocumentsRequest>,
+    output: __S(3013, __c94, 5) as any as S.Schema<ListCredentialTypePolicyDocumentsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14796,8 +14631,8 @@ export const listDataTableColumns: API.OperationMethod<
   ListDataTableColumnsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<ListDataTableColumnsRequest>,
-  output: __S(2082, __c65, 2) as any as S.Schema<ListDataTableColumnsResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<ListDataTableColumnsRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<ListDataTableColumnsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14816,8 +14651,8 @@ export const listDataTableRows: API.PaginatedOperationMethod<
   CreateDataTableRowsResponseBodyCase2Item
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2114, __c66, 2) as any as S.Schema<ListDataTableRowsRequest>,
-    output: __S(2115, __c66, 3) as any as S.Schema<ListDataTableRowsResponse>,
+    input: __S(3074, __c96, 2) as any as S.Schema<ListDataTableRowsRequest>,
+    output: __S(3075, __c96, 3) as any as S.Schema<ListDataTableRowsResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
@@ -14845,14 +14680,72 @@ export const listDataTables: API.PaginatedOperationMethod<
   ListDataTablesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2144, __c67, 0) as any as S.Schema<ListDataTablesRequest>,
-    output: __S(2146, __c67, 2) as any as S.Schema<ListDataTablesResponse>,
+    input: __S(3104, __c97, 0) as any as S.Schema<ListDataTablesRequest>,
+    output: __S(3106, __c97, 2) as any as S.Schema<ListDataTablesResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListDataTables",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "nextCursor",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListExecutionLimitPoliciesError = BadRequest | Forbidden | N8nOpError;
+/** Preview: List the execution limit policies **Preview** -- breaking changes may still occur without major version bump. Returns the named execution limit policies, sorted by name, with the number of projects that have each policy. Requires the `executionLimit:read` API key scope. */
+export const listExecutionLimitPolicies: API.PaginatedOperationMethod<
+  ListExecutionLimitPoliciesRequest,
+  ListExecutionLimitPoliciesResponse,
+  ListExecutionLimitPoliciesError,
+  N8nOpContext,
+  ListExecutionLimitPoliciesResponseDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3136, __c98, 0) as any as S.Schema<ListExecutionLimitPoliciesRequest>,
+    output: __S(3138, __c98, 2) as any as S.Schema<ListExecutionLimitPoliciesResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: N8nServiceErrors,
+    protocol: N8nProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListExecutionLimitPolicies",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "nextCursor",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListExecutionLimitPolicyProjectsError = BadRequest | Forbidden | NotFound | N8nOpError;
+/** Preview: List the projects of an execution limit policy **Preview** -- breaking changes may still occur without major version bump. Returns the projects that have this policy, sorted by name. Requires the `executionLimit:read` API key scope. */
+export const listExecutionLimitPolicyProjects: API.PaginatedOperationMethod<
+  ListExecutionLimitPolicyProjectsRequest,
+  ListExecutionLimitPolicyProjectsResponse,
+  ListExecutionLimitPolicyProjectsError,
+  N8nOpContext,
+  ListExecutionLimitPolicyProjectsResponseDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3168, __c99, 0) as any as S.Schema<ListExecutionLimitPolicyProjectsRequest>,
+    output: __S(3169, __c99, 1) as any as S.Schema<ListExecutionLimitPolicyProjectsResponse>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: N8nServiceErrors,
+    protocol: N8nProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListExecutionLimitPolicyProjects",
     pagination: {
       mode: "cursor",
       inputToken: "cursor",
@@ -14872,8 +14765,8 @@ export const listFolders: API.OperationMethod<
   ListFoldersError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ListFoldersRequest>,
-  output: __S(2181, __c68, 5) as any as S.Schema<ListFoldersResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<ListFoldersRequest>,
+  output: __S(3269, __c102, 5) as any as S.Schema<ListFoldersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14892,14 +14785,72 @@ export const listNodeTypePolicyDocuments: API.PaginatedOperationMethod<
   ListNodeTypePolicyDocumentsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2208, __c69, 0) as any as S.Schema<ListNodeTypePolicyDocumentsRequest>,
-    output: __S(2213, __c69, 5) as any as S.Schema<ListNodeTypePolicyDocumentsResponse>,
+    input: __S(3296, __c103, 0) as any as S.Schema<ListNodeTypePolicyDocumentsRequest>,
+    output: __S(3301, __c103, 5) as any as S.Schema<ListNodeTypePolicyDocumentsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: N8nServiceErrors,
     protocol: N8nProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListNodeTypePolicyDocuments",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "nextCursor",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListProjectExecutionUsageError = BadRequest | Forbidden | N8nOpError;
+/** Preview: List the execution usage of projects **Preview** -- breaking changes may still occur without major version bump. Returns a cursor-paginated list of the team projects that have a policy, sorted by project ID. Each item has the execution usage of the current period of the project against the limit of its policy. A project with a policy that has no maximum is in the list. Projects with no policy and personal projects are not in the list. When no project has a policy, the response is `{ "data": [], "nextCursor": null }`. - Only workflow executions in the trigger, webhook, CLI, retry, and evaluation modes count. Each one counts one time, when it starts. Manual, chat, sub-workflow, error workflow, and agent executions do not count, and neither do executions that n8n Assistant starts. An execution that the limit blocks does not count. - A period uses UTC days. A day starts at 00:00 UTC, a week starts on Monday, and a month is the calendar month. Each project counts over the period of its own policy, so `periodUnit`, `periodStart`, and `resetsAt` can be different for each project. - `source` shows where the limit comes from: `policy` for a named policy, with its `policyId` and `policyName`, or `project` for the limits of this project only. `policyId` and `policyName` are `null` when `source` is not `policy`. - When the policy has no maximum, `maxExecutions` and `remaining` are `null`. - `workflowExecutions` can be above `maxExecutions`, for example after the limit was lowered. `remaining` is then 0. - A project with no executions in the period has `workflowExecutions: 0`. - The count can be a few seconds behind the latest executions. Requires the `executionLimit:read` API key scope. */
+export const listProjectExecutionUsage: API.PaginatedOperationMethod<
+  ListProjectExecutionUsageRequest,
+  ListProjectExecutionUsageResponse,
+  ListProjectExecutionUsageError,
+  N8nOpContext,
+  ListProjectExecutionUsageResponseDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3328, __c104, 0) as any as S.Schema<ListProjectExecutionUsageRequest>,
+    output: __S(3331, __c104, 3) as any as S.Schema<ListProjectExecutionUsageResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: N8nServiceErrors,
+    protocol: N8nProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListProjectExecutionUsage",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "nextCursor",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListSkillsError = BadRequest | Forbidden | NotFound | N8nOpError;
+/** List skills List the skills you can read: instance skills and the skills of your projects. The response is one cursor page: read the next page with the cursor query parameter. Narrow the list to one project with projectId. The source field tells how a skill was created. A synced skill has the source github. Requires the `skill:list` API key scope. */
+export const listSkills: API.PaginatedOperationMethod<
+  ListSkillsRequest,
+  ListSkillsResponse,
+  ListSkillsError,
+  N8nOpContext,
+  ListSkillsResponseDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3360, __c105, 0) as any as S.Schema<ListSkillsRequest>,
+    output: __S(3363, __c105, 3) as any as S.Schema<ListSkillsResponse>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: N8nServiceErrors,
+    protocol: N8nProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSkills",
     pagination: {
       mode: "cursor",
       inputToken: "cursor",
@@ -14925,8 +14876,8 @@ export const moveRoleMappingRule: API.OperationMethod<
   MoveRoleMappingRuleError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<MoveRoleMappingRuleRequest>,
-  output: __S(5216, __c163, 0) as any as S.Schema<RoleMappingRulePublicDtoGenerated>,
+  input: __S(3392, __c106, 0) as any as S.Schema<MoveRoleMappingRuleRequest>,
+  output: __S(6528, __c204, 0) as any as S.Schema<RoleMappingRulePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14942,15 +14893,15 @@ export type PromotePackageError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Promote all team projects **Beta** -- breaking changes may still occur without major version bump. Exports every team project, commits it, and pushes to the configured base branch or a new timestamped branch. The response reports the target branch in `git.branchName`. Personal projects are ignored. A workflow on the branch that moved to a personal project is refused with 400, because the destination would delete it. A workflow or folder on the branch that moved to another team project is refused with 400 while its old project still exists, because Apply can't move it between projects. Requires a Promote environment with instance scope. Another operation on the same environment returns 423. Requires the `promotions:promote` API key scope. */
+/** Beta: Promote all team projects **Beta** -- breaking changes may still occur without major version bump. Exports every team project, commits it, and pushes to the configured base branch or a new timestamped branch. When the requireApproval setting is alwaysRequired, it always pushes a new branch, whatever the environment setting is. While project environments are on, each team project that promotes to its own environment is left out. The response reports the target branch in `git.branchName`. Personal projects are ignored. A workflow on the branch that moved to a personal project is refused with 400, because the destination would delete it. A workflow or folder on the branch that moved to another team project is refused with 400 while its old project still exists, because Apply can't move it between projects. Promote does not write a credential of a personal project to the branch. A credential, sub-workflow or error workflow of a personal project that a promoted workflow uses is a missing dependency: the branch does not hold it after the Promote. When the Promote has missing dependencies, send confirmMissingDependencies to promote without them. Without it, status `missing-dependencies` returns them in `missingDependencies`, and nothing is pushed. Optionally send expectedPreviewRevision with the `revision` of the Promote check, so that the confirmation covers exactly the reviewed lists. Status `preview-changed` means the lists changed since that check, and nothing was pushed. Status `promoted` includes counts and git, and lists the confirmed entries in `missingDependencies`. Inspect status before reading counts. Requires a Promote environment with instance scope. Only instance owners and admins can promote all team projects. Another operation on the same environment returns 423. Requires the `promotions:promote` API key scope. */
 export const promotePackage: API.OperationMethod<
   PromotePackageRequest,
   PromotePackageResponse,
   PromotePackageError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<PromotePackageRequest>,
-  output: __S(2309, __c72, 5) as any as S.Schema<PromotePackageResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<PromotePackageRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<PromotePackageResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14966,15 +14917,15 @@ export type PromoteProjectSelectionError =
   | Conflict
   | UnprocessableEntity
   | N8nOpError;
-/** Beta: Promote a selection of a project's workflows and folders **Beta** -- breaking changes may still occur without major version bump. Promotes a chosen set of a team project's workflows and folders to the branch of the project's Promote environment. The project's own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with 'Nothing to promote' means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project's change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status `preview-changed` means the project on this instance or its branch changed since that review, and nothing was pushed. Status `promoted` includes counts and git. Inspect status before reading counts. Another operation on the same environment returns 423. Requires the `promotions:promote` API key scope. */
+/** Beta: Promote a selection of a project's workflows and folders **Beta** -- breaking changes may still occur without major version bump. Promotes a chosen set of a team project's workflows and folders to the branch of the project's Promote environment. The project's own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with 'Nothing to promote' means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project's change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status `preview-changed` means the project on this instance or its branch changed since that review, and nothing was pushed. Promote does not write a credential of another project, or of a personal project, to the branch. A credential, sub-workflow or error workflow that a selected workflow uses is a missing dependency when a personal project owns it, or when another team project owns it and the branch does not hold it. When the selection has missing dependencies, send confirmMissingDependencies to promote without them. Without it, status `missing-dependencies` returns them in `missingDependencies`, and nothing is pushed. With expectedPreviewRevision, the confirmation covers exactly the lists of the reviewed preview. Status `promoted` includes counts and git, and lists the confirmed entries in `missingDependencies`. Inspect status before reading counts. When the requireApproval setting is alwaysRequired, the push always goes to a new branch, whatever the environment setting is. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. A custom project role with the promotions:promote scope can promote its project, whatever the setting says. Another operation on the same environment returns 423. Requires the `promotions:promote` API key scope. */
 export const promoteProjectSelection: API.OperationMethod<
   PromoteProjectSelectionRequest,
   PromoteProjectSelectionResponse,
   PromoteProjectSelectionError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<PromoteProjectSelectionRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<PromoteProjectSelectionResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<PromoteProjectSelectionRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<PromoteProjectSelectionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -14997,8 +14948,8 @@ export const publishAgent: API.OperationMethod<
   PublishAgentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<PublishAgentRequest>,
-  output: __S(7943, __c248, 7) as any as S.Schema<AgentPublicDtoGenerated>,
+  input: __S(3520, __c110, 0) as any as S.Schema<PublishAgentRequest>,
+  output: __S(8996, __c281, 4) as any as S.Schema<AgentPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15008,15 +14959,15 @@ export const publishAgent: API.OperationMethod<
 }));
 
 export type PublishWorkflowError = BadRequest | Forbidden | NotFound | Conflict | N8nOpError;
-/** Publish a workflow Publish a workflow. In n8n v1, this action was termed activating a workflow. Requires the `workflow:activate` API key scope. */
+/** Publish a workflow Publish a workflow. In n8n v1, this action was termed activating a workflow. n8n can activate the triggers in the background. To check that the triggers are active, call `GET /workflows/{workflowId}/publication-status`. Requires the `workflow:activate` API key scope. */
 export const publishWorkflow: API.OperationMethod<
   PublishWorkflowRequest,
   WorkflowPublishPublicDtoGenerated,
   PublishWorkflowError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<PublishWorkflowRequest>,
-  output: __S(2402, __c75, 2) as any as S.Schema<WorkflowPublishPublicDtoGenerated>,
+  input: __S(3552, __c111, 0) as any as S.Schema<PublishWorkflowRequest>,
+  output: __S(3554, __c111, 2) as any as S.Schema<WorkflowPublishPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15038,8 +14989,8 @@ export const pullSourceControl: API.OperationMethod<
   PullSourceControlError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<PullSourceControlRequest>,
-  output: __S(2433, __c76, 1) as any as S.Schema<PullSourceControlResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<PullSourceControlRequest>,
+  output: __S(3585, __c112, 1) as any as S.Schema<PullSourceControlResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15061,8 +15012,8 @@ export const pushSourceControl: API.OperationMethod<
   PushSourceControlError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2466, __c77, 2) as any as S.Schema<PushSourceControlRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<PushSourceControlResponse>,
+  input: __S(3650, __c114, 2) as any as S.Schema<PushSourceControlRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<PushSourceControlResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15075,16 +15026,12 @@ export type PutCredentialTypeInstancePolicyError = BadRequest | Forbidden | Conf
 /** Preview: Replace the instance credential type policy **Preview** -- breaking changes may still occur without major version bump. Sets the instance default action and replaces the rules of its single policy document, creating both on first write. `version` must equal the version last read; a stale value is rejected with 409. Rule ids must be unique within the list. Requires the `credentialTypePolicy:manage` API key scope. */
 export const putCredentialTypeInstancePolicy: API.OperationMethod<
   PutCredentialTypeInstancePolicyRequest,
-  CredentialTypePolicyEffectiveWriteResultPublicDtoGenerated,
+  CredentialTypePolicyEffectivePublicDtoGenerated,
   PutCredentialTypeInstancePolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2498, __c78, 2) as any as S.Schema<PutCredentialTypeInstancePolicyRequest>,
-  output: __S(
-    2531,
-    __c79,
-    3,
-  ) as any as S.Schema<CredentialTypePolicyEffectiveWriteResultPublicDtoGenerated>,
+  input: __S(3682, __c115, 2) as any as S.Schema<PutCredentialTypeInstancePolicyRequest>,
+  output: __S(8323, __c260, 3) as any as S.Schema<CredentialTypePolicyEffectivePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15093,21 +15040,22 @@ export const putCredentialTypeInstancePolicy: API.OperationMethod<
   span: "PutCredentialTypeInstancePolicy",
 }));
 
-export type PutCredentialTypeProjectPolicyError = BadRequest | Forbidden | Conflict | N8nOpError;
-/** Preview: Replace a project's credential type policy **Preview** -- breaking changes may still occur without major version bump. Sets the project's default action and replaces the rules of its single policy document, creating both on first write. The `delegate` action is not accepted at project scope. `version` must equal the version last read; a stale value is rejected with 409, as is a project document that is shared with another scope. Requires the `credentialTypePolicy:manage` API key scope. */
+export type PutCredentialTypeProjectPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | N8nOpError;
+/** Preview: Replace a project's credential type policy **Preview** -- breaking changes may still occur without major version bump. Sets the project's default action and replaces the rules of its single policy document, creating both on first write. Only a team project can have a policy; a personal project is rejected with 400. The `delegate` action is not accepted at project scope. `version` must equal the version last read; a stale value is rejected with 409, as is a project document that is shared with another scope. Requires the `credentialTypePolicy:manage` API key scope. */
 export const putCredentialTypeProjectPolicy: API.OperationMethod<
   PutCredentialTypeProjectPolicyRequest,
-  CredentialTypePolicyEffectiveWriteResultPublicDtoGenerated,
+  CredentialTypePolicyEffectivePublicDtoGenerated,
   PutCredentialTypeProjectPolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2562, __c80, 2) as any as S.Schema<PutCredentialTypeProjectPolicyRequest>,
-  output: __S(
-    2531,
-    __c79,
-    3,
-  ) as any as S.Schema<CredentialTypePolicyEffectiveWriteResultPublicDtoGenerated>,
-  errors: [BadRequest, Forbidden, Conflict],
+  input: __S(3714, __c116, 2) as any as S.Schema<PutCredentialTypeProjectPolicyRequest>,
+  output: __S(8323, __c260, 3) as any as S.Schema<CredentialTypePolicyEffectivePublicDtoGenerated>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
@@ -15115,16 +15063,52 @@ export const putCredentialTypeProjectPolicy: API.OperationMethod<
   span: "PutCredentialTypeProjectPolicy",
 }));
 
+export type PutExecutionLimitScopePolicyError = BadRequest | Forbidden | NotFound | N8nOpError;
+/** Preview: Replace the execution limit policy of a scope **Preview** -- breaking changes may still occur without major version bump. Gives the scope a named policy, or removes its policy when `policyId` is `null`. Each new team project gets the policy of the `newProjects` scope, while existing team projects keep their policy. Every personal project uses the policy of the `personalProjects` scope, with each personal project counting its own executions. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400. An unknown policy returns 404. The policy of the project-specific limits of a project returns 400. A `GET` response is not a valid `PUT` body: send `policyId` only. The `defaultProjectMaxExecutions` of the instance execution limit is a different setting, and this route does not change it. Requires the `executionLimit:update` API key scope. */
+export const putExecutionLimitScopePolicy: API.OperationMethod<
+  PutExecutionLimitScopePolicyRequest,
+  ExecutionLimitScopePolicyDtoGenerated,
+  PutExecutionLimitScopePolicyError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3744, __c117, 0) as any as S.Schema<PutExecutionLimitScopePolicyRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<ExecutionLimitScopePolicyDtoGenerated>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PutExecutionLimitScopePolicy",
+}));
+
+export type PutInstanceExecutionLimitError = BadRequest | Forbidden | N8nOpError;
+/** Preview: Replace the instance execution limit **Preview** -- breaking changes may still occur without major version bump. Replaces the instance execution limit. Both fields are required, and a `GET` response is a valid `PUT` body. `maxExecutions: null` removes the maximum. The limit uses the `periodUnit` that you send. Requires the `executionLimit:update` API key scope. */
+export const putInstanceExecutionLimit: API.OperationMethod<
+  PutInstanceExecutionLimitRequest,
+  InstanceExecutionLimitDtoGenerated,
+  PutInstanceExecutionLimitError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3776, __c118, 0) as any as S.Schema<PutInstanceExecutionLimitRequest>,
+  output: __S(9440, __c295, 0) as any as S.Schema<InstanceExecutionLimitDtoGenerated>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PutInstanceExecutionLimit",
+}));
+
 export type PutNodeTypeInstancePolicyError = BadRequest | Forbidden | Conflict | N8nOpError;
 /** Preview: Replace the instance node type policy **Preview** -- breaking changes may still occur without major version bump. Sets the instance default action and replaces the rules of its single policy document, creating both on first write. `version` must equal the version last read; a stale value is rejected with 409. Rule ids must be unique within the list. Requires the `nodeTypePolicy:manage` API key scope. */
 export const putNodeTypeInstancePolicy: API.OperationMethod<
   PutNodeTypeInstancePolicyRequest,
-  PolicyEffectiveWriteResultPublicDtoGenerated,
+  PolicyEffectivePublicDtoGenerated,
   PutNodeTypeInstancePolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2594, __c81, 2) as any as S.Schema<PutNodeTypeInstancePolicyRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<PolicyEffectiveWriteResultPublicDtoGenerated>,
+  input: __S(3810, __c119, 2) as any as S.Schema<PutNodeTypeInstancePolicyRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<PolicyEffectivePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15133,22 +15117,45 @@ export const putNodeTypeInstancePolicy: API.OperationMethod<
   span: "PutNodeTypeInstancePolicy",
 }));
 
-export type PutNodeTypeProjectPolicyError = BadRequest | Forbidden | Conflict | N8nOpError;
-/** Preview: Replace a project's node type policy **Preview** -- breaking changes may still occur without major version bump. Sets the project's default action and replaces the rules of its single policy document, creating both on first write. The `delegate` action is not accepted at project scope. `version` must equal the version last read; a stale value is rejected with 409, as is a project document that is shared with another scope. Requires the `nodeTypePolicy:manage` API key scope. */
+export type PutNodeTypeProjectPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | N8nOpError;
+/** Preview: Replace a project's node type policy **Preview** -- breaking changes may still occur without major version bump. Sets the project's default action and replaces the rules of its single policy document, creating both on first write. Only a team project can have a policy; a personal project is rejected with 400. The `delegate` action is not accepted at project scope. `version` must equal the version last read; a stale value is rejected with 409, as is a project document that is shared with another scope. Requires the `nodeTypePolicy:manage` API key scope. */
 export const putNodeTypeProjectPolicy: API.OperationMethod<
   PutNodeTypeProjectPolicyRequest,
-  PolicyEffectiveWriteResultPublicDtoGenerated,
+  PolicyEffectivePublicDtoGenerated,
   PutNodeTypeProjectPolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2658, __c83, 2) as any as S.Schema<PutNodeTypeProjectPolicyRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<PolicyEffectiveWriteResultPublicDtoGenerated>,
-  errors: [BadRequest, Forbidden, Conflict],
+  input: __S(3842, __c120, 2) as any as S.Schema<PutNodeTypeProjectPolicyRequest>,
+  output: __S(611, __c19, 3) as any as S.Schema<PolicyEffectivePublicDtoGenerated>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PutNodeTypeProjectPolicy",
+}));
+
+export type PutProjectExecutionLimitError = BadRequest | Forbidden | NotFound | N8nOpError;
+/** Preview: Set the execution limit of a project **Preview** -- breaking changes may still occur without major version bump. Sets where the limit of a team project comes from. `source: project` sets limits for this project only. `source: policy` gives the project a named policy. Either one replaces what the project had, and the last write wins. Limits set with `source: project` cannot be above the instance limit when the project period fits in the instance period. A `GET` response is not a valid `PUT` body. A personal project is rejected with 400. Requires the `executionLimit:update` API key scope. */
+export const putProjectExecutionLimit: API.OperationMethod<
+  PutProjectExecutionLimitRequest,
+  ProjectExecutionLimitDtoGenerated,
+  PutProjectExecutionLimitError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3872, __c121, 0) as any as S.Schema<PutProjectExecutionLimitRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<ProjectExecutionLimitDtoGenerated>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PutProjectExecutionLimit",
 }));
 
 export type RemoveProjectFromPromotionEnvironmentError =
@@ -15163,8 +15170,8 @@ export const removeProjectFromPromotionEnvironment: API.OperationMethod<
   RemoveProjectFromPromotionEnvironmentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<RemoveProjectFromPromotionEnvironmentRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<RemoveProjectFromPromotionEnvironmentResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<RemoveProjectFromPromotionEnvironmentRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<RemoveProjectFromPromotionEnvironmentResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15186,10 +15193,10 @@ export const replaceCredentialTypePolicyAttachments: API.OperationMethod<
   ReplaceCredentialTypePolicyAttachmentsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<ReplaceCredentialTypePolicyAttachmentsRequest>,
+  input: __S(3936, __c123, 0) as any as S.Schema<ReplaceCredentialTypePolicyAttachmentsRequest>,
   output: __S(
-    6820,
-    __c213,
+    8388,
+    __c262,
     4,
   ) as any as S.Schema<CredentialTypePolicyAttachmentsPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
@@ -15213,8 +15220,8 @@ export const replaceNodeTypePolicyAttachments: API.OperationMethod<
   ReplaceNodeTypePolicyAttachmentsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<ReplaceNodeTypePolicyAttachmentsRequest>,
-  output: __S(8004, __c250, 4) as any as S.Schema<PolicyAttachmentsPublicDtoGenerated>,
+  input: __S(4032, __c126, 0) as any as S.Schema<ReplaceNodeTypePolicyAttachmentsRequest>,
+  output: __S(676, __c21, 4) as any as S.Schema<PolicyAttachmentsPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15237,14 +15244,38 @@ export const retryExecution: API.OperationMethod<
   RetryExecutionError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<RetryExecutionRequest>,
-  output: __S(2882, __c90, 2) as any as S.Schema<RetryExecutionResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<RetryExecutionRequest>,
+  output: __S(4066, __c127, 2) as any as S.Schema<RetryExecutionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RetryExecution",
+}));
+
+export type RunAgentError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | N8nOpError;
+/** Run an agent Run the latest published version of an agent and wait for the final response. Omit sessionId to start a session. Send the same sessionId to continue that session. The Public API rejects an agent that has no published version, and an agent whose published version uses a tool that needs approval. Requires the `agent:execute` API key scope. */
+export const runAgent: API.OperationMethod<
+  RunAgentRequest,
+  RunAgentResponse,
+  RunAgentError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4096, __c128, 0) as any as S.Schema<RunAgentRequest>,
+  output: __S(4097, __c128, 1) as any as S.Schema<RunAgentResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RunAgent",
 }));
 
 export type RunLdapSyncError = BadRequest | Forbidden | Conflict | UnprocessableEntity | N8nOpError;
@@ -15255,38 +15286,14 @@ export const runLdapSync: API.OperationMethod<
   RunLdapSyncError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<RunLdapSyncRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<RunLdapSyncResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<RunLdapSyncRequest>,
+  output: __S(9600, __c300, 0) as any as S.Schema<RunLdapSyncResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RunLdapSync",
-}));
-
-export type RunWorkflowError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | Conflict
-  | UnprocessableEntity
-  | N8nOpError;
-/** Run a workflow with existing run data Start a manual execution of the latest saved version of a workflow. n8n reuses the given run data and runs the nodes up to the destination node. The call returns when the execution starts. It does not wait for the execution to finish. The user must also have the `workflow:execute` project scope. Requires the `workflow:execute` API key scope. */
-export const runWorkflow: API.OperationMethod<
-  RunWorkflowRequest,
-  RunWorkflowResponse,
-  RunWorkflowError,
-  N8nOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2945, __c92, 1) as any as S.Schema<RunWorkflowRequest>,
-  output: __S(2946, __c92, 2) as any as S.Schema<RunWorkflowResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
-  serviceErrors: N8nServiceErrors,
-  protocol: N8nProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RunWorkflow",
 }));
 
 export type SetOidcConfigurationError = BadRequest | Forbidden | Conflict | N8nOpError;
@@ -15297,14 +15304,38 @@ export const setOidcConfiguration: API.OperationMethod<
   SetOidcConfigurationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<SetOidcConfigurationRequest>,
-  output: __S(8128, __c254, 0) as any as S.Schema<OidcConfigurationPublicDtoGenerated>,
+  input: __S(4160, __c130, 0) as any as S.Schema<SetOidcConfigurationRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<OidcConfigurationPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetOidcConfiguration",
+}));
+
+export type StopAgentExecutionError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | N8nOpError;
+/** Stop an agent run Stop a run of this agent. A finished run returns its status. An unknown execution returns 404. Requires the `agent:execute` API key scope. */
+export const stopAgentExecution: API.OperationMethod<
+  StopAgentExecutionRequest,
+  StopAgentExecutionResponse,
+  StopAgentExecutionError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4192, __c131, 0) as any as S.Schema<StopAgentExecutionRequest>,
+  output: __S(4193, __c131, 1) as any as S.Schema<StopAgentExecutionResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StopAgentExecution",
 }));
 
 export type StopExecutionError =
@@ -15321,8 +15352,8 @@ export const stopExecution: API.OperationMethod<
   StopExecutionError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<StopExecutionRequest>,
-  output: __S(3009, __c94, 1) as any as S.Schema<StopExecutionResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<StopExecutionRequest>,
+  output: __S(4225, __c132, 1) as any as S.Schema<StopExecutionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15345,8 +15376,8 @@ export const stopManyExecutions: API.OperationMethod<
   StopManyExecutionsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<StopManyExecutionsRequest>,
-  output: __S(3041, __c95, 1) as any as S.Schema<StopManyExecutionsResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<StopManyExecutionsRequest>,
+  output: __S(4257, __c133, 1) as any as S.Schema<StopManyExecutionsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15363,8 +15394,8 @@ export const testCredential: API.OperationMethod<
   TestCredentialError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<TestCredentialRequest>,
-  output: __S(3073, __c96, 1) as any as S.Schema<TestCredentialResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<TestCredentialRequest>,
+  output: __S(4289, __c134, 1) as any as S.Schema<TestCredentialResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15381,8 +15412,8 @@ export const testLogStreamingDestination: API.OperationMethod<
   TestLogStreamingDestinationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<TestLogStreamingDestinationRequest>,
-  output: __S(3137, __c98, 1) as any as S.Schema<TestLogStreamingDestinationResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<TestLogStreamingDestinationRequest>,
+  output: __S(4321, __c135, 1) as any as S.Schema<TestLogStreamingDestinationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15399,8 +15430,8 @@ export const testOtelTrace: API.OperationMethod<
   TestOtelTraceError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<TestOtelTraceRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<TestOtelTraceResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<TestOtelTraceRequest>,
+  output: __S(4385, __c137, 1) as any as S.Schema<TestOtelTraceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15417,8 +15448,8 @@ export const transferCredential: API.OperationMethod<
   TransferCredentialError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<TransferCredentialRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<TransferCredentialResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<TransferCredentialRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<TransferCredentialResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15435,8 +15466,8 @@ export const transferWorkflow: API.OperationMethod<
   TransferWorkflowError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<TransferWorkflowRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<TransferWorkflowResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<TransferWorkflowRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<TransferWorkflowResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15453,8 +15484,8 @@ export const unarchiveAgent: API.OperationMethod<
   UnarchiveAgentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<UnarchiveAgentRequest>,
-  output: __S(7943, __c248, 7) as any as S.Schema<AgentPublicDtoGenerated>,
+  input: __S(4480, __c140, 0) as any as S.Schema<UnarchiveAgentRequest>,
+  output: __S(8996, __c281, 4) as any as S.Schema<AgentPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15471,7 +15502,7 @@ export const unarchiveWorkflow: API.OperationMethod<
   UnarchiveWorkflowError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<UnarchiveWorkflowRequest>,
+  input: __S(4512, __c141, 0) as any as S.Schema<UnarchiveWorkflowRequest>,
   output: __S(161, __c5, 1) as any as S.Schema<WorkflowPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
@@ -15479,6 +15510,28 @@ export const unarchiveWorkflow: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UnarchiveWorkflow",
+}));
+
+export type UnassignExecutionLimitPolicyProjectsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | N8nOpError;
+/** Preview: Remove an execution limit policy from projects **Preview** -- breaking changes may still occur without major version bump. Removes this policy from each given project. A project with a different policy keeps it. An unknown project fails the full request with 404, and a personal project with 400. Requires the `executionLimit:update` API key scope. */
+export const unassignExecutionLimitPolicyProjects: API.OperationMethod<
+  UnassignExecutionLimitPolicyProjectsRequest,
+  UnassignExecutionLimitPolicyProjectsResponse,
+  UnassignExecutionLimitPolicyProjectsError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4544, __c142, 0) as any as S.Schema<UnassignExecutionLimitPolicyProjectsRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<UnassignExecutionLimitPolicyProjectsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnassignExecutionLimitPolicyProjects",
 }));
 
 export type UninstallPackageError = BadRequest | Forbidden | NotFound | N8nOpError;
@@ -15489,8 +15542,8 @@ export const uninstallPackage: API.OperationMethod<
   UninstallPackageError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<UninstallPackageRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<UninstallPackageResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<UninstallPackageRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<UninstallPackageResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15507,8 +15560,8 @@ export const unpublishAgent: API.OperationMethod<
   UnpublishAgentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<UnpublishAgentRequest>,
-  output: __S(7943, __c248, 7) as any as S.Schema<AgentPublicDtoGenerated>,
+  input: __S(4608, __c144, 0) as any as S.Schema<UnpublishAgentRequest>,
+  output: __S(8996, __c281, 4) as any as S.Schema<AgentPublicDtoGenerated>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15525,7 +15578,7 @@ export const unpublishWorkflow: API.OperationMethod<
   UnpublishWorkflowError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<UnpublishWorkflowRequest>,
+  input: __S(4640, __c145, 0) as any as S.Schema<UnpublishWorkflowRequest>,
   output: __S(161, __c5, 1) as any as S.Schema<WorkflowPublicDtoGenerated>,
   errors: [Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
@@ -15543,8 +15596,8 @@ export const updateAgent: API.OperationMethod<
   UpdateAgentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<UpdateAgentRequest>,
-  output: __S(7943, __c248, 7) as any as S.Schema<AgentPublicDtoGenerated>,
+  input: __S(4672, __c146, 0) as any as S.Schema<UpdateAgentRequest>,
+  output: __S(8996, __c281, 4) as any as S.Schema<AgentPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15561,8 +15614,8 @@ export const updateAiPreference: API.OperationMethod<
   UpdateAiPreferenceError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<UpdateAiPreferenceRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<AiPreferencePublicDtoGenerated>,
+  input: __S(4800, __c150, 0) as any as S.Schema<UpdateAiPreferenceRequest>,
+  output: __S(4768, __c149, 0) as any as S.Schema<AiPreferencePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15579,8 +15632,8 @@ export const updateCredential: API.OperationMethod<
   UpdateCredentialError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<UpdateCredentialRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<CredentialPublicDtoGenerated>,
+  input: __S(4832, __c151, 0) as any as S.Schema<UpdateCredentialRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<CredentialPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15602,10 +15655,10 @@ export const updateCredentialTypePolicyDocument: API.OperationMethod<
   UpdateCredentialTypePolicyDocumentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3554, __c111, 2) as any as S.Schema<UpdateCredentialTypePolicyDocumentRequest>,
+  input: __S(4866, __c152, 2) as any as S.Schema<UpdateCredentialTypePolicyDocumentRequest>,
   output: __S(
-    4612,
-    __c144,
+    5572,
+    __c174,
     4,
   ) as any as S.Schema<CredentialTypePolicyDocumentWriteResultPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
@@ -15624,8 +15677,8 @@ export const updateDataTable: API.OperationMethod<
   UpdateDataTableError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<UpdateDataTableRequest>,
-  output: __S(4674, __c146, 2) as any as S.Schema<DataTablePublicDtoGenerated>,
+  input: __S(4896, __c153, 0) as any as S.Schema<UpdateDataTableRequest>,
+  output: __S(5922, __c185, 2) as any as S.Schema<DataTablePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15642,8 +15695,8 @@ export const updateDataTableColumn: API.OperationMethod<
   UpdateDataTableColumnError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<UpdateDataTableColumnRequest>,
-  output: __S(4736, __c148, 0) as any as S.Schema<DataTableColumnPublicDtoGenerated>,
+  input: __S(4928, __c154, 0) as any as S.Schema<UpdateDataTableColumnRequest>,
+  output: __S(5984, __c187, 0) as any as S.Schema<DataTableColumnPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15660,14 +15713,37 @@ export const updateDataTableRows: API.OperationMethod<
   UpdateDataTableRowsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3652, __c114, 4) as any as S.Schema<UpdateDataTableRowsRequest>,
-  output: __S(3653, __c114, 5) as any as S.Schema<UpdateDataTableRowsResponse>,
+  input: __S(4964, __c155, 4) as any as S.Schema<UpdateDataTableRowsRequest>,
+  output: __S(4965, __c155, 5) as any as S.Schema<UpdateDataTableRowsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateDataTableRows",
+}));
+
+export type UpdateExecutionLimitPolicyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | N8nOpError;
+/** Preview: Update an execution limit policy **Preview** -- breaking changes may still occur without major version bump. Changes the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period. Requires the `executionLimit:update` API key scope. */
+export const updateExecutionLimitPolicy: API.OperationMethod<
+  UpdateExecutionLimitPolicyRequest,
+  ExecutionLimitPolicyDtoGenerated,
+  UpdateExecutionLimitPolicyError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4992, __c156, 0) as any as S.Schema<UpdateExecutionLimitPolicyRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<ExecutionLimitPolicyDtoGenerated>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateExecutionLimitPolicy",
 }));
 
 export type UpdateExecutionTagsError = BadRequest | Forbidden | NotFound | N8nOpError;
@@ -15678,8 +15754,8 @@ export const updateExecutionTags: API.OperationMethod<
   UpdateExecutionTagsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<UpdateExecutionTagsRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<UpdateExecutionTagsResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<UpdateExecutionTagsRequest>,
+  output: __S(8864, __c277, 0) as any as S.Schema<UpdateExecutionTagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15696,8 +15772,8 @@ export const updateFolder: API.OperationMethod<
   UpdateFolderError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<UpdateFolderRequest>,
-  output: __S(7904, __c247, 0) as any as S.Schema<UpdateFolderResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<UpdateFolderRequest>,
+  output: __S(8960, __c280, 0) as any as S.Schema<UpdateFolderResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15714,8 +15790,8 @@ export const updateLdapConfiguration: API.OperationMethod<
   UpdateLdapConfigurationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<UpdateLdapConfigurationRequest>,
-  output: __S(7616, __c238, 0) as any as S.Schema<LdapConfigurationPublicDtoGenerated>,
+  input: __S(5120, __c160, 0) as any as S.Schema<UpdateLdapConfigurationRequest>,
+  output: __S(9536, __c298, 0) as any as S.Schema<LdapConfigurationPublicDtoGenerated>,
   errors: [BadRequest, Forbidden],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15737,8 +15813,8 @@ export const updateLogStreamingDestination: API.OperationMethod<
   UpdateLogStreamingDestinationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<UpdateLogStreamingDestinationRequest>,
-  output: __S(4864, __c152, 0) as any as S.Schema<UpdateLogStreamingDestinationResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<UpdateLogStreamingDestinationRequest>,
+  output: __S(6176, __c193, 0) as any as S.Schema<UpdateLogStreamingDestinationResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15760,8 +15836,8 @@ export const updateNodeTypePolicyDocument: API.OperationMethod<
   UpdateNodeTypePolicyDocumentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3874, __c121, 2) as any as S.Schema<UpdateNodeTypePolicyDocumentRequest>,
-  output: __S(4932, __c154, 4) as any as S.Schema<PolicyDocumentWriteResultPublicDtoGenerated>,
+  input: __S(5250, __c164, 2) as any as S.Schema<UpdateNodeTypePolicyDocumentRequest>,
+  output: __S(6244, __c195, 4) as any as S.Schema<PolicyDocumentWriteResultPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15778,8 +15854,8 @@ export const updateOtelSettings: API.OperationMethod<
   UpdateOtelSettingsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<UpdateOtelSettingsRequest>,
-  output: __S(8192, __c256, 0) as any as S.Schema<OtelSettingsPublicDtoGenerated>,
+  input: __S(5280, __c165, 0) as any as S.Schema<UpdateOtelSettingsRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<OtelSettingsPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15796,8 +15872,8 @@ export const updatePackage: API.OperationMethod<
   UpdatePackageError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<UpdatePackageRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<UpdatePackageResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<UpdatePackageRequest>,
+  output: __S(9152, __c286, 0) as any as S.Schema<UpdatePackageResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15814,8 +15890,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<UpdateProjectResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<UpdateProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15837,8 +15913,8 @@ export const updatePromotionEnvironment: API.OperationMethod<
   UpdatePromotionEnvironmentError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4001, __c125, 1) as any as S.Schema<UpdatePromotionEnvironmentRequest>,
-  output: __S(5024, __c157, 0) as any as S.Schema<UpdatePromotionEnvironmentResponse>,
+  input: __S(5377, __c168, 1) as any as S.Schema<UpdatePromotionEnvironmentRequest>,
+  output: __S(6336, __c198, 0) as any as S.Schema<UpdatePromotionEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15860,8 +15936,8 @@ export const updatePromotionProvider: API.OperationMethod<
   UpdatePromotionProviderError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<UpdatePromotionProviderRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<PromotionProviderPublicDtoGenerated>,
+  input: __S(5408, __c169, 0) as any as S.Schema<UpdatePromotionProviderRequest>,
+  output: __S(1376, __c43, 0) as any as S.Schema<PromotionProviderPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15870,17 +15946,17 @@ export const updatePromotionProvider: API.OperationMethod<
   span: "UpdatePromotionProvider",
 }));
 
-export type UpdatePromotionSettingsError = BadRequest | Forbidden | N8nOpError;
-/** Beta: Update the promotion settings **Beta** -- breaking changes may still occur without major version bump. Replaces who can promote, approve, and apply in their own projects. Send every setting. A `GET` response can be sent back as the body. Each setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes. Requires the `securitySettings:manage` API key scope. */
+export type UpdatePromotionSettingsError = BadRequest | Forbidden | Conflict | N8nOpError;
+/** Beta: Update the promotion settings **Beta** -- breaking changes may still occur without major version bump. Changes who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Send only the settings to change. A setting that you leave out keeps its value. Each who-can setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes. When reviewsEnabled is false, every promote pushes to the base branch, whatever the Promote environment and requireApproval say. When reviewsEnabled is true and requireApproval is alwaysRequired, every promote with a gitlab provider pushes a new branch and opens a merge request. A git provider has no reviews, so each Promote environment keeps its own setting. To turn project environments off, delete the project environments first. Otherwise the request returns 409 and saves nothing. Requires the `promotions:manageEnvironments` API key scope. */
 export const updatePromotionSettings: API.OperationMethod<
   UpdatePromotionSettingsRequest,
   PromotionSettingsPublicDtoGenerated,
   UpdatePromotionSettingsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<UpdatePromotionSettingsRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<PromotionSettingsPublicDtoGenerated>,
-  errors: [BadRequest, Forbidden],
+  input: __S(5440, __c170, 0) as any as S.Schema<UpdatePromotionSettingsRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<PromotionSettingsPublicDtoGenerated>,
+  errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
@@ -15896,8 +15972,8 @@ export const updateRateLimitSettings: API.OperationMethod<
   UpdateRateLimitSettingsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<UpdateRateLimitSettingsRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<RateLimitSettingsPublicDtoGenerated>,
+  input: __S(5472, __c171, 0) as any as S.Schema<UpdateRateLimitSettingsRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<RateLimitSettingsPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15914,8 +15990,8 @@ export const updateRole: API.OperationMethod<
   UpdateRoleError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<UpdateRoleRequest>,
-  output: __S(5152, __c161, 0) as any as S.Schema<RolePublicDtoGenerated>,
+  input: __S(5504, __c172, 0) as any as S.Schema<UpdateRoleRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<RolePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15932,8 +16008,8 @@ export const updateRoleMappingRule: API.OperationMethod<
   UpdateRoleMappingRuleError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<UpdateRoleMappingRuleRequest>,
-  output: __S(5216, __c163, 0) as any as S.Schema<RoleMappingRulePublicDtoGenerated>,
+  input: __S(5600, __c175, 0) as any as S.Schema<UpdateRoleMappingRuleRequest>,
+  output: __S(6528, __c204, 0) as any as S.Schema<RoleMappingRulePublicDtoGenerated>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15950,8 +16026,8 @@ export const updateSamlConfiguration: API.OperationMethod<
   UpdateSamlConfigurationError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<UpdateSamlConfigurationRequest>,
-  output: __S(1091, __c34, 3) as any as S.Schema<SamlConfigurationPublicDtoGenerated>,
+  input: __S(5632, __c176, 0) as any as S.Schema<UpdateSamlConfigurationRequest>,
+  output: __S(1859, __c58, 3) as any as S.Schema<SamlConfigurationPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -15968,14 +16044,32 @@ export const updateSecurityPolicy: API.OperationMethod<
   UpdateSecurityPolicyError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<UpdateSecurityPolicyRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<SecurityPolicyPublicDtoGenerated>,
+  input: __S(5664, __c177, 0) as any as S.Schema<UpdateSecurityPolicyRequest>,
+  output: __S(1921, __c60, 1) as any as S.Schema<SecurityPolicyPublicDtoGenerated>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateSecurityPolicy",
+}));
+
+export type UpdateSkillError = BadRequest | Forbidden | NotFound | Conflict | N8nOpError;
+/** Update a skill Replace the skill and save it as the next version. Send the whole skill: the body of the retrieve endpoint is a valid body. Send back the skillHash you read: if the content, the place or the availability of the skill changed since then, the save fails with 409. The server ignores id, source, latestVersion, createdAt and updatedAt. The content of a synced skill is read-only: a change to it fails with 400. Change scope and projectId to move the skill: a move needs the skill:create and skill:delete scopes too. Requires the `skill:update` API key scope. */
+export const updateSkill: API.OperationMethod<
+  UpdateSkillRequest,
+  SkillPublicDtoGenerated,
+  UpdateSkillError,
+  N8nOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5696, __c178, 0) as any as S.Schema<UpdateSkillRequest>,
+  output: __S(6594, __c206, 2) as any as S.Schema<SkillPublicDtoGenerated>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: N8nServiceErrors,
+  protocol: N8nProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSkill",
 }));
 
 export type UpdateTagError = BadRequest | Forbidden | NotFound | Conflict | N8nOpError;
@@ -15986,8 +16080,8 @@ export const updateTag: API.OperationMethod<
   UpdateTagError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<UpdateTagRequest>,
-  output: __S(4321, __c135, 1) as any as S.Schema<UpdateTagResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<UpdateTagRequest>,
+  output: __S(5729, __c179, 1) as any as S.Schema<UpdateTagResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -16004,8 +16098,8 @@ export const updateVariable: API.OperationMethod<
   UpdateVariableError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<UpdateVariableRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<UpdateVariableResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<UpdateVariableRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<UpdateVariableResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -16028,8 +16122,8 @@ export const updateWorkflow: API.OperationMethod<
   UpdateWorkflowError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<UpdateWorkflowRequest>,
-  output: __S(4387, __c137, 3) as any as S.Schema<UpdateWorkflowResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<UpdateWorkflowRequest>,
+  output: __S(5795, __c181, 3) as any as S.Schema<UpdateWorkflowResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -16046,8 +16140,8 @@ export const updateWorkflowTags: API.OperationMethod<
   UpdateWorkflowTagsError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<UpdateWorkflowTagsRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<UpdateWorkflowTagsResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<UpdateWorkflowTagsRequest>,
+  output: __S(8864, __c277, 0) as any as S.Schema<UpdateWorkflowTagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -16070,8 +16164,8 @@ export const upsertDataTableRow: API.OperationMethod<
   UpsertDataTableRowError,
   N8nOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4452, __c139, 4) as any as S.Schema<UpsertDataTableRowRequest>,
-  output: __S(4453, __c139, 5) as any as S.Schema<UpsertDataTableRowResponse>,
+  input: __S(5860, __c183, 4) as any as S.Schema<UpsertDataTableRowRequest>,
+  output: __S(5861, __c183, 5) as any as S.Schema<UpsertDataTableRowResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: N8nServiceErrors,
   protocol: N8nProtocol,
@@ -16084,20 +16178,85 @@ export const upsertDataTableRow: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.String,
-          issues: __S(0, __c0, 0),
-        }),
-      ).annotate({ identifier: "Error409Body" });
+      return S.Array(S.String);
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          originVersionId: S.String,
+          versionId: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "SkillSnapshotImportSummaryGeneratedMappingsItem" });
+    case 1:
+      return S.Array(__S(32, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          mappings: __S(33, __c1, 1),
+          addedVersionIds: __S(0, __c0, 0),
+          preservationVersionId: S.NullOr(S.String),
+          currentVersionId: S.String,
+          copyPolicy: S.String,
+        }),
+      ).annotate({ identifier: "SkillSnapshotImportSummaryGenerated" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sourceSkillId: S.String,
+          localId: S.String,
+          name: S.String,
+          projectId: S.NullOr(S.String),
+          status: S.String,
+          followingAgentCount: S.Number,
+          snapshots: S.optional(__S(34, __c1, 2)),
+        }),
+      ).annotate({ identifier: "ImportResultDtoGeneratedSkillsItem" });
+    case 4:
+      return S.Array(__S(35, __c1, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.Number,
+          updated: S.Number,
+          removed: S.Number,
+          skipped: S.Number,
+        }),
+      ).annotate({ identifier: "ImportResultDtoGeneratedCountsPreferences" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.Number,
+          updated: S.Number,
+          unchanged: S.Number,
+          skipped: S.Number,
+          deleted: S.Number,
+        }),
+      ).annotate({ identifier: "ImportResultDtoGeneratedCountsSkills" });
+    case 7:
+      return S.Array(S.Unknown);
+    case 8:
+      return S.Array(S.Unknown);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          preferences: S.optional(__S(37, __c1, 5)),
+          skills: S.optional(__S(38, __c1, 6)),
+        }),
+      ).annotate({ identifier: "Error409BodyCounts" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          issues: S.optional(__S(39, __c1, 7)),
+          preferences: S.optional(__S(40, __c1, 8)),
+          skills: S.optional(__S(36, __c1, 4)),
+          counts: S.optional(__S(41, __c1, 9)),
+        }),
+      ).annotate({ identifier: "Error409Body" });
   }
 }
 function __c2(j: number): any {
@@ -16130,6 +16289,11 @@ function __c2(j: number): any {
           matchedRuleId: S.optional(S.String),
           projectId: S.optional(S.String),
           optInAvailable: S.optional(S.Boolean),
+          limit: S.optional(S.Number),
+          usage: S.optional(S.Number),
+          resetsAt: S.optional(S.String),
+          policyId: S.optional(S.String),
+          policyName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier: "GetSourceControlStatusResponseDataItemContentImportPolicyViolationsItem",
@@ -16169,9 +16333,10 @@ function __c2(j: number): any {
           isLocalPublished: S.optional(S.Boolean),
           isRemoteArchived: S.optional(S.Boolean),
           parentFolderId: S.optional(S.NullOr(S.String)),
-          folderPath: S.optional(__S(32, __c1, 0)),
-          remoteFolderPath: S.optional(__S(32, __c1, 0)),
+          folderPath: S.optional(__S(0, __c0, 0)),
+          remoteFolderPath: S.optional(__S(0, __c0, 0)),
           owner: S.optional(__S(64, __c2, 0)),
+          transferTo: S.optional(S.NullOr(S.String)),
           publishingError: S.optional(S.String),
           publishingErrorDetails: S.optional(__S(65, __c2, 1)),
           contentImportPolicy: S.optional(__S(70, __c2, 6)),
@@ -16196,7 +16361,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.String,
-          conflicts: __S(72, __c2, 8),
+          conflicts: S.optional(__S(72, __c2, 8)),
         }),
       ).annotate({ identifier: "Error409Body2" });
   }
@@ -16233,7 +16398,7 @@ function __c5(j: number): any {
           redactionPolicy: S.optional(S.String),
           redactCallerExecutions: S.optional(S.Boolean),
           availableInMCP: S.optional(S.Boolean),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
           credentialResolverId: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowPublicDtoGeneratedSettings" });
@@ -16252,16 +16417,16 @@ function __c5(j: number): any {
           versionCounter: S.Number,
           sourceWorkflowId: S.NullOr(S.String),
           triggerCount: S.Number,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
+          nodeGroups: __S(357, __c11, 5),
           settings: S.NullOr(__S(160, __c5, 0)),
           staticData: S.NullOr(S.Unknown),
           pinData: S.optional(S.NullOr(S.Unknown)),
-          meta: S.NullOr(__S(352, __c11, 0)),
-          tags: S.optional(__S(480, __c15, 0)),
-          shared: __S(449, __c14, 1),
-          activeVersion: S.NullOr(__S(384, __c12, 0)),
+          meta: S.NullOr(__S(384, __c12, 0)),
+          tags: S.optional(__S(512, __c16, 0)),
+          shared: __S(481, __c15, 1),
+          activeVersion: S.NullOr(__S(416, __c13, 0)),
         }),
       ).annotate({ identifier: "WorkflowPublicDtoGenerated" });
   }
@@ -16277,14 +16442,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
+          type: S.String,
           value: S.String,
+          color: S.optional(S.String),
         }),
-      ).annotate({
-        identifier: "PromotionApplyCheckGeneratedMissingProjectsItemCustomTelemetryTagsItem",
-      });
-    case 1:
-      return S.Array(__S(224, __c7, 0));
+      ).annotate({ identifier: "WorkflowPublicDtoGeneratedSharedItemProjectIcon" });
   }
 }
 function __c8(j: number): any {
@@ -16292,11 +16454,14 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          key: S.String,
           value: S.String,
-          color: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WorkflowPublicDtoGeneratedSharedItemProjectIcon" });
+      ).annotate({
+        identifier: "PromotionApplyCheckGeneratedMissingProjectsItemCustomTelemetryTagsItem",
+      });
+    case 1:
+      return S.Array(__S(256, __c8, 0));
   }
 }
 function __c9(j: number): any {
@@ -16315,11 +16480,29 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+          icon: S.NullOr(__S(224, __c7, 0)),
+          description: S.NullOr(S.String),
+          customTelemetryTags: __S(257, __c8, 1),
+          creatorId: S.NullOr(S.String),
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowPublicDtoGeneratedSharedItemProject" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.Number);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(__S(225, __c7, 1)),
+          tag: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "WorkflowPublicDtoGeneratedNodesItemCustomTelemetryTags" });
     case 2:
@@ -16340,28 +16523,28 @@ function __c10(j: number): any {
           waitBetweenTries: S.optional(S.Number),
           continueOnFail: S.optional(S.Boolean),
           onError: S.optional(S.String),
-          position: S.optional(__S(320, __c10, 0)),
+          position: S.optional(__S(352, __c11, 0)),
           parameters: S.optional(__S(192, __c6, 0)),
           credentials: S.optional(S.Unknown),
-          customTelemetryTags: S.optional(__S(321, __c10, 1)),
+          customTelemetryTags: S.optional(__S(353, __c11, 1)),
         }),
       ).annotate({ identifier: "WorkflowPublicDtoGeneratedNodesItem" });
     case 3:
-      return S.Array(__S(322, __c10, 2));
+      return S.Array(__S(354, __c11, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
           description: S.optional(S.String),
-          nodeIds: __S(32, __c1, 0),
+          nodeIds: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "WorkflowPublicDtoGeneratedNodeGroupsItem" });
     case 5:
-      return S.Array(__S(324, __c10, 4));
+      return S.Array(__S(356, __c11, 4));
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16374,28 +16557,28 @@ function __c11(j: number): any {
       ).annotate({ identifier: "WorkflowPublicDtoGeneratedMeta" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           versionId: S.String,
           workflowId: S.String,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
+          nodeGroups: __S(357, __c11, 5),
           authors: S.String,
           name: S.NullOr(S.String),
           description: S.NullOr(S.String),
           autosaved: S.Boolean,
           createdAt: S.String,
           updatedAt: S.String,
-          workflowPublishHistory: __S(417, __c13, 1),
+          workflowPublishHistory: __S(449, __c14, 1),
         }),
       ).annotate({ identifier: "WorkflowPublicDtoGeneratedActiveVersion" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16411,10 +16594,10 @@ function __c13(j: number): any {
         identifier: "WorkflowPublicDtoGeneratedActiveVersionWorkflowPublishHistoryItem",
       });
     case 1:
-      return S.Array(__S(416, __c13, 0));
+      return S.Array(__S(448, __c14, 0));
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16422,42 +16605,494 @@ function __c14(j: number): any {
           role: S.String,
           workflowId: S.String,
           projectId: S.String,
-          project: __S(512, __c16, 0),
+          project: __S(320, __c10, 0),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "WorkflowPublicDtoGeneratedSharedItem" });
     case 1:
-      return S.Array(__S(448, __c14, 0));
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(288, __c9, 0));
+      return S.Array(__S(480, __c15, 0));
   }
 }
 function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
-          icon: S.NullOr(__S(256, __c8, 0)),
-          description: S.NullOr(S.String),
-          customTelemetryTags: __S(225, __c7, 1),
-          creatorId: S.NullOr(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "WorkflowPublicDtoGeneratedSharedItemProject" });
+      return S.Array(__S(288, __c9, 0));
   }
 }
 function __c17(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/settings/log-streaming/event-types", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetLogStreamingEventTypesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "GetLogStreamingEventTypesResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/node-type-policies/instance", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetNodeTypeInstancePolicyRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          selector: S.Unknown,
+        }),
+      ).annotate({ identifier: "PolicyEffectivePublicDtoGeneratedRulesItem" });
+    case 1:
+      return S.Array(__S(608, __c19, 0));
+    case 2:
+      return S.Array(S.Unknown);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          scopeId: S.NullOr(S.String),
+          rules: __S(609, __c19, 1),
+          defaultAction: S.String,
+          version: S.Number,
+          warnings: __S(610, __c19, 2),
+        }),
+      ).annotate({ identifier: "PolicyEffectivePublicDtoGenerated" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          scopeId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/node-type-policies/scopes/{scopeId}/attachments",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetNodeTypePolicyAttachmentsRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          selector: S.Unknown,
+        }),
+      ).annotate({ identifier: "PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItem" });
+    case 1:
+      return S.Array(__S(672, __c21, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String,
+          rules: __S(673, __c21, 1),
+          priority: S.Number,
+          isFloor: S.Boolean,
+        }),
+      ).annotate({ identifier: "PolicyAttachmentsPublicDtoGeneratedAttachmentsItem" });
+    case 3:
+      return S.Array(__S(674, __c21, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          attachments: __S(675, __c21, 3),
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "PolicyAttachmentsPublicDtoGenerated" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/node-type-policies/policies/{policyId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetNodeTypePolicyDocumentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          selector: S.Unknown,
+        }),
+      ).annotate({ identifier: "GetNodeTypePolicyDocumentResponseRulesItem" });
+    case 2:
+      return S.Array(__S(705, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          rules: __S(706, __c22, 2),
+          version: S.Number,
+          updatedBy: S.String,
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "GetNodeTypePolicyDocumentResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/node-type-policies/projects/{projectId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetNodeTypeProjectPolicyRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/settings/sso/oidc", code: 200 })),
+      ).annotate({ identifier: "GetOidcConfigurationRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.String,
+          clientSecret: S.String.pipe(T.SensitiveValue({})),
+          discoveryEndpoint: S.String,
+          loginEnabled: S.Boolean,
+          prompt: S.String,
+          authenticationContextClassReference: __S(0, __c0, 0),
+          additionalScopes: S.String,
+          emailVerifiedRequired: S.Boolean,
+          rpInitiatedLogoutEnabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "OidcConfigurationPublicDtoGenerated" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/settings/otel", code: 200 })),
+      ).annotate({ identifier: "GetOtelSettingsRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          exporterProtocol: S.String,
+          exporterEndpoint: S.String,
+          exporterTracingPath: S.String,
+          exporterServiceName: S.String,
+          exporterHeaders: S.String,
+          tracesSampleRate: S.Number,
+          startupConnectivityTimeoutMs: S.Number,
+          includeNodeSpans: S.Boolean,
+          emitWorkflowStartSpan: S.Boolean,
+          emitNodeStartSpan: S.Boolean,
+          injectOutbound: S.Boolean,
+          productionExecutionsOnly: S.Boolean,
+        }),
+      ).annotate({ identifier: "OtelSettingsPublicDtoGenerated" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/execution-limits/projects/{projectId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetProjectExecutionLimitRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          policyId: S.NullOr(S.String),
+          policyName: S.NullOr(S.String),
+          periodUnit: S.NullOr(S.String),
+          maxExecutions: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "ProjectExecutionLimitDtoGenerated" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/execution-limits/projects/{projectId}/usage", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetProjectExecutionUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          periodUnit: S.NullOr(S.String),
+          periodStart: S.NullOr(S.String),
+          resetsAt: S.NullOr(S.String),
+          maxExecutions: S.NullOr(S.Number),
+          workflowExecutions: S.NullOr(S.Number),
+          remaining: S.NullOr(S.Number),
+          projectId: S.String,
+          source: S.String,
+          policyId: S.NullOr(S.String),
+          policyName: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetProjectExecutionUsageResponse" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
+      ).annotate({ identifier: "GetProjectsRequest" });
+    case 1:
+      return S.Array(__S(320, __c10, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(993, __c31, 1),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetProjectsResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          projectIds: __S(0, __c0, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/execution-limits/policies/{policyId}/projects",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AssignExecutionLimitPolicyProjectsRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/{projectId}/users", code: 200 })),
+      ).annotate({ identifier: "GetProjectUsersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          email: S.String,
+          firstName: S.NullOr(S.String),
+          lastName: S.NullOr(S.String),
+          createdAt: S.String,
+          updatedAt: S.String,
+          role: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetProjectUsersResponseDataItem" });
+    case 2:
+      return S.Array(__S(1057, __c33, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1058, __c33, 2),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetProjectUsersResponse" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          promotionEnvironmentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/promotions/environments/{promotionEnvironmentId}/promote/check",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPromoteCheckRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          missingDependencies: __S(9283, __c290, 3),
+          warnings: __S(1121, __c35, 1),
+          revision: S.String,
+        }),
+      ).annotate({ identifier: "GetPromoteCheckResponse" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          code: S.String,
+          id: S.optional(S.String),
+          name: S.String,
+          consumers: __S(9281, __c290, 1),
+        }),
+      ).annotate({ identifier: "PromotionDependencyWarningGenerated" });
+    case 1:
+      return S.Array(__S(1120, __c35, 0));
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          direction: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          commitSha: S.NullOr(S.String),
+          keys: __S(0, __c0, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/promotions/projects/{projectId}/changes/{direction}/details",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPromotionChangeDetailsRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          direction: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/promotions/projects/{projectId}/changes/{direction}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPromotionChangesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          reviewId: S.String,
+          viewerCanRead: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetPromotionChangesResponseBlocker" });
+    case 2:
+      return S.Array(S.Unknown);
+    case 3:
+      return S.Array(S.Unknown);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          missingProjects: __S(9378, __c293, 2),
+          missingBindings: __S(1186, __c37, 2),
+          accessRequirements: __S(9348, __c292, 4),
+          conflicts: __S(1187, __c37, 3),
+          warnings: __S(9346, __c292, 2),
+          missingDependencies: __S(9283, __c290, 3),
+          movedWorkflows: __S(9358, __c292, 14),
+          movedFolders: __S(9358, __c292, 14),
+        }),
+      ).annotate({ identifier: "GetPromotionChangesResponseCheck" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          commitSha: S.NullOr(S.String),
+          source: __S(9351, __c292, 7),
+          environment: __S(9352, __c292, 8),
+          resources: __S(9354, __c292, 10),
+          dependencies: __S(9356, __c292, 12),
+          blocker: S.optional(__S(1185, __c37, 1)),
+          check: S.optional(__S(1188, __c37, 4)),
+          missingDependencies: S.optional(__S(9283, __c290, 3)),
+          warnings: S.optional(__S(1121, __c35, 1)),
+          revision: S.String,
+        }),
+      ).annotate({ identifier: "GetPromotionChangesResponse" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          promotionEnvironmentId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/promotions/environments/{promotionEnvironmentId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPromotionEnvironmentRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          commitSha: S.String,
+          branchName: S.String,
+        }),
+      ).annotate({ identifier: "PromotionAppliedResultGeneratedGit" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           promotionEnvironmentId: S.String.pipe(T.Label()),
@@ -16469,28 +17104,17 @@ function __c17(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetPromotionEnvironmentMissingProjectsRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String,
-          git: S.NullOr(__S(576, __c18, 0)),
-          data: __S(7522, __c235, 2),
+          git: S.NullOr(__S(1248, __c39, 0)),
+          data: __S(9378, __c293, 2),
         }),
       ).annotate({ identifier: "GetPromotionEnvironmentMissingProjectsResponse" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          commitSha: S.String,
-          branchName: S.String,
-        }),
-      ).annotate({ identifier: "ApplyPackageResultDtoGeneratedCase0Git" });
-  }
-}
-function __c19(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16507,12 +17131,12 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          projectIds: __S(32, __c1, 0),
+          projectIds: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "GetPromotionEnvironmentProjectsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16529,13 +17153,13 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(641, __c20, 1),
+          data: __S(1313, __c41, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetPromotionEnvironmentsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16547,7 +17171,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetPromotionProviderRequest" });
   }
 }
-function __c22(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16563,7 +17187,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "PromotionProviderPublicDtoGenerated" });
   }
 }
-function __c23(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16591,142 +17215,17 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "GetPromotionProviderRepositoriesResponseDataItem" });
     case 2:
-      return S.Array(__S(737, __c23, 1));
+      return S.Array(__S(1409, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(738, __c23, 2),
+          data: __S(1410, __c44, 2),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetPromotionProviderRepositoriesResponse" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          promotionProviderId: S.String.pipe(T.Label()),
-          repositoryId: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/promotions/providers/{promotionProviderId}/repositories/{repositoryId}/branches",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPromotionProviderRepositoryBranchesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          isDefault: S.Boolean,
-        }),
-      ).annotate({ identifier: "GetPromotionProviderRepositoryBranchesResponseDataItem" });
-    case 2:
-      return S.Array(__S(769, __c24, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(770, __c24, 2),
-          nextCursor: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GetPromotionProviderRepositoryBranchesResponse" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
-          authType: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "PromotionEnvironmentPublicDtoGeneratedCase0Provider" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/promotions/providers", code: 200 })),
-      ).annotate({ identifier: "GetPromotionProvidersRequest" });
-    case 2:
-      return S.Array(__S(800, __c25, 0));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(802, __c25, 2),
-          nextCursor: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GetPromotionProvidersResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/promotions/settings", code: 200 })),
-      ).annotate({ identifier: "GetPromotionSettingsRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          whoCanPromote: S.String,
-          whoCanApprove: S.String,
-          whoCanApply: S.String,
-        }),
-      ).annotate({ identifier: "PromotionSettingsPublicDtoGenerated" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/settings/rate-limits", code: 200 })),
-      ).annotate({ identifier: "GetRateLimitSettingsRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          globalReadLimit: S.Number,
-          globalReadWindowSeconds: S.Number,
-          globalWriteLimit: S.Number,
-          globalWriteWindowSeconds: S.Number,
-          endpointReadLimit: S.Number,
-          endpointReadWindowSeconds: S.Number,
-          endpointWriteLimit: S.Number,
-          endpointWriteWindowSeconds: S.Number,
-          envManagedFields: __S(6336, __c198, 0),
-        }),
-      ).annotate({ identifier: "RateLimitSettingsPublicDtoGenerated" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          roleSlug: S.String.pipe(T.Label()),
-          withUsageCount: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
-        }).pipe(T.Http({ method: "GET", uri: "/roles/{roleSlug}", code: 200 })),
-      ).annotate({ identifier: "GetRoleRequest" });
-  }
-}
-function __c31(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16753,7 +17252,202 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CancelTestRunResponse" });
   }
 }
-function __c32(j: number): any {
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          promotionProviderId: S.String.pipe(T.Label()),
+          repositoryId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/promotions/providers/{promotionProviderId}/repositories/{repositoryId}/branches",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPromotionProviderRepositoryBranchesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          isDefault: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetPromotionProviderRepositoryBranchesResponseDataItem" });
+    case 2:
+      return S.Array(__S(1473, __c46, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1474, __c46, 2),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetPromotionProviderRepositoryBranchesResponse" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+          authType: S.String,
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "PromotionApplyEnvironmentGeneratedProvider" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/promotions/providers", code: 200 })),
+      ).annotate({ identifier: "GetPromotionProvidersRequest" });
+    case 2:
+      return S.Array(__S(1504, __c47, 0));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1506, __c47, 2),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetPromotionProvidersResponse" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          promotionReviewId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/promotions/reviews/{promotionReviewId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetPromotionReviewRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          firstName: S.NullOr(S.String),
+          lastName: S.NullOr(S.String),
+          email: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetPromotionReviewResponseRequester" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          state: S.String,
+          reviewState: S.String,
+          reviewType: S.String,
+          title: S.NullOr(S.String),
+          webUrl: S.NullOr(S.String),
+          branchName: S.NullOr(S.String),
+          environmentName: S.NullOr(S.String),
+          requester: S.NullOr(__S(1568, __c49, 0)),
+          approver: S.NullOr(__S(1568, __c49, 0)),
+          remoteError: S.NullOr(S.String),
+          headCommitSha: S.NullOr(S.String),
+          runCommitSha: S.NullOr(S.String),
+          hasConflicts: S.Boolean,
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "GetPromotionReviewResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          state: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/promotions/reviews", code: 200 })),
+      ).annotate({ identifier: "GetPromotionReviewsRequest" });
+    case 1:
+      return S.Array(__S(1569, __c49, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1601, __c50, 1),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetPromotionReviewsResponse" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/promotions/settings", code: 200 })),
+      ).annotate({ identifier: "GetPromotionSettingsRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          whoCanPromote: S.String,
+          whoCanApprove: S.String,
+          whoCanApply: S.String,
+          reviewsEnabled: S.Boolean,
+          requireApproval: S.String,
+          projectEnvironments: S.Boolean,
+        }),
+      ).annotate({ identifier: "PromotionSettingsPublicDtoGenerated" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/settings/rate-limits", code: 200 })),
+      ).annotate({ identifier: "GetRateLimitSettingsRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          globalReadLimit: S.Number,
+          globalReadWindowSeconds: S.Number,
+          globalWriteLimit: S.Number,
+          globalWriteWindowSeconds: S.Number,
+          endpointReadLimit: S.Number,
+          endpointReadWindowSeconds: S.Number,
+          endpointWriteLimit: S.Number,
+          endpointWriteWindowSeconds: S.Number,
+          envManagedFields: __S(7840, __c245, 0),
+        }),
+      ).annotate({ identifier: "RateLimitSettingsPublicDtoGenerated" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          roleSlug: S.String.pipe(T.Label()),
+          withUsageCount: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
+        }).pipe(T.Http({ method: "GET", uri: "/roles/{roleSlug}", code: 200 })),
+      ).annotate({ identifier: "GetRoleRequest" });
+  }
+}
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16764,17 +17458,17 @@ function __c32(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/role-mapping-rules", code: 200 })),
       ).annotate({ identifier: "GetRoleMappingRulesRequest" });
     case 1:
-      return S.Array(__S(5216, __c163, 0));
+      return S.Array(__S(6528, __c204, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1025, __c32, 1),
+          data: __S(1793, __c56, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetRoleMappingRulesResponse" });
   }
 }
-function __c33(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16782,7 +17476,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetSamlConfigurationRequest" });
   }
 }
-function __c34(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16793,7 +17487,7 @@ function __c34(j: number): any {
           userPrincipalName: S.String,
           emailVerified: S.String,
           n8nInstanceRole: S.String,
-          n8nProjectRoles: __S(32, __c1, 0),
+          n8nProjectRoles: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "SamlConfigurationPublicDtoGeneratedMapping" });
     case 1:
@@ -16807,7 +17501,7 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           prefix: S.String,
-          location: __S(1089, __c34, 1),
+          location: __S(1857, __c58, 1),
         }),
       ).annotate({ identifier: "SamlConfigurationPublicDtoGeneratedSignatureConfig" });
     case 3:
@@ -16815,7 +17509,7 @@ function __c34(j: number): any {
         S.Struct({
           entityID: S.String,
           returnUrl: S.String,
-          mapping: __S(1088, __c34, 0),
+          mapping: __S(1856, __c58, 0),
           metadata: S.String,
           metadataUrl: S.String,
           ignoreSSL: S.Boolean,
@@ -16829,13 +17523,13 @@ function __c34(j: number): any {
           signingPrivateKey: S.String.pipe(T.SensitiveValue({})),
           signingCertificate: S.String,
           acsBinding: S.String,
-          signatureConfig: __S(1090, __c34, 2),
+          signatureConfig: __S(1858, __c58, 2),
           relayState: S.String,
         }),
       ).annotate({ identifier: "SamlConfigurationPublicDtoGenerated" });
   }
 }
-function __c35(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16843,7 +17537,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetSecurityPolicyRequest" });
   }
 }
-function __c36(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16859,12 +17553,33 @@ function __c36(j: number): any {
           publishedPersonalWorkflowsCount: S.Number,
           sharedPersonalWorkflowsCount: S.Number,
           sharedPersonalCredentialsCount: S.Number,
-          redactionEnforcement: __S(1152, __c36, 0),
+          redactionEnforcement: __S(1920, __c60, 0),
         }),
       ).annotate({ identifier: "SecurityPolicyPublicDtoGenerated" });
   }
 }
-function __c37(j: number): any {
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          newRoleName: S.String,
+        }).pipe(T.Http({ method: "PATCH", uri: "/users/{userId}/role", code: 200 })),
+      ).annotate({ identifier: "ChangeRoleRequest" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skillId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/skills/{skillId}", code: 200 })),
+      ).annotate({ identifier: "GetSkillRequest" });
+  }
+}
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16874,7 +17589,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetSourceControlStatusRequest" });
   }
 }
-function __c38(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16884,7 +17599,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetSourceControlStatusResponse" });
   }
 }
-function __c39(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16894,7 +17609,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetTagRequest" });
   }
 }
-function __c40(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16906,13 +17621,13 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(480, __c15, 0),
+          data: __S(512, __c16, 0),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetTagsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16945,17 +17660,17 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "GetTestCasesResponseDataItem" });
     case 2:
-      return S.Array(__S(1313, __c41, 1));
+      return S.Array(__S(2145, __c67, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1314, __c41, 2),
+          data: __S(2146, __c67, 2),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetTestCasesResponse" });
   }
 }
-function __c42(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16968,7 +17683,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetTestRunRequest" });
   }
 }
-function __c43(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16988,7 +17703,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetTestRunResponse" });
   }
 }
-function __c44(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17000,17 +17715,17 @@ function __c44(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/workflows/{workflowId}/test-runs", code: 200 })),
       ).annotate({ identifier: "GetTestRunsRequest" });
     case 1:
-      return S.Array(__S(1376, __c43, 0));
+      return S.Array(__S(2208, __c69, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1409, __c44, 1),
+          data: __S(2241, __c70, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetTestRunsResponse" });
   }
 }
-function __c45(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17021,7 +17736,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c46(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17039,18 +17754,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetUserResponse" });
   }
 }
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String.pipe(T.Label()),
-          newRoleName: S.String,
-        }).pipe(T.Http({ method: "PATCH", uri: "/users/{userId}/role", code: 200 })),
-      ).annotate({ identifier: "ChangeRoleRequest" });
-  }
-}
-function __c48(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17062,17 +17766,17 @@ function __c48(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/users", code: 200 })),
       ).annotate({ identifier: "GetUsersRequest" });
     case 1:
-      return S.Array(__S(1472, __c46, 0));
+      return S.Array(__S(2304, __c72, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1537, __c48, 1),
+          data: __S(2337, __c73, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetUsersResponse" });
   }
 }
-function __c49(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17090,21 +17794,35 @@ function __c49(j: number): any {
           key: S.String,
           value: S.String,
           type: S.String,
-          project: S.NullOr(__S(512, __c16, 0)),
+          project: S.NullOr(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "GetVariablesResponseDataItem" });
     case 2:
-      return S.Array(__S(1569, __c49, 1));
+      return S.Array(__S(2369, __c74, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1570, __c49, 2),
+          data: __S(2370, __c74, 2),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetVariablesResponse" });
   }
 }
-function __c50(j: number): any {
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
+          role: S.String,
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/projects/{projectId}/users/{userId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "ChangeUserRoleInProjectRequest" });
+  }
+}
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17133,7 +17851,7 @@ function __c50(j: number): any {
           redactionPolicy: S.optional(S.String),
           redactCallerExecutions: S.optional(S.Boolean),
           availableInMCP: S.optional(S.Boolean),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
           credentialResolverId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWorkflowResponseSettings" });
@@ -17152,22 +17870,22 @@ function __c50(j: number): any {
           versionCounter: S.Number,
           sourceWorkflowId: S.NullOr(S.String),
           triggerCount: S.Number,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
-          settings: S.NullOr(__S(1601, __c50, 1)),
+          nodeGroups: __S(357, __c11, 5),
+          settings: S.NullOr(__S(2433, __c76, 1)),
           staticData: S.NullOr(S.Unknown),
           pinData: S.optional(S.NullOr(S.Unknown)),
-          meta: S.NullOr(__S(352, __c11, 0)),
-          tags: S.optional(__S(480, __c15, 0)),
-          shared: __S(449, __c14, 1),
-          activeVersion: S.NullOr(__S(384, __c12, 0)),
-          parentFolder: S.NullOr(__S(7904, __c247, 0)),
+          meta: S.NullOr(__S(384, __c12, 0)),
+          tags: S.optional(__S(512, __c16, 0)),
+          shared: __S(481, __c15, 1),
+          activeVersion: S.NullOr(__S(416, __c13, 0)),
+          parentFolder: S.NullOr(__S(8960, __c280, 0)),
         }),
       ).annotate({ identifier: "GetWorkflowResponse" });
   }
 }
-function __c51(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17179,7 +17897,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetWorkflowDependenciesRequest" });
   }
 }
-function __c52(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17202,17 +17920,50 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "GetWorkflowHistoryResponseDataItem" });
     case 2:
-      return S.Array(__S(1665, __c52, 1));
+      return S.Array(__S(2497, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1666, __c52, 2),
+          data: __S(2498, __c78, 2),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetWorkflowHistoryResponse" });
   }
 }
-function __c53(j: number): any {
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workflowId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/workflows/{workflowId}/publication-status", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetWorkflowPublicationStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nodeId: S.String,
+          status: S.String,
+          errorMessage: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetWorkflowPublicationStatusResponseTriggersItem" });
+    case 2:
+      return S.Array(__S(2529, __c79, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          versionId: S.NullOr(S.String),
+          liveVersionId: S.NullOr(S.String),
+          pendingVersionId: S.NullOr(S.String),
+          errorMessage: S.NullOr(S.String),
+          triggers: __S(2530, __c79, 2),
+        }),
+      ).annotate({ identifier: "GetWorkflowPublicationStatusResponse" });
+  }
+}
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17221,11 +17972,14 @@ function __c53(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           active: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
+          isArchived: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
           tags: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           excludePinnedData: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
           includeParentFolder: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
+          sortBy: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/workflows", code: 200 })),
       ).annotate({ identifier: "GetWorkflowsRequest" });
     case 1:
@@ -17248,7 +18002,7 @@ function __c53(j: number): any {
           redactionPolicy: S.optional(S.String),
           redactCallerExecutions: S.optional(S.Boolean),
           availableInMCP: S.optional(S.Boolean),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
           credentialResolverId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWorkflowsResponseDataItemSettings" });
@@ -17263,15 +18017,15 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "GetWorkflowsResponseDataItemSharedItem" });
     case 3:
-      return S.Array(__S(1698, __c53, 2));
+      return S.Array(__S(2562, __c80, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           versionId: S.String,
           workflowId: S.String,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
+          nodeGroups: __S(357, __c11, 5),
           authors: S.String,
           name: S.NullOr(S.String),
           description: S.NullOr(S.String),
@@ -17292,31 +18046,31 @@ function __c53(j: number): any {
           isArchived: S.Boolean,
           versionId: S.String,
           triggerCount: S.Number,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
-          settings: S.NullOr(__S(1697, __c53, 1)),
+          nodeGroups: __S(357, __c11, 5),
+          settings: S.NullOr(__S(2561, __c80, 1)),
           staticData: S.NullOr(S.Unknown),
           pinData: S.optional(S.NullOr(S.Unknown)),
-          meta: S.NullOr(__S(352, __c11, 0)),
-          tags: S.optional(__S(480, __c15, 0)),
-          shared: __S(1699, __c53, 3),
-          activeVersion: S.NullOr(__S(1700, __c53, 4)),
-          parentFolder: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          meta: S.NullOr(__S(384, __c12, 0)),
+          tags: S.optional(__S(512, __c16, 0)),
+          shared: __S(2563, __c80, 3),
+          activeVersion: S.NullOr(__S(2564, __c80, 4)),
+          parentFolder: S.optional(S.NullOr(__S(2592, __c81, 0))),
         }),
       ).annotate({ identifier: "GetWorkflowsResponseDataItem" });
     case 6:
-      return S.Array(__S(1701, __c53, 5));
+      return S.Array(__S(2565, __c80, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1702, __c53, 6),
+          data: __S(2566, __c80, 6),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetWorkflowsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17326,7 +18080,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetWorkflowsResponseDataItemParentFolder" });
   }
 }
-function __c55(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17336,7 +18090,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetWorkflowTagsRequest" });
   }
 }
-function __c56(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17356,9 +18110,9 @@ function __c56(j: number): any {
         S.Struct({
           versionId: S.String,
           workflowId: S.String,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
+          nodeGroups: __S(357, __c11, 5),
           authors: S.String,
           name: S.NullOr(S.String),
           description: S.NullOr(S.String),
@@ -17368,7 +18122,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetWorkflowVersionResponse" });
   }
 }
-function __c57(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17376,11 +18130,15 @@ function __c57(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
+          preferenceConflictPolicy: S.optional(S.String),
+          deletedPreferenceIds: S.optional(S.String),
           package: S.Union([
             S.instanceOf(Blob),
             S.instanceOf(Uint8Array),
             S.instanceOf(ArrayBuffer),
           ]),
+          skillIds: S.optional(S.String),
+          deletedSkillIds: S.optional(S.String),
           projectId: S.optional(S.String),
           folderId: S.optional(S.String),
           credentialMatchingMode: S.optional(S.String),
@@ -17413,7 +18171,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ImportPackageRequest" });
   }
 }
-function __c58(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17422,7 +18180,7 @@ function __c58(j: number): any {
           created: S.Number,
           updated: S.Number,
         }),
-      ).annotate({ identifier: "ApplyPackageResultDtoGeneratedCase0CountsDataTables" });
+      ).annotate({ identifier: "PromotionAppliedResultGeneratedCountsDataTables" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17433,30 +18191,43 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          id: S.String,
+          versionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ImportResultDtoGeneratedAgentsItemSkillRefsItem" });
+    case 3:
+      return S.Array(__S(2722, __c85, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           state: S.String,
           error: S.optional(S.String),
           blockedReason: S.optional(S.String),
           skippedPublishReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImportResultDtoGeneratedAgentsItemPublishing" });
-    case 3:
+    case 5:
       return S.Array(S.Unknown);
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
+          skillRefs: S.optional(__S(2723, __c85, 3)),
           sourceAgentId: S.String,
           localId: S.String,
           name: S.String,
           projectId: S.String,
           activeVersionId: S.NullOr(S.String),
           status: S.String,
-          publishing: __S(1858, __c58, 2),
-          channels: __S(1859, __c58, 3),
+          publishing: __S(2724, __c85, 4),
+          channels: __S(2725, __c85, 5),
         }),
       ).annotate({ identifier: "ImportResultDtoGeneratedAgentsItem" });
-    case 5:
-      return S.Array(__S(1860, __c58, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(2726, __c85, 6));
+    case 8:
+      return S.Array(S.Unknown);
+    case 9:
       return S.suspend(() =>
         S.Struct({
           created: S.Number,
@@ -17464,13 +18235,15 @@ function __c58(j: number): any {
           skipped: S.Number,
         }),
       ).annotate({ identifier: "ImportResultDtoGeneratedCountsAgents" });
-    case 7:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          agents: __S(1862, __c58, 6),
+          preferences: S.optional(__S(37, __c1, 5)),
+          skills: S.optional(__S(38, __c1, 6)),
+          agents: __S(2729, __c85, 9),
         }),
       ).annotate({ identifier: "ImportResultDtoGeneratedCounts" });
-    case 8:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           sourceWorkflowId: S.String,
@@ -17480,13 +18253,13 @@ function __c58(j: number): any {
           parentFolderId: S.NullOr(S.String),
           activeVersionId: S.NullOr(S.String),
           isArchived: S.Boolean,
-          publishing: __S(1858, __c58, 2),
+          publishing: __S(2724, __c85, 4),
           status: S.String,
         }),
       ).annotate({ identifier: "ImportResultDtoGeneratedWorkflowsItem" });
-    case 9:
-      return S.Array(__S(1864, __c58, 8));
-    case 10:
+    case 12:
+      return S.Array(__S(2731, __c85, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           workflowId: S.String,
@@ -17496,9 +18269,9 @@ function __c58(j: number): any {
           deletion: S.String,
         }),
       ).annotate({ identifier: "ImportResultDtoGeneratedRemovedWorkflowsItem" });
-    case 11:
-      return S.Array(__S(1866, __c58, 10));
-    case 12:
+    case 14:
+      return S.Array(__S(2733, __c85, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           folderId: S.String,
@@ -17507,9 +18280,9 @@ function __c58(j: number): any {
           parentFolderId: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ImportResultDtoGeneratedRemovedFoldersItem" });
-    case 13:
-      return S.Array(__S(1868, __c58, 12));
-    case 14:
+    case 16:
+      return S.Array(__S(2735, __c85, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           sourceFolderId: S.String,
@@ -17519,9 +18292,9 @@ function __c58(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "ImportResultDtoGeneratedFoldersItem" });
-    case 15:
-      return S.Array(__S(1870, __c58, 14));
-    case 16:
+    case 18:
+      return S.Array(__S(2737, __c85, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           sourceProjectId: S.String,
@@ -17530,67 +18303,69 @@ function __c58(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "ImportResultDtoGeneratedProjectsItem" });
-    case 17:
-      return S.Array(__S(1872, __c58, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          agents: __S(7040, __c220, 0),
-          workflows: __S(7040, __c220, 0),
-          credentials: __S(7040, __c220, 0),
-        }),
-      ).annotate({ identifier: "ImportResultDtoGeneratedBindings" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          matched: __S(32, __c1, 0),
-          stubbed: __S(32, __c1, 0),
-          seeded: __S(32, __c1, 0),
-          incomplete: __S(32, __c1, 0),
-          updated: __S(32, __c1, 0),
-        }),
-      ).annotate({ identifier: "ImportResultDtoGeneratedCredentials" });
     case 20:
-      return S.suspend(() =>
-        S.Struct({
-          matched: __S(32, __c1, 0),
-          missing: __S(32, __c1, 0),
-          created: __S(32, __c1, 0),
-          stubbed: __S(32, __c1, 0),
-          updated: __S(32, __c1, 0),
-        }),
-      ).annotate({ identifier: "ImportResultDtoGeneratedVariables" });
+      return S.Array(__S(2739, __c85, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          matched: __S(32, __c1, 0),
-          created: __S(32, __c1, 0),
-          renamed: __S(32, __c1, 0),
-          reconciled: __S(32, __c1, 0),
-          skipped: __S(32, __c1, 0),
+          agents: __S(8640, __c270, 0),
+          workflows: __S(8640, __c270, 0),
+          credentials: __S(8640, __c270, 0),
         }),
-      ).annotate({ identifier: "ImportResultDtoGeneratedTags" });
+      ).annotate({ identifier: "ImportResultDtoGeneratedBindings" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          package: __S(1857, __c58, 1),
-          agents: __S(1861, __c58, 5),
-          counts: __S(1863, __c58, 7),
-          workflows: __S(1865, __c58, 9),
-          removedWorkflows: __S(1867, __c58, 11),
-          removedFolders: __S(1869, __c58, 13),
-          folders: __S(1871, __c58, 15),
-          projects: __S(1873, __c58, 17),
-          bindings: __S(1874, __c58, 18),
-          credentials: __S(1875, __c58, 19),
-          dataTables: __S(1856, __c58, 0),
-          variables: __S(1876, __c58, 20),
-          tags: __S(1877, __c58, 21),
+          matched: __S(0, __c0, 0),
+          stubbed: __S(0, __c0, 0),
+          seeded: __S(0, __c0, 0),
+          incomplete: __S(0, __c0, 0),
+          updated: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "ImportResultDtoGeneratedCredentials" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          matched: __S(0, __c0, 0),
+          missing: __S(0, __c0, 0),
+          created: __S(0, __c0, 0),
+          stubbed: __S(0, __c0, 0),
+          updated: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "ImportResultDtoGeneratedVariables" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          matched: __S(0, __c0, 0),
+          created: __S(0, __c0, 0),
+          renamed: __S(0, __c0, 0),
+          reconciled: __S(0, __c0, 0),
+          skipped: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "ImportResultDtoGeneratedTags" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          package: __S(2721, __c85, 1),
+          skills: S.optional(__S(36, __c1, 4)),
+          agents: __S(2727, __c85, 7),
+          preferences: S.optional(__S(2728, __c85, 8)),
+          counts: __S(2730, __c85, 10),
+          workflows: __S(2732, __c85, 12),
+          removedWorkflows: __S(2734, __c85, 14),
+          removedFolders: __S(2736, __c85, 16),
+          folders: __S(2738, __c85, 18),
+          projects: __S(2740, __c85, 20),
+          bindings: __S(2741, __c85, 21),
+          credentials: __S(2742, __c85, 22),
+          dataTables: __S(2720, __c85, 0),
+          variables: __S(2743, __c85, 23),
+          tags: __S(2744, __c85, 24),
         }),
       ).annotate({ identifier: "ImportResultDtoGenerated" });
   }
 }
-function __c59(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17598,11 +18373,16 @@ function __c59(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
+          preferenceConflictPolicy: S.optional(S.String),
+          deletedPreferenceIds: S.optional(S.String),
           package: S.Union([
             S.instanceOf(Blob),
             S.instanceOf(Uint8Array),
             S.instanceOf(ArrayBuffer),
           ]),
+          selectedPreferenceIds: S.optional(S.String),
+          selectedSkillIds: S.optional(S.String),
+          deletedSkillIds: S.optional(S.String),
           selectedProjectId: S.String,
           selectedWorkflowIds: S.String,
           deletedWorkflowIds: S.optional(S.String),
@@ -17620,21 +18400,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ImportPackageSelectionRequest" });
   }
 }
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          userId: S.String.pipe(T.Label()),
-          role: S.String,
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/projects/{projectId}/users/{userId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "ChangeUserRoleInProjectRequest" });
-  }
-}
-function __c61(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17655,11 +18421,11 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "InstallPackageResponsePolicyRestrictionsNodeTypesItem" });
     case 2:
-      return S.Array(__S(1953, __c61, 1));
+      return S.Array(__S(2785, __c87, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nodeTypes: __S(1954, __c61, 2),
+          nodeTypes: __S(2786, __c87, 2),
         }),
       ).annotate({ identifier: "InstallPackageResponsePolicyRestrictions" });
     case 4:
@@ -17669,17 +18435,84 @@ function __c61(j: number): any {
           installedVersion: S.String,
           authorName: S.optional(S.String),
           authorEmail: S.optional(S.String),
-          installedNodes: __S(7329, __c229, 1),
+          installedNodes: __S(9121, __c285, 1),
           createdAt: S.String,
           updatedAt: S.String,
           updateAvailable: S.optional(S.String),
           failedLoading: S.optional(S.Boolean),
-          policyRestrictions: S.optional(__S(1955, __c61, 3)),
+          policyRestrictions: S.optional(__S(2787, __c87, 3)),
         }),
       ).annotate({ identifier: "InstallPackageResponse" });
   }
 }
-function __c62(j: number): any {
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dataTableId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/data-tables/{dataTableId}/rows/clear", code: 200 }),
+        ),
+      ).annotate({ identifier: "ClearDataTableRowsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deletedCount: S.Number,
+        }),
+      ).annotate({ identifier: "ClearDataTableRowsResponse" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agentId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          sessionId: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/agents/{agentId}/executions", code: 200 })),
+      ).annotate({ identifier: "ListAgentExecutionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          executionId: S.String,
+          sessionId: S.String,
+          status: S.String,
+          source: S.NullOr(S.String),
+          createdAt: S.String,
+          startedAt: S.NullOr(S.String),
+          stoppedAt: S.NullOr(S.String),
+          usage: __S(2880, __c90, 0),
+        }),
+      ).annotate({ identifier: "ListAgentExecutionsResponseDataItem" });
+    case 2:
+      return S.Array(__S(2849, __c89, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(2850, __c89, 2),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListAgentExecutionsResponse" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          promptTokens: S.NullOr(S.Number),
+          completionTokens: S.NullOr(S.Number),
+          totalTokens: S.NullOr(S.Number),
+          cost: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "ListAgentExecutionsResponseDataItemUsage" });
+  }
+}
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17704,17 +18537,53 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "ListAgentsResponseDataItem" });
     case 2:
-      return S.Array(__S(1985, __c62, 1));
+      return S.Array(__S(2913, __c91, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1986, __c62, 2),
+          data: __S(2914, __c91, 2),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListAgentsResponse" });
   }
 }
-function __c63(j: number): any {
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agentId: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/agents/{agentId}/versions", code: 200 })),
+      ).annotate({ identifier: "ListAgentVersionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          versionId: S.String,
+          agentId: S.String,
+          name: S.NullOr(S.String),
+          description: S.NullOr(S.String),
+          author: S.String,
+          createdAt: S.String,
+          updatedAt: S.String,
+          isActive: S.Boolean,
+          isCurrent: S.Boolean,
+          lastPublished: S.optional(__S(8000, __c250, 0)),
+        }),
+      ).annotate({ identifier: "ListAgentVersionsResponseDataItem" });
+    case 2:
+      return S.Array(__S(2945, __c92, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(2946, __c92, 2),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListAgentVersionsResponse" });
+  }
+}
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17726,17 +18595,17 @@ function __c63(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/ai-preferences", code: 200 })),
       ).annotate({ identifier: "ListAiPreferencesRequest" });
     case 1:
-      return S.Array(__S(4224, __c132, 0));
+      return S.Array(__S(4768, __c149, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2017, __c63, 1),
+          data: __S(2977, __c93, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListAiPreferencesResponse" });
   }
 }
-function __c64(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17754,13 +18623,13 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "ListCredentialTypePolicyDocumentsResponseDataItemRulesItem" });
     case 2:
-      return S.Array(__S(2049, __c64, 1));
+      return S.Array(__S(3009, __c94, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           kind: S.String,
-          rules: __S(2050, __c64, 2),
+          rules: __S(3010, __c94, 2),
           version: S.Number,
           updatedBy: S.String,
           createdAt: S.String,
@@ -17768,17 +18637,17 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "ListCredentialTypePolicyDocumentsResponseDataItem" });
     case 4:
-      return S.Array(__S(2051, __c64, 3));
+      return S.Array(__S(3011, __c94, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2052, __c64, 4),
+          data: __S(3012, __c94, 4),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListCredentialTypePolicyDocumentsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17787,25 +18656,28 @@ function __c65(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/data-tables/{dataTableId}/columns", code: 200 })),
       ).annotate({ identifier: "ListDataTableColumnsRequest" });
     case 1:
-      return S.Array(__S(4736, __c148, 0));
+      return S.Array(__S(5984, __c187, 0));
     case 2:
-      return S.suspend(() => __S(2081, __c65, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3041, __c95, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDataTableColumnsResponse",
       });
   }
 }
-function __c66(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
+        S.StructWithRest(
+          S.Struct({
+            id: S.Number,
+            createdAt: S.String,
+            updatedAt: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
       ).annotate({ identifier: "CreateDataTableRowsResponseBodyCase2Item" });
     case 1:
-      return S.Array(__S(2112, __c66, 0));
+      return S.Array(__S(3072, __c96, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17820,13 +18692,13 @@ function __c66(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2113, __c66, 1),
+          data: __S(3073, __c96, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListDataTableRowsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17838,17 +18710,94 @@ function __c67(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/data-tables", code: 200 })),
       ).annotate({ identifier: "ListDataTablesRequest" });
     case 1:
-      return S.Array(__S(4674, __c146, 2));
+      return S.Array(__S(5922, __c185, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2145, __c67, 1),
+          data: __S(3105, __c97, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListDataTablesResponse" });
   }
 }
-function __c68(j: number): any {
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/execution-limits/policies", code: 200 })),
+      ).annotate({ identifier: "ListExecutionLimitPoliciesRequest" });
+    case 1:
+      return S.Array(__S(6080, __c190, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(3137, __c98, 1),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListExecutionLimitPoliciesResponse" });
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/execution-limits/policies/{policyId}/projects",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListExecutionLimitPolicyProjectsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(9313, __c291, 1),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListExecutionLimitPolicyProjectsResponse" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          promotionEnvironmentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/promotions/environments/{promotionEnvironmentId}/connect",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ConnectPromotionCheckoutRequest" });
+  }
+}
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String,
+          direction: S.String,
+          branchName: S.String,
+          hasCheckout: S.Boolean,
+        }),
+      ).annotate({ identifier: "PromotionCheckoutPublicDtoGenerated" });
+  }
+}
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17867,7 +18816,7 @@ function __c68(j: number): any {
           id: S.String,
           name: S.String,
           type: S.String,
-          icon: S.NullOr(__S(256, __c8, 0)),
+          icon: S.NullOr(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "ListFoldersResponseDataItemHomeProject" });
     case 2:
@@ -17886,26 +18835,26 @@ function __c68(j: number): any {
           parentFolderId: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          homeProject: S.optional(__S(2177, __c68, 1)),
-          parentFolder: S.optional(S.NullOr(__S(2178, __c68, 2))),
-          tags: S.optional(__S(7553, __c236, 1)),
+          homeProject: S.optional(__S(3265, __c102, 1)),
+          parentFolder: S.optional(S.NullOr(__S(3266, __c102, 2))),
+          tags: S.optional(__S(9313, __c291, 1)),
           workflowCount: S.optional(S.Number),
           subFolderCount: S.optional(S.Number),
-          path: S.optional(__S(32, __c1, 0)),
+          path: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "ListFoldersResponseDataItem" });
     case 4:
-      return S.Array(__S(2179, __c68, 3));
+      return S.Array(__S(3267, __c102, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          data: __S(2180, __c68, 4),
+          data: __S(3268, __c102, 4),
         }),
       ).annotate({ identifier: "ListFoldersResponse" });
   }
 }
-function __c69(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17923,13 +18872,13 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "ListNodeTypePolicyDocumentsResponseDataItemRulesItem" });
     case 2:
-      return S.Array(__S(2209, __c69, 1));
+      return S.Array(__S(3297, __c103, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           kind: S.String,
-          rules: __S(2210, __c69, 2),
+          rules: __S(3298, __c103, 2),
           version: S.Number,
           updatedBy: S.String,
           createdAt: S.String,
@@ -17937,17 +18886,89 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "ListNodeTypePolicyDocumentsResponseDataItem" });
     case 4:
-      return S.Array(__S(2211, __c69, 3));
+      return S.Array(__S(3299, __c103, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2212, __c69, 4),
+          data: __S(3300, __c103, 4),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListNodeTypePolicyDocumentsResponse" });
   }
 }
-function __c70(j: number): any {
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/execution-limits/projects/usage", code: 200 })),
+      ).annotate({ identifier: "ListProjectExecutionUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          periodUnit: S.String,
+          periodStart: S.String,
+          resetsAt: S.String,
+          maxExecutions: S.NullOr(S.Number),
+          workflowExecutions: S.Number,
+          remaining: S.NullOr(S.Number),
+          projectId: S.String,
+          source: S.String,
+          policyId: S.NullOr(S.String),
+          policyName: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListProjectExecutionUsageResponseDataItem" });
+    case 2:
+      return S.Array(__S(3329, __c104, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(3330, __c104, 2),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListProjectExecutionUsageResponse" });
+  }
+}
+function __c105(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          projectId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/skills", code: 200 })),
+      ).annotate({ identifier: "ListSkillsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          description: S.String,
+          scope: S.String,
+          projectId: S.NullOr(S.String),
+          source: S.String,
+          latestVersion: S.Number,
+          availableToAssistant: S.Boolean,
+          availableToMCP: S.Boolean,
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "ListSkillsResponseDataItem" });
+    case 2:
+      return S.Array(__S(3361, __c105, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(3362, __c105, 2),
+          nextCursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListSkillsResponse" });
+  }
+}
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17967,25 +18988,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "MoveRoleMappingRuleRequest" });
   }
 }
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dataTableId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/data-tables/{dataTableId}/rows/clear", code: 200 }),
-        ),
-      ).annotate({ identifier: "ClearDataTableRowsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          deletedCount: S.Number,
-        }),
-      ).annotate({ identifier: "ClearDataTableRowsResponse" });
-  }
-}
-function __c72(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17996,6 +18999,8 @@ function __c72(j: number): any {
           ),
           commitMessage: S.optional(S.String),
           force: S.optional(S.Boolean),
+          expectedPreviewRevision: S.optional(S.String),
+          confirmMissingDependencies: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18004,47 +19009,17 @@ function __c72(j: number): any {
           }),
         ),
       ).annotate({ identifier: "PromotePackageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          workflows: S.Number,
-          folders: S.Number,
-          credentials: S.Number,
-          dataTables: S.Number,
-          variables: S.Number,
-          tags: S.Number,
-        }),
-      ).annotate({ identifier: "PromotePackageResponseCounts" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          reviewId: S.String,
-          number: S.Number,
-          webUrl: S.String,
-        }),
-      ).annotate({ identifier: "PromotePackageResponseReview" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.String,
-          linkUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PromotePackageResponseWarningsItem" });
-    case 4:
-      return S.Array(__S(2307, __c72, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          environmentId: S.String,
-          counts: __S(2305, __c72, 1),
-          git: __S(576, __c18, 0),
-          review: S.optional(__S(2306, __c72, 2)),
-          warnings: S.optional(__S(2308, __c72, 4)),
-        }),
-      ).annotate({ identifier: "PromotePackageResponse" });
   }
 }
-function __c73(j: number): any {
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "PromotePackageResponse",
+      });
+  }
+}
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18053,22 +19028,19 @@ function __c73(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          workflowIds: S.optional(__S(32, __c1, 0)),
-          folderIds: S.optional(__S(32, __c1, 0)),
-          credentialIds: S.optional(__S(32, __c1, 0)),
+          workflowIds: S.optional(__S(0, __c0, 0)),
+          folderIds: S.optional(__S(0, __c0, 0)),
+          credentialIds: S.optional(__S(0, __c0, 0)),
           commitMessage: S.optional(S.String),
           expectedPreviewRevision: S.optional(S.String),
+          confirmMissingDependencies: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/promotions/projects/{projectId}/promote", code: 200 }),
         ),
       ).annotate({ identifier: "PromoteProjectSelectionRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "PromoteProjectSelectionResponse",
-      });
   }
 }
-function __c74(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18079,7 +19051,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "PublishAgentRequest" });
   }
 }
-function __c75(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18110,7 +19082,7 @@ function __c75(j: number): any {
           redactionPolicy: S.optional(S.String),
           redactCallerExecutions: S.optional(S.Boolean),
           availableInMCP: S.optional(S.Boolean),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
           credentialResolverId: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkflowPublishPublicDtoGeneratedSettings" });
@@ -18129,20 +19101,20 @@ function __c75(j: number): any {
           versionCounter: S.Number,
           sourceWorkflowId: S.NullOr(S.String),
           triggerCount: S.Number,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
-          settings: S.NullOr(__S(2401, __c75, 1)),
+          nodeGroups: __S(357, __c11, 5),
+          settings: S.NullOr(__S(3553, __c111, 1)),
           staticData: S.NullOr(S.Unknown),
           pinData: S.optional(S.NullOr(S.Unknown)),
-          meta: S.NullOr(__S(352, __c11, 0)),
-          tags: S.optional(__S(480, __c15, 0)),
-          activeVersion: S.NullOr(__S(384, __c12, 0)),
+          meta: S.NullOr(__S(384, __c12, 0)),
+          tags: S.optional(__S(512, __c16, 0)),
+          activeVersion: S.NullOr(__S(416, __c13, 0)),
         }),
       ).annotate({ identifier: "WorkflowPublishPublicDtoGenerated" });
   }
 }
-function __c76(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18160,7 +19132,30 @@ function __c76(j: number): any {
       });
   }
 }
-function __c77(j: number): any {
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          promotionEnvironmentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          expectedSource: __S(7936, __c248, 0),
+          expectedPreviewRevision: S.optional(S.String),
+          confirmDestructiveChanges: S.optional(S.Boolean),
+          confirmMissingDependencies: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/promotions/environments/{promotionEnvironmentId}/apply/continue",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ContinueApplyPackageRequest" });
+  }
+}
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18170,7 +19165,7 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "PushSourceControlRequestFileNamesItem" });
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(3648, __c114, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18178,13 +19173,13 @@ function __c77(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           commitMessage: S.String,
-          fileNames: __S(2465, __c77, 1),
+          fileNames: __S(3649, __c114, 1),
           force: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/source-control/push", code: 200 })),
       ).annotate({ identifier: "PushSourceControlRequest" });
   }
 }
-function __c78(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18195,46 +19190,18 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "PutCredentialTypeInstancePolicyRequestRulesItem" });
     case 1:
-      return S.Array(__S(2496, __c78, 0));
+      return S.Array(__S(3680, __c115, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(2497, __c78, 1),
+          rules: __S(3681, __c115, 1),
           defaultAction: S.String,
           version: S.Number,
         }).pipe(T.Http({ method: "PUT", uri: "/credential-type-policies/instance", code: 200 })),
       ).annotate({ identifier: "PutCredentialTypeInstancePolicyRequest" });
   }
 }
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          action: S.String,
-          selector: S.Unknown,
-        }),
-      ).annotate({
-        identifier: "CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedRulesItem",
-      });
-    case 1:
-      return S.Array(__S(2528, __c79, 0));
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          scopeId: S.NullOr(S.String),
-          rules: __S(2529, __c79, 1),
-          defaultAction: S.String,
-          version: S.Number,
-          warnings: __S(2530, __c79, 2),
-        }),
-      ).annotate({ identifier: "CredentialTypePolicyEffectiveWriteResultPublicDtoGenerated" });
-  }
-}
-function __c80(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18245,12 +19212,12 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "PutCredentialTypeProjectPolicyRequestRulesItem" });
     case 1:
-      return S.Array(__S(2560, __c80, 0));
+      return S.Array(__S(3712, __c116, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
-          rules: __S(2561, __c80, 1),
+          rules: __S(3713, __c116, 1),
           defaultAction: S.String,
           version: S.Number,
         }).pipe(
@@ -18263,7 +19230,29 @@ function __c80(j: number): any {
       ).annotate({ identifier: "PutCredentialTypeProjectPolicyRequest" });
   }
 }
-function __c81(j: number): any {
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          scope: S.String.pipe(T.Label()),
+          policyId: S.NullOr(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/execution-limits/scopes/{scope}", code: 200 })),
+      ).annotate({ identifier: "PutExecutionLimitScopePolicyRequest" });
+  }
+}
+function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          periodUnit: S.String,
+          maxExecutions: S.NullOr(S.Number),
+        }).pipe(T.Http({ method: "PUT", uri: "/execution-limits/instance", code: 200 })),
+      ).annotate({ identifier: "PutInstanceExecutionLimitRequest" });
+  }
+}
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18274,44 +19263,18 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "PutNodeTypeInstancePolicyRequestRulesItem" });
     case 1:
-      return S.Array(__S(2592, __c81, 0));
+      return S.Array(__S(3808, __c119, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(2593, __c81, 1),
+          rules: __S(3809, __c119, 1),
           defaultAction: S.String,
           version: S.Number,
         }).pipe(T.Http({ method: "PUT", uri: "/node-type-policies/instance", code: 200 })),
       ).annotate({ identifier: "PutNodeTypeInstancePolicyRequest" });
   }
 }
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          action: S.String,
-          selector: S.Unknown,
-        }),
-      ).annotate({ identifier: "PolicyEffectiveWriteResultPublicDtoGeneratedRulesItem" });
-    case 1:
-      return S.Array(__S(2624, __c82, 0));
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          scopeId: S.NullOr(S.String),
-          rules: __S(2625, __c82, 1),
-          defaultAction: S.String,
-          version: S.Number,
-          warnings: __S(2626, __c82, 2),
-        }),
-      ).annotate({ identifier: "PolicyEffectiveWriteResultPublicDtoGenerated" });
-  }
-}
-function __c83(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18322,12 +19285,12 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "PutNodeTypeProjectPolicyRequestRulesItem" });
     case 1:
-      return S.Array(__S(2656, __c83, 0));
+      return S.Array(__S(3840, __c120, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
-          rules: __S(2657, __c83, 1),
+          rules: __S(3841, __c120, 1),
           defaultAction: S.String,
           version: S.Number,
         }).pipe(
@@ -18336,39 +19299,20 @@ function __c83(j: number): any {
       ).annotate({ identifier: "PutNodeTypeProjectPolicyRequest" });
   }
 }
-function __c84(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          promotionEnvironmentId: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
+          projectId: S.String.pipe(T.Label()),
+          body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/promotions/environments/{promotionEnvironmentId}/connect",
-            code: 200,
-          }),
+          T.Http({ method: "PUT", uri: "/execution-limits/projects/{projectId}", code: 200 }),
         ),
-      ).annotate({ identifier: "ConnectPromotionCheckoutRequest" });
+      ).annotate({ identifier: "PutProjectExecutionLimitRequest" });
   }
 }
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          environmentId: S.String,
-          direction: S.String,
-          branchName: S.String,
-          hasCheckout: S.Boolean,
-        }),
-      ).annotate({ identifier: "PromotionCheckoutPublicDtoGenerated" });
-  }
-}
-function __c86(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18385,13 +19329,13 @@ function __c86(j: number): any {
       ).annotate({ identifier: "RemoveProjectFromPromotionEnvironmentRequest" });
   }
 }
-function __c87(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           scopeId: S.String.pipe(T.Label()),
-          attachments: __S(2817, __c88, 1),
+          attachments: __S(3969, __c124, 1),
           version: S.Number,
         }).pipe(
           T.Http({
@@ -18403,7 +19347,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "ReplaceCredentialTypePolicyAttachmentsRequest" });
   }
 }
-function __c88(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18414,16 +19358,42 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "ReplaceCredentialTypePolicyAttachmentsRequestAttachmentsItem" });
     case 1:
-      return S.Array(__S(2816, __c88, 0));
+      return S.Array(__S(3968, __c124, 0));
   }
 }
-function __c89(j: number): any {
+function __c125(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          workflowIds: S.optional(__S(0, __c0, 0)),
+          folderIds: S.optional(__S(0, __c0, 0)),
+          credentialIds: S.optional(__S(0, __c0, 0)),
+          expectedSource: __S(7936, __c248, 0),
+          expectedPreviewRevision: S.optional(S.String),
+          confirmDestructiveChanges: S.optional(S.Boolean),
+          confirmMissingDependencies: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/promotions/projects/{projectId}/apply/continue",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ContinueApplyProjectSelectionRequest" });
+  }
+}
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           scopeId: S.String.pipe(T.Label()),
-          attachments: __S(2817, __c88, 1),
+          attachments: __S(3969, __c124, 1),
           version: S.Number,
         }).pipe(
           T.Http({
@@ -18435,7 +19405,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "ReplaceNodeTypePolicyAttachmentsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18452,7 +19422,7 @@ function __c90(j: number): any {
         S.Struct({
           id: S.Number,
           vote: S.NullOr(S.String),
-          tags: __S(7553, __c236, 1),
+          tags: __S(9313, __c291, 1),
         }),
       ).annotate({ identifier: "RetryExecutionResponseAnnotation" });
     case 2:
@@ -18466,16 +19436,42 @@ function __c90(j: number): any {
           retryOf: S.NullOr(S.String),
           status: S.String,
           waitTill: S.optional(S.NullOr(S.String)),
-          data: S.optional(__S(7073, __c221, 1)),
+          data: S.optional(__S(8673, __c271, 1)),
           workflowData: S.optional(__S(192, __c6, 0)),
-          customData: S.optional(__S(7040, __c220, 0)),
-          annotation: S.optional(__S(2881, __c90, 1)),
+          customData: S.optional(__S(8640, __c270, 0)),
+          annotation: S.optional(__S(4065, __c127, 1)),
           storedAt: S.String,
         }),
       ).annotate({ identifier: "RetryExecutionResponse" });
   }
 }
-function __c91(j: number): any {
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          message: S.String,
+          sessionId: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/agents/{agentId}/run", code: 200 })),
+      ).annotate({ identifier: "RunAgentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          response: S.String,
+          sessionId: S.String,
+          executionId: S.String,
+          status: S.String,
+          usage: __S(2880, __c90, 0),
+          error: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RunAgentResponse" });
+  }
+}
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18488,36 +19484,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "RunLdapSyncRequest" });
   }
 }
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          nodeName: S.String,
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "RunWorkflowRequestDestinationNode" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          workflowId: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          runData: __S(192, __c6, 0),
-          destinationNode: __S(2944, __c92, 0),
-          dirtyNodeNames: S.optional(__S(32, __c1, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/workflows/{workflowId}/run", code: 200 })),
-      ).annotate({ identifier: "RunWorkflowRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          executionId: S.String,
-        }),
-      ).annotate({ identifier: "RunWorkflowResponse" });
-  }
-}
-function __c93(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18527,7 +19494,7 @@ function __c93(j: number): any {
           discoveryEndpoint: S.String,
           loginEnabled: S.Boolean,
           prompt: S.String,
-          authenticationContextClassReference: __S(32, __c1, 0),
+          authenticationContextClassReference: __S(0, __c0, 0),
           additionalScopes: S.String,
           emailVerifiedRequired: S.Boolean,
           rpInitiatedLogoutEnabled: S.Boolean,
@@ -18535,7 +19502,34 @@ function __c93(j: number): any {
       ).annotate({ identifier: "SetOidcConfigurationRequest" });
   }
 }
-function __c94(j: number): any {
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agentId: S.String.pipe(T.Label()),
+          executionId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/agents/{agentId}/executions/{executionId}/stop",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StopAgentExecutionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          executionId: S.String,
+          status: S.Unknown,
+        }),
+      ).annotate({ identifier: "StopAgentExecutionResponse" });
+  }
+}
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18558,7 +19552,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "StopExecutionResponse" });
   }
 }
-function __c95(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18566,7 +19560,7 @@ function __c95(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          status: __S(6336, __c198, 0),
+          status: __S(7840, __c245, 0),
           workflowId: S.optional(S.String),
           startedAfter: S.optional(S.String),
           startedBefore: S.optional(S.String),
@@ -18580,7 +19574,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "StopManyExecutionsResponse" });
   }
 }
-function __c96(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18597,29 +19591,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "TestCredentialResponse" });
   }
 }
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          promotionEnvironmentId: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          expectedSource: __S(6752, __c211, 0),
-          expectedPreviewRevision: S.optional(S.String),
-          confirmDestructiveChanges: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/promotions/environments/{promotionEnvironmentId}/apply/continue",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ContinueApplyPackageRequest" });
-  }
-}
-function __c98(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18641,7 +19613,24 @@ function __c98(j: number): any {
       ).annotate({ identifier: "TestLogStreamingDestinationResponse" });
   }
 }
-function __c99(j: number): any {
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          name: S.String,
+          projectId: S.optional(S.String),
+          config: S.optional(S.Unknown),
+          tools: S.optional(__S(9026, __c282, 2)),
+          availableInMCP: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/agents", code: 200 })),
+      ).annotate({ identifier: "CreateAgentRequest" });
+  }
+}
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18663,7 +19652,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "TestOtelTraceResponse" });
   }
 }
-function __c100(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18674,7 +19663,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "TransferCredentialRequest" });
   }
 }
-function __c101(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18685,7 +19674,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "TransferWorkflowRequest" });
   }
 }
-function __c102(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18695,7 +19684,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "UnarchiveAgentRequest" });
   }
 }
-function __c103(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18705,7 +19694,24 @@ function __c103(j: number): any {
       ).annotate({ identifier: "UnarchiveWorkflowRequest" });
   }
 }
-function __c104(j: number): any {
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+          projectIds: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/execution-limits/policies/{policyId}/projects",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnassignExecutionLimitPolicyProjectsRequest" });
+  }
+}
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18715,7 +19721,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UninstallPackageRequest" });
   }
 }
-function __c105(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18725,7 +19731,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "UnpublishAgentRequest" });
   }
 }
-function __c106(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18735,7 +19741,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "UnpublishWorkflowRequest" });
   }
 }
-function __c107(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18765,36 +19771,58 @@ function __c107(j: number): any {
           skillHashes: S.optional(S.Unknown),
           outdatedSkillIds: S.optional(S.Unknown),
           skillVersions: S.optional(S.Unknown),
+          collectTraces: S.optional(S.Unknown),
           adopted: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "PUT", uri: "/agents/{agentId}", code: 200 })),
       ).annotate({ identifier: "UpdateAgentRequest" });
   }
 }
-function __c108(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.String.pipe(T.Label()),
+          message: S.String,
+          reason: S.optional(S.String),
+          versionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Error403Body" });
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          workflowIds: S.optional(__S(32, __c1, 0)),
-          folderIds: S.optional(__S(32, __c1, 0)),
-          expectedSource: __S(6752, __c211, 0),
-          expectedPreviewRevision: S.optional(S.String),
-          confirmDestructiveChanges: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/promotions/projects/{projectId}/apply/continue",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ContinueApplyProjectSelectionRequest" });
+          content: S.String,
+          scope: S.String,
+          projectId: S.optional(S.NullOr(S.String)),
+          userId: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/ai-preferences", code: 200 })),
+      ).annotate({ identifier: "CreateAiPreferenceRequest" });
   }
 }
-function __c109(j: number): any {
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          content: S.String,
+          scope: S.String,
+          userId: S.NullOr(S.String),
+          projectId: S.NullOr(S.String),
+          source: S.String,
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "AiPreferencePublicDtoGenerated" });
+  }
+}
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18808,7 +19836,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdateAiPreferenceRequest" });
   }
 }
-function __c110(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18825,7 +19853,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdateCredentialRequest" });
   }
 }
-function __c111(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18836,12 +19864,12 @@ function __c111(j: number): any {
         }),
       ).annotate({ identifier: "UpdateCredentialTypePolicyDocumentRequestRulesItem" });
     case 1:
-      return S.Array(__S(3552, __c111, 0));
+      return S.Array(__S(4864, __c152, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           policyId: S.String.pipe(T.Label()),
-          rules: __S(3553, __c111, 1),
+          rules: __S(4865, __c152, 1),
           version: S.Number,
         }).pipe(
           T.Http({
@@ -18853,7 +19881,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateCredentialTypePolicyDocumentRequest" });
   }
 }
-function __c112(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18864,7 +19892,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "UpdateDataTableRequest" });
   }
 }
-function __c113(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18883,7 +19911,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "UpdateDataTableColumnRequest" });
   }
 }
-function __c114(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18894,12 +19922,12 @@ function __c114(j: number): any {
         }),
       ).annotate({ identifier: "UpdateDataTableRowsRequestFilterFiltersItem" });
     case 1:
-      return S.Array(__S(3648, __c114, 0));
+      return S.Array(__S(4960, __c155, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.Unknown),
-          filters: __S(3649, __c114, 1),
+          filters: __S(4961, __c155, 1),
         }),
       ).annotate({ identifier: "UpdateDataTableRowsRequestFilter" });
     case 3:
@@ -18908,8 +19936,8 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataTableId: S.String.pipe(T.Label()),
-          filter: __S(3650, __c114, 2),
-          data: __S(3651, __c114, 3),
+          filter: __S(4962, __c155, 2),
+          data: __S(4963, __c155, 3),
           returnData: S.optional(S.Boolean),
           dryRun: S.optional(S.Boolean),
         }).pipe(
@@ -18922,24 +19950,39 @@ function __c114(j: number): any {
       });
   }
 }
-function __c115(j: number): any {
+function __c156(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          periodUnit: S.optional(S.String),
+          maxExecutions: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/execution-limits/policies/{policyId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateExecutionLimitPolicyRequest" });
+  }
+}
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           executionId: S.Number.pipe(T.Label()),
-          body: __S(3712, __c116, 0).pipe(T.HttpBody()),
+          body: __S(5056, __c158, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/executions/{executionId}/tags", code: 200 })),
       ).annotate({ identifier: "UpdateExecutionTagsRequest" });
   }
 }
-function __c116(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1728, __c54, 0));
+      return S.Array(__S(2592, __c81, 0));
   }
 }
-function __c117(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18954,7 +19997,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "UpdateFolderRequest" });
   }
 }
-function __c118(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18984,7 +20027,46 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UpdateLdapConfigurationRequest" });
   }
 }
-function __c119(j: number): any {
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          id: S.optional(S.String),
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          data: __S(192, __c6, 0).pipe(T.SensitiveValue({})),
+          isResolvable: S.optional(S.Boolean),
+          projectId: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/credentials", code: 200 })),
+      ).annotate({ identifier: "CreateCredentialRequest" });
+  }
+}
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+          isManaged: S.Boolean,
+          isGlobal: S.Boolean,
+          isResolvable: S.Boolean,
+          resolvableAllowFallback: S.Boolean,
+          resolverId: S.NullOr(S.String),
+          createdAt: S.String,
+          updatedAt: S.String,
+          description: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "CredentialPublicDtoGenerated" });
+  }
+}
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19001,39 +20083,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "UpdateLogStreamingDestinationRequest" });
   }
 }
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "CreateAgentRequestToolsValueDescriptor" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String,
-          descriptor: __S(3840, __c120, 0),
-        }),
-      ).annotate({ identifier: "CreateAgentRequestToolsValue" });
-    case 2:
-      return S.Record(S.String, __S(3841, __c120, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          name: S.String,
-          projectId: S.optional(S.String),
-          config: S.optional(S.Unknown),
-          tools: S.optional(__S(3842, __c120, 2)),
-          availableInMCP: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/agents", code: 200 })),
-      ).annotate({ identifier: "CreateAgentRequest" });
-  }
-}
-function __c121(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19044,12 +20094,12 @@ function __c121(j: number): any {
         }),
       ).annotate({ identifier: "UpdateNodeTypePolicyDocumentRequestRulesItem" });
     case 1:
-      return S.Array(__S(3872, __c121, 0));
+      return S.Array(__S(5248, __c164, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           policyId: S.String.pipe(T.Label()),
-          rules: __S(3873, __c121, 1),
+          rules: __S(5249, __c164, 1),
           version: S.Number,
         }).pipe(
           T.Http({ method: "PUT", uri: "/node-type-policies/policies/{policyId}", code: 200 }),
@@ -19057,7 +20107,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "UpdateNodeTypePolicyDocumentRequest" });
   }
 }
-function __c122(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19079,7 +20129,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "UpdateOtelSettingsRequest" });
   }
 }
-function __c123(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19090,7 +20140,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "UpdatePackageRequest" });
   }
 }
-function __c124(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19101,7 +20151,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c125(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19109,14 +20159,14 @@ function __c125(j: number): any {
           schemaVersion: S.Number,
           remoteUrl: S.String,
         }),
-      ).annotate({ identifier: "CreatePromotionEnvironmentRequestBodyCase0Remote" });
+      ).annotate({ identifier: "CreatePromotionApplyEnvironmentGeneratedRemote" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           promotionEnvironmentId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           providerId: S.optional(S.String),
-          remote: S.optional(__S(4000, __c125, 0)),
+          remote: S.optional(__S(5376, __c168, 0)),
           settings: S.optional(S.Unknown),
         }).pipe(
           T.Http({
@@ -19128,7 +20178,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "UpdatePromotionEnvironmentRequest" });
   }
 }
-function __c126(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19136,26 +20186,29 @@ function __c126(j: number): any {
           promotionProviderId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           auth: S.optional(S.Unknown),
-          config: S.optional(__S(5088, __c159, 0)),
+          config: S.optional(__S(6400, __c200, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/promotions/providers/{promotionProviderId}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdatePromotionProviderRequest" });
   }
 }
-function __c127(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          whoCanPromote: S.String,
-          whoCanApprove: S.String,
-          whoCanApply: S.String,
-        }).pipe(T.Http({ method: "PUT", uri: "/promotions/settings", code: 200 })),
+          whoCanPromote: S.optional(S.String),
+          whoCanApprove: S.optional(S.String),
+          whoCanApply: S.optional(S.String),
+          reviewsEnabled: S.optional(S.Boolean),
+          requireApproval: S.optional(S.String),
+          projectEnvironments: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "PATCH", uri: "/promotions/settings", code: 200 })),
       ).annotate({ identifier: "UpdatePromotionSettingsRequest" });
   }
 }
-function __c128(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19173,7 +20226,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "UpdateRateLimitSettingsRequest" });
   }
 }
-function __c129(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19181,12 +20234,72 @@ function __c129(j: number): any {
           roleSlug: S.String.pipe(T.Label()),
           displayName: S.String,
           description: S.NullOr(S.String),
-          scopes: __S(32, __c1, 0),
+          scopes: __S(0, __c0, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/roles/{roleSlug}", code: 200 })),
       ).annotate({ identifier: "UpdateRoleRequest" });
   }
 }
-function __c130(j: number): any {
+function __c173(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          selector: S.Unknown,
+        }),
+      ).annotate({ identifier: "CreateCredentialTypePolicyDocumentRequestRulesItem" });
+    case 1:
+      return S.Array(__S(5536, __c173, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          rules: __S(5537, __c173, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/credential-type-policies/policies", code: 200 })),
+      ).annotate({ identifier: "CreateCredentialTypePolicyDocumentRequest" });
+  }
+}
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          action: S.String,
+          selector: S.Unknown,
+        }),
+      ).annotate({
+        identifier: "CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItem",
+      });
+    case 1:
+      return S.Array(__S(5568, __c174, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          rules: __S(5569, __c174, 1),
+          version: S.Number,
+          updatedBy: S.String,
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicy" });
+    case 3:
+      return S.Array(S.Unknown);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          policy: __S(5570, __c174, 2),
+          warnings: __S(5571, __c174, 3),
+        }),
+      ).annotate({ identifier: "CredentialTypePolicyDocumentWriteResultPublicDtoGenerated" });
+  }
+}
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19194,52 +20307,19 @@ function __c130(j: number): any {
           roleMappingRuleId: S.String.pipe(T.Label()),
           expression: S.optional(S.String),
           role: S.optional(S.String),
-          projectIds: S.optional(__S(32, __c1, 0)),
+          projectIds: S.optional(__S(0, __c0, 0)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/role-mapping-rules/{roleMappingRuleId}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateRoleMappingRuleRequest" });
   }
 }
-function __c131(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          content: S.String,
-          scope: S.String,
-          projectId: S.optional(S.NullOr(S.String)),
-          userId: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/ai-preferences", code: 200 })),
-      ).annotate({ identifier: "CreateAiPreferenceRequest" });
-  }
-}
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          content: S.String,
-          scope: S.String,
-          userId: S.NullOr(S.String),
-          projectId: S.NullOr(S.String),
-          source: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "AiPreferencePublicDtoGenerated" });
-  }
-}
-function __c133(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          mapping: __S(1088, __c34, 0),
+          mapping: __S(1856, __c58, 0),
           metadata: S.String,
           metadataUrl: S.String,
           ignoreSSL: S.Boolean,
@@ -19253,7 +20333,7 @@ function __c133(j: number): any {
           signingPrivateKey: S.String.pipe(T.SensitiveValue({})),
           signingCertificate: S.String,
           acsBinding: S.String,
-          signatureConfig: __S(1090, __c34, 2),
+          signatureConfig: __S(1858, __c58, 2),
           relayState: S.String,
           entityID: S.optional(S.String),
           returnUrl: S.optional(S.String),
@@ -19261,14 +20341,14 @@ function __c133(j: number): any {
       ).annotate({ identifier: "UpdateSamlConfigurationRequest" });
   }
 }
-function __c134(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           personalSpacePublishing: S.Boolean,
           personalSpaceSharing: S.Boolean,
-          redactionEnforcement: __S(1152, __c36, 0),
+          redactionEnforcement: __S(1920, __c60, 0),
           publishedPersonalWorkflowsCount: S.optional(S.Number),
           sharedPersonalWorkflowsCount: S.optional(S.Number),
           sharedPersonalCredentialsCount: S.optional(S.Number),
@@ -19276,7 +20356,31 @@ function __c134(j: number): any {
       ).annotate({ identifier: "UpdateSecurityPolicyRequest" });
   }
 }
-function __c135(j: number): any {
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skillId: S.String.pipe(T.Label()),
+          name: S.String,
+          description: S.String,
+          instructions: S.String,
+          references: __S(6593, __c206, 1),
+          scope: S.String,
+          projectId: S.NullOr(S.String),
+          availableToAssistant: S.Boolean,
+          availableToMCP: S.Boolean,
+          skillHash: S.String,
+          id: S.optional(S.String),
+          source: S.optional(S.String),
+          latestVersion: S.optional(S.Number),
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/skills/{skillId}", code: 200 })),
+      ).annotate({ identifier: "UpdateSkillRequest" });
+  }
+}
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19296,7 +20400,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "UpdateTagResponse" });
   }
 }
-function __c136(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19309,7 +20413,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "UpdateVariableRequest" });
   }
 }
-function __c137(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19317,14 +20421,14 @@ function __c137(j: number): any {
           workflowId: S.String.pipe(T.Label()),
           publishIfActive: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
           name: S.String,
-          nodes: __S(5409, __c169, 1),
+          nodes: __S(6785, __c212, 1),
           connections: S.Unknown,
-          settings: __S(5410, __c169, 2),
-          nodeGroups: S.optional(__S(325, __c10, 5)),
+          settings: __S(6786, __c212, 2),
+          nodeGroups: S.optional(__S(357, __c11, 5)),
           staticData: S.optional(S.Unknown),
           pinData: S.optional(S.NullOr(__S(192, __c6, 0))),
           parentFolderId: S.optional(S.NullOr(S.String)),
-          shared: S.optional(__S(5413, __c169, 5)),
+          shared: S.optional(__S(6789, __c212, 5)),
           description: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/workflows/{workflowId}", code: 200 })),
       ).annotate({ identifier: "UpdateWorkflowRequest" });
@@ -19348,7 +20452,7 @@ function __c137(j: number): any {
           redactionPolicy: S.optional(S.String),
           redactCallerExecutions: S.optional(S.Boolean),
           availableInMCP: S.optional(S.Boolean),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
           credentialResolverId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateWorkflowResponseSettings" });
@@ -19357,16 +20461,16 @@ function __c137(j: number): any {
         S.Struct({
           versionId: S.String,
           workflowId: S.String,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
+          nodeGroups: __S(357, __c11, 5),
           authors: S.String,
           name: S.NullOr(S.String),
           description: S.NullOr(S.String),
           autosaved: S.Boolean,
           createdAt: S.String,
           updatedAt: S.String,
-          workflowPublishHistory: S.optional(__S(417, __c13, 1)),
+          workflowPublishHistory: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "UpdateWorkflowResponseActiveVersion" });
     case 3:
@@ -19384,31 +20488,31 @@ function __c137(j: number): any {
           versionCounter: S.Number,
           sourceWorkflowId: S.NullOr(S.String),
           triggerCount: S.Number,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
-          settings: S.NullOr(__S(4385, __c137, 1)),
+          nodeGroups: __S(357, __c11, 5),
+          settings: S.NullOr(__S(5793, __c181, 1)),
           staticData: S.NullOr(S.Unknown),
           pinData: S.optional(S.NullOr(S.Unknown)),
-          meta: S.NullOr(__S(352, __c11, 0)),
-          tags: S.optional(__S(480, __c15, 0)),
-          activeVersion: S.NullOr(__S(4386, __c137, 2)),
+          meta: S.NullOr(__S(384, __c12, 0)),
+          tags: S.optional(__S(512, __c16, 0)),
+          activeVersion: S.NullOr(__S(5794, __c181, 2)),
         }),
       ).annotate({ identifier: "UpdateWorkflowResponse" });
   }
 }
-function __c138(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           workflowId: S.String.pipe(T.Label()),
-          body: __S(3712, __c116, 0).pipe(T.HttpBody()),
+          body: __S(5056, __c158, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/workflows/{workflowId}/tags", code: 200 })),
       ).annotate({ identifier: "UpdateWorkflowTagsRequest" });
   }
 }
-function __c139(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19419,12 +20523,12 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "UpsertDataTableRowRequestFilterFiltersItem" });
     case 1:
-      return S.Array(__S(4448, __c139, 0));
+      return S.Array(__S(5856, __c183, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.Unknown),
-          filters: __S(4449, __c139, 1),
+          filters: __S(5857, __c183, 1),
         }),
       ).annotate({ identifier: "UpsertDataTableRowRequestFilter" });
     case 3:
@@ -19436,8 +20540,8 @@ function __c139(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          filter: __S(4450, __c139, 2),
-          data: __S(4451, __c139, 3),
+          filter: __S(5858, __c183, 2),
+          data: __S(5859, __c183, 3),
           returnData: S.optional(S.Boolean),
           dryRun: S.optional(S.Boolean),
         }).pipe(
@@ -19450,118 +20554,7 @@ function __c139(j: number): any {
       });
   }
 }
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.String,
-          reason: S.optional(S.String),
-          versionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Error403Body" });
-  }
-}
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          id: S.optional(S.String),
-          name: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          data: __S(192, __c6, 0).pipe(T.SensitiveValue({})),
-          isResolvable: S.optional(S.Boolean),
-          projectId: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/credentials", code: 200 })),
-      ).annotate({ identifier: "CreateCredentialRequest" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
-          isManaged: S.Boolean,
-          isGlobal: S.Boolean,
-          isResolvable: S.Boolean,
-          resolvableAllowFallback: S.Boolean,
-          resolverId: S.NullOr(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
-          description: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CredentialPublicDtoGenerated" });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          action: S.String,
-          selector: S.Unknown,
-        }),
-      ).annotate({ identifier: "CreateCredentialTypePolicyDocumentRequestRulesItem" });
-    case 1:
-      return S.Array(__S(4576, __c143, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          rules: __S(4577, __c143, 1),
-        }).pipe(T.Http({ method: "POST", uri: "/credential-type-policies/policies", code: 200 })),
-      ).annotate({ identifier: "CreateCredentialTypePolicyDocumentRequest" });
-  }
-}
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          action: S.String,
-          selector: S.Unknown,
-        }),
-      ).annotate({
-        identifier: "CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItem",
-      });
-    case 1:
-      return S.Array(__S(4608, __c144, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          rules: __S(4609, __c144, 1),
-          version: S.Number,
-          updatedBy: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicy" });
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          policy: __S(4610, __c144, 2),
-          warnings: __S(4611, __c144, 3),
-        }),
-      ).annotate({ identifier: "CredentialTypePolicyDocumentWriteResultPublicDtoGenerated" });
-  }
-}
-function __c145(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19572,7 +20565,7 @@ function __c145(j: number): any {
         }),
       ).annotate({ identifier: "CreateDataTableRequestColumnsItem" });
     case 1:
-      return S.Array(__S(4640, __c145, 0));
+      return S.Array(__S(5888, __c184, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19580,7 +20573,7 @@ function __c145(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           name: S.String,
-          columns: __S(4641, __c145, 1),
+          columns: __S(5889, __c184, 1),
           projectId: S.optional(S.String),
           fileId: S.optional(S.String),
           hasHeaders: S.optional(S.Boolean),
@@ -19588,7 +20581,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "CreateDataTableRequest" });
   }
 }
-function __c146(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19602,13 +20595,13 @@ function __c146(j: number): any {
         }),
       ).annotate({ identifier: "DataTablePublicDtoGeneratedColumnsItem" });
     case 1:
-      return S.Array(__S(4672, __c146, 0));
+      return S.Array(__S(5920, __c185, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
-          columns: __S(4673, __c146, 1),
+          columns: __S(5921, __c185, 1),
           projectId: S.String,
           createdAt: S.String,
           updatedAt: S.String,
@@ -19617,7 +20610,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "DataTablePublicDtoGenerated" });
   }
 }
-function __c147(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19633,7 +20626,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "CreateDataTableColumnRequest" });
   }
 }
-function __c148(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19649,12 +20642,12 @@ function __c148(j: number): any {
       ).annotate({ identifier: "DataTableColumnPublicDtoGenerated" });
   }
 }
-function __c149(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(6016, __c188, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19662,7 +20655,7 @@ function __c149(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          data: __S(4769, __c149, 1),
+          data: __S(6017, __c188, 1),
           returnType: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/data-tables/{dataTableId}/rows", code: 200 })),
       ).annotate({ identifier: "CreateDataTableRowsRequest" });
@@ -19672,7 +20665,36 @@ function __c149(j: number): any {
       });
   }
 }
-function __c150(j: number): any {
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          name: S.String,
+          periodUnit: S.String,
+          maxExecutions: S.NullOr(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/execution-limits/policies", code: 200 })),
+      ).annotate({ identifier: "CreateExecutionLimitPolicyRequest" });
+  }
+}
+function __c190(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          periodUnit: S.String,
+          maxExecutions: S.NullOr(S.Number),
+          projectCount: S.Number,
+        }),
+      ).annotate({ identifier: "ExecutionLimitPolicyDtoGenerated" });
+  }
+}
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19687,7 +20709,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "CreateFolderRequest" });
   }
 }
-function __c151(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19700,7 +20722,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "CreateLogStreamingDestinationRequest" });
   }
 }
-function __c152(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -19708,7 +20730,7 @@ function __c152(j: number): any {
       });
   }
 }
-function __c153(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19719,19 +20741,19 @@ function __c153(j: number): any {
         }),
       ).annotate({ identifier: "CreateNodeTypePolicyDocumentRequestRulesItem" });
     case 1:
-      return S.Array(__S(4896, __c153, 0));
+      return S.Array(__S(6208, __c194, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          rules: __S(4897, __c153, 1),
+          rules: __S(6209, __c194, 1),
         }).pipe(T.Http({ method: "POST", uri: "/node-type-policies/policies", code: 200 })),
       ).annotate({ identifier: "CreateNodeTypePolicyDocumentRequest" });
   }
 }
-function __c154(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19742,13 +20764,13 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItem" });
     case 1:
-      return S.Array(__S(4928, __c154, 0));
+      return S.Array(__S(6240, __c195, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           kind: S.String,
-          rules: __S(4929, __c154, 1),
+          rules: __S(6241, __c195, 1),
           version: S.Number,
           updatedBy: S.String,
           createdAt: S.String,
@@ -19760,13 +20782,13 @@ function __c154(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          policy: __S(4930, __c154, 2),
-          warnings: __S(4931, __c154, 3),
+          policy: __S(6242, __c195, 2),
+          warnings: __S(6243, __c195, 3),
         }),
       ).annotate({ identifier: "PolicyDocumentWriteResultPublicDtoGenerated" });
   }
 }
-function __c155(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19776,9 +20798,9 @@ function __c155(j: number): any {
           ),
           name: S.String,
           id: S.optional(S.String),
-          icon: S.optional(S.NullOr(__S(256, __c8, 0))),
+          icon: S.optional(S.NullOr(__S(224, __c7, 0))),
           description: S.optional(S.NullOr(S.String)),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
     case 1:
@@ -19787,19 +20809,19 @@ function __c155(j: number): any {
           id: S.String,
           name: S.String,
           type: S.String,
-          icon: S.NullOr(__S(256, __c8, 0)),
+          icon: S.NullOr(__S(224, __c7, 0)),
           description: S.NullOr(S.String),
-          customTelemetryTags: __S(225, __c7, 1),
+          customTelemetryTags: __S(257, __c8, 1),
           creatorId: S.NullOr(S.String),
           createdAt: S.String,
           updatedAt: S.String,
           role: S.String,
-          scopes: __S(32, __c1, 0),
+          scopes: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
-function __c156(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19812,7 +20834,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "CreatePromotionEnvironmentRequest" });
   }
 }
-function __c157(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -19820,7 +20842,7 @@ function __c157(j: number): any {
       });
   }
 }
-function __c158(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19831,7 +20853,7 @@ function __c158(j: number): any {
           name: S.String,
           type: S.String,
           auth: S.Unknown,
-          config: S.optional(__S(5088, __c159, 0)),
+          config: S.optional(__S(6400, __c200, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/promotions/providers", code: 200 })),
       ).annotate({ identifier: "CreatePromotionProviderRequest" });
     case 1:
@@ -19849,13 +20871,13 @@ function __c158(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          provider: __S(5057, __c158, 1),
+          provider: __S(6369, __c199, 1),
           publicKey: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CreatePromotionProviderResponse" });
   }
 }
-function __c159(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19866,7 +20888,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "CreatePromotionProviderRequestConfig" });
   }
 }
-function __c160(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19877,12 +20899,12 @@ function __c160(j: number): any {
           displayName: S.String,
           description: S.optional(S.String),
           roleType: S.String,
-          scopes: __S(32, __c1, 0),
+          scopes: __S(0, __c0, 0),
         }).pipe(T.Http({ method: "POST", uri: "/roles", code: 200 })),
       ).annotate({ identifier: "CreateRoleRequest" });
   }
 }
-function __c161(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19892,14 +20914,14 @@ function __c161(j: number): any {
           description: S.NullOr(S.String),
           systemRole: S.Boolean,
           roleType: S.String,
-          scopes: __S(32, __c1, 0),
+          scopes: __S(0, __c0, 0),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "RolePublicDtoGenerated" });
   }
 }
-function __c162(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19911,12 +20933,12 @@ function __c162(j: number): any {
           role: S.String,
           type: S.String,
           order: S.optional(S.Number),
-          projectIds: S.optional(__S(32, __c1, 0)),
+          projectIds: S.optional(__S(0, __c0, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/role-mapping-rules", code: 200 })),
       ).annotate({ identifier: "CreateRoleMappingRuleRequest" });
   }
 }
-function __c163(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19926,14 +20948,67 @@ function __c163(j: number): any {
           role: S.String,
           type: S.String,
           order: S.Number,
-          projectIds: __S(32, __c1, 0),
+          projectIds: __S(0, __c0, 0),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "RoleMappingRulePublicDtoGenerated" });
   }
 }
-function __c164(j: number): any {
+function __c205(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          name: S.String,
+          description: S.String,
+          instructions: S.String,
+          references: S.optional(__S(6593, __c206, 1)),
+          scope: S.String,
+          projectId: S.optional(S.NullOr(S.String)),
+          availableToAssistant: S.optional(S.Boolean),
+          availableToMCP: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/skills", code: 200 })),
+      ).annotate({ identifier: "CreateSkillRequest" });
+  }
+}
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          content: S.String,
+          isBinary: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateSkillRequestReferencesItem" });
+    case 1:
+      return S.Array(__S(6592, __c206, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          description: S.String,
+          scope: S.String,
+          projectId: S.NullOr(S.String),
+          source: S.String,
+          latestVersion: S.Number,
+          availableToAssistant: S.Boolean,
+          availableToMCP: S.Boolean,
+          createdAt: S.String,
+          updatedAt: S.String,
+          instructions: S.String,
+          references: __S(6593, __c206, 1),
+          skillHash: S.String,
+        }),
+      ).annotate({ identifier: "SkillPublicDtoGenerated" });
+  }
+}
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19946,7 +21021,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "CreateTagRequest" });
   }
 }
-function __c165(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19967,7 +21042,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "CreateTestRunResponse" });
   }
 }
-function __c166(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19977,14 +21052,14 @@ function __c166(j: number): any {
         }),
       ).annotate({ identifier: "CreateUserRequestBodyItem" });
     case 1:
-      return S.Array(__S(5312, __c166, 0));
+      return S.Array(__S(6688, __c209, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          body: __S(5313, __c166, 1).pipe(T.HttpBody()),
+          body: __S(6689, __c209, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/users", code: 200 })),
       ).annotate({ identifier: "CreateUserRequest" });
     case 3:
@@ -20000,19 +21075,19 @@ function __c166(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          user: __S(5315, __c166, 3),
+          user: __S(6691, __c209, 3),
           error: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateUserResponseBodyItem" });
     case 5:
-      return S.Array(__S(5316, __c166, 4));
+      return S.Array(__S(6692, __c209, 4));
     case 6:
-      return S.suspend(() => __S(5317, __c166, 5).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6693, __c209, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateUserResponse",
       });
   }
 }
-function __c167(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20027,7 +21102,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "CreateVariableRequest" });
   }
 }
-function __c168(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20036,15 +21111,15 @@ function __c168(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           name: S.String,
-          nodes: __S(5409, __c169, 1),
+          nodes: __S(6785, __c212, 1),
           connections: S.Unknown,
-          settings: __S(5410, __c169, 2),
-          nodeGroups: S.optional(__S(325, __c10, 5)),
+          settings: __S(6786, __c212, 2),
+          nodeGroups: S.optional(__S(357, __c11, 5)),
           staticData: S.optional(S.Unknown),
           pinData: S.optional(S.NullOr(__S(192, __c6, 0))),
           projectId: S.optional(S.String),
           parentFolderId: S.optional(S.NullOr(S.String)),
-          shared: S.optional(__S(5413, __c169, 5)),
+          shared: S.optional(__S(6789, __c212, 5)),
           description: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/workflows", code: 200 })),
       ).annotate({ identifier: "CreateWorkflowRequest" });
@@ -20068,7 +21143,7 @@ function __c168(j: number): any {
           redactionPolicy: S.optional(S.String),
           redactCallerExecutions: S.optional(S.Boolean),
           availableInMCP: S.optional(S.Boolean),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
           credentialResolverId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateWorkflowResponseSettings" });
@@ -20087,22 +21162,22 @@ function __c168(j: number): any {
           versionCounter: S.Number,
           sourceWorkflowId: S.NullOr(S.String),
           triggerCount: S.Number,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
-          settings: S.NullOr(__S(5377, __c168, 1)),
+          nodeGroups: __S(357, __c11, 5),
+          settings: S.NullOr(__S(6753, __c211, 1)),
           staticData: S.NullOr(S.Unknown),
           pinData: S.optional(S.NullOr(S.Unknown)),
-          meta: S.NullOr(__S(352, __c11, 0)),
-          tags: S.optional(__S(480, __c15, 0)),
-          shared: __S(449, __c14, 1),
-          activeVersion: S.NullOr(__S(384, __c12, 0)),
-          parentFolder: S.NullOr(__S(7904, __c247, 0)),
+          meta: S.NullOr(__S(384, __c12, 0)),
+          tags: S.optional(__S(512, __c16, 0)),
+          shared: __S(481, __c15, 1),
+          activeVersion: S.NullOr(__S(416, __c13, 0)),
+          parentFolder: S.NullOr(__S(8960, __c280, 0)),
         }),
       ).annotate({ identifier: "CreateWorkflowResponse" });
   }
 }
-function __c169(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20122,15 +21197,15 @@ function __c169(j: number): any {
           waitBetweenTries: S.optional(S.Number),
           continueOnFail: S.optional(S.Boolean),
           onError: S.optional(S.String),
-          position: S.optional(__S(320, __c10, 0)),
+          position: S.optional(__S(352, __c11, 0)),
           parameters: S.optional(__S(192, __c6, 0)),
           credentials: S.optional(__S(192, __c6, 0)),
-          customTelemetryTags: S.optional(__S(321, __c10, 1)),
+          customTelemetryTags: S.optional(__S(353, __c11, 1)),
           extendsCredential: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateWorkflowRequestNodesItem" });
     case 1:
-      return S.Array(__S(5408, __c169, 0));
+      return S.Array(__S(6784, __c212, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20151,15 +21226,18 @@ function __c169(j: number): any {
           redactionPolicy: S.optional(S.String),
           redactCallerExecutions: S.optional(S.Boolean),
           availableInMCP: S.optional(S.Boolean),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
           credentialResolverId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateWorkflowRequestSettings" });
     case 3:
       return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
+        S.StructWithRest(
+          S.Struct({
+            name: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
       ).annotate({ identifier: "CreateWorkflowRequestSharedItemProject" });
     case 4:
       return S.suspend(() =>
@@ -20167,14 +21245,14 @@ function __c169(j: number): any {
           role: S.optional(S.String),
           workflowId: S.optional(S.String),
           projectId: S.optional(S.String),
-          project: S.optional(__S(5411, __c169, 3)),
+          project: S.optional(__S(6787, __c212, 3)),
         }),
       ).annotate({ identifier: "CreateWorkflowRequestSharedItem" });
     case 5:
-      return S.Array(__S(5412, __c169, 4));
+      return S.Array(__S(6788, __c212, 4));
   }
 }
-function __c170(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20197,7 +21275,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "DeleteAgentResponse" });
   }
 }
-function __c171(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20207,7 +21285,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "DeleteAiPreferenceRequest" });
   }
 }
-function __c172(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20228,13 +21306,13 @@ function __c172(j: number): any {
           resolverId: S.NullOr(S.String),
           createdAt: S.String,
           updatedAt: S.String,
-          description: S.optional(S.NullOr(S.String)),
+          description: S.NullOr(S.String),
           usageScope: S.String,
         }),
       ).annotate({ identifier: "DeleteCredentialResponse" });
   }
 }
-function __c173(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20250,7 +21328,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "DeleteCredentialTypePolicyDocumentRequest" });
   }
 }
-function __c174(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20260,7 +21338,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "DeleteDataTableRequest" });
   }
 }
-function __c175(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20277,7 +21355,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "DeleteDataTableColumnRequest" });
   }
 }
-function __c176(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20296,7 +21374,7 @@ function __c176(j: number): any {
       });
   }
 }
-function __c177(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20320,7 +21398,7 @@ function __c177(j: number): any {
           workflowId: S.String,
           waitTill: S.NullOr(S.String),
           storedAt: S.String,
-          tracingContext: S.NullOr(__S(5696, __c178, 0)),
+          tracingContext: S.NullOr(__S(7072, __c221, 0)),
           deduplicationKey: S.NullOr(S.String),
           jsonSizeBytes: S.Number,
           binaryDataSizeBytes: S.Number,
@@ -20330,7 +21408,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "DeleteExecutionResponse" });
   }
 }
-function __c178(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20341,59 +21419,19 @@ function __c178(j: number): any {
       ).annotate({ identifier: "DeleteExecutionResponseTracingContext" });
   }
 }
-function __c179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          folderId: S.String.pipe(T.Label()),
-          transferToFolderId: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/projects/{projectId}/folders/{folderId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "DeleteFolderRequest" });
-  }
-}
-function __c180(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destinationId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/settings/log-streaming/destinations/{destinationId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteLogStreamingDestinationRequest" });
-  }
-}
-function __c181(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           policyId: S.String.pipe(T.Label()),
         }).pipe(
-          T.Http({ method: "DELETE", uri: "/node-type-policies/policies/{policyId}", code: 200 }),
+          T.Http({ method: "DELETE", uri: "/execution-limits/policies/{policyId}", code: 200 }),
         ),
-      ).annotate({ identifier: "DeleteNodeTypePolicyDocumentRequest" });
+      ).annotate({ identifier: "DeleteExecutionLimitPolicyRequest" });
   }
 }
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/projects/{projectId}", code: 200 })),
-      ).annotate({ identifier: "DeleteProjectRequest" });
-  }
-}
-function __c183(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20420,7 +21458,71 @@ function __c183(j: number): any {
       ).annotate({ identifier: "AddProjectToPromotionEnvironmentResponse" });
   }
 }
-function __c184(j: number): any {
+function __c224(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          folderId: S.String.pipe(T.Label()),
+          transferToFolderId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/projects/{projectId}/folders/{folderId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteFolderRequest" });
+  }
+}
+function __c225(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          destinationId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/settings/log-streaming/destinations/{destinationId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteLogStreamingDestinationRequest" });
+  }
+}
+function __c226(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/node-type-policies/policies/{policyId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteNodeTypePolicyDocumentRequest" });
+  }
+}
+function __c227(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/projects/{projectId}", code: 200 })),
+      ).annotate({ identifier: "DeleteProjectRequest" });
+  }
+}
+function __c228(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/execution-limits/projects/{projectId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteProjectExecutionLimitRequest" });
+  }
+}
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20436,7 +21538,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "DeletePromotionEnvironmentRequest" });
   }
 }
-function __c185(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20452,7 +21554,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "DeletePromotionProviderRequest" });
   }
 }
-function __c186(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20463,7 +21565,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "DeleteRoleRequest" });
   }
 }
-function __c187(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20475,7 +21577,46 @@ function __c187(j: number): any {
       ).annotate({ identifier: "DeleteRoleMappingRuleRequest" });
   }
 }
-function __c188(j: number): any {
+function __c233(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skillId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/skills/{skillId}", code: 200 })),
+      ).annotate({ identifier: "DeleteSkillRequest" });
+  }
+}
+function __c234(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String,
+          role: S.String,
+        }),
+      ).annotate({ identifier: "AddUsersToProjectRequestRelationsItem" });
+    case 1:
+      return S.Array(__S(7488, __c234, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          relations: __S(7489, __c234, 1),
+        }).pipe(T.Http({ method: "POST", uri: "/projects/{projectId}/users", code: 200 })),
+      ).annotate({ identifier: "AddUsersToProjectRequest" });
+  }
+}
+function __c235(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "AddUsersToProjectResponse" });
+  }
+}
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20485,7 +21626,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "DeleteTagRequest" });
   }
 }
-function __c189(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20496,7 +21637,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest" });
   }
 }
-function __c190(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20509,7 +21650,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "DeleteUserFromProjectRequest" });
   }
 }
-function __c191(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20519,7 +21660,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "DeleteVariableRequest" });
   }
 }
-function __c192(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20547,7 +21688,7 @@ function __c192(j: number): any {
           redactionPolicy: S.optional(S.String),
           redactCallerExecutions: S.optional(S.Boolean),
           availableInMCP: S.optional(S.Boolean),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
           credentialResolverId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteWorkflowResponseSettings" });
@@ -20566,21 +21707,21 @@ function __c192(j: number): any {
           versionCounter: S.Number,
           sourceWorkflowId: S.NullOr(S.String),
           triggerCount: S.Number,
-          nodes: __S(323, __c10, 3),
+          nodes: __S(355, __c11, 3),
           connections: S.Unknown,
-          nodeGroups: __S(325, __c10, 5),
-          settings: S.NullOr(__S(6145, __c192, 1)),
+          nodeGroups: __S(357, __c11, 5),
+          settings: S.NullOr(__S(7681, __c240, 1)),
           staticData: S.NullOr(S.Unknown),
           pinData: S.optional(S.NullOr(S.Unknown)),
-          meta: S.NullOr(__S(352, __c11, 0)),
-          tags: S.optional(__S(480, __c15, 0)),
-          shared: __S(449, __c14, 1),
-          activeVersion: S.optional(S.NullOr(__S(384, __c12, 0))),
+          meta: S.NullOr(__S(384, __c12, 0)),
+          tags: S.optional(__S(512, __c16, 0)),
+          shared: __S(481, __c15, 1),
+          activeVersion: S.optional(S.NullOr(__S(416, __c13, 0))),
         }),
       ).annotate({ identifier: "DeleteWorkflowResponse" });
   }
 }
-function __c193(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20596,36 +21737,27 @@ function __c193(j: number): any {
       ).annotate({ identifier: "DisconnectPromotionCheckoutRequest" });
   }
 }
-function __c194(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String,
-          role: S.String,
-        }),
-      ).annotate({ identifier: "AddUsersToProjectRequestRelationsItem" });
-    case 1:
-      return S.Array(__S(6208, __c194, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
+          policyId: S.String.pipe(T.Label()),
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          relations: __S(6209, __c194, 1),
-        }).pipe(T.Http({ method: "POST", uri: "/projects/{projectId}/users", code: 200 })),
-      ).annotate({ identifier: "AddUsersToProjectRequest" });
+          name: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/execution-limits/policies/{policyId}/duplicate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DuplicateExecutionLimitPolicyRequest" });
   }
 }
-function __c195(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "AddUsersToProjectResponse" });
-  }
-}
-function __c196(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20633,10 +21765,14 @@ function __c196(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          agentIds: S.optional(__S(32, __c1, 0)),
-          workflowIds: S.optional(__S(32, __c1, 0)),
-          folderIds: S.optional(__S(32, __c1, 0)),
-          projectIds: S.optional(__S(32, __c1, 0)),
+          preferenceIds: S.optional(__S(0, __c0, 0)),
+          includePreferences: S.optional(S.Boolean),
+          skillIds: S.optional(__S(0, __c0, 0)),
+          includeSkills: S.optional(S.Boolean),
+          agentIds: S.optional(__S(0, __c0, 0)),
+          workflowIds: S.optional(__S(0, __c0, 0)),
+          folderIds: S.optional(__S(0, __c0, 0)),
+          projectIds: S.optional(__S(0, __c0, 0)),
           includeVariableValues: S.optional(S.Boolean),
           includeTags: S.optional(S.Boolean),
           dependencyPolicy: S.optional(S.String),
@@ -20654,13 +21790,13 @@ function __c196(j: number): any {
       ).annotate({ identifier: "ExportPackageResponse" });
   }
 }
-function __c197(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           daysAbandonedWorkflow: S.optional(S.Number),
-          categories: S.optional(__S(6336, __c198, 0)),
+          categories: S.optional(__S(7840, __c245, 0)),
         }),
       ).annotate({ identifier: "GenerateAuditRequestAdditionalOptions" });
     case 1:
@@ -20669,7 +21805,7 @@ function __c197(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          additionalOptions: S.optional(__S(6304, __c197, 0)),
+          additionalOptions: S.optional(__S(7808, __c244, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/audit", code: 200 })),
       ).annotate({ identifier: "GenerateAuditRequest" });
     case 2:
@@ -20678,13 +21814,13 @@ function __c197(j: number): any {
       });
   }
 }
-function __c198(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c199(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20694,7 +21830,89 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetAgentRequest" });
   }
 }
-function __c200(j: number): any {
+function __c247(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          promotionEnvironmentId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          expectedSource: S.optional(__S(7936, __c248, 0)),
+          expectedPreviewRevision: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/promotions/environments/{promotionEnvironmentId}/apply",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ApplyPackageRequest" });
+  }
+}
+function __c248(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String,
+          branchName: S.String,
+          commitSha: S.String,
+        }),
+      ).annotate({ identifier: "ApplyPackageRequestExpectedSource" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "ApplyPackageResponse",
+      });
+  }
+}
+function __c249(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          agentId: S.String.pipe(T.Label()),
+          versionId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/agents/{agentId}/versions/{versionId}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetAgentVersionRequest" });
+    case 1:
+      return S.Record(S.String, __S(192, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          versionId: S.String,
+          agentId: S.String,
+          name: S.NullOr(S.String),
+          description: S.NullOr(S.String),
+          author: S.String,
+          createdAt: S.String,
+          updatedAt: S.String,
+          isActive: S.Boolean,
+          isCurrent: S.Boolean,
+          lastPublished: S.optional(__S(8000, __c250, 0)),
+          config: S.NullOr(S.Unknown),
+          tools: __S(9026, __c282, 2),
+          skills: __S(7969, __c249, 1),
+        }),
+      ).annotate({ identifier: "GetAgentVersionResponse" });
+  }
+}
+function __c250(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.String,
+          createdAt: S.String,
+          isLegacy: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetAgentVersionResponseLastPublished" });
+  }
+}
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20704,7 +21922,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "GetAiPreferenceRequest" });
   }
 }
-function __c201(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20713,17 +21931,17 @@ function __c201(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/roles", code: 200 })),
       ).annotate({ identifier: "GetAllRolesRequest" });
     case 1:
-      return S.Array(__S(6464, __c202, 0));
+      return S.Array(__S(8096, __c253, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          global: __S(6433, __c201, 1),
-          project: __S(6433, __c201, 1),
+          global: __S(8065, __c252, 1),
+          project: __S(8065, __c252, 1),
         }),
       ).annotate({ identifier: "GetAllRolesResponse" });
   }
 }
-function __c202(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20733,7 +21951,7 @@ function __c202(j: number): any {
           description: S.NullOr(S.String),
           systemRole: S.Boolean,
           roleType: S.String,
-          scopes: __S(32, __c1, 0),
+          scopes: __S(0, __c0, 0),
           createdAt: S.String,
           updatedAt: S.String,
           licensed: S.Boolean,
@@ -20743,7 +21961,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetAllRolesResponseGlobalItem" });
   }
 }
-function __c203(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20753,7 +21971,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "GetCredentialRequest" });
   }
 }
-function __c204(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20767,7 +21985,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "GetCredentialDependenciesRequest" });
   }
 }
-function __c205(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20779,18 +21997,18 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "DependencyListPublicDtoGeneratedDataItem" });
     case 1:
-      return S.Array(__S(6560, __c205, 0));
+      return S.Array(__S(8192, __c256, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6561, __c205, 1),
+          data: __S(8193, __c256, 1),
           nextCursor: S.NullOr(S.String),
           inaccessibleCount: S.Number,
         }),
       ).annotate({ identifier: "DependencyListPublicDtoGenerated" });
   }
 }
-function __c206(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20810,7 +22028,7 @@ function __c206(j: number): any {
         }),
       ).annotate({ identifier: "GetCredentialsResponseDataItemSharedItem" });
     case 2:
-      return S.Array(__S(6593, __c206, 1));
+      return S.Array(__S(8225, __c257, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20819,21 +22037,21 @@ function __c206(j: number): any {
           type: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          shared: __S(6594, __c206, 2),
+          shared: __S(8226, __c257, 2),
         }),
       ).annotate({ identifier: "GetCredentialsResponseDataItem" });
     case 4:
-      return S.Array(__S(6595, __c206, 3));
+      return S.Array(__S(8227, __c257, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6596, __c206, 4),
+          data: __S(8228, __c257, 4),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetCredentialsResponse" });
   }
 }
-function __c207(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -20844,20 +22062,20 @@ function __c207(j: number): any {
         }).pipe(
           T.Http({ method: "GET", uri: "/credentials/schema/{credentialTypeName}", code: 200 }),
         ),
-      ).annotate({ identifier: "GetCredentialTypeRequest" });
+      ).annotate({ identifier: "GetCredentialSchemaRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           additionalProperties: S.Boolean,
           type: S.String,
           properties: __S(192, __c6, 0),
-          required: __S(32, __c1, 0),
-          allOf: S.optional(__S(6624, __c207, 0)),
+          required: __S(0, __c0, 0),
+          allOf: S.optional(__S(8256, __c258, 0)),
         }),
-      ).annotate({ identifier: "GetCredentialTypeResponse" });
+      ).annotate({ identifier: "GetCredentialSchemaResponse" });
   }
 }
-function __c208(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20867,7 +22085,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetCredentialTypeInstancePolicyRequest" });
   }
 }
-function __c209(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20878,56 +22096,22 @@ function __c209(j: number): any {
         }),
       ).annotate({ identifier: "CredentialTypePolicyEffectivePublicDtoGeneratedRulesItem" });
     case 1:
-      return S.Array(__S(6688, __c209, 0));
+      return S.Array(__S(8320, __c260, 0));
     case 2:
+      return S.Array(S.Unknown);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           scopeId: S.NullOr(S.String),
-          rules: __S(6689, __c209, 1),
+          rules: __S(8321, __c260, 1),
           defaultAction: S.String,
           version: S.Number,
+          warnings: __S(8322, __c260, 2),
         }),
       ).annotate({ identifier: "CredentialTypePolicyEffectivePublicDtoGenerated" });
   }
 }
-function __c210(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          promotionEnvironmentId: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          expectedSource: S.optional(__S(6752, __c211, 0)),
-          expectedPreviewRevision: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/promotions/environments/{promotionEnvironmentId}/apply",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ApplyPackageRequest" });
-  }
-}
-function __c211(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          environmentId: S.String,
-          branchName: S.String,
-          commitSha: S.String,
-        }),
-      ).annotate({ identifier: "ApplyPackageRequestExpectedSource" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "ApplyPackageResponse",
-      });
-  }
-}
-function __c212(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20943,7 +22127,7 @@ function __c212(j: number): any {
       ).annotate({ identifier: "GetCredentialTypePolicyAttachmentsRequest" });
   }
 }
-function __c213(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20956,12 +22140,12 @@ function __c213(j: number): any {
         identifier: "CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItem",
       });
     case 1:
-      return S.Array(__S(6816, __c213, 0));
+      return S.Array(__S(8384, __c262, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           policyId: S.String,
-          rules: __S(6817, __c213, 1),
+          rules: __S(8385, __c262, 1),
           priority: S.Number,
           isFloor: S.Boolean,
         }),
@@ -20969,17 +22153,17 @@ function __c213(j: number): any {
         identifier: "CredentialTypePolicyAttachmentsPublicDtoGeneratedAttachmentsItem",
       });
     case 3:
-      return S.Array(__S(6818, __c213, 2));
+      return S.Array(__S(8386, __c262, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          attachments: __S(6819, __c213, 3),
+          attachments: __S(8387, __c262, 3),
           version: S.Number,
         }),
       ).annotate({ identifier: "CredentialTypePolicyAttachmentsPublicDtoGenerated" });
   }
 }
-function __c214(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21002,13 +22186,13 @@ function __c214(j: number): any {
         }),
       ).annotate({ identifier: "GetCredentialTypePolicyDocumentResponseRulesItem" });
     case 2:
-      return S.Array(__S(6849, __c214, 1));
+      return S.Array(__S(8417, __c263, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           kind: S.String,
-          rules: __S(6850, __c214, 2),
+          rules: __S(8418, __c263, 2),
           version: S.Number,
           updatedBy: S.String,
           createdAt: S.String,
@@ -21017,7 +22201,27 @@ function __c214(j: number): any {
       ).annotate({ identifier: "GetCredentialTypePolicyDocumentResponse" });
   }
 }
-function __c215(j: number): any {
+function __c264(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          workflowIds: S.optional(__S(0, __c0, 0)),
+          folderIds: S.optional(__S(0, __c0, 0)),
+          credentialIds: S.optional(__S(0, __c0, 0)),
+          expectedSource: S.optional(__S(7936, __c248, 0)),
+          expectedPreviewRevision: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/promotions/projects/{projectId}/apply", code: 200 }),
+        ),
+      ).annotate({ identifier: "ApplyProjectSelectionRequest" });
+  }
+}
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21033,7 +22237,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "GetCredentialTypeProjectPolicyRequest" });
   }
 }
-function __c216(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21043,7 +22247,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "GetDataTableRequest" });
   }
 }
-function __c217(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21057,7 +22261,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "GetDataTableDependenciesRequest" });
   }
 }
-function __c218(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21077,43 +22281,43 @@ function __c218(j: number): any {
         }),
       ).annotate({ identifier: "GetDiscoverResponseDataResourcesValueEndpointsItem" });
     case 2:
-      return S.Array(__S(6977, __c218, 1));
+      return S.Array(__S(8577, __c268, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(32, __c1, 0),
-          endpoints: __S(6978, __c218, 2),
+          operations: __S(0, __c0, 0),
+          endpoints: __S(8578, __c268, 2),
         }),
       ).annotate({ identifier: "GetDiscoverResponseDataResourcesValue" });
     case 4:
-      return S.Record(S.String, __S(6979, __c218, 3));
+      return S.Record(S.String, __S(8579, __c268, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
-          values: __S(32, __c1, 0),
+          values: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "GetDiscoverResponseDataFiltersValue" });
     case 6:
-      return S.Record(S.String, __S(6981, __c218, 5));
+      return S.Record(S.String, __S(8581, __c268, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          scopes: __S(32, __c1, 0),
-          resources: __S(6980, __c218, 4),
-          filters: __S(6982, __c218, 6),
+          scopes: __S(0, __c0, 0),
+          resources: __S(8580, __c268, 4),
+          filters: __S(8582, __c268, 6),
           specUrl: S.String,
         }),
       ).annotate({ identifier: "GetDiscoverResponseData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6983, __c218, 7),
+          data: __S(8583, __c268, 7),
         }),
       ).annotate({ identifier: "GetDiscoverResponse" });
   }
 }
-function __c219(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21140,27 +22344,27 @@ function __c219(j: number): any {
           workflowId: S.String,
           waitTill: S.NullOr(S.String),
           storedAt: S.String,
-          tracingContext: S.NullOr(__S(5696, __c178, 0)),
+          tracingContext: S.NullOr(__S(7072, __c221, 0)),
           deduplicationKey: S.NullOr(S.String),
           jsonSizeBytes: S.Number,
           binaryDataSizeBytes: S.Number,
           workflowVersionId: S.NullOr(S.String),
           usedPrivateCredentials: S.Boolean,
-          data: S.optional(__S(7073, __c221, 1)),
-          customData: S.optional(__S(7040, __c220, 0)),
+          data: S.optional(__S(8673, __c271, 1)),
+          customData: S.optional(__S(8640, __c270, 0)),
           workflowData: S.optional(__S(192, __c6, 0)),
           dataTooLargeToDisplay: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetExecutionResponse" });
   }
 }
-function __c220(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c221(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21174,14 +22378,45 @@ function __c221(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            redactionInfo: S.optional(S.NullOr(__S(7072, __c221, 0))),
+            redactionInfo: S.optional(S.NullOr(__S(8672, __c271, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "GetExecutionResponseData" });
   }
 }
-function __c222(j: number): any {
+function __c272(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/execution-limits/policies/{policyId}", code: 200 })),
+      ).annotate({ identifier: "GetExecutionLimitPolicyRequest" });
+  }
+}
+function __c273(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          scope: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/execution-limits/scopes/{scope}", code: 200 })),
+      ).annotate({ identifier: "GetExecutionLimitScopePolicyRequest" });
+  }
+}
+function __c274(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policyId: S.NullOr(S.String),
+          policyName: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ExecutionLimitScopePolicyDtoGenerated" });
+  }
+}
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21214,24 +22449,24 @@ function __c222(j: number): any {
           storedAt: S.optional(S.String),
           jsonSizeBytes: S.optional(S.Number),
           workflowVersionId: S.optional(S.NullOr(S.String)),
-          data: S.optional(__S(7073, __c221, 1)),
+          data: S.optional(__S(8673, __c271, 1)),
           workflowData: S.optional(__S(192, __c6, 0)),
-          customData: S.optional(__S(7040, __c220, 0)),
+          customData: S.optional(__S(8640, __c270, 0)),
           dataTooLargeToDisplay: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetExecutionsResponseDataItem" });
     case 2:
-      return S.Array(__S(7105, __c222, 1));
+      return S.Array(__S(8801, __c275, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(7106, __c222, 2),
+          data: __S(8802, __c275, 2),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetExecutionsResponse" });
   }
 }
-function __c223(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21241,15 +22476,15 @@ function __c223(j: number): any {
       ).annotate({ identifier: "GetExecutionTagsRequest" });
   }
 }
-function __c224(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(480, __c15, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(512, __c16, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetExecutionTagsResponse",
       });
   }
 }
-function __c225(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21274,26 +22509,103 @@ function __c225(j: number): any {
       ).annotate({ identifier: "GetFolderResponse" });
   }
 }
-function __c226(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          workflowIds: S.optional(__S(32, __c1, 0)),
-          folderIds: S.optional(__S(32, __c1, 0)),
-          expectedSource: S.optional(__S(6752, __c211, 0)),
-          expectedPreviewRevision: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/promotions/projects/{projectId}/apply", code: 200 }),
-        ),
-      ).annotate({ identifier: "ApplyProjectSelectionRequest" });
+          agentId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/agents/{agentId}/archive", code: 200 })),
+      ).annotate({ identifier: "ArchiveAgentRequest" });
   }
 }
-function __c227(j: number): any {
+function __c280(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          parentFolderId: S.NullOr(S.String),
+          createdAt: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "AgentPublicDtoGeneratedParentFolder" });
+  }
+}
+function __c281(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AgentPublicDtoGeneratedProject" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          credentialId: S.String,
+          settings: S.optional(S.Unknown),
+          approval: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "AgentPublicDtoGeneratedActiveVersionIntegrationsItem" });
+    case 2:
+      return S.Array(__S(8993, __c281, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          versionId: S.String,
+          integrations: __S(8994, __c281, 2),
+        }),
+      ).annotate({ identifier: "AgentPublicDtoGeneratedActiveVersion" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          projectId: S.String,
+          project: S.NullOr(__S(8992, __c281, 0)),
+          availableInMCP: S.Boolean,
+          isArchived: S.Boolean,
+          versionId: S.NullOr(S.String),
+          activeVersionId: S.NullOr(S.String),
+          createdAt: S.String,
+          updatedAt: S.String,
+          config: S.NullOr(S.Unknown),
+          configHash: S.NullOr(S.String),
+          tools: __S(9026, __c282, 2),
+          activeVersion: S.NullOr(__S(8995, __c281, 3)),
+          parentFolder: S.NullOr(__S(8960, __c280, 0)),
+        }),
+      ).annotate({ identifier: "AgentPublicDtoGenerated" });
+  }
+}
+function __c282(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            name: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AgentPublicDtoGeneratedToolsValueDescriptor" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          descriptor: __S(9024, __c282, 0),
+        }),
+      ).annotate({ identifier: "AgentPublicDtoGeneratedToolsValue" });
+    case 2:
+      return S.Record(S.String, __S(9025, __c282, 1));
+  }
+}
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21314,44 +22626,47 @@ function __c227(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          total: __S(7265, __c227, 1),
-          failed: __S(7265, __c227, 1),
-          failureRate: __S(7265, __c227, 1),
-          timeSaved: __S(7265, __c227, 1),
-          averageRunTime: __S(7265, __c227, 1),
+          total: __S(9057, __c283, 1),
+          failed: __S(9057, __c283, 1),
+          failureRate: __S(9057, __c283, 1),
+          timeSaved: __S(9057, __c283, 1),
+          averageRunTime: __S(9057, __c283, 1),
         }),
       ).annotate({ identifier: "GetInsightsSummaryResponse" });
   }
 }
-function __c228(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/community-packages", code: 200 })),
       ).annotate({ identifier: "GetInstalledPackagesRequest" });
     case 1:
-      return S.Array(__S(7360, __c230, 0));
+      return S.Array(__S(9152, __c286, 0));
     case 2:
-      return S.suspend(() => __S(7297, __c228, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(9089, __c284, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetInstalledPackagesResponse",
       });
   }
 }
-function __c229(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          latestVersion: S.optional(S.Number),
-        }),
+        S.StructWithRest(
+          S.Struct({
+            name: S.optional(S.String),
+            type: S.optional(S.String),
+            latestVersion: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
       ).annotate({ identifier: "GetInstalledPackagesResponseBodyItemInstalledNodesItem" });
     case 1:
-      return S.Array(__S(7328, __c229, 0));
+      return S.Array(__S(9120, __c285, 0));
   }
 }
-function __c230(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21360,7 +22675,7 @@ function __c230(j: number): any {
           installedVersion: S.String,
           authorName: S.optional(S.String),
           authorEmail: S.optional(S.String),
-          installedNodes: __S(7329, __c229, 1),
+          installedNodes: __S(9121, __c285, 1),
           createdAt: S.String,
           updatedAt: S.String,
           updateAvailable: S.optional(S.String),
@@ -21369,7 +22684,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "GetInstalledPackagesResponseBodyItem" });
   }
 }
-function __c231(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21379,7 +22694,7 @@ function __c231(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           commitSha: S.NullOr(S.String),
-          keys: __S(32, __c1, 0),
+          keys: __S(0, __c0, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -21390,20 +22705,20 @@ function __c231(j: number): any {
       ).annotate({ identifier: "GetInstanceApplyChangeDetailsRequest" });
   }
 }
-function __c232(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          details: __S(7424, __c232, 0),
-          missingKeys: __S(32, __c1, 0),
+          details: __S(9216, __c288, 0),
+          missingKeys: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "PromotionResourceDetailsDtoGenerated" });
   }
 }
-function __c233(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21424,93 +22739,129 @@ function __c233(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          missingProjects: __S(7522, __c235, 2),
-          missingBindings: __S(7457, __c233, 1),
-          accessRequirements: __S(7494, __c234, 6),
-          conflicts: __S(7458, __c233, 2),
-          warnings: __S(7492, __c234, 4),
-          movedWorkflows: __S(7504, __c234, 16),
-          movedFolders: __S(7504, __c234, 16),
+          missingProjects: __S(9378, __c293, 2),
+          missingBindings: __S(9249, __c289, 1),
+          accessRequirements: __S(9348, __c292, 4),
+          conflicts: __S(9250, __c289, 2),
+          warnings: __S(9346, __c292, 2),
+          missingDependencies: __S(9283, __c290, 3),
+          movedWorkflows: __S(9358, __c292, 14),
+          movedFolders: __S(9358, __c292, 14),
         }),
       ).annotate({ identifier: "GetInstanceApplyChangesResponseCheck" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           commitSha: S.String,
-          source: __S(7497, __c234, 9),
-          environment: __S(7498, __c234, 10),
-          resources: __S(7500, __c234, 12),
-          dependencies: __S(7502, __c234, 14),
-          check: __S(7459, __c233, 3),
+          source: __S(9351, __c292, 7),
+          environment: __S(9352, __c292, 8),
+          resources: __S(9354, __c292, 10),
+          dependencies: __S(9356, __c292, 12),
+          check: __S(9251, __c289, 3),
           revision: S.String,
         }),
       ).annotate({ identifier: "GetInstanceApplyChangesResponse" });
   }
 }
-function __c234(j: number): any {
+function __c290(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(9312, __c291, 0),
+          workflows: __S(9313, __c291, 1),
+        }),
+      ).annotate({ identifier: "PromotionVariableShadowedWarningGeneratedConsumersItem" });
+    case 1:
+      return S.Array(__S(9280, __c290, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          id: S.optional(S.String),
+          name: S.String,
+          credentialType: S.optional(S.String),
+          group: S.String,
+          reason: S.String,
+          accessible: S.Boolean,
+          project: S.optional(__S(9312, __c291, 0)),
+          blocking: S.Boolean,
+          condition: S.optional(S.String),
+          consumers: __S(9281, __c290, 1),
+        }),
+      ).annotate({ identifier: "PromotionMissingDependencyGenerated" });
+    case 3:
+      return S.Array(__S(9282, __c290, 2));
+  }
+}
+function __c291(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "PromotionVariableShadowedWarningGeneratedConsumersItemProject" });
+    case 1:
+      return S.Array(__S(9312, __c291, 0));
+  }
+}
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
         }),
-      ).annotate({ identifier: "ApplyPackageResultDtoGeneratedCase0WarningsItemScope" });
+      ).annotate({ identifier: "PromotionVariableShadowedWarningGeneratedScope" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          project: __S(7552, __c236, 0),
-          workflows: __S(7553, __c236, 1),
-        }),
-      ).annotate({ identifier: "ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItem" });
-    case 2:
-      return S.Array(__S(7489, __c234, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
           code: S.String,
           name: S.String,
-          scope: __S(7488, __c234, 0),
-          consumers: __S(7490, __c234, 2),
+          scope: __S(9344, __c292, 0),
+          consumers: __S(9281, __c290, 1),
         }),
-      ).annotate({ identifier: "ApplyPackageResultDtoGeneratedCase0WarningsItem" });
-    case 4:
-      return S.Array(__S(7491, __c234, 3));
-    case 5:
+      ).annotate({ identifier: "PromotionVariableShadowedWarningGenerated" });
+    case 2:
+      return S.Array(__S(9345, __c292, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
           sourceId: S.String,
           name: S.String,
           credentialType: S.String,
-          consumers: __S(7490, __c234, 2),
+          consumers: __S(9281, __c290, 1),
           code: S.String,
         }),
       ).annotate({ identifier: "PromotionApplyCheckGeneratedAccessRequirementsItem" });
-    case 6:
-      return S.Array(__S(7493, __c234, 5));
-    case 7:
+    case 4:
+      return S.Array(__S(9347, __c292, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PromotionApplyCheckGeneratedConflictsItemCase14InstanceProject" });
-    case 8:
+      ).annotate({ identifier: "PromotionMovedConflictGeneratedInstanceProject" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           before: S.NullOr(S.String),
           after: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "PromotionResourceDetailGeneratedCase0Revision" });
-    case 9:
+      ).annotate({ identifier: "PromotionProjectResourceDetailGeneratedRevision" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String,
           branchName: S.String,
         }),
       ).annotate({ identifier: "GetInstanceApplyChangesResponseSource" });
-    case 10:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -21518,7 +22869,7 @@ function __c234(j: number): any {
           createBranchOnPromotion: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetInstanceApplyChangesResponseEnvironment" });
-    case 11:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -21531,14 +22882,14 @@ function __c234(j: number): any {
           previousParentKey: S.optional(S.NullOr(S.String)),
           change: S.String,
           selectable: S.Boolean,
-          movedToProject: S.optional(__S(7495, __c234, 7)),
-          movedFromProject: S.optional(__S(7552, __c236, 0)),
-          revision: __S(7496, __c234, 8),
+          movedToProject: S.optional(__S(9349, __c292, 5)),
+          movedFromProject: S.optional(__S(9312, __c291, 0)),
+          revision: __S(9350, __c292, 6),
         }),
       ).annotate({ identifier: "PromotionResourceGenerated" });
-    case 12:
-      return S.Array(__S(7499, __c234, 11));
-    case 13:
+    case 10:
+      return S.Array(__S(9353, __c292, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           workflowKey: S.String,
@@ -21546,23 +22897,23 @@ function __c234(j: number): any {
           included: S.Boolean,
         }),
       ).annotate({ identifier: "GetInstanceApplyChangesResponseDependenciesItem" });
-    case 14:
-      return S.Array(__S(7501, __c234, 13));
-    case 15:
+    case 12:
+      return S.Array(__S(9355, __c292, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
-          project: __S(7552, __c236, 0),
+          project: __S(9312, __c291, 0),
           projectExists: S.Boolean,
-          instanceProject: __S(7495, __c234, 7),
+          instanceProject: __S(9349, __c292, 5),
         }),
       ).annotate({ identifier: "GetInstanceApplyChangesResponseCheckMovedWorkflowsItem" });
-    case 16:
-      return S.Array(__S(7503, __c234, 15));
+    case 14:
+      return S.Array(__S(9357, __c292, 13));
   }
 }
-function __c235(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21576,31 +22927,56 @@ function __c235(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          icon: S.optional(__S(7520, __c235, 0)),
+          icon: S.optional(__S(9376, __c293, 0)),
           description: S.optional(S.String),
-          customTelemetryTags: S.optional(__S(225, __c7, 1)),
+          customTelemetryTags: S.optional(__S(257, __c8, 1)),
         }),
       ).annotate({ identifier: "PromotionApplyCheckGeneratedMissingProjectsItem" });
     case 2:
-      return S.Array(__S(7521, __c235, 1));
+      return S.Array(__S(9377, __c293, 1));
   }
 }
-function __c236(j: number): any {
+function __c294(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/execution-limits/instance", code: 200 })),
+      ).annotate({ identifier: "GetInstanceExecutionLimitRequest" });
+  }
+}
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
+          periodUnit: S.String,
+          maxExecutions: S.NullOr(S.Number),
         }),
-      ).annotate({
-        identifier: "ApplyPackageResultDtoGeneratedCase0WarningsItemConsumersItemProject",
-      });
-    case 1:
-      return S.Array(__S(7552, __c236, 0));
+      ).annotate({ identifier: "InstanceExecutionLimitDtoGenerated" });
   }
 }
-function __c237(j: number): any {
+function __c296(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/execution-limits/instance/usage", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetInstanceExecutionUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          periodUnit: S.String,
+          periodStart: S.String,
+          resetsAt: S.String,
+          maxExecutions: S.NullOr(S.Number),
+          workflowExecutions: S.Number,
+          remaining: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "GetInstanceExecutionUsageResponse" });
+  }
+}
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21608,7 +22984,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "GetLdapConfigurationRequest" });
   }
 }
-function __c238(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21638,7 +23014,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "LdapConfigurationPublicDtoGenerated" });
   }
 }
-function __c239(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21648,17 +23024,17 @@ function __c239(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/settings/ldap/sync", code: 200 })),
       ).annotate({ identifier: "GetLdapSyncRequest" });
     case 1:
-      return S.Array(__S(7680, __c240, 0));
+      return S.Array(__S(9600, __c300, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(7649, __c239, 1),
+          data: __S(9569, __c299, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "GetLdapSyncResponse" });
   }
 }
-function __c240(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21677,7 +23053,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "GetLdapSyncResponseDataItem" });
   }
 }
-function __c241(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21693,7 +23069,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "GetLogStreamingDestinationRequest" });
   }
 }
-function __c242(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21706,444 +23082,9 @@ function __c242(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(7745, __c242, 1),
+          data: __S(9665, __c302, 1),
         }),
       ).annotate({ identifier: "GetLogStreamingDestinationsResponse" });
-  }
-}
-function __c243(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/settings/log-streaming/event-types", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetLogStreamingEventTypesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(32, __c1, 0),
-        }),
-      ).annotate({ identifier: "GetLogStreamingEventTypesResponse" });
-  }
-}
-function __c244(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/node-type-policies/instance", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetNodeTypeInstancePolicyRequest" });
-  }
-}
-function __c245(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          action: S.String,
-          selector: S.Unknown,
-        }),
-      ).annotate({ identifier: "PolicyEffectivePublicDtoGeneratedRulesItem" });
-    case 1:
-      return S.Array(__S(7840, __c245, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          scopeId: S.NullOr(S.String),
-          rules: __S(7841, __c245, 1),
-          defaultAction: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "PolicyEffectivePublicDtoGenerated" });
-  }
-}
-function __c246(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          agentId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/agents/{agentId}/archive", code: 200 })),
-      ).annotate({ identifier: "ArchiveAgentRequest" });
-  }
-}
-function __c247(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          parentFolderId: S.NullOr(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "AgentPublicDtoGeneratedParentFolder" });
-  }
-}
-function __c248(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AgentPublicDtoGeneratedProject" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            name: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "AgentPublicDtoGeneratedToolsValueDescriptor" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String,
-          descriptor: __S(7937, __c248, 1),
-        }),
-      ).annotate({ identifier: "AgentPublicDtoGeneratedToolsValue" });
-    case 3:
-      return S.Record(S.String, __S(7938, __c248, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          credentialId: S.String,
-          settings: S.optional(S.Unknown),
-          approval: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "AgentPublicDtoGeneratedActiveVersionIntegrationsItem" });
-    case 5:
-      return S.Array(__S(7940, __c248, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          versionId: S.String,
-          integrations: __S(7941, __c248, 5),
-        }),
-      ).annotate({ identifier: "AgentPublicDtoGeneratedActiveVersion" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          projectId: S.String,
-          project: S.NullOr(__S(7936, __c248, 0)),
-          availableInMCP: S.Boolean,
-          isArchived: S.Boolean,
-          versionId: S.NullOr(S.String),
-          activeVersionId: S.NullOr(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
-          config: S.NullOr(S.Unknown),
-          configHash: S.NullOr(S.String),
-          tools: __S(7939, __c248, 3),
-          activeVersion: S.NullOr(__S(7942, __c248, 6)),
-          parentFolder: S.NullOr(__S(7904, __c247, 0)),
-        }),
-      ).annotate({ identifier: "AgentPublicDtoGenerated" });
-  }
-}
-function __c249(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          scopeId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/node-type-policies/scopes/{scopeId}/attachments",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetNodeTypePolicyAttachmentsRequest" });
-  }
-}
-function __c250(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          action: S.String,
-          selector: S.Unknown,
-        }),
-      ).annotate({ identifier: "PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItem" });
-    case 1:
-      return S.Array(__S(8000, __c250, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          policyId: S.String,
-          rules: __S(8001, __c250, 1),
-          priority: S.Number,
-          isFloor: S.Boolean,
-        }),
-      ).annotate({ identifier: "PolicyAttachmentsPublicDtoGeneratedAttachmentsItem" });
-    case 3:
-      return S.Array(__S(8002, __c250, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          attachments: __S(8003, __c250, 3),
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "PolicyAttachmentsPublicDtoGenerated" });
-  }
-}
-function __c251(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policyId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/node-type-policies/policies/{policyId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetNodeTypePolicyDocumentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          action: S.String,
-          selector: S.Unknown,
-        }),
-      ).annotate({ identifier: "GetNodeTypePolicyDocumentResponseRulesItem" });
-    case 2:
-      return S.Array(__S(8033, __c251, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          rules: __S(8034, __c251, 2),
-          version: S.Number,
-          updatedBy: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "GetNodeTypePolicyDocumentResponse" });
-  }
-}
-function __c252(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/node-type-policies/projects/{projectId}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetNodeTypeProjectPolicyRequest" });
-  }
-}
-function __c253(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/settings/sso/oidc", code: 200 })),
-      ).annotate({ identifier: "GetOidcConfigurationRequest" });
-  }
-}
-function __c254(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.String,
-          clientSecret: S.String.pipe(T.SensitiveValue({})),
-          discoveryEndpoint: S.String,
-          loginEnabled: S.Boolean,
-          prompt: S.String,
-          authenticationContextClassReference: __S(32, __c1, 0),
-          additionalScopes: S.String,
-          emailVerifiedRequired: S.Boolean,
-          rpInitiatedLogoutEnabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "OidcConfigurationPublicDtoGenerated" });
-  }
-}
-function __c255(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/settings/otel", code: 200 })),
-      ).annotate({ identifier: "GetOtelSettingsRequest" });
-  }
-}
-function __c256(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          exporterProtocol: S.String,
-          exporterEndpoint: S.String,
-          exporterTracingPath: S.String,
-          exporterServiceName: S.String,
-          exporterHeaders: S.String,
-          tracesSampleRate: S.Number,
-          startupConnectivityTimeoutMs: S.Number,
-          includeNodeSpans: S.Boolean,
-          emitWorkflowStartSpan: S.Boolean,
-          emitNodeStartSpan: S.Boolean,
-          injectOutbound: S.Boolean,
-          productionExecutionsOnly: S.Boolean,
-        }),
-      ).annotate({ identifier: "OtelSettingsPublicDtoGenerated" });
-  }
-}
-function __c257(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
-      ).annotate({ identifier: "GetProjectsRequest" });
-    case 1:
-      return S.Array(__S(512, __c16, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(8225, __c257, 1),
-          nextCursor: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GetProjectsResponse" });
-  }
-}
-function __c258(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/{projectId}/users", code: 200 })),
-      ).annotate({ identifier: "GetProjectUsersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          email: S.String,
-          firstName: S.NullOr(S.String),
-          lastName: S.NullOr(S.String),
-          createdAt: S.String,
-          updatedAt: S.String,
-          role: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GetProjectUsersResponseDataItem" });
-    case 2:
-      return S.Array(__S(8257, __c258, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(8258, __c258, 2),
-          nextCursor: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GetProjectUsersResponse" });
-  }
-}
-function __c259(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          direction: S.String.pipe(T.Label()),
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          commitSha: S.NullOr(S.String),
-          keys: __S(32, __c1, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/promotions/projects/{projectId}/changes/{direction}/details",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPromotionChangeDetailsRequest" });
-  }
-}
-function __c260(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          direction: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/promotions/projects/{projectId}/changes/{direction}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPromotionChangesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String,
-          reviewId: S.String,
-        }),
-      ).annotate({ identifier: "GetPromotionChangesResponseBlocker" });
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          missingProjects: __S(7522, __c235, 2),
-          missingBindings: __S(8322, __c260, 2),
-          accessRequirements: __S(7494, __c234, 6),
-          conflicts: __S(8323, __c260, 3),
-          warnings: __S(7492, __c234, 4),
-          movedWorkflows: __S(7504, __c234, 16),
-          movedFolders: __S(7504, __c234, 16),
-        }),
-      ).annotate({ identifier: "GetPromotionChangesResponseCheck" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          commitSha: S.NullOr(S.String),
-          source: __S(7497, __c234, 9),
-          environment: __S(7498, __c234, 10),
-          resources: __S(7500, __c234, 12),
-          dependencies: __S(7502, __c234, 14),
-          blocker: S.optional(__S(8321, __c260, 1)),
-          check: S.optional(__S(8324, __c260, 4)),
-          revision: S.String,
-        }),
-      ).annotate({ identifier: "GetPromotionChangesResponse" });
-  }
-}
-function __c261(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          promotionEnvironmentId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/promotions/environments/{promotionEnvironmentId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPromotionEnvironmentRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
