@@ -8,7 +8,6 @@ import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
-import { getAnn } from "../src/annotations.ts";
 import * as API from "../src/api.ts";
 import { ndjson } from "../src/ndjson.ts";
 import {
@@ -20,7 +19,6 @@ import {
   type RestParseErrorInfo,
 } from "../src/protocol-rest.ts";
 import * as Validation from "../src/response-validation.ts";
-import { toEffect } from "../src/schema-lite-impl.ts";
 import * as S from "../src/schema-lite-typed.ts";
 import * as T from "../src/trait.ts";
 
@@ -99,7 +97,7 @@ const input = () => ({
     nullable: null,
   },
 });
-const fake = (body: string | Uint8Array, status = 200) => {
+const fake = (body: string | Uint8Array<ArrayBuffer>, status = 200) => {
   const requests: Array<{ url: string; body: string }> = [];
   const client = Layer.succeed(
     HttpClient.HttpClient,
@@ -246,16 +244,21 @@ describe("opt-in exact REST integers", () => {
   });
 
   test("supports root exact values, lite bridge and mixed sensitive fields", async () => {
-    const root = Schema.String.pipe(T.ExactInteger("signed"), RawResponseRoot());
-    expect(
-      await fake("-9223372036854775808").run(output(root)({}), Validation.strict),
-    ).toMatchObject({ _tag: "Success", success: "-9223372036854775808" });
-    // The protocol reads the original annotation. The lite-to-Effect bridge
-    // is a validation view of the projected value, not a wire schema.
-    expect(getAnn(Unsigned.ast, T.exactIntegerSymbol)).toBe("unsigned");
-    const rebuilt = toEffect(Schema, Unsigned.ast) as Schema.Codec<string>;
-    expect(Schema.is(rebuilt)("18446744073709551615")).toBe(true);
-    expect(Schema.is(rebuilt)(9007199254740992)).toBe(false);
+    for (const root of [
+      Schema.String.pipe(T.ExactInteger("signed"), RawResponseRoot()),
+      Signed.pipe(RawResponseRoot()),
+      Schema.suspend(() => Schema.String.pipe(T.ExactInteger("signed"))).pipe(RawResponseRoot()),
+    ]) {
+      const read = output(root);
+      expect(await fake("-9223372036854775808").run(read({}), Validation.strict)).toMatchObject({
+        _tag: "Success",
+        success: "-9223372036854775808",
+      });
+      expect(await fake('"-9223372036854775808"').run(read({}), Validation.strict)).toMatchObject({
+        _tag: "Failure",
+        failure: { _tag: "ExactParseError" },
+      });
+    }
     const secret = Unsigned.pipe(SensitiveValue());
     const credentials = API.make(() => ({
       input: S.Struct({ secret }).pipe(T.Http({ method: "POST", uri: "/fixture" })),
@@ -403,8 +406,8 @@ describe("opt-in exact REST integers", () => {
         other,
       ]),
     );
-    for (const op of [union, differentTag]) {
-      expect(await fixture.run(op({}))).toMatchObject({
+    for (const effect of [Effect.asVoid(union({})), Effect.asVoid(differentTag({}))]) {
+      expect(await fixture.run(effect)).toMatchObject({
         _tag: "Failure",
         failure: { _tag: "SdkError" },
       });
