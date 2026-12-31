@@ -6651,7 +6651,7 @@ export const createPrerollCallToAction: API.OperationMethod<
 }));
 
 export type CreateProductCatalogError = XAdsOpError;
-/** Create a product catalog. One user can only create one catalog that holds all products. X merchants need to create a catalog before uploading products. Create a product catalog. One user can only create one catalog that holds all products. X merchants need to create a catalog before uploading products. */
+/** Create a product catalog. Each user can create multiple catalogs. X merchants need to create a catalog before uploading products. Create a product catalog. Each user can create multiple catalogs. X merchants need to create a catalog before uploading products. */
 export const createProductCatalog: API.OperationMethod<
   CreateProductCatalogRequest,
   CreateProductCatalogResponse,
