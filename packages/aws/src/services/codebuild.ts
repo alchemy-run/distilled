@@ -730,7 +730,7 @@ export interface PullRequestBuildPolicy {
 export interface Webhook {
   url?: string | undefined;
   payloadUrl?: string | undefined;
-  secret?: string | undefined;
+  secret?: redacted.Redacted<string> | undefined;
   branchFilter?: string | undefined;
   filterGroups?: WebhookFilter[][] | undefined;
   buildType?: WebhookBuildType | undefined;
@@ -3177,7 +3177,7 @@ function __c4(j: number): any {
         S.Struct({
           url: S.optional(S.String),
           payloadUrl: S.optional(S.String),
-          secret: S.optional(S.String),
+          secret: S.optional(SensitiveString),
           branchFilter: S.optional(S.String),
           filterGroups: S.optional(__S(66, __c4, 2)),
           buildType: S.optional(S.String),
