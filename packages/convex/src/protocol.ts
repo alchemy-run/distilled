@@ -24,14 +24,13 @@
 
 import { ConfigError } from "@distilled.cloud/core/errors";
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { getAnn, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { InvalidInput, uriTemplate } from "@distilled.cloud/core/protocol-http";
 import {
   restProtocol,
   type RestErrorInfo,
   type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
-import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Option from "effect/Option";
@@ -155,11 +154,12 @@ const adminRest = /*@__PURE__*/ restProtocol({
 });
 
 export const ConvexAdminProtocol: typeof adminRest = {
-  ...adminRest,
-  call(op, input) {
+  // Use core's encode/send/decode path so calls and API.encodeRequest validate alike.
+  decode: adminRest.decode,
+  encode(args) {
+    const { input, inputAst } = args;
     // Convex silently returns all logs if it receives only half a request ID.
-    const route = getAnn(op.inputAst, httpSymbol) as HttpTrait | undefined;
-    if (route?.uri === "/api/stream_function_logs" && Predicate.isObject(input)) {
+    if (uriTemplate(inputAst) === "/api/stream_function_logs" && Predicate.isObject(input)) {
       const { sessionId, clientRequestCounter } = input;
       if (
         (sessionId !== undefined || clientRequestCounter !== undefined) &&
@@ -173,7 +173,7 @@ export const ConvexAdminProtocol: typeof adminRest = {
           }),
         );
     }
-    return adminRest.call!(op, input);
+    return adminRest.encode(args);
   },
 };
 

@@ -1,5 +1,5 @@
 {
-  "description": "The Convex dashboard management spec sends authorizationCode to /discord/authorize and code with state and sessionBinding to /integrations/{integration}/callback. Do not resubmit an OAuth authorization code on a lost response (RFC 6749 section 4.1.2, https://www.rfc-editor.org/rfc/rfc6749#section-4.1.2).",
+  "description": "The Convex dashboard management spec sends authorizationCode to /discord/authorize and code with state and sessionBinding to /integrations/{integration}/callback. Do not resubmit an OAuth authorization code on a lost response (RFC 6749 section 4.1.2, https://www.rfc-editor.org/rfc/rfc6749#section-4.1.2). Convex's dashboard-management-openapi.json documents POST create_subscription, request_cloud_backup and create_project_and_provision_deployment without an idempotency key or a guarantee that replay is safe. Send each once so a lost reply or 5xx does not automatically resubmit a billing or provisioning request.",
   "patches": [
     {
       "op": "add",
@@ -11,6 +11,27 @@
     {
       "op": "add",
       "path": "/shapes/com.convex.dashboard#CompleteIntegrationAuthorization/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CreateSubscription/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#RequestCloudBackup/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CreateProjectAndProvisionDeployment/traits/distilled.retry#policy",
       "value": {
         "maxAttempts": 1
       }

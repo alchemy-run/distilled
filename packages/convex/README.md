@@ -172,10 +172,9 @@ own auth code may include a value it read. Check it before logging it.
 ### Retries
 
 The SDK retries transient failures by default. This includes writes such as
-`Management.createTeam` and `Dashboard.createTeam`, and backup requests in
-both `Deployment` and `Dashboard`. If repeating a write could create a
-duplicate, use `.pipe(Convex.Retry.none)` and check what Convex created
-before trying again.
+`Management.createTeam`, `Dashboard.createTeam` and `Deployment.requestBackup`.
+If repeating a write could create a duplicate, use `.pipe(Convex.Retry.none)`
+and check what Convex created before trying again.
 
 These calls already make one attempt by default.
 
@@ -185,6 +184,9 @@ These calls already make one attempt by default.
   `Admin.requestZipExport` can create another upload, import or export.
 - `Cli.startDeviceAuthorization` starts a sign-in flow and
   `Cli.exchangeDeviceCode` lets the caller control the polling interval.
+- `Dashboard.createSubscription`, `Dashboard.requestCloudBackup` and
+  `Dashboard.createProjectAndProvisionDeployment` can change billing or create
+  resources. If the reply is lost, check the team or deployment before retrying.
 - `Dashboard.authorizeDiscordAccount` and
   `Dashboard.completeIntegrationAuthorization` submit single-use OAuth codes.
 

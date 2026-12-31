@@ -127,7 +127,7 @@ export interface TeamResponse {
   managedByUrl?: string | null | undefined;
 }
 export interface ApplyReferralCodeRequest {
-  teamId: string;
+  teamId: number;
   referralCode: string;
 }
 export interface ApplyReferralCodeResponse {}
@@ -162,26 +162,26 @@ export interface AuthorizeDiscordAccountRequest {
 }
 export interface AuthorizeDiscordAccountResponse {}
 export interface CancelCloudBackupRequest {
-  cloudBackupId: string;
+  cloudBackupId: number;
 }
 export type CancelCloudBackupResponse = unknown;
 export interface CancelOrbSubscriptionRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface CancelOrbSubscriptionResponse {}
 export interface CancelUnscheduleOrbSubscriptionRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface CancelUnscheduleOrbSubscriptionResponse {}
 export interface ChangeSubscriptionPlanRequest {
-  teamId: string;
+  teamId: number;
   newPlanId: string;
   /** The promo code the user entered. Redeemed if it's an Orb coupon; a promo plan's code is already reflected in `new_plan_id`. */
   promoCode?: string | null | undefined;
 }
 export interface ChangeSubscriptionPlanResponse {}
 export interface CheckOauthAppRequest {
-  teamId: string;
+  teamId: number;
   clientId: string;
   redirectUri: string;
 }
@@ -210,7 +210,7 @@ export interface WorkOSEnvironmentHealthResponse {
   clientId: string;
 }
 export interface ClaimLinkAgentRequest {
-  teamId: string;
+  teamId: number;
   /** The `token` query parameter WorkOS put on the claim page URL. */
   claimAttemptToken: Redacted.Redacted<string>;
   /** A name for the agent, shown when managing the team's agents. */
@@ -240,7 +240,7 @@ export interface CompleteIntegrationAuthorizationResponse {
   accountName: string;
 }
 export interface ConfigurePeriodicBackupRequest {
-  deploymentId: string;
+  deploymentId: number;
   cronspec: string;
   expirationDeltaSecs?: number | null | undefined;
   includeStorage?: boolean | null | undefined;
@@ -276,7 +276,7 @@ export interface CreateProjectResponse {
   deploymentsRemaining?: number | null | undefined;
 }
 export interface CreateSetupIntentRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface SetupIntentResponse {
   clientSecret: Redacted.Redacted<string>;
@@ -290,7 +290,7 @@ export interface Address {
   country?: string | null | undefined;
 }
 export interface CreateSubscriptionRequest {
-  teamId: string;
+  teamId: number;
   name: string;
   email: string;
   paymentMethod?: Redacted.Redacted<string> | null | undefined;
@@ -312,7 +312,7 @@ export interface DeleteAccessTokenResponse {}
 export interface DeleteAccountRequest {}
 export interface DeleteAccountResponse {}
 export interface DeleteCloudBackupRequest {
-  cloudBackupId: string;
+  cloudBackupId: number;
 }
 export interface DeleteCloudBackupResponse {}
 export type DeleteDashboardProjectsRequestProjectIdsList = Array<number>;
@@ -350,7 +350,7 @@ export interface DeleteProjectEnvironmentResponse {
   workosTeamId: string;
 }
 export interface DeleteTeamRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface DeleteTeamResponse {}
 export interface DeleteTeamDomainRequest {
@@ -371,16 +371,16 @@ export interface DeleteWorkOSEnvironmentResponse {
 }
 export interface DisableDirectorySyncRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
 }
 export interface DisableDirectorySyncResponse {}
 export interface DisablePeriodicBackupRequest {
-  deploymentId: string;
+  deploymentId: number;
 }
 export interface DisablePeriodicBackupResponse {}
 export interface DisableSsoRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
 }
 export interface DisableSsoResponse {}
 export interface DisconnectWorkosTeamRequest {
@@ -393,7 +393,7 @@ export interface DisconnectWorkOSTeamResponse {
 }
 export interface EnableDirectorySyncRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
 }
 /** The one directory a team may connect, as WorkOS reports it. */
 export interface DirectoryResponse {
@@ -414,7 +414,7 @@ export interface DirectorySyncResponse {
 }
 export interface EnableSsoRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
 }
 export type SSODomainState = "verified" | "pending" | "failed" | "legacyVerified";
 export interface SSOOrganizationDomain {
@@ -442,14 +442,14 @@ export interface SSOOrganizationResponse {
 }
 export interface GenerateDirectorySyncConfigurationLinkRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
 }
 export interface GenerateDirectorySyncConfigurationLinkResponse {
   link: Redacted.Redacted<string>;
 }
 export interface GenerateDomainPortalLinkRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
 }
 export interface GenerateDomainPortalLinkResponse {
   link: Redacted.Redacted<string>;
@@ -457,7 +457,7 @@ export interface GenerateDomainPortalLinkResponse {
 export type SSOPortalIntent = "sso" | "domainVerification" | "certificateRenewal";
 export interface GenerateSsoConfigurationLinkRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
   intent: SSOPortalIntent | (string & {});
 }
 export interface GenerateSSOConfigurationLinkResponse {
@@ -551,7 +551,7 @@ export type AuditLogAction =
   | "authorizeAgent"
   | "revokeAgent";
 export interface GetAuditLogEventsRequest {
-  teamId: string;
+  teamId: number;
   from: number;
   to: number;
   memberId?: number | undefined;
@@ -619,7 +619,7 @@ export interface AvailableWorkOSTeamEmailsResponse {
   usedEmails: AvailableWorkOSTeamEmailsResponseUsedEmailsList;
 }
 export interface GetCloudBackupRequest {
-  cloudBackupId: string;
+  cloudBackupId: number;
 }
 export interface CloudBackupResponse {
   id: number;
@@ -633,7 +633,7 @@ export interface CloudBackupResponse {
   completedTime?: number | null | undefined;
 }
 export interface GetCurrentSpendRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface GetCurrentSpendResponse {
   totalCents: number;
@@ -673,7 +673,7 @@ export interface DeploymentWorkOSEnvironmentResponse {
 }
 export interface GetDirectorySyncRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
 }
 export interface GetDiscordAccountsRequest {}
 export interface DiscordAccountDetails {
@@ -695,7 +695,7 @@ export interface DiscordLoginUrlResponse {
   url: Redacted.Redacted<string>;
 }
 export interface GetDiscountedPlanRequest {
-  teamId: string;
+  teamId: number;
   planId: string;
   promoCode: string;
 }
@@ -819,7 +819,7 @@ export interface MfaStatusResponse {
   enabled: boolean;
 }
 export interface GetOrbSubscriptionRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface PlanResponse {
   id: string;
@@ -873,7 +873,7 @@ export interface ProvisionEnvironmentResponse {
   newlyProvisioned: boolean;
 }
 export interface GetPeriodicBackupConfigRequest {
-  deploymentId: string;
+  deploymentId: number;
 }
 export type GetPeriodicBackupConfigResponse = PeriodicBackupConfig | null;
 export interface GetPreferencesRequest {}
@@ -882,7 +882,7 @@ export interface PreferencesResponse {
 }
 export interface GetPricesRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
   /** Inclusive lower bound in YYYY-MM-DD format, using UTC. */
   from?: string | undefined;
   /** Inclusive upper bound in YYYY-MM-DD format, using UTC. */
@@ -940,10 +940,10 @@ export interface MemberResponse {
   name?: string | null | undefined;
 }
 export interface GetProjectRequest {
-  projectId: string;
+  projectId: number;
 }
 export interface GetProjectAppAccessTokensRequest {
-  projectId: string;
+  projectId: number;
 }
 export interface AppAccessTokenResponse {
   /** Stable identifier for this access token. */
@@ -963,7 +963,7 @@ export interface GetProjectBySlugRequest {
   projectSlug: string;
 }
 export interface GetProjectRolesForTeamRequest {
-  teamId: string;
+  teamId: number;
 }
 export type ProjectRole = "admin";
 export interface ProjectMemberRoleResponse {
@@ -978,7 +978,7 @@ export type GetProjectRolesForTeamResponse = GetProjectRolesForTeamResponseBodyL
 export type GetProjectsForTeamRequestTagList = Array<string>;
 export interface GetProjectsForTeamRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
   /** Cursor for pagination */
   cursor?: string | undefined;
   /** Maximum number of projects to return (defaults to 100) */
@@ -1031,7 +1031,7 @@ export interface GetProjectEnvironmentsResponse {
   environments: GetProjectEnvironmentsResponseEnvironmentsList;
 }
 export interface GetReferralStateForTeamRequest {
-  teamId: string;
+  teamId: number;
 }
 export type ReferralStateReferralsList = Array<string>;
 export interface ReferralState {
@@ -1039,7 +1039,7 @@ export interface ReferralState {
   referredBy?: string | null | undefined;
 }
 export interface GetSpendingLimitsRequest {
-  teamId: string;
+  teamId: number;
 }
 export type SpendingLimitsState = "Running" | "Disabled" | "Warning";
 export interface GetSpendingLimitsResponse {
@@ -1049,22 +1049,22 @@ export interface GetSpendingLimitsResponse {
 }
 export interface GetSsoRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
 }
 export interface GetTeamAppAccessTokensRequest {
-  teamId: string;
+  teamId: number;
 }
 export type GetTeamAppAccessTokensResponseBodyList = Array<AppAccessTokenResponse>;
 export type GetTeamAppAccessTokensResponse = GetTeamAppAccessTokensResponseBodyList;
 export interface GetTeamCurrentBillingPeriodRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface TeamCurrentBillingPeriodResponse {
   start: string;
   end: string;
 }
 export interface GetTeamEntitlementsRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface TeamEntitlementsResponse {
   maxTeamMembers: number;
@@ -1126,7 +1126,7 @@ export interface GetTeamsForMemberRequest {}
 export type GetTeamsForMemberResponseBodyList = Array<TeamResponse>;
 export type GetTeamsForMemberResponse = GetTeamsForMemberResponseBodyList;
 export interface GetTeamUsageStateRequest {
-  teamId: string;
+  teamId: number;
 }
 export type UsageState = "Default" | "Approaching" | "Exceeded" | "Paused" | "Disabled";
 export interface TeamUsageStateResponse {
@@ -1134,7 +1134,7 @@ export interface TeamUsageStateResponse {
   usageState: UsageState;
 }
 export interface GetTeamWorkosIntegrationRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface WorkOSTeamAssociation {
   workosTeamId: string;
@@ -1162,7 +1162,7 @@ export interface GetWorkosEnvironmentHealthRequest {
 }
 export interface GetWorkosInvitationEligibleEmailsRequest {
   /** Convex team ID */
-  teamId: string;
+  teamId: number;
 }
 export type InvitationEligibleEmailsResponseEligibleEmailsList = Array<string>;
 export interface InvitationEligibleEmailsResponse {
@@ -1172,7 +1172,7 @@ export interface InvitationEligibleEmailsResponse {
 }
 export interface GetWorkosTeamHealthRequest {
   /** Convex team ID */
-  teamId: string;
+  teamId: number;
 }
 export type WorkOSProductionState = "active" | "inactive" | "suspended" | "deleting";
 export interface WorkOSTeamInfo {
@@ -1186,7 +1186,7 @@ export interface WorkOSTeamHealthResponse {
   teamInfo?: WorkOSTeamInfo | null | undefined;
 }
 export interface HasFailedPaymentRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface HasFailedPaymentResponse {
   hasFailedPayment: boolean;
@@ -1210,17 +1210,17 @@ export interface JoinDirectorySyncedTeamResponse {
 }
 export interface JoinVercelTeamDashboardRequest {
   /** The Convex team to join */
-  proposedTeamId: string;
+  proposedTeamId: number;
 }
 export interface ListActivePlansRequest {
-  teamId: string;
+  teamId: number;
 }
 export type PlansResponsePlansList = Array<PlanResponse>;
 export interface PlansResponse {
   plans: PlansResponsePlansList;
 }
 export interface ListAgentsRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface AgentResponse {
   registrationId: string;
@@ -1233,12 +1233,12 @@ export interface AgentResponse {
 export type ListAgentsResponseBodyList = Array<AgentResponse>;
 export type ListAgentsResponse = ListAgentsResponseBodyList;
 export interface ListCloudBackupsByDeploymentRequest {
-  deploymentId: string;
+  deploymentId: number;
 }
 export type ListCloudBackupsByDeploymentResponseBodyList = Array<CloudBackupResponse>;
 export type ListCloudBackupsByDeploymentResponse = ListCloudBackupsByDeploymentResponseBodyList;
 export interface ListCreditsRequest {
-  teamId: string;
+  teamId: number;
 }
 /** A block of prepaid credit held by a team, applied to invoices before the payment method is charged. */
 export interface CreditResponse {
@@ -1262,7 +1262,7 @@ export interface PaginatedCreditsResponse {
 }
 export interface ListDirectorySyncGroupsRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
   /** Cursor for pagination */
   cursor?: string | undefined;
   /** Max results per page (default: 100, max: 100) */
@@ -1302,7 +1302,7 @@ export interface DirectorySyncOffersResponse {
   offers: DirectorySyncOffersResponseOffersList;
 }
 export interface ListInvoicesRequest {
-  teamId: string;
+  teamId: number;
   limit?: number | undefined;
 }
 export interface InvoiceResponse {
@@ -1321,7 +1321,7 @@ export interface InvoicesResponse {
   invoices: InvoicesResponseInvoicesList;
 }
 export interface ListMyCustomRolesRequest {
-  teamId: string;
+  teamId: number;
 }
 /** Whether a rule grants or revokes access. */
 export type RoleStatementEffect = "allow" | "deny";
@@ -1467,7 +1467,7 @@ export interface ListMyCustomRolesResponse {
   customRoles: ListMyCustomRolesResponseCustomRolesList;
 }
 export interface ListOauthAppsForTeamRequest {
-  teamId: string;
+  teamId: number;
 }
 export type ListOauthAppsForTeamResponseBodyList = Array<OauthAppResponse>;
 export type ListOauthAppsForTeamResponse = ListOauthAppsForTeamResponseBodyList;
@@ -1496,7 +1496,7 @@ export type ListProfileEmailsResponseBodyList = Array<MemberEmailResponse>;
 export type ListProfileEmailsResponse = ListProfileEmailsResponseBodyList;
 export interface ListStagedDirectoryMembersRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
   /** Cursor for pagination */
   cursor?: string | undefined;
   /** Max results per page (default: 100, max: 100) */
@@ -1536,7 +1536,7 @@ export interface ListStagedDirectoryMembersResponse {
 }
 export interface ListTeamDomainsRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
 }
 export type ListTeamDomainsResponseDomainsList = Array<SSOOrganizationDomain>;
 export interface ListTeamDomainsResponse {
@@ -1589,7 +1589,7 @@ export interface PutGroupRoleMappingRequest {
 }
 export interface PutGroupRoleMappingResponse {}
 export interface QueryUsageDatabricksRequest {
-  teamId: string;
+  teamId: number;
   /** Uuid of a databricks query */
   queryId: string;
   from?: string | undefined;
@@ -1615,17 +1615,17 @@ export interface RegenerateOauthClientSecretRequest {
 export interface RegenerateOauthClientSecretResponse {}
 export type RegisterOauthAppRequestRedirectUrisList = Array<string>;
 export interface RegisterOauthAppRequest {
-  teamId: string;
+  teamId: number;
   appName: string;
   redirectUris: RegisterOauthAppRequestRedirectUrisList;
 }
 export interface RemoveMemberFromTeamRequest {
-  teamId: string;
+  teamId: number;
   memberId: number;
 }
 export interface RemoveMemberFromTeamResponse {}
 export interface RequestCloudBackupRequest {
-  deploymentId: string;
+  deploymentId: number;
   includeStorage: boolean;
 }
 export interface ResendVerificationEmailRequest {
@@ -1633,12 +1633,12 @@ export interface ResendVerificationEmailRequest {
 }
 export interface ResendVerificationEmailResponse {}
 export interface RestoreFromCloudBackupRequest {
-  deploymentId: string;
+  deploymentId: number;
   id: number;
 }
 export interface RestoreFromCloudBackupResponse {}
 export interface RevokeAgentRequest {
-  teamId: string;
+  teamId: number;
   registrationId: string;
 }
 export interface RevokeAgentResponse {}
@@ -1651,7 +1651,7 @@ export interface SetPreferenceRequest {
 }
 export interface SetPreferenceResponse {}
 export interface SetSpendingLimitRequest {
-  teamId: string;
+  teamId: number;
   disableThresholdCents?: number | null | undefined;
   warningThresholdCents?: number | null | undefined;
 }
@@ -1667,7 +1667,7 @@ export interface StartIntegrationAuthorizationResponse {
   sessionBinding: Redacted.Redacted<string>;
 }
 export interface TransferProjectRequest {
-  projectId: string;
+  projectId: number;
   destinationTeamId: number;
 }
 export interface TransferProjectResponse {}
@@ -1682,16 +1682,16 @@ export interface UnlinkTeamIntegrationRequest {
   integration: string;
 }
 export interface UnpauseDeploymentsRequest {
-  teamId: string;
+  teamId: number;
 }
 export interface UnpauseDeploymentsResponse {}
 export interface UpdateBillingAddressRequest {
-  teamId: string;
+  teamId: number;
   billingAddress: Address;
 }
 export interface UpdateBillingAddressResponse {}
 export interface UpdateBillingContactRequest {
-  teamId: string;
+  teamId: number;
   name: string;
   email: string;
 }
@@ -1705,7 +1705,7 @@ export interface UpdateOauthAppRequest {
   redirectUris?: UpdateOauthAppRequestRedirectUrisList | null | undefined;
 }
 export interface UpdatePaymentMethodRequest {
-  teamId: string;
+  teamId: number;
   paymentMethod: Redacted.Redacted<string>;
 }
 export interface UpdatePaymentMethodResponse {}
@@ -1718,7 +1718,7 @@ export interface UpdateProfileNameRequest {
 }
 export interface UpdateProfileNameResponse {}
 export interface UpdateProjectRequest {
-  projectId: string;
+  projectId: number;
   name?: string | null | undefined;
   slug?: string | null | undefined;
 }
@@ -1730,13 +1730,13 @@ export interface ProjectRoleUpdateArg {
 }
 export type UpdateProjectRolesRequestUpdatesList = Array<ProjectRoleUpdateArg>;
 export interface UpdateProjectRolesRequest {
-  teamId: string;
+  teamId: number;
   updates: UpdateProjectRolesRequestUpdatesList;
 }
 export interface UpdateProjectRolesResponse {}
 export interface UpdateSsoRequest {
   /** Team ID */
-  teamId: string;
+  teamId: number;
   requireSsoLogin?: boolean | null | undefined;
 }
 export interface UpdateSsoResponse {}
@@ -1747,12 +1747,12 @@ export interface TaxIdArgs {
   value: string;
 }
 export interface UpdateTaxIdRequest {
-  teamId: string;
+  teamId: number;
   taxId: TaxIdArgs | null;
 }
 export interface UpdateTaxIdResponse {}
 export interface UpdateTeamRequest {
-  teamId: string;
+  teamId: number;
   name?: string | null | undefined;
   slug?: string | null | undefined;
   defaultRegion?: RegionName | null | undefined;
@@ -2069,6 +2069,7 @@ export const createProjectAndProvisionDeployment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProjectAndProvisionDeployment",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateSetupIntentError = ConvexOpError;
@@ -2103,6 +2104,7 @@ export const createSubscription: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSubscription",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateTeamError = ConvexOpError;
@@ -3612,6 +3614,7 @@ export const requestCloudBackup: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RequestCloudBackup",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ResendVerificationEmailError = ConvexOpError;
@@ -4013,7 +4016,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudBackupId: S.String.pipe(T.Label("cloud_backup_id")),
+          cloudBackupId: S.Number.pipe(T.Label("cloud_backup_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4033,7 +4036,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/domains", code: 200 }),
         ),
@@ -4144,7 +4147,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           queryId: S.String.pipe(T.Query()),
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
@@ -4191,7 +4194,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           appName: S.String,
           redirectUris: __S(608, __c38, 0),
         }).pipe(
@@ -4209,7 +4212,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           memberId: S.Number,
         }).pipe(
           T.Http({
@@ -4226,7 +4229,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
+          deploymentId: S.Number.pipe(T.Label("deployment_id")),
           includeStorage: S.Boolean,
         }).pipe(
           T.Http({
@@ -4243,7 +4246,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4275,7 +4278,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
+          deploymentId: S.Number.pipe(T.Label("deployment_id")),
           id: S.Number,
         }).pipe(
           T.Http({
@@ -4292,7 +4295,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           registrationId: S.String,
         }).pipe(
           T.Http({
@@ -4320,7 +4323,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           disableThresholdCents: S.optional(S.NullOr(S.Number)),
           warningThresholdCents: S.optional(S.NullOr(S.Number)),
         }).pipe(
@@ -4362,7 +4365,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.String.pipe(T.Label("project_id")),
+          projectId: S.Number.pipe(T.Label("project_id")),
           destinationTeamId: S.Number,
         }).pipe(
           T.Http({
@@ -4406,7 +4409,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/dashboard/teams/{team_id}/unpause", code: 200 }),
         ),
@@ -4418,7 +4421,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4434,7 +4437,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           billingAddress: __S(800, __c50, 0),
         }).pipe(
           T.Http({
@@ -4451,7 +4454,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           name: S.String,
           email: S.String,
         }).pipe(
@@ -4488,7 +4491,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           paymentMethod: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({
@@ -4531,7 +4534,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.String.pipe(T.Label("project_id")),
+          projectId: S.Number.pipe(T.Label("project_id")),
           name: S.optional(S.NullOr(S.String)),
           slug: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/dashboard/projects/{project_id}", code: 200 })),
@@ -4553,7 +4556,7 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           updates: __S(481, __c30, 1),
         }).pipe(
           T.Http({
@@ -4570,7 +4573,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           requireSsoLogin: S.optional(S.NullOr(S.Boolean)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/dashboard/teams/{team_id}/update_sso", code: 200 }),
@@ -4590,7 +4593,7 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           taxId: S.NullOr(__S(512, __c32, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/dashboard/teams/{team_id}/update_tax_id", code: 200 }),
@@ -4603,7 +4606,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           newPlanId: S.String,
           promoCode: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -4621,7 +4624,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           name: S.optional(S.NullOr(S.String)),
           slug: S.optional(S.NullOr(S.String)),
           defaultRegion: S.optional(S.NullOr(S.String)),
@@ -4675,7 +4678,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           clientId: S.String,
           redirectUri: S.String,
         }).pipe(
@@ -4745,7 +4748,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           claimAttemptToken: S.String.pipe(T.SensitiveValue({})),
           name: S.String,
         }).pipe(
@@ -4806,7 +4809,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
+          deploymentId: S.Number.pipe(T.Label("deployment_id")),
           cronspec: S.String,
           expirationDeltaSecs: S.optional(S.NullOr(S.Number)),
           includeStorage: S.optional(S.NullOr(S.Boolean)),
@@ -4880,7 +4883,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4902,7 +4905,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           name: S.String,
           email: S.String,
           paymentMethod: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
@@ -4971,7 +4974,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudBackupId: S.String.pipe(T.Label("cloud_backup_id")),
+          cloudBackupId: S.Number.pipe(T.Label("cloud_backup_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5076,7 +5079,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/dashboard/teams/{team_id}/delete", code: 200 }),
         ),
@@ -5117,7 +5120,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5133,7 +5136,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
+          deploymentId: S.Number.pipe(T.Label("deployment_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5149,7 +5152,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/dashboard/teams/{team_id}/disable_sso", code: 200 }),
         ),
@@ -5184,7 +5187,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5252,7 +5255,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/dashboard/teams/{team_id}/enable_sso", code: 200 }),
         ),
@@ -5303,7 +5306,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5329,7 +5332,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5345,7 +5348,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           intent: S.String,
         }).pipe(
           T.Http({
@@ -5362,7 +5365,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           from: S.Number.pipe(T.Query()),
           to: S.Number.pipe(T.Query()),
           memberId: S.optional(S.Number.pipe(T.Query())),
@@ -5487,7 +5490,7 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudBackupId: S.String.pipe(T.Label("cloud_backup_id")),
+          cloudBackupId: S.Number.pipe(T.Label("cloud_backup_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5521,7 +5524,7 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5654,7 +5657,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5720,7 +5723,7 @@ function __c94(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           planId: S.String.pipe(T.Label("plan_id")),
           promoCode: S.String.pipe(T.Label("promo_code")),
         }).pipe(
@@ -5914,7 +5917,7 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6014,7 +6017,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           referralCode: S.String,
         }).pipe(
           T.Http({
@@ -6031,7 +6034,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
+          deploymentId: S.Number.pipe(T.Label("deployment_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6061,7 +6064,7 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
           omitConsumedUnits: S.optional(S.Boolean.pipe(T.Query())),
@@ -6146,7 +6149,7 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.String.pipe(T.Label("project_id")),
+          projectId: S.Number.pipe(T.Label("project_id")),
         }).pipe(T.Http({ method: "GET", uri: "/api/dashboard/projects/{project_id}", code: 200 })),
       ).annotate({ identifier: "GetProjectRequest" });
   }
@@ -6156,7 +6159,7 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.String.pipe(T.Label("project_id")),
+          projectId: S.Number.pipe(T.Label("project_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6210,7 +6213,7 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6242,7 +6245,7 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
@@ -6366,7 +6369,7 @@ function __c122(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6389,7 +6392,7 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6413,7 +6416,7 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/get_sso", code: 200 }),
         ),
@@ -6425,7 +6428,7 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6441,7 +6444,7 @@ function __c126(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6464,7 +6467,7 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6566,7 +6569,7 @@ function __c131(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6607,7 +6610,7 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6667,7 +6670,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6690,7 +6693,7 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6721,7 +6724,7 @@ function __c137(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6782,7 +6785,7 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          proposedTeamId: S.String.pipe(T.Label("proposed_team_id")),
+          proposedTeamId: S.Number.pipe(T.Label("proposed_team_id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6798,7 +6801,7 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6822,7 +6825,7 @@ function __c142(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/agents", code: 200 })),
       ).annotate({ identifier: "ListAgentsRequest" });
     case 1:
@@ -6859,7 +6862,7 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
+          deploymentId: S.Number.pipe(T.Label("deployment_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6881,7 +6884,7 @@ function __c145(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/list_credits", code: 200 }),
         ),
@@ -6913,7 +6916,7 @@ function __c146(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -6995,7 +6998,7 @@ function __c149(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/list_invoices", code: 200 }),
@@ -7030,7 +7033,7 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7081,7 +7084,7 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/oauth_apps", code: 200 }),
         ),
@@ -7152,7 +7155,7 @@ function __c154(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
