@@ -12,15 +12,16 @@
  *             multi-segment resource names) keep their `/` and `%XX`
  *             escapes and encode the rest, with core's label checks;
  *             query params (arrays as repeated `k=v`), plus `alt=json`
- *             on every request; a single
+ *             on every request (`alt=media` on a download); a single
  *             `HttpBody()` member as the whole JSON request body; a
  *             `Media()` member as a file sent to the method's upload URL
  *             (`./media-upload.ts`), which `call` finishes for a
  *             resumable upload.
  *
  *   response: 2xx JSON body returned as-is (GCP wire names are already the
- *             TS-facing names). Failures carry the standard GCP error
- *             envelope `{ error: { code, message, status, details } }` --
+ *             TS-facing names), or a download's bytes as a stream. Failures
+ *             carry the standard GCP error envelope
+ *             `{ error: { code, message, status, details } }` --
  *             dispatch is per-op matcher classes (`matchTypedError`, which
  *             reads their declared `status` and `details` under `error`)
  *             then core's class for the HTTP status, which the service
@@ -56,6 +57,7 @@ import {
 import {
   declaredStatusClass,
   type RawBody,
+  readBinaryResponse,
   unwrapRedactedDeep,
   validateSuccess,
 } from "@distilled.cloud/core/protocol-rest";
@@ -335,7 +337,8 @@ const buildWith =
       // Ask for JSON: an API whose discovery `alt` defaults to something else
       // (Groups Settings defaults to `atom`) answers in that format otherwise.
       // Google's own clients send `alt=json` on every request.
-      if (!query.has("alt")) query.set("alt", "json");
+      if (http.download) query.set("alt", "media");
+      else if (!query.has("alt")) query.set("alt", "json");
 
       // Optional overrides, read from the calling fiber like Credentials but
       // never listed in an operation's requirements.
@@ -435,6 +438,10 @@ const encodePublic = (args: EncodeArgs) => Effect.map(buildPublic(args), (built)
 
 export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
   Effect.gen(function* () {
+    if (response.status >= 200 && response.status < 300) {
+      const download = readBinaryResponse(response, outputAst);
+      if (download !== undefined) return yield* download;
+    }
     // Read as text and parse tolerantly -- some error responses (proxies,
     // HTML error pages) carry non-JSON bodies. A body read that fails (reset
     // or abort mid-body) fails the call with its `HttpClientError`.

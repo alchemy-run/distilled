@@ -493,6 +493,13 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.gcp.displayvideo_v4#DownloadMediaMetadata/errors/-",
+      "value": {
+        "target": "com.gcp.displayvideo_v4#InsufficientScopes"
+      }
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.gcp.displayvideo_v4#DuplicateAdvertisersLineItems/errors/-",
       "value": {
         "target": "com.gcp.displayvideo_v4#InsufficientScopes"

@@ -21,7 +21,7 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { PURE } from "@distilled.cloud/dev/codegen/emit";
 import { flattenStructurePayloads } from "@distilled.cloud/dev/codegen/flatten-payload";
 import { formatGenerated } from "@distilled.cloud/dev/codegen/format";
-import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { RAW_RESPONSE_TRAIT, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { lowerFirst } from "@distilled.cloud/dev/codegen/naming";
 import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 import * as Effect from "effect/Effect";
@@ -31,6 +31,7 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 // Media upload (see scripts/convert.ts): the op trait goes into `T.Http`,
 // the two members it adds bind to `T.Media()` and `T.MediaContentType()`.
 const MEDIA_UPLOAD_TRAIT = "com.gcp.protocols#mediaUpload";
+const MEDIA_DOWNLOAD_TRAIT = "com.gcp.protocols#mediaDownload";
 const MEDIA_TRAIT = "com.gcp.protocols#media";
 const MEDIA_CONTENT_TYPE_TRAIT = "com.gcp.protocols#mediaContentType";
 // An operation's own host, for a patched-in operation outside its document's rootUrl.
@@ -63,6 +64,7 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
   // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
+    [RAW_RESPONSE_TRAIT]: "T.RawResponse",
   },
   // Sensitive member types reference Redacted; pull the import in when used.
   postProcess: (code) =>
@@ -93,6 +95,7 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
             ...(opTraits?.[MEDIA_UPLOAD_TRAIT] !== undefined
               ? { media: opTraits[MEDIA_UPLOAD_TRAIT] }
               : {}),
+            ...(opTraits?.[MEDIA_DOWNLOAD_TRAIT] !== undefined ? { download: true } : {}),
           })})`,
         ]
       : [],

@@ -33,6 +33,10 @@
  *     (`{ root, path, resumable }`, from `protocols.simple.path` and
  *     whether `protocols.resumable` exists); GcpProtocol sends the file
  *     to that URL.
+ *   • a method with `supportsMediaDownload` becomes the download: a
+ *     `mediaDownload` op trait (GcpProtocol sends `alt=media`) and an output
+ *     of `body` (the bytes) and `contentType`. When its response schema has
+ *     properties, a second operation, `<fn>Metadata`, returns that JSON.
  *   • outputs reference the response schema directly (none → synthesized
  *     empty `<Op>Response`).
  *   • pagination → `smithy.api#paginated { inputToken: "pageToken",
@@ -54,7 +58,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { RETRY_POLICY_TRAIT } from "@distilled.cloud/dev/codegen/generator";
+import { RAW_RESPONSE_TRAIT, RETRY_POLICY_TRAIT } from "@distilled.cloud/dev/codegen/generator";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { isSensitiveMemberName } from "@distilled.cloud/dev/codegen/openapi";
 import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
@@ -122,6 +126,7 @@ interface MethodObject {
   request?: { $ref: string };
   response?: { $ref: string };
   mediaUpload?: MediaUpload;
+  supportsMediaDownload?: boolean;
 }
 
 /**
@@ -157,6 +162,7 @@ const ERROR_MATCHERS_TRAIT = "com.gcp.protocols#errorMatchers";
  * `media`, `T.Media()` and `T.MediaContentType()`.
  */
 const MEDIA_UPLOAD_TRAIT = "com.gcp.protocols#mediaUpload";
+const MEDIA_DOWNLOAD_TRAIT = "com.gcp.protocols#mediaDownload";
 const MEDIA_TRAIT = "com.gcp.protocols#media";
 const MEDIA_CONTENT_TYPE_TRAIT = "com.gcp.protocols#mediaContentType";
 
@@ -285,6 +291,7 @@ interface CollectedOperation {
   responseRef?: string;
   description?: string;
   mediaUpload?: MediaUpload;
+  mediaDownload?: boolean;
 }
 
 const collectOperations = (doc: DiscoveryDoc): CollectedOperation[] => {
@@ -320,20 +327,52 @@ const collectOperations = (doc: DiscoveryDoc): CollectedOperation[] => {
       mediaUpload: method.mediaUpload,
     };
   };
+  const describe = (description: string | undefined, note: string): string =>
+    description ? `${description}\n\n${note}` : note;
+  const metadataOps: CollectedOperation[] = [];
+  const push = (methodName: string, method: MethodObject, resourcePath: string[]): void => {
+    const op = methodToOperation(methodName, method, resourcePath);
+    if (!method.supportsMediaDownload) {
+      ops.push(op);
+      return;
+    }
+    ops.push({
+      ...op,
+      mediaDownload: true,
+      responseRef: undefined,
+      description: describe(op.description, "Returns the content as a stream of bytes."),
+    });
+    const response = op.responseRef ? doc.schemas?.[op.responseRef] : undefined;
+    if (Object.keys(response?.properties ?? {}).length === 0) return;
+    metadataOps.push({
+      ...op,
+      functionName: `${op.functionName}Metadata`,
+      description: describe(
+        op.description,
+        `Returns the JSON response. \`${op.functionName}\` returns the content.`,
+      ),
+    });
+  };
   const walkResources = (resources: Record<string, ResourceObject>, parentPath: string[]): void => {
     for (const [resourceName, resource] of Object.entries(resources)) {
       const currentPath = [...parentPath, resourceName];
       for (const [methodName, method] of Object.entries(resource.methods ?? {})) {
-        ops.push(methodToOperation(methodName, method, currentPath));
+        push(methodName, method, currentPath);
       }
       if (resource.resources) walkResources(resource.resources, currentPath);
     }
   };
   for (const [name, method] of Object.entries(doc.methods ?? {})) {
-    ops.push(methodToOperation(name, method, []));
+    push(name, method, []);
   }
   if (doc.resources) walkResources(doc.resources, []);
-  return ops;
+  const names = new Set(ops.map((op) => op.functionName));
+  for (const op of metadataOps) {
+    if (names.has(op.functionName)) {
+      throw new Error(`${op.id}: the metadata operation's name \`${op.functionName}\` is taken`);
+    }
+  }
+  return [...ops, ...metadataOps];
 };
 
 // =============================================================================
@@ -732,9 +771,29 @@ const convertDoc = (doc: DiscoveryDoc, retryOf: RetryLookup): object => {
       };
     }
 
+    let downloadId: string | undefined;
+    if (op.mediaDownload) {
+      opTraits[MEDIA_DOWNLOAD_TRAIT] = {};
+      downloadId = `${ns}#${alloc(`${opBase}Response`)}`;
+      shapes[downloadId] = {
+        type: "structure",
+        members: {
+          body: {
+            target: "smithy.api#Blob",
+            traits: { [RAW_RESPONSE_TRAIT]: {}, "smithy.api#required": {} },
+          },
+          contentType: {
+            target: "smithy.api#String",
+            traits: { "smithy.api#httpHeader": "Content-Type" },
+          },
+        },
+      };
+    }
+
     shapes[`${ns}#${opLocal}`] = {
       type: "operation",
       input: { target: inputId },
+      ...(downloadId !== undefined ? { output: { target: downloadId } } : {}),
       ...(op.responseRef && renames.has(op.responseRef)
         ? { output: { target: refTarget(op.responseRef) } }
         : {}),

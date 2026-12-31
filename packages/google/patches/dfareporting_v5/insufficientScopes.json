@@ -297,6 +297,13 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.gcp.dfareporting_v5#GetFilesMetadata/errors/-",
+      "value": {
+        "target": "com.gcp.dfareporting_v5#InsufficientScopes"
+      }
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.gcp.dfareporting_v5#GetFloodlightActivities/errors/-",
       "value": {
         "target": "com.gcp.dfareporting_v5#InsufficientScopes"
@@ -403,6 +410,13 @@
     {
       "op": "add",
       "path": "/shapes/com.gcp.dfareporting_v5#GetReportsFiles/errors/-",
+      "value": {
+        "target": "com.gcp.dfareporting_v5#InsufficientScopes"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.dfareporting_v5#GetReportsFilesMetadata/errors/-",
       "value": {
         "target": "com.gcp.dfareporting_v5#InsufficientScopes"
       }
