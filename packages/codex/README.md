@@ -23,6 +23,7 @@ import { spawn } from "node:child_process";
 import { Readable, Writable } from "node:stream";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Result from "effect/Result";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import * as Codex from "@distilled.cloud/codex";
@@ -44,7 +45,12 @@ const program = Effect.gen(function* () {
 
     // What Codex streams while it works.
     yield* Codex.itemAgentMessageDeltaNotifications().pipe(
-      Stream.runForEach(({ delta }) => Effect.sync(() => process.stdout.write(delta))),
+      Stream.runForEach(
+        Result.match({
+          onSuccess: ({ delta }) => Effect.sync(() => process.stdout.write(delta)),
+          onFailure: (error) => Effect.logWarning("unreadable message", error),
+        }),
+      ),
       Effect.forkScoped,
     );
     const completed = yield* Codex.turnCompletedNotifications().pipe(
@@ -82,5 +88,10 @@ program.pipe(Effect.scoped, Effect.runPromise).finally(() => server.kill());
 | Answer with a handler on `connect`: `onCommandExecutionRequestApproval`, `onFileChangeRequestApproval`, `onToolRequestUserInput`, … | Asks and waits for your answer. Fail with `Duplex.AskRefused` to send it an error |
 
 The connection opens when the `connect` layer is built and closes with its scope. A broken or closed connection
-fails what waits with `CodexConnectionError`; a message that is not JSON-RPC fails with `CodexParseError`.
+fails what waits with `CodexConnectionError`; a message that is not JSON-RPC fails the waiting requests with
+`CodexParseError`.
+
+Each item of a stream is a `Result`. Under `ResponseValidation.strict` or `additionalProperties`, a message that does
+not match its schema is a failed `Result` with a `CodexParseError`, and the stream goes on. Only the connection ends it.
+
 Experimental methods are left out: the schema this SDK is generated from is the stable one.

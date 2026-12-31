@@ -3,6 +3,7 @@ import * as Duplex from "@distilled.cloud/core/duplex";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Effect from "effect/Effect";
+import type * as Result from "effect/Result";
 import type * as Stream from "effect/Stream";
 import {
   TunnelProtocol,
@@ -237,7 +238,7 @@ export const startTunnel: (
 
 /** What the instance sends, in arrival order. */
 export const tunnelFrames: () => Stream.Stream<
-  TunnelFrame,
+  Result.Result<TunnelFrame, DestinationTunnelError>,
   DestinationTunnelError,
   TunnelConnection
 > = /*@__PURE__*/ Duplex.events(() => ({

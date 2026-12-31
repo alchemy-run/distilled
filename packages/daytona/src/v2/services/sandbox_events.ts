@@ -3,6 +3,7 @@ import * as Duplex from "@distilled.cloud/core/duplex";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Effect from "effect/Effect";
+import type * as Result from "effect/Result";
 import type * as Stream from "effect/Stream";
 import {
   SandboxEventsProtocol,
@@ -113,7 +114,7 @@ export const ping: (
 
 /** The frames the server sends, in arrival order. Consume it once. */
 export const sandboxEvents: () => Stream.Stream<
-  ServerFrame,
+  Result.Result<ServerFrame, SandboxEventsError>,
   SandboxEventsError,
   SandboxEventsConnection
 > = /*@__PURE__*/ Duplex.events(() => ({

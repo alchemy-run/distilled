@@ -33,9 +33,11 @@ export {
 export {
   BinaryResponse,
   RawResponse,
+  RawResponseRoot,
   SensitiveValue,
   sensitiveValueSymbol,
 } from "@distilled.cloud/core/protocol-rest";
+export { jsonArray } from "@distilled.cloud/core/json-array";
 
 /**
  * Core `HttpTrait` plus the service base URL from the discovery document.

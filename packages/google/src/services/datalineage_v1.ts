@@ -118,12 +118,12 @@ export class NotFound
 export type StringList = Array<string>;
 /** Request message for BatchSearchLinkProcesses. */
 export interface GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest {
+  /** Optional. The page token received from a previous `BatchSearchLinkProcesses` call. Use it to get the next page. When requesting subsequent pages of a response, remember that all parameters must match the values you provided in the original request. */
+  pageToken?: string | undefined;
   /** Required. An array of links to check for their associated LineageProcesses. The maximum number of items in this array is 100. If the request contains more than 100 links, it returns the `INVALID_ARGUMENT` error. Format: `projects/{project}/locations/{location}/links/{link}`. */
   links?: StringList | undefined;
   /** Optional. The maximum number of processes to return in a single page of the response. A page may contain fewer results than this value. */
   pageSize?: number | undefined;
-  /** Optional. The page token received from a previous `BatchSearchLinkProcesses` call. Use it to get the next page. When requesting subsequent pages of a response, remember that all parameters must match the values you provided in the original request. */
-  pageToken?: string | undefined;
 }
 export interface BatchSearchLinkProcessesProjectsLocationsRequest extends GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -170,6 +170,7 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
+export type DocumentMap = { [key: string]: unknown | undefined };
 export type GoogleCloudDatacatalogLineageV1OriginSourceTypeEnum =
   | "SOURCE_TYPE_UNSPECIFIED"
   | "CUSTOM"
@@ -189,25 +190,24 @@ export interface GoogleCloudDatacatalogLineageV1Origin {
   /** If the source_type isn't CUSTOM, the value of this field should be a Google Cloud resource name of the system, which reports lineage. The project and location parts of the resource name must match the project and location of the lineage resource being created. Examples: - `{source_type: COMPOSER, name: "projects/foo/locations/us/environments/bar"}` - `{source_type: BIGQUERY, name: "projects/foo/locations/eu"}` - `{source_type: CUSTOM, name: "myCustomIntegration"}` */
   name?: string | undefined;
 }
-export type DocumentMap = { [key: string]: unknown | undefined };
 /** A process is the definition of a data transformation operation. */
 export interface GoogleCloudDatacatalogLineageV1Process {
   /** Immutable. The resource name of the lineage process. Format: `projects/{project}/locations/{location}/processes/{process}`. Can be specified or auto-assigned. {process} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.` */
   name?: string | undefined;
   /** Optional. A human-readable name you can set to display in a user interface. Must be not longer than 200 characters and only contain UTF-8 letters or numbers, spaces or characters like `_-:&.` */
   displayName?: string | undefined;
-  /** Optional. The origin of this process and its runs and lineage events. */
-  origin?: GoogleCloudDatacatalogLineageV1Origin | undefined;
   /** Optional. The attributes of the process. Should only be used for the purpose of non-semantic management (classifying, describing or labeling the process). Up to 100 attributes are allowed. */
   attributes?: DocumentMap | undefined;
+  /** Optional. The origin of this process and its runs and lineage events. */
+  origin?: GoogleCloudDatacatalogLineageV1Origin | undefined;
 }
 export interface CreateProjectsLocationsProcessesRequest extends GoogleCloudDatacatalogLineageV1Process {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
-  requestId?: string | undefined;
   /** Required. The name of the project and its location that should own the process. */
   parent: string;
+  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
+  requestId?: string | undefined;
 }
 export type GoogleCloudDatacatalogLineageV1RunStateEnum =
   | "UNKNOWN"
@@ -217,18 +217,18 @@ export type GoogleCloudDatacatalogLineageV1RunStateEnum =
   | "ABORTED";
 /** A lineage run represents an execution of a process that creates lineage events. */
 export interface GoogleCloudDatacatalogLineageV1Run {
-  /** Optional. The timestamp of the end of the run. */
-  endTime?: string | undefined;
-  /** Optional. A human-readable name you can set to display in a user interface. Must be not longer than 200 characters and only contain UTF-8 letters or numbers, spaces or characters like `_-:&.` */
-  displayName?: string | undefined;
-  /** Required. The state of the run. */
-  state?: GoogleCloudDatacatalogLineageV1RunStateEnum | (string & {}) | undefined;
   /** Optional. The attributes of the run. Should only be used for the purpose of non-semantic management (classifying, describing or labeling the run). Up to 100 attributes are allowed. */
   attributes?: DocumentMap | undefined;
-  /** Immutable. The resource name of the run. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}`. Can be specified or auto-assigned. {run} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.` */
-  name?: string | undefined;
+  /** Optional. The timestamp of the end of the run. */
+  endTime?: string | undefined;
   /** Required. The timestamp of the start of the run. */
   startTime?: string | undefined;
+  /** Immutable. The resource name of the run. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}`. Can be specified or auto-assigned. {run} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.` */
+  name?: string | undefined;
+  /** Required. The state of the run. */
+  state?: GoogleCloudDatacatalogLineageV1RunStateEnum | (string & {}) | undefined;
+  /** Optional. A human-readable name you can set to display in a user interface. Must be not longer than 200 characters and only contain UTF-8 letters or numbers, spaces or characters like `_-:&.` */
+  displayName?: string | undefined;
 }
 export interface CreateProjectsLocationsProcessesRunsRequest extends GoogleCloudDatacatalogLineageV1Run {
   /** Selector specifying which fields to include in a partial response. */
@@ -261,10 +261,10 @@ export interface GoogleCloudDatacatalogLineageV1DependencyInfo {
 export interface GoogleCloudDatacatalogLineageV1EventLink {
   /** Required. Reference to the source entity */
   source?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
-  /** Required. Reference to the target entity */
-  target?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
   /** Optional. Describes how the target depends on the source. */
   dependencyInfo?: GoogleCloudDatacatalogLineageV1DependencyInfo | undefined;
+  /** Required. Reference to the target entity */
+  target?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
 }
 export type GoogleCloudDatacatalogLineageV1EventLinkList =
   Array<GoogleCloudDatacatalogLineageV1EventLink>;
@@ -282,10 +282,10 @@ export interface GoogleCloudDatacatalogLineageV1LineageEvent {
 export interface CreateProjectsLocationsProcessesRunsLineageEventsRequest extends GoogleCloudDatacatalogLineageV1LineageEvent {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the run that should own the lineage event. */
-  parent: string;
   /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
   requestId?: string | undefined;
+  /** Required. The name of the run that should own the lineage event. */
+  parent: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -306,23 +306,23 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface GoogleRpcStatus {
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: GoogleRpcStatus | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: GoogleRpcStatus | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
 }
 export interface DeleteProjectsLocationsProcessesRunsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -346,11 +346,6 @@ export interface GetFoldersLocationsConfigRequest {
   /** Required. REQUIRED: The resource name of the config to be fetched. Format: `organizations/{organization_id}/locations/global/config` `folders/{folder_id}/locations/global/config` `projects/{project_id}/locations/global/config` `projects/{project_number}/locations/global/config` */
   name: string;
 }
-/** Lineage enablement configuration. Defines configurations for the ingestion of lineage for the resource and its children. */
-export interface GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleLineageEnablement {
-  /** Optional. If true, ingestion of lineage should be enabled. If false, it should be disabled. If unspecified, the system default value is used. */
-  enabled?: boolean | undefined;
-}
 export type GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleIntegrationSelectorIntegrationEnum =
   | "INTEGRATION_UNSPECIFIED"
   | "BIGQUERY"
@@ -366,15 +361,20 @@ export interface GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionI
     | (string & {})
     | undefined;
 }
+/** Lineage enablement configuration. Defines configurations for the ingestion of lineage for the resource and its children. */
+export interface GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleLineageEnablement {
+  /** Optional. If true, ingestion of lineage should be enabled. If false, it should be disabled. If unspecified, the system default value is used. */
+  enabled?: boolean | undefined;
+}
 /** Ingestion rule for Data Lineage ingestion. */
 export interface GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRule {
-  /** Required. Lineage enablement configuration. Defines configurations for the ingestion of lineage for the resource and its children. If unspecified, the ingestion will be enabled only if it was configured in the resource's parent. */
-  lineageEnablement?:
-    | GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleLineageEnablement
-    | undefined;
   /** Required. Integration selector of the rule. The rule is only applied to the Integration selected by the selector. */
   integrationSelector?:
     | GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleIntegrationSelector
+    | undefined;
+  /** Required. Lineage enablement configuration. Defines configurations for the ingestion of lineage for the resource and its children. If unspecified, the ingestion will be enabled only if it was configured in the resource's parent. */
+  lineageEnablement?:
+    | GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleLineageEnablement
     | undefined;
 }
 export type GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleList =
@@ -434,16 +434,16 @@ export interface GetProjectsLocationsProcessesRunsLineageEventsRequest {
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
@@ -460,10 +460,10 @@ export interface ListProjectsLocationsProcessesRequest {
   fields?: string | undefined;
   /** Required. The name of the project and its location that owns this collection of processes. */
   parent: string;
-  /** Optional. The page token received from a previous `ListProcesses` call. Specify it to get the next page. When paginating, all other parameters specified in this call must match the parameters of the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of processes to return. The service may return fewer than this value. If unspecified, at most 50 processes are returned. The maximum value is 100; values greater than 100 are cut to 100. */
   pageSize?: number | undefined;
+  /** Optional. The page token received from a previous `ListProcesses` call. Specify it to get the next page. When paginating, all other parameters specified in this call must match the parameters of the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudDatacatalogLineageV1ProcessList =
   Array<GoogleCloudDatacatalogLineageV1Process>;
@@ -477,12 +477,12 @@ export interface GoogleCloudDatacatalogLineageV1ListProcessesResponse {
 export interface ListProjectsLocationsProcessesRunsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The page token received from a previous `ListRuns` call. Specify it to get the next page. When paginating, all other parameters specified in this call must match the parameters of the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of runs to return. The service may return fewer than this value. If unspecified, at most 50 runs are returned. The maximum value is 100; values greater than 100 are cut to 100. */
-  pageSize?: number | undefined;
   /** Required. The name of process that owns this collection of runs. */
   parent: string;
+  /** Optional. The maximum number of runs to return. The service may return fewer than this value. If unspecified, at most 50 runs are returned. The maximum value is 100; values greater than 100 are cut to 100. */
+  pageSize?: number | undefined;
+  /** Optional. The page token received from a previous `ListRuns` call. Specify it to get the next page. When paginating, all other parameters specified in this call must match the parameters of the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudDatacatalogLineageV1RunList = Array<GoogleCloudDatacatalogLineageV1Run>;
 /** Response message for ListRuns. */
@@ -497,10 +497,10 @@ export interface ListProjectsLocationsProcessesRunsLineageEventsRequest {
   fields?: string | undefined;
   /** Required. The name of the run that owns the collection of lineage events to get. */
   parent: string;
-  /** Optional. The page token received from a previous `ListLineageEvents` call. Specify it to get the next page. When paginating, all other parameters specified in this call must match the parameters of the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of lineage events to return. The service may return fewer events than this value. If unspecified, at most 50 events are returned. The maximum value is 100; values greater than 100 are cut to 100. */
   pageSize?: number | undefined;
+  /** Optional. The page token received from a previous `ListLineageEvents` call. Specify it to get the next page. When paginating, all other parameters specified in this call must match the parameters of the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudDatacatalogLineageV1LineageEventList =
   Array<GoogleCloudDatacatalogLineageV1LineageEvent>;
@@ -544,14 +544,14 @@ export interface PatchProjectsLocationsProcessesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
-  requestId?: string | undefined;
-  /** Optional. The list of fields to update. Currently not used. The whole message is updated. */
-  updateMask?: string | undefined;
   /** Optional. If set to true and the process is not found, the request inserts it. */
   allowMissing?: boolean | undefined;
+  /** Optional. A unique identifier for this request. Restricted to 36 ASCII characters. A random UUID is recommended. This request is idempotent only if a `request_id` is provided. */
+  requestId?: string | undefined;
   /** Immutable. The resource name of the lineage process. Format: `projects/{project}/locations/{location}/processes/{process}`. Can be specified or auto-assigned. {process} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.` */
   name: string;
+  /** Optional. The list of fields to update. Currently not used. The whole message is updated. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsProcessesRunsRequest extends Omit<
   GoogleCloudDatacatalogLineageV1Run,
@@ -559,12 +559,12 @@ export interface PatchProjectsLocationsProcessesRunsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Immutable. The resource name of the run. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}`. Can be specified or auto-assigned. {run} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.` */
-  name: string;
   /** Optional. The list of fields to update. Currently not used. The whole message is updated. */
   updateMask?: string | undefined;
   /** Optional. If set to true and the run is not found, the request creates it. */
   allowMissing?: boolean | undefined;
+  /** Immutable. The resource name of the run. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}`. Can be specified or auto-assigned. {run} must be not longer than 200 characters and only contain characters in a set: `a-zA-Z0-9_-:.` */
+  name: string;
 }
 export interface ProcessOpenLineageRunEventProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -576,12 +576,60 @@ export interface ProcessOpenLineageRunEventProjectsLocationsRequest {
 }
 /** Response message for ProcessOpenLineageRunEvent. */
 export interface GoogleCloudDatacatalogLineageV1ProcessOpenLineageRunEventResponse {
-  /** Created run name. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}`. */
-  run?: string | undefined;
-  /** Created process name. Format: `projects/{project}/locations/{location}/processes/{process}`. */
-  process?: string | undefined;
   /** Created lineage event names. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}/lineageEvents/{lineage_event}`. */
   lineageEvents?: StringList | undefined;
+  /** Created process name. Format: `projects/{project}/locations/{location}/processes/{process}`. */
+  process?: string | undefined;
+  /** Created run name. Format: `projects/{project}/locations/{location}/processes/{process}/runs/{run}`. */
+  run?: string | undefined;
+}
+export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestDirectionEnum =
+  | "SEARCH_DIRECTION_UNSPECIFIED"
+  | "DOWNSTREAM"
+  | "UPSTREAM";
+/** Limits for the search results. */
+export interface GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchLimits {
+  /** Optional. The maximum depth of the search. The default value is 5 and maximum value is 100. */
+  maxDepth?: number | undefined;
+  /** Optional. The maximum number of links to return in the response. The default value is 1_000 and the maximum value is 10_000. */
+  maxResults?: number | undefined;
+  /** Optional. The maximum number of processes to return per link. The default value is 0 and the maximum value is 100. If this value is non-zero, the response will contain process names for the links. To retrieve full process details in the response, include `links.processes.process` in the [FieldMask](https://developers.google.com/workspace/docs/api/how-tos/field-masks#read_with_a_field_mask). */
+  maxProcessPerLink?: number | undefined;
+}
+export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersEntitySetEnum =
+  | "ENTITY_SET_UNSPECIFIED"
+  | "ENTITIES";
+/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
+export interface GoogleTypeInterval {
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
+}
+export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersDependencyTypesItemEnum =
+  | "DEPENDENCY_TYPE_UNSPECIFIED"
+  | "EXACT_COPY"
+  | "OTHER";
+export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersDependencyTypesItemEnumList =
+  Array<
+    | GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersDependencyTypesItemEnum
+    | (string & {})
+  >;
+/** Filters for the search. */
+export interface GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFilters {
+  /** Optional. Projects to restrict lineage links to. Callers can provide project IDs (for example, `projects/my-project`) or project numbers (for example, `projects/123456789`). At most 1,000 projects can be specified. If unspecified, lineage is returned from all projects. */
+  projects?: StringList | undefined;
+  /** Optional. Entity set restriction. If unspecified, the method returns all entities. */
+  entitySet?:
+    | GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersEntitySetEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Time interval to search for lineage. If unspecified, all lineage is returned. Currently, at most one of `start_time` and `end_time` can be set. */
+  timeRange?: GoogleTypeInterval | undefined;
+  /** Optional. Types of dependencies between entities to retrieve. If unspecified, all dependency types are returned. */
+  dependencyTypes?:
+    | GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersDependencyTypesItemEnumList
+    | undefined;
 }
 export type GoogleCloudDatacatalogLineageV1EntityReferenceList =
   Array<GoogleCloudDatacatalogLineageV1EntityReference>;
@@ -595,71 +643,23 @@ export interface GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestRoo
   /** Optional. The entities to initiate the search from. Entities can be specified by FQN only, or by FQN and field. To search by FQN and all available fields for that FQN, use the wildcard `*` as the field value. */
   entities?: GoogleCloudDatacatalogLineageV1MultipleEntityReference | undefined;
 }
-/** Limits for the search results. */
-export interface GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchLimits {
-  /** Optional. The maximum number of links to return in the response. The default value is 1_000 and the maximum value is 10_000. */
-  maxResults?: number | undefined;
-  /** Optional. The maximum depth of the search. The default value is 5 and maximum value is 100. */
-  maxDepth?: number | undefined;
-  /** Optional. The maximum number of processes to return per link. The default value is 0 and the maximum value is 100. If this value is non-zero, the response will contain process names for the links. To retrieve full process details in the response, include `links.processes.process` in the [FieldMask](https://developers.google.com/workspace/docs/api/how-tos/field-masks#read_with_a_field_mask). */
-  maxProcessPerLink?: number | undefined;
-}
-export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestDirectionEnum =
-  | "SEARCH_DIRECTION_UNSPECIFIED"
-  | "DOWNSTREAM"
-  | "UPSTREAM";
-export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersDependencyTypesItemEnum =
-  | "DEPENDENCY_TYPE_UNSPECIFIED"
-  | "EXACT_COPY"
-  | "OTHER";
-export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersDependencyTypesItemEnumList =
-  Array<
-    | GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersDependencyTypesItemEnum
-    | (string & {})
-  >;
-/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
-export interface GoogleTypeInterval {
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
-}
-export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersEntitySetEnum =
-  | "ENTITY_SET_UNSPECIFIED"
-  | "ENTITIES";
-/** Filters for the search. */
-export interface GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFilters {
-  /** Optional. Types of dependencies between entities to retrieve. If unspecified, all dependency types are returned. */
-  dependencyTypes?:
-    | GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersDependencyTypesItemEnumList
-    | undefined;
-  /** Optional. Time interval to search for lineage. If unspecified, all lineage is returned. Currently, at most one of `start_time` and `end_time` can be set. */
-  timeRange?: GoogleTypeInterval | undefined;
-  /** Optional. Entity set restriction. If unspecified, the method returns all entities. */
-  entitySet?:
-    | GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFiltersEntitySetEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Projects to restrict lineage links to. Callers can provide project IDs (for example, `projects/my-project`) or project numbers (for example, `projects/123456789`). At most 1,000 projects can be specified. If unspecified, lineage is returned from all projects. */
-  projects?: StringList | undefined;
-}
 /** Request message for SearchLineageStreaming. */
 export interface GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequest {
-  /** Required. Criteria for the root of the search. */
-  rootCriteria?:
-    | GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestRootCriteria
-    | undefined;
-  /** Optional. Limits for the search. */
-  limits?: GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchLimits | undefined;
+  /** Required. The locations to search in. This list should contain the location from the `parent` field. */
+  locations?: StringList | undefined;
   /** Required. Direction of the search. */
   direction?:
     | GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestDirectionEnum
     | (string & {})
     | undefined;
+  /** Optional. Limits for the search. */
+  limits?: GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchLimits | undefined;
   /** Optional. Filters for the search. */
   filters?: GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFilters | undefined;
-  /** Required. The locations to search in. This list should contain the location from the `parent` field. */
-  locations?: StringList | undefined;
+  /** Required. Criteria for the root of the search. */
+  rootCriteria?:
+    | GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestRootCriteria
+    | undefined;
 }
 export interface SearchLineageStreamingProjectsLocationsRequest extends GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -689,18 +689,18 @@ export type GoogleCloudDatacatalogLineageV1LineageLinkDependencyInfoList =
   Array<GoogleCloudDatacatalogLineageV1LineageLinkDependencyInfo>;
 /** Lineage link between two entities. */
 export interface GoogleCloudDatacatalogLineageV1LineageLink {
-  /** Processes metadata associated with the link. */
-  processes?: GoogleCloudDatacatalogLineageV1LineageLinkLineageProcessList | undefined;
-  /** Describes how the target entity is dependent on the source entity. */
-  dependencyInfo?: GoogleCloudDatacatalogLineageV1LineageLinkDependencyInfoList | undefined;
   /** The entity that is the **target** of this link. */
   target?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
   /** The entity that is the **source** of this link. */
   source?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
+  /** Processes metadata associated with the link. */
+  processes?: GoogleCloudDatacatalogLineageV1LineageLinkLineageProcessList | undefined;
   /** Depth of the current link in the graph starting from 1. */
   depth?: number | undefined;
   /** The location where the LineageEvent that created the link is stored. */
   location?: string | undefined;
+  /** Describes how the target entity is dependent on the source entity. */
+  dependencyInfo?: GoogleCloudDatacatalogLineageV1LineageLinkDependencyInfoList | undefined;
 }
 export type GoogleCloudDatacatalogLineageV1LineageLinkList =
   Array<GoogleCloudDatacatalogLineageV1LineageLink>;
@@ -711,12 +711,12 @@ export interface GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse {
   /** Output only. The lineage links that match the search criteria. Can be empty if no links match. */
   links?: GoogleCloudDatacatalogLineageV1LineageLinkList | undefined;
 }
+export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponseList =
+  Array<GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse>;
+export type SearchLineageStreamingProjectsLocationsResponse =
+  GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponseList;
 /** Request message for SearchLinks. */
 export interface GoogleCloudDatacatalogLineageV1SearchLinksRequest {
-  /** Optional. Send asset information in the **source** field to retrieve all links that lead from the specified asset to downstream assets. */
-  source?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
-  /** Optional. The page token received from a previous `SearchLinksRequest` call. Use it to get the next page. When requesting subsequent pages of a response, remember that all parameters must match the values you provided in the original request. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of links to return in a single page of the response. A page may contain fewer links than this value. If unspecified, at most 10 links are returned. Maximum value is 100; values greater than 100 are reduced to 100. */
   pageSize?: number | undefined;
   /** Optional. Send a list of asset information in the **targets** field to retrieve all links that lead from upstream assets to the specified assets. This field is similar to the `target` target field but allows providing multiple entities. All entities within the `MultipleEntityReference` must have the same `fully_qualified_name`. */
@@ -725,6 +725,10 @@ export interface GoogleCloudDatacatalogLineageV1SearchLinksRequest {
   target?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
   /** Optional. Send a list of asset information in the **sources** field to retrieve all links that lead from the specified assets to downstream assets. This field is similar to the `source` source field but allows providing multiple entities. All entities within the `MultipleEntityReference` must have the same `fully_qualified_name`. */
   sources?: GoogleCloudDatacatalogLineageV1MultipleEntityReference | undefined;
+  /** Optional. Send asset information in the **source** field to retrieve all links that lead from the specified asset to downstream assets. */
+  source?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
+  /** Optional. The page token received from a previous `SearchLinksRequest` call. Use it to get the next page. When requesting subsequent pages of a response, remember that all parameters must match the values you provided in the original request. */
+  pageToken?: string | undefined;
 }
 export interface SearchLinksProjectsLocationsRequest extends GoogleCloudDatacatalogLineageV1SearchLinksRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -745,26 +749,26 @@ export type GoogleCloudDatacatalogLineageV1LinkDependencyInfoList =
   Array<GoogleCloudDatacatalogLineageV1LinkDependencyInfo>;
 /** Links represent the data flow between **source** (upstream) and **target** (downstream) assets in transformation pipelines. Links are created when LineageEvents record data transformation between related assets. */
 export interface GoogleCloudDatacatalogLineageV1Link {
-  /** Optional. The dependency info of the link (applies only to column level links). */
-  dependencyInfo?: GoogleCloudDatacatalogLineageV1LinkDependencyInfoList | undefined;
-  /** The start of the first event establishing this link. */
-  startTime?: string | undefined;
   /** Output only. Immutable. The name of the link. Format: `projects/{project}/locations/{location}/links/{link}`. */
   name?: string | undefined;
   /** The pointer to the entity that is the **source** of this link. */
   source?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
-  /** The pointer to the entity that is the **target** of this link. */
-  target?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
   /** The end of the last event establishing this link. */
   endTime?: string | undefined;
+  /** The pointer to the entity that is the **target** of this link. */
+  target?: GoogleCloudDatacatalogLineageV1EntityReference | undefined;
+  /** Optional. The dependency info of the link (applies only to column level links). */
+  dependencyInfo?: GoogleCloudDatacatalogLineageV1LinkDependencyInfoList | undefined;
+  /** The start of the first event establishing this link. */
+  startTime?: string | undefined;
 }
 export type GoogleCloudDatacatalogLineageV1LinkList = Array<GoogleCloudDatacatalogLineageV1Link>;
 /** Response message for SearchLinks. */
 export interface GoogleCloudDatacatalogLineageV1SearchLinksResponse {
-  /** The list of links for a given asset. Can be empty if the asset has no relations of requested type (source or target). */
-  links?: GoogleCloudDatacatalogLineageV1LinkList | undefined;
   /** The token to specify as `page_token` in the subsequent call to get the next page. Omitted if there are no more pages in the response. */
   nextPageToken?: string | undefined;
+  /** The list of links for a given asset. Can be empty if the asset has no relations of requested type (source or target). */
+  links?: GoogleCloudDatacatalogLineageV1LinkList | undefined;
 }
 export type BatchSearchLinkProcessesProjectsLocationsError =
   | NotFound
@@ -1383,25 +1387,25 @@ export type SearchLineageStreamingProjectsLocationsError =
   | Conflict
   | GcpOpError;
 /** Retrieves a streaming response of lineage links connected to the requested assets by performing a breadth-first search in the given direction. Links represent the data flow between **source** (upstream) and **target** (downstream) assets in transformation pipelines. Links are stored in the same project as the Lineage Events that create them. This method retrieves links from all valid locations provided in the request. This method supports Column-Level Lineage (CLL) along with wildcard support to retrieve all CLL for an Entity FQN. Following permissions are required to retrieve links: * `datalineage.events.get` permission for the project where the link is stored for entity-level lineage. * `datalineage.events.getFields` permission for the project where the link is stored for column-level lineage. This method also returns processes that created the links if explicitly requested by setting [max_process_per_link](google.cloud.datacatalog.lineage.v1.SearchLineageStreamingRequest.limits.max_process_per_link) is non-zero and full process details are requested via `links.processes.process` in the [FieldMask](https://developers.google.com/workspace/docs/api/how-tos/field-masks#read_with_a_field_mask). Permission required to retrieve processes: * `datalineage.processes.get` permission for the project where the process is stored. */
-export const searchLineageStreamingProjectsLocations: API.OperationMethod<
+export const searchLineageStreamingProjectsLocations: API.StreamableOperationMethod<
   SearchLineageStreamingProjectsLocationsRequest,
-  GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse,
+  SearchLineageStreamingProjectsLocationsResponse,
   SearchLineageStreamingProjectsLocationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(358, __c22, 6) as any as S.Schema<SearchLineageStreamingProjectsLocationsRequest>,
-  output: __S(
-    363,
-    __c22,
-    11,
-  ) as any as S.Schema<GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse>,
+  output: __S(365, __c22, 13) as any as S.Schema<SearchLineageStreamingProjectsLocationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(363, __c22, 11),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "SearchLineageStreamingProjectsLocations",
-}));
+})) as any;
 
 export type SearchLinksProjectsLocationsError =
   | NotFound
@@ -1453,18 +1457,18 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          details: S.optional(__S(16, __c1, 0)),
           code: S.optional(S.Number),
+          details: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(17, __c1, 1)),
-          name: S.optional(S.String),
-          metadata: S.optional(__S(496, __c31, 0)),
           done: S.optional(S.Boolean),
+          error: S.optional(__S(17, __c1, 1)),
+          metadata: S.optional(__S(496, __c31, 0)),
           response: S.optional(__S(496, __c31, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -1527,26 +1531,26 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleLineageEnablement",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           integration: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleIntegrationSelector",
       });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRuleLineageEnablement",
+      });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lineageEnablement: S.optional(__S(80, __c5, 0)),
-          integrationSelector: S.optional(__S(81, __c5, 1)),
+          integrationSelector: S.optional(__S(80, __c5, 0)),
+          lineageEnablement: S.optional(__S(81, __c5, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRule",
@@ -1677,11 +1681,11 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1709,8 +1713,8 @@ function __c13(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1736,9 +1740,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1765,8 +1769,8 @@ function __c15(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1854,10 +1858,10 @@ function __c19(j: number): any {
           __S(481, __c30, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1877,9 +1881,9 @@ function __c20(j: number): any {
           __S(528, __c33, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1910,9 +1914,9 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          run: S.optional(S.String),
-          process: S.optional(S.String),
           lineageEvents: S.optional(__S(416, __c26, 0)),
+          process: S.optional(S.String),
+          run: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudDatacatalogLineageV1ProcessOpenLineageRunEventResponse",
@@ -1924,49 +1928,49 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          entities: S.optional(__S(369, __c23, 1)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestRootCriteria",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          maxResults: S.optional(S.Number),
           maxDepth: S.optional(S.Number),
+          maxResults: S.optional(S.Number),
           maxProcessPerLink: S.optional(S.Number),
         }),
       ).annotate({
         identifier: "GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchLimits",
       });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleTypeInterval" });
     case 2:
       return S.Array(S.String);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleTypeInterval" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          dependencyTypes: S.optional(__S(354, __c22, 2)),
-          timeRange: S.optional(__S(355, __c22, 3)),
-          entitySet: S.optional(S.String),
           projects: S.optional(__S(416, __c26, 0)),
+          entitySet: S.optional(S.String),
+          timeRange: S.optional(__S(353, __c22, 1)),
+          dependencyTypes: S.optional(__S(354, __c22, 2)),
         }),
       ).annotate({
         identifier: "GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFilters",
       });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          entities: S.optional(__S(369, __c23, 1)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestRootCriteria",
+      });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          rootCriteria: S.optional(__S(352, __c22, 0)),
-          limits: S.optional(__S(353, __c22, 1)),
-          direction: S.optional(S.String),
-          filters: S.optional(__S(356, __c22, 4)),
           locations: S.optional(__S(416, __c26, 0)),
+          direction: S.optional(S.String),
+          limits: S.optional(__S(352, __c22, 0)),
+          filters: S.optional(__S(355, __c22, 3)),
+          rootCriteria: S.optional(__S(356, __c22, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequest" });
     case 6:
@@ -1996,12 +2000,12 @@ function __c22(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          processes: S.optional(__S(360, __c22, 8)),
-          dependencyInfo: S.optional(__S(370, __c23, 2)),
           target: S.optional(__S(576, __c36, 0)),
           source: S.optional(__S(576, __c36, 0)),
+          processes: S.optional(__S(360, __c22, 8)),
           depth: S.optional(S.Number),
           location: S.optional(S.String),
+          dependencyInfo: S.optional(__S(370, __c23, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1LineageLink" });
     case 10:
@@ -2013,6 +2017,12 @@ function __c22(j: number): any {
           links: S.optional(__S(362, __c22, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse" });
+    case 12:
+      return S.Array(__S(363, __c22, 11));
+    case 13:
+      return S.suspend(() => __S(364, __c22, 12).pipe(T.RawResponseRoot())).annotate({
+        identifier: "SearchLineageStreamingProjectsLocationsResponse",
+      });
   }
 }
 function __c23(j: number): any {
@@ -2034,12 +2044,12 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(576, __c36, 0)),
-          pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
           targets: S.optional(__S(369, __c23, 1)),
           target: S.optional(__S(576, __c36, 0)),
           sources: S.optional(__S(369, __c23, 1)),
+          source: S.optional(__S(576, __c36, 0)),
+          pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1SearchLinksRequest" });
     case 1:
@@ -2061,12 +2071,12 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dependencyInfo: S.optional(__S(370, __c23, 2)),
-          startTime: S.optional(S.String),
           name: S.optional(S.String),
           source: S.optional(__S(576, __c36, 0)),
-          target: S.optional(__S(576, __c36, 0)),
           endTime: S.optional(S.String),
+          target: S.optional(__S(576, __c36, 0)),
+          dependencyInfo: S.optional(__S(370, __c23, 2)),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1Link" });
     case 3:
@@ -2074,8 +2084,8 @@ function __c24(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(387, __c24, 3)),
           nextPageToken: S.optional(S.String),
+          links: S.optional(__S(387, __c24, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1SearchLinksResponse" });
   }
@@ -2085,9 +2095,9 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageToken: S.optional(S.String),
           links: S.optional(__S(416, __c26, 0)),
           pageSize: S.optional(S.Number),
-          pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest" });
     case 1:
@@ -2174,8 +2184,8 @@ function __c29(j: number): any {
           __S(481, __c30, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2201,8 +2211,8 @@ function __c30(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           displayName: S.optional(S.String),
-          origin: S.optional(__S(480, __c30, 0)),
           attributes: S.optional(__S(496, __c31, 0)),
+          origin: S.optional(__S(480, __c30, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1Process" });
   }
@@ -2239,12 +2249,12 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          state: S.optional(S.String),
           attributes: S.optional(__S(496, __c31, 0)),
-          name: S.optional(S.String),
+          endTime: S.optional(S.String),
           startTime: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1Run" });
   }
@@ -2257,8 +2267,8 @@ function __c34(j: number): any {
           __S(562, __c35, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2276,8 +2286,8 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           source: S.optional(__S(576, __c36, 0)),
-          target: S.optional(__S(576, __c36, 0)),
           dependencyInfo: S.optional(__S(577, __c36, 1)),
+          target: S.optional(__S(576, __c36, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1EventLink" });
     case 1:
