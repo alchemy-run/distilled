@@ -3502,7 +3502,7 @@ function __c36(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(146, __c36, 2),
+          items: __S(146, __c36, 2).pipe(T.SensitiveValue({})),
           pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PaginatedDefaultEnvironmentVariablesResponse" });
@@ -4060,7 +4060,7 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.Number.pipe(T.Label("project_id")),
-          changes: __S(241, __c60, 1),
+          changes: __S(241, __c60, 1).pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "POST",
