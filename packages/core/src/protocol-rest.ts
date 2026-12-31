@@ -58,6 +58,7 @@ import {
   matchTypedError,
   responseErrorFields,
   responseHeaderMembers,
+  uriTemplate,
   withResponseHeaders,
   type InvalidInput,
   type ResponseHeaderMember,
@@ -854,13 +855,7 @@ export const restProtocolMethods = <
         const client = Context.get(context, HttpClient.HttpClient);
         return Effect.flatMap(requestFor(creds, input, op.inputAst, accept), (request) =>
           Effect.flatMap(
-            Send.send(
-              context,
-              client,
-              request,
-              undefined,
-              (getAnn(op.inputAst, httpSymbol) as HttpTrait | undefined)?.uri,
-            ),
+            Send.send(context, client, request, undefined, uriTemplate(op.inputAst)),
             (response) => receive(context, response),
           ),
         );
