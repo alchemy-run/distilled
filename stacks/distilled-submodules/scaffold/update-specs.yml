@@ -76,6 +76,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git commit -m "feat: update specs $(date -u +%Y-%m-%d)"
+            # A stack deploy can push a scaffold commit while this job runs.
+            git pull --rebase
             git push
             echo "specs=$specs" >> "$GITHUB_OUTPUT"
             echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
