@@ -19,6 +19,7 @@
  * import * as ProtectSubscriptions from "@distilled.cloud/unifi/ProtectSubscriptions";
  *
  * const program = ProtectSubscriptions.subscribeEvents().pipe(
+ *   Stream.mapEffect(Effect.fromResult), // or handle a malformed message and go on
  *   Stream.runForEach((message) => Effect.log(message.type, message.item.type)),
  *   Effect.provide(ProtectSubscriptions.connectEvents()),
  *   Effect.provide([Unifi.CredentialsFromEnv, NodeSocket.layerWebSocketConstructor]),

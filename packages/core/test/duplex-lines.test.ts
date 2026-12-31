@@ -1,5 +1,6 @@
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Result from "effect/Result";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { expect, test } from "vitest";
@@ -53,7 +54,9 @@ test("lines arrive whole, however the bytes are cut, until a clean end", () =>
       yield* say(`${said("three")}\n${said("four")}\n${said("no newline at the end")}`);
       yield* Effect.promise(() => peer.close());
       expect(yield* Fiber.join(reader)).toEqual(
-        ["héllo ✓", "two", "three", "four", "no newline at the end"].map((text) => ({ text })),
+        ["héllo ✓", "two", "three", "four", "no newline at the end"].map((text) =>
+          Result.succeed({ text }),
+        ),
       );
     }),
   ));
