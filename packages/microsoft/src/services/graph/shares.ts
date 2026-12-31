@@ -5356,7 +5356,7 @@ export interface ItemsDeltaRequest {
   /** The unique identifier of sharedDriveItem */
   sharedDriveItemId: string;
   /** Usage: token='{token}' */
-  token: Redacted.Redacted<string>;
+  token: string;
   /** Show only the first n items */
   top?: number | undefined;
   /** Skip the first n items */
@@ -10021,7 +10021,7 @@ export const itemsDelta: API.PaginatedOperationMethod<
     protocol: MicrosoftGraphProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: { op: "ItemsDelta", input: { token: [] } },
+    span: "ItemsDelta",
     pagination: {
       mode: "cursor",
       inputToken: "nextLink",
@@ -11941,7 +11941,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sharedDriveItemId: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          token: S.String.pipe(T.Label()),
           top: S.optional(S.Number.pipe(T.Query("$top"))),
           skip: S.optional(S.Number.pipe(T.Query("$skip"))),
           search: S.optional(S.String.pipe(T.Query("$search"))),

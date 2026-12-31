@@ -24996,7 +24996,7 @@ export interface GetOrgBillingCostExplorerUsageRequest {
   /** Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. */
   orgId: string;
   /** Unique 64 digit string that identifies the Cost Explorer query. */
-  token: Redacted.Redacted<string>;
+  token: string;
   /** Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body. */
   envelope?: boolean | undefined;
 }
@@ -39193,7 +39193,7 @@ export const getOrgBillingCostExplorerUsage: API.OperationMethod<
   protocol: MongodbAtlasProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: { op: "GetOrgBillingCostExplorerUsage", input: { token: [] } },
+  span: "GetOrgBillingCostExplorerUsage",
 }));
 
 export type GetOrgDelegationSettingsError = Forbidden | NotFound | MongodbAtlasOpError;
@@ -49346,7 +49346,7 @@ function __c256(j: number): any {
       return S.suspend(() =>
         S.Struct({
           orgId: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          token: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({

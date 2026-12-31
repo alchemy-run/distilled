@@ -21370,7 +21370,7 @@ export interface ItemsDeltaRequest {
   /** The unique identifier of drive */
   driveId: string;
   /** Usage: token='{token}' */
-  token: Redacted.Redacted<string>;
+  token: string;
   /** Show only the first n items */
   top?: number | undefined;
   /** Skip the first n items */
@@ -21405,7 +21405,7 @@ export interface ItemsDriveItemDeltaRequest {
   /** The unique identifier of driveItem */
   driveItemId: string;
   /** Usage: token='{token}' */
-  token: Redacted.Redacted<string>;
+  token: string;
   /** Show only the first n items */
   top?: number | undefined;
   /** Skip the first n items */
@@ -58640,7 +58640,7 @@ export const itemsDelta: API.PaginatedOperationMethod<
     protocol: MicrosoftGraphProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: { op: "ItemsDelta", input: { token: [] } },
+    span: "ItemsDelta",
     pagination: {
       mode: "cursor",
       inputToken: "nextLink",
@@ -58669,7 +58669,7 @@ export const itemsDriveItemDelta: API.PaginatedOperationMethod<
     protocol: MicrosoftGraphProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: { op: "ItemsDriveItemDelta", input: { token: [] } },
+    span: "ItemsDriveItemDelta",
     pagination: {
       mode: "cursor",
       inputToken: "nextLink",
@@ -79808,7 +79808,7 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           driveId: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          token: S.String.pipe(T.Label()),
           top: S.optional(S.Number.pipe(T.Query("$top"))),
           skip: S.optional(S.Number.pipe(T.Query("$skip"))),
           search: S.optional(S.String.pipe(T.Query("$search"))),
@@ -79835,7 +79835,7 @@ function __c72(j: number): any {
         S.Struct({
           driveId: S.String.pipe(T.Label()),
           driveItemId: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          token: S.String.pipe(T.Label()),
           top: S.optional(S.Number.pipe(T.Query("$top"))),
           skip: S.optional(S.Number.pipe(T.Query("$skip"))),
           search: S.optional(S.String.pipe(T.Query("$search"))),

@@ -84489,7 +84489,7 @@ export interface GetSetupIntentsResponse {
 export type GetShippingRateRequestExpandList = Array<string>;
 export interface GetShippingRateRequest {
   /** Unique identifier for the object. */
-  shipping_rate_token: Redacted.Redacted<string>;
+  shipping_rate_token: string;
   /** Specifies which fields in the response should be expanded. */
   expand?: GetShippingRateRequestExpandList | undefined;
 }
@@ -102826,7 +102826,7 @@ export type UpdateShippingRateRequestMetadata =
 export type UpdateShippingRateRequestTaxBehavior = "exclusive" | "inclusive" | "unspecified";
 export interface UpdateShippingRateRequest {
   /** Unique identifier for the object. */
-  shipping_rate_token: Redacted.Redacted<string>;
+  shipping_rate_token: string;
   /** Whether the shipping rate can be used for new purchases. Defaults to `true`. */
   active?: boolean | undefined;
   /** Specifies which fields in the response should be expanded. */
@@ -115818,7 +115818,7 @@ export const GetShippingRate: API.OperationMethod<
   protocol: StripeProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: { op: "GetShippingRate", input: { shipping_rate_token: [] } },
+  span: "GetShippingRate",
 }));
 
 export type GetShippingRatesError = StripeOpError;
@@ -118268,7 +118268,7 @@ export const UpdateShippingRate: API.OperationMethod<
   protocol: StripeProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: { op: "UpdateShippingRate", input: { shipping_rate_token: [] } },
+  span: "UpdateShippingRate",
 }));
 
 export type UpdateSourceError = StripeOpError;
@@ -147026,7 +147026,7 @@ function __c778(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          shipping_rate_token: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          shipping_rate_token: S.String.pipe(T.Label()),
           expand: S.optional(__S(6592, __c206, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -152485,7 +152485,7 @@ function __c942(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          shipping_rate_token: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          shipping_rate_token: S.String.pipe(T.Label()),
           active: S.optional(S.Boolean),
           expand: S.optional(__S(6592, __c206, 0)),
           fixed_amount: S.optional(__S(30146, __c942, 2)),
