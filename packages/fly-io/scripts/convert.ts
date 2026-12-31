@@ -13,12 +13,6 @@
  *             → .generated-specs/sprites.json
  *             patches: patches/sprites/*.patch.json (Smithy)
  *
- *   mpg       OpenAPI  specs/spec-mirror-fly-io/specs/mpg.json (hand-written
- *             for flyctl's internal /api/v1/.../postgresv2 endpoints; edit it in
- *             stacks/distilled-submodules/spec-repos/fly-io/models/)
- *             → .generated-specs/mpg.json
- *             patches: patches/mpg/*.patch.json (Smithy)
- *
  * The GraphQL API (add-ons, remote builders, and the rest of
  * api.fly.io/graphql) is a Query SDK: scripts/convert-graphql.ts.
  *
@@ -85,7 +79,7 @@ if (machinesOnly) {
 }
 
 // ---------------------------------------------------------------------------
-// sprites + mpg — per-spec OpenAPI under patches/{sprites,mpg}/
+// sprites — patches/sprites/
 // ---------------------------------------------------------------------------
 
 await runOpenApiConvert({
@@ -124,15 +118,6 @@ await runOpenApiConvert({
             },
           },
         },
-      },
-    },
-    {
-      name: "mpg",
-      specPath: "specs/spec-mirror-fly-io/specs/mpg.json",
-      options: {
-        namespace: "com.flyio.mpg",
-        serviceName: "FlyMpg",
-        successStatuses: ["200", "201", "204", "202"],
       },
     },
   ],

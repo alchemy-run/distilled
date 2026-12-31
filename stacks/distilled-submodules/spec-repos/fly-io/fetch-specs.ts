@@ -12,18 +12,12 @@
  *   ../specs/graphql.json   Fly GraphQL API, the standard introspection
  *                           result from https://api.fly.io/graphql (open to
  *                           unauthenticated introspection)
- *   ../specs/mpg.json       Managed Postgres through Fly's internal
- *                           /api/v1/organizations/{org}/postgresv2 endpoints,
- *                           which have no published description: hand-written
- *                           in alchemy-run/distilled at
- *                           stacks/distilled-submodules/spec-repos/fly-io/models/,
- *                           deployed to .meta/models/ and copied here
  *
  * Usage:
  *   node fetch-specs.ts
  */
 
-import { copyFileSync, mkdirSync } from "fs";
+import { mkdirSync, rmSync } from "fs";
 import { writeFile } from "fs/promises";
 
 const SPECS_DIR = "../specs";
@@ -100,6 +94,7 @@ const save = (file: string, json: unknown) =>
   writeFile(`${SPECS_DIR}/${file}`, JSON.stringify(json, null, 2) + "\n");
 
 async function main() {
+  rmSync(SPECS_DIR, { recursive: true, force: true });
   mkdirSync(SPECS_DIR, { recursive: true });
 
   for (const [file, url] of [
@@ -127,7 +122,6 @@ async function main() {
   }
   await save("graphql.json", result.data);
 
-  copyFileSync("models/mpg.json", `${SPECS_DIR}/mpg.json`);
   console.log("Done!");
 }
 
