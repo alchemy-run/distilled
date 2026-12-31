@@ -2,6 +2,7 @@
 import * as Duplex from "@distilled.cloud/core/duplex";
 import * as S from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import type * as Result from "effect/Result";
 import type * as Stream from "effect/Stream";
 import {
   SubscribeEventsProtocol,
@@ -741,7 +742,7 @@ const SubscribeEventsMessage = /*@__PURE__*/ S.Unknown as any as S.Schema<Subscr
 export interface SubscribeEventsResponse {}
 /** Get Protect event messages A WebSocket subscription that broadcasts Protect events */
 export const subscribeEvents: () => Stream.Stream<
-  SubscribeEventsMessage,
+  Result.Result<SubscribeEventsMessage, ProtectSubscriptionError>,
   ProtectSubscriptionError,
   SubscribeEventsConnection
 > = /*@__PURE__*/ Duplex.events(() => ({

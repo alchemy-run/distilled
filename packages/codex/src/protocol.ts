@@ -7,6 +7,8 @@ import type * as Duplex from "@distilled.cloud/core/duplex";
 import * as Context from "effect/Context";
 import { CodexRequestFailed, type CodexConnectionError, type CodexParseError } from "./errors.ts";
 
+export type { CodexConnectionError, CodexParseError };
+
 /** What every Codex operation fails with besides its own errors. */
 export type CodexOpError = CodexRequestFailed | CodexConnectionError | CodexParseError;
 
