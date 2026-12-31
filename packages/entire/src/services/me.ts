@@ -155,12 +155,28 @@ export interface DispatchSetupWire {
 /** Window to aggregate */
 export type GetMyActivityRequestTimeframe = "last-month" | "last-3-months" | "last-6-months";
 export interface GetMyActivityRequest {
+  /** Also return 52 weeks of local commit counts, independent of timeframe */
+  include_commit_calendar?: boolean | undefined;
   /** IANA timezone identifier (e.g. Europe/Berlin). Required. */
   timezone?: string | undefined;
   /** Window to aggregate */
   timeframe?: GetMyActivityRequestTimeframe | (string & {}) | undefined;
   /** Deprecated and ignored: the aggregates cover the whole timeframe */
   limit?: number | undefined;
+}
+export interface MeCommitDay {
+  /** Local calendar date, YYYY-MM-DD */
+  date: string;
+  /** Commits on this date, always positive */
+  value: number;
+}
+/** Local days with indexed commits, oldest first */
+export type MeActivityOutputBodyCommitCalendarDaysList = Array<MeCommitDay>;
+export interface MeActivityOutputBodyCommitCalendar {
+  /** Local days with indexed commits, oldest first */
+  days: MeActivityOutputBodyCommitCalendarDaysList | null;
+  /** Last covered date in the requested timezone, YYYY-MM-DD */
+  today: string;
 }
 export interface AgentContributions {
   amp: number;
@@ -210,6 +226,7 @@ export interface MeActivityStats {
 export interface MeActivityOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  commit_calendar?: MeActivityOutputBodyCommitCalendar | undefined;
   daily_contributions: MeActivityOutputBodyDailyContributionsList | null;
   hourly_commit_contributions: MeActivityOutputBodyHourlyCommitContributionsList | null;
   hourly_contributions: MeActivityOutputBodyHourlyContributionsList | null;
@@ -281,6 +298,22 @@ export interface MeDailyCount {
   date: string;
 }
 export type MeRecapOutputBodyDailyList = Array<MeDailyCount>;
+export interface MeRecapModel {
+  /** Model id as the agent reported it. */
+  model: string;
+  /** Input plus output tokens, without cache tokens. */
+  tokens: number;
+}
+/** Your 20 most used models by tokens, most first. Mixed checkpoints use recorded session models when the checkpoint is stored in the code repository and the counts reconcile. Separate checkpoint stores and unsplit records use the checkpoint model. */
+export type MeRecapOutputBodyModelsItemsList = Array<MeRecapModel>;
+export interface MeRecapOutputBodyModels {
+  /** Your 20 most used models by tokens, most first. Mixed checkpoints use recorded session models when the checkpoint is stored in the code repository and the counts reconcile. Separate checkpoint stores and unsplit records use the checkpoint model. */
+  items: MeRecapOutputBodyModelsItemsList | null;
+  /** Tokens of your models beyond the ones in items. */
+  otherTokens: number;
+  /** Tokens with no recorded model. */
+  unknownTokens: number;
+}
 export type MeRecapOutputBodyReposList = Array<string>;
 export interface MeAnalysisSummary {
   complete: number;
@@ -315,6 +348,7 @@ export interface MeRecapOutputBody {
   agents: MeRecapOutputBodyAgentsMap;
   contributors: MeContributorsSummary;
   daily: MeRecapOutputBodyDailyList | null;
+  models: MeRecapOutputBodyModels;
   repo: string | null;
   repos: MeRecapOutputBodyReposList | null;
   since: string;
@@ -859,7 +893,7 @@ export const getMyActivity: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetMyActivityRequest>,
-  output: __S(553, __c17, 9) as any as S.Schema<MeActivityOutputBody>,
+  output: __S(556, __c17, 12) as any as S.Schema<MeActivityOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -877,7 +911,7 @@ export const getMyRecap: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<GetMyRecapRequest>,
-  output: __S(595, __c18, 19) as any as S.Schema<MeRecapOutputBody>,
+  output: __S(598, __c18, 22) as any as S.Schema<MeRecapOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1593,12 +1627,29 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          include_commit_calendar: S.optional(S.Boolean.pipe(T.Query())),
           timezone: S.optional(S.String.pipe(T.Query())),
           timeframe: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/me/activity", code: 200 })),
       ).annotate({ identifier: "GetMyActivityRequest" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "MeCommitDay" });
+    case 2:
+      return S.Array(__S(545, __c17, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          days: S.NullOr(__S(546, __c17, 2)),
+          today: S.String,
+        }),
+      ).annotate({ identifier: "MeActivityOutputBodyCommitCalendar" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           amp: S.Number,
@@ -1616,16 +1667,16 @@ function __c17(j: number): any {
           unknown: S.Number,
         }),
       ).annotate({ identifier: "AgentContributions" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          agents: __S(545, __c17, 1),
+          agents: __S(548, __c17, 4),
           date: S.String,
         }),
       ).annotate({ identifier: "MeDailyContribution" });
-    case 3:
-      return S.Array(__S(546, __c17, 2));
-    case 4:
+    case 6:
+      return S.Array(__S(549, __c17, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           agent: S.String,
@@ -1634,19 +1685,19 @@ function __c17(j: number): any {
           value: S.Number,
         }),
       ).annotate({ identifier: "MeHourlyContribution" });
-    case 5:
-      return S.Array(__S(548, __c17, 4));
-    case 6:
+    case 8:
+      return S.Array(__S(551, __c17, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          agents: __S(545, __c17, 1),
+          agents: __S(548, __c17, 4),
           repo: S.String,
           total: S.Number,
         }),
       ).annotate({ identifier: "MeRepoContribution" });
-    case 7:
-      return S.Array(__S(550, __c17, 6));
-    case 8:
+    case 10:
+      return S.Array(__S(553, __c17, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           continuity_hours: S.Number,
@@ -1660,15 +1711,16 @@ function __c17(j: number): any {
           throughput: S.Number,
         }),
       ).annotate({ identifier: "MeActivityStats" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          daily_contributions: S.NullOr(__S(547, __c17, 3)),
-          hourly_commit_contributions: S.NullOr(__S(549, __c17, 5)),
-          hourly_contributions: S.NullOr(__S(549, __c17, 5)),
-          repos: S.NullOr(__S(551, __c17, 7)),
-          stats: __S(552, __c17, 8),
+          commit_calendar: S.optional(__S(547, __c17, 3)),
+          daily_contributions: S.NullOr(__S(550, __c17, 6)),
+          hourly_commit_contributions: S.NullOr(__S(552, __c17, 8)),
+          hourly_contributions: S.NullOr(__S(552, __c17, 8)),
+          repos: S.NullOr(__S(554, __c17, 10)),
+          stats: __S(555, __c17, 11),
         }),
       ).annotate({ identifier: "MeActivityOutputBody" });
   }
@@ -1768,12 +1820,29 @@ function __c18(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
+          model: S.String,
+          tokens: S.Number,
+        }),
+      ).annotate({ identifier: "MeRecapModel" });
+    case 15:
+      return S.Array(__S(590, __c18, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          items: S.NullOr(__S(591, __c18, 15)),
+          otherTokens: S.Number,
+          unknownTokens: S.Number,
+        }),
+      ).annotate({ identifier: "MeRecapOutputBodyModels" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
           complete: S.Number,
           failed: S.Number,
           pending: S.Number,
         }),
       ).annotate({ identifier: "MeAnalysisSummary" });
-    case 15:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           checkpoints: S.Number,
@@ -1781,7 +1850,7 @@ function __c18(j: number): any {
           tokens: S.Number,
         }),
       ).annotate({ identifier: "MeSummaryTotals" });
-    case 16:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           empty: S.Number,
@@ -1789,35 +1858,36 @@ function __c18(j: number): any {
           pending: S.Number,
         }),
       ).annotate({ identifier: "MeTranscriptStatus" });
-    case 17:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          me: __S(592, __c18, 16),
-          team: __S(592, __c18, 16),
+          me: __S(595, __c18, 19),
+          team: __S(595, __c18, 19),
         }),
       ).annotate({ identifier: "MeRecapSummaryTranscriptsStruct" });
-    case 18:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           activeDays: S.Number,
-          analysis: __S(590, __c18, 14),
-          me: __S(591, __c18, 15),
+          analysis: __S(593, __c18, 17),
+          me: __S(594, __c18, 18),
           repoCount: S.Number,
-          team: __S(591, __c18, 15),
-          transcripts: __S(593, __c18, 17),
+          team: __S(594, __c18, 18),
+          transcripts: __S(596, __c18, 20),
         }),
       ).annotate({ identifier: "MeRecapSummary" });
-    case 19:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           agents: __S(586, __c18, 10),
           contributors: __S(587, __c18, 11),
           daily: S.NullOr(__S(589, __c18, 13)),
+          models: __S(592, __c18, 16),
           repo: S.NullOr(S.String),
           repos: S.NullOr(__S(320, __c10, 0)),
           since: S.String,
-          summary: __S(594, __c18, 18),
+          summary: __S(597, __c18, 21),
           timeframe: S.String,
           until: S.String,
           updated_at: S.String,
