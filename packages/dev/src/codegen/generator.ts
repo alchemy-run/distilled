@@ -1323,6 +1323,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   const redactable = (rawTarget: string): boolean => {
     const target = canon(rawTarget);
     if (target === "smithy.api#String" || target === "smithy.api#Document") return true;
+    if (target === "smithy.api#Blob") return rawTsRef(target) === "string";
     const type = (shapes[target] as { type?: string } | undefined)?.type;
     return type === "string" || type === "enum" || type === "document";
   };
