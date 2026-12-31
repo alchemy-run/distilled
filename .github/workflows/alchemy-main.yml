@@ -76,11 +76,11 @@ jobs:
           git commit -m "$TITLE"
           git push --force origin "$BRANCH"
 
-          pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          pr="$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')"
           if [ -z "$pr" ]; then
             gh pr create --base main --head "$BRANCH" --title "$TITLE" \
               --body "Moves the lockfile to the current alchemy main build on pkg.alchemy.run. Opened by \`.github/workflows/alchemy-main.yml\`."
-            pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+            pr="$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | .[0].number')"
           fi
 
           # The merge queue takes a PR only after its required checks pass.

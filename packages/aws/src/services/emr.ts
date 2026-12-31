@@ -755,7 +755,7 @@ export interface DescribeClusterOutput {
     | (Cluster & {
         KerberosAttributes: KerberosAttributes & {
           Realm: XmlStringMaxLen256;
-          KdcAdminPassword: XmlStringMaxLen256;
+          KdcAdminPassword: redacted.Redacted<string>;
         };
         PlacementGroups: (PlacementGroupConfig & { InstanceRole: InstanceRoleType })[];
         MonitoringConfiguration: MonitoringConfiguration & {
@@ -1168,7 +1168,7 @@ export interface GetClusterSessionCredentialsInput {
   ExecutionRoleArn?: string | undefined;
 }
 export interface UsernamePassword {
-  Username?: string | undefined;
+  Username?: redacted.Redacted<string> | undefined;
   Password?: redacted.Redacted<string> | undefined;
 }
 export type Credentials = { UsernamePassword: UsernamePassword };
@@ -5039,7 +5039,7 @@ function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Username: S.optional(S.String), Password: S.optional(SensitiveString) }),
+        S.Struct({ Username: S.optional(SensitiveString), Password: S.optional(SensitiveString) }),
       ).annotate({ identifier: "UsernamePassword" });
     case 1:
       return S.Union([/*@__PURE__*/ S.Struct({ UsernamePassword: __S(816, __c51, 0) })]);

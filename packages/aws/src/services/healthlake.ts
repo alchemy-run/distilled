@@ -502,14 +502,14 @@ export interface GetDataTransformationProfileRequest {
 }
 export type ProfileMappingKey = string;
 export type ProfileMappingValue = string;
-export type ProfileMapping = { [key: string]: string | undefined };
+export type ProfileMapping = { [key: string]: redacted.Redacted<string> | undefined };
 export type ChangeDescription = string;
 export interface GetDataTransformationProfileResponse {
   ProfileId: string;
   Version: number;
   SourceFormat: SourceFormat;
   TargetFormat: TargetFormat;
-  ProfileMapping: { [key: string]: string | undefined };
+  ProfileMapping: { [key: string]: redacted.Redacted<string> | undefined };
   ProfileName?: string | undefined;
   ProfileDescription?: string | undefined;
   ChangeDescription?: string | undefined;
@@ -725,7 +725,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateDataTransformationProfileRequest {
   ProfileId: string;
-  ProfileMapping: { [key: string]: string | undefined };
+  ProfileMapping: { [key: string]: redacted.Redacted<string> | undefined };
   ChangeDescription?: string | undefined;
 }
 export interface UpdateDataTransformationProfileResponse {
@@ -841,8 +841,8 @@ export const createDataTransformationProfile: API.OperationMethod<
   CreateDataTransformationProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(277, __c34, 5) as any as S.Schema<CreateDataTransformationProfileRequest>,
-  output: __S(278, __c34, 6) as any as S.Schema<CreateDataTransformationProfileResponse>,
+  input: __S(286, __c35, 6) as any as S.Schema<CreateDataTransformationProfileRequest>,
+  output: __S(287, __c35, 7) as any as S.Schema<CreateDataTransformationProfileResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1150,8 +1150,8 @@ export const listDataTransformationJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TransformationJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ListDataTransformationJobsRequest>,
-  output: __S(123, __c15, 3) as any as S.Schema<ListDataTransformationJobsResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<ListDataTransformationJobsRequest>,
+  output: __S(131, __c16, 3) as any as S.Schema<ListDataTransformationJobsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1192,8 +1192,8 @@ export const listDataTransformationProfiles: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DataTransformationProfileSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ListDataTransformationProfilesRequest>,
-  output: __S(131, __c16, 3) as any as S.Schema<ListDataTransformationProfilesResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<ListDataTransformationProfilesRequest>,
+  output: __S(139, __c17, 3) as any as S.Schema<ListDataTransformationProfilesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1235,8 +1235,8 @@ export const listDataTransformationProfileVersions: API.PaginatedOperationMethod
   Credentials | HttpClient.HttpClient,
   DataTransformationProfileVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ListDataTransformationProfileVersionsRequest>,
-  output: __S(139, __c17, 3) as any as S.Schema<ListDataTransformationProfileVersionsResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<ListDataTransformationProfileVersionsRequest>,
+  output: __S(147, __c18, 3) as any as S.Schema<ListDataTransformationProfileVersionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1277,8 +1277,8 @@ export const listFHIRDatastores: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(145, __c18, 1) as any as S.Schema<ListFHIRDatastoresRequest>,
-  output: __S(147, __c18, 3) as any as S.Schema<ListFHIRDatastoresResponse>,
+  input: __S(153, __c19, 1) as any as S.Schema<ListFHIRDatastoresRequest>,
+  output: __S(155, __c19, 3) as any as S.Schema<ListFHIRDatastoresResponse>,
   errors: [InternalServerException, ThrottlingException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1310,8 +1310,8 @@ export const listFHIRExportJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ListFHIRExportJobsRequest>,
-  output: __S(154, __c19, 2) as any as S.Schema<ListFHIRExportJobsResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<ListFHIRExportJobsRequest>,
+  output: __S(162, __c20, 2) as any as S.Schema<ListFHIRExportJobsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1349,8 +1349,8 @@ export const listFHIRImportJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ListFHIRImportJobsRequest>,
-  output: __S(162, __c20, 2) as any as S.Schema<ListFHIRImportJobsResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<ListFHIRImportJobsRequest>,
+  output: __S(170, __c21, 2) as any as S.Schema<ListFHIRImportJobsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1384,8 +1384,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1412,8 +1412,8 @@ export const publishDataTransformationProfile: API.OperationMethod<
   PublishDataTransformationProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<PublishDataTransformationProfileRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<PublishDataTransformationProfileResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<PublishDataTransformationProfileRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<PublishDataTransformationProfileResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1451,7 +1451,7 @@ export const restoreFHIRDatastore: API.OperationMethod<
   RestoreFHIRDatastoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(186, __c23, 2) as any as S.Schema<RestoreFHIRDatastoreRequest>,
+  input: __S(194, __c24, 2) as any as S.Schema<RestoreFHIRDatastoreRequest>,
   output: __S(296, __c37, 0) as any as S.Schema<RestoreFHIRDatastoreResponse>,
   errors: [
     AccessDeniedException,
@@ -1485,8 +1485,8 @@ export const startDataTransformationJob: API.OperationMethod<
   StartDataTransformationJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<StartDataTransformationJobRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<StartDataTransformationJobResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<StartDataTransformationJobRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<StartDataTransformationJobResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1523,8 +1523,8 @@ export const startFHIRExportJob: API.OperationMethod<
   StartFHIRExportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<StartFHIRExportJobRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<StartFHIRExportJobResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<StartFHIRExportJobRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<StartFHIRExportJobResponse>,
   errors: [
     AccessDeniedException,
     FailedDependencyException,
@@ -1558,8 +1558,8 @@ export const startFHIRImportJob: API.OperationMethod<
   StartFHIRImportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<StartFHIRImportJobRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<StartFHIRImportJobResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<StartFHIRImportJobRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<StartFHIRImportJobResponse>,
   errors: [
     AccessDeniedException,
     FailedDependencyException,
@@ -1586,8 +1586,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(232, __c29, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<TagResourceResponse>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1607,8 +1607,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(232, __c29, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1634,8 +1634,8 @@ export const updateDataTransformationProfile: API.OperationMethod<
   UpdateDataTransformationProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<UpdateDataTransformationProfileRequest>,
-  output: __S(249, __c31, 1) as any as S.Schema<UpdateDataTransformationProfileResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<UpdateDataTransformationProfileRequest>,
+  output: __S(257, __c32, 1) as any as S.Schema<UpdateDataTransformationProfileResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1672,7 +1672,7 @@ export const updateFHIRDatastore: API.OperationMethod<
   UpdateFHIRDatastoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<UpdateFHIRDatastoreRequest>,
+  input: __S(264, __c33, 0) as any as S.Schema<UpdateFHIRDatastoreRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<UpdateFHIRDatastoreResponse>,
   errors: [
     AccessDeniedException,
@@ -1706,8 +1706,8 @@ export const updateProfileWithAgent: API.OperationMethod<
   UpdateProfileWithAgentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(265, __c33, 1) as any as S.Schema<UpdateProfileWithAgentRequest>,
-  output: __S(271, __c33, 7) as any as S.Schema<UpdateProfileWithAgentResponse>,
+  input: __S(273, __c34, 1) as any as S.Schema<UpdateProfileWithAgentRequest>,
+  output: __S(279, __c34, 7) as any as S.Schema<UpdateProfileWithAgentResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2017,7 +2017,7 @@ function __c14(j: number): any {
           Version: S.Number,
           SourceFormat: S.String,
           TargetFormat: S.String,
-          ProfileMapping: __S(280, __c35, 0),
+          ProfileMapping: __S(120, __c15, 0),
           ProfileName: S.optional(S.String),
           ProfileDescription: S.optional(S.String),
           ChangeDescription: S.optional(S.String),
@@ -2027,6 +2027,12 @@ function __c14(j: number): any {
   }
 }
 function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2064,14 +2070,14 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "TransformationJobSummary" });
     case 2:
-      return S.Array(__S(121, __c15, 1));
+      return S.Array(__S(129, __c16, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: __S(122, __c15, 2), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: __S(130, __c16, 2), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDataTransformationJobsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2103,14 +2109,14 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "DataTransformationProfileSummary" });
     case 2:
-      return S.Array(__S(129, __c16, 1));
+      return S.Array(__S(137, __c17, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: __S(130, __c16, 2), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: __S(138, __c17, 2), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDataTransformationProfilesResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2142,14 +2148,14 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "DataTransformationProfileVersionSummary" });
     case 2:
-      return S.Array(__S(137, __c17, 1));
+      return S.Array(__S(145, __c18, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: __S(138, __c17, 2), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: __S(146, __c18, 2), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDataTransformationProfileVersionsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2163,7 +2169,7 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Filter: S.optional(__S(144, __c18, 0)),
+          Filter: S.optional(__S(152, __c19, 0)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
@@ -2172,11 +2178,11 @@ function __c18(j: number): any {
       return S.Array(__S(50, __c6, 2));
     case 3:
       return S.suspend(() =>
-        S.Struct({ DatastorePropertiesList: __S(146, __c18, 2), NextToken: S.optional(S.String) }),
+        S.Struct({ DatastorePropertiesList: __S(154, __c19, 2), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListFHIRDatastoresResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2194,11 +2200,11 @@ function __c19(j: number): any {
       return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ ExportJobPropertiesList: __S(153, __c19, 1), NextToken: S.optional(S.String) }),
+        S.Struct({ ExportJobPropertiesList: __S(161, __c20, 1), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListFHIRExportJobsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2216,11 +2222,11 @@ function __c20(j: number): any {
       return S.Array(__S(97, __c12, 1));
     case 2:
       return S.suspend(() =>
-        S.Struct({ ImportJobPropertiesList: __S(161, __c20, 1), NextToken: S.optional(S.String) }),
+        S.Struct({ ImportJobPropertiesList: __S(169, __c21, 1), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListFHIRImportJobsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2234,7 +2240,7 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2267,7 +2273,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "PublishDataTransformationProfileResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2275,13 +2281,13 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ContinuousBackupRestoreConfiguration" });
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ ContinuousBackupRestoreConfiguration: __S(184, __c23, 0) }),
+        /*@__PURE__*/ S.Struct({ ContinuousBackupRestoreConfiguration: __S(192, __c24, 0) }),
       ]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           SourceDatastoreId: S.String,
-          RestoreConfiguration: __S(185, __c23, 1),
+          RestoreConfiguration: __S(193, __c24, 1),
           DatastoreName: S.optional(S.String),
           SseConfiguration: S.optional(__S(313, __c39, 1)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -2294,7 +2300,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "RestoreFHIRDatastoreRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2324,7 +2330,7 @@ function __c24(j: number): any {
       });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2338,7 +2344,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "StartFHIRExportJobRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2346,7 +2352,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "StartFHIRExportJobResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2366,7 +2372,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "StartFHIRImportJobRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2376,13 +2382,13 @@ function __c28(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "TagResourceResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2392,13 +2398,13 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ProfileId: S.String.pipe(T.HttpLabel("ProfileId")),
-          ProfileMapping: __S(280, __c35, 0),
+          ProfileMapping: __S(120, __c15, 0),
           ChangeDescription: S.optional(S.String),
         }).pipe(
           T.all(
@@ -2423,7 +2429,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "UpdateDataTransformationProfileResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2439,7 +2445,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "UpdateFHIRDatastoreRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Body: SensitiveString, Type: S.String })).annotate({
@@ -2449,7 +2455,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ProfileId: S.String,
-          InputMessage: __S(264, __c33, 0),
+          InputMessage: __S(272, __c34, 0),
           ConversationId: S.optional(S.String),
         }).pipe(
           T.all(
@@ -2476,27 +2482,27 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           FinalResponseMessage: SensitiveString,
-          Options: S.optional(__S(268, __c33, 4)),
+          Options: S.optional(__S(276, __c34, 4)),
           ConversationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndOfOutputEvent" });
     case 6:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ TextMessageEvent: __S(266, __c33, 2) }),
-          /*@__PURE__*/ S.Struct({ ProgressEvent: __S(266, __c33, 2) }),
-          /*@__PURE__*/ S.Struct({ HeartbeatEvent: __S(232, __c29, 0) }),
-          /*@__PURE__*/ S.Struct({ ErrorEvent: __S(267, __c33, 3) }),
-          /*@__PURE__*/ S.Struct({ EndOfOutputEvent: __S(269, __c33, 5) }),
+          /*@__PURE__*/ S.Struct({ TextMessageEvent: __S(274, __c34, 2) }),
+          /*@__PURE__*/ S.Struct({ ProgressEvent: __S(274, __c34, 2) }),
+          /*@__PURE__*/ S.Struct({ HeartbeatEvent: __S(240, __c30, 0) }),
+          /*@__PURE__*/ S.Struct({ ErrorEvent: __S(275, __c34, 3) }),
+          /*@__PURE__*/ S.Struct({ EndOfOutputEvent: __S(277, __c34, 5) }),
         ]),
       );
     case 7:
       return S.suspend(() =>
-        S.Struct({ AgentResponse: __S(270, __c33, 6).pipe(T.HttpPayload()) }),
+        S.Struct({ AgentResponse: __S(278, __c34, 6).pipe(T.HttpPayload()) }),
       ).annotate({ identifier: "UpdateProfileWithAgentResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ StarterProfileName: S.String })).annotate({
@@ -2507,29 +2513,31 @@ function __c34(j: number): any {
         identifier: "ExistingVersionedProfileSource",
       });
     case 2:
-      return S.suspend(() => S.Struct({ ProfileMapping: __S(280, __c35, 0) })).annotate({
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+    case 3:
+      return S.suspend(() => S.Struct({ ProfileMapping: __S(282, __c35, 2) })).annotate({
         identifier: "ProfileMappingSource",
       });
-    case 3:
+    case 4:
       return S.suspend(() => S.Struct({ S3Uri: S.String })).annotate({
         identifier: "SampleDataSource",
       });
-    case 4:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ StarterProfile: __S(272, __c34, 0) }),
-        /*@__PURE__*/ S.Struct({ ExistingVersionedProfileId: __S(273, __c34, 1) }),
-        /*@__PURE__*/ S.Struct({ ProfileMapping: __S(274, __c34, 2) }),
-        /*@__PURE__*/ S.Struct({ SampleData: __S(275, __c34, 3) }),
-      ]);
     case 5:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ StarterProfile: __S(280, __c35, 0) }),
+        /*@__PURE__*/ S.Struct({ ExistingVersionedProfileId: __S(281, __c35, 1) }),
+        /*@__PURE__*/ S.Struct({ ProfileMapping: __S(283, __c35, 3) }),
+        /*@__PURE__*/ S.Struct({ SampleData: __S(284, __c35, 4) }),
+      ]);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           SourceFormat: S.String,
-          Source: __S(276, __c34, 4),
+          Source: __S(285, __c35, 5),
           KmsKeyId: S.optional(S.String),
           ProfileDescription: S.optional(S.String),
           ProfileName: S.String,
-          Tags: S.optional(__S(280, __c35, 0)),
+          Tags: S.optional(__S(282, __c35, 2)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -2542,7 +2550,7 @@ function __c34(j: number): any {
           ),
         ),
       ).annotate({ identifier: "CreateDataTransformationProfileRequest" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           ProfileId: S.String,
@@ -2553,12 +2561,6 @@ function __c34(j: number): any {
           LastUpdatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "CreateDataTransformationProfileResponse" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
 function __c36(j: number): any {

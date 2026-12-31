@@ -214,8 +214,8 @@ export interface ListChangedBlocksRequest {
 }
 export interface ChangedBlock {
   BlockIndex?: number | undefined;
-  FirstBlockToken?: string | undefined;
-  SecondBlockToken?: string | undefined;
+  FirstBlockToken?: redacted.Redacted<string> | undefined;
+  SecondBlockToken?: redacted.Redacted<string> | undefined;
 }
 export type ChangedBlocks = ChangedBlock[];
 export type VolumeSize = number;
@@ -658,8 +658,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           BlockIndex: S.optional(S.Number),
-          FirstBlockToken: S.optional(S.String),
-          SecondBlockToken: S.optional(S.String),
+          FirstBlockToken: S.optional(SensitiveString),
+          SecondBlockToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "ChangedBlock" });
     case 2:

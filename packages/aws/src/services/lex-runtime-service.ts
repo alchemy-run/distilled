@@ -200,7 +200,7 @@ export interface GetSessionRequest {
   checkpointLabelFilter?: string | undefined;
 }
 export type IntentName = string;
-export type StringMap = { [key: string]: string | undefined };
+export type StringMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type ConfirmationStatus = "None" | "Confirmed" | "Denied" | (string & {});
 export type DialogActionType =
   | "ElicitIntent"
@@ -213,7 +213,7 @@ export type FulfillmentState = "Fulfilled" | "Failed" | "ReadyForFulfillment" | 
 export interface IntentSummary {
   intentName?: string | undefined;
   checkpointLabel?: string | undefined;
-  slots?: { [key: string]: string | undefined } | undefined;
+  slots?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   confirmationStatus?: ConfirmationStatus | undefined;
   dialogActionType: DialogActionType;
   fulfillmentState?: FulfillmentState | undefined;
@@ -230,7 +230,7 @@ export type MessageFormatType =
 export interface DialogAction {
   type: DialogActionType;
   intentName?: string | undefined;
-  slots?: { [key: string]: string | undefined } | undefined;
+  slots?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   slotToElicit?: string | undefined;
   fulfillmentState?: FulfillmentState | undefined;
   message?: redacted.Redacted<string> | undefined;
@@ -253,7 +253,7 @@ export interface ActiveContext {
 export type ActiveContextsList = ActiveContext[];
 export interface GetSessionResponse {
   recentIntentSummaryView?: IntentSummary[] | undefined;
-  sessionAttributes?: { [key: string]: string | undefined } | undefined;
+  sessionAttributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   sessionId?: string | undefined;
   dialogAction?: DialogAction | undefined;
   activeContexts?: ActiveContext[] | undefined;
@@ -309,8 +309,8 @@ export interface PostTextRequest {
   botName: string;
   botAlias: string;
   userId: string;
-  sessionAttributes?: { [key: string]: string | undefined } | undefined;
-  requestAttributes?: { [key: string]: string | undefined } | undefined;
+  sessionAttributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  requestAttributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   inputText: redacted.Redacted<string>;
   activeContexts?: ActiveContext[] | undefined;
 }
@@ -320,7 +320,7 @@ export interface IntentConfidence {
 export interface PredictedIntent {
   intentName?: string | undefined;
   nluIntentConfidence?: IntentConfidence | undefined;
-  slots?: { [key: string]: string | undefined } | undefined;
+  slots?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type IntentList = PredictedIntent[];
 export type SentimentLabel = string;
@@ -356,8 +356,8 @@ export interface PostTextResponse {
   intentName?: string | undefined;
   nluIntentConfidence?: IntentConfidence | undefined;
   alternativeIntents?: PredictedIntent[] | undefined;
-  slots?: { [key: string]: string | undefined } | undefined;
-  sessionAttributes?: { [key: string]: string | undefined } | undefined;
+  slots?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  sessionAttributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   message?: redacted.Redacted<string> | undefined;
   sentimentResponse?: SentimentResponse | undefined;
   messageFormat?: MessageFormatType | undefined;
@@ -372,7 +372,7 @@ export interface PutSessionRequest {
   botName: string;
   botAlias: string;
   userId: string;
-  sessionAttributes?: { [key: string]: string | undefined } | undefined;
+  sessionAttributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   dialogAction?: DialogAction | undefined;
   recentIntentSummaryView?: IntentSummary[] | undefined;
   accept?: string | undefined;
@@ -760,7 +760,7 @@ function __c1(j: number): any {
           sessionAttributes: S.optional(__S(32, __c2, 0)),
           sessionId: S.optional(S.String),
           dialogAction: S.optional(__S(50, __c3, 2)),
-          activeContexts: S.optional(__S(36, __c2, 4)),
+          activeContexts: S.optional(__S(35, __c2, 3)),
         }),
       ).annotate({ identifier: "GetSessionResponse" });
   }
@@ -768,19 +768,17 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
     case 1:
       return S.suspend(() =>
         S.Struct({ timeToLiveInSeconds: S.optional(S.Number), turnsToLive: S.optional(S.Number) }),
       ).annotate({ identifier: "ActiveContextTimeToLive" });
     case 2:
-      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
-    case 3:
       return S.suspend(() =>
-        S.Struct({ name: S.String, timeToLive: __S(33, __c2, 1), parameters: __S(34, __c2, 2) }),
+        S.Struct({ name: S.String, timeToLive: __S(33, __c2, 1), parameters: __S(32, __c2, 0) }),
       ).annotate({ identifier: "ActiveContext" });
-    case 4:
-      return S.Array(__S(35, __c2, 3));
+    case 3:
+      return S.Array(__S(34, __c2, 2));
   }
 }
 function __c3(j: number): any {
@@ -905,7 +903,7 @@ function __c5(j: number): any {
           sessionAttributes: S.optional(__S(32, __c2, 0)),
           requestAttributes: S.optional(__S(32, __c2, 0)),
           inputText: SensitiveString,
-          activeContexts: S.optional(__S(36, __c2, 4)),
+          activeContexts: S.optional(__S(35, __c2, 3)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/bot/{botName}/alias/{botAlias}/user/{userId}/text" }),
@@ -977,7 +975,7 @@ function __c5(j: number): any {
           responseCard: S.optional(__S(89, __c5, 9)),
           sessionId: S.optional(S.String),
           botVersion: S.optional(S.String),
-          activeContexts: S.optional(__S(36, __c2, 4)),
+          activeContexts: S.optional(__S(35, __c2, 3)),
         }),
       ).annotate({ identifier: "PostTextResponse" });
   }
@@ -994,7 +992,7 @@ function __c6(j: number): any {
           dialogAction: S.optional(__S(50, __c3, 2)),
           recentIntentSummaryView: S.optional(__S(49, __c3, 1)),
           accept: S.optional(S.String).pipe(T.HttpHeader("Accept")),
-          activeContexts: S.optional(__S(36, __c2, 4)),
+          activeContexts: S.optional(__S(35, __c2, 3)),
         }).pipe(
           T.all(
             T.Http({

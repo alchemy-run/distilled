@@ -95,6 +95,9 @@ const indexOf = (bytes: Uint8Array, pattern: readonly number[], from = 0): numbe
 const CRLF = [13, 10] as const;
 const CRLFCRLF = [13, 10, 13, 10] as const;
 
+/** The most octets a response head, a chunk-size line or the trailers may take. */
+const MAX_HEAD = 65_536;
+
 const parseHeaderLines = (lines: ReadonlyArray<string>): Record<string, string> => {
   // A map, so a header named like something every object has (`constructor`,
   // `__proto__`) is a header like any other.
@@ -112,13 +115,30 @@ const parseHeaderLines = (lines: ReadonlyArray<string>): Record<string, string> 
 
 class ProtocolViolation extends Error {}
 
+const endOfOrThrow = (
+  what: string,
+  bytes: Uint8Array,
+  pattern: readonly number[],
+  from: number,
+): number => {
+  const end = indexOf(bytes, pattern, from);
+  // Without the pattern, the last octets may still be the start of it.
+  if ((end < 0 ? bytes.length - pattern.length + 1 : end) > MAX_HEAD) {
+    throw new ProtocolViolation(`the ${what} exceeds ${MAX_HEAD} octets`);
+  }
+  return end;
+};
+
+/** Where to resume the search for a pattern that `searched` does not hold whole. */
+const resumeAt = (searched: Uint8Array): number => Math.max(0, searched.length - 3);
+
 /**
  * The body framing of an HTTP/1.1 response: hands back the payload bytes in
  * `input` and whether the body has ended; a chunked body's trailers land in
  * `trailers`.
  */
 interface BodyDecoder {
-  feed(input: Uint8Array): { readonly data: Uint8Array[]; readonly done: boolean };
+  feedOrThrow(input: Uint8Array): { readonly data: Uint8Array[]; readonly done: boolean };
   /** The peer closed the connection. */
   end(): boolean;
   readonly trailers: Record<string, string>;
@@ -128,7 +148,7 @@ const lengthDecoder = (length: number): BodyDecoder => {
   let left = length;
   return {
     trailers: {},
-    feed(input) {
+    feedOrThrow(input) {
       const take = input.subarray(0, left);
       left -= take.length;
       return { data: take.length > 0 ? [take] : [], done: left === 0 };
@@ -139,7 +159,7 @@ const lengthDecoder = (length: number): BodyDecoder => {
 
 const untilCloseDecoder = (): BodyDecoder => ({
   trailers: {},
-  feed: (input) => ({ data: input.length > 0 ? [input] : [], done: false }),
+  feedOrThrow: (input) => ({ data: input.length > 0 ? [input] : [], done: false }),
   end: () => true,
 });
 
@@ -152,17 +172,18 @@ const chunkedDecoder = (): BodyDecoder => {
     get trailers() {
       return trailers;
     },
-    feed(input) {
+    feedOrThrow(input) {
+      let from = resumeAt(buf);
       buf = concat(buf, input);
       const data: Uint8Array[] = [];
       for (;;) {
         if (state === "size") {
-          const eol = indexOf(buf, CRLF);
+          const eol = endOfOrThrow("chunk-size line", buf, CRLF, from);
           if (eol < 0) break;
           const size = Number.parseInt(decoder.decode(buf.subarray(0, eol)).split(";")[0]!, 16);
-          // oxlint-disable-next-line distilled/or-throw -- chunkedDecoder is private to this file, and `exchange` calls feed only inside Effect.try
           if (Number.isNaN(size)) throw new ProtocolViolation("invalid chunk size");
           buf = buf.subarray(eol + 2);
+          from = 0;
           if (size === 0) state = "trailers";
           else {
             state = "data";
@@ -186,7 +207,7 @@ const chunkedDecoder = (): BodyDecoder => {
             state = "done";
             break;
           }
-          const end = indexOf(buf, CRLFCRLF);
+          const end = endOfOrThrow("trailer section", buf, CRLFCRLF, from);
           if (end < 0) break;
           trailers = parseHeaderLines(decoder.decode(buf.subarray(0, end)).split("\r\n"));
           state = "done";
@@ -286,14 +307,19 @@ const exchange = (
     const read = Effect.tryPromise({ try: () => reader.read(), catch: (cause) => cause });
     let buf: Uint8Array<ArrayBufferLike> = new Uint8Array(0);
     let end = -1;
-    while ((end = indexOf(buf, CRLFCRLF)) < 0) {
+    while (end < 0) {
       const { value, done } = yield* read;
       if (done) {
         return yield* Effect.fail(
           new ProtocolViolation("connection closed before the response headers"),
         );
       }
+      const from = resumeAt(buf);
       buf = concat(buf, value);
+      end = yield* Effect.try({
+        try: () => endOfOrThrow("response head", buf, CRLFCRLF, from),
+        catch: (cause) => cause,
+      });
     }
     const [statusLine = "", ...lines] = decoder.decode(buf.subarray(0, end)).split("\r\n");
     const status = Number(statusLine.split(" ")[1] ?? 0);
@@ -326,7 +352,7 @@ const exchange = (
           input = value;
         }
         const { data, done } = yield* Effect.try({
-          try: () => framing.feed(input),
+          try: () => framing.feedOrThrow(input),
           catch: (cause) => cause,
         });
         if (done) {
