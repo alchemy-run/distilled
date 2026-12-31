@@ -965,6 +965,9 @@
       "path": "./packages/anthropic/tsconfig.json"
     },
     {
+      "path": "./packages/anthropic/tsconfig.test.json"
+    },
+    {
       "path": "./packages/anthropic/tsconfig.scripts.json"
     },
     {
