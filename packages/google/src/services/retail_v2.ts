@@ -137,31 +137,42 @@ export class RetailDataUseTermsNotAccepted
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type GoogleCloudRetailV2CatalogAttributeExactSearchableOptionEnum =
-  | "EXACT_SEARCHABLE_OPTION_UNSPECIFIED"
-  | "EXACT_SEARCHABLE_ENABLED"
-  | "EXACT_SEARCHABLE_DISABLED";
-export type GoogleCloudRetailV2CatalogAttributeDynamicFacetableOptionEnum =
-  | "DYNAMIC_FACETABLE_OPTION_UNSPECIFIED"
-  | "DYNAMIC_FACETABLE_ENABLED"
-  | "DYNAMIC_FACETABLE_DISABLED";
-export type GoogleCloudRetailV2CatalogAttributeRetrievableOptionEnum =
-  | "RETRIEVABLE_OPTION_UNSPECIFIED"
-  | "RETRIEVABLE_ENABLED"
-  | "RETRIEVABLE_DISABLED";
 /** A floating point interval. */
 export interface GoogleCloudRetailV2Interval {
-  /** Exclusive lower bound. */
-  exclusiveMinimum?: number | undefined;
-  /** Exclusive upper bound. */
-  exclusiveMaximum?: number | undefined;
   /** Inclusive lower bound. */
   minimum?: number | undefined;
   /** Inclusive upper bound. */
   maximum?: number | undefined;
+  /** Exclusive upper bound. */
+  exclusiveMaximum?: number | undefined;
+  /** Exclusive lower bound. */
+  exclusiveMinimum?: number | undefined;
 }
 export type GoogleCloudRetailV2IntervalList = Array<GoogleCloudRetailV2Interval>;
 export type StringList = Array<string>;
+/** Options to rerank based on facet values engaged by the user for the current key. That key needs to be a custom textual key and facetable. To use this control, you also need to pass all the facet keys engaged by the user in the request using the field [SearchRequest.FacetSpec]. In particular, if you don't pass the facet keys engaged that you want to rerank on, this control won't be effective. Moreover, to obtain better results, the facet values that you want to rerank on should be close to English (ideally made of words, underscores, and spaces). */
+export interface GoogleCloudRetailV2CatalogAttributeFacetConfigRerankConfig {
+  /** If empty, rerank on all facet values for the current key. Otherwise, will rerank on the facet values from this list only. */
+  facetValues?: StringList | undefined;
+  /** If set to true, then we also rerank the dynamic facets based on the facet values engaged by the user for the current attribute key during serving. */
+  rerankFacet?: boolean | undefined;
+}
+/** The current facet key (i.e. attribute config) maps into the merged_facet_key. A facet key can have at most one child. The current facet key and the merged facet key need both to be textual custom attributes or both numerical custom attributes (same type). */
+export interface GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacet {
+  /** The merged facet key should be a valid facet key that is different than the facet key of the current catalog attribute. We refer this is merged facet key as the child of the current catalog attribute. This merged facet key can't be a parent of another facet key (i.e. no directed path of length 2). This merged facet key needs to be either a textual custom attribute or a numerical custom attribute. */
+  mergedFacetKey?: string | undefined;
+}
+/** Facet values to ignore on facets during the specified time range for the given SearchResponse.Facet.key attribute. */
+export interface GoogleCloudRetailV2CatalogAttributeFacetConfigIgnoredFacetValues {
+  /** Time range for the current list of facet values to ignore. If multiple time ranges are specified for an facet value for the current attribute, consider all of them. If both are empty, ignore always. If start time and end time are set, then start time must be before end time. If start time is not empty and end time is empty, then will ignore these facet values after the start time. */
+  startTime?: string | undefined;
+  /** If start time is empty and end time is not empty, then ignore these facet values before end time. */
+  endTime?: string | undefined;
+  /** List of facet values to ignore for the following time range. The facet values are the same as the attribute values. There is a limit of 10 values per instance of IgnoredFacetValues. Each value can have at most 128 characters. */
+  values?: StringList | undefined;
+}
+export type GoogleCloudRetailV2CatalogAttributeFacetConfigIgnoredFacetValuesList =
+  Array<GoogleCloudRetailV2CatalogAttributeFacetConfigIgnoredFacetValues>;
 /** Replaces a set of textual facet values by the same (possibly different) merged facet value. Each facet value should appear at most once as a value per CatalogAttribute. This feature is available only for textual custom attributes. */
 export interface GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacetValue {
   /** All the previous values are replaced by this merged facet value. This merged_value must be non-empty and can have up to 128 characters. */
@@ -171,60 +182,62 @@ export interface GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacetValue 
 }
 export type GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacetValueList =
   Array<GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacetValue>;
-/** The current facet key (i.e. attribute config) maps into the merged_facet_key. A facet key can have at most one child. The current facet key and the merged facet key need both to be textual custom attributes or both numerical custom attributes (same type). */
-export interface GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacet {
-  /** The merged facet key should be a valid facet key that is different than the facet key of the current catalog attribute. We refer this is merged facet key as the child of the current catalog attribute. This merged facet key can't be a parent of another facet key (i.e. no directed path of length 2). This merged facet key needs to be either a textual custom attribute or a numerical custom attribute. */
-  mergedFacetKey?: string | undefined;
-}
-/** Options to rerank based on facet values engaged by the user for the current key. That key needs to be a custom textual key and facetable. To use this control, you also need to pass all the facet keys engaged by the user in the request using the field [SearchRequest.FacetSpec]. In particular, if you don't pass the facet keys engaged that you want to rerank on, this control won't be effective. Moreover, to obtain better results, the facet values that you want to rerank on should be close to English (ideally made of words, underscores, and spaces). */
-export interface GoogleCloudRetailV2CatalogAttributeFacetConfigRerankConfig {
-  /** If set to true, then we also rerank the dynamic facets based on the facet values engaged by the user for the current attribute key during serving. */
-  rerankFacet?: boolean | undefined;
-  /** If empty, rerank on all facet values for the current key. Otherwise, will rerank on the facet values from this list only. */
-  facetValues?: StringList | undefined;
-}
-/** Facet values to ignore on facets during the specified time range for the given SearchResponse.Facet.key attribute. */
-export interface GoogleCloudRetailV2CatalogAttributeFacetConfigIgnoredFacetValues {
-  /** If start time is empty and end time is not empty, then ignore these facet values before end time. */
-  endTime?: string | undefined;
-  /** Time range for the current list of facet values to ignore. If multiple time ranges are specified for an facet value for the current attribute, consider all of them. If both are empty, ignore always. If start time and end time are set, then start time must be before end time. If start time is not empty and end time is empty, then will ignore these facet values after the start time. */
-  startTime?: string | undefined;
-  /** List of facet values to ignore for the following time range. The facet values are the same as the attribute values. There is a limit of 10 values per instance of IgnoredFacetValues. Each value can have at most 128 characters. */
-  values?: StringList | undefined;
-}
-export type GoogleCloudRetailV2CatalogAttributeFacetConfigIgnoredFacetValuesList =
-  Array<GoogleCloudRetailV2CatalogAttributeFacetConfigIgnoredFacetValues>;
 /** Possible options for the facet that corresponds to the current attribute config. */
 export interface GoogleCloudRetailV2CatalogAttributeFacetConfig {
   /** If you don't set the facet SearchRequest.FacetSpec.FacetKey.intervals in the request to a numerical attribute, then we use the computed intervals with rounded bounds obtained from all its product numerical attribute values. The computed intervals might not be ideal for some attributes. Therefore, we give you the option to overwrite them with the facet_intervals field. The maximum of facet intervals per CatalogAttribute is 40. Each interval must have a lower bound or an upper bound. If both bounds are provided, then the lower bound must be smaller or equal than the upper bound. */
   facetIntervals?: GoogleCloudRetailV2IntervalList | undefined;
-  /** Each instance replaces a list of facet values by a merged facet value. If a facet value is not in any list, then it will stay the same. To avoid conflicts, only paths of length 1 are accepted. In other words, if "dark_blue" merged into "BLUE", then the latter can't merge into "blues" because this would create a path of length 2. The maximum number of instances of MergedFacetValue per CatalogAttribute is 100. This feature is available only for textual custom attributes. */
-  mergedFacetValues?:
-    | GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacetValueList
-    | undefined;
-  /** Use this field only if you want to merge a facet key into another facet key. */
-  mergedFacet?: GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacet | undefined;
   /** Set this field only if you want to rerank based on facet values engaged by the user for the current key. This option is only possible for custom facetable textual keys. */
   rerankConfig?: GoogleCloudRetailV2CatalogAttributeFacetConfigRerankConfig | undefined;
+  /** Use this field only if you want to merge a facet key into another facet key. */
+  mergedFacet?: GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacet | undefined;
   /** Each instance represents a list of attribute values to ignore as facet values for a specific time range. The maximum number of instances per CatalogAttribute is 25. */
   ignoredFacetValues?:
     | GoogleCloudRetailV2CatalogAttributeFacetConfigIgnoredFacetValuesList
     | undefined;
+  /** Each instance replaces a list of facet values by a merged facet value. If a facet value is not in any list, then it will stay the same. To avoid conflicts, only paths of length 1 are accepted. In other words, if "dark_blue" merged into "BLUE", then the latter can't merge into "blues" because this would create a path of length 2. The maximum number of instances of MergedFacetValue per CatalogAttribute is 100. This feature is available only for textual custom attributes. */
+  mergedFacetValues?:
+    | GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacetValueList
+    | undefined;
 }
+export type GoogleCloudRetailV2CatalogAttributeTypeEnum = "UNKNOWN" | "TEXTUAL" | "NUMERICAL";
 export type GoogleCloudRetailV2CatalogAttributeSearchableOptionEnum =
   | "SEARCHABLE_OPTION_UNSPECIFIED"
   | "SEARCHABLE_ENABLED"
   | "SEARCHABLE_DISABLED";
-export type GoogleCloudRetailV2CatalogAttributeTypeEnum = "UNKNOWN" | "TEXTUAL" | "NUMERICAL";
+export type GoogleCloudRetailV2CatalogAttributeRetrievableOptionEnum =
+  | "RETRIEVABLE_OPTION_UNSPECIFIED"
+  | "RETRIEVABLE_ENABLED"
+  | "RETRIEVABLE_DISABLED";
+export type GoogleCloudRetailV2CatalogAttributeDynamicFacetableOptionEnum =
+  | "DYNAMIC_FACETABLE_OPTION_UNSPECIFIED"
+  | "DYNAMIC_FACETABLE_ENABLED"
+  | "DYNAMIC_FACETABLE_DISABLED";
 export type GoogleCloudRetailV2CatalogAttributeIndexableOptionEnum =
   | "INDEXABLE_OPTION_UNSPECIFIED"
   | "INDEXABLE_ENABLED"
   | "INDEXABLE_DISABLED";
+export type GoogleCloudRetailV2CatalogAttributeExactSearchableOptionEnum =
+  | "EXACT_SEARCHABLE_OPTION_UNSPECIFIED"
+  | "EXACT_SEARCHABLE_ENABLED"
+  | "EXACT_SEARCHABLE_DISABLED";
 /** Catalog level attribute config for an attribute. For example, if customers want to enable/disable facet for a specific attribute. */
 export interface GoogleCloudRetailV2CatalogAttribute {
-  /** If EXACT_SEARCHABLE_ENABLED, attribute values will be exact searchable. This property only applies to textual custom attributes and requires indexable set to enabled to enable exact-searchable. If unset, the server behavior defaults to EXACT_SEARCHABLE_DISABLED. */
-  exactSearchableOption?:
-    | GoogleCloudRetailV2CatalogAttributeExactSearchableOptionEnum
+  /** Contains facet options. */
+  facetConfig?: GoogleCloudRetailV2CatalogAttributeFacetConfig | undefined;
+  /** Output only. Indicates whether this attribute has been used by any products. `True` if at least one Product is using this attribute in Product.attributes. Otherwise, this field is `False`. CatalogAttribute can be pre-loaded by using CatalogService.AddCatalogAttribute or CatalogService.UpdateAttributesConfig APIs. This field is `False` for pre-loaded CatalogAttributes. Only pre-loaded catalog attributes that are neither in use by products nor predefined can be deleted. Catalog attributes that are either in use by products or are predefined attributes cannot be deleted; however, their configuration properties will reset to default values upon removal request. After catalog changes, it takes about 10 minutes for this field to update. */
+  inUse?: boolean | undefined;
+  /** Output only. The type of this attribute. This is derived from the attribute in Product.attributes. */
+  type?: GoogleCloudRetailV2CatalogAttributeTypeEnum | (string & {}) | undefined;
+  /** When AttributesConfig.attribute_config_level is CATALOG_LEVEL_ATTRIBUTE_CONFIG, if SEARCHABLE_ENABLED, attribute values are searchable by text queries in SearchService.Search. If SEARCHABLE_ENABLED but attribute type is numerical, attribute values will not be searchable by text queries in SearchService.Search, as there are no text values associated to numerical attributes. Must be specified, when AttributesConfig.attribute_config_level is CATALOG_LEVEL_ATTRIBUTE_CONFIG, otherwise throws INVALID_FORMAT error. */
+  searchableOption?:
+    | GoogleCloudRetailV2CatalogAttributeSearchableOptionEnum
+    | (string & {})
+    | undefined;
+  /** Required. Attribute name. For example: `color`, `brands`, `attributes.custom_attribute`, such as `attributes.xyz`. To be indexable, the attribute name can contain only alpha-numeric characters and underscores. For example, an attribute named `attributes.abc_xyz` can be indexed, but an attribute named `attributes.abc-xyz` cannot be indexed. If the attribute key starts with `attributes.`, then the attribute is a custom attribute. Attributes such as `brands`, `patterns`, and `title` are built-in and called system attributes. */
+  key?: string | undefined;
+  /** If RETRIEVABLE_ENABLED, attribute values are retrievable in the search results. If unset, the server behavior defaults to RETRIEVABLE_DISABLED. */
+  retrievableOption?:
+    | GoogleCloudRetailV2CatalogAttributeRetrievableOptionEnum
     | (string & {})
     | undefined;
   /** If DYNAMIC_FACETABLE_ENABLED, attribute values are available for dynamic facet. Could only be DYNAMIC_FACETABLE_DISABLED if CatalogAttribute.indexable_option is INDEXABLE_DISABLED. Otherwise, an INVALID_ARGUMENT error is returned. Must be specified, otherwise throws INVALID_FORMAT error. */
@@ -232,27 +245,14 @@ export interface GoogleCloudRetailV2CatalogAttribute {
     | GoogleCloudRetailV2CatalogAttributeDynamicFacetableOptionEnum
     | (string & {})
     | undefined;
-  /** If RETRIEVABLE_ENABLED, attribute values are retrievable in the search results. If unset, the server behavior defaults to RETRIEVABLE_DISABLED. */
-  retrievableOption?:
-    | GoogleCloudRetailV2CatalogAttributeRetrievableOptionEnum
-    | (string & {})
-    | undefined;
-  /** Contains facet options. */
-  facetConfig?: GoogleCloudRetailV2CatalogAttributeFacetConfig | undefined;
-  /** Required. Attribute name. For example: `color`, `brands`, `attributes.custom_attribute`, such as `attributes.xyz`. To be indexable, the attribute name can contain only alpha-numeric characters and underscores. For example, an attribute named `attributes.abc_xyz` can be indexed, but an attribute named `attributes.abc-xyz` cannot be indexed. If the attribute key starts with `attributes.`, then the attribute is a custom attribute. Attributes such as `brands`, `patterns`, and `title` are built-in and called system attributes. */
-  key?: string | undefined;
-  /** Output only. Indicates whether this attribute has been used by any products. `True` if at least one Product is using this attribute in Product.attributes. Otherwise, this field is `False`. CatalogAttribute can be pre-loaded by using CatalogService.AddCatalogAttribute or CatalogService.UpdateAttributesConfig APIs. This field is `False` for pre-loaded CatalogAttributes. Only pre-loaded catalog attributes that are neither in use by products nor predefined can be deleted. Catalog attributes that are either in use by products or are predefined attributes cannot be deleted; however, their configuration properties will reset to default values upon removal request. After catalog changes, it takes about 10 minutes for this field to update. */
-  inUse?: boolean | undefined;
-  /** When AttributesConfig.attribute_config_level is CATALOG_LEVEL_ATTRIBUTE_CONFIG, if SEARCHABLE_ENABLED, attribute values are searchable by text queries in SearchService.Search. If SEARCHABLE_ENABLED but attribute type is numerical, attribute values will not be searchable by text queries in SearchService.Search, as there are no text values associated to numerical attributes. Must be specified, when AttributesConfig.attribute_config_level is CATALOG_LEVEL_ATTRIBUTE_CONFIG, otherwise throws INVALID_FORMAT error. */
-  searchableOption?:
-    | GoogleCloudRetailV2CatalogAttributeSearchableOptionEnum
-    | (string & {})
-    | undefined;
-  /** Output only. The type of this attribute. This is derived from the attribute in Product.attributes. */
-  type?: GoogleCloudRetailV2CatalogAttributeTypeEnum | (string & {}) | undefined;
   /** When AttributesConfig.attribute_config_level is CATALOG_LEVEL_ATTRIBUTE_CONFIG, if INDEXABLE_ENABLED attribute values are indexed so that it can be filtered, faceted, or boosted in SearchService.Search. Must be specified when AttributesConfig.attribute_config_level is CATALOG_LEVEL_ATTRIBUTE_CONFIG, otherwise throws INVALID_FORMAT error. */
   indexableOption?:
     | GoogleCloudRetailV2CatalogAttributeIndexableOptionEnum
+    | (string & {})
+    | undefined;
+  /** If EXACT_SEARCHABLE_ENABLED, attribute values will be exact searchable. This property only applies to textual custom attributes and requires indexable set to enabled to enable exact-searchable. If unset, the server behavior defaults to EXACT_SEARCHABLE_DISABLED. */
+  exactSearchableOption?:
+    | GoogleCloudRetailV2CatalogAttributeExactSearchableOptionEnum
     | (string & {})
     | undefined;
 }
@@ -267,24 +267,24 @@ export interface AddCatalogAttributeProjectsLocationsCatalogsAttributesConfigReq
   /** Required. Full AttributesConfig resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/attributesConfig` */
   attributesConfig: string;
 }
-export type GoogleCloudRetailV2CatalogAttributeMap = {
-  [key: string]: GoogleCloudRetailV2CatalogAttribute | undefined;
-};
 export type GoogleCloudRetailV2AttributesConfigAttributeConfigLevelEnum =
   | "ATTRIBUTE_CONFIG_LEVEL_UNSPECIFIED"
   | "PRODUCT_LEVEL_ATTRIBUTE_CONFIG"
   | "CATALOG_LEVEL_ATTRIBUTE_CONFIG";
+export type GoogleCloudRetailV2CatalogAttributeMap = {
+  [key: string]: GoogleCloudRetailV2CatalogAttribute | undefined;
+};
 /** Catalog level attribute config. */
 export interface GoogleCloudRetailV2AttributesConfig {
-  /** Required. Immutable. The fully qualified resource name of the attribute config. Format: `projects/*\/locations/*\/catalogs/*\/attributesConfig` */
-  name?: string | undefined;
-  /** Enable attribute(s) config at catalog level. For example, indexable, dynamic_facetable, or searchable for each attribute. The key is catalog attribute's name. For example: `color`, `brands`, `attributes.custom_attribute`, such as `attributes.xyz`. The maximum number of catalog attributes allowed in a request is 1000. */
-  catalogAttributes?: GoogleCloudRetailV2CatalogAttributeMap | undefined;
   /** Output only. The AttributeConfigLevel used for this catalog. */
   attributeConfigLevel?:
     | GoogleCloudRetailV2AttributesConfigAttributeConfigLevelEnum
     | (string & {})
     | undefined;
+  /** Required. Immutable. The fully qualified resource name of the attribute config. Format: `projects/*\/locations/*\/catalogs/*\/attributesConfig` */
+  name?: string | undefined;
+  /** Enable attribute(s) config at catalog level. For example, indexable, dynamic_facetable, or searchable for each attribute. The key is catalog attribute's name. For example: `color`, `brands`, `attributes.custom_attribute`, such as `attributes.xyz`. The maximum number of catalog attributes allowed in a request is 1000. */
+  catalogAttributes?: GoogleCloudRetailV2CatalogAttributeMap | undefined;
 }
 /** Request for AddControl method. */
 export interface GoogleCloudRetailV2AddControlRequest {
@@ -297,6 +297,10 @@ export interface AddControlProjectsLocationsCatalogsServingConfigsRequest extend
   /** Required. The source ServingConfig resource name . Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/servingConfigs/{serving_config_id}` */
   servingConfig: string;
 }
+export type GoogleCloudRetailV2ServingConfigDiversityTypeEnum =
+  | "DIVERSITY_TYPE_UNSPECIFIED"
+  | "RULE_BASED_DIVERSITY"
+  | "DATA_DRIVEN_DIVERSITY";
 export type GoogleCloudRetailV2ServingConfigSolutionTypesItemEnum =
   | "SOLUTION_TYPE_UNSPECIFIED"
   | "SOLUTION_TYPE_RECOMMENDATION"
@@ -304,19 +308,6 @@ export type GoogleCloudRetailV2ServingConfigSolutionTypesItemEnum =
 export type GoogleCloudRetailV2ServingConfigSolutionTypesItemEnumList = Array<
   GoogleCloudRetailV2ServingConfigSolutionTypesItemEnum | (string & {})
 >;
-export type GoogleCloudRetailV2SearchRequestDynamicFacetSpecModeEnum =
-  | "MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-/** The specifications of dynamically generated facets. */
-export interface GoogleCloudRetailV2SearchRequestDynamicFacetSpec {
-  /** Mode of the DynamicFacet feature. Defaults to Mode.DISABLED if it's unset. */
-  mode?: GoogleCloudRetailV2SearchRequestDynamicFacetSpecModeEnum | (string & {}) | undefined;
-}
-export type GoogleCloudRetailV2ServingConfigDiversityTypeEnum =
-  | "DIVERSITY_TYPE_UNSPECIFIED"
-  | "RULE_BASED_DIVERSITY"
-  | "DATA_DRIVEN_DIVERSITY";
 export type GoogleCloudRetailV2SearchRequestPersonalizationSpecModeEnum =
   | "MODE_UNSPECIFIED"
   | "AUTO"
@@ -326,59 +317,68 @@ export interface GoogleCloudRetailV2SearchRequestPersonalizationSpec {
   /** Defaults to Mode.AUTO. */
   mode?: GoogleCloudRetailV2SearchRequestPersonalizationSpecModeEnum | (string & {}) | undefined;
 }
+export type GoogleCloudRetailV2SearchRequestDynamicFacetSpecModeEnum =
+  | "MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
+/** The specifications of dynamically generated facets. */
+export interface GoogleCloudRetailV2SearchRequestDynamicFacetSpec {
+  /** Mode of the DynamicFacet feature. Defaults to Mode.DISABLED if it's unset. */
+  mode?: GoogleCloudRetailV2SearchRequestDynamicFacetSpecModeEnum | (string & {}) | undefined;
+}
 /** Configures metadata that is used to generate serving time results (e.g. search results or recommendation predictions). */
 export interface GoogleCloudRetailV2ServingConfig {
-  /** Condition replacement specifications. - Applied according to the order in the list. - A previously replaced term can not be re-replaced. - Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
-  replacementControlIds?: StringList | undefined;
-  /** How much price ranking we want in serving results. Price reranking causes product items with a similar recommendation probability to be ordered by price, with the highest-priced items first. This setting could result in a decrease in click-through and conversion rates. Allowed values are: * `no-price-reranking` * `low-price-reranking` * `medium-price-reranking` * `high-price-reranking` If not specified, we choose default based on model type. Default value: `no-price-reranking`. Can only be set if solution_types is SOLUTION_TYPE_RECOMMENDATION. */
-  priceRerankingLevel?: string | undefined;
-  /** Condition oneway synonyms specifications. If multiple oneway synonyms conditions match, all matching oneway synonyms controls in the list will execute. Order of controls in the list will not matter. Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
-  onewaySynonymsControlIds?: StringList | undefined;
-  /** When the flag is enabled, the products in the denylist will not be filtered out in the recommendation filtering results. */
-  ignoreRecsDenylist?: boolean | undefined;
-  /** Whether to add additional category filters on the `similar-items` model. If not specified, we enable it by default. Allowed values are: * `no-category-match`: No additional filtering of original results from the model and the customer's filters. * `relaxed-category-match`: Only keep results with categories that match at least one item categories in the PredictRequests's context item. * If customer also sends filters in the PredictRequest, then the results will satisfy both conditions (user given and category match). Can only be set if solution_types is SOLUTION_TYPE_RECOMMENDATION. */
-  enableCategoryFilterLevel?: string | undefined;
-  /** How much diversity to use in recommendation model results e.g. `medium-diversity` or `high-diversity`. Currently supported values: * `no-diversity` * `low-diversity` * `medium-diversity` * `high-diversity` * `auto-diversity` If not specified, we choose default based on recommendation model type. Default value: `no-diversity`. Can only be set if solution_types is SOLUTION_TYPE_RECOMMENDATION. */
-  diversityLevel?: string | undefined;
-  /** Condition filter specifications. If a product matches multiple conditions in the specifications, filters from these specifications are all applied and combined via the AND operator. Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
-  filterControlIds?: StringList | undefined;
-  /** Condition redirect specifications. Only the first triggered redirect action is applied, even if multiple apply. Maximum number of specifications is 1000. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
-  redirectControlIds?: StringList | undefined;
-  /** Required. Immutable. Specifies the solution types that a serving config can be associated with. Currently we support setting only one type of solution. */
-  solutionTypes?: GoogleCloudRetailV2ServingConfigSolutionTypesItemEnumList | undefined;
-  /** Immutable. Fully qualified name `projects/*\/locations/global/catalogs/*\/servingConfig/*` */
-  name?: string | undefined;
-  /** Required. The human readable serving config display name. Used in Retail UI. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
-  displayName?: string | undefined;
-  /** Condition boost specifications. If a product matches multiple conditions in the specifications, boost scores from these specifications are all applied and combined in a non-linear way. Maximum number of specifications is 100. Notice that if both ServingConfig.boost_control_ids and SearchRequest.boost_spec are set, the boost conditions from both places are evaluated. If a search request matches multiple boost conditions, the final boost score is equal to the sum of the boost scores from all matched boost conditions. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
-  boostControlIds?: StringList | undefined;
-  /** The id of the model in the same Catalog to use at serving time. Currently only RecommendationModels are supported: https://cloud.google.com/retail/recommendations-ai/docs/create-models Can be changed but only to a compatible model (e.g. others-you-may-like CTR to others-you-may-like CVR). Required when solution_types is SOLUTION_TYPE_RECOMMENDATION. */
-  modelId?: string | undefined;
-  /** The specification for dynamically generated facets. Notice that only textual facets can be dynamically generated. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
-  dynamicFacetSpec?: GoogleCloudRetailV2SearchRequestDynamicFacetSpec | undefined;
   /** Condition ignore specifications. If multiple ignore conditions match, all matching ignore controls in the list will execute. - Order does not matter. - Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
   ignoreControlIds?: StringList | undefined;
   /** What kind of diversity to use - data driven or rule based. If unset, the server behavior defaults to RULE_BASED_DIVERSITY. */
   diversityType?: GoogleCloudRetailV2ServingConfigDiversityTypeEnum | (string & {}) | undefined;
-  /** Condition do not associate specifications. If multiple do not associate conditions match, all matching do not associate controls in the list will execute. - Order does not matter. - Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
-  doNotAssociateControlIds?: StringList | undefined;
+  /** Required. Immutable. Specifies the solution types that a serving config can be associated with. Currently we support setting only one type of solution. */
+  solutionTypes?: GoogleCloudRetailV2ServingConfigSolutionTypesItemEnumList | undefined;
+  /** Condition replacement specifications. - Applied according to the order in the list. - A previously replaced term can not be re-replaced. - Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
+  replacementControlIds?: StringList | undefined;
+  /** Condition redirect specifications. Only the first triggered redirect action is applied, even if multiple apply. Maximum number of specifications is 1000. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
+  redirectControlIds?: StringList | undefined;
+  /** Immutable. Fully qualified name `projects/*\/locations/global/catalogs/*\/servingConfig/*` */
+  name?: string | undefined;
+  /** Condition oneway synonyms specifications. If multiple oneway synonyms conditions match, all matching oneway synonyms controls in the list will execute. Order of controls in the list will not matter. Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
+  onewaySynonymsControlIds?: StringList | undefined;
   /** The specification for personalization spec. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. Notice that if both ServingConfig.personalization_spec and SearchRequest.personalization_spec are set. SearchRequest.personalization_spec will override ServingConfig.personalization_spec. */
   personalizationSpec?: GoogleCloudRetailV2SearchRequestPersonalizationSpec | undefined;
-  /** Facet specifications for faceted search. If empty, no facets are returned. The ids refer to the ids of Control resources with only the Facet control set. These controls are assumed to be in the same Catalog as the ServingConfig. A maximum of 100 values are allowed. Otherwise, an INVALID_ARGUMENT error is returned. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
-  facetControlIds?: StringList | undefined;
+  /** When the flag is enabled, the products in the denylist will not be filtered out in the recommendation filtering results. */
+  ignoreRecsDenylist?: boolean | undefined;
+  /** How much diversity to use in recommendation model results e.g. `medium-diversity` or `high-diversity`. Currently supported values: * `no-diversity` * `low-diversity` * `medium-diversity` * `high-diversity` * `auto-diversity` If not specified, we choose default based on recommendation model type. Default value: `no-diversity`. Can only be set if solution_types is SOLUTION_TYPE_RECOMMENDATION. */
+  diversityLevel?: string | undefined;
+  /** The specification for dynamically generated facets. Notice that only textual facets can be dynamically generated. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
+  dynamicFacetSpec?: GoogleCloudRetailV2SearchRequestDynamicFacetSpec | undefined;
+  /** How much price ranking we want in serving results. Price reranking causes product items with a similar recommendation probability to be ordered by price, with the highest-priced items first. This setting could result in a decrease in click-through and conversion rates. Allowed values are: * `no-price-reranking` * `low-price-reranking` * `medium-price-reranking` * `high-price-reranking` If not specified, we choose default based on model type. Default value: `no-price-reranking`. Can only be set if solution_types is SOLUTION_TYPE_RECOMMENDATION. */
+  priceRerankingLevel?: string | undefined;
+  /** The id of the model in the same Catalog to use at serving time. Currently only RecommendationModels are supported: https://cloud.google.com/retail/recommendations-ai/docs/create-models Can be changed but only to a compatible model (e.g. others-you-may-like CTR to others-you-may-like CVR). Required when solution_types is SOLUTION_TYPE_RECOMMENDATION. */
+  modelId?: string | undefined;
+  /** Condition boost specifications. If a product matches multiple conditions in the specifications, boost scores from these specifications are all applied and combined in a non-linear way. Maximum number of specifications is 100. Notice that if both ServingConfig.boost_control_ids and SearchRequest.boost_spec are set, the boost conditions from both places are evaluated. If a search request matches multiple boost conditions, the final boost score is equal to the sum of the boost scores from all matched boost conditions. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
+  boostControlIds?: StringList | undefined;
+  /** Condition do not associate specifications. If multiple do not associate conditions match, all matching do not associate controls in the list will execute. - Order does not matter. - Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
+  doNotAssociateControlIds?: StringList | undefined;
+  /** Whether to add additional category filters on the `similar-items` model. If not specified, we enable it by default. Allowed values are: * `no-category-match`: No additional filtering of original results from the model and the customer's filters. * `relaxed-category-match`: Only keep results with categories that match at least one item categories in the PredictRequests's context item. * If customer also sends filters in the PredictRequest, then the results will satisfy both conditions (user given and category match). Can only be set if solution_types is SOLUTION_TYPE_RECOMMENDATION. */
+  enableCategoryFilterLevel?: string | undefined;
+  /** Required. The human readable serving config display name. Used in Retail UI. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
+  displayName?: string | undefined;
   /** Condition synonyms specifications. If multiple syonyms conditions match, all matching synonyms control in the list will execute. Order of controls in the list will not matter. Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
   twowaySynonymsControlIds?: StringList | undefined;
+  /** Facet specifications for faceted search. If empty, no facets are returned. The ids refer to the ids of Control resources with only the Facet control set. These controls are assumed to be in the same Catalog as the ServingConfig. A maximum of 100 values are allowed. Otherwise, an INVALID_ARGUMENT error is returned. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
+  facetControlIds?: StringList | undefined;
+  /** Condition filter specifications. If a product matches multiple conditions in the specifications, filters from these specifications are all applied and combined via the AND operator. Maximum number of specifications is 100. Can only be set if solution_types is SOLUTION_TYPE_SEARCH. */
+  filterControlIds?: StringList | undefined;
 }
 /** Request message for ProductService.AddFulfillmentPlaces method. */
 export interface GoogleCloudRetailV2AddFulfillmentPlacesRequest {
-  /** The time when the fulfillment updates are issued, used to prevent out-of-order updates on fulfillment information. If not provided, the internal system time will be used. */
-  addTime?: string | undefined;
   /** Required. The IDs for this type, such as the store IDs for "pickup-in-store" or the region IDs for "same-day-delivery" to be added for this type. Duplicate IDs will be automatically ignored. At least 1 value is required, and a maximum of 2000 values are allowed. Each value must be a string with a length limit of 10 characters, matching the pattern `[a-zA-Z0-9_-]+`, such as "store1" or "REGION-2". Otherwise, an INVALID_ARGUMENT error is returned. If the total number of place IDs exceeds 2000 for this type after adding, then the update will be rejected. */
   placeIds?: StringList | undefined;
-  /** If set to true, and the Product is not found, the fulfillment information will still be processed and retained for at most 1 day and processed once the Product is created. If set to false, a NOT_FOUND error is returned if the Product is not found. */
-  allowMissing?: boolean | undefined;
+  /** The time when the fulfillment updates are issued, used to prevent out-of-order updates on fulfillment information. If not provided, the internal system time will be used. */
+  addTime?: string | undefined;
   /** Required. The fulfillment type, including commonly used types (such as pickup in store and same day delivery), and custom types. Supported values: * "pickup-in-store" * "ship-to-store" * "same-day-delivery" * "next-day-delivery" * "custom-type-1" * "custom-type-2" * "custom-type-3" * "custom-type-4" * "custom-type-5" If this field is set to an invalid value other than these, an INVALID_ARGUMENT error is returned. This field directly corresponds to Product.fulfillment_info.type. */
   type?: string | undefined;
+  /** If set to true, and the Product is not found, the fulfillment information will still be processed and retained for at most 1 day and processed once the Product is created. If set to false, a NOT_FOUND error is returned if the Product is not found. */
+  allowMissing?: boolean | undefined;
 }
 export interface AddFulfillmentPlacesProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2AddFulfillmentPlacesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -399,17 +399,32 @@ export interface GoogleRpcStatus {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: GoogleRpcStatus | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
+export type DoubleList = Array<number>;
+/** A custom attribute that is not explicitly modeled in Product. */
+export interface GoogleCloudRetailV2CustomAttribute {
+  /** The textual values of this custom attribute. For example, `["yellow", "green"]` when the key is "color". Empty string is not allowed. Otherwise, an INVALID_ARGUMENT error is returned. Exactly one of text or numbers should be set. Otherwise, an INVALID_ARGUMENT error is returned. */
+  text?: StringList | undefined;
+  /** This field is normally ignored unless AttributesConfig.attribute_config_level of the Catalog is set to the deprecated 'PRODUCT_LEVEL_ATTRIBUTE_CONFIG' mode. For information about product-level attribute configuration, see [Configuration modes](https://cloud.google.com/retail/docs/attribute-config#config-modes). If true, custom attribute values are searchable by text queries in SearchService.Search. This field is ignored in a UserEvent. Only set if type text is set. Otherwise, a INVALID_ARGUMENT error is returned. */
+  searchable?: boolean | undefined;
+  /** The numerical values of this custom attribute. For example, `[2.3, 15.4]` when the key is "lengths_cm". Exactly one of text or numbers should be set. Otherwise, an INVALID_ARGUMENT error is returned. */
+  numbers?: DoubleList | undefined;
+  /** This field is normally ignored unless AttributesConfig.attribute_config_level of the Catalog is set to the deprecated 'PRODUCT_LEVEL_ATTRIBUTE_CONFIG' mode. For information about product-level attribute configuration, see [Configuration modes](https://cloud.google.com/retail/docs/attribute-config#config-modes). If true, custom attribute values are indexed, so that they can be filtered, faceted or boosted in SearchService.Search. This field is ignored in a UserEvent. See SearchRequest.filter, SearchRequest.facet_specs and SearchRequest.boost_spec for more details. */
+  indexable?: boolean | undefined;
+}
+export type GoogleCloudRetailV2CustomAttributeMap = {
+  [key: string]: GoogleCloudRetailV2CustomAttribute | undefined;
+};
 /** The price range of all variant Product having the same Product.primary_product_id. */
 export interface GoogleCloudRetailV2PriceInfoPriceRange {
   /** The inclusive Product.pricing_info.original_price internal of all variant Product having the same Product.primary_product_id. */
@@ -419,58 +434,43 @@ export interface GoogleCloudRetailV2PriceInfoPriceRange {
 }
 /** The price information of a Product. */
 export interface GoogleCloudRetailV2PriceInfo {
-  /** Output only. The price range of all the child Product.Type.VARIANT Products grouped together on the Product.Type.PRIMARY Product. Only populated for Product.Type.PRIMARY Products. Note: This field is OUTPUT_ONLY for ProductService.GetProduct. Do not set this field in API requests. */
-  priceRange?: GoogleCloudRetailV2PriceInfoPriceRange | undefined;
   /** The 3-letter currency code defined in [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html). If this field is an unrecognizable currency code, an INVALID_ARGUMENT error is returned. The Product.Type.VARIANT Products with the same Product.primary_product_id must share the same currency_code. Otherwise, a FAILED_PRECONDITION error is returned. */
   currencyCode?: string | undefined;
-  /** The costs associated with the sale of a particular product. Used for gross profit reporting. * Profit = price - cost Google Merchant Center property [cost_of_goods_sold](https://support.google.com/merchants/answer/9017895). */
-  cost?: number | undefined;
   /** Price of the product without any discount. If zero, by default set to be the price. If set, original_price should be greater than or equal to price, otherwise an INVALID_ARGUMENT error is thrown. */
   originalPrice?: number | undefined;
-  /** The timestamp when the price stops to be effective. The price is used for search before price_expire_time. If this field is set, the original_price must be set and original_price is used after price_expire_time. Do not set if price is always effective because it will cause additional latency during search. */
-  priceExpireTime?: string | undefined;
-  /** The timestamp when the price starts to be effective. This can be set as a future timestamp, and the price is only used for search after price_effective_time. If so, the original_price must be set and original_price is used before price_effective_time. Do not set if price is always effective because it will cause additional latency during search. */
-  priceEffectiveTime?: string | undefined;
   /** Price of the product. Google Merchant Center property [price](https://support.google.com/merchants/answer/6324371). Schema.org property [Offer.price](https://schema.org/price). */
   price?: number | undefined;
+  /** The timestamp when the price starts to be effective. This can be set as a future timestamp, and the price is only used for search after price_effective_time. If so, the original_price must be set and original_price is used before price_effective_time. Do not set if price is always effective because it will cause additional latency during search. */
+  priceEffectiveTime?: string | undefined;
+  /** The costs associated with the sale of a particular product. Used for gross profit reporting. * Profit = price - cost Google Merchant Center property [cost_of_goods_sold](https://support.google.com/merchants/answer/9017895). */
+  cost?: number | undefined;
+  /** Output only. The price range of all the child Product.Type.VARIANT Products grouped together on the Product.Type.PRIMARY Product. Only populated for Product.Type.PRIMARY Products. Note: This field is OUTPUT_ONLY for ProductService.GetProduct. Do not set this field in API requests. */
+  priceRange?: GoogleCloudRetailV2PriceInfoPriceRange | undefined;
+  /** The timestamp when the price stops to be effective. The price is used for search before price_expire_time. If this field is set, the original_price must be set and original_price is used after price_expire_time. Do not set if price is always effective because it will cause additional latency during search. */
+  priceExpireTime?: string | undefined;
 }
-export type DoubleList = Array<number>;
-/** A custom attribute that is not explicitly modeled in Product. */
-export interface GoogleCloudRetailV2CustomAttribute {
-  /** The numerical values of this custom attribute. For example, `[2.3, 15.4]` when the key is "lengths_cm". Exactly one of text or numbers should be set. Otherwise, an INVALID_ARGUMENT error is returned. */
-  numbers?: DoubleList | undefined;
-  /** The textual values of this custom attribute. For example, `["yellow", "green"]` when the key is "color". Empty string is not allowed. Otherwise, an INVALID_ARGUMENT error is returned. Exactly one of text or numbers should be set. Otherwise, an INVALID_ARGUMENT error is returned. */
-  text?: StringList | undefined;
-  /** This field is normally ignored unless AttributesConfig.attribute_config_level of the Catalog is set to the deprecated 'PRODUCT_LEVEL_ATTRIBUTE_CONFIG' mode. For information about product-level attribute configuration, see [Configuration modes](https://cloud.google.com/retail/docs/attribute-config#config-modes). If true, custom attribute values are indexed, so that they can be filtered, faceted or boosted in SearchService.Search. This field is ignored in a UserEvent. See SearchRequest.filter, SearchRequest.facet_specs and SearchRequest.boost_spec for more details. */
-  indexable?: boolean | undefined;
-  /** This field is normally ignored unless AttributesConfig.attribute_config_level of the Catalog is set to the deprecated 'PRODUCT_LEVEL_ATTRIBUTE_CONFIG' mode. For information about product-level attribute configuration, see [Configuration modes](https://cloud.google.com/retail/docs/attribute-config#config-modes). If true, custom attribute values are searchable by text queries in SearchService.Search. This field is ignored in a UserEvent. Only set if type text is set. Otherwise, a INVALID_ARGUMENT error is returned. */
-  searchable?: boolean | undefined;
-}
-export type GoogleCloudRetailV2CustomAttributeMap = {
-  [key: string]: GoogleCloudRetailV2CustomAttribute | undefined;
-};
 /** The inventory information at a place (e.g. a store) identified by a place ID. */
 export interface GoogleCloudRetailV2LocalInventory {
-  /** Optional. The place ID for the current set of inventory information. */
-  placeId?: string | undefined;
-  /** Optional. Product price and cost information. Google Merchant Center property [price](https://support.google.com/merchants/answer/6324371). */
-  priceInfo?: GoogleCloudRetailV2PriceInfo | undefined;
   /** Optional. Additional local inventory attributes, for example, store name, promotion tags, etc. This field needs to pass all below criteria, otherwise an INVALID_ARGUMENT error is returned: * At most 30 attributes are allowed. * The key must be a UTF-8 encoded string with a length limit of 32 characters. * The key must match the pattern: `a-zA-Z0-9*`. For example, key0LikeThis or KEY_1_LIKE_THIS. * The attribute values must be of the same type (text or number). * Only 1 value is allowed for each attribute. * For text values, the length limit is 256 UTF-8 characters. * The attribute does not support search. The `searchable` field should be unset or set to false. * The max summed total bytes of custom attribute keys and values per product is 5MiB. */
   attributes?: GoogleCloudRetailV2CustomAttributeMap | undefined;
   /** Optional. Supported fulfillment types. Valid fulfillment type values include commonly used types (such as pickup in store and same day delivery), and custom types. Customers have to map custom types to their display names before rendering UI. Supported values: * "pickup-in-store" * "ship-to-store" * "same-day-delivery" * "next-day-delivery" * "custom-type-1" * "custom-type-2" * "custom-type-3" * "custom-type-4" * "custom-type-5" If this field is set to an invalid value other than these, an INVALID_ARGUMENT error is returned. All the elements must be distinct. Otherwise, an INVALID_ARGUMENT error is returned. */
   fulfillmentTypes?: StringList | undefined;
+  /** Optional. The place ID for the current set of inventory information. */
+  placeId?: string | undefined;
+  /** Optional. Product price and cost information. Google Merchant Center property [price](https://support.google.com/merchants/answer/6324371). */
+  priceInfo?: GoogleCloudRetailV2PriceInfo | undefined;
 }
 export type GoogleCloudRetailV2LocalInventoryList = Array<GoogleCloudRetailV2LocalInventory>;
 /** Request message for ProductService.AddLocalInventories method. */
 export interface GoogleCloudRetailV2AddLocalInventoriesRequest {
+  /** If set to true, and the Product is not found, the local inventory will still be processed and retained for at most 1 day and processed once the Product is created. If set to false, a NOT_FOUND error is returned if the Product is not found. */
+  allowMissing?: boolean | undefined;
   /** Required. A list of inventory information at difference places. Each place is identified by its place ID. At most 3000 inventories are allowed per request. */
   localInventories?: GoogleCloudRetailV2LocalInventoryList | undefined;
   /** The time when the inventory updates are issued. Used to prevent out-of-order updates on local inventory fields. If not provided, the internal system time will be used. */
   addTime?: string | undefined;
   /** Indicates which inventory fields in the provided list of LocalInventory to update. The field is updated to the provided value. If a field is set while the place does not have a previous local inventory, the local inventory at that store is created. If a field is set while the value of that field is not provided, the original field value, if it exists, is deleted. If the mask is not set or set with empty paths, all inventory fields will be updated. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned and the entire update will be ignored. */
   addMask?: string | undefined;
-  /** If set to true, and the Product is not found, the local inventory will still be processed and retained for at most 1 day and processed once the Product is created. If set to false, a NOT_FOUND error is returned if the Product is not found. */
-  allowMissing?: boolean | undefined;
 }
 export interface AddLocalInventoriesProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2AddLocalInventoriesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -480,27 +480,27 @@ export interface AddLocalInventoriesProjectsLocationsCatalogsBranchesProductsReq
 }
 /** Configuration for a single generated question. */
 export interface GoogleCloudRetailV2GenerativeQuestionConfig {
-  /** Output only. Values that can be used to answer the question. */
-  exampleValues?: StringList | undefined;
-  /** Optional. Whether the question is asked at serving time. */
-  allowedInConversation?: boolean | undefined;
-  /** Optional. The question that will be used at serving time. Question can have a max length of 300 bytes. When not populated, generated_question should be used. */
-  finalQuestion?: string | undefined;
-  /** Output only. The LLM generated question. */
-  generatedQuestion?: string | undefined;
-  /** Required. Resource name of the catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
-  catalog?: string | undefined;
   /** Required. The facet to which the question is associated. */
   facet?: string | undefined;
   /** Output only. The ratio of how often a question was asked. */
   frequency?: number | undefined;
+  /** Required. Resource name of the catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
+  catalog?: string | undefined;
+  /** Output only. The LLM generated question. */
+  generatedQuestion?: string | undefined;
+  /** Optional. Whether the question is asked at serving time. */
+  allowedInConversation?: boolean | undefined;
+  /** Optional. The question that will be used at serving time. Question can have a max length of 300 bytes. When not populated, generated_question should be used. */
+  finalQuestion?: string | undefined;
+  /** Output only. Values that can be used to answer the question. */
+  exampleValues?: StringList | undefined;
 }
 /** Request for UpdateGenerativeQuestionConfig method. */
 export interface GoogleCloudRetailV2UpdateGenerativeQuestionConfigRequest {
-  /** Required. The question to update. */
-  generativeQuestionConfig?: GoogleCloudRetailV2GenerativeQuestionConfig | undefined;
   /** Optional. Indicates which fields in the provided GenerativeQuestionConfig to update. The following are NOT supported: * GenerativeQuestionConfig.frequency If not set or empty, all supported fields are updated. */
   updateMask?: string | undefined;
+  /** Required. The question to update. */
+  generativeQuestionConfig?: GoogleCloudRetailV2GenerativeQuestionConfig | undefined;
 }
 export type GoogleCloudRetailV2UpdateGenerativeQuestionConfigRequestList =
   Array<GoogleCloudRetailV2UpdateGenerativeQuestionConfigRequest>;
@@ -524,16 +524,16 @@ export interface GoogleCloudRetailV2BatchUpdateGenerativeQuestionConfigsResponse
 }
 /** Request message for CollectUserEvent method. */
 export interface GoogleCloudRetailV2CollectUserEventRequest {
-  /** The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
-  ets?: bigint | undefined;
-  /** An arbitrary serialized JSON string that contains necessary information that can comprise a user event. When this field is specified, the user_event field will be ignored. Note: line-delimited JSON is not supported, a single JSON only. */
-  rawJson?: string | undefined;
   /** The prebuilt rule name that can convert a specific type of raw_json. For example: "ga4_bq" rule for the GA4 user event schema. */
   prebuiltRule?: string | undefined;
   /** Required. URL encoded UserEvent proto with a length limit of 2,000,000 characters. */
   userEvent?: string | undefined;
   /** The URL including cgi-parameters but excluding the hash fragment with a length limit of 5,000 characters. This is often more useful than the referer URL, because many browsers only send the domain for 3rd party requests. */
   uri?: string | undefined;
+  /** An arbitrary serialized JSON string that contains necessary information that can comprise a user event. When this field is specified, the user_event field will be ignored. Note: line-delimited JSON is not supported, a single JSON only. */
+  rawJson?: string | undefined;
+  /** The event timestamp in milliseconds. This prevents browser caching of otherwise identical get requests. The name is abbreviated to reduce the payload bytes. */
+  ets?: bigint | undefined;
 }
 export interface CollectProjectsLocationsCatalogsUserEventsRequest extends GoogleCloudRetailV2CollectUserEventRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -543,35 +543,42 @@ export interface CollectProjectsLocationsCatalogsUserEventsRequest extends Googl
 }
 /** Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged. */
 export interface GoogleApiHttpBody {
-  /** The HTTP Content-Type header value specifying the content type of the body. */
-  contentType?: string | undefined;
-  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
-  extensions?: DocumentMapList | undefined;
   /** The HTTP request/response body as raw binary. */
   data?: string | undefined;
+  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
+  extensions?: DocumentMapList | undefined;
+  /** The HTTP Content-Type header value specifying the content type of the body. */
+  contentType?: string | undefined;
 }
 export interface CompleteQueryProjectsLocationsCatalogsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The query used to generate suggestions. The maximum number of allowed characters is 255. */
-  query?: string | undefined;
-  /** Note that this field applies for `user-data` dataset only. For requests with `cloud-retail` dataset, setting this field has no effect. The language filters applied to the output suggestions. If set, it should contain the language of the query. If not set, suggestions are returned without considering language restrictions. This is the BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see [Tags for Identifying Languages](https://tools.ietf.org/html/bcp47). The maximum number of language codes is 3. */
-  languageCodes?: StringList | undefined;
   /** Completion max suggestions. If left unset or set to 0, then will fallback to the configured value CompletionConfig.max_suggestions. The maximum allowed max suggestions is 20. If it is set higher, it will be capped by 20. */
   maxSuggestions?: number | undefined;
-  /** The device type context for completion suggestions. We recommend that you leave this field empty. It can apply different suggestions on different device types, e.g. `DESKTOP`, `MOBILE`. If it is empty, the suggestions are across all device types. Supported formats: * `UNKNOWN_DEVICE_TYPE` * `DESKTOP` * `MOBILE` * A customized string starts with `OTHER_`, e.g. `OTHER_IPHONE`. */
-  deviceType?: string | undefined;
-  /** If true, attribute suggestions are enabled and provided in the response. This field is only available for the `cloud-retail` dataset. */
-  enableAttributeSuggestions?: boolean | undefined;
+  /** Note that this field applies for `user-data` dataset only. For requests with `cloud-retail` dataset, setting this field has no effect. The language filters applied to the output suggestions. If set, it should contain the language of the query. If not set, suggestions are returned without considering language restrictions. This is the BCP-47 language code, such as "en-US" or "sr-Latn". For more information, see [Tags for Identifying Languages](https://tools.ietf.org/html/bcp47). The maximum number of language codes is 3. */
+  languageCodes?: StringList | undefined;
   /** Determines which dataset to use for fetching completion. "user-data" will use the dataset imported through CompletionService.ImportCompletionData. `cloud-retail` will use the dataset generated by Cloud Retail based on user events. If left empty, completions will be fetched from the `user-data` dataset. Current supported values: * user-data * cloud-retail: This option requires enabling auto-learning function first. See [guidelines](https://cloud.google.com/retail/docs/completion-overview#generated-completion-dataset). */
   dataset?: string | undefined;
-  /** Recommended field. A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
-  visitorId?: string | undefined;
+  /** The device type context for completion suggestions. We recommend that you leave this field empty. It can apply different suggestions on different device types, e.g. `DESKTOP`, `MOBILE`. If it is empty, the suggestions are across all device types. Supported formats: * `UNKNOWN_DEVICE_TYPE` * `DESKTOP` * `MOBILE` * A customized string starts with `OTHER_`, e.g. `OTHER_IPHONE`. */
+  deviceType?: string | undefined;
   /** Required. Catalog for which the completion is performed. Full resource name of catalog, such as `projects/*\/locations/global/catalogs/default_catalog`. */
   catalog: string;
+  /** Required. The query used to generate suggestions. The maximum number of allowed characters is 255. */
+  query?: string | undefined;
+  /** If true, attribute suggestions are enabled and provided in the response. This field is only available for the `cloud-retail` dataset. */
+  enableAttributeSuggestions?: boolean | undefined;
+  /** Recommended field. A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
+  visitorId?: string | undefined;
   /** The entity for customers who run multiple entities, domains, sites, or regions, for example, `Google US`, `Google Ads`, `Waymo`, `google.com`, `youtube.com`, etc. If this is set, it must be an exact match with UserEvent.entity to get per-entity autocomplete results. This field will be applied to `completion_results` only. It has no effect on the `attribute_results`. Also, this entity should be limited to 256 characters, if too long, it will be truncated to 256 characters in both generation and serving time, and may lead to mis-match. To ensure it works, please set the entity with string within 256 characters. */
   entity?: string | undefined;
 }
+/** Deprecated: Recent search of this user. */
+export interface GoogleCloudRetailV2CompleteQueryResponseRecentSearchResult {
+  /** The recent search query. */
+  recentSearch?: string | undefined;
+}
+export type GoogleCloudRetailV2CompleteQueryResponseRecentSearchResultList =
+  Array<GoogleCloudRetailV2CompleteQueryResponseRecentSearchResult>;
 /** Resource that represents attribute results. */
 export interface GoogleCloudRetailV2CompleteQueryResponseAttributeResult {
   /** The list of suggestions for the attribute. */
@@ -589,63 +596,55 @@ export interface GoogleCloudRetailV2CompleteQueryResponseCompletionResult {
 }
 export type GoogleCloudRetailV2CompleteQueryResponseCompletionResultList =
   Array<GoogleCloudRetailV2CompleteQueryResponseCompletionResult>;
-/** Deprecated: Recent search of this user. */
-export interface GoogleCloudRetailV2CompleteQueryResponseRecentSearchResult {
-  /** The recent search query. */
-  recentSearch?: string | undefined;
-}
-export type GoogleCloudRetailV2CompleteQueryResponseRecentSearchResultList =
-  Array<GoogleCloudRetailV2CompleteQueryResponseRecentSearchResult>;
 /** Response of the autocomplete query. */
 export interface GoogleCloudRetailV2CompleteQueryResponse {
-  /** A map of matched attribute suggestions. This field is only available for `cloud-retail` dataset. Current supported keys: * `brands` * `categories` */
-  attributeResults?: GoogleCloudRetailV2CompleteQueryResponseAttributeResultMap | undefined;
   /** A unique complete token. This should be included in the UserEvent.completion_detail for search events resulting from this completion, which enables accurate attribution of complete model performance. */
   attributionToken?: string | undefined;
-  /** Results of the matching suggestions. The result list is ordered and the first result is top suggestion. */
-  completionResults?: GoogleCloudRetailV2CompleteQueryResponseCompletionResultList | undefined;
   /** Deprecated. Matched recent searches of this user. The maximum number of recent searches is 10. This field is a restricted feature. If you want to enable it, contact Retail Search support. This feature is only available when CompleteQueryRequest.visitor_id field is set and UserEvent is imported. The recent searches satisfy the follow rules: * They are ordered from latest to oldest. * They are matched with CompleteQueryRequest.query case insensitively. * They are transformed to lower case. * They are UTF-8 safe. Recent searches are deduplicated. More recent searches will be reserved when duplication happens. */
   recentSearchResults?: GoogleCloudRetailV2CompleteQueryResponseRecentSearchResultList | undefined;
+  /** A map of matched attribute suggestions. This field is only available for `cloud-retail` dataset. Current supported keys: * `brands` * `categories` */
+  attributeResults?: GoogleCloudRetailV2CompleteQueryResponseAttributeResultMap | undefined;
+  /** Results of the matching suggestions. The result list is ordered and the first result is top suggestion. */
+  completionResults?: GoogleCloudRetailV2CompleteQueryResponseCompletionResultList | undefined;
 }
-/** Information of an end user. */
-export interface GoogleCloudRetailV2UserInfo {
-  /** True if the request is made directly from the end user, in which case the ip_address and user_agent can be populated from the HTTP request. This flag should be set only if the API request is made directly from the end user such as a mobile app (and not if a gateway or a server is processing and pushing the user events). This should not be set when using the JavaScript tag in UserEventService.CollectUserEvent. */
-  directUserRequest?: boolean | undefined;
-  /** The end user's IP address. This field is used to extract location information for personalization. This field must be either an IPv4 address (e.g. "104.133.9.80") or an IPv6 address (e.g. "2001:0db8:85a3:0000:0000:8a2e:0370:7334"). Otherwise, an INVALID_ARGUMENT error is returned. This should not be set when: * setting SearchRequest.user_info. * using the JavaScript tag in UserEventService.CollectUserEvent or if direct_user_request is set. */
-  ipAddress?: string | undefined;
-  /** User agent as included in the HTTP header. The field must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. This should not be set when using the client side event reporting with GTM or JavaScript tag in UserEventService.CollectUserEvent or if direct_user_request is set. */
-  userAgent?: string | undefined;
-  /** Highly recommended for logged-in users. Unique identifier for logged-in user, such as a user name. Don't set for anonymous users. Always use a hashed value for this ID. Don't set the field to the same fixed ID for different users. This mixes the event history of those users together, which results in degraded model quality. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
-  userId?: string | undefined;
+export type GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpecConversationalFilteringModeEnum =
+  | "MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED"
+  | "CONVERSATIONAL_FILTER_ONLY";
+/** Product attribute which structured by an attribute name and value. This structure is used in conversational search filters and answers. For example, if we have `name=color` and `value=red`, this means that the color is `red`. */
+export interface GoogleCloudRetailV2ProductAttributeValue {
+  /** The attribute value. */
+  value?: string | undefined;
+  /** The attribute name. */
+  name?: string | undefined;
 }
-export type GoogleCloudRetailV2SafetySettingThresholdEnum =
-  | "HARM_BLOCK_THRESHOLD_UNSPECIFIED"
-  | "BLOCK_LOW_AND_ABOVE"
-  | "BLOCK_MEDIUM_AND_ABOVE"
-  | "BLOCK_ONLY_HIGH"
-  | "BLOCK_NONE"
-  | "OFF";
-export type GoogleCloudRetailV2SafetySettingCategoryEnum =
-  | "HARM_CATEGORY_UNSPECIFIED"
-  | "HARM_CATEGORY_HATE_SPEECH"
-  | "HARM_CATEGORY_DANGEROUS_CONTENT"
-  | "HARM_CATEGORY_HARASSMENT"
-  | "HARM_CATEGORY_SEXUALLY_EXPLICIT"
-  | "HARM_CATEGORY_CIVIC_INTEGRITY";
-export type GoogleCloudRetailV2SafetySettingMethodEnum =
-  | "HARM_BLOCK_METHOD_UNSPECIFIED"
-  | "SEVERITY"
-  | "PROBABILITY";
-/** Safety settings. */
-export interface GoogleCloudRetailV2SafetySetting {
-  /** The harm block threshold. */
-  threshold?: GoogleCloudRetailV2SafetySettingThresholdEnum | (string & {}) | undefined;
-  /** Harm category. */
-  category?: GoogleCloudRetailV2SafetySettingCategoryEnum | (string & {}) | undefined;
-  /** Optional. Specify if the threshold is used for probability or severity score. If not specified, the threshold is used for probability score. */
-  method?: GoogleCloudRetailV2SafetySettingMethodEnum | (string & {}) | undefined;
+/** This field specifies the selected answers during the conversational search. */
+export interface GoogleCloudRetailV2ConversationalSearchRequestUserAnswerSelectedAnswer {
+  /** Optional. This field specifies the selected answer which is a attribute key-value. */
+  productAttributeValue?: GoogleCloudRetailV2ProductAttributeValue | undefined;
 }
-export type GoogleCloudRetailV2SafetySettingList = Array<GoogleCloudRetailV2SafetySetting>;
+/** This field specifies the current user answer during the conversational filtering search. This can be either user selected from suggested answers or user input plain text. */
+export interface GoogleCloudRetailV2ConversationalSearchRequestUserAnswer {
+  /** This field specifies the incremental input text from the user during the conversational search. */
+  textAnswer?: string | undefined;
+  /** Optional. This field specifies the selected answer during the conversational search. This should be a subset of ConversationalSearchResponse.FollowupQuestion.SuggestedAnswer. */
+  selectedAnswer?:
+    | GoogleCloudRetailV2ConversationalSearchRequestUserAnswerSelectedAnswer
+    | undefined;
+}
+/** This field specifies all conversational filtering related parameters addition to conversational retail search. */
+export interface GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpec {
+  /** Optional. Mode to control Conversational Filtering. Defaults to Mode.DISABLED if it's unset. */
+  conversationalFilteringMode?:
+    | GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpecConversationalFilteringModeEnum
+    | (string & {})
+    | undefined;
+  /** Optional. This field specifies the current user answer during the conversational filtering search. It can be either user selected from suggested answers or user input plain text. */
+  userAnswer?: GoogleCloudRetailV2ConversationalSearchRequestUserAnswer | undefined;
+  /** Optional. This field is deprecated. Please use ConversationalFilteringSpec.conversational_filtering_mode instead. */
+  enableConversationalFiltering?: boolean | undefined;
+}
 /** Boost applies to products which match a condition. */
 export interface GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpec {
   /** Strength of the condition boost, which should be in [-1, 1]. Negative boost means demotion. Default is 0.0. Setting to 1.0 gives the item a big promotion. However, it does not necessarily mean that the boosted item will be the top result at all times, nor that other items will be excluded. Results could still be shown even when none of them matches the condition. And results that are significantly more relevant to the search query can still trump your heavily favored but irrelevant items. Setting to -1.0 gives the item a big demotion. However, results that are deeply relevant might still be shown. The item will have an upstream battle to get a fairly high ranking, but it is not blocked out completely. Setting to 0.0 means no boost applied. The boosting condition is ignored. */
@@ -657,10 +656,10 @@ export type GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpecList =
   Array<GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpec>;
 /** Boost specification to boost certain items. */
 export interface GoogleCloudRetailV2SearchRequestBoostSpec {
-  /** Condition boost specifications. If a product matches multiple conditions in the specifications, boost scores from these specifications are all applied and combined in a non-linear way. Maximum number of specifications is 20. */
-  conditionBoostSpecs?: GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpecList | undefined;
   /** Whether to skip boostspec validation. If this field is set to true, invalid BoostSpec.condition_boost_specs will be ignored and valid BoostSpec.condition_boost_specs will still be applied. */
   skipBoostSpecValidation?: boolean | undefined;
+  /** Condition boost specifications. If a product matches multiple conditions in the specifications, boost scores from these specifications are all applied and combined in a non-linear way. Maximum number of specifications is 20. */
+  conditionBoostSpecs?: GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpecList | undefined;
 }
 /** Search parameters. */
 export interface GoogleCloudRetailV2ConversationalSearchRequestSearchParams {
@@ -668,74 +667,75 @@ export interface GoogleCloudRetailV2ConversationalSearchRequestSearchParams {
   boostSpec?: GoogleCloudRetailV2SearchRequestBoostSpec | undefined;
   /** Optional. The canonical filter string to restrict search results. The syntax of the canonical filter string is the same as SearchRequest.canonical_filter. */
   canonicalFilter?: string | undefined;
-  /** Optional. The filter string to restrict search results. The syntax of the filter string is the same as SearchRequest.filter. */
-  filter?: string | undefined;
   /** Optional. The sort string to specify the sorting of search results. The syntax of the sort string is the same as SearchRequest.order_by. */
   sortBy?: string | undefined;
+  /** Optional. The filter string to restrict search results. The syntax of the filter string is the same as SearchRequest.filter. */
+  filter?: string | undefined;
 }
-export type GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpecConversationalFilteringModeEnum =
-  | "MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED"
-  | "CONVERSATIONAL_FILTER_ONLY";
-/** Product attribute which structured by an attribute name and value. This structure is used in conversational search filters and answers. For example, if we have `name=color` and `value=red`, this means that the color is `red`. */
-export interface GoogleCloudRetailV2ProductAttributeValue {
-  /** The attribute name. */
-  name?: string | undefined;
-  /** The attribute value. */
-  value?: string | undefined;
+/** Information of an end user. */
+export interface GoogleCloudRetailV2UserInfo {
+  /** User agent as included in the HTTP header. The field must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. This should not be set when using the client side event reporting with GTM or JavaScript tag in UserEventService.CollectUserEvent or if direct_user_request is set. */
+  userAgent?: string | undefined;
+  /** True if the request is made directly from the end user, in which case the ip_address and user_agent can be populated from the HTTP request. This flag should be set only if the API request is made directly from the end user such as a mobile app (and not if a gateway or a server is processing and pushing the user events). This should not be set when using the JavaScript tag in UserEventService.CollectUserEvent. */
+  directUserRequest?: boolean | undefined;
+  /** The end user's IP address. This field is used to extract location information for personalization. This field must be either an IPv4 address (e.g. "104.133.9.80") or an IPv6 address (e.g. "2001:0db8:85a3:0000:0000:8a2e:0370:7334"). Otherwise, an INVALID_ARGUMENT error is returned. This should not be set when: * setting SearchRequest.user_info. * using the JavaScript tag in UserEventService.CollectUserEvent or if direct_user_request is set. */
+  ipAddress?: string | undefined;
+  /** Highly recommended for logged-in users. Unique identifier for logged-in user, such as a user name. Don't set for anonymous users. Always use a hashed value for this ID. Don't set the field to the same fixed ID for different users. This mixes the event history of those users together, which results in degraded model quality. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
+  userId?: string | undefined;
 }
-/** This field specifies the selected answers during the conversational search. */
-export interface GoogleCloudRetailV2ConversationalSearchRequestUserAnswerSelectedAnswer {
-  /** Optional. This field specifies the selected answer which is a attribute key-value. */
-  productAttributeValue?: GoogleCloudRetailV2ProductAttributeValue | undefined;
+export type GoogleCloudRetailV2SafetySettingCategoryEnum =
+  | "HARM_CATEGORY_UNSPECIFIED"
+  | "HARM_CATEGORY_HATE_SPEECH"
+  | "HARM_CATEGORY_DANGEROUS_CONTENT"
+  | "HARM_CATEGORY_HARASSMENT"
+  | "HARM_CATEGORY_SEXUALLY_EXPLICIT"
+  | "HARM_CATEGORY_CIVIC_INTEGRITY";
+export type GoogleCloudRetailV2SafetySettingMethodEnum =
+  | "HARM_BLOCK_METHOD_UNSPECIFIED"
+  | "SEVERITY"
+  | "PROBABILITY";
+export type GoogleCloudRetailV2SafetySettingThresholdEnum =
+  | "HARM_BLOCK_THRESHOLD_UNSPECIFIED"
+  | "BLOCK_LOW_AND_ABOVE"
+  | "BLOCK_MEDIUM_AND_ABOVE"
+  | "BLOCK_ONLY_HIGH"
+  | "BLOCK_NONE"
+  | "OFF";
+/** Safety settings. */
+export interface GoogleCloudRetailV2SafetySetting {
+  /** Harm category. */
+  category?: GoogleCloudRetailV2SafetySettingCategoryEnum | (string & {}) | undefined;
+  /** Optional. Specify if the threshold is used for probability or severity score. If not specified, the threshold is used for probability score. */
+  method?: GoogleCloudRetailV2SafetySettingMethodEnum | (string & {}) | undefined;
+  /** The harm block threshold. */
+  threshold?: GoogleCloudRetailV2SafetySettingThresholdEnum | (string & {}) | undefined;
 }
-/** This field specifies the current user answer during the conversational filtering search. This can be either user selected from suggested answers or user input plain text. */
-export interface GoogleCloudRetailV2ConversationalSearchRequestUserAnswer {
-  /** Optional. This field specifies the selected answer during the conversational search. This should be a subset of ConversationalSearchResponse.FollowupQuestion.SuggestedAnswer. */
-  selectedAnswer?:
-    | GoogleCloudRetailV2ConversationalSearchRequestUserAnswerSelectedAnswer
-    | undefined;
-  /** This field specifies the incremental input text from the user during the conversational search. */
-  textAnswer?: string | undefined;
-}
-/** This field specifies all conversational filtering related parameters addition to conversational retail search. */
-export interface GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpec {
-  /** Optional. Mode to control Conversational Filtering. Defaults to Mode.DISABLED if it's unset. */
-  conversationalFilteringMode?:
-    | GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpecConversationalFilteringModeEnum
-    | (string & {})
-    | undefined;
-  /** Optional. This field is deprecated. Please use ConversationalFilteringSpec.conversational_filtering_mode instead. */
-  enableConversationalFiltering?: boolean | undefined;
-  /** Optional. This field specifies the current user answer during the conversational filtering search. It can be either user selected from suggested answers or user input plain text. */
-  userAnswer?: GoogleCloudRetailV2ConversationalSearchRequestUserAnswer | undefined;
-}
+export type GoogleCloudRetailV2SafetySettingList = Array<GoogleCloudRetailV2SafetySetting>;
 export type StringMap = { [key: string]: string | undefined };
 /** Request message for ConversationalSearchService.ConversationalSearch method. */
 export interface GoogleCloudRetailV2ConversationalSearchRequest {
-  /** Optional. User information. */
-  userInfo?: GoogleCloudRetailV2UserInfo | undefined;
-  /** Required. The branch resource name, such as `projects/*\/locations/global/catalogs/default_catalog/branches/0`. Use "default_branch" as the branch ID or leave this field empty, to search products under the default branch. */
-  branch?: string | undefined;
-  /** Optional. The safety settings to be applied to the generated content. */
-  safetySettings?: GoogleCloudRetailV2SafetySettingList | undefined;
-  /** Optional. Search parameters. */
-  searchParams?: GoogleCloudRetailV2ConversationalSearchRequestSearchParams | undefined;
+  /** Optional. Raw search query to be searched for. If this field is empty, the request is considered a category browsing request. */
+  query?: string | undefined;
   /** Optional. This field specifies all conversational filtering related parameters. */
   conversationalFilteringSpec?:
     | GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpec
     | undefined;
-  /** Optional. Raw search query to be searched for. If this field is empty, the request is considered a category browsing request. */
-  query?: string | undefined;
+  /** Optional. Search parameters. */
+  searchParams?: GoogleCloudRetailV2ConversationalSearchRequestSearchParams | undefined;
+  /** Optional. User information. */
+  userInfo?: GoogleCloudRetailV2UserInfo | undefined;
   /** Optional. The categories associated with a category page. Must be set for category navigation queries to achieve good search quality. The format should be the same as UserEvent.page_categories; To represent the full path of category, use the '>' sign, with one space on each side, to separate different hierarchies. If '>' is part of the category name, replace it with other character(s). Category pages include special pages such as sales or promotions. For instance, a special sale page may have the category hierarchy: "pageCategories" : ["Sales > 2017 Black Friday Deals"]. */
   pageCategories?: StringList | undefined;
-  /** Optional. This field specifies the conversation id, which maintains the state of the conversation between client side and server side. Use the value from the previous ConversationalSearchResponse.conversation_id. For the initial request, this should be empty. */
-  conversationId?: string | undefined;
-  /** Optional. The user labels applied to a resource must meet the following requirements: * Each resource can have multiple labels, up to a maximum of 64. * Each label must be a key-value pair. * Keys have a minimum length of 1 character and a maximum length of 63 characters and cannot be empty. Values can be empty and have a maximum length of 63 characters. * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. All characters must use UTF-8 encoding, and international characters are allowed. * The key portion of a label must be unique. However, you can use the same key with multiple resources. * Keys must start with a lowercase letter or international character. See [Google Cloud Document](https://cloud.google.com/resource-manager/docs/creating-managing-labels#requirements) for more details. */
-  userLabels?: StringMap | undefined;
   /** Required. A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. This should be the same identifier as UserEvent.visitor_id. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
   visitorId?: string | undefined;
+  /** Required. The branch resource name, such as `projects/*\/locations/global/catalogs/default_catalog/branches/0`. Use "default_branch" as the branch ID or leave this field empty, to search products under the default branch. */
+  branch?: string | undefined;
+  /** Optional. The safety settings to be applied to the generated content. */
+  safetySettings?: GoogleCloudRetailV2SafetySettingList | undefined;
+  /** Optional. The user labels applied to a resource must meet the following requirements: * Each resource can have multiple labels, up to a maximum of 64. * Each label must be a key-value pair. * Keys have a minimum length of 1 character and a maximum length of 63 characters and cannot be empty. Values can be empty and have a maximum length of 63 characters. * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. All characters must use UTF-8 encoding, and international characters are allowed. * The key portion of a label must be unique. However, you can use the same key with multiple resources. * Keys must start with a lowercase letter or international character. See [Google Cloud Document](https://cloud.google.com/resource-manager/docs/creating-managing-labels#requirements) for more details. */
+  userLabels?: StringMap | undefined;
+  /** Optional. This field specifies the conversation id, which maintains the state of the conversation between client side and server side. Use the value from the previous ConversationalSearchResponse.conversation_id. For the initial request, this should be empty. */
+  conversationId?: string | undefined;
 }
 export interface ConversationalSearchProjectsLocationsCatalogsPlacementsRequest extends GoogleCloudRetailV2ConversationalSearchRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -743,10 +743,6 @@ export interface ConversationalSearchProjectsLocationsCatalogsPlacementsRequest 
   /** Required. The resource name of the search engine placement, such as `projects/*\/locations/global/catalogs/default_catalog/placements/default_search` or `projects/*\/locations/global/catalogs/default_catalog/servingConfigs/default_serving_config` This field is used to identify the serving config name and the set of models that will be used to make the search. */
   placement: string;
 }
-export type GoogleCloudRetailV2ConversationalSearchResponseStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "STREAMING"
-  | "SUCCEEDED";
 /** Suggested answers to the follow-up question. If it's numerical attribute, only ProductAttributeInterval will be set. If it's textual attribute, only productAttributeValue will be set. */
 export interface GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer {
   /** Product attribute value, including an attribute key and an attribute value. Other types can be added here in the future. */
@@ -763,6 +759,18 @@ export interface GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestion
     | GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswerList
     | undefined;
 }
+/** Additional filter that client side need to apply. */
+export type GoogleCloudRetailV2ConversationalSearchResponseConversationalFilteringResultAdditionalFilter =
+  GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer;
+/** This field specifies all related information that is needed on client side for UI rendering of conversational filtering search. */
+export interface GoogleCloudRetailV2ConversationalSearchResponseConversationalFilteringResult {
+  /** The conversational filtering question. */
+  followupQuestion?: GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestion | undefined;
+  /** This is the incremental additional filters implied from the current user answer. User should add the suggested addition filters to the previous ConversationalSearchRequest.SearchParams.filter and SearchRequest.filter, and use the merged filter in the follow up requests. */
+  additionalFilter?:
+    | GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer
+    | undefined;
+}
 /** The proposed refined search for intent-refinement/bundled shopping conversation. When using CONVERSATIONAL_FILTER_ONLY mode, the refined_query from search response will be populated here. */
 export interface GoogleCloudRetailV2ConversationalSearchResponseRefinedSearch {
   /** The query to be used for search. */
@@ -770,36 +778,28 @@ export interface GoogleCloudRetailV2ConversationalSearchResponseRefinedSearch {
 }
 export type GoogleCloudRetailV2ConversationalSearchResponseRefinedSearchList =
   Array<GoogleCloudRetailV2ConversationalSearchResponseRefinedSearch>;
-/** Additional filter that client side need to apply. */
-export type GoogleCloudRetailV2ConversationalSearchResponseConversationalFilteringResultAdditionalFilter =
-  GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer;
-/** This field specifies all related information that is needed on client side for UI rendering of conversational filtering search. */
-export interface GoogleCloudRetailV2ConversationalSearchResponseConversationalFilteringResult {
-  /** This is the incremental additional filters implied from the current user answer. User should add the suggested addition filters to the previous ConversationalSearchRequest.SearchParams.filter and SearchRequest.filter, and use the merged filter in the follow up requests. */
-  additionalFilter?:
-    | GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer
-    | undefined;
-  /** The conversational filtering question. */
-  followupQuestion?: GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestion | undefined;
-}
+export type GoogleCloudRetailV2ConversationalSearchResponseStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "STREAMING"
+  | "SUCCEEDED";
 /** Response message for ConversationalSearchService.ConversationalSearch method. */
 export interface GoogleCloudRetailV2ConversationalSearchResponse {
-  /** Output only. The state of the response generation. */
-  state?: GoogleCloudRetailV2ConversationalSearchResponseStateEnum | undefined;
-  /** The conversational answer-based text response generated by the Server. */
-  conversationalTextResponse?: string | undefined;
-  /** The types Retail classifies the search query as. Supported values are: - "ORDER_SUPPORT" - "SIMPLE_PRODUCT_SEARCH" - "INTENT_REFINEMENT" - "PRODUCT_DETAILS" - "PRODUCT_COMPARISON" - "DEALS_AND_COUPONS" - "STORE_RELEVANT" - "BLOCKLISTED" - "BEST_PRODUCT" - "RETAIL_SUPPORT" - "DISABLED" */
-  userQueryTypes?: StringList | undefined;
-  /** Conversation UUID. This field will be stored in client side storage to maintain the conversation session with server and will be used for next search request's ConversationalSearchRequest.conversation_id to restore conversation state in server. */
-  conversationId?: string | undefined;
-  /** The conversational followup question generated for Intent refinement. */
-  followupQuestion?: GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestion | undefined;
-  /** The proposed refined search queries. They can be used to fetch the relevant search results. When using CONVERSATIONAL_FILTER_ONLY mode, the refined_query from search response will be populated here. */
-  refinedSearch?: GoogleCloudRetailV2ConversationalSearchResponseRefinedSearchList | undefined;
   /** This field specifies all related information that is needed on client side for UI rendering of conversational filtering search. */
   conversationalFilteringResult?:
     | GoogleCloudRetailV2ConversationalSearchResponseConversationalFilteringResult
     | undefined;
+  /** Conversation UUID. This field will be stored in client side storage to maintain the conversation session with server and will be used for next search request's ConversationalSearchRequest.conversation_id to restore conversation state in server. */
+  conversationId?: string | undefined;
+  /** The types Retail classifies the search query as. Supported values are: - "ORDER_SUPPORT" - "SIMPLE_PRODUCT_SEARCH" - "INTENT_REFINEMENT" - "PRODUCT_DETAILS" - "PRODUCT_COMPARISON" - "DEALS_AND_COUPONS" - "STORE_RELEVANT" - "BLOCKLISTED" - "BEST_PRODUCT" - "RETAIL_SUPPORT" - "DISABLED" */
+  userQueryTypes?: StringList | undefined;
+  /** The conversational answer-based text response generated by the Server. */
+  conversationalTextResponse?: string | undefined;
+  /** The conversational followup question generated for Intent refinement. */
+  followupQuestion?: GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestion | undefined;
+  /** The proposed refined search queries. They can be used to fetch the relevant search results. When using CONVERSATIONAL_FILTER_ONLY mode, the refined_query from search response will be populated here. */
+  refinedSearch?: GoogleCloudRetailV2ConversationalSearchResponseRefinedSearchList | undefined;
+  /** Output only. The state of the response generation. */
+  state?: GoogleCloudRetailV2ConversationalSearchResponseStateEnum | undefined;
 }
 export interface ConversationalSearchProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2ConversationalSearchRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -807,59 +807,30 @@ export interface ConversationalSearchProjectsLocationsCatalogsServingConfigsRequ
   /** Required. The resource name of the search engine placement, such as `projects/*\/locations/global/catalogs/default_catalog/placements/default_search` or `projects/*\/locations/global/catalogs/default_catalog/servingConfigs/default_serving_config` This field is used to identify the serving config name and the set of models that will be used to make the search. */
   placement: string;
 }
+export type IntegerList = Array<number>;
+/** The rating of a Product. */
+export interface GoogleCloudRetailV2Rating {
+  /** The total number of ratings. This value is independent of the value of rating_histogram. This value must be nonnegative. Otherwise, an INVALID_ARGUMENT error is returned. */
+  ratingCount?: number | undefined;
+  /** The average rating of the Product. The rating is scaled at 1-5. Otherwise, an INVALID_ARGUMENT error is returned. */
+  averageRating?: number | undefined;
+  /** List of rating counts per rating value (index = rating - 1). The list is empty if there is no rating. If the list is non-empty, its size is always 5. Otherwise, an INVALID_ARGUMENT error is returned. For example, [41, 14, 13, 47, 303]. It means that the Product got 41 ratings with 1 star, 14 ratings with 2 star, and so on. */
+  ratingHistogram?: IntegerList | undefined;
+}
 /** Fulfillment information, such as the store IDs for in-store pickup or region IDs for different shipping methods. */
 export interface GoogleCloudRetailV2FulfillmentInfo {
-  /** The fulfillment type, including commonly used types (such as pickup in store and same day delivery), and custom types. Customers have to map custom types to their display names before rendering UI. Supported values: * "pickup-in-store" * "ship-to-store" * "same-day-delivery" * "next-day-delivery" * "custom-type-1" * "custom-type-2" * "custom-type-3" * "custom-type-4" * "custom-type-5" If this field is set to an invalid value other than these, an INVALID_ARGUMENT error is returned. */
-  type?: string | undefined;
   /** The IDs for this type, such as the store IDs for FulfillmentInfo.type.pickup-in-store or the region IDs for FulfillmentInfo.type.same-day-delivery. A maximum of 3000 values are allowed. Each value must be a string with a length limit of 30 characters, matching the pattern `[a-zA-Z0-9_-]+`, such as "store1" or "REGION-2". Otherwise, an INVALID_ARGUMENT error is returned. */
   placeIds?: StringList | undefined;
+  /** The fulfillment type, including commonly used types (such as pickup in store and same day delivery), and custom types. Customers have to map custom types to their display names before rendering UI. Supported values: * "pickup-in-store" * "ship-to-store" * "same-day-delivery" * "next-day-delivery" * "custom-type-1" * "custom-type-2" * "custom-type-3" * "custom-type-4" * "custom-type-5" If this field is set to an invalid value other than these, an INVALID_ARGUMENT error is returned. */
+  type?: string | undefined;
 }
 export type GoogleCloudRetailV2FulfillmentInfoList = Array<GoogleCloudRetailV2FulfillmentInfo>;
-/** Product image. Recommendations AI and Retail Search use product images to improve prediction and search results. Product images can be returned in results, and are shown in prediction or search previews in the console. Please try to provide correct product images and avoid using images with size too small. */
-export interface GoogleCloudRetailV2Image {
-  /** Height of the image in number of pixels. This field must be nonnegative. Otherwise, an INVALID_ARGUMENT error is returned. */
-  height?: number | undefined;
-  /** Required. URI of the image. This field must be a valid UTF-8 encoded URI with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Google Merchant Center property [image_link](https://support.google.com/merchants/answer/6324350). Schema.org property [Product.image](https://schema.org/image). */
-  uri?: string | undefined;
-  /** Width of the image in number of pixels. This field must be nonnegative. Otherwise, an INVALID_ARGUMENT error is returned. */
-  width?: number | undefined;
-}
-export type GoogleCloudRetailV2ImageList = Array<GoogleCloudRetailV2Image>;
 export type GoogleCloudRetailV2ProductAvailabilityEnum =
   | "AVAILABILITY_UNSPECIFIED"
   | "IN_STOCK"
   | "OUT_OF_STOCK"
   | "PREORDER"
   | "BACKORDER";
-export type GoogleCloudRetailV2ProductTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "PRIMARY"
-  | "VARIANT"
-  | "COLLECTION";
-export type GoogleCloudRetailV2ProductList = Array<GoogleCloudRetailV2Product>;
-/** An intended audience of the Product for whom it's sold. */
-export interface GoogleCloudRetailV2Audience {
-  /** The genders of the audience. Strongly encouraged to use the standard values: "male", "female", "unisex". At most 5 values are allowed. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Google Merchant Center property [gender](https://support.google.com/merchants/answer/6324479). Schema.org property [Product.audience.suggestedGender](https://schema.org/suggestedGender). */
-  genders?: StringList | undefined;
-  /** The age groups of the audience. Strongly encouraged to use the standard values: "newborn" (up to 3 months old), "infant" (3-12 months old), "toddler" (1-5 years old), "kids" (5-13 years old), "adult" (typically teens or older). At most 5 values are allowed. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Google Merchant Center property [age_group](https://support.google.com/merchants/answer/6324463). Schema.org property [Product.audience.suggestedMinAge](https://schema.org/suggestedMinAge) and [Product.audience.suggestedMaxAge](https://schema.org/suggestedMaxAge). */
-  ageGroups?: StringList | undefined;
-}
-/** Promotion specification. */
-export interface GoogleCloudRetailV2Promotion {
-  /** Promotion identifier, which is the final component of name. For example, this field is "free_gift", if name is `projects/*\/locations/global/catalogs/default_catalog/promotions/free_gift`. The value must be a UTF-8 encoded string with a length limit of 128 characters, and match the pattern: `a-zA-Z*`. For example, id0LikeThis or ID_1_LIKE_THIS. Otherwise, an INVALID_ARGUMENT error is returned. Corresponds to Google Merchant Center property [promotion_id](https://support.google.com/merchants/answer/7050148). */
-  promotionId?: string | undefined;
-}
-export type GoogleCloudRetailV2PromotionList = Array<GoogleCloudRetailV2Promotion>;
-export type IntegerList = Array<number>;
-/** The rating of a Product. */
-export interface GoogleCloudRetailV2Rating {
-  /** The average rating of the Product. The rating is scaled at 1-5. Otherwise, an INVALID_ARGUMENT error is returned. */
-  averageRating?: number | undefined;
-  /** List of rating counts per rating value (index = rating - 1). The list is empty if there is no rating. If the list is non-empty, its size is always 5. Otherwise, an INVALID_ARGUMENT error is returned. For example, [41, 14, 13, 47, 303]. It means that the Product got 41 ratings with 1 star, 14 ratings with 2 star, and so on. */
-  ratingHistogram?: IntegerList | undefined;
-  /** The total number of ratings. This value is independent of the value of rating_histogram. This value must be nonnegative. Otherwise, an INVALID_ARGUMENT error is returned. */
-  ratingCount?: number | undefined;
-}
 /** The color information of a Product. */
 export interface GoogleCloudRetailV2ColorInfo {
   /** The color display names, which may be different from standard color family names, such as the color aliases used in the website frontend. Normally it is expected to have only 1 color. May consider using single "Mixed" instead of multiple values. A maximum of 75 colors are allowed. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Google Merchant Center property [color](https://support.google.com/merchants/answer/6324487). Schema.org property [Product.color](https://schema.org/color). */
@@ -867,143 +838,158 @@ export interface GoogleCloudRetailV2ColorInfo {
   /** The standard color families. Strongly recommended to use the following standard color groups: "Red", "Pink", "Orange", "Yellow", "Purple", "Green", "Cyan", "Blue", "Brown", "White", "Gray", "Black" and "Mixed". Normally it is expected to have only 1 color family. May consider using single "Mixed" instead of multiple values. A maximum of 5 values are allowed. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Google Merchant Center property [color](https://support.google.com/merchants/answer/6324487). Schema.org property [Product.color](https://schema.org/color). The colorFamilies field as a system attribute is not a required field but strongly recommended to be specified. Google Search models treat this field as more important than a custom product attribute when specified. */
   colorFamilies?: StringList | undefined;
 }
+export type GoogleCloudRetailV2ProductTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "PRIMARY"
+  | "VARIANT"
+  | "COLLECTION";
+/** Promotion specification. */
+export interface GoogleCloudRetailV2Promotion {
+  /** Promotion identifier, which is the final component of name. For example, this field is "free_gift", if name is `projects/*\/locations/global/catalogs/default_catalog/promotions/free_gift`. The value must be a UTF-8 encoded string with a length limit of 128 characters, and match the pattern: `a-zA-Z*`. For example, id0LikeThis or ID_1_LIKE_THIS. Otherwise, an INVALID_ARGUMENT error is returned. Corresponds to Google Merchant Center property [promotion_id](https://support.google.com/merchants/answer/7050148). */
+  promotionId?: string | undefined;
+}
+export type GoogleCloudRetailV2PromotionList = Array<GoogleCloudRetailV2Promotion>;
+/** Product image. Recommendations AI and Retail Search use product images to improve prediction and search results. Product images can be returned in results, and are shown in prediction or search previews in the console. Please try to provide correct product images and avoid using images with size too small. */
+export interface GoogleCloudRetailV2Image {
+  /** Width of the image in number of pixels. This field must be nonnegative. Otherwise, an INVALID_ARGUMENT error is returned. */
+  width?: number | undefined;
+  /** Height of the image in number of pixels. This field must be nonnegative. Otherwise, an INVALID_ARGUMENT error is returned. */
+  height?: number | undefined;
+  /** Required. URI of the image. This field must be a valid UTF-8 encoded URI with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Google Merchant Center property [image_link](https://support.google.com/merchants/answer/6324350). Schema.org property [Product.image](https://schema.org/image). */
+  uri?: string | undefined;
+}
+export type GoogleCloudRetailV2ImageList = Array<GoogleCloudRetailV2Image>;
+/** An intended audience of the Product for whom it's sold. */
+export interface GoogleCloudRetailV2Audience {
+  /** The age groups of the audience. Strongly encouraged to use the standard values: "newborn" (up to 3 months old), "infant" (3-12 months old), "toddler" (1-5 years old), "kids" (5-13 years old), "adult" (typically teens or older). At most 5 values are allowed. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Google Merchant Center property [age_group](https://support.google.com/merchants/answer/6324463). Schema.org property [Product.audience.suggestedMinAge](https://schema.org/suggestedMinAge) and [Product.audience.suggestedMaxAge](https://schema.org/suggestedMaxAge). */
+  ageGroups?: StringList | undefined;
+  /** The genders of the audience. Strongly encouraged to use the standard values: "male", "female", "unisex". At most 5 values are allowed. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Google Merchant Center property [gender](https://support.google.com/merchants/answer/6324479). Schema.org property [Product.audience.suggestedGender](https://schema.org/suggestedGender). */
+  genders?: StringList | undefined;
+}
+export type GoogleCloudRetailV2ProductList = Array<GoogleCloudRetailV2Product>;
 /** Product captures all metadata information of items to be recommended or searched. */
 export interface GoogleCloudRetailV2Product {
-  /** Fulfillment information, such as the store IDs for in-store pickup or region IDs for different shipping methods. All the elements must have distinct FulfillmentInfo.type. Otherwise, an INVALID_ARGUMENT error is returned. */
-  fulfillmentInfo?: GoogleCloudRetailV2FulfillmentInfoList | undefined;
-  /** Optional. Product categories. This field is repeated for supporting one product belonging to several parallel categories. Strongly recommended using the full path for better search / recommendation quality. To represent the full path of category, use the '>' sign, with one space on each side, to separate different hierarchies. If '>' is part of the category name, replace it with other character(s). For example, if a shoes product belongs to both ["Shoes & Accessories" -> "Shoes"] and ["Sports & Fitness" -> "Athletic Clothing" -> "Shoes"], it could be represented as: "categories": [ "Shoes & Accessories > Shoes", "Sports & Fitness > Athletic Clothing > Shoes" ] Must be set for Type.PRIMARY Product otherwise an INVALID_ARGUMENT error is returned. At most 250 values are allowed per Product unless overridden through the Google Cloud console. Empty values are not allowed. Each value must be a UTF-8 encoded string with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property google_product_category. Schema.org property [Product.category] (https://schema.org/category). [mc_google_product_category]: https://support.google.com/merchants/answer/6324436 */
-  categories?: StringList | undefined;
-  /** The timestamp when this product becomes unavailable for SearchService.Search. If it is set, the Product is not available for SearchService.Search after expire_time. However, the product can still be retrieved by ProductService.GetProduct and ProductService.ListProducts. Note that this field is applied in the following ways: * If the Product is already expired when it is uploaded, this product is not indexed for search. * If the Product is not expired when it is uploaded, only the Type.PRIMARY's and Type.COLLECTION's expireTime is respected, and Type.VARIANT's expireTime is not used. In general, we suggest the users to delete the stale products explicitly, instead of using this field to determine staleness. expire_time must be later than available_time and publish_time, otherwise an INVALID_ARGUMENT error is thrown. Corresponding properties: Google Merchant Center property [expiration_date](https://support.google.com/merchants/answer/6324499). */
-  expireTime?: string | undefined;
-  /** The available quantity of the item. */
-  availableQuantity?: number | undefined;
   /** Product description. This field must be a UTF-8 encoded string with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [description](https://support.google.com/merchants/answer/6324468). Schema.org property [Product.description](https://schema.org/description). */
   description?: string | undefined;
-  /** The timestamp when this Product becomes available for SearchService.Search. Note that this is only applicable to Type.PRIMARY and Type.COLLECTION, and ignored for Type.VARIANT. */
-  availableTime?: string | undefined;
-  /** Canonical URL directly linking to the product detail page. It is strongly recommended to provide a valid uri for the product, otherwise the service performance could be significantly degraded. This field must be a UTF-8 encoded string with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [link](https://support.google.com/merchants/answer/6324416). Schema.org property [Offer.url](https://schema.org/url). */
-  uri?: string | undefined;
-  /** The Global Trade Item Number (GTIN) of the product. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. This field must be a Unigram. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [gtin](https://support.google.com/merchants/answer/6324461). Schema.org property [Product.isbn](https://schema.org/isbn), [Product.gtin8](https://schema.org/gtin8), [Product.gtin12](https://schema.org/gtin12), [Product.gtin13](https://schema.org/gtin13), or [Product.gtin14](https://schema.org/gtin14). If the value is not a valid GTIN, an INVALID_ARGUMENT error is returned. */
-  gtin?: string | undefined;
-  /** The timestamp when the product is published by the retailer for the first time, which indicates the freshness of the products. Note that this field is different from available_time, given it purely describes product freshness regardless of when it is available on search and recommendation. */
-  publishTime?: string | undefined;
-  /** Required. Product title. This field must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [title](https://support.google.com/merchants/answer/6324415). Schema.org property [Product.name](https://schema.org/name). */
-  title?: string | undefined;
-  /** The id of the collection members when type is Type.COLLECTION. Non-existent product ids are allowed. The type of the members must be either Type.PRIMARY or Type.VARIANT otherwise an INVALID_ARGUMENT error is thrown. Should not set it for other types. A maximum of 1000 values are allowed. Otherwise, an INVALID_ARGUMENT error is return. */
-  collectionMemberIds?: StringList | undefined;
-  /** Custom tags associated with the product. At most 250 values are allowed per Product. This value must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. This tag can be used for filtering recommendation results by passing the tag as part of the PredictRequest.filter. Corresponding properties: Google Merchant Center property [custom_label_0-4](https://support.google.com/merchants/answer/6324473). */
-  tags?: StringList | undefined;
-  /** Product images for the product. We highly recommend putting the main image first. A maximum of 300 images are allowed. Corresponding properties: Google Merchant Center property [image_link](https://support.google.com/merchants/answer/6324350). Schema.org property [Product.image](https://schema.org/image). */
-  images?: GoogleCloudRetailV2ImageList | undefined;
-  /** The brands of the product. A maximum of 30 brands are allowed unless overridden through the Google Cloud console. Each brand must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [brand](https://support.google.com/merchants/answer/6324351). Schema.org property [Product.brand](https://schema.org/brand). */
-  brands?: StringList | undefined;
-  /** The online availability of the Product. Default to Availability.IN_STOCK. For primary products with variants set the availability of the primary as Availability.OUT_OF_STOCK and set the true availability at the variant level. This way the primary product will be considered "in stock" as long as it has at least one variant in stock. For primary products with no variants set the true availability at the primary level. Corresponding properties: Google Merchant Center property [availability](https://support.google.com/merchants/answer/6324448). Schema.org property [Offer.availability](https://schema.org/availability). */
-  availability?: GoogleCloudRetailV2ProductAvailabilityEnum | (string & {}) | undefined;
-  /** Immutable. The type of the product. Default to Catalog.product_level_config.ingestion_product_type if unset. */
-  type?: GoogleCloudRetailV2ProductTypeEnum | (string & {}) | undefined;
-  /** Product price and cost information. Corresponding properties: Google Merchant Center property [price](https://support.google.com/merchants/answer/6324371). */
-  priceInfo?: GoogleCloudRetailV2PriceInfo | undefined;
-  /** Input only. The TTL (time to live) of the product. Note that this is only applicable to Type.PRIMARY and Type.COLLECTION, and ignored for Type.VARIANT. In general, we suggest the users to delete the stale products explicitly, instead of using this field to determine staleness. If it is set, it must be a non-negative value, and expire_time is set as current timestamp plus ttl. The derived expire_time is returned in the output and ttl is left blank when retrieving the Product. If it is set, the product is not available for SearchService.Search after current timestamp plus ttl. However, the product can still be retrieved by ProductService.GetProduct and ProductService.ListProducts. */
-  ttl?: string | undefined;
-  /** Variant group identifier. Must be an id, with the same parent branch with this product. Otherwise, an error is thrown. For Type.PRIMARY Products, this field can only be empty or set to the same value as id. For VARIANT Products, this field cannot be empty. A maximum of 2,000 products are allowed to share the same Type.PRIMARY Product. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [item_group_id](https://support.google.com/merchants/answer/6324507). Schema.org property [Product.inProductGroupWithID](https://schema.org/inProductGroupWithID). */
-  primaryProductId?: string | undefined;
-  /** Output only. Product variants grouped together on primary product which share similar product attributes. It's automatically grouped by primary_product_id for all the product variants. Only populated for Type.PRIMARY Products. Note: This field is OUTPUT_ONLY for ProductService.GetProduct. Do not set this field in API requests. */
-  variants?: GoogleCloudRetailV2ProductList | undefined;
-  /** The condition of the product. Strongly encouraged to use the standard values: "new", "refurbished", "used". A maximum of 1 value is allowed per Product. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [condition](https://support.google.com/merchants/answer/6324469). Schema.org property [Offer.itemCondition](https://schema.org/itemCondition). */
-  conditions?: StringList | undefined;
-  /** Indicates which fields in the Products are returned in SearchResponse. Supported fields for all types: * audience * availability * brands * color_info * conditions * gtin * materials * name * patterns * price_info * rating * sizes * title * uri Supported fields only for Type.PRIMARY and Type.COLLECTION: * categories * description * images Supported fields only for Type.VARIANT: * Only the first image in images To mark attributes as retrievable, include paths of the form "attributes.key" where "key" is the key of a custom attribute, as specified in attributes. For Type.PRIMARY and Type.COLLECTION, the following fields are always returned in SearchResponse by default: * name For Type.VARIANT, the following fields are always returned in by default: * name * color_info Note: Returning more fields in SearchResponse can increase response payload size and serving latency. This field is deprecated. Use the retrievable site-wide control instead. */
-  retrievableFields?: string | undefined;
-  /** The pattern or graphic print of the product. For example, "striped", "polka dot", "paisley". A maximum of 20 values are allowed per Product. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [pattern](https://support.google.com/merchants/answer/6324483). Schema.org property [Product.pattern](https://schema.org/pattern). */
-  patterns?: StringList | undefined;
+  /** The rating of this product. */
+  rating?: GoogleCloudRetailV2Rating | undefined;
   /** The size of the product. To represent different size systems or size types, consider using this format: [[[size_system:]size_type:]size_value]. For example, in "US:MENS:M", "US" represents size system; "MENS" represents size type; "M" represents size value. In "GIRLS:27", size system is empty; "GIRLS" represents size type; "27" represents size value. In "32 inches", both size system and size type are empty, while size value is "32 inches". A maximum of 20 values are allowed per Product by default. This limit can be increased using dynamic override configurations. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [size](https://support.google.com/merchants/answer/6324492), [size_type](https://support.google.com/merchants/answer/6324497), and [size_system](https://support.google.com/merchants/answer/6324502). Schema.org property [Product.size](https://schema.org/size). */
   sizes?: StringList | undefined;
-  /** The target group associated with a given audience (e.g. male, veterans, car owners, musicians, etc.) of the product. */
-  audience?: GoogleCloudRetailV2Audience | undefined;
-  /** Language of the title/description and other string attributes. Use language tags defined by [BCP 47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt). For product prediction, this field is ignored and the model automatically detects the text language. The Product can include text in different languages, but duplicating Products to provide text in multiple languages can result in degraded model performance. For product search this field is in use. It defaults to "en-US" if unset. */
-  languageCode?: string | undefined;
-  /** Output only. A list of local inventories specific to different places. This field can be managed by ProductService.AddLocalInventories and ProductService.RemoveLocalInventories APIs if fine-grained, high-volume updates are necessary. */
-  localInventories?: GoogleCloudRetailV2LocalInventoryList | undefined;
+  /** Fulfillment information, such as the store IDs for in-store pickup or region IDs for different shipping methods. All the elements must have distinct FulfillmentInfo.type. Otherwise, an INVALID_ARGUMENT error is returned. */
+  fulfillmentInfo?: GoogleCloudRetailV2FulfillmentInfoList | undefined;
+  /** Input only. The TTL (time to live) of the product. Note that this is only applicable to Type.PRIMARY and Type.COLLECTION, and ignored for Type.VARIANT. In general, we suggest the users to delete the stale products explicitly, instead of using this field to determine staleness. If it is set, it must be a non-negative value, and expire_time is set as current timestamp plus ttl. The derived expire_time is returned in the output and ttl is left blank when retrieving the Product. If it is set, the product is not available for SearchService.Search after current timestamp plus ttl. However, the product can still be retrieved by ProductService.GetProduct and ProductService.ListProducts. */
+  ttl?: string | undefined;
+  /** The Global Trade Item Number (GTIN) of the product. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. This field must be a Unigram. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [gtin](https://support.google.com/merchants/answer/6324461). Schema.org property [Product.isbn](https://schema.org/isbn), [Product.gtin8](https://schema.org/gtin8), [Product.gtin12](https://schema.org/gtin12), [Product.gtin13](https://schema.org/gtin13), or [Product.gtin14](https://schema.org/gtin14). If the value is not a valid GTIN, an INVALID_ARGUMENT error is returned. */
+  gtin?: string | undefined;
+  /** The condition of the product. Strongly encouraged to use the standard values: "new", "refurbished", "used". A maximum of 1 value is allowed per Product. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [condition](https://support.google.com/merchants/answer/6324469). Schema.org property [Offer.itemCondition](https://schema.org/itemCondition). */
+  conditions?: StringList | undefined;
+  /** The online availability of the Product. Default to Availability.IN_STOCK. For primary products with variants set the availability of the primary as Availability.OUT_OF_STOCK and set the true availability at the variant level. This way the primary product will be considered "in stock" as long as it has at least one variant in stock. For primary products with no variants set the true availability at the primary level. Corresponding properties: Google Merchant Center property [availability](https://support.google.com/merchants/answer/6324448). Schema.org property [Offer.availability](https://schema.org/availability). */
+  availability?: GoogleCloudRetailV2ProductAvailabilityEnum | (string & {}) | undefined;
+  /** The available quantity of the item. */
+  availableQuantity?: number | undefined;
+  /** Highly encouraged. Extra product attributes to be included. For example, for products, this could include the store name, vendor, style, color, etc. These are very strong signals for recommendation model, thus we highly recommend providing the attributes here. Features that can take on one of a limited number of possible values. Two types of features can be set are: Textual features. some examples would be the brand/maker of a product, or country of a customer. Numerical features. Some examples would be the height/weight of a product, or age of a customer. For example: `{ "vendor": {"text": ["vendor123", "vendor456"]}, "lengths_cm": {"numbers":[2.3, 15.4]}, "heights_cm": {"numbers":[8.1, 6.4]} }`. This field needs to pass all below criteria, otherwise an INVALID_ARGUMENT error is returned: * Max entries count: 200. * The key must be a UTF-8 encoded string with a length limit of 128 characters. * For indexable attribute, the key must match the pattern: `a-zA-Z0-9*`. For example, `key0LikeThis` or `KEY_1_LIKE_THIS`. * For text attributes, at most 400 values are allowed. Empty values are not allowed. Each value must be a non-empty UTF-8 encoded string with a length limit of 256 characters. * For number attributes, at most 400 values are allowed. */
+  attributes?: GoogleCloudRetailV2CustomAttributeMap | undefined;
+  /** Canonical URL directly linking to the product detail page. It is strongly recommended to provide a valid uri for the product, otherwise the service performance could be significantly degraded. This field must be a UTF-8 encoded string with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [link](https://support.google.com/merchants/answer/6324416). Schema.org property [Offer.url](https://schema.org/url). */
+  uri?: string | undefined;
+  /** The color of the product. Corresponding properties: Google Merchant Center property [color](https://support.google.com/merchants/answer/6324487). Schema.org property [Product.color](https://schema.org/color). */
+  colorInfo?: GoogleCloudRetailV2ColorInfo | undefined;
+  /** Optional. Product categories. This field is repeated for supporting one product belonging to several parallel categories. Strongly recommended using the full path for better search / recommendation quality. To represent the full path of category, use the '>' sign, with one space on each side, to separate different hierarchies. If '>' is part of the category name, replace it with other character(s). For example, if a shoes product belongs to both ["Shoes & Accessories" -> "Shoes"] and ["Sports & Fitness" -> "Athletic Clothing" -> "Shoes"], it could be represented as: "categories": [ "Shoes & Accessories > Shoes", "Sports & Fitness > Athletic Clothing > Shoes" ] Must be set for Type.PRIMARY Product otherwise an INVALID_ARGUMENT error is returned. At most 250 values are allowed per Product unless overridden through the Google Cloud console. Empty values are not allowed. Each value must be a UTF-8 encoded string with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property google_product_category. Schema.org property [Product.category] (https://schema.org/category). [mc_google_product_category]: https://support.google.com/merchants/answer/6324436 */
+  categories?: StringList | undefined;
+  /** The pattern or graphic print of the product. For example, "striped", "polka dot", "paisley". A maximum of 20 values are allowed per Product. Each value must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [pattern](https://support.google.com/merchants/answer/6324483). Schema.org property [Product.pattern](https://schema.org/pattern). */
+  patterns?: StringList | undefined;
+  /** Indicates which fields in the Products are returned in SearchResponse. Supported fields for all types: * audience * availability * brands * color_info * conditions * gtin * materials * name * patterns * price_info * rating * sizes * title * uri Supported fields only for Type.PRIMARY and Type.COLLECTION: * categories * description * images Supported fields only for Type.VARIANT: * Only the first image in images To mark attributes as retrievable, include paths of the form "attributes.key" where "key" is the key of a custom attribute, as specified in attributes. For Type.PRIMARY and Type.COLLECTION, the following fields are always returned in SearchResponse by default: * name For Type.VARIANT, the following fields are always returned in by default: * name * color_info Note: Returning more fields in SearchResponse can increase response payload size and serving latency. This field is deprecated. Use the retrievable site-wide control instead. */
+  retrievableFields?: string | undefined;
+  /** Variant group identifier. Must be an id, with the same parent branch with this product. Otherwise, an error is thrown. For Type.PRIMARY Products, this field can only be empty or set to the same value as id. For VARIANT Products, this field cannot be empty. A maximum of 2,000 products are allowed to share the same Type.PRIMARY Product. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [item_group_id](https://support.google.com/merchants/answer/6324507). Schema.org property [Product.inProductGroupWithID](https://schema.org/inProductGroupWithID). */
+  primaryProductId?: string | undefined;
+  /** The timestamp when this Product becomes available for SearchService.Search. Note that this is only applicable to Type.PRIMARY and Type.COLLECTION, and ignored for Type.VARIANT. */
+  availableTime?: string | undefined;
+  /** The timestamp when this product becomes unavailable for SearchService.Search. If it is set, the Product is not available for SearchService.Search after expire_time. However, the product can still be retrieved by ProductService.GetProduct and ProductService.ListProducts. Note that this field is applied in the following ways: * If the Product is already expired when it is uploaded, this product is not indexed for search. * If the Product is not expired when it is uploaded, only the Type.PRIMARY's and Type.COLLECTION's expireTime is respected, and Type.VARIANT's expireTime is not used. In general, we suggest the users to delete the stale products explicitly, instead of using this field to determine staleness. expire_time must be later than available_time and publish_time, otherwise an INVALID_ARGUMENT error is thrown. Corresponding properties: Google Merchant Center property [expiration_date](https://support.google.com/merchants/answer/6324499). */
+  expireTime?: string | undefined;
+  /** Immutable. The type of the product. Default to Catalog.product_level_config.ingestion_product_type if unset. */
+  type?: GoogleCloudRetailV2ProductTypeEnum | (string & {}) | undefined;
   /** The promotions applied to the product. A maximum of 10 values are allowed per Product. Only Promotion.promotion_id will be used, other fields will be ignored if set. */
   promotions?: GoogleCloudRetailV2PromotionList | undefined;
+  /** Required. Product title. This field must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [title](https://support.google.com/merchants/answer/6324415). Schema.org property [Product.name](https://schema.org/name). */
+  title?: string | undefined;
+  /** Product images for the product. We highly recommend putting the main image first. A maximum of 300 images are allowed. Corresponding properties: Google Merchant Center property [image_link](https://support.google.com/merchants/answer/6324350). Schema.org property [Product.image](https://schema.org/image). */
+  images?: GoogleCloudRetailV2ImageList | undefined;
   /** Immutable. Product identifier, which is the final component of name. For example, this field is "id_1", if name is `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/id_1`. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [id](https://support.google.com/merchants/answer/6324405). Schema.org property [Product.sku](https://schema.org/sku). */
   id?: string | undefined;
   /** Immutable. Full resource name of the product, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch/products/product_id`. */
   name?: string | undefined;
-  /** The rating of this product. */
-  rating?: GoogleCloudRetailV2Rating | undefined;
   /** The material of the product. For example, "leather", "wooden". A maximum of 20 values are allowed. Each value must be a UTF-8 encoded string with a length limit of 200 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [material](https://support.google.com/merchants/answer/6324410). Schema.org property [Product.material](https://schema.org/material). */
   materials?: StringList | undefined;
-  /** Highly encouraged. Extra product attributes to be included. For example, for products, this could include the store name, vendor, style, color, etc. These are very strong signals for recommendation model, thus we highly recommend providing the attributes here. Features that can take on one of a limited number of possible values. Two types of features can be set are: Textual features. some examples would be the brand/maker of a product, or country of a customer. Numerical features. Some examples would be the height/weight of a product, or age of a customer. For example: `{ "vendor": {"text": ["vendor123", "vendor456"]}, "lengths_cm": {"numbers":[2.3, 15.4]}, "heights_cm": {"numbers":[8.1, 6.4]} }`. This field needs to pass all below criteria, otherwise an INVALID_ARGUMENT error is returned: * Max entries count: 200. * The key must be a UTF-8 encoded string with a length limit of 128 characters. * For indexable attribute, the key must match the pattern: `a-zA-Z0-9*`. For example, `key0LikeThis` or `KEY_1_LIKE_THIS`. * For text attributes, at most 400 values are allowed. Empty values are not allowed. Each value must be a non-empty UTF-8 encoded string with a length limit of 256 characters. * For number attributes, at most 400 values are allowed. */
-  attributes?: GoogleCloudRetailV2CustomAttributeMap | undefined;
-  /** The color of the product. Corresponding properties: Google Merchant Center property [color](https://support.google.com/merchants/answer/6324487). Schema.org property [Product.color](https://schema.org/color). */
-  colorInfo?: GoogleCloudRetailV2ColorInfo | undefined;
+  /** The brands of the product. A maximum of 30 brands are allowed unless overridden through the Google Cloud console. Each brand must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. Corresponding properties: Google Merchant Center property [brand](https://support.google.com/merchants/answer/6324351). Schema.org property [Product.brand](https://schema.org/brand). */
+  brands?: StringList | undefined;
+  /** Product price and cost information. Corresponding properties: Google Merchant Center property [price](https://support.google.com/merchants/answer/6324371). */
+  priceInfo?: GoogleCloudRetailV2PriceInfo | undefined;
+  /** Custom tags associated with the product. At most 250 values are allowed per Product. This value must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. This tag can be used for filtering recommendation results by passing the tag as part of the PredictRequest.filter. Corresponding properties: Google Merchant Center property [custom_label_0-4](https://support.google.com/merchants/answer/6324473). */
+  tags?: StringList | undefined;
+  /** Language of the title/description and other string attributes. Use language tags defined by [BCP 47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt). For product prediction, this field is ignored and the model automatically detects the text language. The Product can include text in different languages, but duplicating Products to provide text in multiple languages can result in degraded model performance. For product search this field is in use. It defaults to "en-US" if unset. */
+  languageCode?: string | undefined;
+  /** The timestamp when the product is published by the retailer for the first time, which indicates the freshness of the products. Note that this field is different from available_time, given it purely describes product freshness regardless of when it is available on search and recommendation. */
+  publishTime?: string | undefined;
+  /** The target group associated with a given audience (e.g. male, veterans, car owners, musicians, etc.) of the product. */
+  audience?: GoogleCloudRetailV2Audience | undefined;
+  /** The id of the collection members when type is Type.COLLECTION. Non-existent product ids are allowed. The type of the members must be either Type.PRIMARY or Type.VARIANT otherwise an INVALID_ARGUMENT error is thrown. Should not set it for other types. A maximum of 1000 values are allowed. Otherwise, an INVALID_ARGUMENT error is return. */
+  collectionMemberIds?: StringList | undefined;
+  /** Output only. Product variants grouped together on primary product which share similar product attributes. It's automatically grouped by primary_product_id for all the product variants. Only populated for Type.PRIMARY Products. Note: This field is OUTPUT_ONLY for ProductService.GetProduct. Do not set this field in API requests. */
+  variants?: GoogleCloudRetailV2ProductList | undefined;
+  /** Output only. A list of local inventories specific to different places. This field can be managed by ProductService.AddLocalInventories and ProductService.RemoveLocalInventories APIs if fine-grained, high-volume updates are necessary. */
+  localInventories?: GoogleCloudRetailV2LocalInventoryList | undefined;
 }
 export interface CreateProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2Product {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent catalog resource name, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch`. */
-  parent: string;
   /** Required. The ID to use for the Product, which will become the final component of the Product.name. If the caller does not have permission to create the Product, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. This field must be unique among all Products with the same parent. Otherwise, an ALREADY_EXISTS error is returned. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
   productId?: string | undefined;
+  /** Required. The parent catalog resource name, such as `projects/*\/locations/global/catalogs/default_catalog/branches/default_branch`. */
+  parent: string;
 }
-/** Redirects a shopper to a specific page. * Rule Condition: Must specify Condition.query_terms. * Action Input: Request Query * Action Result: Redirects shopper to provided uri. */
-export interface GoogleCloudRetailV2RuleRedirectAction {
-  /** URL must have length equal or less than 2000 characters. */
-  redirectUri?: string | undefined;
+/** Used for time-dependent conditions. Example: Want to have rule applied for week long sale. */
+export interface GoogleCloudRetailV2ConditionTimeRange {
+  /** End of time range. Range is inclusive. */
+  endTime?: string | undefined;
+  /** Start of time range. Range is inclusive. */
+  startTime?: string | undefined;
 }
-/** Maps a set of terms to a set of synonyms. Set of synonyms will be treated as synonyms of each query term only. `query_terms` will not be treated as synonyms of each other. Example: "sneakers" will use a synonym of "shoes". "shoes" will not use a synonym of "sneakers". */
-export interface GoogleCloudRetailV2RuleOnewaySynonymsAction {
-  /** Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the synonyms. Can specify up to 100 terms. */
-  queryTerms?: StringList | undefined;
-  /** Will be [deprecated = true] post migration; */
-  onewayTerms?: StringList | undefined;
-  /** Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms. */
-  synonyms?: StringList | undefined;
+export type GoogleCloudRetailV2ConditionTimeRangeList =
+  Array<GoogleCloudRetailV2ConditionTimeRange>;
+/** Query terms that we want to match on. */
+export interface GoogleCloudRetailV2ConditionQueryTerm {
+  /** The value of the term to match on. Value cannot be empty. Value can have at most 3 terms if specified as a partial match. Each space separated string is considered as one term. For example, "a b c" is 3 terms and allowed, but " a b c d" is 4 terms and not allowed for a partial match. */
+  value?: string | undefined;
+  /** Whether this is supposed to be a full or partial match. */
+  fullMatch?: boolean | undefined;
 }
-/** Removes an attribute/facet in the request if is present. * Rule Condition: Must specify non-empty Condition.query_terms (for search only) or Condition.page_categories (for browse only), but can't specify both. * Action Input: attribute name * Action Result: Will remove the attribute (as a facet) from the request if it is present. Example: Suppose the query is "shoes", the Condition.query_terms is "shoes" and the attribute name "size", then facet key "size" will be removed from the request (if it is present). */
-export interface GoogleCloudRetailV2RuleRemoveFacetAction {
-  /** The attribute names (i.e. facet keys) to remove from the dynamic facets (if present in the request). There can't be more 3 attribute names. Each attribute name should be a valid attribute name, be non-empty and contain at most 80 characters. */
-  attributeNames?: StringList | undefined;
-}
-/** A boost action to apply to results matching condition specified above. */
-export interface GoogleCloudRetailV2RuleBoostAction {
-  /** Strength of the condition boost, which must be in [-1, 1]. Negative boost means demotion. Default is 0.0. Setting to 1.0 gives the item a big promotion. However, it does not necessarily mean that the boosted item will be the top result at all times, nor that other items will be excluded. Results could still be shown even when none of them matches the condition. And results that are significantly more relevant to the search query can still trump your heavily favored but irrelevant items. Setting to -1.0 gives the item a big demotion. However, results that are deeply relevant might still be shown. The item will have an upstream battle to get a fairly high ranking, but it is not blocked out completely. Setting to 0.0 means no boost applied. The boosting condition is ignored. */
-  boost?: number | undefined;
-  /** The filter can have a max size of 5000 characters. An expression which specifies which products to apply an action to. The syntax and supported fields are the same as a filter expression. See SearchRequest.filter for detail syntax and limitations. Examples: * To boost products with product ID "product_1" or "product_2", and color "Red" or "Blue": *(id: ANY("product_1", "product_2")) * *AND * *(colorFamilies: ANY("Red", "Blue")) * */
-  productsFilter?: string | undefined;
-}
-/** Pins one or more specified products to a specific position in the results. * Rule Condition: Must specify non-empty Condition.query_terms (for search only) or Condition.page_categories (for browse only), but can't specify both. * Action Input: mapping of `[pin_position, product_id]` pairs (pin position uses 1-based indexing). * Action Result: Will pin products with matching ids to the position specified in the final result order. Example: Suppose the query is `shoes`, the Condition.query_terms is `shoes` and the pin_map has `{1, "pid1"}`, then product with `pid1` will be pinned to the top position in the final results. If multiple PinActions are matched to a single request the actions will be processed from most to least recently updated. Pins to positions larger than the max allowed page size of 120 are not allowed. */
-export interface GoogleCloudRetailV2RulePinAction {
-  /** Required. A map of positions to product_ids. Partial matches per action are allowed, if a certain position in the map is already filled that `[position, product_id]` pair will be ignored but the rest may still be applied. This case will only occur if multiple pin actions are matched to a single request, as the map guarantees that pin positions are unique within the same action. Duplicate product_ids are not permitted within a single pin map. The max size of this map is 120, equivalent to the max [request page size](https://cloud.google.com/retail/docs/reference/rest/v2/projects.locations.catalogs.placements/search#request-body). */
-  pinMap?: StringMap | undefined;
+export type GoogleCloudRetailV2ConditionQueryTermList =
+  Array<GoogleCloudRetailV2ConditionQueryTerm>;
+/** Metadata that is used to define a condition that triggers an action. A valid condition must specify at least one of 'query_terms' or 'products_filter'. If multiple fields are specified, the condition is met if all the fields are satisfied e.g. if a set of query terms and product_filter are set, then only items matching the product_filter for requests with a query matching the query terms wil get boosted. */
+export interface GoogleCloudRetailV2Condition {
+  /** Range of time(s) specifying when Condition is active. Condition true if any time range matches. */
+  activeTimeRange?: GoogleCloudRetailV2ConditionTimeRangeList | undefined;
+  /** A list (up to 10 entries) of terms to match the query on. If not specified, match all queries. If many query terms are specified, the condition is matched if any of the terms is a match (i.e. using the OR operator). */
+  queryTerms?: GoogleCloudRetailV2ConditionQueryTermList | undefined;
+  /** Used to support browse uses cases. A list (up to 10 entries) of categories or departments. The format should be the same as UserEvent.page_categories; */
+  pageCategories?: StringList | undefined;
 }
 /** Replaces a term in the query. Multiple replacement candidates can be specified. All `query_terms` will be replaced with the replacement term. Example: Replace "gShoe" with "google shoe". */
 export interface GoogleCloudRetailV2RuleReplacementAction {
-  /** Term that will be used for replacement. */
-  replacementTerm?: string | undefined;
   /** Terms from the search query. Will be replaced by replacement term. Can specify up to 100 terms. */
   queryTerms?: StringList | undefined;
+  /** Term that will be used for replacement. */
+  replacementTerm?: string | undefined;
   /** Will be [deprecated = true] post migration; */
   term?: string | undefined;
 }
-/** Creates a set of terms that will be treated as synonyms of each other. Example: synonyms of "sneakers" and "shoes": * "sneakers" will use a synonym of "shoes". * "shoes" will use a synonym of "sneakers". */
-export interface GoogleCloudRetailV2RuleTwowaySynonymsAction {
-  /** Defines a set of synonyms. Can specify up to 100 synonyms. Must specify at least 2 synonyms. */
-  synonyms?: StringList | undefined;
-}
-/** * Rule Condition: - No Condition.query_terms provided is a global match. - 1 or more Condition.query_terms provided are combined with OR operator. * Action Input: The request query and filter that are applied to the retrieved products, in addition to any filters already provided with the SearchRequest. The AND operator is used to combine the query's existing filters with the filter rule(s). NOTE: May result in 0 results when filters conflict. * Action Result: Filters the returned objects to be ONLY those that passed the filter. */
-export interface GoogleCloudRetailV2RuleFilterAction {
-  /** A filter to apply on the matching condition results. Supported features: * filter must be set. * Filter syntax is identical to SearchRequest.filter. For more information, see [Filter](/retail/docs/filter-and-order#filter). * To filter products with product ID "product_1" or "product_2", and color "Red" or "Blue": *(id: ANY("product_1", "product_2")) * *AND * *(colorFamilies: ANY("Red", "Blue")) * */
-  filter?: string | undefined;
-}
 /** Prevents `query_term` from being associated with specified terms during search. Example: Don't associate "gShoe" and "cheap". */
 export interface GoogleCloudRetailV2RuleDoNotAssociateAction {
+  /** Cannot contain duplicates or the query term. Can specify up to 100 terms. */
+  doNotAssociateTerms?: StringList | undefined;
   /** Terms from the search query. Will not consider do_not_associate_terms for search if in search query. Can specify up to 100 terms. */
   queryTerms?: StringList | undefined;
   /** Will be [deprecated = true] post migration; */
   terms?: StringList | undefined;
-  /** Cannot contain duplicates or the query term. Can specify up to 100 terms. */
-  doNotAssociateTerms?: StringList | undefined;
 }
 /** Each facet position adjustment consists of a single attribute name (i.e. facet key) along with a specified position. */
 export interface GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustment {
@@ -1021,72 +1007,79 @@ export interface GoogleCloudRetailV2RuleForceReturnFacetAction {
     | GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustmentList
     | undefined;
 }
+/** Maps a set of terms to a set of synonyms. Set of synonyms will be treated as synonyms of each query term only. `query_terms` will not be treated as synonyms of each other. Example: "sneakers" will use a synonym of "shoes". "shoes" will not use a synonym of "sneakers". */
+export interface GoogleCloudRetailV2RuleOnewaySynonymsAction {
+  /** Will be [deprecated = true] post migration; */
+  onewayTerms?: StringList | undefined;
+  /** Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms. */
+  synonyms?: StringList | undefined;
+  /** Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the synonyms. Can specify up to 100 terms. */
+  queryTerms?: StringList | undefined;
+}
+/** * Rule Condition: - No Condition.query_terms provided is a global match. - 1 or more Condition.query_terms provided are combined with OR operator. * Action Input: The request query and filter that are applied to the retrieved products, in addition to any filters already provided with the SearchRequest. The AND operator is used to combine the query's existing filters with the filter rule(s). NOTE: May result in 0 results when filters conflict. * Action Result: Filters the returned objects to be ONLY those that passed the filter. */
+export interface GoogleCloudRetailV2RuleFilterAction {
+  /** A filter to apply on the matching condition results. Supported features: * filter must be set. * Filter syntax is identical to SearchRequest.filter. For more information, see [Filter](/retail/docs/filter-and-order#filter). * To filter products with product ID "product_1" or "product_2", and color "Red" or "Blue": *(id: ANY("product_1", "product_2")) * *AND * *(colorFamilies: ANY("Red", "Blue")) * */
+  filter?: string | undefined;
+}
 /** Prevents a term in the query from being used in search. Example: Don't search for "shoddy". */
 export interface GoogleCloudRetailV2RuleIgnoreAction {
   /** Terms to ignore in the search query. */
   ignoreTerms?: StringList | undefined;
 }
-/** Used for time-dependent conditions. Example: Want to have rule applied for week long sale. */
-export interface GoogleCloudRetailV2ConditionTimeRange {
-  /** Start of time range. Range is inclusive. */
-  startTime?: string | undefined;
-  /** End of time range. Range is inclusive. */
-  endTime?: string | undefined;
+/** A boost action to apply to results matching condition specified above. */
+export interface GoogleCloudRetailV2RuleBoostAction {
+  /** The filter can have a max size of 5000 characters. An expression which specifies which products to apply an action to. The syntax and supported fields are the same as a filter expression. See SearchRequest.filter for detail syntax and limitations. Examples: * To boost products with product ID "product_1" or "product_2", and color "Red" or "Blue": *(id: ANY("product_1", "product_2")) * *AND * *(colorFamilies: ANY("Red", "Blue")) * */
+  productsFilter?: string | undefined;
+  /** Strength of the condition boost, which must be in [-1, 1]. Negative boost means demotion. Default is 0.0. Setting to 1.0 gives the item a big promotion. However, it does not necessarily mean that the boosted item will be the top result at all times, nor that other items will be excluded. Results could still be shown even when none of them matches the condition. And results that are significantly more relevant to the search query can still trump your heavily favored but irrelevant items. Setting to -1.0 gives the item a big demotion. However, results that are deeply relevant might still be shown. The item will have an upstream battle to get a fairly high ranking, but it is not blocked out completely. Setting to 0.0 means no boost applied. The boosting condition is ignored. */
+  boost?: number | undefined;
 }
-export type GoogleCloudRetailV2ConditionTimeRangeList =
-  Array<GoogleCloudRetailV2ConditionTimeRange>;
-/** Query terms that we want to match on. */
-export interface GoogleCloudRetailV2ConditionQueryTerm {
-  /** The value of the term to match on. Value cannot be empty. Value can have at most 3 terms if specified as a partial match. Each space separated string is considered as one term. For example, "a b c" is 3 terms and allowed, but " a b c d" is 4 terms and not allowed for a partial match. */
-  value?: string | undefined;
-  /** Whether this is supposed to be a full or partial match. */
-  fullMatch?: boolean | undefined;
+/** Removes an attribute/facet in the request if is present. * Rule Condition: Must specify non-empty Condition.query_terms (for search only) or Condition.page_categories (for browse only), but can't specify both. * Action Input: attribute name * Action Result: Will remove the attribute (as a facet) from the request if it is present. Example: Suppose the query is "shoes", the Condition.query_terms is "shoes" and the attribute name "size", then facet key "size" will be removed from the request (if it is present). */
+export interface GoogleCloudRetailV2RuleRemoveFacetAction {
+  /** The attribute names (i.e. facet keys) to remove from the dynamic facets (if present in the request). There can't be more 3 attribute names. Each attribute name should be a valid attribute name, be non-empty and contain at most 80 characters. */
+  attributeNames?: StringList | undefined;
 }
-export type GoogleCloudRetailV2ConditionQueryTermList =
-  Array<GoogleCloudRetailV2ConditionQueryTerm>;
-/** Metadata that is used to define a condition that triggers an action. A valid condition must specify at least one of 'query_terms' or 'products_filter'. If multiple fields are specified, the condition is met if all the fields are satisfied e.g. if a set of query terms and product_filter are set, then only items matching the product_filter for requests with a query matching the query terms wil get boosted. */
-export interface GoogleCloudRetailV2Condition {
-  /** Range of time(s) specifying when Condition is active. Condition true if any time range matches. */
-  activeTimeRange?: GoogleCloudRetailV2ConditionTimeRangeList | undefined;
-  /** Used to support browse uses cases. A list (up to 10 entries) of categories or departments. The format should be the same as UserEvent.page_categories; */
-  pageCategories?: StringList | undefined;
-  /** A list (up to 10 entries) of terms to match the query on. If not specified, match all queries. If many query terms are specified, the condition is matched if any of the terms is a match (i.e. using the OR operator). */
-  queryTerms?: GoogleCloudRetailV2ConditionQueryTermList | undefined;
+/** Creates a set of terms that will be treated as synonyms of each other. Example: synonyms of "sneakers" and "shoes": * "sneakers" will use a synonym of "shoes". * "shoes" will use a synonym of "sneakers". */
+export interface GoogleCloudRetailV2RuleTwowaySynonymsAction {
+  /** Defines a set of synonyms. Can specify up to 100 synonyms. Must specify at least 2 synonyms. */
+  synonyms?: StringList | undefined;
+}
+/** Pins one or more specified products to a specific position in the results. * Rule Condition: Must specify non-empty Condition.query_terms (for search only) or Condition.page_categories (for browse only), but can't specify both. * Action Input: mapping of `[pin_position, product_id]` pairs (pin position uses 1-based indexing). * Action Result: Will pin products with matching ids to the position specified in the final result order. Example: Suppose the query is `shoes`, the Condition.query_terms is `shoes` and the pin_map has `{1, "pid1"}`, then product with `pid1` will be pinned to the top position in the final results. If multiple PinActions are matched to a single request the actions will be processed from most to least recently updated. Pins to positions larger than the max allowed page size of 120 are not allowed. */
+export interface GoogleCloudRetailV2RulePinAction {
+  /** Required. A map of positions to product_ids. Partial matches per action are allowed, if a certain position in the map is already filled that `[position, product_id]` pair will be ignored but the rest may still be applied. This case will only occur if multiple pin actions are matched to a single request, as the map guarantees that pin positions are unique within the same action. Duplicate product_ids are not permitted within a single pin map. The max size of this map is 120, equivalent to the max [request page size](https://cloud.google.com/retail/docs/reference/rest/v2/projects.locations.catalogs.placements/search#request-body). */
+  pinMap?: StringMap | undefined;
+}
+/** Redirects a shopper to a specific page. * Rule Condition: Must specify Condition.query_terms. * Action Input: Request Query * Action Result: Redirects shopper to provided uri. */
+export interface GoogleCloudRetailV2RuleRedirectAction {
+  /** URL must have length equal or less than 2000 characters. */
+  redirectUri?: string | undefined;
 }
 /** A rule is a condition-action pair * A condition defines when a rule is to be triggered. * An action specifies what occurs on that trigger. Currently rules only work for controls with SOLUTION_TYPE_SEARCH. */
 export interface GoogleCloudRetailV2Rule {
-  /** Redirects a shopper to a specific page. */
-  redirectAction?: GoogleCloudRetailV2RuleRedirectAction | undefined;
-  /** Treats specific term as a synonym with a group of terms. Group of terms will not be treated as synonyms with the specific term. */
-  onewaySynonymsAction?: GoogleCloudRetailV2RuleOnewaySynonymsAction | undefined;
-  /** Remove an attribute as a facet in the request (if present). */
-  removeFacetAction?: GoogleCloudRetailV2RuleRemoveFacetAction | undefined;
-  /** A boost action. */
-  boostAction?: GoogleCloudRetailV2RuleBoostAction | undefined;
-  /** Pins one or more specified products to a specific position in the results. */
-  pinAction?: GoogleCloudRetailV2RulePinAction | undefined;
+  /** Required. The condition that triggers the rule. If the condition is empty, the rule will always apply. */
+  condition?: GoogleCloudRetailV2Condition | undefined;
   /** Replaces specific terms in the query. */
   replacementAction?: GoogleCloudRetailV2RuleReplacementAction | undefined;
-  /** Treats a set of terms as synonyms of one another. */
-  twowaySynonymsAction?: GoogleCloudRetailV2RuleTwowaySynonymsAction | undefined;
-  /** Filters results. */
-  filterAction?: GoogleCloudRetailV2RuleFilterAction | undefined;
   /** Prevents term from being associated with other terms. */
   doNotAssociateAction?: GoogleCloudRetailV2RuleDoNotAssociateAction | undefined;
   /** Force returns an attribute as a facet in the request. */
   forceReturnFacetAction?: GoogleCloudRetailV2RuleForceReturnFacetAction | undefined;
+  /** Treats specific term as a synonym with a group of terms. Group of terms will not be treated as synonyms with the specific term. */
+  onewaySynonymsAction?: GoogleCloudRetailV2RuleOnewaySynonymsAction | undefined;
+  /** Filters results. */
+  filterAction?: GoogleCloudRetailV2RuleFilterAction | undefined;
   /** Ignores specific terms from query during search. */
   ignoreAction?: GoogleCloudRetailV2RuleIgnoreAction | undefined;
-  /** Required. The condition that triggers the rule. If the condition is empty, the rule will always apply. */
-  condition?: GoogleCloudRetailV2Condition | undefined;
+  /** A boost action. */
+  boostAction?: GoogleCloudRetailV2RuleBoostAction | undefined;
+  /** Remove an attribute as a facet in the request (if present). */
+  removeFacetAction?: GoogleCloudRetailV2RuleRemoveFacetAction | undefined;
+  /** Treats a set of terms as synonyms of one another. */
+  twowaySynonymsAction?: GoogleCloudRetailV2RuleTwowaySynonymsAction | undefined;
+  /** Pins one or more specified products to a specific position in the results. */
+  pinAction?: GoogleCloudRetailV2RulePinAction | undefined;
+  /** Redirects a shopper to a specific page. */
+  redirectAction?: GoogleCloudRetailV2RuleRedirectAction | undefined;
 }
-export type GoogleCloudRetailV2ControlSearchSolutionUseCaseItemEnum =
-  | "SEARCH_SOLUTION_USE_CASE_UNSPECIFIED"
-  | "SEARCH_SOLUTION_USE_CASE_SEARCH"
-  | "SEARCH_SOLUTION_USE_CASE_BROWSE";
-export type GoogleCloudRetailV2ControlSearchSolutionUseCaseItemEnumList = Array<
-  GoogleCloudRetailV2ControlSearchSolutionUseCaseItemEnum | (string & {})
->;
 export type GoogleCloudRetailV2ControlSolutionTypesItemEnum =
   | "SOLUTION_TYPE_UNSPECIFIED"
   | "SOLUTION_TYPE_RECOMMENDATION"
@@ -1094,20 +1087,27 @@ export type GoogleCloudRetailV2ControlSolutionTypesItemEnum =
 export type GoogleCloudRetailV2ControlSolutionTypesItemEnumList = Array<
   GoogleCloudRetailV2ControlSolutionTypesItemEnum | (string & {})
 >;
+export type GoogleCloudRetailV2ControlSearchSolutionUseCaseItemEnum =
+  | "SEARCH_SOLUTION_USE_CASE_UNSPECIFIED"
+  | "SEARCH_SOLUTION_USE_CASE_SEARCH"
+  | "SEARCH_SOLUTION_USE_CASE_BROWSE";
+export type GoogleCloudRetailV2ControlSearchSolutionUseCaseItemEnumList = Array<
+  GoogleCloudRetailV2ControlSearchSolutionUseCaseItemEnum | (string & {})
+>;
 /** Configures dynamic metadata that can be linked to a ServingConfig and affect search or recommendation results at serving time. */
 export interface GoogleCloudRetailV2Control {
+  /** Required. The human readable control display name. Used in Retail UI. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is thrown. */
+  displayName?: string | undefined;
   /** Immutable. Fully qualified name `projects/*\/locations/global/catalogs/*\/controls/*` */
   name?: string | undefined;
   /** Output only. List of serving config ids that are associated with this control in the same Catalog. Note the association is managed via the ServingConfig, this is an output only denormalized view. */
   associatedServingConfigIds?: StringList | undefined;
   /** A rule control - a condition-action pair. Enacts a set action when the condition is triggered. For example: Boost "gShoe" when query full matches "Running Shoes". */
   rule?: GoogleCloudRetailV2Rule | undefined;
-  /** Required. The human readable control display name. Used in Retail UI. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is thrown. */
-  displayName?: string | undefined;
-  /** Specifies the use case for the control. Affects what condition fields can be set. Only settable by search controls. Will default to SEARCH_SOLUTION_USE_CASE_SEARCH if not specified. Currently only allow one search_solution_use_case per control. */
-  searchSolutionUseCase?: GoogleCloudRetailV2ControlSearchSolutionUseCaseItemEnumList | undefined;
   /** Required. Immutable. The solution types that the control is used for. Currently we support setting only one type of solution at creation time. Only `SOLUTION_TYPE_SEARCH` value is supported at the moment. If no solution type is provided at creation time, will default to SOLUTION_TYPE_SEARCH. */
   solutionTypes?: GoogleCloudRetailV2ControlSolutionTypesItemEnumList | undefined;
+  /** Specifies the use case for the control. Affects what condition fields can be set. Only settable by search controls. Will default to SEARCH_SOLUTION_USE_CASE_SEARCH if not specified. Currently only allow one search_solution_use_case per control. */
+  searchSolutionUseCase?: GoogleCloudRetailV2ControlSearchSolutionUseCaseItemEnumList | undefined;
 }
 export interface CreateProjectsLocationsCatalogsControlsRequest extends GoogleCloudRetailV2Control {
   /** Selector specifying which fields to include in a partial response. */
@@ -1117,10 +1117,23 @@ export interface CreateProjectsLocationsCatalogsControlsRequest extends GoogleCl
   /** Required. The ID to use for the Control, which will become the final component of the Control's resource name. This value should be 4-63 characters, and valid characters are /a-z-_/. */
   controlId?: string | undefined;
 }
+export type GoogleCloudRetailV2ModelFilteringOptionEnum =
+  | "RECOMMENDATIONS_FILTERING_OPTION_UNSPECIFIED"
+  | "RECOMMENDATIONS_FILTERING_DISABLED"
+  | "RECOMMENDATIONS_FILTERING_ENABLED";
 export type GoogleCloudRetailV2ModelTrainingStateEnum =
   | "TRAINING_STATE_UNSPECIFIED"
   | "PAUSED"
   | "TRAINING";
+export type GoogleCloudRetailV2ModelDataStateEnum =
+  | "DATA_STATE_UNSPECIFIED"
+  | "DATA_OK"
+  | "DATA_ERROR";
+export type GoogleCloudRetailV2ModelPeriodicTuningStateEnum =
+  | "PERIODIC_TUNING_STATE_UNSPECIFIED"
+  | "PERIODIC_TUNING_DISABLED"
+  | "ALL_TUNING_DISABLED"
+  | "PERIODIC_TUNING_ENABLED";
 /** Represents an ordered combination of valid serving configs, which can be used for `PAGE_OPTIMIZATION` recommendations. */
 export interface GoogleCloudRetailV2ModelServingConfigList {
   /** Optional. A set of valid serving configs that may be used for `PAGE_OPTIMIZATION`. */
@@ -1128,14 +1141,11 @@ export interface GoogleCloudRetailV2ModelServingConfigList {
 }
 export type GoogleCloudRetailV2ModelServingConfigListList =
   Array<GoogleCloudRetailV2ModelServingConfigList>;
-export type GoogleCloudRetailV2ModelDataStateEnum =
-  | "DATA_STATE_UNSPECIFIED"
-  | "DATA_OK"
-  | "DATA_ERROR";
-export type GoogleCloudRetailV2ModelFilteringOptionEnum =
-  | "RECOMMENDATIONS_FILTERING_OPTION_UNSPECIFIED"
-  | "RECOMMENDATIONS_FILTERING_DISABLED"
-  | "RECOMMENDATIONS_FILTERING_ENABLED";
+export type GoogleCloudRetailV2ModelServingStateEnum =
+  | "SERVING_STATE_UNSPECIFIED"
+  | "INACTIVE"
+  | "ACTIVE"
+  | "TUNED";
 export type GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfigContextProductsTypeEnum =
   | "CONTEXT_PRODUCTS_TYPE_UNSPECIFIED"
   | "SINGLE_CONTEXT_PRODUCT"
@@ -1155,56 +1165,46 @@ export interface GoogleCloudRetailV2ModelModelFeaturesConfig {
     | GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfig
     | undefined;
 }
-export type GoogleCloudRetailV2ModelServingStateEnum =
-  | "SERVING_STATE_UNSPECIFIED"
-  | "INACTIVE"
-  | "ACTIVE"
-  | "TUNED";
-export type GoogleCloudRetailV2ModelPeriodicTuningStateEnum =
-  | "PERIODIC_TUNING_STATE_UNSPECIFIED"
-  | "PERIODIC_TUNING_DISABLED"
-  | "ALL_TUNING_DISABLED"
-  | "PERIODIC_TUNING_ENABLED";
 /** Metadata that describes the training and serving parameters of a Model. A Model can be associated with a ServingConfig and then queried through the Predict API. */
 export interface GoogleCloudRetailV2Model {
-  /** Optional. The training state that the model is in (e.g. `TRAINING` or `PAUSED`). Since part of the cost of running the service is frequency of training - this can be used to determine when to train model in order to control cost. If not specified: the default value for `CreateModel` method is `TRAINING`. The default value for `UpdateModel` method is to keep the state the same as before. */
-  trainingState?: GoogleCloudRetailV2ModelTrainingStateEnum | (string & {}) | undefined;
-  /** Output only. The timestamp when the latest successful tune finished. */
-  lastTuneTime?: string | undefined;
-  /** Output only. Timestamp the Recommendation Model was last updated. E.g. if a Recommendation Model was paused - this would be the time the pause was initiated. */
-  updateTime?: string | undefined;
-  /** Output only. The list of valid serving configs associated with the PageOptimizationConfig. */
-  servingConfigLists?: GoogleCloudRetailV2ModelServingConfigListList | undefined;
-  /** Output only. The state of data requirements for this model: `DATA_OK` and `DATA_ERROR`. Recommendation model cannot be trained if the data is in `DATA_ERROR` state. Recommendation model can have `DATA_ERROR` state even if serving state is `ACTIVE`: models were trained successfully before, but cannot be refreshed because model no longer has sufficient data for training. */
-  dataState?: GoogleCloudRetailV2ModelDataStateEnum | (string & {}) | undefined;
-  /** Output only. The tune operation associated with the model. Can be used to determine if there is an ongoing tune for this recommendation. Empty field implies no tune is goig on. */
-  tuningOperation?: string | undefined;
-  /** Output only. Timestamp the Recommendation Model was created at. */
-  createTime?: string | undefined;
   /** Optional. If `RECOMMENDATIONS_FILTERING_ENABLED`, recommendation filtering by attributes is enabled for the model. */
   filteringOption?: GoogleCloudRetailV2ModelFilteringOptionEnum | (string & {}) | undefined;
+  /** Optional. The training state that the model is in (e.g. `TRAINING` or `PAUSED`). Since part of the cost of running the service is frequency of training - this can be used to determine when to train model in order to control cost. If not specified: the default value for `CreateModel` method is `TRAINING`. The default value for `UpdateModel` method is to keep the state the same as before. */
+  trainingState?: GoogleCloudRetailV2ModelTrainingStateEnum | (string & {}) | undefined;
+  /** Output only. The tune operation associated with the model. Can be used to determine if there is an ongoing tune for this recommendation. Empty field implies no tune is goig on. */
+  tuningOperation?: string | undefined;
+  /** Output only. The state of data requirements for this model: `DATA_OK` and `DATA_ERROR`. Recommendation model cannot be trained if the data is in `DATA_ERROR` state. Recommendation model can have `DATA_ERROR` state even if serving state is `ACTIVE`: models were trained successfully before, but cannot be refreshed because model no longer has sufficient data for training. */
+  dataState?: GoogleCloudRetailV2ModelDataStateEnum | (string & {}) | undefined;
+  /** Optional. The state of periodic tuning. The period we use is 3 months - to do a one-off tune earlier use the `TuneModel` method. Default value is `PERIODIC_TUNING_ENABLED`. */
+  periodicTuningState?: GoogleCloudRetailV2ModelPeriodicTuningStateEnum | (string & {}) | undefined;
+  /** Output only. The list of valid serving configs associated with the PageOptimizationConfig. */
+  servingConfigLists?: GoogleCloudRetailV2ModelServingConfigListList | undefined;
+  /** Output only. The serving state of the model: `ACTIVE`, `NOT_ACTIVE`. */
+  servingState?: GoogleCloudRetailV2ModelServingStateEnum | (string & {}) | undefined;
   /** Optional. Additional model features config. */
   modelFeaturesConfig?: GoogleCloudRetailV2ModelModelFeaturesConfig | undefined;
   /** Required. The type of model e.g. `home-page`. Currently supported values: `recommended-for-you`, `others-you-may-like`, `frequently-bought-together`, `page-optimization`, `similar-items`, `buy-it-again`, `on-sale-items`, and `recently-viewed`(readonly value). This field together with optimization_objective describe model metadata to use to control model training and serving. See https://cloud.google.com/retail/docs/models for more details on what the model metadata control and which combination of parameters are valid. For invalid combinations of parameters (e.g. type = `frequently-bought-together` and optimization_objective = `ctr`), you receive an error 400 if you try to create/update a recommendation with this set of knobs. */
   type?: string | undefined;
+  /** Output only. The timestamp when the latest successful tune finished. */
+  lastTuneTime?: string | undefined;
   /** Optional. The optimization objective e.g. `cvr`. Currently supported values: `ctr`, `cvr`, `revenue-per-order`. If not specified, we choose default based on model type. Default depends on type of recommendation: `recommended-for-you` => `ctr` `others-you-may-like` => `ctr` `frequently-bought-together` => `revenue_per_order` This field together with optimization_objective describe model metadata to use to control model training and serving. See https://cloud.google.com/retail/docs/models for more details on what the model metadata control and which combination of parameters are valid. For invalid combinations of parameters (e.g. type = `frequently-bought-together` and optimization_objective = `ctr`), you receive an error 400 if you try to create/update a recommendation with this set of knobs. */
   optimizationObjective?: string | undefined;
-  /** Output only. The serving state of the model: `ACTIVE`, `NOT_ACTIVE`. */
-  servingState?: GoogleCloudRetailV2ModelServingStateEnum | (string & {}) | undefined;
+  /** Output only. Timestamp the Recommendation Model was last updated. E.g. if a Recommendation Model was paused - this would be the time the pause was initiated. */
+  updateTime?: string | undefined;
+  /** Output only. Timestamp the Recommendation Model was created at. */
+  createTime?: string | undefined;
   /** Required. The display name of the model. Should be human readable, used to display Recommendation Models in the Retail Cloud Console Dashboard. UTF-8 encoded string with limit of 1024 characters. */
   displayName?: string | undefined;
   /** Required. The fully qualified resource name of the model. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` catalog_id has char limit of 50. recommendation_model_id has char limit of 40. */
   name?: string | undefined;
-  /** Optional. The state of periodic tuning. The period we use is 3 months - to do a one-off tune earlier use the `TuneModel` method. Default value is `PERIODIC_TUNING_ENABLED`. */
-  periodicTuningState?: GoogleCloudRetailV2ModelPeriodicTuningStateEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsCatalogsModelsRequest extends GoogleCloudRetailV2Model {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Whether to run a dry run to validate the request (without actually creating the model). */
-  dryRun?: boolean | undefined;
   /** Required. The parent resource under which to create the model. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
   parent: string;
+  /** Optional. Whether to run a dry run to validate the request (without actually creating the model). */
+  dryRun?: boolean | undefined;
 }
 export interface CreateProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2ServingConfig {
   /** Selector specifying which fields to include in a partial response. */
@@ -1240,26 +1240,26 @@ export interface DeleteProjectsLocationsCatalogsServingConfigsRequest {
   /** Required. The resource name of the ServingConfig to delete. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/servingConfigs/{serving_config_id}` */
   name: string;
 }
-/** The BigQuery output destination configuration. */
-export interface GoogleCloudRetailV2OutputConfigBigQueryDestination {
-  /** Required. The ID of a BigQuery Dataset. */
-  datasetId?: string | undefined;
-  /** Required. Describes the table type. The following values are supported: * `table`: A BigQuery native table. * `view`: A virtual table defined by a SQL query. */
-  tableType?: string | undefined;
-  /** Required. The prefix of exported BigQuery tables. */
-  tableIdPrefix?: string | undefined;
-}
 /** The Google Cloud Storage output destination configuration. */
 export interface GoogleCloudRetailV2OutputConfigGcsDestination {
   /** Required. The output uri prefix for saving output data to json files. Some mapping examples are as follows: output_uri_prefix sample output(assuming the object is foo.json) ======================== ============================================= gs://bucket/ gs://bucket/foo.json gs://bucket/folder/ gs://bucket/folder/foo.json gs://bucket/folder/item_ gs://bucket/folder/item_foo.json */
   outputUriPrefix?: string | undefined;
 }
+/** The BigQuery output destination configuration. */
+export interface GoogleCloudRetailV2OutputConfigBigQueryDestination {
+  /** Required. Describes the table type. The following values are supported: * `table`: A BigQuery native table. * `view`: A virtual table defined by a SQL query. */
+  tableType?: string | undefined;
+  /** Required. The prefix of exported BigQuery tables. */
+  tableIdPrefix?: string | undefined;
+  /** Required. The ID of a BigQuery Dataset. */
+  datasetId?: string | undefined;
+}
 /** The output configuration setting. */
 export interface GoogleCloudRetailV2OutputConfig {
-  /** The BigQuery location where the output is to be written to. */
-  bigqueryDestination?: GoogleCloudRetailV2OutputConfigBigQueryDestination | undefined;
   /** The Google Cloud Storage location where the output is to be written to. */
   gcsDestination?: GoogleCloudRetailV2OutputConfigGcsDestination | undefined;
+  /** The BigQuery location where the output is to be written to. */
+  bigqueryDestination?: GoogleCloudRetailV2OutputConfigBigQueryDestination | undefined;
 }
 /** Request message for the `ExportAnalyticsMetrics` method. */
 export interface GoogleCloudRetailV2ExportAnalyticsMetricsRequest {
@@ -1297,18 +1297,18 @@ export interface GoogleTypeDate {
 }
 /** BigQuery source import data from. */
 export interface GoogleCloudRetailV2BigQuerySource {
-  /** Intermediate Cloud Storage directory used for the import with a length limit of 2,000 characters. Can be specified if one wants to have the BigQuery export to a specific Cloud Storage directory. */
-  gcsStagingDir?: string | undefined;
-  /** The project ID (can be project # or ID) that the BigQuery source is in with a length limit of 128 characters. If not specified, inherits the project ID from the parent request. */
-  projectId?: string | undefined;
   /** BigQuery time partitioned table's _PARTITIONDATE in YYYY-MM-DD format. */
   partitionDate?: GoogleTypeDate | undefined;
-  /** The schema to use when parsing the data from the source. Supported values for product imports: * `product` (default): One JSON Product per line. Each product must have a valid Product.id. * `product_merchant_center`: See [Importing catalog data from Merchant Center](https://cloud.google.com/retail/recommendations-ai/docs/upload-catalog#mc). Supported values for user events imports: * `user_event` (default): One JSON UserEvent per line. * `user_event_ga360`: The schema is available here: https://support.google.com/analytics/answer/3437719. * `user_event_ga4`: The schema is available here: https://support.google.com/analytics/answer/7029846. Supported values for autocomplete imports: * `suggestions` (default): One JSON completion suggestion per line. * `denylist`: One JSON deny suggestion per line. * `allowlist`: One JSON allow suggestion per line. */
-  dataSchema?: string | undefined;
+  /** Intermediate Cloud Storage directory used for the import with a length limit of 2,000 characters. Can be specified if one wants to have the BigQuery export to a specific Cloud Storage directory. */
+  gcsStagingDir?: string | undefined;
   /** Required. The BigQuery data set to copy the data from with a length limit of 1,024 characters. */
   datasetId?: string | undefined;
+  /** The schema to use when parsing the data from the source. Supported values for product imports: * `product` (default): One JSON Product per line. Each product must have a valid Product.id. * `product_merchant_center`: See [Importing catalog data from Merchant Center](https://cloud.google.com/retail/recommendations-ai/docs/upload-catalog#mc). Supported values for user events imports: * `user_event` (default): One JSON UserEvent per line. * `user_event_ga360`: The schema is available here: https://support.google.com/analytics/answer/3437719. * `user_event_ga4`: The schema is available here: https://support.google.com/analytics/answer/7029846. Supported values for autocomplete imports: * `suggestions` (default): One JSON completion suggestion per line. * `denylist`: One JSON deny suggestion per line. * `allowlist`: One JSON allow suggestion per line. */
+  dataSchema?: string | undefined;
   /** Required. The BigQuery table to copy the data from with a length limit of 1,024 characters. */
   tableId?: string | undefined;
+  /** The project ID (can be project # or ID) that the BigQuery source is in with a length limit of 128 characters. If not specified, inherits the project ID from the parent request. */
+  projectId?: string | undefined;
 }
 /** The input config source for completion data. */
 export interface GoogleCloudRetailV2CompletionDataInputConfig {
@@ -1317,26 +1317,26 @@ export interface GoogleCloudRetailV2CompletionDataInputConfig {
 }
 /** Catalog level autocomplete config for customers to customize autocomplete feature's settings. */
 export interface GoogleCloudRetailV2CompletionConfig {
-  /** Output only. Name of the LRO corresponding to the latest denylist import. Can use GetOperation API to retrieve the latest state of the Long Running Operation. */
-  lastDenylistImportOperation?: string | undefined;
-  /** The minimum number of characters needed to be typed in order to get suggestions. Default value is 2. If left unset or set to 0, then will fallback to default value. Value range is 1 to 20. */
-  minPrefixLength?: number | undefined;
-  /** Required. Immutable. Fully qualified name `projects/*\/locations/*\/catalogs/*\/completionConfig` */
-  name?: string | undefined;
-  /** Output only. The source data for the latest import of the autocomplete suggestion phrases. */
-  suggestionsInputConfig?: GoogleCloudRetailV2CompletionDataInputConfig | undefined;
-  /** Output only. Name of the LRO corresponding to the latest allowlist import. Can use GetOperation API to retrieve the latest state of the Long Running Operation. */
-  lastAllowlistImportOperation?: string | undefined;
-  /** Output only. Name of the LRO corresponding to the latest suggestion terms list import. Can use GetOperation API method to retrieve the latest state of the Long Running Operation. */
-  lastSuggestionsImportOperation?: string | undefined;
   /** Output only. The source data for the latest import of the autocomplete allowlist phrases. */
   allowlistInputConfig?: GoogleCloudRetailV2CompletionDataInputConfig | undefined;
-  /** If set to true, the auto learning function is enabled. Auto learning uses user data to generate suggestions using ML techniques. Default value is false. Only after enabling auto learning can users use `cloud-retail` data in CompleteQueryRequest. */
-  autoLearning?: boolean | undefined;
-  /** Output only. The source data for the latest import of the autocomplete denylist phrases. */
-  denylistInputConfig?: GoogleCloudRetailV2CompletionDataInputConfig | undefined;
+  /** Required. Immutable. Fully qualified name `projects/*\/locations/*\/catalogs/*\/completionConfig` */
+  name?: string | undefined;
   /** Specifies the matching order for autocomplete suggestions, e.g., a query consisting of 'sh' with 'out-of-order' specified would suggest "women's shoes", whereas a query of 'red s' with 'exact-prefix' specified would suggest "red shoes". Currently supported values: * 'out-of-order' * 'exact-prefix' Default value: 'exact-prefix'. */
   matchingOrder?: string | undefined;
+  /** Output only. The source data for the latest import of the autocomplete denylist phrases. */
+  denylistInputConfig?: GoogleCloudRetailV2CompletionDataInputConfig | undefined;
+  /** Output only. Name of the LRO corresponding to the latest denylist import. Can use GetOperation API to retrieve the latest state of the Long Running Operation. */
+  lastDenylistImportOperation?: string | undefined;
+  /** Output only. The source data for the latest import of the autocomplete suggestion phrases. */
+  suggestionsInputConfig?: GoogleCloudRetailV2CompletionDataInputConfig | undefined;
+  /** The minimum number of characters needed to be typed in order to get suggestions. Default value is 2. If left unset or set to 0, then will fallback to default value. Value range is 1 to 20. */
+  minPrefixLength?: number | undefined;
+  /** If set to true, the auto learning function is enabled. Auto learning uses user data to generate suggestions using ML techniques. Default value is false. Only after enabling auto learning can users use `cloud-retail` data in CompleteQueryRequest. */
+  autoLearning?: boolean | undefined;
+  /** Output only. Name of the LRO corresponding to the latest suggestion terms list import. Can use GetOperation API method to retrieve the latest state of the Long Running Operation. */
+  lastSuggestionsImportOperation?: string | undefined;
+  /** Output only. Name of the LRO corresponding to the latest allowlist import. Can use GetOperation API to retrieve the latest state of the Long Running Operation. */
+  lastAllowlistImportOperation?: string | undefined;
   /** The maximum number of autocomplete suggestions returned per term. Default value is 20. If left unset or set to 0, then will fallback to default value. Value range is 1 to 20. */
   maxSuggestions?: number | undefined;
 }
@@ -1346,34 +1346,21 @@ export interface GetConversationalSearchCustomizationConfigProjectsLocationsCata
   /** Required. Resource name of the parent catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   name: string;
 }
-/** An example for intent classification. */
-export interface GoogleCloudRetailV2IntentClassificationConfigExample {
-  /** Required. Whether the example is classified positively. */
-  classifiedPositive?: boolean | undefined;
-  /** Optional. The reason for the intent classification. This is used to explain the intent classification decision. */
-  reason?: string | undefined;
-  /** Required. Example query. */
-  query?: string | undefined;
-  /** Optional. The intent_type must match one of the predefined intent types defined at https://cloud.google.com/retail/docs/reference/rpc/google.cloud.retail.v2alpha#querytype */
-  intentType?: string | undefined;
-}
-export type GoogleCloudRetailV2IntentClassificationConfigExampleList =
-  Array<GoogleCloudRetailV2IntentClassificationConfigExample>;
 export type GoogleCloudRetailV2IntentClassificationConfigInlineForceIntentOperationEnum =
   | "OPERATION_UNSPECIFIED"
   | "EXACT_MATCH"
   | "CONTAINS";
 /** An inline force intent classification configuration. */
 export interface GoogleCloudRetailV2IntentClassificationConfigInlineForceIntent {
+  /** Optional. The intent_type must match one of the predefined intent types defined at https://cloud.google.com/retail/docs/reference/rpc/google.cloud.retail.v2alpha#querytype */
+  intentType?: string | undefined;
+  /** Optional. A example query. */
+  query?: string | undefined;
   /** Optional. The operation to perform for the query. */
   operation?:
     | GoogleCloudRetailV2IntentClassificationConfigInlineForceIntentOperationEnum
     | (string & {})
     | undefined;
-  /** Optional. The intent_type must match one of the predefined intent types defined at https://cloud.google.com/retail/docs/reference/rpc/google.cloud.retail.v2alpha#querytype */
-  intentType?: string | undefined;
-  /** Optional. A example query. */
-  query?: string | undefined;
 }
 export type GoogleCloudRetailV2IntentClassificationConfigInlineForceIntentList =
   Array<GoogleCloudRetailV2IntentClassificationConfigInlineForceIntent>;
@@ -1384,27 +1371,40 @@ export interface GoogleCloudRetailV2IntentClassificationConfigInlineSource {
     | GoogleCloudRetailV2IntentClassificationConfigInlineForceIntentList
     | undefined;
 }
+/** An example for intent classification. */
+export interface GoogleCloudRetailV2IntentClassificationConfigExample {
+  /** Optional. The reason for the intent classification. This is used to explain the intent classification decision. */
+  reason?: string | undefined;
+  /** Optional. The intent_type must match one of the predefined intent types defined at https://cloud.google.com/retail/docs/reference/rpc/google.cloud.retail.v2alpha#querytype */
+  intentType?: string | undefined;
+  /** Required. Whether the example is classified positively. */
+  classifiedPositive?: boolean | undefined;
+  /** Required. Example query. */
+  query?: string | undefined;
+}
+export type GoogleCloudRetailV2IntentClassificationConfigExampleList =
+  Array<GoogleCloudRetailV2IntentClassificationConfigExample>;
 /** The public proto to represent the intent classification config. It will be converted to the internal proto in the backend. */
 export interface GoogleCloudRetailV2IntentClassificationConfig {
-  /** Optional. A list of keywords that will be used to classify the query to the "BLOCKLISTED" intent type. The keywords are case insensitive. */
-  blocklistKeywords?: StringList | undefined;
-  /** Optional. A list of intent types that will be disabled for this customer. The intent types must match one of the predefined intent types defined at https://cloud.google.com/retail/docs/reference/rpc/google.cloud.retail.v2alpha#querytype */
-  disabledIntentTypes?: StringList | undefined;
-  /** Optional. A list of examples for intent classification. */
-  example?: GoogleCloudRetailV2IntentClassificationConfigExampleList | undefined;
-  /** Optional. Inline source for intent classifications. */
-  inlineSource?: GoogleCloudRetailV2IntentClassificationConfigInlineSource | undefined;
   /** Optional. Customers can use the preamble to specify any requirements for blocklisting intent classification. This preamble will be added to the blocklisting intent classification model prompt. */
   modelPreamble?: string | undefined;
+  /** Optional. A list of intent types that will be disabled for this customer. The intent types must match one of the predefined intent types defined at https://cloud.google.com/retail/docs/reference/rpc/google.cloud.retail.v2alpha#querytype */
+  disabledIntentTypes?: StringList | undefined;
+  /** Optional. Inline source for intent classifications. */
+  inlineSource?: GoogleCloudRetailV2IntentClassificationConfigInlineSource | undefined;
+  /** Optional. A list of examples for intent classification. */
+  example?: GoogleCloudRetailV2IntentClassificationConfigExampleList | undefined;
+  /** Optional. A list of keywords that will be used to classify the query to the "BLOCKLISTED" intent type. The keywords are case insensitive. */
+  blocklistKeywords?: StringList | undefined;
 }
 /** The public proto to represent the conversational search customization config. It will be converted to the internal proto in the backend. */
 export interface GoogleCloudRetailV2ConversationalSearchCustomizationConfig {
   /** Optional. The configs for intent classification. */
   intentClassificationConfig?: GoogleCloudRetailV2IntentClassificationConfig | undefined;
-  /** Required. Resource name of the catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
-  catalog?: string | undefined;
   /** Optional. The retailer's display name that could be used in our LLM answers. Example - "Google" */
   retailerDisplayName?: string | undefined;
+  /** Required. Resource name of the catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
+  catalog?: string | undefined;
 }
 export interface GetDefaultBranchProjectsLocationsCatalogsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1431,10 +1431,10 @@ export interface GetGenerativeQuestionFeatureProjectsLocationsCatalogsRequest {
 export interface GoogleCloudRetailV2GenerativeQuestionsFeatureConfig {
   /** Optional. Determines whether questions will be used at serving time. Note: This feature cannot be enabled until initial data requirements are satisfied. */
   featureEnabled?: boolean | undefined;
-  /** Optional. Minimum number of products in the response to trigger follow-up questions. Value must be 0 or positive. */
-  minimumProducts?: number | undefined;
   /** Required. Resource name of the affected catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   catalog?: string | undefined;
+  /** Optional. Minimum number of products in the response to trigger follow-up questions. Value must be 0 or positive. */
+  minimumProducts?: number | undefined;
 }
 export interface GetProjectsLocationsCatalogsBranchesOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1484,31 +1484,31 @@ export interface GetProjectsOperationsRequest {
   /** The name of the operation resource. */
   name: string;
 }
-/** Google Cloud Storage location for input content. */
-export interface GoogleCloudRetailV2GcsSource {
-  /** The schema to use when parsing the data from the source. Supported values for product imports: * `product` (default): One JSON Product per line. Each product must have a valid Product.id. * `product_merchant_center`: See [Importing catalog data from Merchant Center](https://cloud.google.com/retail/recommendations-ai/docs/upload-catalog#mc). Supported values for user events imports: * `user_event` (default): One JSON UserEvent per line. * `user_event_ga360`: Using https://support.google.com/analytics/answer/3437719. Supported values for control imports: * `control` (default): One JSON Control per line. Supported values for catalog attribute imports: * `catalog_attribute` (default): One CSV CatalogAttribute per line. */
-  dataSchema?: string | undefined;
-  /** Required. Google Cloud Storage URIs to input files. URI can be up to 2000 characters long. URIs can match the full object path (for example, `gs://bucket/directory/object.json`) or a pattern matching one or more files, such as `gs://bucket/directory/*.json`. A request can contain at most 100 files, and each file can be up to 2 GB. See [Importing product information](https://cloud.google.com/retail/recommendations-ai/docs/upload-catalog) for the expected file format and setup instructions. */
-  inputUris?: StringList | undefined;
+/** Configuration of destination for Import related errors. */
+export interface GoogleCloudRetailV2ImportErrorsConfig {
+  /** Google Cloud Storage prefix for import errors. This must be an empty, existing Cloud Storage directory. Import errors are written to sharded files in this directory, one per line, as a JSON-encoded `google.rpc.Status` message. */
+  gcsPrefix?: string | undefined;
 }
 /** The inline source for the input config for ImportProducts method. */
 export interface GoogleCloudRetailV2ProductInlineSource {
   /** Required. A list of products to update/create. Each product must have a valid Product.id. Recommended max of 100 items. */
   products?: GoogleCloudRetailV2ProductList | undefined;
 }
+/** Google Cloud Storage location for input content. */
+export interface GoogleCloudRetailV2GcsSource {
+  /** Required. Google Cloud Storage URIs to input files. URI can be up to 2000 characters long. URIs can match the full object path (for example, `gs://bucket/directory/object.json`) or a pattern matching one or more files, such as `gs://bucket/directory/*.json`. A request can contain at most 100 files, and each file can be up to 2 GB. See [Importing product information](https://cloud.google.com/retail/recommendations-ai/docs/upload-catalog) for the expected file format and setup instructions. */
+  inputUris?: StringList | undefined;
+  /** The schema to use when parsing the data from the source. Supported values for product imports: * `product` (default): One JSON Product per line. Each product must have a valid Product.id. * `product_merchant_center`: See [Importing catalog data from Merchant Center](https://cloud.google.com/retail/recommendations-ai/docs/upload-catalog#mc). Supported values for user events imports: * `user_event` (default): One JSON UserEvent per line. * `user_event_ga360`: Using https://support.google.com/analytics/answer/3437719. Supported values for control imports: * `control` (default): One JSON Control per line. Supported values for catalog attribute imports: * `catalog_attribute` (default): One CSV CatalogAttribute per line. */
+  dataSchema?: string | undefined;
+}
 /** The input config source for products. */
 export interface GoogleCloudRetailV2ProductInputConfig {
-  /** BigQuery input source. */
-  bigQuerySource?: GoogleCloudRetailV2BigQuerySource | undefined;
-  /** Google Cloud Storage location for the input content. */
-  gcsSource?: GoogleCloudRetailV2GcsSource | undefined;
   /** The Inline source for the input content for products. */
   productInlineSource?: GoogleCloudRetailV2ProductInlineSource | undefined;
-}
-/** Configuration of destination for Import related errors. */
-export interface GoogleCloudRetailV2ImportErrorsConfig {
-  /** Google Cloud Storage prefix for import errors. This must be an empty, existing Cloud Storage directory. Import errors are written to sharded files in this directory, one per line, as a JSON-encoded `google.rpc.Status` message. */
-  gcsPrefix?: string | undefined;
+  /** Google Cloud Storage location for the input content. */
+  gcsSource?: GoogleCloudRetailV2GcsSource | undefined;
+  /** BigQuery input source. */
+  bigQuerySource?: GoogleCloudRetailV2BigQuerySource | undefined;
 }
 export type GoogleCloudRetailV2ImportProductsRequestReconciliationModeEnum =
   | "RECONCILIATION_MODE_UNSPECIFIED"
@@ -1518,19 +1518,19 @@ export type GoogleCloudRetailV2ImportProductsRequestReconciliationModeEnum =
 export interface GoogleCloudRetailV2ImportProductsRequest {
   /** Indicates which fields in the provided imported `products` to update. If not set, all fields are updated. If provided, only the existing product fields are updated. Missing products will not be created. */
   updateMask?: string | undefined;
-  /** Required. The desired input location of the data. */
-  inputConfig?: GoogleCloudRetailV2ProductInputConfig | undefined;
-  /** Full Pub/Sub topic name for receiving notification. If this field is set, when the import is finished, a notification is sent to specified Pub/Sub topic. The message data is JSON string of a Operation. Format of the Pub/Sub topic is `projects/{project}/topics/{topic}`. It has to be within the same project as ImportProductsRequest.parent. Make sure that both `cloud-retail-customer-data-access@system.gserviceaccount.com` and `service-@gcp-sa-retail.iam.gserviceaccount.com` have the `pubsub.topics.publish` IAM permission on the topic. Only supported when ImportProductsRequest.reconciliation_mode is set to `FULL`. */
-  notificationPubsubTopic?: string | undefined;
   /** The desired location of errors incurred during the Import. */
   errorsConfig?: GoogleCloudRetailV2ImportErrorsConfig | undefined;
+  /** Required. The desired input location of the data. */
+  inputConfig?: GoogleCloudRetailV2ProductInputConfig | undefined;
+  /** Deprecated. This field has no effect. */
+  requestId?: string | undefined;
   /** The mode of reconciliation between existing products and the products to be imported. Defaults to ReconciliationMode.INCREMENTAL. */
   reconciliationMode?:
     | GoogleCloudRetailV2ImportProductsRequestReconciliationModeEnum
     | (string & {})
     | undefined;
-  /** Deprecated. This field has no effect. */
-  requestId?: string | undefined;
+  /** Full Pub/Sub topic name for receiving notification. If this field is set, when the import is finished, a notification is sent to specified Pub/Sub topic. The message data is JSON string of a Operation. Format of the Pub/Sub topic is `projects/{project}/topics/{topic}`. It has to be within the same project as ImportProductsRequest.parent. Make sure that both `cloud-retail-customer-data-access@system.gserviceaccount.com` and `service-@gcp-sa-retail.iam.gserviceaccount.com` have the `pubsub.topics.publish` IAM permission on the topic. Only supported when ImportProductsRequest.reconciliation_mode is set to `FULL`. */
+  notificationPubsubTopic?: string | undefined;
 }
 export interface ImportProjectsLocationsCatalogsBranchesProductsRequest extends GoogleCloudRetailV2ImportProductsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1540,10 +1540,10 @@ export interface ImportProjectsLocationsCatalogsBranchesProductsRequest extends 
 }
 /** Request message for ImportCompletionData methods. */
 export interface GoogleCloudRetailV2ImportCompletionDataRequest {
-  /** Required. The desired input location of the data. */
-  inputConfig?: GoogleCloudRetailV2CompletionDataInputConfig | undefined;
   /** Pub/Sub topic for receiving notification. If this field is set, when the import is finished, a notification is sent to specified Pub/Sub topic. The message data is JSON string of a Operation. Format of the Pub/Sub topic is `projects/{project}/topics/{topic}`. */
   notificationPubsubTopic?: string | undefined;
+  /** Required. The desired input location of the data. */
+  inputConfig?: GoogleCloudRetailV2CompletionDataInputConfig | undefined;
 }
 export interface ImportProjectsLocationsCatalogsCompletionDataRequest extends GoogleCloudRetailV2ImportCompletionDataRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1559,31 +1559,18 @@ export interface GoogleCloudRetailV2ProductDetail {
   product?: GoogleCloudRetailV2Product | undefined;
 }
 export type GoogleCloudRetailV2ProductDetailList = Array<GoogleCloudRetailV2ProductDetail>;
-/** A transaction represents the entire purchase transaction. */
-export interface GoogleCloudRetailV2PurchaseTransaction {
-  /** All the costs associated with the products. These can be manufacturing costs, shipping expenses not borne by the end user, or any other costs, such that: * Profit = revenue - tax - cost */
-  cost?: number | undefined;
-  /** Required. Currency code. Use three-character ISO-4217 code. */
-  currencyCode?: string | undefined;
-  /** Required. Total non-zero revenue or grand total associated with the transaction. This value include shipping, tax, or other adjustments to total revenue that you want to include as part of your revenue calculations. */
-  revenue?: number | undefined;
-  /** All the taxes associated with the transaction. */
-  tax?: number | undefined;
-  /** The transaction ID with a length limit of 128 characters. */
-  id?: string | undefined;
-}
 /** Detailed panel information associated with a user event. */
 export interface GoogleCloudRetailV2PanelInfo {
-  /** Optional. The attribution token of the panel. */
-  attributionToken?: string | undefined;
-  /** Optional. The ordered position of the panel, if shown to the user with other panels. If set, then total_panels must also be set. */
-  panelPosition?: number | undefined;
-  /** Optional. The total number of panels, including this one, shown to the user. Must be set if panel_position is set. */
-  totalPanels?: number | undefined;
   /** Optional. The display name of the panel. */
   displayName?: string | undefined;
   /** Optional. The product details associated with the panel. */
   productDetails?: GoogleCloudRetailV2ProductDetailList | undefined;
+  /** Optional. The total number of panels, including this one, shown to the user. Must be set if panel_position is set. */
+  totalPanels?: number | undefined;
+  /** Optional. The attribution token of the panel. */
+  attributionToken?: string | undefined;
+  /** Optional. The ordered position of the panel, if shown to the user with other panels. If set, then total_panels must also be set. */
+  panelPosition?: number | undefined;
   /** Required. The panel ID. */
   panelId?: string | undefined;
 }
@@ -1597,52 +1584,65 @@ export interface GoogleCloudRetailV2CompletionDetail {
   /** Completion attribution token in CompleteQueryResponse.attribution_token. */
   completionAttributionToken?: string | undefined;
 }
+/** A transaction represents the entire purchase transaction. */
+export interface GoogleCloudRetailV2PurchaseTransaction {
+  /** The transaction ID with a length limit of 128 characters. */
+  id?: string | undefined;
+  /** All the costs associated with the products. These can be manufacturing costs, shipping expenses not borne by the end user, or any other costs, such that: * Profit = revenue - tax - cost */
+  cost?: number | undefined;
+  /** Required. Total non-zero revenue or grand total associated with the transaction. This value include shipping, tax, or other adjustments to total revenue that you want to include as part of your revenue calculations. */
+  revenue?: number | undefined;
+  /** All the taxes associated with the transaction. */
+  tax?: number | undefined;
+  /** Required. Currency code. Use three-character ISO-4217 code. */
+  currencyCode?: string | undefined;
+}
 /** UserEvent captures all metadata information AI Commerce Search API needs to know about how end users interact with customers' website. */
 export interface GoogleCloudRetailV2UserEvent {
-  /** Required. User event type. Allowed values are: * `add-to-cart`: Products being added to cart. * `remove-from-cart`: Products being removed from cart. * `category-page-view`: Special pages such as sale or promotion pages viewed. * `detail-page-view`: Products detail page viewed. * `home-page-view`: Homepage viewed. * `purchase-complete`: User finishing a purchase. * `search`: Product search. * `shopping-cart-page-view`: User viewing a shopping cart. */
-  eventType?: string | undefined;
-  /** Complete URL (window.location.href) of the user's current page. When using the client side event reporting with JavaScript pixel and Google Tag Manager, this value is filled in automatically. Maximum length 5,000 characters. */
-  uri?: string | undefined;
-  /** The main product details related to the event. This field is optional except for the following event types: * `add-to-cart` * `detail-page-view` * `purchase-complete` In a `search` event, this field represents the products returned to the end user on the current page (the end user may have not finished browsing the whole page yet). When a new page is returned to the end user, after pagination/filtering/ordering even for the same query, a new `search` event with different product_details is desired. The end user may have not finished browsing the whole page yet. */
-  productDetails?: GoogleCloudRetailV2ProductDetailList | undefined;
-  /** User information. */
-  userInfo?: GoogleCloudRetailV2UserInfo | undefined;
-  /** The entity for customers that may run multiple different entities, domains, sites or regions, for example, `Google US`, `Google Ads`, `Waymo`, `google.com`, `youtube.com`, etc. We recommend that you set this field to get better per-entity search, completion, and prediction results. */
-  entity?: string | undefined;
-  /** A unique identifier for tracking a visitor session with a length limit of 128 bytes. A session is an aggregation of an end user behavior in a time span. A general guideline to populate the session_id: 1. If user has no activity for 30 min, a new session_id should be assigned. 2. The session_id should be unique across users, suggest use uuid or add visitor_id as prefix. */
-  sessionId?: string | undefined;
+  /** The order in which products are returned. See SearchRequest.order_by for definition and syntax. The value must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. This can only be set for `search` events. Other event types should not set this field. Otherwise, an INVALID_ARGUMENT error is returned. */
+  orderBy?: string | undefined;
+  /** Only required for UserEventService.ImportUserEvents method. Timestamp of when the user event happened. */
+  eventTime?: string | undefined;
+  /** A list of identifiers for the independent experiment groups this user event belongs to. This is used to distinguish between user events associated with different experiment setups (such as by using AI Commerce Search API, or using different recommendation models). */
+  experimentIds?: StringList | undefined;
+  /** Optional. List of panels associated with this event. Used for panel-level impression data. */
+  panels?: GoogleCloudRetailV2PanelInfoList | undefined;
+  /** The main auto-completion details related to the event. This field should be set for `search` event when autocomplete function is enabled and the user clicks a suggestion for search. */
+  completionDetail?: GoogleCloudRetailV2CompletionDetail | undefined;
   /** The ID or name of the associated shopping cart. This ID is used to associate multiple items added or present in the cart before purchase. This can only be set for `add-to-cart`, `purchase-complete`, or `shopping-cart-page-view` events. */
   cartId?: string | undefined;
-  /** Highly recommended for user events that are the result of PredictionService.Predict. This field enables accurate attribution of recommendation model performance. The value must be a valid PredictResponse.attribution_token for user events that are the result of PredictionService.Predict. The value must be a valid SearchResponse.attribution_token for user events that are the result of SearchService.Search. This token enables us to accurately attribute page view or purchase back to the event and the particular predict response containing this clicked/purchased product. If user clicks on product K in the recommendation results, pass PredictResponse.attribution_token as a URL parameter to product K's page. When recording events on product K's page, log the PredictResponse.attribution_token to this field. */
-  attributionToken?: string | undefined;
+  /** Required. User event type. Allowed values are: * `add-to-cart`: Products being added to cart. * `remove-from-cart`: Products being removed from cart. * `category-page-view`: Special pages such as sale or promotion pages viewed. * `detail-page-view`: Products detail page viewed. * `home-page-view`: Homepage viewed. * `purchase-complete`: User finishing a purchase. * `search`: Product search. * `shopping-cart-page-view`: User viewing a shopping cart. */
+  eventType?: string | undefined;
   /** Optional. The categories associated with a category page. To represent the full path of category, use the '>' sign, with one space on each side, to separate different hierarchies. If '>' is part of the category name, replace it with other character(s). Category pages include special pages such as sales or promotions. For instance, a special sale page may have the category hierarchy: "pageCategories" : ["Sales > 2017 Black Friday Deals"]. Required for `category-page-view` events. At least one of search_query or page_categories is required for `search` events. Other event types should not set this field. Otherwise, an INVALID_ARGUMENT error is returned. */
   pageCategories?: StringList | undefined;
+  /** A unique identifier for tracking a visitor session with a length limit of 128 bytes. A session is an aggregation of an end user behavior in a time span. A general guideline to populate the session_id: 1. If user has no activity for 30 min, a new session_id should be assigned. 2. The session_id should be unique across users, suggest use uuid or add visitor_id as prefix. */
+  sessionId?: string | undefined;
   /** Required. A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor log in/out of the website. Don't set the field to the same fixed ID for different users. This mixes the event history of those users together, which results in degraded model quality. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. The field should not contain PII or user-data. We recommend to use Google Analytics [Client ID](https://developers.google.com/analytics/devguides/collection/analyticsjs/field-reference#clientId) for this field. */
   visitorId?: string | undefined;
-  /** The filter syntax consists of an expression language for constructing a predicate from one or more fields of the products being filtered. See SearchRequest.filter for definition and syntax. The value must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
-  filter?: string | undefined;
+  /** The user's search query. See SearchRequest.query for definition. The value must be a UTF-8 encoded string with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. At least one of search_query or page_categories is required for `search` events. Other event types should not set this field. Otherwise, an INVALID_ARGUMENT error is returned. */
+  searchQuery?: string | undefined;
+  /** A transaction represents the entire purchase transaction. Required for `purchase-complete` events. Other event types should not set this field. Otherwise, an INVALID_ARGUMENT error is returned. */
+  purchaseTransaction?: GoogleCloudRetailV2PurchaseTransaction | undefined;
+  /** Highly recommended for user events that are the result of PredictionService.Predict. This field enables accurate attribution of recommendation model performance. The value must be a valid PredictResponse.attribution_token for user events that are the result of PredictionService.Predict. The value must be a valid SearchResponse.attribution_token for user events that are the result of SearchService.Search. This token enables us to accurately attribute page view or purchase back to the event and the particular predict response containing this clicked/purchased product. If user clicks on product K in the recommendation results, pass PredictResponse.attribution_token as a URL parameter to product K's page. When recording events on product K's page, log the PredictResponse.attribution_token to this field. */
+  attributionToken?: string | undefined;
+  /** An integer that specifies the current offset for pagination (the 0-indexed starting location, amongst the products deemed by the API as relevant). See SearchRequest.offset for definition. If this field is negative, an INVALID_ARGUMENT is returned. This can only be set for `search` events. Other event types should not set this field. Otherwise, an INVALID_ARGUMENT error is returned. */
+  offset?: number | undefined;
+  /** User information. */
+  userInfo?: GoogleCloudRetailV2UserInfo | undefined;
   /** Extra user event features to include in the recommendation model. If you provide custom attributes for ingested user events, also include them in the user events that you associate with prediction requests. Custom attribute formatting must be consistent between imported events and events provided with prediction requests. This lets the AI Commerce Search API use those custom attributes when training models and serving predictions, which helps improve recommendation quality. This field needs to pass all below criteria, otherwise an INVALID_ARGUMENT error is returned: * The key must be a UTF-8 encoded string with a length limit of 5,000 characters. * For text attributes, at most 400 values are allowed. Empty values are not allowed. Each value must be a UTF-8 encoded string with a length limit of 256 characters. * For number attributes, at most 400 values are allowed. For product recommendations, an example of extra user information is traffic_channel, which is how a user arrives at the site. Users can arrive at the site by coming to the site directly, coming through Google search, or in other ways. */
   attributes?: GoogleCloudRetailV2CustomAttributeMap | undefined;
   /** A unique ID of a web page view. This should be kept the same for all user events triggered from the same pageview. For example, an item detail page view could trigger multiple events as the user is browsing the page. The `pageViewId` property should be kept the same for all these events so that they can be grouped together properly. When using the client side event reporting with JavaScript pixel and Google Tag Manager, this value is filled in automatically. */
   pageViewId?: string | undefined;
-  /** A transaction represents the entire purchase transaction. Required for `purchase-complete` events. Other event types should not set this field. Otherwise, an INVALID_ARGUMENT error is returned. */
-  purchaseTransaction?: GoogleCloudRetailV2PurchaseTransaction | undefined;
+  /** The filter syntax consists of an expression language for constructing a predicate from one or more fields of the products being filtered. See SearchRequest.filter for definition and syntax. The value must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
+  filter?: string | undefined;
+  /** Complete URL (window.location.href) of the user's current page. When using the client side event reporting with JavaScript pixel and Google Tag Manager, this value is filled in automatically. Maximum length 5,000 characters. */
+  uri?: string | undefined;
   /** The referrer URL of the current page. When using the client side event reporting with JavaScript pixel and Google Tag Manager, this value is filled in automatically. */
   referrerUri?: string | undefined;
-  /** Optional. List of panels associated with this event. Used for panel-level impression data. */
-  panels?: GoogleCloudRetailV2PanelInfoList | undefined;
-  /** A list of identifiers for the independent experiment groups this user event belongs to. This is used to distinguish between user events associated with different experiment setups (such as by using AI Commerce Search API, or using different recommendation models). */
-  experimentIds?: StringList | undefined;
-  /** An integer that specifies the current offset for pagination (the 0-indexed starting location, amongst the products deemed by the API as relevant). See SearchRequest.offset for definition. If this field is negative, an INVALID_ARGUMENT is returned. This can only be set for `search` events. Other event types should not set this field. Otherwise, an INVALID_ARGUMENT error is returned. */
-  offset?: number | undefined;
-  /** Only required for UserEventService.ImportUserEvents method. Timestamp of when the user event happened. */
-  eventTime?: string | undefined;
-  /** The user's search query. See SearchRequest.query for definition. The value must be a UTF-8 encoded string with a length limit of 5,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. At least one of search_query or page_categories is required for `search` events. Other event types should not set this field. Otherwise, an INVALID_ARGUMENT error is returned. */
-  searchQuery?: string | undefined;
-  /** The main auto-completion details related to the event. This field should be set for `search` event when autocomplete function is enabled and the user clicks a suggestion for search. */
-  completionDetail?: GoogleCloudRetailV2CompletionDetail | undefined;
-  /** The order in which products are returned. See SearchRequest.order_by for definition and syntax. The value must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. This can only be set for `search` events. Other event types should not set this field. Otherwise, an INVALID_ARGUMENT error is returned. */
-  orderBy?: string | undefined;
+  /** The entity for customers that may run multiple different entities, domains, sites or regions, for example, `Google US`, `Google Ads`, `Waymo`, `google.com`, `youtube.com`, etc. We recommend that you set this field to get better per-entity search, completion, and prediction results. */
+  entity?: string | undefined;
+  /** The main product details related to the event. This field is optional except for the following event types: * `add-to-cart` * `detail-page-view` * `purchase-complete` In a `search` event, this field represents the products returned to the end user on the current page (the end user may have not finished browsing the whole page yet). When a new page is returned to the end user, after pagination/filtering/ordering even for the same query, a new `search` event with different product_details is desired. The end user may have not finished browsing the whole page yet. */
+  productDetails?: GoogleCloudRetailV2ProductDetailList | undefined;
 }
 export type GoogleCloudRetailV2UserEventList = Array<GoogleCloudRetailV2UserEvent>;
 /** The inline source for the input config for ImportUserEvents method. */
@@ -1652,12 +1652,12 @@ export interface GoogleCloudRetailV2UserEventInlineSource {
 }
 /** The input config source for user events. */
 export interface GoogleCloudRetailV2UserEventInputConfig {
-  /** Required. The Inline source for the input content for UserEvents. */
-  userEventInlineSource?: GoogleCloudRetailV2UserEventInlineSource | undefined;
-  /** Required. Google Cloud Storage location for the input content. */
-  gcsSource?: GoogleCloudRetailV2GcsSource | undefined;
   /** Required. BigQuery input source. */
   bigQuerySource?: GoogleCloudRetailV2BigQuerySource | undefined;
+  /** Required. Google Cloud Storage location for the input content. */
+  gcsSource?: GoogleCloudRetailV2GcsSource | undefined;
+  /** Required. The Inline source for the input content for UserEvents. */
+  userEventInlineSource?: GoogleCloudRetailV2UserEventInlineSource | undefined;
 }
 /** Request message for the ImportUserEvents request. */
 export interface GoogleCloudRetailV2ImportUserEventsRequest {
@@ -1675,77 +1675,77 @@ export interface ImportProjectsLocationsCatalogsUserEventsRequest extends Google
 export interface ListProjectsLocationsCatalogsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Maximum number of Catalogs to return. If unspecified, defaults to 50. The maximum allowed value is 1000. Values above 1000 will be coerced to 1000. If this field is negative, an INVALID_ARGUMENT is returned. */
-  pageSize?: number | undefined;
-  /** Required. The account resource name with an associated location. If the caller does not have permission to list Catalogs under this location, regardless of whether or not this location exists, a PERMISSION_DENIED error is returned. */
-  parent: string;
   /** A page token ListCatalogsResponse.next_page_token, received from a previous CatalogService.ListCatalogs call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to CatalogService.ListCatalogs must match the call that provided the page token. Otherwise, an INVALID_ARGUMENT error is returned. */
   pageToken?: string | undefined;
+  /** Required. The account resource name with an associated location. If the caller does not have permission to list Catalogs under this location, regardless of whether or not this location exists, a PERMISSION_DENIED error is returned. */
+  parent: string;
+  /** Maximum number of Catalogs to return. If unspecified, defaults to 50. The maximum allowed value is 1000. Values above 1000 will be coerced to 1000. If this field is negative, an INVALID_ARGUMENT is returned. */
+  pageSize?: number | undefined;
 }
 /** Configures what level the product should be uploaded with regards to how users will be send events and how predictions will be made. */
 export interface GoogleCloudRetailV2ProductLevelConfig {
-  /** Which field of [Merchant Center Product](/bigquery-transfer/docs/merchant-center-products-schema) should be imported as Product.id. Acceptable values are: * `offerId` (default): Import `offerId` as the product ID. * `itemGroupId`: Import `itemGroupId` as the product ID. Notice that Retail API will choose one item from the ones with the same `itemGroupId`, and use it to represent the item group. If this field is set to an invalid value other than these, an INVALID_ARGUMENT error is returned. If this field is `itemGroupId` and ingestion_product_type is `variant`, an INVALID_ARGUMENT error is returned. See [Product levels](https://cloud.google.com/retail/docs/catalog#product-levels) for more details. */
-  merchantCenterProductIdField?: string | undefined;
   /** The type of Products allowed to be ingested into the catalog. Acceptable values are: * `primary` (default): You can ingest Products of all types. When ingesting a Product, its type will default to Product.Type.PRIMARY if unset. * `variant` (incompatible with Retail Search): You can only ingest Product.Type.VARIANT Products. This means Product.primary_product_id cannot be empty. If this field is set to an invalid value other than these, an INVALID_ARGUMENT error is returned. If this field is `variant` and merchant_center_product_id_field is `itemGroupId`, an INVALID_ARGUMENT error is returned. See [Product levels](https://cloud.google.com/retail/docs/catalog#product-levels) for more details. */
   ingestionProductType?: string | undefined;
+  /** Which field of [Merchant Center Product](/bigquery-transfer/docs/merchant-center-products-schema) should be imported as Product.id. Acceptable values are: * `offerId` (default): Import `offerId` as the product ID. * `itemGroupId`: Import `itemGroupId` as the product ID. Notice that Retail API will choose one item from the ones with the same `itemGroupId`, and use it to represent the item group. If this field is set to an invalid value other than these, an INVALID_ARGUMENT error is returned. If this field is `itemGroupId` and ingestion_product_type is `variant`, an INVALID_ARGUMENT error is returned. See [Product levels](https://cloud.google.com/retail/docs/catalog#product-levels) for more details. */
+  merchantCenterProductIdField?: string | undefined;
 }
 /** The catalog configuration. */
 export interface GoogleCloudRetailV2Catalog {
-  /** Required. Immutable. The fully qualified resource name of the catalog. */
-  name?: string | undefined;
   /** Required. The product level configuration. */
   productLevelConfig?: GoogleCloudRetailV2ProductLevelConfig | undefined;
+  /** Required. Immutable. The fully qualified resource name of the catalog. */
+  name?: string | undefined;
   /** Required. Immutable. The catalog display name. This field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
   displayName?: string | undefined;
 }
 export type GoogleCloudRetailV2CatalogList = Array<GoogleCloudRetailV2Catalog>;
 /** Response for CatalogService.ListCatalogs method. */
 export interface GoogleCloudRetailV2ListCatalogsResponse {
-  /** All the customer's Catalogs. */
-  catalogs?: GoogleCloudRetailV2CatalogList | undefined;
   /** A token that can be sent as ListCatalogsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** All the customer's Catalogs. */
+  catalogs?: GoogleCloudRetailV2CatalogList | undefined;
 }
 export interface ListProjectsLocationsCatalogsBranchesProductsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** A page token ListProductsResponse.next_page_token, received from a previous ProductService.ListProducts call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to ProductService.ListProducts must match the call that provided the page token. Otherwise, an INVALID_ARGUMENT error is returned. */
   pageToken?: string | undefined;
-  /** Required. The parent branch resource name, such as `projects/*\/locations/global/catalogs/default_catalog/branches/0`. Use `default_branch` as the branch ID, to list products under the default branch. If the caller does not have permission to list Products under this branch, regardless of whether or not this branch exists, a PERMISSION_DENIED error is returned. */
-  parent: string;
+  /** Maximum number of Products to return. If unspecified, defaults to 100. The maximum allowed value is 1000. Values above 1000 will be coerced to 1000. If this field is negative, an INVALID_ARGUMENT error is returned. */
+  pageSize?: number | undefined;
   /** The fields of Product to return in the responses. If not set or empty, the following fields are returned: * Product.name * Product.id * Product.title * Product.uri * Product.images * Product.price_info * Product.brands If "*" is provided, all fields are returned. Product.name is always returned no matter what mask is set. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned. */
   readMask?: string | undefined;
   /** A filter to apply on the list results. Supported features: * List all the products under the parent branch if filter is unset. * List Product.Type.VARIANT Products sharing the same Product.Type.PRIMARY Product. For example: `primary_product_id = "some_product_id"` * List Products bundled in a Product.Type.COLLECTION Product. For example: `collection_product_id = "some_product_id"` * List Products with a partibular type. For example: `type = "PRIMARY"` `type = "VARIANT"` `type = "COLLECTION"` If the field is unrecognizable, an INVALID_ARGUMENT error is returned. If the specified Product.Type.PRIMARY Product or Product.Type.COLLECTION Product does not exist, a NOT_FOUND error is returned. */
   filter?: string | undefined;
-  /** Maximum number of Products to return. If unspecified, defaults to 100. The maximum allowed value is 1000. Values above 1000 will be coerced to 1000. If this field is negative, an INVALID_ARGUMENT error is returned. */
-  pageSize?: number | undefined;
+  /** Required. The parent branch resource name, such as `projects/*\/locations/global/catalogs/default_catalog/branches/0`. Use `default_branch` as the branch ID, to list products under the default branch. If the caller does not have permission to list Products under this branch, regardless of whether or not this branch exists, a PERMISSION_DENIED error is returned. */
+  parent: string;
 }
 /** Response message for ProductService.ListProducts method. */
 export interface GoogleCloudRetailV2ListProductsResponse {
-  /** A token that can be sent as ListProductsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The Products. */
   products?: GoogleCloudRetailV2ProductList | undefined;
+  /** A token that can be sent as ListProductsRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCatalogsControlsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListControls` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Required. The catalog resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
-  parent: string;
-  /** Optional. Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. */
-  pageSize?: number | undefined;
   /** Optional. A filter to apply on the list results. Supported features: * List all the products under the parent branch if filter is unset. * List controls that are used in a single ServingConfig: 'serving_config = "boosted_home_page_cvr"' */
   filter?: string | undefined;
+  /** Optional. Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. */
+  pageSize?: number | undefined;
+  /** Required. The catalog resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
+  parent: string;
+  /** Optional. A page token, received from a previous `ListControls` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudRetailV2ControlList = Array<GoogleCloudRetailV2Control>;
 /** Response for ListControls method. */
 export interface GoogleCloudRetailV2ListControlsResponse {
-  /** Pagination token, if not returned indicates the last page. */
-  nextPageToken?: string | undefined;
   /** All the Controls for a given catalog. */
   controls?: GoogleCloudRetailV2ControlList | undefined;
+  /** Pagination token, if not returned indicates the last page. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCatalogsGenerativeQuestionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1763,10 +1763,10 @@ export interface ListProjectsLocationsCatalogsModelsRequest {
   fields?: string | undefined;
   /** Required. The parent for which to list models. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
   parent: string;
-  /** Optional. A page token, received from a previous `ListModels` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListModels` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudRetailV2ModelList = Array<GoogleCloudRetailV2Model>;
 /** Response to a ListModelRequest. */
@@ -1779,24 +1779,24 @@ export interface GoogleCloudRetailV2ListModelsResponse {
 export interface ListProjectsLocationsCatalogsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
 }
@@ -1805,46 +1805,46 @@ export interface ListProjectsLocationsCatalogsServingConfigsRequest {
   fields?: string | undefined;
   /** Required. The catalog resource name. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}` */
   parent: string;
-  /** Optional. A page token, received from a previous `ListServingConfigs` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Optional. Maximum number of results to return. If unspecified, defaults to 100. If a value greater than 100 is provided, at most 100 results are returned. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListServingConfigs` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type GoogleCloudRetailV2ServingConfigList = Array<GoogleCloudRetailV2ServingConfig>;
 /** Response for ListServingConfigs method. */
 export interface GoogleCloudRetailV2ListServingConfigsResponse {
-  /** Pagination token, if not returned indicates the last page. */
-  nextPageToken?: string | undefined;
   /** All the ServingConfigs for a given catalog. */
   servingConfigs?: GoogleCloudRetailV2ServingConfigList | undefined;
+  /** Pagination token, if not returned indicates the last page. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export interface ListProjectsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export interface PatchProjectsLocationsCatalogsRequest extends Omit<
   GoogleCloudRetailV2Catalog,
@@ -1852,10 +1852,10 @@ export interface PatchProjectsLocationsCatalogsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Indicates which fields in the provided Catalog to update. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned. */
-  updateMask?: string | undefined;
   /** Required. Immutable. The fully qualified resource name of the catalog. */
   name: string;
+  /** Optional. Indicates which fields in the provided Catalog to update. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsCatalogsBranchesProductsRequest extends Omit<
   GoogleCloudRetailV2Product,
@@ -1876,10 +1876,10 @@ export interface PatchProjectsLocationsCatalogsControlsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Immutable. Fully qualified name `projects/*\/locations/global/catalogs/*\/controls/*` */
-  name: string;
   /** Indicates which fields in the provided Control to update. The following are NOT supported: * Control.name If not set or empty, all supported fields are updated. */
   updateMask?: string | undefined;
+  /** Immutable. Fully qualified name `projects/*\/locations/global/catalogs/*\/controls/*` */
+  name: string;
 }
 export interface PatchProjectsLocationsCatalogsModelsRequest extends Omit<
   GoogleCloudRetailV2Model,
@@ -1887,10 +1887,10 @@ export interface PatchProjectsLocationsCatalogsModelsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The fully qualified resource name of the model. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` catalog_id has char limit of 50. recommendation_model_id has char limit of 40. */
-  name: string;
   /** Optional. Indicates which fields in the provided 'model' to update. If not set, by default updates all fields. */
   updateMask?: string | undefined;
+  /** Required. The fully qualified resource name of the model. Format: `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/models/{model_id}` catalog_id has char limit of 50. recommendation_model_id has char limit of 40. */
+  name: string;
 }
 export interface PatchProjectsLocationsCatalogsServingConfigsRequest extends Omit<
   GoogleCloudRetailV2ServingConfig,
@@ -1915,20 +1915,20 @@ export interface PauseProjectsLocationsCatalogsModelsRequest {
 }
 /** Request message for Predict method. */
 export interface GoogleCloudRetailV2PredictRequest {
+  /** Required. Context about the user, what they are looking at and what action they took to trigger the predict request. Note that this user event detail won't be ingested to userEvent logs. Thus, a separate userEvent write request is required for event logging. Don't set UserEvent.visitor_id or UserInfo.user_id to the same fixed ID for different users. If you are trying to receive non-personalized recommendations (not recommended; this can negatively impact model performance), instead set UserEvent.visitor_id to a random unique ID and leave UserInfo.user_id unset. */
+  userEvent?: GoogleCloudRetailV2UserEvent | undefined;
   /** Use validate only mode for this prediction query. If set to true, a dummy model will be used that returns arbitrary products. Note that the validate only mode should only be used for testing the API, or if the model is not ready. */
   validateOnly?: boolean | undefined;
+  /** Additional domain specific parameters for the predictions. Allowed values: * `returnProduct`: Boolean. If set to true, the associated product object will be returned in the `results.metadata` field in the prediction response. * `returnScore`: Boolean. If set to true, the prediction 'score' corresponding to each returned product will be set in the `results.metadata` field in the prediction response. The given 'score' indicates the probability of a product being clicked/purchased given the user's context and history. * `strictFiltering`: Boolean. True by default. If set to false, the service will return generic (unfiltered) popular products instead of empty if your filter blocks all prediction results. * `priceRerankLevel`: String. Default empty. If set to be non-empty, then it needs to be one of {'no-price-reranking', 'low-price-reranking', 'medium-price-reranking', 'high-price-reranking'}. This gives request-level control and adjusts prediction results based on product price. * `diversityLevel`: String. Default empty. If set to be non-empty, then it needs to be one of {'no-diversity', 'low-diversity', 'medium-diversity', 'high-diversity', 'auto-diversity'}. This gives request-level control and adjusts prediction results based on product category. * `filterSyntaxV2`: Boolean. False by default. If set to true, the `filter` field is interpreteted according to the new, attribute-based syntax. */
+  params?: DocumentMap | undefined;
+  /** Maximum number of results to return. Set this property to the number of prediction results needed. If zero, the service will choose a reasonable default. The maximum allowed value is 100. Values above 100 will be coerced to 100. */
+  pageSize?: number | undefined;
   /** The labels applied to a resource must meet the following requirements: * Each resource can have multiple labels, up to a maximum of 64. * Each label must be a key-value pair. * Keys have a minimum length of 1 character and a maximum length of 63 characters and cannot be empty. Values can be empty and have a maximum length of 63 characters. * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. All characters must use UTF-8 encoding, and international characters are allowed. * The key portion of a label must be unique. However, you can use the same key with multiple resources. * Keys must start with a lowercase letter or international character. See [Google Cloud Document](https://cloud.google.com/resource-manager/docs/creating-managing-labels#requirements) for more details. */
   labels?: StringMap | undefined;
   /** This field is not used; leave it unset. */
   pageToken?: string | undefined;
   /** Filter for restricting prediction results with a length limit of 5,000 characters. Accepts values for tags and the `filterOutOfStockItems` flag. * Tag expressions. Restricts predictions to products that match all of the specified tags. Boolean operators `OR` and `NOT` are supported if the expression is enclosed in parentheses, and must be separated from the tag values by a space. `-"tagA"` is also supported and is equivalent to `NOT "tagA"`. Tag values must be double quoted UTF-8 encoded strings with a size limit of 1,000 characters. Note: "Recently viewed" models don't support tag filtering at the moment. * filterOutOfStockItems. Restricts predictions to products that do not have a stockState value of OUT_OF_STOCK. Examples: * tag=("Red" OR "Blue") tag="New-Arrival" tag=(NOT "promotional") * filterOutOfStockItems tag=(-"promotional") * filterOutOfStockItems If your filter blocks all prediction results, the API will return *no* results. If instead you want empty result sets to return generic (unfiltered) popular products, set `strictFiltering` to False in `PredictRequest.params`. Note that the API will never return items with storageStatus of "EXPIRED" or "DELETED" regardless of filter choices. If `filterSyntaxV2` is set to true under the `params` field, then attribute-based expressions are expected instead of the above described tag-based syntax. Examples: * (colors: ANY("Red", "Blue")) AND NOT (categories: ANY("Phones")) * (availability: ANY("IN_STOCK")) AND (colors: ANY("Red") OR categories: ANY("Phones")) For more information, see [Filter recommendations](https://cloud.google.com/retail/docs/filter-recs). */
   filter?: string | undefined;
-  /** Additional domain specific parameters for the predictions. Allowed values: * `returnProduct`: Boolean. If set to true, the associated product object will be returned in the `results.metadata` field in the prediction response. * `returnScore`: Boolean. If set to true, the prediction 'score' corresponding to each returned product will be set in the `results.metadata` field in the prediction response. The given 'score' indicates the probability of a product being clicked/purchased given the user's context and history. * `strictFiltering`: Boolean. True by default. If set to false, the service will return generic (unfiltered) popular products instead of empty if your filter blocks all prediction results. * `priceRerankLevel`: String. Default empty. If set to be non-empty, then it needs to be one of {'no-price-reranking', 'low-price-reranking', 'medium-price-reranking', 'high-price-reranking'}. This gives request-level control and adjusts prediction results based on product price. * `diversityLevel`: String. Default empty. If set to be non-empty, then it needs to be one of {'no-diversity', 'low-diversity', 'medium-diversity', 'high-diversity', 'auto-diversity'}. This gives request-level control and adjusts prediction results based on product category. * `filterSyntaxV2`: Boolean. False by default. If set to true, the `filter` field is interpreteted according to the new, attribute-based syntax. */
-  params?: DocumentMap | undefined;
-  /** Required. Context about the user, what they are looking at and what action they took to trigger the predict request. Note that this user event detail won't be ingested to userEvent logs. Thus, a separate userEvent write request is required for event logging. Don't set UserEvent.visitor_id or UserInfo.user_id to the same fixed ID for different users. If you are trying to receive non-personalized recommendations (not recommended; this can negatively impact model performance), instead set UserEvent.visitor_id to a random unique ID and leave UserInfo.user_id unset. */
-  userEvent?: GoogleCloudRetailV2UserEvent | undefined;
-  /** Maximum number of results to return. Set this property to the number of prediction results needed. If zero, the service will choose a reasonable default. The maximum allowed value is 100. Values above 100 will be coerced to 100. */
-  pageSize?: number | undefined;
 }
 export interface PredictProjectsLocationsCatalogsPlacementsRequest extends GoogleCloudRetailV2PredictRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1938,23 +1938,23 @@ export interface PredictProjectsLocationsCatalogsPlacementsRequest extends Googl
 }
 /** PredictionResult represents the recommendation prediction results. */
 export interface GoogleCloudRetailV2PredictResponsePredictionResult {
-  /** Additional product metadata / annotations. Possible values: * `product`: JSON representation of the product. Is set if `returnProduct` is set to true in `PredictRequest.params`. * `score`: Prediction score in double value. Is set if `returnScore` is set to true in `PredictRequest.params`. */
-  metadata?: DocumentMap | undefined;
   /** ID of the recommended product */
   id?: string | undefined;
+  /** Additional product metadata / annotations. Possible values: * `product`: JSON representation of the product. Is set if `returnProduct` is set to true in `PredictRequest.params`. * `score`: Prediction score in double value. Is set if `returnScore` is set to true in `PredictRequest.params`. */
+  metadata?: DocumentMap | undefined;
 }
 export type GoogleCloudRetailV2PredictResponsePredictionResultList =
   Array<GoogleCloudRetailV2PredictResponsePredictionResult>;
 /** Response message for predict method. */
 export interface GoogleCloudRetailV2PredictResponse {
-  /** IDs of products in the request that were missing from the inventory. */
-  missingIds?: StringList | undefined;
   /** A list of recommended products. The order represents the ranking (from the most relevant product to the least). */
   results?: GoogleCloudRetailV2PredictResponsePredictionResultList | undefined;
-  /** True if the validateOnly property was set in the request. */
-  validateOnly?: boolean | undefined;
   /** A unique attribution token. This should be included in the UserEvent logs resulting from this recommendation, which enables accurate attribution of recommendation model performance. */
   attributionToken?: string | undefined;
+  /** IDs of products in the request that were missing from the inventory. */
+  missingIds?: StringList | undefined;
+  /** True if the validateOnly property was set in the request. */
+  validateOnly?: boolean | undefined;
 }
 export interface PredictProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2PredictRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2047,10 +2047,10 @@ export interface RemoveFulfillmentPlacesProjectsLocationsCatalogsBranchesProduct
 }
 /** Request message for ProductService.RemoveLocalInventories method. */
 export interface GoogleCloudRetailV2RemoveLocalInventoriesRequest {
-  /** If set to true, and the Product is not found, the local inventory removal request will still be processed and retained for at most 1 day and processed once the Product is created. If set to false, a NOT_FOUND error is returned if the Product is not found. */
-  allowMissing?: boolean | undefined;
   /** The time when the inventory deletions are issued. Used to prevent out-of-order updates and deletions on local inventory fields. If not provided, the internal system time will be used. */
   removeTime?: string | undefined;
+  /** If set to true, and the Product is not found, the local inventory removal request will still be processed and retained for at most 1 day and processed once the Product is created. If set to false, a NOT_FOUND error is returned if the Product is not found. */
+  allowMissing?: boolean | undefined;
   /** Required. A list of place IDs to have their inventory deleted. At most 3000 place IDs are allowed per request. */
   placeIds?: StringList | undefined;
 }
@@ -2083,30 +2083,6 @@ export interface ResumeProjectsLocationsCatalogsModelsRequest {
   /** Request body */
   body?: GoogleCloudRetailV2PauseModelRequest | undefined;
 }
-/** Product attribute name and numeric interval. */
-export interface GoogleCloudRetailV2ProductAttributeInterval {
-  /** The numeric interval (e.g. [10, 20)) */
-  interval?: GoogleCloudRetailV2Interval | undefined;
-  /** The attribute name (e.g. "length") */
-  name?: string | undefined;
-}
-/** This field specifies the tile information including an attribute key, attribute value. More fields will be added in the future, eg: product id or product counts, etc. */
-export interface GoogleCloudRetailV2Tile {
-  /** The product attribute key-value. */
-  productAttributeValue?: GoogleCloudRetailV2ProductAttributeValue | undefined;
-  /** The product attribute key-numeric interval. */
-  productAttributeInterval?: GoogleCloudRetailV2ProductAttributeInterval | undefined;
-  /** The representative product id for this tile. */
-  representativeProductId?: string | undefined;
-}
-export type GoogleCloudRetailV2TileList = Array<GoogleCloudRetailV2Tile>;
-/** This field specifies tile navigation related parameters. */
-export interface GoogleCloudRetailV2SearchRequestTileNavigationSpec {
-  /** This optional field specifies the tiles which are already clicked in client side. While the feature works without this field set, particularly for an initial query, it is highly recommended to set this field because it can improve the quality of the search response and removes possible duplicate tiles. NOTE: This field is not being used for filtering search products. Client side should also put all the applied tiles in SearchRequest.filter. */
-  appliedTiles?: GoogleCloudRetailV2TileList | undefined;
-  /** This field specifies whether the customer would like to request tile navigation. */
-  tileNavigationRequested?: boolean | undefined;
-}
 /** A list of string values. */
 export interface GoogleCloudRetailV2StringList {
   /** String values. */
@@ -2115,37 +2091,85 @@ export interface GoogleCloudRetailV2StringList {
 export type GoogleCloudRetailV2StringListMap = {
   [key: string]: GoogleCloudRetailV2StringList | undefined;
 };
-export type GoogleCloudRetailV2ProductAttributeValueList =
-  Array<GoogleCloudRetailV2ProductAttributeValue>;
-/** This field specifies the selected answers during the conversational search. */
-export interface GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswerSelectedAnswer {
-  /** This field is deprecated and should not be set. */
-  productAttributeValues?: GoogleCloudRetailV2ProductAttributeValueList | undefined;
-  /** This field specifies the selected answer which is a attribute key-value. */
-  productAttributeValue?: GoogleCloudRetailV2ProductAttributeValue | undefined;
-}
-/** This field specifies the current user answer during the conversational search. This can be either user selected from suggested answers or user input plain text. */
-export interface GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswer {
-  /** This field specifies the selected attributes during the conversational search. This should be a subset of SearchResponse.ConversationalSearchResult.suggested_answers. */
-  selectedAnswer?:
-    | GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswerSelectedAnswer
-    | undefined;
-  /** This field specifies the incremental input text from the user during the conversational search. */
-  textAnswer?: string | undefined;
-}
-/** This field specifies all conversational related parameters addition to traditional retail search. */
-export interface GoogleCloudRetailV2SearchRequestConversationalSearchSpec {
-  /** This field specifies the conversation id, which maintains the state of the conversation between client side and server side. Use the value from the previous SearchResponse.ConversationalSearchResult.conversation_id. For the initial request, this should be empty. */
-  conversationId?: string | undefined;
-  /** This field specifies whether the customer would like to do conversational search. If this field is set to true, conversational related extra information will be returned from server side, including follow-up question, answer options, etc. */
-  followupConversationRequested?: boolean | undefined;
-  /** This field specifies the current user answer during the conversational search. This can be either user selected from suggested answers or user input plain text. */
-  userAnswer?: GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswer | undefined;
-}
 export type GoogleCloudRetailV2SearchRequestSearchModeEnum =
   | "SEARCH_MODE_UNSPECIFIED"
   | "PRODUCT_SEARCH_ONLY"
   | "FACETED_SEARCH_ONLY";
+/** Specifies how a facet is computed. */
+export interface GoogleCloudRetailV2SearchRequestFacetSpecFacetKey {
+  /** Set only if values should be bucketized into intervals. Must be set for facets with numerical values. Must not be set for facet with text values. Maximum number of intervals is 40. For all numerical facet keys that appear in the list of products from the catalog, the percentiles 0, 10, 30, 50, 70, 90, and 100 are computed from their distribution weekly. If the model assigns a high score to a numerical facet key and its intervals are not specified in the search request, these percentiles become the bounds for its intervals and are returned in the response. If the facet key intervals are specified in the request, then the specified intervals are returned instead. */
+  intervals?: GoogleCloudRetailV2IntervalList | undefined;
+  /** Returns the min and max value for each numerical facet intervals. Ignored for textual facets. */
+  returnMinMax?: boolean | undefined;
+  /** Required. Supported textual and numerical facet keys in Product object, over which the facet values are computed. Facet key is case-sensitive. Allowed facet keys when FacetKey.query is not specified: * textual_field = * "brands" * "categories" * "genders" * "ageGroups" * "availability" * "colorFamilies" * "colors" * "sizes" * "materials" * "patterns" * "conditions" * "attributes.key" * "pickupInStore" * "shipToStore" * "sameDayDelivery" * "nextDayDelivery" * "customFulfillment1" * "customFulfillment2" * "customFulfillment3" * "customFulfillment4" * "customFulfillment5" * "inventory(place_id,attributes.key)" * numerical_field = * "price" * "discount" * "rating" * "ratingCount" * "attributes.key" * "inventory(place_id,price)" * "inventory(place_id,original_price)" * "inventory(place_id,attributes.key)" */
+  key?: string | undefined;
+  /** True to make facet keys case insensitive when getting faceting values with prefixes or contains; false otherwise. */
+  caseInsensitive?: boolean | undefined;
+  /** The query that is used to compute facet for the given facet key. When provided, it overrides the default behavior of facet computation. The query syntax is the same as a filter expression. See SearchRequest.filter for detail syntax and limitations. Notice that there is no limitation on FacetKey.key when query is specified. In the response, SearchResponse.Facet.values.value is always "1" and SearchResponse.Facet.values.count is the number of results that match the query. For example, you can set a customized facet for "shipToStore", where FacetKey.key is "customizedShipToStore", and FacetKey.query is "availability: ANY(\"IN_STOCK\") AND shipToStore: ANY(\"123\")". Then the facet counts the products that are both in stock and ship to store "123". */
+  query?: string | undefined;
+  /** The order in which SearchResponse.Facet.values are returned. Allowed values are: * "count desc", which means order by SearchResponse.Facet.values.count descending. * "value desc", which means order by SearchResponse.Facet.values.value descending. Only applies to textual facets. If not set, textual values are sorted in [natural order](https://en.wikipedia.org/wiki/Natural_sort_order); numerical intervals are sorted in the order given by FacetSpec.FacetKey.intervals; FulfillmentInfo.place_ids are sorted in the order given by FacetSpec.FacetKey.restricted_values. */
+  orderBy?: string | undefined;
+  /** Only get facet values that start with the given string prefix. For example, suppose "categories" has three values "Women > Shoe", "Women > Dress" and "Men > Shoe". If set "prefixes" to "Women", the "categories" facet gives only "Women > Shoe" and "Women > Dress". Only supported on textual fields. Maximum is 10. */
+  prefixes?: StringList | undefined;
+  /** Only get facet values that contains the given strings. For example, suppose "categories" has three values "Women > Shoe", "Women > Dress" and "Men > Shoe". If set "contains" to "Shoe", the "categories" facet gives only "Women > Shoe" and "Men > Shoe". Only supported on textual fields. Maximum is 10. */
+  contains?: StringList | undefined;
+  /** Only get facet for the given restricted values. For example, when using "pickupInStore" as key and set restricted values to ["store123", "store456"], only facets for "store123" and "store456" are returned. Only supported on predefined textual fields, custom textual attributes and fulfillments. Maximum is 20. Must be set for the fulfillment facet keys: * pickupInStore * shipToStore * sameDayDelivery * nextDayDelivery * customFulfillment1 * customFulfillment2 * customFulfillment3 * customFulfillment4 * customFulfillment5 */
+  restrictedValues?: StringList | undefined;
+}
+/** A facet specification to perform faceted search. */
+export interface GoogleCloudRetailV2SearchRequestFacetSpec {
+  /** Maximum of facet values that should be returned for this facet. If unspecified, defaults to 50. The maximum allowed value is 300. Values above 300 will be coerced to 300. If this field is negative, an INVALID_ARGUMENT is returned. */
+  limit?: number | undefined;
+  /** List of keys to exclude when faceting. By default, FacetKey.key is not excluded from the filter unless it is listed in this field. Listing a facet key in this field allows its values to appear as facet results, even when they are filtered out of search results. Using this field does not affect what search results are returned. For example, suppose there are 100 products with the color facet "Red" and 200 products with the color facet "Blue". A query containing the filter "colorFamilies:ANY("Red")" and having "colorFamilies" as FacetKey.key would by default return only "Red" products in the search results, and also return "Red" with count 100 as the only color facet. Although there are also blue products available, "Blue" would not be shown as an available facet value. If "colorFamilies" is listed in "excludedFilterKeys", then the query returns the facet values "Red" with count 100 and "Blue" with count 200, because the "colorFamilies" key is now excluded from the filter. Because this field doesn't affect search results, the search results are still correctly filtered to return only "Red" products. A maximum of 100 values are allowed. Otherwise, an INVALID_ARGUMENT error is returned. */
+  excludedFilterKeys?: StringList | undefined;
+  /** Required. The facet key specification. */
+  facetKey?: GoogleCloudRetailV2SearchRequestFacetSpecFacetKey | undefined;
+  /** Enables dynamic position for this facet. If set to true, the position of this facet among all facets in the response is determined by Google Retail Search. It is ordered together with dynamic facets if dynamic facets is enabled. If set to false, the position of this facet in the response is the same as in the request, and it is ranked before the facets with dynamic position enable and all dynamic facets. For example, you may always want to have rating facet returned in the response, but it's not necessarily to always display the rating facet at the top. In that case, you can set enable_dynamic_position to true so that the position of rating facet in response is determined by Google Retail Search. Another example, assuming you have the following facets in the request: * "rating", enable_dynamic_position = true * "price", enable_dynamic_position = false * "brands", enable_dynamic_position = false And also you have a dynamic facets enable, which generates a facet "gender". Then, the final order of the facets in the response can be ("price", "brands", "rating", "gender") or ("price", "brands", "gender", "rating") depends on how Google Retail Search orders "gender" and "rating" facets. However, notice that "price" and "brands" are always ranked at first and second position because their enable_dynamic_position values are false. */
+  enableDynamicPosition?: boolean | undefined;
+}
+export type GoogleCloudRetailV2SearchRequestFacetSpecList =
+  Array<GoogleCloudRetailV2SearchRequestFacetSpec>;
+export type GoogleCloudRetailV2ProductAttributeValueList =
+  Array<GoogleCloudRetailV2ProductAttributeValue>;
+/** This field specifies the selected answers during the conversational search. */
+export interface GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswerSelectedAnswer {
+  /** This field specifies the selected answer which is a attribute key-value. */
+  productAttributeValue?: GoogleCloudRetailV2ProductAttributeValue | undefined;
+  /** This field is deprecated and should not be set. */
+  productAttributeValues?: GoogleCloudRetailV2ProductAttributeValueList | undefined;
+}
+/** This field specifies the current user answer during the conversational search. This can be either user selected from suggested answers or user input plain text. */
+export interface GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswer {
+  /** This field specifies the incremental input text from the user during the conversational search. */
+  textAnswer?: string | undefined;
+  /** This field specifies the selected attributes during the conversational search. This should be a subset of SearchResponse.ConversationalSearchResult.suggested_answers. */
+  selectedAnswer?:
+    | GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswerSelectedAnswer
+    | undefined;
+}
+/** This field specifies all conversational related parameters addition to traditional retail search. */
+export interface GoogleCloudRetailV2SearchRequestConversationalSearchSpec {
+  /** This field specifies the current user answer during the conversational search. This can be either user selected from suggested answers or user input plain text. */
+  userAnswer?: GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswer | undefined;
+  /** This field specifies whether the customer would like to do conversational search. If this field is set to true, conversational related extra information will be returned from server side, including follow-up question, answer options, etc. */
+  followupConversationRequested?: boolean | undefined;
+  /** This field specifies the conversation id, which maintains the state of the conversation between client side and server side. Use the value from the previous SearchResponse.ConversationalSearchResult.conversation_id. For the initial request, this should be empty. */
+  conversationId?: string | undefined;
+}
+export type GoogleCloudRetailV2SearchRequestQueryExpansionSpecConditionEnum =
+  | "CONDITION_UNSPECIFIED"
+  | "DISABLED"
+  | "AUTO";
+/** Specification to determine under which conditions query expansion should occur. */
+export interface GoogleCloudRetailV2SearchRequestQueryExpansionSpec {
+  /** The condition under which query expansion should occur. Default to Condition.DISABLED. */
+  condition?:
+    | GoogleCloudRetailV2SearchRequestQueryExpansionSpecConditionEnum
+    | (string & {})
+    | undefined;
+  /** Whether to pin unexpanded results. The default value is false. If this field is set to true, unexpanded products are always at the top of the search results, followed by the expanded results. */
+  pinUnexpandedResults?: boolean | undefined;
+}
 export type GoogleCloudRetailV2SearchRequestSpellCorrectionSpecModeEnum =
   | "MODE_UNSPECIFIED"
   | "SUGGESTION_ONLY"
@@ -2155,110 +2179,86 @@ export interface GoogleCloudRetailV2SearchRequestSpellCorrectionSpec {
   /** The mode under which spell correction should take effect to replace the original search query. Default to Mode.AUTO. */
   mode?: GoogleCloudRetailV2SearchRequestSpellCorrectionSpecModeEnum | (string & {}) | undefined;
 }
-export type GoogleCloudRetailV2SearchRequestQueryExpansionSpecConditionEnum =
-  | "CONDITION_UNSPECIFIED"
-  | "DISABLED"
-  | "AUTO";
-/** Specification to determine under which conditions query expansion should occur. */
-export interface GoogleCloudRetailV2SearchRequestQueryExpansionSpec {
-  /** Whether to pin unexpanded results. The default value is false. If this field is set to true, unexpanded products are always at the top of the search results, followed by the expanded results. */
-  pinUnexpandedResults?: boolean | undefined;
-  /** The condition under which query expansion should occur. Default to Condition.DISABLED. */
-  condition?:
-    | GoogleCloudRetailV2SearchRequestQueryExpansionSpecConditionEnum
-    | (string & {})
-    | undefined;
+/** Product attribute name and numeric interval. */
+export interface GoogleCloudRetailV2ProductAttributeInterval {
+  /** The attribute name (e.g. "length") */
+  name?: string | undefined;
+  /** The numeric interval (e.g. [10, 20)) */
+  interval?: GoogleCloudRetailV2Interval | undefined;
 }
-/** Specifies how a facet is computed. */
-export interface GoogleCloudRetailV2SearchRequestFacetSpecFacetKey {
-  /** Only get facet values that contains the given strings. For example, suppose "categories" has three values "Women > Shoe", "Women > Dress" and "Men > Shoe". If set "contains" to "Shoe", the "categories" facet gives only "Women > Shoe" and "Men > Shoe". Only supported on textual fields. Maximum is 10. */
-  contains?: StringList | undefined;
-  /** Only get facet for the given restricted values. For example, when using "pickupInStore" as key and set restricted values to ["store123", "store456"], only facets for "store123" and "store456" are returned. Only supported on predefined textual fields, custom textual attributes and fulfillments. Maximum is 20. Must be set for the fulfillment facet keys: * pickupInStore * shipToStore * sameDayDelivery * nextDayDelivery * customFulfillment1 * customFulfillment2 * customFulfillment3 * customFulfillment4 * customFulfillment5 */
-  restrictedValues?: StringList | undefined;
-  /** The query that is used to compute facet for the given facet key. When provided, it overrides the default behavior of facet computation. The query syntax is the same as a filter expression. See SearchRequest.filter for detail syntax and limitations. Notice that there is no limitation on FacetKey.key when query is specified. In the response, SearchResponse.Facet.values.value is always "1" and SearchResponse.Facet.values.count is the number of results that match the query. For example, you can set a customized facet for "shipToStore", where FacetKey.key is "customizedShipToStore", and FacetKey.query is "availability: ANY(\"IN_STOCK\") AND shipToStore: ANY(\"123\")". Then the facet counts the products that are both in stock and ship to store "123". */
-  query?: string | undefined;
-  /** Returns the min and max value for each numerical facet intervals. Ignored for textual facets. */
-  returnMinMax?: boolean | undefined;
-  /** True to make facet keys case insensitive when getting faceting values with prefixes or contains; false otherwise. */
-  caseInsensitive?: boolean | undefined;
-  /** Only get facet values that start with the given string prefix. For example, suppose "categories" has three values "Women > Shoe", "Women > Dress" and "Men > Shoe". If set "prefixes" to "Women", the "categories" facet gives only "Women > Shoe" and "Women > Dress". Only supported on textual fields. Maximum is 10. */
-  prefixes?: StringList | undefined;
-  /** Required. Supported textual and numerical facet keys in Product object, over which the facet values are computed. Facet key is case-sensitive. Allowed facet keys when FacetKey.query is not specified: * textual_field = * "brands" * "categories" * "genders" * "ageGroups" * "availability" * "colorFamilies" * "colors" * "sizes" * "materials" * "patterns" * "conditions" * "attributes.key" * "pickupInStore" * "shipToStore" * "sameDayDelivery" * "nextDayDelivery" * "customFulfillment1" * "customFulfillment2" * "customFulfillment3" * "customFulfillment4" * "customFulfillment5" * "inventory(place_id,attributes.key)" * numerical_field = * "price" * "discount" * "rating" * "ratingCount" * "attributes.key" * "inventory(place_id,price)" * "inventory(place_id,original_price)" * "inventory(place_id,attributes.key)" */
-  key?: string | undefined;
-  /** The order in which SearchResponse.Facet.values are returned. Allowed values are: * "count desc", which means order by SearchResponse.Facet.values.count descending. * "value desc", which means order by SearchResponse.Facet.values.value descending. Only applies to textual facets. If not set, textual values are sorted in [natural order](https://en.wikipedia.org/wiki/Natural_sort_order); numerical intervals are sorted in the order given by FacetSpec.FacetKey.intervals; FulfillmentInfo.place_ids are sorted in the order given by FacetSpec.FacetKey.restricted_values. */
-  orderBy?: string | undefined;
-  /** Set only if values should be bucketized into intervals. Must be set for facets with numerical values. Must not be set for facet with text values. Maximum number of intervals is 40. For all numerical facet keys that appear in the list of products from the catalog, the percentiles 0, 10, 30, 50, 70, 90, and 100 are computed from their distribution weekly. If the model assigns a high score to a numerical facet key and its intervals are not specified in the search request, these percentiles become the bounds for its intervals and are returned in the response. If the facet key intervals are specified in the request, then the specified intervals are returned instead. */
-  intervals?: GoogleCloudRetailV2IntervalList | undefined;
+/** This field specifies the tile information including an attribute key, attribute value. More fields will be added in the future, eg: product id or product counts, etc. */
+export interface GoogleCloudRetailV2Tile {
+  /** The product attribute key-numeric interval. */
+  productAttributeInterval?: GoogleCloudRetailV2ProductAttributeInterval | undefined;
+  /** The product attribute key-value. */
+  productAttributeValue?: GoogleCloudRetailV2ProductAttributeValue | undefined;
+  /** The representative product id for this tile. */
+  representativeProductId?: string | undefined;
 }
-/** A facet specification to perform faceted search. */
-export interface GoogleCloudRetailV2SearchRequestFacetSpec {
-  /** Required. The facet key specification. */
-  facetKey?: GoogleCloudRetailV2SearchRequestFacetSpecFacetKey | undefined;
-  /** Maximum of facet values that should be returned for this facet. If unspecified, defaults to 50. The maximum allowed value is 300. Values above 300 will be coerced to 300. If this field is negative, an INVALID_ARGUMENT is returned. */
-  limit?: number | undefined;
-  /** Enables dynamic position for this facet. If set to true, the position of this facet among all facets in the response is determined by Google Retail Search. It is ordered together with dynamic facets if dynamic facets is enabled. If set to false, the position of this facet in the response is the same as in the request, and it is ranked before the facets with dynamic position enable and all dynamic facets. For example, you may always want to have rating facet returned in the response, but it's not necessarily to always display the rating facet at the top. In that case, you can set enable_dynamic_position to true so that the position of rating facet in response is determined by Google Retail Search. Another example, assuming you have the following facets in the request: * "rating", enable_dynamic_position = true * "price", enable_dynamic_position = false * "brands", enable_dynamic_position = false And also you have a dynamic facets enable, which generates a facet "gender". Then, the final order of the facets in the response can be ("price", "brands", "rating", "gender") or ("price", "brands", "gender", "rating") depends on how Google Retail Search orders "gender" and "rating" facets. However, notice that "price" and "brands" are always ranked at first and second position because their enable_dynamic_position values are false. */
-  enableDynamicPosition?: boolean | undefined;
-  /** List of keys to exclude when faceting. By default, FacetKey.key is not excluded from the filter unless it is listed in this field. Listing a facet key in this field allows its values to appear as facet results, even when they are filtered out of search results. Using this field does not affect what search results are returned. For example, suppose there are 100 products with the color facet "Red" and 200 products with the color facet "Blue". A query containing the filter "colorFamilies:ANY("Red")" and having "colorFamilies" as FacetKey.key would by default return only "Red" products in the search results, and also return "Red" with count 100 as the only color facet. Although there are also blue products available, "Blue" would not be shown as an available facet value. If "colorFamilies" is listed in "excludedFilterKeys", then the query returns the facet values "Red" with count 100 and "Blue" with count 200, because the "colorFamilies" key is now excluded from the filter. Because this field doesn't affect search results, the search results are still correctly filtered to return only "Red" products. A maximum of 100 values are allowed. Otherwise, an INVALID_ARGUMENT error is returned. */
-  excludedFilterKeys?: StringList | undefined;
+export type GoogleCloudRetailV2TileList = Array<GoogleCloudRetailV2Tile>;
+/** This field specifies tile navigation related parameters. */
+export interface GoogleCloudRetailV2SearchRequestTileNavigationSpec {
+  /** This field specifies whether the customer would like to request tile navigation. */
+  tileNavigationRequested?: boolean | undefined;
+  /** This optional field specifies the tiles which are already clicked in client side. While the feature works without this field set, particularly for an initial query, it is highly recommended to set this field because it can improve the quality of the search response and removes possible duplicate tiles. NOTE: This field is not being used for filtering search products. Client side should also put all the applied tiles in SearchRequest.filter. */
+  appliedTiles?: GoogleCloudRetailV2TileList | undefined;
 }
-export type GoogleCloudRetailV2SearchRequestFacetSpecList =
-  Array<GoogleCloudRetailV2SearchRequestFacetSpec>;
 /** Request message for SearchService.Search method. */
 export interface GoogleCloudRetailV2SearchRequest {
-  /** User information. */
-  userInfo?: GoogleCloudRetailV2UserInfo | undefined;
-  /** The specification for personalization. Notice that if both ServingConfig.personalization_spec and SearchRequest.personalization_spec are set. SearchRequest.personalization_spec will override ServingConfig.personalization_spec. */
-  personalizationSpec?: GoogleCloudRetailV2SearchRequestPersonalizationSpec | undefined;
-  /** The order in which products are returned. Products can be ordered by a field in an Product object. Leave it unset if ordered by relevance. OrderBy expression is case-sensitive. For more information, see [Order](https://cloud.google.com/retail/docs/filter-and-order#order). If this field is unrecognizable, an INVALID_ARGUMENT is returned. */
-  orderBy?: string | undefined;
+  /** A 0-indexed integer that specifies the current offset (that is, starting result location, amongst the Products deemed by the API as relevant) in search results. This field is only considered if page_token is unset. If this field is negative, an INVALID_ARGUMENT is returned. */
+  offset?: number | undefined;
   /** The default filter that is applied when a user performs a search without checking any filters on the search page. The filter applied to every search request when quality improvement such as query expansion is needed. In the case a query does not have a sufficient amount of results this filter will be used to determine whether or not to enable the query expansion flow. The original filter will still be used for the query expanded search. This field is strongly recommended to achieve high search quality. For more information about filter syntax, see SearchRequest.filter. */
   canonicalFilter?: string | undefined;
-  /** Optional. The BCP-47 language code, such as "en-US" or "sr-Latn" [list](https://www.unicode.org/cldr/charts/46/summary/root.html). For more information, see [Standardized codes](https://google.aip.dev/143). This field helps to better interpret the query. If a value isn't specified, the query language code is automatically detected, which may not be accurate. */
-  languageCode?: string | undefined;
-  /** Optional. This field specifies tile navigation related parameters. */
-  tileNavigationSpec?: GoogleCloudRetailV2SearchRequestTileNavigationSpec | undefined;
-  /** Optional. An id corresponding to a place, such as a store id or region id. When specified, we use the price from the local inventory with the matching product's LocalInventory.place_id for revenue optimization. Note, the currency of the local inventory's price must match the currency of the product's price. */
-  placeId?: string | undefined;
-  /** Raw search query. If this field is empty, the request is considered a category browsing request and returned results are based on filter and page_categories. */
-  query?: string | undefined;
-  /** Optional. The user attributes that could be used for personalization of search results. * Populate at most 100 key-value pairs per query. * Only supports string keys and repeated string values. * Duplicate keys are not allowed within a single query. Example: user_attributes: [ { key: "pets" value { values: "dog" values: "cat" } }, { key: "state" value { values: "CA" } } ] */
-  userAttributes?: GoogleCloudRetailV2StringListMap | undefined;
   /** Required. A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. This should be the same identifier as UserEvent.visitor_id. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
   visitorId?: string | undefined;
+  /** Optional. The Unicode country/region code (CLDR) of a location, such as "US" and "419" [list](https://www.unicode.org/cldr/charts/46/supplemental/territory_information.html). For more information, see [Standardized codes](https://google.aip.dev/143). If set, then results will be boosted based on the region_code provided. */
+  regionCode?: string | undefined;
+  /** Optional. The user attributes that could be used for personalization of search results. * Populate at most 100 key-value pairs per query. * Only supports string keys and repeated string values. * Duplicate keys are not allowed within a single query. Example: user_attributes: [ { key: "pets" value { values: "dog" values: "cat" } }, { key: "state" value { values: "CA" } } ] */
+  userAttributes?: GoogleCloudRetailV2StringListMap | undefined;
+  /** The order in which products are returned. Products can be ordered by a field in an Product object. Leave it unset if ordered by relevance. OrderBy expression is case-sensitive. For more information, see [Order](https://cloud.google.com/retail/docs/filter-and-order#order). If this field is unrecognizable, an INVALID_ARGUMENT is returned. */
+  orderBy?: string | undefined;
+  /** The search mode of the search request. If not specified, a single search request triggers both product search and faceted search. */
+  searchMode?: GoogleCloudRetailV2SearchRequestSearchModeEnum | (string & {}) | undefined;
+  /** Facet specifications for faceted search. If empty, no facets are returned. A maximum of 200 values are allowed. Otherwise, an INVALID_ARGUMENT error is returned. */
+  facetSpecs?: GoogleCloudRetailV2SearchRequestFacetSpecList | undefined;
   /** Deprecated. Refer to https://cloud.google.com/retail/docs/configs#dynamic to enable dynamic facets. Do not set this field. The specification for dynamically generated facets. Notice that only textual facets can be dynamically generated. */
   dynamicFacetSpec?: GoogleCloudRetailV2SearchRequestDynamicFacetSpec | undefined;
   /** The branch resource name, such as `projects/*\/locations/global/catalogs/default_catalog/branches/0`. Use "default_branch" as the branch ID or leave this field empty, to search products under the default branch. */
   branch?: string | undefined;
-  /** A 0-indexed integer that specifies the current offset (that is, starting result location, amongst the Products deemed by the API as relevant) in search results. This field is only considered if page_token is unset. If this field is negative, an INVALID_ARGUMENT is returned. */
-  offset?: number | undefined;
   /** Optional. This field specifies all conversational related parameters addition to traditional retail search. */
   conversationalSearchSpec?: GoogleCloudRetailV2SearchRequestConversationalSearchSpec | undefined;
-  /** Maximum number of Products to return. If unspecified, defaults to a reasonable value. The maximum allowed value is 120. Values above 120 will be coerced to 120. If this field is negative, an INVALID_ARGUMENT is returned. */
-  pageSize?: number | undefined;
-  /** The filter syntax consists of an expression language for constructing a predicate from one or more fields of the products being filtered. Filter expression is case-sensitive. For more information, see [Filter](https://cloud.google.com/retail/docs/filter-and-order#filter). If this field is unrecognizable, an INVALID_ARGUMENT is returned. */
-  filter?: string | undefined;
-  /** Boost specification to boost certain products. For more information, see [Boost results](https://cloud.google.com/retail/docs/boosting). Notice that if both ServingConfig.boost_control_ids and SearchRequest.boost_spec are set, the boost conditions from both places are evaluated. If a search request matches multiple boost conditions, the final boost score is equal to the sum of the boost scores from all matched boost conditions. */
-  boostSpec?: GoogleCloudRetailV2SearchRequestBoostSpec | undefined;
-  /** The search mode of the search request. If not specified, a single search request triggers both product search and faceted search. */
-  searchMode?: GoogleCloudRetailV2SearchRequestSearchModeEnum | (string & {}) | undefined;
-  /** The spell correction specification that specifies the mode under which spell correction will take effect. */
-  spellCorrectionSpec?: GoogleCloudRetailV2SearchRequestSpellCorrectionSpec | undefined;
-  /** The query expansion specification that specifies the conditions under which query expansion occurs. For more information, see [Query expansion](https://cloud.google.com/retail/docs/result-size#query_expansion). */
-  queryExpansionSpec?: GoogleCloudRetailV2SearchRequestQueryExpansionSpec | undefined;
-  /** Optional. The categories associated with a category page. Must be set for category navigation queries to achieve good search quality. The format should be the same as UserEvent.page_categories; To represent the full path of category, use '>' sign, with one space on each side, to separate different hierarchies. If '>' is part of the category name, replace it with other character(s). Category pages include special pages such as sales or promotions. For instance, a special sale page may have the category hierarchy: "pageCategories" : ["Sales > 2017 Black Friday Deals"]. */
-  pageCategories?: StringList | undefined;
-  /** A page token SearchResponse.next_page_token, received from a previous SearchService.Search call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to SearchService.Search must match the call that provided the page token. Otherwise, an INVALID_ARGUMENT error is returned. */
-  pageToken?: string | undefined;
+  /** Raw search query. If this field is empty, the request is considered a category browsing request and returned results are based on filter and page_categories. */
+  query?: string | undefined;
+  /** Optional. The BCP-47 language code, such as "en-US" or "sr-Latn" [list](https://www.unicode.org/cldr/charts/46/summary/root.html). For more information, see [Standardized codes](https://google.aip.dev/143). This field helps to better interpret the query. If a value isn't specified, the query language code is automatically detected, which may not be accurate. */
+  languageCode?: string | undefined;
   /** The entity for customers that may run multiple different entities, domains, sites or regions, for example, `Google US`, `Google Ads`, `Waymo`, `google.com`, `youtube.com`, etc. If this is set, it should be exactly matched with UserEvent.entity to get search results boosted by entity. */
   entity?: string | undefined;
-  /** Facet specifications for faceted search. If empty, no facets are returned. A maximum of 200 values are allowed. Otherwise, an INVALID_ARGUMENT error is returned. */
-  facetSpecs?: GoogleCloudRetailV2SearchRequestFacetSpecList | undefined;
-  /** Optional. The Unicode country/region code (CLDR) of a location, such as "US" and "419" [list](https://www.unicode.org/cldr/charts/46/supplemental/territory_information.html). For more information, see [Standardized codes](https://google.aip.dev/143). If set, then results will be boosted based on the region_code provided. */
-  regionCode?: string | undefined;
+  /** The filter syntax consists of an expression language for constructing a predicate from one or more fields of the products being filtered. Filter expression is case-sensitive. For more information, see [Filter](https://cloud.google.com/retail/docs/filter-and-order#filter). If this field is unrecognizable, an INVALID_ARGUMENT is returned. */
+  filter?: string | undefined;
+  /** The query expansion specification that specifies the conditions under which query expansion occurs. For more information, see [Query expansion](https://cloud.google.com/retail/docs/result-size#query_expansion). */
+  queryExpansionSpec?: GoogleCloudRetailV2SearchRequestQueryExpansionSpec | undefined;
+  /** The spell correction specification that specifies the mode under which spell correction will take effect. */
+  spellCorrectionSpec?: GoogleCloudRetailV2SearchRequestSpellCorrectionSpec | undefined;
+  /** Optional. The categories associated with a category page. Must be set for category navigation queries to achieve good search quality. The format should be the same as UserEvent.page_categories; To represent the full path of category, use '>' sign, with one space on each side, to separate different hierarchies. If '>' is part of the category name, replace it with other character(s). Category pages include special pages such as sales or promotions. For instance, a special sale page may have the category hierarchy: "pageCategories" : ["Sales > 2017 Black Friday Deals"]. */
+  pageCategories?: StringList | undefined;
+  /** Optional. This field specifies tile navigation related parameters. */
+  tileNavigationSpec?: GoogleCloudRetailV2SearchRequestTileNavigationSpec | undefined;
+  /** User information. */
+  userInfo?: GoogleCloudRetailV2UserInfo | undefined;
+  /** Optional. An id corresponding to a place, such as a store id or region id. When specified, we use the price from the local inventory with the matching product's LocalInventory.place_id for revenue optimization. Note, the currency of the local inventory's price must match the currency of the product's price. */
+  placeId?: string | undefined;
+  /** Maximum number of Products to return. If unspecified, defaults to a reasonable value. The maximum allowed value is 120. Values above 120 will be coerced to 120. If this field is negative, an INVALID_ARGUMENT is returned. */
+  pageSize?: number | undefined;
+  /** The specification for personalization. Notice that if both ServingConfig.personalization_spec and SearchRequest.personalization_spec are set. SearchRequest.personalization_spec will override ServingConfig.personalization_spec. */
+  personalizationSpec?: GoogleCloudRetailV2SearchRequestPersonalizationSpec | undefined;
   /** The labels applied to a resource must meet the following requirements: * Each resource can have multiple labels, up to a maximum of 64. * Each label must be a key-value pair. * Keys have a minimum length of 1 character and a maximum length of 63 characters and cannot be empty. Values can be empty and have a maximum length of 63 characters. * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. All characters must use UTF-8 encoding, and international characters are allowed. * The key portion of a label must be unique. However, you can use the same key with multiple resources. * Keys must start with a lowercase letter or international character. For more information, see [Requirements for labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels#requirements) in the Resource Manager documentation. */
   labels?: StringMap | undefined;
   /** The keys to fetch and rollup the matching variant Products attributes, FulfillmentInfo or LocalInventorys attributes. The attributes from all the matching variant Products or LocalInventorys are merged and de-duplicated. Notice that rollup attributes will lead to extra query latency. Maximum number of keys is 30. For FulfillmentInfo, a fulfillment type and a fulfillment ID must be provided in the format of "fulfillmentType.fulfillmentId". E.g., in "pickupInStore.store123", "pickupInStore" is fulfillment type and "store123" is the store ID. Supported keys are: * colorFamilies * price * originalPrice * discount * variantId * inventory(place_id,price) * inventory(place_id,original_price) * inventory(place_id,attributes.key), where key is any key in the Product.local_inventories.attributes map. * attributes.key, where key is any key in the Product.attributes map. * pickupInStore.id, where id is any FulfillmentInfo.place_ids for FulfillmentInfo.type "pickup-in-store". * shipToStore.id, where id is any FulfillmentInfo.place_ids for FulfillmentInfo.type "ship-to-store". * sameDayDelivery.id, where id is any FulfillmentInfo.place_ids for FulfillmentInfo.type "same-day-delivery". * nextDayDelivery.id, where id is any FulfillmentInfo.place_ids for FulfillmentInfo.type "next-day-delivery". * customFulfillment1.id, where id is any FulfillmentInfo.place_ids for FulfillmentInfo.type "custom-type-1". * customFulfillment2.id, where id is any FulfillmentInfo.place_ids for FulfillmentInfo.type "custom-type-2". * customFulfillment3.id, where id is any FulfillmentInfo.place_ids for FulfillmentInfo.type "custom-type-3". * customFulfillment4.id, where id is any FulfillmentInfo.place_ids for FulfillmentInfo.type "custom-type-4". * customFulfillment5.id, where id is any FulfillmentInfo.place_ids for FulfillmentInfo.type "custom-type-5". If this field is set to an invalid value other than these, an INVALID_ARGUMENT error is returned. */
   variantRollupKeys?: StringList | undefined;
+  /** A page token SearchResponse.next_page_token, received from a previous SearchService.Search call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to SearchService.Search must match the call that provided the page token. Otherwise, an INVALID_ARGUMENT error is returned. */
+  pageToken?: string | undefined;
+  /** Boost specification to boost certain products. For more information, see [Boost results](https://cloud.google.com/retail/docs/boosting). Notice that if both ServingConfig.boost_control_ids and SearchRequest.boost_spec are set, the boost conditions from both places are evaluated. If a search request matches multiple boost conditions, the final boost score is equal to the sum of the boost scores from all matched boost conditions. */
+  boostSpec?: GoogleCloudRetailV2SearchRequestBoostSpec | undefined;
 }
 export interface SearchProjectsLocationsCatalogsPlacementsRequest extends GoogleCloudRetailV2SearchRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2266,117 +2266,6 @@ export interface SearchProjectsLocationsCatalogsPlacementsRequest extends Google
   /** Required. The resource name of the Retail Search serving config, such as `projects/*\/locations/global/catalogs/default_catalog/servingConfigs/default_serving_config` or the name of the legacy placement resource, such as `projects/*\/locations/global/catalogs/default_catalog/placements/default_search`. This field is used to identify the serving config name and the set of models that are used to make the search. */
   placement: string;
 }
-/** This field specifies all related information for tile navigation that will be used in client side. */
-export interface GoogleCloudRetailV2SearchResponseTileNavigationResult {
-  /** The current tiles that are used for tile navigation, sorted by engagement. */
-  tiles?: GoogleCloudRetailV2TileList | undefined;
-}
-/** Metadata for active serving config A/B tests. */
-export interface GoogleCloudRetailV2ExperimentInfoServingConfigExperiment {
-  /** The fully qualified resource name of the serving config `Experiment.VariantArm.serving_config_id` responsible for generating the search response. For example: `projects/*\/locations/*\/catalogs/*\/servingConfigs/*`. */
-  experimentServingConfig?: string | undefined;
-  /** The fully qualified resource name of the original SearchRequest.placement in the search request prior to reassignment by experiment API. For example: `projects/*\/locations/*\/catalogs/*\/servingConfigs/*`. */
-  originalServingConfig?: string | undefined;
-}
-/** Metadata for active A/B testing experiment. */
-export interface GoogleCloudRetailV2ExperimentInfo {
-  /** A/B test between existing Cloud Retail Search ServingConfigs. */
-  servingConfigExperiment?: GoogleCloudRetailV2ExperimentInfoServingConfigExperiment | undefined;
-  /** The fully qualified resource name of the experiment that provides the serving config under test, should an active experiment exist. For example: `projects/*\/locations/global/catalogs/default_catalog/experiments/experiment_id` */
-  experiment?: string | undefined;
-}
-export type GoogleCloudRetailV2ExperimentInfoList = Array<GoogleCloudRetailV2ExperimentInfo>;
-/** Information describing query expansion including whether expansion has occurred. */
-export interface GoogleCloudRetailV2SearchResponseQueryExpansionInfo {
-  /** Number of pinned results. This field will only be set when expansion happens and SearchRequest.QueryExpansionSpec.pin_unexpanded_results is set to true. */
-  pinnedResultCount?: bigint | undefined;
-  /** Bool describing whether query expansion has occurred. */
-  expandedQuery?: boolean | undefined;
-}
-/** A message with a list of double values. */
-export interface GoogleCloudRetailV2DoubleList {
-  /** The list of double values. */
-  values?: DoubleList | undefined;
-}
-export type GoogleCloudRetailV2DoubleListMap = {
-  [key: string]: GoogleCloudRetailV2DoubleList | undefined;
-};
-/** Represents the search results. */
-export interface GoogleCloudRetailV2SearchResponseSearchResult {
-  /** The product data snippet in the search response. Only Product.name is guaranteed to be populated. Product.variants contains the product variants that match the search query. If there are multiple product variants matching the query, top 5 most relevant product variants are returned and ordered by relevancy. If relevancy can be deternmined, use matching_variant_fields to look up matched product variants fields. If relevancy cannot be determined, e.g. when searching "shoe" all products in a shoe product can be a match, 5 product variants are returned but order is meaningless. */
-  product?: GoogleCloudRetailV2Product | undefined;
-  /** Google provided available scores. */
-  modelScores?: GoogleCloudRetailV2DoubleListMap | undefined;
-  /** The count of matched variant Products. */
-  matchingVariantCount?: number | undefined;
-  /** Product.id of the searched Product. */
-  id?: string | undefined;
-  /** The rollup matching variant Product attributes. The key is one of the SearchRequest.variant_rollup_keys. The values are the merged and de-duplicated Product attributes. Notice that the rollup values are respect filter. For example, when filtering by "colorFamilies:ANY(\"red\")" and rollup "colorFamilies", only "red" is returned. For textual and numerical attributes, the rollup values is a list of string or double values with type google.protobuf.ListValue. For example, if there are two variants with colors "red" and "blue", the rollup values are { key: "colorFamilies" value { list_value { values { string_value: "red" } values { string_value: "blue" } } } } For FulfillmentInfo, the rollup values is a double value with type google.protobuf.Value. For example, `{key: "pickupInStore.store1" value { number_value: 10 }}` means a there are 10 variants in this product are available in the store "store1". */
-  variantRollupValues?: DocumentMap | undefined;
-  /** If a variant Product matches the search query, this map indicates which Product fields are matched. The key is the Product.name, the value is a field mask of the matched Product fields. If matched attributes cannot be determined, this map will be empty. For example, a key "sku1" with field mask "products.color_info" indicates there is a match between "sku1" ColorInfo and the query. */
-  matchingVariantFields?: StringMap | undefined;
-  /** Specifies previous events related to this product for this user based on UserEvent with same SearchRequest.visitor_id or UserInfo.user_id. This is set only when SearchRequest.PersonalizationSpec.mode is SearchRequest.PersonalizationSpec.Mode.AUTO. Possible values: * `purchased`: Indicates that this product has been purchased before. */
-  personalLabels?: StringList | undefined;
-}
-export type GoogleCloudRetailV2SearchResponseSearchResultList =
-  Array<GoogleCloudRetailV2SearchResponseSearchResult>;
-/** Additional filter that client side need to apply. */
-export type GoogleCloudRetailV2SearchResponseConversationalSearchResultAdditionalFilter =
-  GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer;
-export type GoogleCloudRetailV2SearchResponseConversationalSearchResultAdditionalFilterList =
-  Array<GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer>;
-/** Suggested answers to the follow-up question. */
-export type GoogleCloudRetailV2SearchResponseConversationalSearchResultSuggestedAnswer =
-  GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer;
-export type GoogleCloudRetailV2SearchResponseConversationalSearchResultSuggestedAnswerList =
-  Array<GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer>;
-/** This field specifies all related information that is needed on client side for UI rendering of conversational retail search. */
-export interface GoogleCloudRetailV2SearchResponseConversationalSearchResult {
-  /** Conversation UUID. This field will be stored in client side storage to maintain the conversation session with server and will be used for next search request's SearchRequest.ConversationalSearchSpec.conversation_id to restore conversation state in server. */
-  conversationId?: string | undefined;
-  /** This field is deprecated but will be kept for backward compatibility. There is expected to have only one additional filter and the value will be the same to the same as field `additional_filter`. */
-  additionalFilters?:
-    | GoogleCloudRetailV2SearchResponseConversationalSearchResultAdditionalFilterList
-    | undefined;
-  /** The current refined query for the conversational search. This field will be used in customer UI that the query in the search bar should be replaced with the refined query. For example, if SearchRequest.query is `dress` and next SearchRequest.ConversationalSearchSpec.UserAnswer.text_answer is `red color`, which does not match any product attribute value filters, the refined query will be `dress, red color`. */
-  refinedQuery?: string | undefined;
-  /** This is the incremental additional filters implied from the current user answer. User should add the suggested addition filters to the previous SearchRequest.filter, and use the merged filter in the follow up search request. */
-  additionalFilter?:
-    | GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer
-    | undefined;
-  /** The follow-up question. e.g., `What is the color?` */
-  followupQuestion?: string | undefined;
-  /** The answer options provided to client for the follow-up question. */
-  suggestedAnswers?:
-    | GoogleCloudRetailV2SearchResponseConversationalSearchResultSuggestedAnswerList
-    | undefined;
-}
-/** A facet value which contains value names and their count. */
-export interface GoogleCloudRetailV2SearchResponseFacetFacetValue {
-  /** The minimum value in the FacetValue.interval. Only supported on numerical facets and returned if SearchRequest.FacetSpec.FacetKey.return_min_max is true. */
-  minValue?: number | undefined;
-  /** Number of items that have this facet value. */
-  count?: bigint | undefined;
-  /** Text value of a facet, such as "Black" for facet "colorFamilies". */
-  value?: string | undefined;
-  /** Interval value for a facet, such as [10, 20) for facet "price". */
-  interval?: GoogleCloudRetailV2Interval | undefined;
-  /** The maximum value in the FacetValue.interval. Only supported on numerical facets and returned if SearchRequest.FacetSpec.FacetKey.return_min_max is true. */
-  maxValue?: number | undefined;
-}
-export type GoogleCloudRetailV2SearchResponseFacetFacetValueList =
-  Array<GoogleCloudRetailV2SearchResponseFacetFacetValue>;
-/** A facet result. */
-export interface GoogleCloudRetailV2SearchResponseFacet {
-  /** Whether the facet is dynamically generated. */
-  dynamicFacet?: boolean | undefined;
-  /** The facet values for this field. */
-  values?: GoogleCloudRetailV2SearchResponseFacetFacetValueList | undefined;
-  /** The key for this facet. E.g., "colorFamilies" or "price" or "attributes.attr1". */
-  key?: string | undefined;
-}
-export type GoogleCloudRetailV2SearchResponseFacetList =
-  Array<GoogleCloudRetailV2SearchResponseFacet>;
 /** List of product ids which have associated pins. */
 export interface GoogleCloudRetailV2PinControlMetadataProductPins {
   /** List of product ids which have associated pins. */
@@ -2392,40 +2281,151 @@ export interface GoogleCloudRetailV2PinControlMetadata {
   /** Map of all matched pins, keyed by pin position. */
   allMatchedPins?: GoogleCloudRetailV2PinControlMetadataProductPinsMap | undefined;
 }
+/** This field specifies all related information for tile navigation that will be used in client side. */
+export interface GoogleCloudRetailV2SearchResponseTileNavigationResult {
+  /** The current tiles that are used for tile navigation, sorted by engagement. */
+  tiles?: GoogleCloudRetailV2TileList | undefined;
+}
+/** Suggested answers to the follow-up question. */
+export type GoogleCloudRetailV2SearchResponseConversationalSearchResultSuggestedAnswer =
+  GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer;
+export type GoogleCloudRetailV2SearchResponseConversationalSearchResultSuggestedAnswerList =
+  Array<GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer>;
+/** Additional filter that client side need to apply. */
+export type GoogleCloudRetailV2SearchResponseConversationalSearchResultAdditionalFilter =
+  GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer;
+export type GoogleCloudRetailV2SearchResponseConversationalSearchResultAdditionalFilterList =
+  Array<GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer>;
+/** This field specifies all related information that is needed on client side for UI rendering of conversational retail search. */
+export interface GoogleCloudRetailV2SearchResponseConversationalSearchResult {
+  /** The follow-up question. e.g., `What is the color?` */
+  followupQuestion?: string | undefined;
+  /** The current refined query for the conversational search. This field will be used in customer UI that the query in the search bar should be replaced with the refined query. For example, if SearchRequest.query is `dress` and next SearchRequest.ConversationalSearchSpec.UserAnswer.text_answer is `red color`, which does not match any product attribute value filters, the refined query will be `dress, red color`. */
+  refinedQuery?: string | undefined;
+  /** Conversation UUID. This field will be stored in client side storage to maintain the conversation session with server and will be used for next search request's SearchRequest.ConversationalSearchSpec.conversation_id to restore conversation state in server. */
+  conversationId?: string | undefined;
+  /** The answer options provided to client for the follow-up question. */
+  suggestedAnswers?:
+    | GoogleCloudRetailV2SearchResponseConversationalSearchResultSuggestedAnswerList
+    | undefined;
+  /** This is the incremental additional filters implied from the current user answer. User should add the suggested addition filters to the previous SearchRequest.filter, and use the merged filter in the follow up search request. */
+  additionalFilter?:
+    | GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAnswer
+    | undefined;
+  /** This field is deprecated but will be kept for backward compatibility. There is expected to have only one additional filter and the value will be the same to the same as field `additional_filter`. */
+  additionalFilters?:
+    | GoogleCloudRetailV2SearchResponseConversationalSearchResultAdditionalFilterList
+    | undefined;
+}
+/** A facet value which contains value names and their count. */
+export interface GoogleCloudRetailV2SearchResponseFacetFacetValue {
+  /** Interval value for a facet, such as [10, 20) for facet "price". */
+  interval?: GoogleCloudRetailV2Interval | undefined;
+  /** The maximum value in the FacetValue.interval. Only supported on numerical facets and returned if SearchRequest.FacetSpec.FacetKey.return_min_max is true. */
+  maxValue?: number | undefined;
+  /** Number of items that have this facet value. */
+  count?: bigint | undefined;
+  /** Text value of a facet, such as "Black" for facet "colorFamilies". */
+  value?: string | undefined;
+  /** The minimum value in the FacetValue.interval. Only supported on numerical facets and returned if SearchRequest.FacetSpec.FacetKey.return_min_max is true. */
+  minValue?: number | undefined;
+}
+export type GoogleCloudRetailV2SearchResponseFacetFacetValueList =
+  Array<GoogleCloudRetailV2SearchResponseFacetFacetValue>;
+/** A facet result. */
+export interface GoogleCloudRetailV2SearchResponseFacet {
+  /** The facet values for this field. */
+  values?: GoogleCloudRetailV2SearchResponseFacetFacetValueList | undefined;
+  /** The key for this facet. E.g., "colorFamilies" or "price" or "attributes.attr1". */
+  key?: string | undefined;
+  /** Whether the facet is dynamically generated. */
+  dynamicFacet?: boolean | undefined;
+}
+export type GoogleCloudRetailV2SearchResponseFacetList =
+  Array<GoogleCloudRetailV2SearchResponseFacet>;
+/** Metadata for active serving config A/B tests. */
+export interface GoogleCloudRetailV2ExperimentInfoServingConfigExperiment {
+  /** The fully qualified resource name of the serving config `Experiment.VariantArm.serving_config_id` responsible for generating the search response. For example: `projects/*\/locations/*\/catalogs/*\/servingConfigs/*`. */
+  experimentServingConfig?: string | undefined;
+  /** The fully qualified resource name of the original SearchRequest.placement in the search request prior to reassignment by experiment API. For example: `projects/*\/locations/*\/catalogs/*\/servingConfigs/*`. */
+  originalServingConfig?: string | undefined;
+}
+/** Metadata for active A/B testing experiment. */
+export interface GoogleCloudRetailV2ExperimentInfo {
+  /** A/B test between existing Cloud Retail Search ServingConfigs. */
+  servingConfigExperiment?: GoogleCloudRetailV2ExperimentInfoServingConfigExperiment | undefined;
+  /** The fully qualified resource name of the experiment that provides the serving config under test, should an active experiment exist. For example: `projects/*\/locations/global/catalogs/default_catalog/experiments/experiment_id` */
+  experiment?: string | undefined;
+}
+export type GoogleCloudRetailV2ExperimentInfoList = Array<GoogleCloudRetailV2ExperimentInfo>;
+/** A message with a list of double values. */
+export interface GoogleCloudRetailV2DoubleList {
+  /** The list of double values. */
+  values?: DoubleList | undefined;
+}
+export type GoogleCloudRetailV2DoubleListMap = {
+  [key: string]: GoogleCloudRetailV2DoubleList | undefined;
+};
+/** Represents the search results. */
+export interface GoogleCloudRetailV2SearchResponseSearchResult {
+  /** The count of matched variant Products. */
+  matchingVariantCount?: number | undefined;
+  /** The rollup matching variant Product attributes. The key is one of the SearchRequest.variant_rollup_keys. The values are the merged and de-duplicated Product attributes. Notice that the rollup values are respect filter. For example, when filtering by "colorFamilies:ANY(\"red\")" and rollup "colorFamilies", only "red" is returned. For textual and numerical attributes, the rollup values is a list of string or double values with type google.protobuf.ListValue. For example, if there are two variants with colors "red" and "blue", the rollup values are { key: "colorFamilies" value { list_value { values { string_value: "red" } values { string_value: "blue" } } } } For FulfillmentInfo, the rollup values is a double value with type google.protobuf.Value. For example, `{key: "pickupInStore.store1" value { number_value: 10 }}` means a there are 10 variants in this product are available in the store "store1". */
+  variantRollupValues?: DocumentMap | undefined;
+  /** Product.id of the searched Product. */
+  id?: string | undefined;
+  /** Specifies previous events related to this product for this user based on UserEvent with same SearchRequest.visitor_id or UserInfo.user_id. This is set only when SearchRequest.PersonalizationSpec.mode is SearchRequest.PersonalizationSpec.Mode.AUTO. Possible values: * `purchased`: Indicates that this product has been purchased before. */
+  personalLabels?: StringList | undefined;
+  /** The product data snippet in the search response. Only Product.name is guaranteed to be populated. Product.variants contains the product variants that match the search query. If there are multiple product variants matching the query, top 5 most relevant product variants are returned and ordered by relevancy. If relevancy can be deternmined, use matching_variant_fields to look up matched product variants fields. If relevancy cannot be determined, e.g. when searching "shoe" all products in a shoe product can be a match, 5 product variants are returned but order is meaningless. */
+  product?: GoogleCloudRetailV2Product | undefined;
+  /** If a variant Product matches the search query, this map indicates which Product fields are matched. The key is the Product.name, the value is a field mask of the matched Product fields. If matched attributes cannot be determined, this map will be empty. For example, a key "sku1" with field mask "products.color_info" indicates there is a match between "sku1" ColorInfo and the query. */
+  matchingVariantFields?: StringMap | undefined;
+  /** Google provided available scores. */
+  modelScores?: GoogleCloudRetailV2DoubleListMap | undefined;
+}
+export type GoogleCloudRetailV2SearchResponseSearchResultList =
+  Array<GoogleCloudRetailV2SearchResponseSearchResult>;
+/** Information describing query expansion including whether expansion has occurred. */
+export interface GoogleCloudRetailV2SearchResponseQueryExpansionInfo {
+  /** Number of pinned results. This field will only be set when expansion happens and SearchRequest.QueryExpansionSpec.pin_unexpanded_results is set to true. */
+  pinnedResultCount?: bigint | undefined;
+  /** Bool describing whether query expansion has occurred. */
+  expandedQuery?: boolean | undefined;
+}
 /** Response message for SearchService.Search method. */
 export interface GoogleCloudRetailV2SearchResponse {
-  /** This field specifies all related information for tile navigation that will be used in client side. */
-  tileNavigationResult?: GoogleCloudRetailV2SearchResponseTileNavigationResult | undefined;
-  /** Metadata related to A/B testing experiment associated with this response. Only exists when an experiment is triggered. */
-  experimentInfo?: GoogleCloudRetailV2ExperimentInfoList | undefined;
-  /** A token that can be sent as SearchRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
-  /** The invalid SearchRequest.BoostSpec.condition_boost_specs that are not applied during serving. */
-  invalidConditionBoostSpecs?:
-    | GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpecList
-    | undefined;
   /** A unique search token. This should be included in the UserEvent logs resulting from this search, which enables accurate attribution of search model performance. */
   attributionToken?: string | undefined;
-  /** Query expansion information for the returned results. */
-  queryExpansionInfo?: GoogleCloudRetailV2SearchResponseQueryExpansionInfo | undefined;
-  /** The URI of a customer-defined redirect page. If redirect action is triggered, no search is performed, and only redirect_uri and attribution_token are set in the response. */
-  redirectUri?: string | undefined;
-  /** The estimated total count of matched items irrespective of pagination. The count of results returned by pagination may be less than the total_size that matches. */
-  totalSize?: number | undefined;
+  /** A token that can be sent as SearchRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** Metadata for pin controls which were applicable to the request. This contains two map fields, one for all matched pins and one for pins which were matched but not applied. The two maps are keyed by pin position, and the values are the product ids which were matched to that pin. */
+  pinControlMetadata?: GoogleCloudRetailV2PinControlMetadata | undefined;
   /** The fully qualified resource name of applied [controls](https://cloud.google.com/retail/docs/serving-control-rules). */
   appliedControls?: StringList | undefined;
-  /** A list of matched items. The order represents the ranking. */
-  results?: GoogleCloudRetailV2SearchResponseSearchResultList | undefined;
+  /** The estimated total count of matched items irrespective of pagination. The count of results returned by pagination may be less than the total_size that matches. */
+  totalSize?: number | undefined;
+  /** This field specifies all related information for tile navigation that will be used in client side. */
+  tileNavigationResult?: GoogleCloudRetailV2SearchResponseTileNavigationResult | undefined;
+  /** Contains the spell corrected query, if found. The search results are based on corrected_query by default. However, if SearchRequest.SpellCorrectionSpec.mode is set to SearchRequest.SpellCorrectionSpec.Mode.SUGGESTION_ONLY, the original query is used for search. */
+  correctedQuery?: string | undefined;
+  /** The URI of a customer-defined redirect page. If redirect action is triggered, no search is performed, and only redirect_uri and attribution_token are set in the response. */
+  redirectUri?: string | undefined;
   /** This field specifies all related information that is needed on client side for UI rendering of conversational retail search. */
   conversationalSearchResult?:
     | GoogleCloudRetailV2SearchResponseConversationalSearchResult
     | undefined;
   /** Results of facets requested by user. */
   facets?: GoogleCloudRetailV2SearchResponseFacetList | undefined;
-  /** Contains the spell corrected query, if found. The search results are based on corrected_query by default. However, if SearchRequest.SpellCorrectionSpec.mode is set to SearchRequest.SpellCorrectionSpec.Mode.SUGGESTION_ONLY, the original query is used for search. */
-  correctedQuery?: string | undefined;
-  /** Metadata for pin controls which were applicable to the request. This contains two map fields, one for all matched pins and one for pins which were matched but not applied. The two maps are keyed by pin position, and the values are the product ids which were matched to that pin. */
-  pinControlMetadata?: GoogleCloudRetailV2PinControlMetadata | undefined;
+  /** Metadata related to A/B testing experiment associated with this response. Only exists when an experiment is triggered. */
+  experimentInfo?: GoogleCloudRetailV2ExperimentInfoList | undefined;
+  /** A list of matched items. The order represents the ranking. */
+  results?: GoogleCloudRetailV2SearchResponseSearchResultList | undefined;
+  /** Query expansion information for the returned results. */
+  queryExpansionInfo?: GoogleCloudRetailV2SearchResponseQueryExpansionInfo | undefined;
+  /** The invalid SearchRequest.BoostSpec.condition_boost_specs that are not applied during serving. */
+  invalidConditionBoostSpecs?:
+    | GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpecList
+    | undefined;
 }
 export interface SearchProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2SearchRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2435,10 +2435,10 @@ export interface SearchProjectsLocationsCatalogsServingConfigsRequest extends Go
 }
 /** Request message to set a specified branch as new default_branch. */
 export interface GoogleCloudRetailV2SetDefaultBranchRequest {
-  /** Some note on this request, this can be retrieved by CatalogService.GetDefaultBranch before next valid default branch set occurs. This field must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
-  note?: string | undefined;
   /** If set to true, it permits switching to a branch with branch_id even if it has no sufficient active products. */
   force?: boolean | undefined;
+  /** Some note on this request, this can be retrieved by CatalogService.GetDefaultBranch before next valid default branch set occurs. This field must be a UTF-8 encoded string with a length limit of 1,000 characters. Otherwise, an INVALID_ARGUMENT error is returned. */
+  note?: string | undefined;
   /** The final component of the resource name of a branch. This field must be one of "0", "1" or "2". Otherwise, an INVALID_ARGUMENT error is returned. If there are no sufficient active products in the targeted branch and force is not set, a FAILED_PRECONDITION error is returned. */
   branchId?: string | undefined;
 }
@@ -2450,12 +2450,12 @@ export interface SetDefaultBranchProjectsLocationsCatalogsRequest extends Google
 }
 /** Request message for ProductService.SetInventory method. */
 export interface GoogleCloudRetailV2SetInventoryRequest {
-  /** The time when the request is issued, used to prevent out-of-order updates on inventory fields with the last update time recorded. If not provided, the internal system time will be used. */
-  setTime?: string | undefined;
   /** If set to true, and the Product with name Product.name is not found, the inventory update will still be processed and retained for at most 1 day until the Product is created. If set to false, a NOT_FOUND error is returned if the Product is not found. */
   allowMissing?: boolean | undefined;
   /** Indicates which inventory fields in the provided Product to update. At least one field must be provided. If an unsupported or unknown field is provided, an INVALID_ARGUMENT error is returned and the entire update will be ignored. */
   setMask?: string | undefined;
+  /** The time when the request is issued, used to prevent out-of-order updates on inventory fields with the last update time recorded. If not provided, the internal system time will be used. */
+  setTime?: string | undefined;
   /** Required. The inventory information to update. The allowable fields to update are: * Product.price_info * Product.availability * Product.available_quantity * Product.fulfillment_info The updated inventory fields must be specified in SetInventoryRequest.set_mask. If SetInventoryRequest.inventory.name is empty or invalid, an INVALID_ARGUMENT error is returned. If the caller does not have permission to update the Product named in Product.name, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the Product to update does not have existing inventory information, the provided inventory information will be inserted. If the Product to update has existing inventory information, the provided inventory information will be merged while respecting the last update time for each inventory field, using the provided or default value for SetInventoryRequest.set_time. The caller can replace place IDs for a subset of fulfillment types in the following ways: * Adds "fulfillment_info" in SetInventoryRequest.set_mask * Specifies only the desired fulfillment types and corresponding place IDs to update in SetInventoryRequest.inventory.fulfillment_info The caller can clear all place IDs from a subset of fulfillment types in the following ways: * Adds "fulfillment_info" in SetInventoryRequest.set_mask * Specifies only the desired fulfillment types to clear in SetInventoryRequest.inventory.fulfillment_info * Checks that only the desired fulfillment info types have empty SetInventoryRequest.inventory.fulfillment_info.place_ids The last update time is recorded for the following inventory fields: * Product.price_info * Product.availability * Product.available_quantity * Product.fulfillment_info If a full overwrite of inventory information while ignoring timestamps is needed, ProductService.UpdateProduct should be invoked instead. */
   inventory?: GoogleCloudRetailV2Product | undefined;
 }
@@ -2481,10 +2481,10 @@ export interface UpdateAttributesConfigProjectsLocationsCatalogsRequest extends 
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Immutable. The fully qualified resource name of the attribute config. Format: `projects/*\/locations/*\/catalogs/*\/attributesConfig` */
-  name: string;
   /** Optional. Indicates which fields in the provided AttributesConfig to update. The following is the only supported field: * AttributesConfig.catalog_attributes If not set, all supported fields are updated. */
   updateMask?: string | undefined;
+  /** Required. Immutable. The fully qualified resource name of the attribute config. Format: `projects/*\/locations/*\/catalogs/*\/attributesConfig` */
+  name: string;
 }
 export interface UpdateCompletionConfigProjectsLocationsCatalogsRequest extends Omit<
   GoogleCloudRetailV2CompletionConfig,
@@ -2503,10 +2503,10 @@ export interface UpdateConversationalSearchCustomizationConfigProjectsLocationsC
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Indicates which fields in the provided ConversationalSearchCustomizationConfig to update. If not set or empty, all supported fields are updated. */
-  updateMask?: string | undefined;
   /** Required. Resource name of the catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
   catalog: string;
+  /** Optional. Indicates which fields in the provided ConversationalSearchCustomizationConfig to update. If not set or empty, all supported fields are updated. */
+  updateMask?: string | undefined;
 }
 export interface UpdateGenerativeQuestionFeatureProjectsLocationsCatalogsRequest extends Omit<
   GoogleCloudRetailV2GenerativeQuestionsFeatureConfig,
@@ -2525,18 +2525,18 @@ export interface UpdateGenerativeQuestionProjectsLocationsCatalogsRequest extend
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Resource name of the catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
-  catalog: string;
   /** Optional. Indicates which fields in the provided GenerativeQuestionConfig to update. The following are NOT supported: * GenerativeQuestionConfig.frequency If not set or empty, all supported fields are updated. */
   updateMask?: string | undefined;
+  /** Required. Resource name of the catalog. Format: projects/{project}/locations/{location}/catalogs/{catalog} */
+  catalog: string;
 }
 export interface WriteProjectsLocationsCatalogsUserEventsRequest extends GoogleCloudRetailV2UserEvent {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent catalog resource name, such as `projects/1234/locations/global/catalogs/default_catalog`. */
-  parent: string;
   /** If set to true, the user event will be written asynchronously after validation, and the API will respond without waiting for the write. Therefore, silent failures can occur even if the API returns success. In case of silent failures, error messages can be found in Stackdriver logs. */
   writeAsync?: boolean | undefined;
+  /** Required. The parent catalog resource name, such as `projects/1234/locations/global/catalogs/default_catalog`. */
+  parent: string;
 }
 export type AddCatalogAttributeProjectsLocationsCatalogsAttributesConfigError =
   | NotFound
@@ -4420,11 +4420,11 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ets: S.optional(S.BigInt.pipe(T.BigIntString())),
-          rawJson: S.optional(S.String),
           prebuiltRule: S.optional(S.String),
           userEvent: S.optional(S.String),
           uri: S.optional(S.String),
+          rawJson: S.optional(S.String),
+          ets: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CollectUserEventRequest" });
     case 1:
@@ -4446,9 +4446,9 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contentType: S.optional(S.String),
-          extensions: S.optional(__S(2976, __c93, 0)),
           data: S.optional(S.String),
+          extensions: S.optional(__S(2976, __c93, 0)),
+          contentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleApiHttpBody" });
   }
@@ -4459,14 +4459,14 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          languageCodes: S.optional(__S(1920, __c60, 0).pipe(T.Query())),
           maxSuggestions: S.optional(S.Number.pipe(T.Query())),
-          deviceType: S.optional(S.String.pipe(T.Query())),
-          enableAttributeSuggestions: S.optional(S.Boolean.pipe(T.Query())),
+          languageCodes: S.optional(__S(1920, __c60, 0).pipe(T.Query())),
           dataset: S.optional(S.String.pipe(T.Query())),
-          visitorId: S.optional(S.String.pipe(T.Query())),
+          deviceType: S.optional(S.String.pipe(T.Query())),
           catalog: S.String.pipe(T.Label()),
+          query: S.optional(S.String.pipe(T.Query())),
+          enableAttributeSuggestions: S.optional(S.Boolean.pipe(T.Query())),
+          visitorId: S.optional(S.String.pipe(T.Query())),
           entity: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4479,35 +4479,35 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          recentSearch: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2CompleteQueryResponseRecentSearchResult" });
+    case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           suggestions: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CompleteQueryResponseAttributeResult" });
-    case 2:
-      return S.Record(S.String, __S(33, __c1, 1));
-    case 3:
+    case 4:
+      return S.Record(S.String, __S(35, __c1, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           attributes: S.optional(__S(3266, __c102, 2)),
           suggestion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CompleteQueryResponseCompletionResult" });
-    case 4:
-      return S.Array(__S(35, __c1, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          recentSearch: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2CompleteQueryResponseRecentSearchResult" });
     case 6:
       return S.Array(__S(37, __c1, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          attributeResults: S.optional(__S(34, __c1, 2)),
           attributionToken: S.optional(S.String),
-          completionResults: S.optional(__S(36, __c1, 4)),
-          recentSearchResults: S.optional(__S(38, __c1, 6)),
+          recentSearchResults: S.optional(__S(34, __c1, 2)),
+          attributeResults: S.optional(__S(36, __c1, 4)),
+          completionResults: S.optional(__S(38, __c1, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CompleteQueryResponse" });
   }
@@ -4537,52 +4537,52 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          threshold: S.optional(S.String),
-          category: S.optional(S.String),
-          method: S.optional(S.String),
+          textAnswer: S.optional(S.String),
+          selectedAnswer: S.optional(__S(193, __c6, 1)),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SafetySetting" });
+      ).annotate({ identifier: "GoogleCloudRetailV2ConversationalSearchRequestUserAnswer" });
     case 1:
-      return S.Array(__S(96, __c3, 0));
+      return S.suspend(() =>
+        S.Struct({
+          conversationalFilteringMode: S.optional(S.String),
+          userAnswer: S.optional(__S(96, __c3, 0)),
+          enableConversationalFiltering: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpec",
+      });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          boostSpec: S.optional(__S(194, __c6, 2)),
+          boostSpec: S.optional(__S(196, __c6, 4)),
           canonicalFilter: S.optional(S.String),
-          filter: S.optional(S.String),
           sortBy: S.optional(S.String),
+          filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ConversationalSearchRequestSearchParams" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          selectedAnswer: S.optional(__S(196, __c6, 4)),
-          textAnswer: S.optional(S.String),
+          category: S.optional(S.String),
+          method: S.optional(S.String),
+          threshold: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2ConversationalSearchRequestUserAnswer" });
+      ).annotate({ identifier: "GoogleCloudRetailV2SafetySetting" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          conversationalFilteringMode: S.optional(S.String),
-          enableConversationalFiltering: S.optional(S.Boolean),
-          userAnswer: S.optional(__S(99, __c3, 3)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpec",
-      });
+      return S.Array(__S(99, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          userInfo: S.optional(__S(160, __c5, 0)),
-          branch: S.optional(S.String),
-          safetySettings: S.optional(__S(97, __c3, 1)),
-          searchParams: S.optional(__S(98, __c3, 2)),
-          conversationalFilteringSpec: S.optional(__S(100, __c3, 4)),
           query: S.optional(S.String),
+          conversationalFilteringSpec: S.optional(__S(97, __c3, 1)),
+          searchParams: S.optional(__S(98, __c3, 2)),
+          userInfo: S.optional(__S(160, __c5, 0)),
           pageCategories: S.optional(__S(1920, __c60, 0)),
-          conversationId: S.optional(S.String),
-          userLabels: S.optional(__S(128, __c4, 0)),
           visitorId: S.optional(S.String),
+          branch: S.optional(S.String),
+          safetySettings: S.optional(__S(100, __c3, 4)),
+          userLabels: S.optional(__S(128, __c4, 0)),
+          conversationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ConversationalSearchRequest" });
     case 6:
@@ -4595,30 +4595,30 @@ function __c3(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2ConversationalSearchResponseRefinedSearch" });
-    case 8:
-      return S.Array(__S(103, __c3, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          additionalFilter: S.optional(__S(196, __c6, 4)),
           followupQuestion: S.optional(__S(102, __c3, 6)),
+          additionalFilter: S.optional(__S(193, __c6, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudRetailV2ConversationalSearchResponseConversationalFilteringResult",
       });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2ConversationalSearchResponseRefinedSearch" });
+    case 9:
+      return S.Array(__S(104, __c3, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          conversationalTextResponse: S.optional(S.String),
-          userQueryTypes: S.optional(__S(1920, __c60, 0)),
+          conversationalFilteringResult: S.optional(__S(103, __c3, 7)),
           conversationId: S.optional(S.String),
+          userQueryTypes: S.optional(__S(1920, __c60, 0)),
+          conversationalTextResponse: S.optional(S.String),
           followupQuestion: S.optional(__S(102, __c3, 6)),
-          refinedSearch: S.optional(__S(104, __c3, 8)),
-          conversationalFilteringResult: S.optional(__S(105, __c3, 9)),
+          refinedSearch: S.optional(__S(105, __c3, 9)),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ConversationalSearchResponse" });
   }
@@ -4634,9 +4634,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          userAgent: S.optional(S.String),
           directUserRequest: S.optional(S.Boolean),
           ipAddress: S.optional(S.String),
-          userAgent: S.optional(S.String),
           userId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2UserInfo" });
@@ -4647,36 +4647,36 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          boost: S.optional(S.Number),
-          condition: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpec" });
-    case 1:
-      return S.Array(__S(192, __c6, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          conditionBoostSpecs: S.optional(__S(193, __c6, 1)),
-          skipBoostSpecValidation: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestBoostSpec" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
           value: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ProductAttributeValue" });
-    case 4:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          productAttributeValue: S.optional(__S(195, __c6, 3)),
+          productAttributeValue: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudRetailV2ConversationalSearchRequestUserAnswerSelectedAnswer",
       });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          boost: S.optional(S.Number),
+          condition: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpec" });
+    case 3:
+      return S.Array(__S(194, __c6, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          skipBoostSpecValidation: S.optional(S.Boolean),
+          conditionBoostSpecs: S.optional(__S(195, __c6, 3)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestBoostSpec" });
     case 5:
-      return S.Array(__S(196, __c6, 4));
+      return S.Array(__S(193, __c6, 1));
   }
 }
 function __c7(j: number): any {
@@ -4709,8 +4709,8 @@ function __c8(j: number): any {
           __S(298, __c9, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             productId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4727,91 +4727,91 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          placeIds: S.optional(__S(1920, __c60, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2FulfillmentInfo" });
-    case 1:
-      return S.Array(__S(288, __c9, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          height: S.optional(S.Number),
-          uri: S.optional(S.String),
-          width: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2Image" });
-    case 3:
-      return S.Array(__S(290, __c9, 2));
-    case 4:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(298, __c9, 10)));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          genders: S.optional(__S(1920, __c60, 0)),
-          ageGroups: S.optional(__S(1920, __c60, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2Audience" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          promotionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2Promotion" });
-    case 7:
-      return S.Array(__S(294, __c9, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
+          ratingCount: S.optional(S.Number),
           averageRating: S.optional(S.Number),
           ratingHistogram: S.optional(__S(3264, __c102, 0)),
-          ratingCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2Rating" });
-    case 9:
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          placeIds: S.optional(__S(1920, __c60, 0)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2FulfillmentInfo" });
+    case 2:
+      return S.Array(__S(289, __c9, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           colors: S.optional(__S(1920, __c60, 0)),
           colorFamilies: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ColorInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          promotionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2Promotion" });
+    case 5:
+      return S.Array(__S(292, __c9, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          width: S.optional(S.Number),
+          height: S.optional(S.Number),
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2Image" });
+    case 7:
+      return S.Array(__S(294, __c9, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          ageGroups: S.optional(__S(1920, __c60, 0)),
+          genders: S.optional(__S(1920, __c60, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2Audience" });
+    case 9:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(298, __c9, 10)));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          fulfillmentInfo: S.optional(__S(289, __c9, 1)),
-          categories: S.optional(__S(1920, __c60, 0)),
-          expireTime: S.optional(S.String),
-          availableQuantity: S.optional(S.Number),
           description: S.optional(S.String),
-          availableTime: S.optional(S.String),
-          uri: S.optional(S.String),
-          gtin: S.optional(S.String),
-          publishTime: S.optional(S.String),
-          title: S.optional(S.String),
-          collectionMemberIds: S.optional(__S(1920, __c60, 0)),
-          tags: S.optional(__S(1920, __c60, 0)),
-          images: S.optional(__S(291, __c9, 3)),
-          brands: S.optional(__S(1920, __c60, 0)),
-          availability: S.optional(S.String),
-          type: S.optional(S.String),
-          priceInfo: S.optional(__S(3297, __c103, 1)),
-          ttl: S.optional(S.String),
-          primaryProductId: S.optional(S.String),
-          variants: S.optional(__S(292, __c9, 4)),
-          conditions: S.optional(__S(1920, __c60, 0)),
-          retrievableFields: S.optional(S.String),
-          patterns: S.optional(__S(1920, __c60, 0)),
+          rating: S.optional(__S(288, __c9, 0)),
           sizes: S.optional(__S(1920, __c60, 0)),
-          audience: S.optional(__S(293, __c9, 5)),
-          languageCode: S.optional(S.String),
-          localInventories: S.optional(__S(3299, __c103, 3)),
-          promotions: S.optional(__S(295, __c9, 7)),
+          fulfillmentInfo: S.optional(__S(290, __c9, 2)),
+          ttl: S.optional(S.String),
+          gtin: S.optional(S.String),
+          conditions: S.optional(__S(1920, __c60, 0)),
+          availability: S.optional(S.String),
+          availableQuantity: S.optional(S.Number),
+          attributes: S.optional(__S(3266, __c102, 2)),
+          uri: S.optional(S.String),
+          colorInfo: S.optional(__S(291, __c9, 3)),
+          categories: S.optional(__S(1920, __c60, 0)),
+          patterns: S.optional(__S(1920, __c60, 0)),
+          retrievableFields: S.optional(S.String),
+          primaryProductId: S.optional(S.String),
+          availableTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          type: S.optional(S.String),
+          promotions: S.optional(__S(293, __c9, 5)),
+          title: S.optional(S.String),
+          images: S.optional(__S(295, __c9, 7)),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          rating: S.optional(__S(296, __c9, 8)),
           materials: S.optional(__S(1920, __c60, 0)),
-          attributes: S.optional(__S(3266, __c102, 2)),
-          colorInfo: S.optional(__S(297, __c9, 9)),
+          brands: S.optional(__S(1920, __c60, 0)),
+          priceInfo: S.optional(__S(3297, __c103, 1)),
+          tags: S.optional(__S(1920, __c60, 0)),
+          languageCode: S.optional(S.String),
+          publishTime: S.optional(S.String),
+          audience: S.optional(__S(296, __c9, 8)),
+          collectionMemberIds: S.optional(__S(1920, __c60, 0)),
+          variants: S.optional(__S(297, __c9, 9)),
+          localInventories: S.optional(__S(3299, __c103, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2Product" });
   }
@@ -4842,65 +4842,46 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          redirectUri: S.optional(S.String),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2RuleRedirectAction" });
+      ).annotate({ identifier: "GoogleCloudRetailV2ConditionTimeRange" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          queryTerms: S.optional(__S(1920, __c60, 0)),
-          onewayTerms: S.optional(__S(1920, __c60, 0)),
-          synonyms: S.optional(__S(1920, __c60, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2RuleOnewaySynonymsAction" });
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributeNames: S.optional(__S(1920, __c60, 0)),
+          value: S.optional(S.String),
+          fullMatch: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2RuleRemoveFacetAction" });
+      ).annotate({ identifier: "GoogleCloudRetailV2ConditionQueryTerm" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          boost: S.optional(S.Number),
-          productsFilter: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2RuleBoostAction" });
+      return S.Array(__S(354, __c11, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pinMap: S.optional(__S(128, __c4, 0)),
+          activeTimeRange: S.optional(__S(353, __c11, 1)),
+          queryTerms: S.optional(__S(355, __c11, 3)),
+          pageCategories: S.optional(__S(1920, __c60, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2RulePinAction" });
+      ).annotate({ identifier: "GoogleCloudRetailV2Condition" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          replacementTerm: S.optional(S.String),
           queryTerms: S.optional(__S(1920, __c60, 0)),
+          replacementTerm: S.optional(S.String),
           term: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2RuleReplacementAction" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          synonyms: S.optional(__S(1920, __c60, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2RuleTwowaySynonymsAction" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2RuleFilterAction" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
+          doNotAssociateTerms: S.optional(__S(1920, __c60, 0)),
           queryTerms: S.optional(__S(1920, __c60, 0)),
           terms: S.optional(__S(1920, __c60, 0)),
-          doNotAssociateTerms: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2RuleDoNotAssociateAction" });
-    case 9:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           position: S.optional(S.Number),
@@ -4909,14 +4890,28 @@ function __c11(j: number): any {
       ).annotate({
         identifier: "GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustment",
       });
+    case 8:
+      return S.Array(__S(359, __c11, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          facetPositionAdjustments: S.optional(__S(360, __c11, 8)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2RuleForceReturnFacetAction" });
     case 10:
-      return S.Array(__S(361, __c11, 9));
+      return S.suspend(() =>
+        S.Struct({
+          onewayTerms: S.optional(__S(1920, __c60, 0)),
+          synonyms: S.optional(__S(1920, __c60, 0)),
+          queryTerms: S.optional(__S(1920, __c60, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2RuleOnewaySynonymsAction" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          facetPositionAdjustments: S.optional(__S(362, __c11, 10)),
+          filter: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2RuleForceReturnFacetAction" });
+      ).annotate({ identifier: "GoogleCloudRetailV2RuleFilterAction" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -4926,55 +4921,60 @@ function __c11(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
+          productsFilter: S.optional(S.String),
+          boost: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2ConditionTimeRange" });
+      ).annotate({ identifier: "GoogleCloudRetailV2RuleBoostAction" });
     case 14:
-      return S.Array(__S(365, __c11, 13));
+      return S.suspend(() =>
+        S.Struct({
+          attributeNames: S.optional(__S(1920, __c60, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2RuleRemoveFacetAction" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          fullMatch: S.optional(S.Boolean),
+          synonyms: S.optional(__S(1920, __c60, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2ConditionQueryTerm" });
+      ).annotate({ identifier: "GoogleCloudRetailV2RuleTwowaySynonymsAction" });
     case 16:
-      return S.Array(__S(367, __c11, 15));
+      return S.suspend(() =>
+        S.Struct({
+          pinMap: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2RulePinAction" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          activeTimeRange: S.optional(__S(366, __c11, 14)),
-          pageCategories: S.optional(__S(1920, __c60, 0)),
-          queryTerms: S.optional(__S(368, __c11, 16)),
+          redirectUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2Condition" });
+      ).annotate({ identifier: "GoogleCloudRetailV2RuleRedirectAction" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          redirectAction: S.optional(__S(352, __c11, 0)),
-          onewaySynonymsAction: S.optional(__S(353, __c11, 1)),
-          removeFacetAction: S.optional(__S(354, __c11, 2)),
-          boostAction: S.optional(__S(355, __c11, 3)),
-          pinAction: S.optional(__S(356, __c11, 4)),
+          condition: S.optional(__S(356, __c11, 4)),
           replacementAction: S.optional(__S(357, __c11, 5)),
-          twowaySynonymsAction: S.optional(__S(358, __c11, 6)),
-          filterAction: S.optional(__S(359, __c11, 7)),
-          doNotAssociateAction: S.optional(__S(360, __c11, 8)),
-          forceReturnFacetAction: S.optional(__S(363, __c11, 11)),
+          doNotAssociateAction: S.optional(__S(358, __c11, 6)),
+          forceReturnFacetAction: S.optional(__S(361, __c11, 9)),
+          onewaySynonymsAction: S.optional(__S(362, __c11, 10)),
+          filterAction: S.optional(__S(363, __c11, 11)),
           ignoreAction: S.optional(__S(364, __c11, 12)),
-          condition: S.optional(__S(369, __c11, 17)),
+          boostAction: S.optional(__S(365, __c11, 13)),
+          removeFacetAction: S.optional(__S(366, __c11, 14)),
+          twowaySynonymsAction: S.optional(__S(367, __c11, 15)),
+          pinAction: S.optional(__S(368, __c11, 16)),
+          redirectAction: S.optional(__S(369, __c11, 17)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2Rule" });
     case 19:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
           name: S.optional(S.String),
           associatedServingConfigIds: S.optional(__S(1920, __c60, 0)),
           rule: S.optional(__S(370, __c11, 18)),
-          displayName: S.optional(S.String),
-          searchSolutionUseCase: S.optional(__S(2400, __c75, 0)),
           solutionTypes: S.optional(__S(2400, __c75, 0)),
+          searchSolutionUseCase: S.optional(__S(2400, __c75, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2Control" });
   }
@@ -4987,8 +4987,8 @@ function __c12(j: number): any {
           __S(420, __c13, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            dryRun: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            dryRun: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5025,21 +5025,21 @@ function __c13(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          trainingState: S.optional(S.String),
-          lastTuneTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          servingConfigLists: S.optional(__S(417, __c13, 1)),
-          dataState: S.optional(S.String),
-          tuningOperation: S.optional(S.String),
-          createTime: S.optional(S.String),
           filteringOption: S.optional(S.String),
+          trainingState: S.optional(S.String),
+          tuningOperation: S.optional(S.String),
+          dataState: S.optional(S.String),
+          periodicTuningState: S.optional(S.String),
+          servingConfigLists: S.optional(__S(417, __c13, 1)),
+          servingState: S.optional(S.String),
           modelFeaturesConfig: S.optional(__S(419, __c13, 3)),
           type: S.optional(S.String),
+          lastTuneTime: S.optional(S.String),
           optimizationObjective: S.optional(S.String),
-          servingState: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
-          periodicTuningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2Model" });
   }
@@ -5144,22 +5144,22 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasetId: S.optional(S.String),
-          tableType: S.optional(S.String),
-          tableIdPrefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2OutputConfigBigQueryDestination" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           outputUriPrefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2OutputConfigGcsDestination" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          tableType: S.optional(S.String),
+          tableIdPrefix: S.optional(S.String),
+          datasetId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2OutputConfigBigQueryDestination" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bigqueryDestination: S.optional(__S(640, __c20, 0)),
-          gcsDestination: S.optional(__S(641, __c20, 1)),
+          gcsDestination: S.optional(__S(640, __c20, 0)),
+          bigqueryDestination: S.optional(__S(641, __c20, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2OutputConfig" });
     case 3:
@@ -5226,12 +5226,12 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gcsStagingDir: S.optional(S.String),
-          projectId: S.optional(S.String),
           partitionDate: S.optional(__S(736, __c23, 0)),
-          dataSchema: S.optional(S.String),
+          gcsStagingDir: S.optional(S.String),
           datasetId: S.optional(S.String),
+          dataSchema: S.optional(S.String),
           tableId: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2BigQuerySource" });
   }
@@ -5251,16 +5251,16 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastDenylistImportOperation: S.optional(S.String),
-          minPrefixLength: S.optional(S.Number),
-          name: S.optional(S.String),
-          suggestionsInputConfig: S.optional(__S(768, __c24, 0)),
-          lastAllowlistImportOperation: S.optional(S.String),
-          lastSuggestionsImportOperation: S.optional(S.String),
           allowlistInputConfig: S.optional(__S(768, __c24, 0)),
-          autoLearning: S.optional(S.Boolean),
-          denylistInputConfig: S.optional(__S(768, __c24, 0)),
+          name: S.optional(S.String),
           matchingOrder: S.optional(S.String),
+          denylistInputConfig: S.optional(__S(768, __c24, 0)),
+          lastDenylistImportOperation: S.optional(S.String),
+          suggestionsInputConfig: S.optional(__S(768, __c24, 0)),
+          minPrefixLength: S.optional(S.Number),
+          autoLearning: S.optional(S.Boolean),
+          lastSuggestionsImportOperation: S.optional(S.String),
+          lastAllowlistImportOperation: S.optional(S.String),
           maxSuggestions: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CompletionConfig" });
@@ -5290,46 +5290,46 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          classifiedPositive: S.optional(S.Boolean),
-          reason: S.optional(S.String),
-          query: S.optional(S.String),
           intentType: S.optional(S.String),
+          query: S.optional(S.String),
+          operation: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2IntentClassificationConfigExample" });
+      ).annotate({ identifier: "GoogleCloudRetailV2IntentClassificationConfigInlineForceIntent" });
     case 1:
       return S.Array(__S(864, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operation: S.optional(S.String),
-          intentType: S.optional(S.String),
-          query: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2IntentClassificationConfigInlineForceIntent" });
-    case 3:
-      return S.Array(__S(866, __c27, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          inlineForceIntents: S.optional(__S(867, __c27, 3)),
+          inlineForceIntents: S.optional(__S(865, __c27, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2IntentClassificationConfigInlineSource" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.optional(S.String),
+          intentType: S.optional(S.String),
+          classifiedPositive: S.optional(S.Boolean),
+          query: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2IntentClassificationConfigExample" });
+    case 4:
+      return S.Array(__S(867, __c27, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          blocklistKeywords: S.optional(__S(1920, __c60, 0)),
-          disabledIntentTypes: S.optional(__S(1920, __c60, 0)),
-          example: S.optional(__S(865, __c27, 1)),
-          inlineSource: S.optional(__S(868, __c27, 4)),
           modelPreamble: S.optional(S.String),
+          disabledIntentTypes: S.optional(__S(1920, __c60, 0)),
+          inlineSource: S.optional(__S(866, __c27, 2)),
+          example: S.optional(__S(868, __c27, 4)),
+          blocklistKeywords: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2IntentClassificationConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           intentClassificationConfig: S.optional(__S(869, __c27, 5)),
-          catalog: S.optional(S.String),
           retailerDisplayName: S.optional(S.String),
+          catalog: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ConversationalSearchCustomizationConfig" });
   }
@@ -5382,8 +5382,8 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           featureEnabled: S.optional(S.Boolean),
-          minimumProducts: S.optional(S.Number),
           catalog: S.optional(S.String),
+          minimumProducts: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2GenerativeQuestionsFeatureConfig" });
   }
@@ -5497,26 +5497,26 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          products: S.optional(__S(292, __c9, 4)),
+          products: S.optional(__S(297, __c9, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ProductInlineSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bigQuerySource: S.optional(__S(737, __c23, 1)),
-          gcsSource: S.optional(__S(1280, __c40, 0)),
           productInlineSource: S.optional(__S(1248, __c39, 0)),
+          gcsSource: S.optional(__S(1281, __c40, 1)),
+          bigQuerySource: S.optional(__S(737, __c23, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ProductInputConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           updateMask: S.optional(S.String),
+          errorsConfig: S.optional(__S(1280, __c40, 0)),
           inputConfig: S.optional(__S(1249, __c39, 1)),
-          notificationPubsubTopic: S.optional(S.String),
-          errorsConfig: S.optional(__S(1281, __c40, 1)),
-          reconciliationMode: S.optional(S.String),
           requestId: S.optional(S.String),
+          reconciliationMode: S.optional(S.String),
+          notificationPubsubTopic: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ImportProductsRequest" });
     case 3:
@@ -5542,16 +5542,16 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataSchema: S.optional(S.String),
-          inputUris: S.optional(__S(1920, __c60, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2GcsSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           gcsPrefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ImportErrorsConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          inputUris: S.optional(__S(1920, __c60, 0)),
+          dataSchema: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2GcsSource" });
   }
 }
 function __c41(j: number): any {
@@ -5559,8 +5559,8 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inputConfig: S.optional(__S(768, __c24, 0)),
           notificationPubsubTopic: S.optional(S.String),
+          inputConfig: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ImportCompletionDataRequest" });
     case 1:
@@ -5594,16 +5594,16 @@ function __c42(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          userEventInlineSource: S.optional(__S(1345, __c42, 1)),
-          gcsSource: S.optional(__S(1280, __c40, 0)),
           bigQuerySource: S.optional(__S(737, __c23, 1)),
+          gcsSource: S.optional(__S(1281, __c40, 1)),
+          userEventInlineSource: S.optional(__S(1345, __c42, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2UserEventInputConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           inputConfig: S.optional(__S(1346, __c42, 2)),
-          errorsConfig: S.optional(__S(1281, __c40, 1)),
+          errorsConfig: S.optional(__S(1280, __c40, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ImportUserEventsRequest" });
     case 4:
@@ -5638,27 +5638,17 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cost: S.optional(S.Number),
-          currencyCode: S.optional(S.String),
-          revenue: S.optional(S.Number),
-          tax: S.optional(S.Number),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2PurchaseTransaction" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          attributionToken: S.optional(S.String),
-          panelPosition: S.optional(S.Number),
-          totalPanels: S.optional(S.Number),
           displayName: S.optional(S.String),
           productDetails: S.optional(__S(1377, __c43, 1)),
+          totalPanels: S.optional(S.Number),
+          attributionToken: S.optional(S.String),
+          panelPosition: S.optional(S.Number),
           panelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2PanelInfo" });
+    case 3:
+      return S.Array(__S(1378, __c43, 2));
     case 4:
-      return S.Array(__S(1379, __c43, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           selectedSuggestion: S.optional(S.String),
@@ -5666,31 +5656,41 @@ function __c43(j: number): any {
           completionAttributionToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CompletionDetail" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          cost: S.optional(S.Number),
+          revenue: S.optional(S.Number),
+          tax: S.optional(S.Number),
+          currencyCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2PurchaseTransaction" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          eventType: S.optional(S.String),
-          uri: S.optional(S.String),
-          productDetails: S.optional(__S(1377, __c43, 1)),
-          userInfo: S.optional(__S(160, __c5, 0)),
-          entity: S.optional(S.String),
-          sessionId: S.optional(S.String),
+          orderBy: S.optional(S.String),
+          eventTime: S.optional(S.String),
+          experimentIds: S.optional(__S(1920, __c60, 0)),
+          panels: S.optional(__S(1379, __c43, 3)),
+          completionDetail: S.optional(__S(1380, __c43, 4)),
           cartId: S.optional(S.String),
-          attributionToken: S.optional(S.String),
+          eventType: S.optional(S.String),
           pageCategories: S.optional(__S(1920, __c60, 0)),
+          sessionId: S.optional(S.String),
           visitorId: S.optional(S.String),
-          filter: S.optional(S.String),
+          searchQuery: S.optional(S.String),
+          purchaseTransaction: S.optional(__S(1381, __c43, 5)),
+          attributionToken: S.optional(S.String),
+          offset: S.optional(S.Number),
+          userInfo: S.optional(__S(160, __c5, 0)),
           attributes: S.optional(__S(3266, __c102, 2)),
           pageViewId: S.optional(S.String),
-          purchaseTransaction: S.optional(__S(1378, __c43, 2)),
+          filter: S.optional(S.String),
+          uri: S.optional(S.String),
           referrerUri: S.optional(S.String),
-          panels: S.optional(__S(1380, __c43, 4)),
-          experimentIds: S.optional(__S(1920, __c60, 0)),
-          offset: S.optional(S.Number),
-          eventTime: S.optional(S.String),
-          searchQuery: S.optional(S.String),
-          completionDetail: S.optional(__S(1381, __c43, 5)),
-          orderBy: S.optional(S.String),
+          entity: S.optional(S.String),
+          productDetails: S.optional(__S(1377, __c43, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2UserEvent" });
   }
@@ -5701,9 +5701,9 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5717,8 +5717,8 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          catalogs: S.optional(__S(1409, __c44, 1)),
           nextPageToken: S.optional(S.String),
+          catalogs: S.optional(__S(1409, __c44, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ListCatalogsResponse" });
   }
@@ -5728,15 +5728,15 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          merchantCenterProductIdField: S.optional(S.String),
           ingestionProductType: S.optional(S.String),
+          merchantCenterProductIdField: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ProductLevelConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           productLevelConfig: S.optional(__S(1440, __c45, 0)),
+          name: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2Catalog" });
@@ -5749,10 +5749,10 @@ function __c46(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           readMask: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5764,8 +5764,8 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          products: S.optional(__S(297, __c9, 9)),
           nextPageToken: S.optional(S.String),
-          products: S.optional(__S(292, __c9, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ListProductsResponse" });
   }
@@ -5776,10 +5776,10 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5793,8 +5793,8 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           controls: S.optional(__S(1505, __c47, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ListControlsResponse" });
   }
@@ -5823,8 +5823,8 @@ function __c49(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5850,11 +5850,11 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5872,8 +5872,8 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1920, __c60, 0)),
+          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
@@ -5886,8 +5886,8 @@ function __c52(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5901,8 +5901,8 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           servingConfigs: S.optional(__S(1665, __c52, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ListServingConfigsResponse" });
   }
@@ -5914,10 +5914,10 @@ function __c53(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5934,11 +5934,11 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5957,8 +5957,8 @@ function __c55(j: number): any {
           __S(1441, __c45, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v2/{+name}", baseUrl: "https://retail.googleapis.com/" }),
@@ -6023,59 +6023,59 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mergedValue: S.optional(S.String),
-          values: S.optional(__S(1920, __c60, 0)),
+          facetValues: S.optional(__S(1920, __c60, 0)),
+          rerankFacet: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacetValue" });
+      ).annotate({ identifier: "GoogleCloudRetailV2CatalogAttributeFacetConfigRerankConfig" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           mergedFacetKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacet" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          rerankFacet: S.optional(S.Boolean),
-          facetValues: S.optional(__S(1920, __c60, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2CatalogAttributeFacetConfigRerankConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          endTime: S.optional(S.String),
           startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
           values: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudRetailV2CatalogAttributeFacetConfigIgnoredFacetValues",
       });
+    case 3:
+      return S.Array(__S(1890, __c59, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          mergedValue: S.optional(S.String),
+          values: S.optional(__S(1920, __c60, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacetValue" });
     case 5:
       return S.Array(__S(1892, __c59, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           facetIntervals: S.optional(__S(1856, __c58, 0)),
-          mergedFacetValues: S.optional(__S(1889, __c59, 1)),
-          mergedFacet: S.optional(__S(1890, __c59, 2)),
-          rerankConfig: S.optional(__S(1891, __c59, 3)),
-          ignoredFacetValues: S.optional(__S(1893, __c59, 5)),
+          rerankConfig: S.optional(__S(1888, __c59, 0)),
+          mergedFacet: S.optional(__S(1889, __c59, 1)),
+          ignoredFacetValues: S.optional(__S(1891, __c59, 3)),
+          mergedFacetValues: S.optional(__S(1893, __c59, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CatalogAttributeFacetConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          exactSearchableOption: S.optional(S.String),
-          dynamicFacetableOption: S.optional(S.String),
-          retrievableOption: S.optional(S.String),
           facetConfig: S.optional(__S(1894, __c59, 6)),
-          key: S.optional(S.String),
           inUse: S.optional(S.Boolean),
-          searchableOption: S.optional(S.String),
           type: S.optional(S.String),
+          searchableOption: S.optional(S.String),
+          key: S.optional(S.String),
+          retrievableOption: S.optional(S.String),
+          dynamicFacetableOption: S.optional(S.String),
           indexableOption: S.optional(S.String),
+          exactSearchableOption: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CatalogAttribute" });
     case 8:
@@ -6083,9 +6083,9 @@ function __c59(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          attributeConfigLevel: S.optional(S.String),
           name: S.optional(S.String),
           catalogAttributes: S.optional(__S(1896, __c59, 8)),
-          attributeConfigLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2AttributesConfig" });
   }
@@ -6101,10 +6101,10 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exclusiveMinimum: S.optional(S.Number),
-          exclusiveMaximum: S.optional(S.Number),
           minimum: S.optional(S.Number),
           maximum: S.optional(S.Number),
+          exclusiveMaximum: S.optional(S.Number),
+          exclusiveMinimum: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2Interval" });
   }
@@ -6117,8 +6117,8 @@ function __c62(j: number): any {
           __S(371, __c11, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v2/{+name}", baseUrl: "https://retail.googleapis.com/" }),
@@ -6134,8 +6134,8 @@ function __c63(j: number): any {
           __S(420, __c13, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v2/{+name}", baseUrl: "https://retail.googleapis.com/" }),
@@ -6203,20 +6203,20 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          userEvent: S.optional(__S(1382, __c43, 6)),
           validateOnly: S.optional(S.Boolean),
+          params: S.optional(__S(2944, __c92, 0)),
+          pageSize: S.optional(S.Number),
           labels: S.optional(__S(128, __c4, 0)),
           pageToken: S.optional(S.String),
           filter: S.optional(S.String),
-          params: S.optional(__S(2944, __c92, 0)),
-          userEvent: S.optional(__S(1382, __c43, 6)),
-          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2PredictRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(2944, __c92, 0)),
           id: S.optional(S.String),
+          metadata: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2PredictResponsePredictionResult" });
     case 2:
@@ -6224,10 +6224,10 @@ function __c67(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          missingIds: S.optional(__S(1920, __c60, 0)),
           results: S.optional(__S(2146, __c67, 2)),
-          validateOnly: S.optional(S.Boolean),
           attributionToken: S.optional(S.String),
+          missingIds: S.optional(__S(1920, __c60, 0)),
+          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2PredictResponse" });
   }
@@ -6388,26 +6388,26 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          replacementControlIds: S.optional(__S(1920, __c60, 0)),
-          priceRerankingLevel: S.optional(S.String),
-          onewaySynonymsControlIds: S.optional(__S(1920, __c60, 0)),
-          ignoreRecsDenylist: S.optional(S.Boolean),
-          enableCategoryFilterLevel: S.optional(S.String),
-          diversityLevel: S.optional(S.String),
-          filterControlIds: S.optional(__S(1920, __c60, 0)),
-          redirectControlIds: S.optional(__S(1920, __c60, 0)),
-          solutionTypes: S.optional(__S(2400, __c75, 0)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          boostControlIds: S.optional(__S(1920, __c60, 0)),
-          modelId: S.optional(S.String),
-          dynamicFacetSpec: S.optional(__S(2464, __c77, 0)),
           ignoreControlIds: S.optional(__S(1920, __c60, 0)),
           diversityType: S.optional(S.String),
-          doNotAssociateControlIds: S.optional(__S(1920, __c60, 0)),
+          solutionTypes: S.optional(__S(2400, __c75, 0)),
+          replacementControlIds: S.optional(__S(1920, __c60, 0)),
+          redirectControlIds: S.optional(__S(1920, __c60, 0)),
+          name: S.optional(S.String),
+          onewaySynonymsControlIds: S.optional(__S(1920, __c60, 0)),
           personalizationSpec: S.optional(__S(2464, __c77, 0)),
-          facetControlIds: S.optional(__S(1920, __c60, 0)),
+          ignoreRecsDenylist: S.optional(S.Boolean),
+          diversityLevel: S.optional(S.String),
+          dynamicFacetSpec: S.optional(__S(2464, __c77, 0)),
+          priceRerankingLevel: S.optional(S.String),
+          modelId: S.optional(S.String),
+          boostControlIds: S.optional(__S(1920, __c60, 0)),
+          doNotAssociateControlIds: S.optional(__S(1920, __c60, 0)),
+          enableCategoryFilterLevel: S.optional(S.String),
+          displayName: S.optional(S.String),
           twowaySynonymsControlIds: S.optional(__S(1920, __c60, 0)),
+          facetControlIds: S.optional(__S(1920, __c60, 0)),
+          filterControlIds: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ServingConfig" });
   }
@@ -6419,7 +6419,7 @@ function __c77(j: number): any {
         S.Struct({
           mode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestDynamicFacetSpec" });
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestPersonalizationSpec" });
   }
 }
 function __c78(j: number): any {
@@ -6488,8 +6488,8 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowMissing: S.optional(S.Boolean),
           removeTime: S.optional(S.String),
+          allowMissing: S.optional(S.Boolean),
           placeIds: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2RemoveLocalInventoriesRequest" });
@@ -6585,227 +6585,227 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          interval: S.optional(__S(1952, __c61, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2ProductAttributeInterval" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          productAttributeValue: S.optional(__S(195, __c6, 3)),
-          productAttributeInterval: S.optional(__S(2720, __c85, 0)),
-          representativeProductId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2Tile" });
-    case 2:
-      return S.Array(__S(2721, __c85, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          appliedTiles: S.optional(__S(2722, __c85, 2)),
-          tileNavigationRequested: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestTileNavigationSpec" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           values: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2StringList" });
-    case 5:
-      return S.Record(S.String, __S(2724, __c85, 4));
-    case 6:
-      return S.Array(__S(195, __c6, 3));
-    case 7:
+    case 1:
+      return S.Record(S.String, __S(2720, __c85, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          productAttributeValues: S.optional(__S(2726, __c85, 6)),
-          productAttributeValue: S.optional(__S(195, __c6, 3)),
+          intervals: S.optional(__S(1856, __c58, 0)),
+          returnMinMax: S.optional(S.Boolean),
+          key: S.optional(S.String),
+          caseInsensitive: S.optional(S.Boolean),
+          query: S.optional(S.String),
+          orderBy: S.optional(S.String),
+          prefixes: S.optional(__S(1920, __c60, 0)),
+          contains: S.optional(__S(1920, __c60, 0)),
+          restrictedValues: S.optional(__S(1920, __c60, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestFacetSpecFacetKey" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number),
+          excludedFilterKeys: S.optional(__S(1920, __c60, 0)),
+          facetKey: S.optional(__S(2722, __c85, 2)),
+          enableDynamicPosition: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestFacetSpec" });
+    case 4:
+      return S.Array(__S(2723, __c85, 3));
+    case 5:
+      return S.Array(__S(192, __c6, 0));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          productAttributeValue: S.optional(__S(192, __c6, 0)),
+          productAttributeValues: S.optional(__S(2725, __c85, 5)),
         }),
       ).annotate({
         identifier:
           "GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswerSelectedAnswer",
       });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          selectedAnswer: S.optional(__S(2727, __c85, 7)),
           textAnswer: S.optional(S.String),
+          selectedAnswer: S.optional(__S(2726, __c85, 6)),
         }),
       ).annotate({
         identifier: "GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswer",
       });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          userAnswer: S.optional(__S(2727, __c85, 7)),
+          followupConversationRequested: S.optional(S.Boolean),
+          conversationId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestConversationalSearchSpec" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          conversationId: S.optional(S.String),
-          followupConversationRequested: S.optional(S.Boolean),
-          userAnswer: S.optional(__S(2728, __c85, 8)),
+          condition: S.optional(S.String),
+          pinUnexpandedResults: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestConversationalSearchSpec" });
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestQueryExpansionSpec" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          pinUnexpandedResults: S.optional(S.Boolean),
-          condition: S.optional(S.String),
+          name: S.optional(S.String),
+          interval: S.optional(__S(1952, __c61, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestQueryExpansionSpec" });
+      ).annotate({ identifier: "GoogleCloudRetailV2ProductAttributeInterval" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          contains: S.optional(__S(1920, __c60, 0)),
-          restrictedValues: S.optional(__S(1920, __c60, 0)),
-          query: S.optional(S.String),
-          returnMinMax: S.optional(S.Boolean),
-          caseInsensitive: S.optional(S.Boolean),
-          prefixes: S.optional(__S(1920, __c60, 0)),
-          key: S.optional(S.String),
-          orderBy: S.optional(S.String),
-          intervals: S.optional(__S(1856, __c58, 0)),
+          productAttributeInterval: S.optional(__S(2730, __c85, 10)),
+          productAttributeValue: S.optional(__S(192, __c6, 0)),
+          representativeProductId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestFacetSpecFacetKey" });
+      ).annotate({ identifier: "GoogleCloudRetailV2Tile" });
     case 12:
+      return S.Array(__S(2731, __c85, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          facetKey: S.optional(__S(2731, __c85, 11)),
-          limit: S.optional(S.Number),
-          enableDynamicPosition: S.optional(S.Boolean),
-          excludedFilterKeys: S.optional(__S(1920, __c60, 0)),
+          tileNavigationRequested: S.optional(S.Boolean),
+          appliedTiles: S.optional(__S(2732, __c85, 12)),
         }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestFacetSpec" });
-    case 13:
-      return S.Array(__S(2732, __c85, 12));
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchRequestTileNavigationSpec" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          userInfo: S.optional(__S(160, __c5, 0)),
-          personalizationSpec: S.optional(__S(2464, __c77, 0)),
-          orderBy: S.optional(S.String),
+          offset: S.optional(S.Number),
           canonicalFilter: S.optional(S.String),
-          languageCode: S.optional(S.String),
-          tileNavigationSpec: S.optional(__S(2723, __c85, 3)),
-          placeId: S.optional(S.String),
-          query: S.optional(S.String),
-          userAttributes: S.optional(__S(2725, __c85, 5)),
           visitorId: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          userAttributes: S.optional(__S(2721, __c85, 1)),
+          orderBy: S.optional(S.String),
+          searchMode: S.optional(S.String),
+          facetSpecs: S.optional(__S(2724, __c85, 4)),
           dynamicFacetSpec: S.optional(__S(2464, __c77, 0)),
           branch: S.optional(S.String),
-          offset: S.optional(S.Number),
-          conversationalSearchSpec: S.optional(__S(2729, __c85, 9)),
-          pageSize: S.optional(S.Number),
-          filter: S.optional(S.String),
-          boostSpec: S.optional(__S(194, __c6, 2)),
-          searchMode: S.optional(S.String),
-          spellCorrectionSpec: S.optional(__S(2464, __c77, 0)),
-          queryExpansionSpec: S.optional(__S(2730, __c85, 10)),
-          pageCategories: S.optional(__S(1920, __c60, 0)),
-          pageToken: S.optional(S.String),
+          conversationalSearchSpec: S.optional(__S(2728, __c85, 8)),
+          query: S.optional(S.String),
+          languageCode: S.optional(S.String),
           entity: S.optional(S.String),
-          facetSpecs: S.optional(__S(2733, __c85, 13)),
-          regionCode: S.optional(S.String),
+          filter: S.optional(S.String),
+          queryExpansionSpec: S.optional(__S(2729, __c85, 9)),
+          spellCorrectionSpec: S.optional(__S(2464, __c77, 0)),
+          pageCategories: S.optional(__S(1920, __c60, 0)),
+          tileNavigationSpec: S.optional(__S(2733, __c85, 13)),
+          userInfo: S.optional(__S(160, __c5, 0)),
+          placeId: S.optional(S.String),
+          pageSize: S.optional(S.Number),
+          personalizationSpec: S.optional(__S(2464, __c77, 0)),
           labels: S.optional(__S(128, __c4, 0)),
           variantRollupKeys: S.optional(__S(1920, __c60, 0)),
+          pageToken: S.optional(S.String),
+          boostSpec: S.optional(__S(196, __c6, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2SearchRequest" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          tiles: S.optional(__S(2722, __c85, 2)),
+          productId: S.optional(__S(1920, __c60, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2PinControlMetadataProductPins" });
+    case 16:
+      return S.Record(S.String, __S(2735, __c85, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          droppedPins: S.optional(__S(2736, __c85, 16)),
+          allMatchedPins: S.optional(__S(2736, __c85, 16)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2PinControlMetadata" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          tiles: S.optional(__S(2732, __c85, 12)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseTileNavigationResult" });
-    case 16:
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          followupQuestion: S.optional(S.String),
+          refinedQuery: S.optional(S.String),
+          conversationId: S.optional(S.String),
+          suggestedAnswers: S.optional(__S(197, __c6, 5)),
+          additionalFilter: S.optional(__S(193, __c6, 1)),
+          additionalFilters: S.optional(__S(197, __c6, 5)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseConversationalSearchResult" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          interval: S.optional(__S(1952, __c61, 0)),
+          maxValue: S.optional(S.Number),
+          count: S.optional(S.BigInt.pipe(T.BigIntString())),
+          value: S.optional(S.String),
+          minValue: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseFacetFacetValue" });
+    case 21:
+      return S.Array(__S(2740, __c85, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(2741, __c85, 21)),
+          key: S.optional(S.String),
+          dynamicFacet: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseFacet" });
+    case 23:
+      return S.Array(__S(2742, __c85, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           experimentServingConfig: S.optional(S.String),
           originalServingConfig: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ExperimentInfoServingConfigExperiment" });
-    case 17:
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          servingConfigExperiment: S.optional(__S(2736, __c85, 16)),
+          servingConfigExperiment: S.optional(__S(2744, __c85, 24)),
           experiment: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ExperimentInfo" });
-    case 18:
-      return S.Array(__S(2737, __c85, 17));
-    case 19:
+    case 26:
+      return S.Array(__S(2745, __c85, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(3264, __c102, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2DoubleList" });
+    case 28:
+      return S.Record(S.String, __S(2747, __c85, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          matchingVariantCount: S.optional(S.Number),
+          variantRollupValues: S.optional(__S(2944, __c92, 0)),
+          id: S.optional(S.String),
+          personalLabels: S.optional(__S(1920, __c60, 0)),
+          product: S.optional(__S(298, __c9, 10)),
+          matchingVariantFields: S.optional(__S(128, __c4, 0)),
+          modelScores: S.optional(__S(2748, __c85, 28)),
+        }),
+      ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseSearchResult" });
+    case 30:
+      return S.Array(__S(2749, __c85, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           pinnedResultCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           expandedQuery: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseQueryExpansionInfo" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(3264, __c102, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2DoubleList" });
-    case 21:
-      return S.Record(S.String, __S(2740, __c85, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          product: S.optional(__S(298, __c9, 10)),
-          modelScores: S.optional(__S(2741, __c85, 21)),
-          matchingVariantCount: S.optional(S.Number),
-          id: S.optional(S.String),
-          variantRollupValues: S.optional(__S(2944, __c92, 0)),
-          matchingVariantFields: S.optional(__S(128, __c4, 0)),
-          personalLabels: S.optional(__S(1920, __c60, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseSearchResult" });
-    case 23:
-      return S.Array(__S(2742, __c85, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          conversationId: S.optional(S.String),
-          additionalFilters: S.optional(__S(197, __c6, 5)),
-          refinedQuery: S.optional(S.String),
-          additionalFilter: S.optional(__S(196, __c6, 4)),
-          followupQuestion: S.optional(S.String),
-          suggestedAnswers: S.optional(__S(197, __c6, 5)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseConversationalSearchResult" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          minValue: S.optional(S.Number),
-          count: S.optional(S.BigInt.pipe(T.BigIntString())),
-          value: S.optional(S.String),
-          interval: S.optional(__S(1952, __c61, 0)),
-          maxValue: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseFacetFacetValue" });
-    case 26:
-      return S.Array(__S(2745, __c85, 25));
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          dynamicFacet: S.optional(S.Boolean),
-          values: S.optional(__S(2746, __c85, 26)),
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2SearchResponseFacet" });
-    case 28:
-      return S.Array(__S(2747, __c85, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          productId: S.optional(__S(1920, __c60, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2PinControlMetadataProductPins" });
-    case 30:
-      return S.Record(S.String, __S(2749, __c85, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          droppedPins: S.optional(__S(2750, __c85, 30)),
-          allMatchedPins: S.optional(__S(2750, __c85, 30)),
-        }),
-      ).annotate({ identifier: "GoogleCloudRetailV2PinControlMetadata" });
   }
 }
 function __c86(j: number): any {
@@ -6813,20 +6813,20 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tileNavigationResult: S.optional(__S(2735, __c85, 15)),
-          experimentInfo: S.optional(__S(2738, __c85, 18)),
-          nextPageToken: S.optional(S.String),
-          invalidConditionBoostSpecs: S.optional(__S(193, __c6, 1)),
           attributionToken: S.optional(S.String),
-          queryExpansionInfo: S.optional(__S(2739, __c85, 19)),
-          redirectUri: S.optional(S.String),
-          totalSize: S.optional(S.Number),
+          nextPageToken: S.optional(S.String),
+          pinControlMetadata: S.optional(__S(2737, __c85, 17)),
           appliedControls: S.optional(__S(1920, __c60, 0)),
-          results: S.optional(__S(2743, __c85, 23)),
-          conversationalSearchResult: S.optional(__S(2744, __c85, 24)),
-          facets: S.optional(__S(2748, __c85, 28)),
+          totalSize: S.optional(S.Number),
+          tileNavigationResult: S.optional(__S(2738, __c85, 18)),
           correctedQuery: S.optional(S.String),
-          pinControlMetadata: S.optional(__S(2751, __c85, 31)),
+          redirectUri: S.optional(S.String),
+          conversationalSearchResult: S.optional(__S(2739, __c85, 19)),
+          facets: S.optional(__S(2743, __c85, 23)),
+          experimentInfo: S.optional(__S(2746, __c85, 26)),
+          results: S.optional(__S(2750, __c85, 30)),
+          queryExpansionInfo: S.optional(__S(2751, __c85, 31)),
+          invalidConditionBoostSpecs: S.optional(__S(195, __c6, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2SearchResponse" });
   }
@@ -6856,8 +6856,8 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          note: S.optional(S.String),
           force: S.optional(S.Boolean),
+          note: S.optional(S.String),
           branchId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2SetDefaultBranchRequest" });
@@ -6884,9 +6884,9 @@ function __c89(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          setTime: S.optional(S.String),
           allowMissing: S.optional(S.Boolean),
           setMask: S.optional(S.String),
+          setTime: S.optional(S.String),
           inventory: S.optional(__S(298, __c9, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2SetInventoryRequest" });
@@ -6931,10 +6931,10 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          addTime: S.optional(S.String),
           placeIds: S.optional(__S(1920, __c60, 0)),
-          allowMissing: S.optional(S.Boolean),
+          addTime: S.optional(S.String),
           type: S.optional(S.String),
+          allowMissing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2AddFulfillmentPlacesRequest" });
     case 1:
@@ -6982,11 +6982,11 @@ function __c94(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(2944, __c92, 0)),
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
-          metadata: S.optional(__S(2944, __c92, 0)),
           error: S.optional(__S(3008, __c94, 0)),
+          metadata: S.optional(__S(2944, __c92, 0)),
+          response: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -6999,8 +6999,8 @@ function __c95(j: number): any {
           __S(1897, __c59, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v2/{+name}", baseUrl: "https://retail.googleapis.com/" }),
@@ -7033,8 +7033,8 @@ function __c97(j: number): any {
           __S(870, __c27, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             catalog: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7077,8 +7077,8 @@ function __c99(j: number): any {
           __S(3392, __c106, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            catalog: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            catalog: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7098,8 +7098,8 @@ function __c100(j: number): any {
           __S(1382, __c43, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             writeAsync: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7116,10 +7116,10 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          allowMissing: S.optional(S.Boolean),
           localInventories: S.optional(__S(3299, __c103, 3)),
           addTime: S.optional(S.String),
           addMask: S.optional(S.String),
-          allowMissing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2AddLocalInventoriesRequest" });
     case 1:
@@ -7149,10 +7149,10 @@ function __c102(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          numbers: S.optional(__S(3264, __c102, 0)),
           text: S.optional(__S(1920, __c60, 0)),
-          indexable: S.optional(S.Boolean),
           searchable: S.optional(S.Boolean),
+          numbers: S.optional(__S(3264, __c102, 0)),
+          indexable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2CustomAttribute" });
     case 2:
@@ -7171,22 +7171,22 @@ function __c103(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          priceRange: S.optional(__S(3296, __c103, 0)),
           currencyCode: S.optional(S.String),
-          cost: S.optional(S.Number),
           originalPrice: S.optional(S.Number),
-          priceExpireTime: S.optional(S.String),
-          priceEffectiveTime: S.optional(S.String),
           price: S.optional(S.Number),
+          priceEffectiveTime: S.optional(S.String),
+          cost: S.optional(S.Number),
+          priceRange: S.optional(__S(3296, __c103, 0)),
+          priceExpireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2PriceInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          placeId: S.optional(S.String),
-          priceInfo: S.optional(__S(3297, __c103, 1)),
           attributes: S.optional(__S(3266, __c102, 2)),
           fulfillmentTypes: S.optional(__S(1920, __c60, 0)),
+          placeId: S.optional(S.String),
+          priceInfo: S.optional(__S(3297, __c103, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2LocalInventory" });
     case 3:
@@ -7198,8 +7198,8 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          generativeQuestionConfig: S.optional(__S(3392, __c106, 0)),
           updateMask: S.optional(S.String),
+          generativeQuestionConfig: S.optional(__S(3392, __c106, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2UpdateGenerativeQuestionConfigRequest" });
     case 1:
@@ -7245,13 +7245,13 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          exampleValues: S.optional(__S(1920, __c60, 0)),
-          allowedInConversation: S.optional(S.Boolean),
-          finalQuestion: S.optional(S.String),
-          generatedQuestion: S.optional(S.String),
-          catalog: S.optional(S.String),
           facet: S.optional(S.String),
           frequency: S.optional(S.Number),
+          catalog: S.optional(S.String),
+          generatedQuestion: S.optional(S.String),
+          allowedInConversation: S.optional(S.Boolean),
+          finalQuestion: S.optional(S.String),
+          exampleValues: S.optional(__S(1920, __c60, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2GenerativeQuestionConfig" });
   }

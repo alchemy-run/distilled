@@ -165,10 +165,10 @@ export interface GetTokenWebResourceRequest extends SiteVerificationWebResourceG
   fields?: string | undefined;
 }
 export interface SiteVerificationWebResourceGettokenResponse {
-  /** The verification token. The token must be placed appropriately in order for verification to succeed. */
-  token?: Redacted.Redacted<string> | undefined;
   /** The verification method to use in conjunction with this token. For FILE, the token should be placed in the top-level directory of the site, stored inside a file of the same name. For META, the token should be placed in the HEAD tag of the default page that is loaded for the site. For DNS, the token should be placed in a TXT record of the domain. */
   method?: string | undefined;
+  /** The verification token. The token must be placed appropriately in order for verification to succeed. */
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetWebResourceRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -176,20 +176,20 @@ export interface GetWebResourceRequest {
   /** The id of a verified site or domain. */
   id: string;
 }
-export type StringList = Array<string>;
 export interface SiteVerificationWebResourceResourceSite {
   /** The site type. Can be SITE or INET_DOMAIN (domain name). */
   type?: string | undefined;
   /** The site identifier. If the type is set to SITE, the identifier is a URL. If the type is set to INET_DOMAIN, the site identifier is a domain name. */
   identifier?: string | undefined;
 }
+export type StringList = Array<string>;
 export interface SiteVerificationWebResourceResource {
   /** The string used to identify this site. This value should be used in the "id" portion of the REST URL for the Get, Update, and Delete operations. */
   id?: string | undefined;
-  /** The email addresses of all verified owners. */
-  owners?: StringList | undefined;
   /** The address and type of a site that is verified or will be verified. */
   site?: SiteVerificationWebResourceResourceSite | undefined;
+  /** The email addresses of all verified owners. */
+  owners?: StringList | undefined;
 }
 export interface InsertWebResourceRequest extends SiteVerificationWebResourceResource {
   /** Selector specifying which fields to include in a partial response. */
@@ -469,8 +469,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           method: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "SiteVerificationWebResourceGettokenResponse" });
   }
@@ -511,8 +511,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          owners: S.optional(__S(24, __c6, 0)),
           site: S.optional(__S(16, __c4, 0)),
+          owners: S.optional(__S(24, __c6, 0)),
         }),
       ).annotate({ identifier: "SiteVerificationWebResourceResource" });
   }

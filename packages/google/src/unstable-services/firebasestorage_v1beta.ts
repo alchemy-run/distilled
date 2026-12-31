@@ -170,20 +170,20 @@ export interface GetProjectsBucketsRequest {
 export interface ListProjectsBucketsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of buckets to return. If not set, the server will use a reasonable default. */
-  pageSize?: number | undefined;
-  /** Required. Resource name of the parent Firebase project, `projects/{project_id_or_number}`. */
-  parent: string;
   /** A page token, received from a previous `ListBuckets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListBuckets` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. Resource name of the parent Firebase project, `projects/{project_id_or_number}`. */
+  parent: string;
+  /** The maximum number of buckets to return. If not set, the server will use a reasonable default. */
+  pageSize?: number | undefined;
 }
 export type BucketList = Array<Bucket>;
 /** The response returned by `ListBuckets`. */
 export interface ListBucketsResponse {
-  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The list of linked buckets. */
   buckets?: BucketList | undefined;
+  /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 /** The request used to unlink a Google Cloud Storage bucket from a Firebase project. */
 export type RemoveFirebaseRequest = AddFirebaseRequest;
@@ -486,9 +486,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -502,8 +502,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           buckets: S.optional(__S(37, __c9, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBucketsResponse" });
   }
