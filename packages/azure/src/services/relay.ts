@@ -701,9 +701,9 @@ export interface AccessKeys {
   /** Secondary connection string of the created namespace authorization rule. */
   secondaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** A base64-encoded 256-bit primary key for signing and validating the SAS token. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** A base64-encoded 256-bit secondary key for signing and validating the SAS token. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** A string that describes the authorization rule. */
   keyName?: string | undefined;
 }
@@ -2565,8 +2565,8 @@ function __c24(j: number): any {
         S.Struct({
           primaryConnectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
           secondaryConnectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           keyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessKeys" });

@@ -137,8 +137,12 @@ export type CreateRepositoryRequestBodyCase0License =
   | "unknown"
   | "other";
 export type CreateRepositoryRequestBodyCase0LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
-/** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
-export type CreateRepositoryRequestBodyCase0Visibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
+export type CreateRepositoryRequestBodyCase0Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type CreateRepositoryRequestBodyCase0FilesItemEncoding = "utf-8" | "base64";
 export interface CreateRepositoryRequestBodyCase0FilesItem {
   content: string;
@@ -158,7 +162,7 @@ export interface CreateRepositoryRequestBodyCase0 {
   license_link?: CreateRepositoryRequestBodyCase0LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
   visibility?: CreateRepositoryRequestBodyCase0Visibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   files?: CreateRepositoryRequestBodyCase0FilesList | undefined;
@@ -252,8 +256,12 @@ export type CreateRepositoryRequestBodyCase1License =
   | "unknown"
   | "other";
 export type CreateRepositoryRequestBodyCase1LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
-/** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
-export type CreateRepositoryRequestBodyCase1Visibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
+export type CreateRepositoryRequestBodyCase1Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type CreateRepositoryRequestBodyCase1FilesItemEncoding = "utf-8" | "base64";
 export interface CreateRepositoryRequestBodyCase1FilesItem {
   content: string;
@@ -273,7 +281,7 @@ export interface CreateRepositoryRequestBodyCase1 {
   license_link?: CreateRepositoryRequestBodyCase1LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
   visibility?: CreateRepositoryRequestBodyCase1Visibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   files?: CreateRepositoryRequestBodyCase1FilesList | undefined;
@@ -367,8 +375,12 @@ export type CreateRepositoryRequestBodyCase2License =
   | "unknown"
   | "other";
 export type CreateRepositoryRequestBodyCase2LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
-/** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
-export type CreateRepositoryRequestBodyCase2Visibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
+export type CreateRepositoryRequestBodyCase2Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type CreateRepositoryRequestBodyCase2FilesItemEncoding = "utf-8" | "base64";
 export interface CreateRepositoryRequestBodyCase2FilesItem {
   content: string;
@@ -388,7 +400,7 @@ export interface CreateRepositoryRequestBodyCase2 {
   license_link?: CreateRepositoryRequestBodyCase2LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
   visibility?: CreateRepositoryRequestBodyCase2Visibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   files?: CreateRepositoryRequestBodyCase2FilesList | undefined;
@@ -482,8 +494,12 @@ export type CreateRepositoryRequestBodyCase3License =
   | "unknown"
   | "other";
 export type CreateRepositoryRequestBodyCase3LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
-/** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
-export type CreateRepositoryRequestBodyCase3Visibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
+export type CreateRepositoryRequestBodyCase3Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type CreateRepositoryRequestBodyCase3FilesItemEncoding = "utf-8" | "base64";
 export interface CreateRepositoryRequestBodyCase3FilesItem {
   content: string;
@@ -573,7 +589,7 @@ export interface CreateRepositoryRequestBodyCase3 {
   license_link?: CreateRepositoryRequestBodyCase3LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
   visibility?: CreateRepositoryRequestBodyCase3Visibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   files?: CreateRepositoryRequestBodyCase3FilesList | undefined;
@@ -759,7 +775,12 @@ export interface DeleteRepoTrustedPublisherRequest {
 }
 export interface DeleteRepoTrustedPublisherResponse {}
 export type DuplicateRepositoryRequestRepoType = "spaces";
-export type DuplicateRepositoryRequestVisibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
+export type DuplicateRepositoryRequestVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type DuplicateRepositoryRequestHardware =
   | "cpu-basic"
   | "cpu-upgrade"
@@ -820,6 +841,7 @@ export interface DuplicateRepositoryRequest {
   repo: string;
   repository: string;
   private?: boolean | undefined;
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
   visibility?: DuplicateRepositoryRequestVisibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   hardware?: DuplicateRepositoryRequestHardware | (string & {}) | undefined;

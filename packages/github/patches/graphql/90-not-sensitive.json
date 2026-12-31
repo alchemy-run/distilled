@@ -1,0 +1,13 @@
+{
+  "description": "A domain verification token is public: the owner publishes it in a DNS TXT record (https://docs.github.com/en/organizations/managing-organization-settings/verifying-or-approving-a-domain-for-your-organization), and the schema describes VerifiableDomain.hasFoundVerificationToken as \"Whether a TXT record for verification with the expected verification token was found.\"",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/types/RegenerateVerifiableDomainTokenPayload/fields/verificationToken/sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/types/VerifiableDomain/fields/verificationToken/sensitive"
+    }
+  ]
+}

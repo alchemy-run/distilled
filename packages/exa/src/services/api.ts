@@ -3961,7 +3961,7 @@ export interface UpdateWebsetsEnrichmentRequest {
   metadata?: UpdateWebsetsEnrichmentRequestMetadataMap | null | undefined;
 }
 export interface UpdateWebsetsEnrichmentResponse {}
-/** Standard error envelope returned by the Exa API for failed requests. */
+/** Error response whose `error` is a string and whose `tag` identifies the failure. Endpoints that return `ApiErrorResponse` send `error` as an object instead. */
 export interface ErrorResponse {
   /** Unique identifier for the request. */
   requestId: string;
@@ -3970,6 +3970,7 @@ export interface ErrorResponse {
   /** Machine-readable error tag identifying the failure. The set of tags is open-ended: new tags may be added at any time, so treat unrecognized tags as a generic error of the response's HTTP status. Known tags are listed as examples. */
   tag: string;
 }
+/** Error response from the Agent API, whose `error` is an object. The request ID is in the `x-request-id` header. */
 export interface AgentErrorResponse {
   error: AgentError;
 }
@@ -4003,7 +4004,7 @@ export type X402PaymentChallengeAcceptsItemMap = { [key: string]: unknown | unde
 export type X402PaymentChallengeAcceptsList = Array<X402PaymentChallengeAcceptsItemMap>;
 /** Optional x402 protocol extensions (e.g. Bazaar or AgentKit discovery metadata). */
 export type X402PaymentChallengeExtensionsMap = { [key: string]: unknown | undefined };
-/** x402 payment challenge: the standard error envelope extended with x402 payment metadata. */
+/** x402 payment challenge. An `ErrorResponse` with x402 payment metadata. */
 export interface X402PaymentChallenge {
   /** Unique identifier for the request. */
   requestId: string;

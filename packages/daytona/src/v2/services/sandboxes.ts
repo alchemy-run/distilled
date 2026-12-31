@@ -886,9 +886,9 @@ export class StaleSecretsRevision
 /** Environment variables defined when the sandbox is created. */
 export type CreateGpuSandboxRequestEnvMap = { [key: string]: string | undefined };
 /** One GPU type slug: a `GpuType` value, or another type the platform accepts. */
-export type GpuTypeSelectorCase0 = "gb10" | "h100" | "rtx-pro-6000" | (string & {});
-/** A GPU type the platform offers: `gb10` (an NVIDIA DGX Spark, the whole host), `h100` (NVIDIA H100) or `rtx-pro-6000` (NVIDIA RTX PRO 6000). More types may be added: `gpu_type` also accepts, and a sandbox's `gpu_type` may report, a type that is not listed here. */
-export type GpuType = "gb10" | "h100" | "rtx-pro-6000";
+export type GpuTypeSelectorCase0 = "gb10" | "h100" | "rtx-pro-6000" | "t4" | (string & {});
+/** A GPU type the platform offers: `gb10` (an NVIDIA DGX Spark, the whole host), `h100` (NVIDIA H100), `rtx-pro-6000` (NVIDIA RTX PRO 6000) or `t4` (NVIDIA T4). More types may be added: `gpu_type` also accepts, and a sandbox's `gpu_type` may report, a type that is not listed here. */
+export type GpuType = "gb10" | "h100" | "rtx-pro-6000" | "t4";
 export type GpuTypeSelectorCase1Case0List = Array<GpuType | (string & {})>;
 export type GpuTypeSelectorCase1Case1List = Array<string>;
 /** GPU type slugs in order of preference: `GpuType` values, or other types the platform accepts. */
@@ -1002,6 +1002,8 @@ export interface OutboundProxySettings {
   credentials_secret?: string | null | undefined;
   /** Sends the sandbox's identity token to the proxy on every `CONNECT`, in the `Daytona-Identity-Token` header, with the proxy URL's origin as the token's audience. Requires an `https` proxy and permission to read the project's secrets, except when a policy update keeps `identity` and the `url` the current policy already has. Defaults to `false`. */
   identity?: boolean | undefined;
+  /** Sends every outbound TCP connection of the sandbox through the proxy, not only HTTP and HTTPS, so SSH, Git over SSH and database clients work without a proxy setting. macOS sandboxes only. Defaults to `false`. The proxy receives `CONNECT` with the hostname and port the client asked for. Everything the proxy can't carry is blocked, including UDP. DNS lookups in the sandbox return stand-in addresses, and the proxy resolves the real ones. `block_all` may be omitted; `false`, `allow_domains` and a non-empty `allow_cidrs` or `passthrough_domains` are rejected. Turning it on in a running sandbox ends its open connections. Ports 80 and 443 carry only HTTP and TLS with a server name, respectively. SSH on port 443 closes. The sandbox needs a reserved Mac that supports transparent TCP and cannot have volumes. These limits also apply to copies of disks that have received stand-in addresses, even after opting out. To turn the option off and still block direct connections, keep `block_all: true` in the replacement policy. Omitting both opens direct access. With `identity`, every connection closes if only the sandbox's `ca_certificates` verify the proxy's certificate, because such a proxy never gets the identity token. */
+  transparent_tcp?: boolean | undefined;
   /** The proxy URL: `http://` or `https://`, a host, and an optional port (default 80 for `http`, 443 for `https`). It must not contain credentials, a path other than `/`, a query, or a fragment. A host that is an IP address in a private or reserved range is rejected. `https` is required when `credentials_secret` is set. */
   url: string;
 }
@@ -1012,9 +1014,9 @@ export interface SetSandboxNetworkPolicyRequest {
   allow_cidrs?: SetSandboxNetworkPolicyRequestAllowCidrsList | undefined;
   /** ASCII hostnames (at least two LDH labels) or leading `*.` wildcards, lowercased, with one trailing dot removed and duplicates removed in input order. Null means domain filtering is not configured; a non-null list implies `block_all: true` when that field is omitted or null. */
   allow_domains?: SetSandboxNetworkPolicyRequestAllowDomainsList | null | undefined;
-  /** Default-deny toggle. With a non-null `allow_domains`, omitted or null normalizes to `true`, and an explicit `false` is rejected with `400 NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL`. With `allow_domains` null, omitted or null normalizes to `false`. */
+  /** Default-deny toggle. With a non-null `allow_domains`, omitted or null normalizes to `true`, and an explicit `false` is rejected with `400 NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL`. With `outbound_proxy.transparent_tcp`, omitted or null normalizes to `true` too, and an explicit `false` is rejected with `400 BAD_REQUEST`. Otherwise, omitted or null normalizes to `false`. */
   block_all?: boolean | null | undefined;
-  /** Sends the sandbox's web egress through this HTTP or HTTPS forward proxy. Omitted or null means egress is not proxied. Combines with every other rule in the policy; destinations inside `allow_cidrs` are still reached directly. */
+  /** Sends the sandbox's web egress through this HTTP or HTTPS forward proxy. Omitted or null means egress is not proxied. Combines with every other rule in the policy; destinations inside `allow_cidrs` are still reached directly. With `transparent_tcp` it can't be combined with `allow_domains`, `allow_cidrs` or `passthrough_domains`. */
   outbound_proxy?: OutboundProxySettings | null | undefined;
   /** Domain entries from `allow_domains` whose TCP 443 connections are relayed by SNI without TLS termination. Each entry must also appear in `allow_domains`; a `*.` entry matches subdomains only, as it does there. Omitted or empty means every allowed domain is terminated. Passthrough does not inspect HTTP, so a destination that shares a TLS endpoint with other tenants can be used for domain fronting, and secrets are never substituted on these connections. An entry that overlaps the `allowed_domains` of a secret attached to the sandbox (`["*"]` overlaps every entry) is rejected. When no capacity in the region supports passthrough yet, the request is refused with `503`. */
   passthrough_domains?: SetSandboxNetworkPolicyRequestPassthroughDomainsList | undefined;
@@ -1067,7 +1069,7 @@ export interface CreateGpuSandboxRequest {
   env?: CreateGpuSandboxRequestEnvMap | undefined;
   /** Number of GPUs passed through to the sandbox's virtual machine. Each one is a whole card that no other sandbox uses. Must be 1 with `gpu_type` `gb10`, which takes a whole DGX Spark. */
   gpu: number;
-  /** The GPU type to run on, or several in order of preference. Absent means any type the platform offers by default. An unknown type is a 400 that lists the valid ones. `gb10` takes a whole DGX Spark (one container with its one GPU) and cannot be listed with other types. */
+  /** The GPU type to run on, or several in order of preference. Absent means any type the platform offers by default. An unknown type is a 400 that lists the valid ones. `gb10` takes a whole DGX Spark (one container with its one GPU) and cannot be listed with other types. Once it runs, the sandbox reports the machine's measured cores, memory and disk as its size; a value not measured stays the size it was created with. */
   gpu_type?: GpuTypeSelector | null | undefined;
   /** Key used to replay the same create operation safely. */
   idempotency_key?: string | null | undefined;
@@ -1146,6 +1148,8 @@ export interface SandboxCreateOperation {
   lifecycle_policy?: LifecyclePolicy | null | undefined;
   /** Sandbox name (caller-provided or the generated `sandbox-<short-id>`). */
   name: string;
+  /** The region the sandbox reports, as `GET /sandboxes/{id}` returns it. */
+  region_id: string;
   /** The Mac reservation that the sandbox runs on; null until the sandbox reaches a Mac. */
   reservation_id?: string | null | undefined;
   /** Initial lifecycle status -- `pending`, or the sandbox's current status on an idempotent replay. */
@@ -1157,6 +1161,17 @@ export interface SandboxCreateOperation {
 }
 /** CA certificates to trust for TLS in this sandbox, each one PEM-encoded X.509 certificate. Processes the sandbox's daemon starts trust them through `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS`, `GIT_SSL_CAINFO` and `DENO_CERT`, and the platform's egress proxy trusts them for this sandbox's upstream connections. Apps that use the macOS system trust store do not trust them. At most 4. */
 export type CreateMacosSandboxRequestCaCertificatesList = Array<string>;
+/** Desktop size in pixels. Choose one of: 1280x800, 1600x900, 1920x1080. Omit for 1280x800. */
+export interface MacDesktopResolution {
+  /** Height in pixels. */
+  height: number;
+  /** Width in pixels. */
+  width: number;
+}
+export interface MacDesktop {
+  /** Desktop size in pixels. Choose one of: 1280x800, 1600x900, 1920x1080. Omit for 1280x800. */
+  resolution?: MacDesktopResolution | undefined;
+}
 /** Sandbox-specific environment variables. Names must be valid environment variable names. */
 export type CreateMacosSandboxRequestEnvMap = { [key: string]: string | undefined };
 /** Identity token bindings, as on the Linux create: each puts a placeholder in an environment variable of the sandbox, which a request to one of the binding's `allowed_domains` carries replaced by a short-lived identity token. Requires permission to read the project's secrets. */
@@ -1176,8 +1191,10 @@ export interface CreateMacosSandboxRequest {
   ca_certificates?: CreateMacosSandboxRequestCaCertificatesList | undefined;
   /** CPU cores for this sandbox, at least 4. A Mac core is one CPU of the Mac (Apple Silicon has no SMT). Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). */
   cores?: number | null | undefined;
-  /** Seconds allowed for the sandbox to reach `running`. Defaults to 86400 (one day) where timed-out creates are kept, otherwise 3600 (one hour); a create from an image that is converted on the Mac first defaults to 86400. `-1` uses the maximum. A reservation that this create bought stays bought and charged after the create times out. */
+  /** Seconds allowed for the sandbox to reach `running`. Defaults to 86400 (one day) where timed-out creates are kept, otherwise 3600 (one hour); a create from an image that is converted on the Mac first defaults to 86400, and the time includes the conversion. `-1` uses the maximum. A reservation that this create bought stays bought and charged after the create times out. */
   create_timeout_seconds?: number | null | undefined;
+  /** Choose the macOS desktop resolution. An empty object or no desktop setting keeps the default of 1280x800. The size applies to the live desktop, screenshots, recordings and mouse coordinates. It survives stop and start, including on another Mac, and pause and resume. */
+  desktop?: MacDesktop | undefined;
   /** Disk for this sandbox in MiB, macOS included, at least 81920. Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). For a create from a captured image, omitted or null uses the image's `disk_mib`, and a smaller value returns 400 unless image disk sizes are enabled for the organization and the image's `disk_sizes` lists that size `ready`; a smaller size prepared for the image may be unavailable in a region other than the image's, where the 400 names the image's region. When the organization has image disk sizes and the Mac supports them, a create at a size listed `ready` in the image's `disk_sizes` boots without changing the disk; in a region other than the image's, the first boot at a larger size may still expand the disk. The disk and the disk volumes must fit the disk space of the sandbox's Mac (`sandbox_disk_mib` in `GET /mac-models`). */
   disk_mib?: number | null | undefined;
   /** Sandbox-specific environment variables. Names must be valid environment variable names. */
@@ -1188,7 +1205,7 @@ export interface CreateMacosSandboxRequest {
   identity?: SandboxIdentitySettings | null | undefined;
   /** Identity token bindings, as on the Linux create: each puts a placeholder in an environment variable of the sandbox, which a request to one of the binding's `allowed_domains` carries replaced by a short-lived identity token. Requires permission to read the project's secrets. */
   identity_tokens?: CreateMacosSandboxRequestIdentityTokensList | undefined;
-  /** The name or `img_...` ID of a platform macOS image such as `base-macos`, or a macOS image in this project. You can also use a named project image from another eligible region when regional sharing is enabled. */
+  /** The name or `img_...` ID of a platform macOS image such as `base-macos`, or a macOS image in this project. You can also use a project image from another eligible region when regional sharing is enabled; use the ID for an anonymous image. */
   image: string;
   /** User-defined labels. Not visible inside the sandbox. */
   labels?: CreateMacosSandboxRequestLabelsMap | undefined;
@@ -1208,7 +1225,7 @@ export interface CreateMacosSandboxRequest {
   ports?: CreateMacosSandboxRequestPortsList | undefined;
   /** The region to create the sandbox in. When omitted: the named reservation's region. Otherwise, when Macs are offered in exactly one region, that region; when they are offered in several, the project's or organization's default region if it is one of them, else `region_id` is required (`400 BAD_REQUEST`). With no Mac region offered, the project's default region, then the organization's, then `earth`. */
   region_id?: string | null | undefined;
-  /** Pass a reservation ID to use only that Mac. Pass `"new"` to buy a new reservation. If omitted, the API uses a reservation that fits or follows the organization's auto-reserve setting. An accepted create can wait for space until `create_timeout_seconds`. */
+  /** Pass a reservation ID to use only that Mac. Pass `"new"` to buy a new reservation. If omitted, the API uses a reservation that fits or follows the organization's auto-reserve setting. A sandbox with `outbound_proxy.transparent_tcp` or an image that used it requires an existing reservation. It cannot use `"new"` or auto-reserve. An accepted create can wait for space until `create_timeout_seconds`. */
   reservation?: string | null | undefined;
   /** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. Secret values are used only for requests to their allowed hosts. */
   secrets?: CreateMacosSandboxRequestSecretsList | undefined;
@@ -1222,18 +1239,13 @@ export interface CreateMacosSandboxRequest {
 /** Linux desktop session selected at create time. */
 export type DesktopEnvironment = "xfce" | "gnome";
 /** Supported display geometry: 1024×768, 1280×720, or 1920×1080. */
-export interface DesktopResolution {
-  /** Height in pixels. */
-  height: number;
-  /** Width in pixels. */
-  width: number;
-}
+export type DesktopResolution = MacDesktopResolution;
 /** Desktop settings. Omit a member for its default: xfce, 1280×720. */
 export interface DesktopConfig {
   /** Desktop session: xfce or gnome. Omitted = xfce. */
   environment?: DesktopEnvironment | (string & {}) | undefined;
   /** Desktop resolution: 1024x768, 1280x720 or 1920x1080. Omitted = 1280x720. */
-  resolution?: DesktopResolution | undefined;
+  resolution?: MacDesktopResolution | undefined;
 }
 /** Sandbox-specific environment variables (real values, verbatim). Names must be POSIX-ish identifiers (`[A-Za-z_][A-Za-z0-9_]*`). Names the platform reserves for its own use, including every `DAYTONA_*` name other than `DAYTONA_API_URL`, `DAYTONA_OTEL_ENDPOINT` and `DAYTONA_DOCKER_START` (so `DAYTONA_SANDBOX_TOKEN` too), fail the create with 400 naming the key. */
 export type CreateSandboxRequestEnvMap = { [key: string]: string | undefined };
@@ -1428,10 +1440,10 @@ export interface DesktopSettings {
   /** Desktop session the sandbox was created with. */
   environment: DesktopEnvironment;
   /** Exactly 1024×768, 1280×720, or 1920×1080. */
-  resolution: DesktopResolution;
+  resolution: MacDesktopResolution;
 }
 /** The GPU type the sandbox was placed on, for example `h100`, or `gb10` for a DGX Spark. With a `gpu_type` preference list, this is the type the sandbox got. Absent for a sandbox without GPUs, and while a GPU sandbox's type is not known: before it is placed on a machine (again, after a placement is undone), or when its machine reports no GPU type. */
-export type SandboxGpuType = "gb10" | "h100" | "rtx-pro-6000" | (string & {});
+export type SandboxGpuType = "gb10" | "h100" | "rtx-pro-6000" | "t4" | (string & {});
 /** The source platform and resource ID of an imported resource. */
 export interface ImportedFrom {
   /** The resource's ID on the source platform. */
@@ -1480,7 +1492,7 @@ export interface Sandbox {
   data_policy?: DataPolicy | undefined;
   /** When the sandbox was deleted. Present only on `GET /sandboxes/{id}`, and only when the status is `deleted`; omitted from batch-wait (`GET /sandboxes/batch-wait`) snapshots. A deleted sandbox stays readable for a while after its deletion; after that, reading it returns 404. */
   deleted_at?: string | undefined;
-  /** Desktop settings this sandbox was created with: the create request, or for a restored or forked sandbox the settings captured from its source. Not live state: a desktop restart can change them. GET /computeruse/display/info reports the live display size. Omitted when the sandbox has no desktop, and from batch-wait (`GET /sandboxes/batch-wait`) snapshots. */
+  /** Desktop settings this sandbox was created with: the create request, or for a restored or forked sandbox the settings captured from its source. Not live state: a desktop restart can change them. GET /computeruse/display/info reports the live display size. Omitted when the sandbox has no desktop, for every macOS sandbox, also one created with `desktop.resolution`, and from batch-wait (`GET /sandboxes/batch-wait`) snapshots. */
   desktop?: DesktopSettings | undefined;
   /** Maximum writable disk size in MiB. */
   disk_max_mib?: number | null | undefined;
@@ -1528,6 +1540,8 @@ export interface Sandbox {
   port_map: SandboxPortMapList;
   /** The region the sandbox runs in. */
   region_id: string;
+  /** The region the sandbox was requested in: the `region_id` its create named or, when the create named none, the default it resolved to (the project's, then the organization's, then `earth`). A restore that names no region reports the region its usage is priced at. A fork names no region and reports the region its usage is priced at. When this is a broader region such as `earth`, `region_id` names the narrower region inside it that the sandbox runs in. Equal to `region_id` for a sandbox created before Daytona recorded the request. Absent from a search result indexed before the field existed. */
+  requested_region_id?: string | undefined;
   /** The Mac reservation that the macOS sandbox runs on, or ran on last. Null before the sandbox first reaches a Mac; absent for other sandbox classes. */
   reservation_id?: string | null | undefined;
   /** The snapshot the sandbox was created from; absent when it was created from an image. */
@@ -1642,6 +1656,8 @@ export interface OutboundProxy {
   credentials_secret?: string | undefined;
   /** Whether the sandbox sends its identity token to the proxy; omitted when it does not. */
   identity?: boolean | undefined;
+  /** Whether every outbound TCP connection goes through the proxy; omitted when only web traffic does. */
+  transparent_tcp?: boolean | undefined;
   /** The proxy URL in normalized form: `<scheme>://<host>:<port>`, with the host lowercased, an IPv6 address in brackets, and the scheme's default port filled in. */
   url: string;
 }
@@ -1658,7 +1674,7 @@ export interface NetworkPolicyRules {
   outbound_proxy?: OutboundProxy | undefined;
   /** Allowed domains whose TCP 443 connections are relayed by SNI without TLS termination. Empty when every allowed domain is terminated. Passthrough does not inspect HTTP, so domain fronting on a shared TLS endpoint is possible, and secrets are never substituted on these connections. */
   passthrough_domains?: NetworkPolicyRulesPassthroughDomainsList | undefined;
-  /** Policy format version: `4` when `outbound_proxy.identity` is true, `3` when `outbound_proxy` is set otherwise, else `2`; `3` more (`7`, `6` or `5`) when `passthrough_domains` is not empty. */
+  /** Policy format version: `4` when `outbound_proxy.identity` is true, `3` when `outbound_proxy` is set otherwise, else `2`; `3` more (`7`, `6` or `5`) when `passthrough_domains` is not empty. `8` with `outbound_proxy.transparent_tcp`, `9` with it and `outbound_proxy.identity`. */
   version: number;
 }
 export interface NetworkPolicy {
@@ -1917,7 +1933,7 @@ export interface SearchSandboxesRequest {
 /** Lowercase hex SHA-256 fingerprints of this macOS sandbox's CA certificates, in request order without duplicates. Omitted when empty. */
 export type SandboxListItemCaCertificateFingerprintsList = Array<string>;
 /** The GPU type the sandbox was placed on, for example `h100`, or `gb10` for a DGX Spark. With a `gpu_type` preference list, this is the type the sandbox got. Absent for a sandbox without GPUs, and while a GPU sandbox's type is not known: before it is placed on a machine (again, after a placement is undone), or when its machine reports no GPU type. */
-export type SandboxListItemGpuType = "gb10" | "h100" | "rtx-pro-6000" | (string & {});
+export type SandboxListItemGpuType = "gb10" | "h100" | "rtx-pro-6000" | "t4" | (string & {});
 /** User-defined sandbox labels. */
 export type SandboxListItemLabelsMap = { [key: string]: string | undefined };
 /** Port assignments reported for the sandbox. */
@@ -1940,7 +1956,7 @@ export interface SandboxListItem {
   data_policy?: DataPolicy | undefined;
   /** When the sandbox was deleted. Present only on `GET /sandboxes/{id}`, and only when the status is `deleted`; omitted from batch-wait (`GET /sandboxes/batch-wait`) snapshots. A deleted sandbox stays readable for a while after its deletion; after that, reading it returns 404. */
   deleted_at?: string | undefined;
-  /** Desktop settings this sandbox was created with: the create request, or for a restored or forked sandbox the settings captured from its source. Not live state: a desktop restart can change them. GET /computeruse/display/info reports the live display size. Omitted when the sandbox has no desktop, and from batch-wait (`GET /sandboxes/batch-wait`) snapshots. */
+  /** Desktop settings this sandbox was created with: the create request, or for a restored or forked sandbox the settings captured from its source. Not live state: a desktop restart can change them. GET /computeruse/display/info reports the live display size. Omitted when the sandbox has no desktop, for every macOS sandbox, also one created with `desktop.resolution`, and from batch-wait (`GET /sandboxes/batch-wait`) snapshots. */
   desktop?: DesktopSettings | undefined;
   /** Maximum writable disk size in MiB. */
   disk_max_mib?: number | null | undefined;
@@ -1988,6 +2004,8 @@ export interface SandboxListItem {
   port_map: SandboxListItemPortMapList;
   /** The region the sandbox runs in. */
   region_id: string;
+  /** The region the sandbox was requested in: the `region_id` its create named or, when the create named none, the default it resolved to (the project's, then the organization's, then `earth`). A restore that names no region reports the region its usage is priced at. A fork names no region and reports the region its usage is priced at. When this is a broader region such as `earth`, `region_id` names the narrower region inside it that the sandbox runs in. Equal to `region_id` for a sandbox created before Daytona recorded the request. Absent from a search result indexed before the field existed. */
+  requested_region_id?: string | undefined;
   /** The Mac reservation that the macOS sandbox runs on, or ran on last. Null before the sandbox first reaches a Mac; absent for other sandbox classes. */
   reservation_id?: string | null | undefined;
   /** The snapshot the sandbox was created from; absent when it was created from an image. */
@@ -2214,6 +2232,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -2408,7 +2427,7 @@ export const createMacosSandbox: API.OperationMethod<
   CreateMacosSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreateMacosSandboxRequest>,
+  input: __S(97, __c12, 1) as any as S.Schema<CreateMacosSandboxRequest>,
   output: __S(27, __c3, 3) as any as S.Schema<SandboxCreateOperation>,
   errors: [
     OrgSuspended,
@@ -2456,7 +2475,7 @@ export const createSandbox: API.OperationMethod<
   CreateSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(105, __c13, 1) as any as S.Schema<CreateSandboxRequest>,
+  input: __S(113, __c14, 1) as any as S.Schema<CreateSandboxRequest>,
   output: __S(27, __c3, 3) as any as S.Schema<SandboxCreateOperation>,
   errors: [
     CreateTtlOutOfRange,
@@ -2875,7 +2894,7 @@ export type MintSandboxEventTicketError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Mint a sandbox event ticket Returns a single-use ticket that opens the sandbox event stream at `GET /events/{region}`, valid for `expires_in_ms` after it is minted. Send both requests to the same base URL: the `api_base_url` that `GET /regions` lists for the region. Present the ticket in the `Sec-WebSocket-Protocol` header as `daytona.events.v1, daytona.ticket.<ticket>`; it is not accepted as a bearer token or a query parameter. */
+/** Mint a sandbox event ticket Returns a single-use ticket that opens the sandbox event stream at `GET /events/{region}`, valid for `expires_in_ms` after it is minted. Send both requests to the same base URL: the `api_base_url` that `GET /regions` lists for the region, or the default API URL when the region lists none. Present the ticket in the `Sec-WebSocket-Protocol` header as `daytona.events.v1, daytona.ticket.<ticket>`; it is not accepted as a bearer token or a query parameter. */
 export const mintSandboxEventTicket: API.OperationMethod<
   MintSandboxEventTicketRequest,
   SandboxEventTicket,
@@ -3166,6 +3185,7 @@ export const setSandboxLabels: API.OperationMethod<
 
 export type SetSandboxNetworkPolicyError =
   | NetworkPolicyDomainsRequireBlockAll
+  | FeatureNotEnabled
   | NetworkPolicyTransitionInProgress
   | MacosOutboundProxyRemovalRequiresStop
   | StaleNetworkPolicyRevision
@@ -3186,6 +3206,7 @@ export const setSandboxNetworkPolicy: API.OperationMethod<
   output: __S(266, __c33, 2) as any as S.Schema<NetworkPolicy>,
   errors: [
     NetworkPolicyDomainsRequireBlockAll,
+    FeatureNotEnabled,
     NetworkPolicyTransitionInProgress,
     MacosOutboundProxyRemovalRequiresStop,
     StaleNetworkPolicyRevision,
@@ -3513,6 +3534,7 @@ function __c3(j: number): any {
           image: S.optional(S.NullOr(__S(48, __c6, 0))),
           lifecycle_policy: S.optional(S.NullOr(__S(32, __c4, 0))),
           name: S.String,
+          region_id: S.String,
           reservation_id: S.optional(S.NullOr(S.String)),
           status: S.String,
           toolbox_proxy_url: S.String,
@@ -3627,6 +3649,7 @@ function __c10(j: number): any {
         S.Struct({
           credentials_secret: S.optional(S.NullOr(S.String)),
           identity: S.optional(S.Boolean),
+          transparent_tcp: S.optional(S.Boolean),
           url: S.String,
         }),
       ).annotate({ identifier: "OutboundProxySettings" });
@@ -3653,10 +3676,17 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          resolution: S.optional(__S(104, __c13, 0)),
+        }),
+      ).annotate({ identifier: "MacDesktop" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           auto_renew: S.optional(S.NullOr(S.Boolean)),
           ca_certificates: S.optional(__S(56, __c7, 0)),
           cores: S.optional(S.NullOr(S.Number)),
           create_timeout_seconds: S.optional(S.NullOr(S.Number)),
+          desktop: S.optional(__S(96, __c12, 0)),
           disk_mib: S.optional(S.NullOr(S.Number)),
           env: S.optional(__S(40, __c5, 0)),
           idempotency_key: S.optional(
@@ -3688,8 +3718,19 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          height: S.Number,
+          width: S.Number,
+        }),
+      ).annotate({ identifier: "MacDesktopResolution" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           environment: S.optional(S.String),
-          resolution: S.optional(__S(112, __c14, 0)),
+          resolution: S.optional(__S(104, __c13, 0)),
         }),
       ).annotate({ identifier: "DesktopConfig" });
     case 1:
@@ -3700,7 +3741,7 @@ function __c13(j: number): any {
           cpu_arch: S.optional(S.NullOr(S.String)),
           cpu_type: S.optional(S.NullOr(S.String)),
           create_timeout_seconds: S.optional(S.NullOr(S.Number)),
-          desktop: S.optional(__S(104, __c13, 0)),
+          desktop: S.optional(__S(112, __c14, 0)),
           disk_max_mib: S.optional(S.NullOr(S.Number)),
           disk_mib: S.optional(S.NullOr(S.Number)),
           env: S.optional(__S(40, __c5, 0)),
@@ -3728,17 +3769,6 @@ function __c13(j: number): any {
           region: S.optional(S.String.pipe(T.Header("x-daytona-region"))),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateSandboxRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          height: S.Number,
-          width: S.Number,
-        }),
-      ).annotate({ identifier: "DesktopResolution" });
   }
 }
 function __c15(j: number): any {
@@ -3889,7 +3919,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           environment: S.String,
-          resolution: __S(112, __c14, 0),
+          resolution: __S(104, __c13, 0),
         }),
       ).annotate({ identifier: "DesktopSettings" });
     case 1:
@@ -3948,6 +3978,7 @@ function __c25(j: number): any {
           persistent: S.optional(S.NullOr(S.Boolean)),
           port_map: __S(195, __c24, 3),
           region_id: S.String,
+          requested_region_id: S.optional(S.String),
           reservation_id: S.optional(S.NullOr(S.String)),
           snapshot: S.optional(S.NullOr(__S(48, __c6, 0))),
           spot: S.optional(S.NullOr(S.Boolean)),
@@ -4075,6 +4106,7 @@ function __c33(j: number): any {
         S.Struct({
           credentials_secret: S.optional(S.String),
           identity: S.optional(S.Boolean),
+          transparent_tcp: S.optional(S.Boolean),
           url: S.String,
         }),
       ).annotate({ identifier: "OutboundProxy" });
@@ -4375,6 +4407,7 @@ function __c47(j: number): any {
           persistent: S.optional(S.NullOr(S.Boolean)),
           port_map: __S(195, __c24, 3),
           region_id: S.String,
+          requested_region_id: S.optional(S.String),
           reservation_id: S.optional(S.NullOr(S.String)),
           snapshot: S.optional(S.NullOr(__S(48, __c6, 0))),
           spot: S.optional(S.NullOr(S.Boolean)),

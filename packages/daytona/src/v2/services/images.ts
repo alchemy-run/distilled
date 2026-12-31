@@ -547,12 +547,18 @@ export interface ImageConversion {
   /** The format the conversion targets: the current one. */
   to_format: number;
 }
+export interface BuilderSandbox {
+  /** The region to create the image in. When omitted, the project's default region is used, then the organization's, then the platform's default region. */
+  region_id?: string | null | undefined;
+}
 export interface CreateBuildContextUploadRequest {
+  /** Where the upload and its build are placed. Only `region_id` is accepted. The response's `region_id` is the region the upload, its completion and its build must use. */
+  builder_sandbox?: BuilderSandbox | undefined;
   /** The size of the build-context tar in bytes, at most 1 GiB. */
   bytes: number;
   /** Path of the Dockerfile within the context. Defaults to `Dockerfile`. */
   dockerfile?: string | null | undefined;
-  /** The region the image will be built in. When omitted, the project's default region is used, then the organization's, then the platform's default region. A build can use the upload only in this region. */
+  /** Deprecated: use `builder_sandbox.region_id`. */
   region_id?: string | null | undefined;
   /** The SHA-256 of the build-context tar, as 64 lowercase hex characters. */
   sha256: string;
@@ -618,6 +624,8 @@ export interface PublicImageSourceCase1 {
 /** A caller-selectable image source. */
 export type PublicImageSource = PublicImageSourceCase0 | PublicImageSourceCase1;
 export interface CreateImageRequest {
+  /** Where the image is built. Only `region_id` is accepted. */
+  builder_sandbox?: BuilderSandbox | undefined;
   /** A `ready` build-context upload from `POST /build-contexts` to build: the Dockerfile at the upload's `dockerfile` path, with the uploaded archive as its context. The image must be created in the upload's region. Mutually exclusive with `source` and `dockerfile`. */
   context_upload_id?: string | null | undefined;
   /** The CPU architecture: `amd64` or `arm64`. Omit it to use the region default. */
@@ -630,7 +638,7 @@ export interface CreateImageRequest {
   idle_expiry_seconds?: number | null | undefined;
   /** The project-unique image name. Omit it to create an anonymous image. */
   name?: string | null | undefined;
-  /** The region to create the image in. When omitted, the project's default region is used, then the organization's, then the platform's default region. */
+  /** Deprecated: use `builder_sandbox.region_id`. */
   region_id?: string | null | undefined;
   /** A registry image or an existing project image. Mutually exclusive with `dockerfile`; exactly one source is required. */
   source?: PublicImageSource | null | undefined;
@@ -1116,6 +1124,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -1269,7 +1278,7 @@ export type CreateBuildContextUploadError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Create a build-context upload Starts a direct upload of a build-context tar of up to 1 GiB. When the project already holds a verified upload of the same archive in the region, the response is that upload with `state` `ready` and no parts. Otherwise `PUT` each part's bytes to its URL, then call `POST /build-contexts/{id}/complete`. */
+/** Create a build-context upload Starts a direct upload of a build-context tar of up to 1 GiB. When the project can reuse a verified upload of the same archive for this build, the response is that upload with `state` `ready` and no parts. Otherwise `PUT` each part's bytes to its URL, then call `POST /build-contexts/{id}/complete`. */
 export const createBuildContextUpload: API.OperationMethod<
   CreateBuildContextUploadRequest,
   BuildContextUpload,
@@ -1277,7 +1286,7 @@ export const createBuildContextUpload: API.OperationMethod<
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<CreateBuildContextUploadRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<BuildContextUpload>,
+  output: __S(34, __c4, 2) as any as S.Schema<BuildContextUpload>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1305,8 +1314,8 @@ export const createImage: API.OperationMethod<
   CreateImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CreateImageRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(40, __c5, 0) as any as S.Schema<CreateImageRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     ImageNameReserved,
     CreateTtlOutOfRange,
@@ -1343,8 +1352,8 @@ export const createImageCopy: API.OperationMethod<
   CreateImageCopyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreateImageCopyRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(56, __c7, 0) as any as S.Schema<CreateImageCopyRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     ImageNameReserved,
     ImageNameTaken,
@@ -1379,8 +1388,8 @@ export const createImageDiskSize: API.OperationMethod<
   CreateImageDiskSizeError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CreateImageDiskSizeRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<ImageDiskSizeOperation>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateImageDiskSizeRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<ImageDiskSizeOperation>,
   errors: [
     FeatureNotEnabled,
     NoActiveReservation,
@@ -1418,8 +1427,8 @@ export const createSandboxImage: API.OperationMethod<
   CreateSandboxImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<CreateSandboxImageRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(72, __c9, 0) as any as S.Schema<CreateSandboxImageRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     IdleOutOfRange,
     ImageNameReserved,
@@ -1454,8 +1463,8 @@ export const deleteImage: API.OperationMethod<
   DeleteImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DeleteImageRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<DeleteImageResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<DeleteImageRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<DeleteImageResponse>,
   errors: [SandboxTransitionInProgress, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1477,8 +1486,8 @@ export const getImage: API.OperationMethod<
   GetImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetImageRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<Image>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetImageRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<Image>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1500,8 +1509,8 @@ export const getImageBuildLogsUrl: API.OperationMethod<
   GetImageBuildLogsUrlError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<BuildLogsUrl>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetImageBuildLogsUrlRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<BuildLogsUrl>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1523,8 +1532,8 @@ export const getImageCopy: API.OperationMethod<
   GetImageCopyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetImageCopyRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<ImageCopy>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetImageCopyRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<ImageCopy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1548,8 +1557,8 @@ export const listImageBuilds: API.PaginatedOperationMethod<
   ImageBuild
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c16, 0) as any as S.Schema<ListImageBuildsRequest>,
-    output: __S(130, __c16, 2) as any as S.Schema<ImageBuildPage>,
+    input: __S(136, __c17, 0) as any as S.Schema<ListImageBuildsRequest>,
+    output: __S(138, __c17, 2) as any as S.Schema<ImageBuildPage>,
     errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
     serviceErrors: DaytonaServiceErrors,
     protocol: DaytonaProtocol,
@@ -1584,8 +1593,8 @@ export const searchImages: API.PaginatedOperationMethod<
   ImageListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(137, __c17, 1) as any as S.Schema<SearchImagesRequest>,
-    output: __S(140, __c17, 4) as any as S.Schema<ImageSearchPage>,
+    input: __S(145, __c18, 1) as any as S.Schema<SearchImagesRequest>,
+    output: __S(148, __c18, 4) as any as S.Schema<ImageSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -1625,8 +1634,8 @@ export const updateImage: API.OperationMethod<
   UpdateImageError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<UpdateImageRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<Image>,
+  input: __S(152, __c19, 0) as any as S.Schema<UpdateImageRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<Image>,
   errors: [
     ImageNameReserved,
     ImageNameTaken,
@@ -1655,8 +1664,8 @@ export const uploadCompleteBuildContext: API.OperationMethod<
   UploadCompleteBuildContextError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<BuildContextUpload>,
+  input: __S(160, __c20, 0) as any as S.Schema<UploadCompleteBuildContextRequest>,
+  output: __S(34, __c4, 2) as any as S.Schema<BuildContextUpload>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1714,6 +1723,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          builder_sandbox: S.optional(__S(24, __c3, 0)),
           bytes: S.Number,
           dockerfile: S.optional(S.NullOr(S.String)),
           region_id: S.optional(S.NullOr(S.String)),
@@ -1728,13 +1738,23 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          region_id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BuilderSandbox" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           bytes: S.Number,
           part_number: S.Number,
           url: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "BuildContextUploadPart" });
     case 1:
-      return S.Array(__S(24, __c3, 0));
+      return S.Array(__S(32, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1743,7 +1763,7 @@ function __c3(j: number): any {
           expires_at: S.optional(S.NullOr(S.String)),
           id: S.String,
           part_size: S.optional(S.NullOr(S.Number)),
-          parts: __S(25, __c3, 1),
+          parts: __S(33, __c4, 1),
           region_id: S.String,
           sha256: S.String,
           state: S.String,
@@ -1753,11 +1773,12 @@ function __c3(j: number): any {
       ).annotate({ identifier: "BuildContextUpload" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          builder_sandbox: S.optional(__S(24, __c3, 0)),
           context_upload_id: S.optional(S.NullOr(S.String)),
           cpu_arch: S.optional(S.NullOr(S.String)),
           create_timeout_seconds: S.optional(S.NullOr(S.Number)),
@@ -1770,7 +1791,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateImageRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1781,7 +1802,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "AsyncOperation" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1799,7 +1820,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateImageCopyRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1820,7 +1841,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ImageDiskSizeOperation" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1832,7 +1853,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateSandboxImageRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1845,7 +1866,7 @@ function __c9(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteImageResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1858,7 +1879,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetImageRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1882,7 +1903,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ImageBuild" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1893,7 +1914,7 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "ImageDiskSize" });
     case 1:
-      return S.Array(__S(96, __c12, 0));
+      return S.Array(__S(104, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1905,7 +1926,7 @@ function __c12(j: number): any {
       return S.Array(S.String);
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1920,21 +1941,21 @@ function __c13(j: number): any {
           default: S.Boolean,
           deprecated: S.Boolean,
           disk_mib: S.optional(S.NullOr(S.Number)),
-          disk_sizes: S.optional(S.NullOr(__S(97, __c12, 1))),
+          disk_sizes: S.optional(S.NullOr(__S(105, __c13, 1))),
           error: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
           format_outdated: S.Boolean,
           format_version: S.Number,
           id: S.String,
-          imported_from: S.optional(__S(98, __c12, 2)),
-          last_build: S.optional(S.NullOr(__S(88, __c11, 0))),
+          imported_from: S.optional(__S(106, __c13, 2)),
+          last_build: S.optional(S.NullOr(__S(96, __c12, 0))),
           layer_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           origin: S.String,
           platform: S.Boolean,
           queue_wait_seconds: S.optional(S.NullOr(S.Number)),
           region_id: S.String,
-          region_ids: __S(99, __c12, 3),
+          region_ids: __S(107, __c13, 3),
           retention: S.String,
           source: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -1943,7 +1964,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "Image" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1960,7 +1981,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "BuildLogsUrl" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1985,7 +2006,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ImageCopy" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1997,17 +2018,17 @@ function __c16(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/images/{id}/builds", code: 200 })),
       ).annotate({ identifier: "ListImageBuildsRequest" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(96, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          image_builds: __S(129, __c16, 1),
+          image_builds: __S(137, __c17, 1),
           next_cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ImageBuildPage" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -2017,9 +2038,9 @@ function __c17(j: number): any {
           q: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(136, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
-          class: S.optional(__S(136, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
-          origin: S.optional(__S(136, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
+          status: S.optional(__S(144, __c18, 0).pipe(T.Query(), T.CommaDelimited())),
+          class: S.optional(__S(144, __c18, 0).pipe(T.Query(), T.CommaDelimited())),
+          origin: S.optional(__S(144, __c18, 0).pipe(T.Query(), T.CommaDelimited())),
           region_ids: S.optional(S.String.pipe(T.Query())),
           sandbox_id: S.optional(S.String.pipe(T.Query())),
           anonymous: S.optional(S.Boolean.pipe(T.Query())),
@@ -2048,21 +2069,21 @@ function __c17(j: number): any {
           default: S.Boolean,
           deprecated: S.Boolean,
           disk_mib: S.optional(S.NullOr(S.Number)),
-          disk_sizes: S.optional(S.NullOr(__S(97, __c12, 1))),
+          disk_sizes: S.optional(S.NullOr(__S(105, __c13, 1))),
           error: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
           format_outdated: S.Boolean,
           format_version: S.Number,
           id: S.String,
-          imported_from: S.optional(__S(98, __c12, 2)),
-          last_build: S.optional(S.NullOr(__S(88, __c11, 0))),
+          imported_from: S.optional(__S(106, __c13, 2)),
+          last_build: S.optional(S.NullOr(__S(96, __c12, 0))),
           layer_count: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           origin: S.String,
           platform: S.Boolean,
           queue_wait_seconds: S.optional(S.NullOr(S.Number)),
           region_id: S.String,
-          region_ids: __S(99, __c12, 3),
+          region_ids: __S(107, __c13, 3),
           retention: S.String,
           source: S.optional(S.NullOr(S.Unknown)),
           status: S.String,
@@ -2070,11 +2091,11 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "ImageListItem" });
     case 3:
-      return S.Array(__S(138, __c17, 2));
+      return S.Array(__S(146, __c18, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          images: __S(139, __c17, 3),
+          images: __S(147, __c18, 3),
           next_cursor: S.optional(S.NullOr(S.String)),
           total: S.Number,
           total_relation: S.String,
@@ -2082,7 +2103,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ImageSearchPage" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2094,7 +2115,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "UpdateImageRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

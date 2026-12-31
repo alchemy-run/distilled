@@ -283,12 +283,12 @@ export type PostalCode = string;
 export type CountryCode = string;
 export type AddressLine = string;
 export interface Address {
-  city: string;
-  stateOrRegion: string;
-  postalCode: string;
-  countryCode: string;
-  addressLine: string;
-  addressLine2?: string | undefined;
+  city: redacted.Redacted<string>;
+  stateOrRegion: redacted.Redacted<string>;
+  postalCode: redacted.Redacted<string>;
+  countryCode: redacted.Redacted<string>;
+  addressLine: redacted.Redacted<string>;
+  addressLine2?: redacted.Redacted<string> | undefined;
 }
 export type ChannelContractSignatoryName = redacted.Redacted<string>;
 export type ChannelContractSignatoryEmail = redacted.Redacted<string>;
@@ -1674,12 +1674,12 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          city: S.String,
-          stateOrRegion: S.String,
-          postalCode: S.String,
-          countryCode: S.String,
-          addressLine: S.String,
-          addressLine2: S.optional(S.String),
+          city: SensitiveString,
+          stateOrRegion: SensitiveString,
+          postalCode: SensitiveString,
+          countryCode: SensitiveString,
+          addressLine: SensitiveString,
+          addressLine2: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "Address" });
   }

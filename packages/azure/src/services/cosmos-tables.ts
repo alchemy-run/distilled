@@ -455,7 +455,7 @@ export interface TableQueryResponse {
   /** The metadata response of the table. */
   odata_metadata?: string | undefined;
   /** The requested list of tables. */
-  value?: TableQueryResponseValueList | undefined;
+  value: TableQueryResponseValueList;
   /** Continuation token: pass it as `NextTableName` to read the next page. Absent on the last page. */
   xMsContinuationNextTableName?: string | undefined;
 }
@@ -750,12 +750,13 @@ export const SetTableAccessPolicy: API.OperationMethod<
 
 export type TableQueryError = TablePermissionDenied | AzureOpError;
 /** Queries tables under the given account. */
-export const TableQuery: API.OperationMethod<
+export const TableQuery: API.PaginatedOperationMethod<
   TableQueryRequest,
   TableQueryResponse,
   TableQueryError,
-  AzureOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  AzureOpContext,
+  TableProperties
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<TableQueryRequest>,
   output: __S(99, __c12, 3) as any as S.Schema<TableQueryResponse>,
   errors: [TablePermissionDenied],
@@ -764,7 +765,14 @@ export const TableQuery: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "TableQuery",
-}));
+  pagination: {
+    mode: "cursor",
+    inputToken: "NextTableName",
+    outputToken: "xMsContinuationNextTableName",
+    items: "value",
+    pageSize: "_top",
+  } as const,
+})) as any;
 
 export type TableQueryEntitiesError = TableNotFound | TablePermissionDenied | AzureOpError;
 /** Queries entities under the given table. */
@@ -1187,7 +1195,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           odata_metadata: S.optional(S.String.pipe(T.Body("odata.metadata"))),
-          value: S.optional(__S(98, __c12, 2)),
+          value: __S(98, __c12, 2),
           xMsContinuationNextTableName: S.optional(
             S.String.pipe(T.Header("x-ms-continuation-NextTableName")),
           ),

@@ -216,13 +216,12 @@ export interface AccessInfo {
 }
 export type AccessInfoList = Array<AccessInfo>;
 export interface InstanceInfo {
-  ID?: number | undefined;
+  Id?: number | undefined;
   InstanceType?: string | undefined;
   InstanceName?: string | undefined;
   Status?: string | undefined;
   StatusDesc?: string | undefined;
   InstanceStateInfo?: InstanceStateInfo | null | undefined;
-  InstanceID?: string | undefined;
   CreateTime?: string | undefined;
   Region?: string | undefined;
   Zone?: string | undefined;
@@ -271,14 +270,14 @@ export interface ResourceInfo {
 }
 export type ResourceInfoList = Array<ResourceInfo>;
 export interface SimpleInstanceInfo {
-  ID?: number | undefined;
+  Id?: number | undefined;
   InstanceId?: string | undefined;
   InstanceName?: string | undefined;
   Version?: string | undefined;
   Region?: string | undefined;
   Zone?: string | undefined;
-  UserVPCID?: string | undefined;
-  UserSubnetID?: string | undefined;
+  UserVPCId?: string | undefined;
+  UserSubnetId?: string | undefined;
   CreateTime?: string | undefined;
   ExpireTime?: string | undefined;
   AccessInfo?: string | undefined;
@@ -413,7 +412,7 @@ export interface DescribeSimpleInstancesRequest {
   region?: string | undefined;
 }
 export interface InstanceSimpleInfoNew {
-  ID?: number | undefined;
+  Id?: number | undefined;
   InstanceId?: string | undefined;
   InstanceName?: string | undefined;
   Version?: string | undefined;
@@ -1235,7 +1234,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ID: S.optional(S.Number),
+          Id: S.optional(S.Number),
           InstanceId: S.optional(S.String),
           InstanceName: S.optional(S.String),
           Version: S.optional(S.String),
@@ -1809,13 +1808,12 @@ function __c27(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          ID: S.optional(S.Number),
+          Id: S.optional(S.Number),
           InstanceType: S.optional(S.String),
           InstanceName: S.optional(S.String),
           Status: S.optional(S.String),
           StatusDesc: S.optional(S.String),
           InstanceStateInfo: S.optional(S.NullOr(__S(216, __c27, 0))),
-          InstanceID: S.optional(S.String),
           CreateTime: S.optional(S.String),
           Region: S.optional(S.String),
           Zone: S.optional(S.String),
@@ -1877,14 +1875,14 @@ function __c28(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ID: S.optional(S.Number),
+          Id: S.optional(S.Number),
           InstanceId: S.optional(S.String),
           InstanceName: S.optional(S.String),
           Version: S.optional(S.String),
           Region: S.optional(S.String),
           Zone: S.optional(S.String),
-          UserVPCID: S.optional(S.String),
-          UserSubnetID: S.optional(S.String),
+          UserVPCId: S.optional(S.String),
+          UserSubnetId: S.optional(S.String),
           CreateTime: S.optional(S.String),
           ExpireTime: S.optional(S.String),
           AccessInfo: S.optional(S.String),

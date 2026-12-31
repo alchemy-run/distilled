@@ -446,7 +446,7 @@ export interface RelayNamespaceAccessProperties {
   /** Azure Relay hybrid connection name for the resource. */
   hybridConnectionName: string;
   /** Access key for hybrid connection. */
-  accessKey?: string | undefined;
+  accessKey?: Redacted.Redacted<string> | undefined;
   /** The expiration of access key in unix time. */
   expiresOn?: number | undefined;
   /** The token to access the enabled service. */
@@ -2132,7 +2132,7 @@ function __c10(j: number): any {
           namespaceName: S.String,
           namespaceNameSuffix: S.String,
           hybridConnectionName: S.String,
-          accessKey: S.optional(S.String),
+          accessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expiresOn: S.optional(S.Number),
           serviceConfigurationToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),

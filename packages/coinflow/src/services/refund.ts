@@ -1128,7 +1128,7 @@ export interface ApplePayIntegratorRegistration {
 }
 export interface CardSettingsApplePayCertificates {
   merchantIdCert: string;
-  privatePem: string;
+  privatePem: Redacted.Redacted<string>;
   certPem: string;
   merchantDisplay: string;
   merchantIdentifier: string;

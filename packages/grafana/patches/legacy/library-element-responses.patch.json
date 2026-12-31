@@ -1,0 +1,31 @@
+{
+  "description": "Deleting a library element answers a member the spec leaves out, so strict response validation refused every delete. On Grafana 13.4.0 (2026-12-19, `grafana/grafana:13.4.0`, basic auth as the server admin), after `POST /api/library-elements` created an element with id 2, `DELETE /api/library-elements/{library_element_uid}` answered 200 `{\"id\":2,\"message\":\"Library element deleted\"}`, but the operation's output is the shared `SuccessResponseBody` (`message` only), so `deleteLibraryElementByUID` failed with `GrafanaParseError` under `ResponseValidation.strict`. The delete gets an output of its own with the deleted element's `id`, as `deleteDataSourceByUID` does; the other operations that answer `SuccessResponseBody` keep it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#DeleteLibraryElementByUIDResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The numeric id of the deleted library element."
+            }
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#DeleteLibraryElementByUID/output/target",
+      "value": "com.grafana.api#DeleteLibraryElementByUIDResponse"
+    }
+  ]
+}

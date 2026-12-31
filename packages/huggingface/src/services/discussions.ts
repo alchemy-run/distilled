@@ -3860,6 +3860,9 @@ export interface ListDiscussionsResponseDiscussionsItemAuthorCase1 {
 export type ListDiscussionsResponseDiscussionsItemAuthor =
   | ListDiscussionsResponseDiscussionsItemAuthorCase0
   | ListDiscussionsResponseDiscussionsItemAuthorCase1;
+/** The agent of the author that opened the discussion */
+export type ListDiscussionsResponseDiscussionsItemAgent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ListDiscussionsResponseDiscussionsItemTopReactionsItemReaction =
   | "\ud83d\udd25"
   | "\ud83d\ude80"
@@ -3890,6 +3893,8 @@ export interface ListDiscussionsResponseDiscussionsItemRepoOwner {
 export interface ListDiscussionsResponseDiscussionsItem {
   num: number;
   author?: ListDiscussionsResponseDiscussionsItemAuthor | undefined;
+  /** The agent of the author that opened the discussion */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   repo: RepoId;
   title: string;
   createdAt: string;
@@ -5001,8 +5006,8 @@ export const changeTitle: API.OperationMethod<
   ChangeTitleError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<ChangeTitleRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<ChangeTitleResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<ChangeTitleRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<ChangeTitleResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5019,8 +5024,8 @@ export const createBlogComment: API.OperationMethod<
   CreateBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreateBlogCommentRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<CreateBlogCommentResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<CreateBlogCommentRequest>,
+  output: __S(196, __c12, 4) as any as S.Schema<CreateBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5037,8 +5042,8 @@ export const createCommunityBlogComment: API.OperationMethod<
   CreateCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<CreateCommunityBlogCommentRequest>,
-  output: __S(196, __c24, 4) as any as S.Schema<CreateCommunityBlogCommentResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<CreateCommunityBlogCommentRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<CreateCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5055,8 +5060,8 @@ export const createDiscussion: API.OperationMethod<
   CreateDiscussionError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<CreateDiscussionRequest>,
-  output: __S(250, __c31, 2) as any as S.Schema<CreateDiscussionResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<CreateDiscussionRequest>,
+  output: __S(498, __c31, 2) as any as S.Schema<CreateDiscussionResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5073,8 +5078,8 @@ export const createDiscussionComment: API.OperationMethod<
   CreateDiscussionCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<CreateDiscussionCommentRequest>,
-  output: __S(260, __c32, 4) as any as S.Schema<CreateDiscussionCommentResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<CreateDiscussionCommentRequest>,
+  output: __S(516, __c32, 4) as any as S.Schema<CreateDiscussionCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5091,8 +5096,8 @@ export const createPaperComment: API.OperationMethod<
   CreatePaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<CreatePaperCommentRequest>,
-  output: __S(268, __c33, 4) as any as S.Schema<CreatePaperCommentResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<CreatePaperCommentRequest>,
+  output: __S(532, __c33, 4) as any as S.Schema<CreatePaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5109,8 +5114,8 @@ export const createPostComment: API.OperationMethod<
   CreatePostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<CreatePostCommentRequest>,
-  output: __S(276, __c34, 4) as any as S.Schema<CreatePostCommentResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<CreatePostCommentRequest>,
+  output: __S(548, __c34, 4) as any as S.Schema<CreatePostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5127,8 +5132,8 @@ export const deleteDiscussion: API.OperationMethod<
   DeleteDiscussionError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<DeleteDiscussionRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<DeleteDiscussionResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<DeleteDiscussionRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<DeleteDiscussionResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5145,8 +5150,8 @@ export const deletePost: API.OperationMethod<
   DeletePostError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DeletePostRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<DeletePostResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DeletePostRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<DeletePostResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5163,8 +5168,8 @@ export const deletePrRef: API.OperationMethod<
   DeletePrRefError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeletePrRefRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<DeletePrRefResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<DeletePrRefRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<DeletePrRefResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5181,8 +5186,8 @@ export const getDiscussionDetails: API.OperationMethod<
   GetDiscussionDetailsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetDiscussionDetailsRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<GetDiscussionDetailsResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetDiscussionDetailsRequest>,
+  output: __S(49, __c3, 1) as any as S.Schema<GetDiscussionDetailsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5199,8 +5204,8 @@ export const hideBlogComment: API.OperationMethod<
   HideBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<HideBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HideBlogCommentResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<HideBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HideBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5217,8 +5222,8 @@ export const hideCommunityBlogComment: API.OperationMethod<
   HideCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<HideCommunityBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HideCommunityBlogCommentResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<HideCommunityBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HideCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5235,8 +5240,8 @@ export const hideDiscussionComment: API.OperationMethod<
   HideDiscussionCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<HideDiscussionCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HideDiscussionCommentResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<HideDiscussionCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HideDiscussionCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5253,8 +5258,8 @@ export const hidePaperComment: API.OperationMethod<
   HidePaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<HidePaperCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HidePaperCommentResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<HidePaperCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HidePaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5271,8 +5276,8 @@ export const hidePostComment: API.OperationMethod<
   HidePostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<HidePostCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HidePostCommentResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<HidePostCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HidePostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5289,8 +5294,8 @@ export const listDiscussions: API.OperationMethod<
   ListDiscussionsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(73, __c9, 1) as any as S.Schema<ListDiscussionsRequest>,
-  output: __S(79, __c9, 7) as any as S.Schema<ListDiscussionsResponse>,
+  input: __S(146, __c9, 2) as any as S.Schema<ListDiscussionsRequest>,
+  output: __S(152, __c9, 8) as any as S.Schema<ListDiscussionsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5307,8 +5312,8 @@ export const mergePullRequest: API.OperationMethod<
   MergePullRequestError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<MergePullRequestRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<MergePullRequestResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<MergePullRequestRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<MergePullRequestResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5325,8 +5330,8 @@ export const pinDiscussion: API.OperationMethod<
   PinDiscussionError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<PinDiscussionRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<PinDiscussionResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<PinDiscussionRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<PinDiscussionResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5343,8 +5348,8 @@ export const prStorageEstimate: API.OperationMethod<
   PrStorageEstimateError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<PrStorageEstimateRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<PrStorageEstimateResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<PrStorageEstimateRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<PrStorageEstimateResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5361,8 +5366,8 @@ export const reactToBlogComment: API.OperationMethod<
   ReactToBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ReactToBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToBlogCommentResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<ReactToBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5379,8 +5384,8 @@ export const reactToCommunityBlogComment: API.OperationMethod<
   ReactToCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ReactToCommunityBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToCommunityBlogCommentResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<ReactToCommunityBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5397,8 +5402,8 @@ export const reactToDiscussionComment: API.OperationMethod<
   ReactToDiscussionCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ReactToDiscussionCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToDiscussionCommentResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<ReactToDiscussionCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToDiscussionCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5415,8 +5420,8 @@ export const reactToPaperComment: API.OperationMethod<
   ReactToPaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ReactToPaperCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToPaperCommentResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<ReactToPaperCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToPaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5433,8 +5438,8 @@ export const reactToPostComment: API.OperationMethod<
   ReactToPostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ReactToPostCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToPostCommentResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ReactToPostCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToPostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5451,8 +5456,8 @@ export const replyToBlogComment: API.OperationMethod<
   ReplyToBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ReplyToBlogCommentRequest>,
-  output: __S(164, __c20, 4) as any as S.Schema<ReplyToBlogCommentResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<ReplyToBlogCommentRequest>,
+  output: __S(324, __c20, 4) as any as S.Schema<ReplyToBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5469,8 +5474,8 @@ export const replyToCommunityBlogComment: API.OperationMethod<
   ReplyToCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<ReplyToCommunityBlogCommentRequest>,
-  output: __S(172, __c21, 4) as any as S.Schema<ReplyToCommunityBlogCommentResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<ReplyToCommunityBlogCommentRequest>,
+  output: __S(340, __c21, 4) as any as S.Schema<ReplyToCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5487,8 +5492,8 @@ export const replyToPaperComment: API.OperationMethod<
   ReplyToPaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<ReplyToPaperCommentRequest>,
-  output: __S(180, __c22, 4) as any as S.Schema<ReplyToPaperCommentResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<ReplyToPaperCommentRequest>,
+  output: __S(356, __c22, 4) as any as S.Schema<ReplyToPaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5505,8 +5510,8 @@ export const replyToPostComment: API.OperationMethod<
   ReplyToPostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<ReplyToPostCommentRequest>,
-  output: __S(188, __c23, 4) as any as S.Schema<ReplyToPostCommentResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<ReplyToPostCommentRequest>,
+  output: __S(372, __c23, 4) as any as S.Schema<ReplyToPostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5523,8 +5528,8 @@ export const toggleIgnoreDiscussion: API.OperationMethod<
   ToggleIgnoreDiscussionError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<ToggleIgnoreDiscussionRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ToggleIgnoreDiscussionResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<ToggleIgnoreDiscussionRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ToggleIgnoreDiscussionResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5541,8 +5546,8 @@ export const updateBlogComment: API.OperationMethod<
   UpdateBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<UpdateBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdateBlogCommentResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<UpdateBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdateBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5559,8 +5564,8 @@ export const updateCommunityBlogComment: API.OperationMethod<
   UpdateCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<UpdateCommunityBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdateCommunityBlogCommentResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<UpdateCommunityBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdateCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5577,8 +5582,8 @@ export const updateDiscussionComment: API.OperationMethod<
   UpdateDiscussionCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<UpdateDiscussionCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdateDiscussionCommentResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<UpdateDiscussionCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdateDiscussionCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5595,8 +5600,8 @@ export const updatePaperComment: API.OperationMethod<
   UpdatePaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<UpdatePaperCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdatePaperCommentResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<UpdatePaperCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdatePaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5613,8 +5618,8 @@ export const updatePostComment: API.OperationMethod<
   UpdatePostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<UpdatePostCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdatePostCommentResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<UpdatePostCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdatePostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5700,13 +5705,13 @@ function __c1(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(9, __c1, 1),
+          data: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "ChangeTitleResponseNewTitle" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          newTitle: __S(10, __c1, 2),
+          newTitle: __S(18, __c1, 2),
         }),
       ).annotate({ identifier: "ChangeTitleResponse" });
   }
@@ -5850,10 +5855,18 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
+          fullname: S.String,
+          avatarUrl: S.String,
+        }),
+      ).annotate({ identifier: "ChangeStatusResponseNewStatusAuthorCase0Agent" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "RepoId" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           repoType: S.String.pipe(T.Label()),
@@ -5873,16 +5886,16 @@ function __c9(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListDiscussionsRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           reaction: S.String,
           count: S.Number,
         }),
       ).annotate({ identifier: "ListDiscussionsResponseDiscussionsItemTopReactionsItem" });
-    case 3:
-      return S.Array(__S(74, __c9, 2));
     case 4:
+      return S.Array(__S(147, __c9, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -5891,29 +5904,30 @@ function __c9(j: number): any {
           isDiscussionAuthor: S.Boolean,
         }),
       ).annotate({ identifier: "ListDiscussionsResponseDiscussionsItemRepoOwner" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           num: S.Number,
           author: S.optional(S.Unknown),
-          repo: __S(72, __c9, 0),
+          agent: S.optional(__S(144, __c9, 0)),
+          repo: __S(145, __c9, 1),
           title: S.String,
           createdAt: S.String,
-          topReactions: __S(75, __c9, 3),
+          topReactions: __S(148, __c9, 4),
           status: S.String,
           isPullRequest: S.Boolean,
           numComments: S.Number,
           numReactionUsers: S.Number,
           pinned: S.Boolean,
-          repoOwner: S.optional(__S(76, __c9, 4)),
+          repoOwner: S.optional(__S(149, __c9, 5)),
         }),
       ).annotate({ identifier: "ListDiscussionsResponseDiscussionsItem" });
-    case 6:
-      return S.Array(__S(77, __c9, 5));
     case 7:
+      return S.Array(__S(150, __c9, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          discussions: __S(78, __c9, 6),
+          discussions: __S(151, __c9, 7),
           count: S.Number,
           start: S.Number,
           numClosedDiscussions: S.optional(S.Number),
@@ -5986,12 +6000,12 @@ function __c12(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(97, __c12, 1),
+          latest: __S(193, __c12, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6004,13 +6018,13 @@ function __c12(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(98, __c12, 2),
+          data: __S(194, __c12, 2),
         }),
       ).annotate({ identifier: "CreateBlogCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(99, __c12, 3),
+          newMessage: __S(195, __c12, 3),
         }),
       ).annotate({ identifier: "CreateBlogCommentResponse" });
   }
@@ -6023,12 +6037,12 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reaction: S.String,
-          users: __S(104, __c13, 0),
+          users: __S(208, __c13, 0),
           count: S.Number,
         }),
       ).annotate({ identifier: "CreateBlogCommentResponseNewMessageDataReactionsItem" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6192,12 +6206,12 @@ function __c20(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(161, __c20, 1),
+          latest: __S(321, __c20, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6210,13 +6224,13 @@ function __c20(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(162, __c20, 2),
+          data: __S(322, __c20, 2),
         }),
       ).annotate({ identifier: "ReplyToBlogCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(163, __c20, 3),
+          newMessage: __S(323, __c20, 3),
         }),
       ).annotate({ identifier: "ReplyToBlogCommentResponse" });
   }
@@ -6254,12 +6268,12 @@ function __c21(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(169, __c21, 1),
+          latest: __S(337, __c21, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6272,13 +6286,13 @@ function __c21(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(170, __c21, 2),
+          data: __S(338, __c21, 2),
         }),
       ).annotate({ identifier: "ReplyToCommunityBlogCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(171, __c21, 3),
+          newMessage: __S(339, __c21, 3),
         }),
       ).annotate({ identifier: "ReplyToCommunityBlogCommentResponse" });
   }
@@ -6315,12 +6329,12 @@ function __c22(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(177, __c22, 1),
+          latest: __S(353, __c22, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6333,13 +6347,13 @@ function __c22(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(178, __c22, 2),
+          data: __S(354, __c22, 2),
         }),
       ).annotate({ identifier: "ReplyToPaperCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(179, __c22, 3),
+          newMessage: __S(355, __c22, 3),
         }),
       ).annotate({ identifier: "ReplyToPaperCommentResponse" });
   }
@@ -6377,12 +6391,12 @@ function __c23(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(185, __c23, 1),
+          latest: __S(369, __c23, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6395,13 +6409,13 @@ function __c23(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(186, __c23, 2),
+          data: __S(370, __c23, 2),
         }),
       ).annotate({ identifier: "ReplyToPostCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(187, __c23, 3),
+          newMessage: __S(371, __c23, 3),
         }),
       ).annotate({ identifier: "ReplyToPostCommentResponse" });
   }
@@ -6432,12 +6446,12 @@ function __c24(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(193, __c24, 1),
+          latest: __S(385, __c24, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6450,13 +6464,13 @@ function __c24(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(194, __c24, 2),
+          data: __S(386, __c24, 2),
         }),
       ).annotate({ identifier: "CreateCommunityBlogCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(195, __c24, 3),
+          newMessage: __S(387, __c24, 3),
         }),
       ).annotate({ identifier: "CreateCommunityBlogCommentResponse" });
   }
@@ -6604,7 +6618,7 @@ function __c31(j: number): any {
           url: S.String,
           num: S.Number,
           pullRequest: S.Boolean,
-          references: S.optional(__S(249, __c31, 1)),
+          references: S.optional(__S(497, __c31, 1)),
         }),
       ).annotate({ identifier: "CreateDiscussionResponse" });
   }
@@ -6643,12 +6657,12 @@ function __c32(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(257, __c32, 1),
+          latest: __S(513, __c32, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6661,13 +6675,13 @@ function __c32(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(258, __c32, 2),
+          data: __S(514, __c32, 2),
         }),
       ).annotate({ identifier: "CreateDiscussionCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(259, __c32, 3),
+          newMessage: __S(515, __c32, 3),
         }),
       ).annotate({ identifier: "CreateDiscussionCommentResponse" });
   }
@@ -6697,12 +6711,12 @@ function __c33(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(265, __c33, 1),
+          latest: __S(529, __c33, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6715,13 +6729,13 @@ function __c33(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(266, __c33, 2),
+          data: __S(530, __c33, 2),
         }),
       ).annotate({ identifier: "CreatePaperCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(267, __c33, 3),
+          newMessage: __S(531, __c33, 3),
         }),
       ).annotate({ identifier: "CreatePaperCommentResponse" });
   }
@@ -6754,12 +6768,12 @@ function __c34(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(273, __c34, 1),
+          latest: __S(545, __c34, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6772,13 +6786,13 @@ function __c34(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(274, __c34, 2),
+          data: __S(546, __c34, 2),
         }),
       ).annotate({ identifier: "CreatePostCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(275, __c34, 3),
+          newMessage: __S(547, __c34, 3),
         }),
       ).annotate({ identifier: "CreatePostCommentResponse" });
   }

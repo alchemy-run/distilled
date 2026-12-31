@@ -118,6 +118,7 @@ export type PaymentRuleConditionField =
   | "card_brand"
   | "card_funding"
   | "card_bin"
+  | "card_currency_match"
   | "billing_country"
   | "billing_postal_code"
   | "billing_city"
@@ -144,7 +145,7 @@ export type PaymentRuleConditionOperator =
   | "ends_with"
   | "in_cidr";
 export type PaymentRuleConditionValueCase2List = Array<string>;
-/** The value to compare against. `risk_score` takes a whole number from 0 to 100, and `amount_in_usd` a number of at least 0. The `in` and `not_in` operators take an array of strings. Other fields take a string. `cvv_check` and `avs_check` take the bank's result for a card the buyer types in. `avs_check` is the address verification result for the billing postal code and street address. `PASS` means the detail matched and `FAIL` means it did not match. `UNAVAILABLE` means the bank could not check it and `UNCHECKED` means the bank did not check it. On `avs_check`, `PASS` means every checked part of the address matched and `FAIL` means none matched. `PARTIAL` means the postal code or the street address matched and the other did not. A condition on `FAIL` does not match the other results, so use `in` to match several results. */
+/** The value to compare against. `risk_score` takes a whole number from 0 to 100, and `amount_in_usd` a number of at least 0. The `in` and `not_in` operators take an array of strings. Other fields take a string. A condition never matches a payment that has no value for its field, even with `neq` or `not_in`. `card_currency_match` compares the issuing bank's currency with the checkout currency, and takes `match` or `mismatch`. It is rolling out to some accounts. It has no value for a wallet such as Apple Pay or when the issuing bank's currency is not known. Most older saved cards have no currency, so it won't match them. `cvv_check` and `avs_check` take the bank's result for a card the buyer types in. `avs_check` is the address verification result for the billing postal code and street address. `PASS` means the detail matched and `FAIL` means it did not match. `UNAVAILABLE` means the bank could not check it and `UNCHECKED` means the bank did not check it. On `avs_check`, `PASS` means every checked part of the address matched and `FAIL` means none matched. `PARTIAL` means the postal code or the street address matched and the other did not. A condition on `FAIL` does not match the other results, so use `in` to match several results. */
 export type PaymentRuleConditionValue = number | string | PaymentRuleConditionValueCase2List;
 export interface PaymentRuleCondition {
   /** The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field. */
@@ -192,6 +193,7 @@ export type CreatePaymentRuleRequestConditionsAllItemField =
   | "card_brand"
   | "card_funding"
   | "card_bin"
+  | "card_currency_match"
   | "billing_country"
   | "billing_postal_code"
   | "billing_city"
@@ -294,6 +296,7 @@ export type PaymentRuleFieldField =
   | "card_brand"
   | "card_funding"
   | "card_bin"
+  | "card_currency_match"
   | "billing_country"
   | "billing_postal_code"
   | "billing_city"
@@ -397,6 +400,7 @@ export type ReplacePaymentRuleRequestConditionsAllItemField =
   | "card_brand"
   | "card_funding"
   | "card_bin"
+  | "card_currency_match"
   | "billing_country"
   | "billing_postal_code"
   | "billing_city"

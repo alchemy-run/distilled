@@ -32,6 +32,7 @@ import * as Redacted from "effect/Redacted";
 import { Credentials, type Config } from "./credentials.ts";
 import { ANALYTICS_PREFIX, TOOLBOX_ROOTS } from "./endpoints.ts";
 import { UnknownDaytonaError, DaytonaParseError, type DaytonaServiceError } from "./errors.ts";
+import { invalidSandboxId } from "./sandbox-id.ts";
 
 /**
  * What every generated Daytona operation fails with besides its own errors:
@@ -56,7 +57,8 @@ const isToolbox = (uri: string): boolean => TOOLBOX_ROOT_SET.has(firstSegment(ur
 
 /**
  * The toolbox root for the configured sandbox, or the `ConfigError` a
- * toolbox call fails with when no sandbox is configured.
+ * toolbox call fails with when no sandbox is configured or its id is not one
+ * path segment.
  */
 export const toolboxBaseUrl = (creds: Config): string | ConfigError => {
   if (!creds.toolboxBaseUrl.includes("{sandboxId}")) {
@@ -69,7 +71,13 @@ export const toolboxBaseUrl = (creds: Config): string | ConfigError => {
         `configure a sandbox (DAYTONA_SANDBOX_ID or credentials({ sandboxId })) to call them`,
     });
   }
-  return creds.toolboxBaseUrl.replaceAll("{sandboxId}", creds.sandboxId);
+  return (
+    invalidSandboxId(creds.sandboxId) ??
+    creds.toolboxBaseUrl.replaceAll(
+      "{sandboxId}",
+      encodeURIComponent(creds.sandboxId.toWellFormed()),
+    )
+  );
 };
 
 const baseUrlFor = (creds: Config, uri: string): string | Effect.Effect<never, ConfigError> => {

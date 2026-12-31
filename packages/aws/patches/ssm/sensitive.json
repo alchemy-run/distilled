@@ -1,0 +1,20 @@
+{
+  "description": "The AWS API reference documents ActivationCode, TokenValue as a credential, a key or a one-time code, and the model does not mark them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ssm#CreateActivationResult/members/ActivationCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ssm#ResumeSessionResponse/members/TokenValue/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ssm#StartSessionResponse/members/TokenValue/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

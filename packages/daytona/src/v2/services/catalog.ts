@@ -412,6 +412,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -566,7 +567,7 @@ export type GetGpuCatalogError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Get the GPU catalog Shows, per region and GPU type, which GPU counts a sandbox is accepted for and which recently could start with default resources. Availability is a recent observation, not a reservation. */
+/** Get the GPU catalog Shows, per region and GPU type, which GPU counts a sandbox is accepted for and which recently could start with default resources. Availability is a recent observation, not a reservation. A row for a region that contains others aggregates the GPU capacity of the locations inside it that have no row of their own. */
 export const getGpuCatalog: API.OperationMethod<
   GetGpuCatalogRequest,
   GpuCatalog,

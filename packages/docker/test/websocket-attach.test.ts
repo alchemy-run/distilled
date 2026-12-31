@@ -1,5 +1,8 @@
+import { once } from "node:events";
+import type { AddressInfo } from "node:net";
 import * as Docker from "@distilled.cloud/docker";
 import * as Attach from "@distilled.cloud/docker/WebSocketAttach";
+import * as NodeWS from "@effect/platform-node/NodeWS";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -50,6 +53,48 @@ class FixtureSocket implements Socket.WebSocketLike {
 
 const live = (apiBaseUrl: string, apiKey?: Redacted.Redacted<string>) =>
   Layer.merge(Docker.fromApiKey({ apiBaseUrl, apiKey }), FetchHttpClient.layer);
+
+it("round trips binary and text through a native WebSocket and preserves the peer close code", async () => {
+  const server = new NodeWS.WebSocketServer({ host: "127.0.0.1", port: 0 });
+  const requests: Array<string | undefined> = [];
+  const closed = Promise.withResolvers<void>();
+  server.on("connection", (peer, request) => {
+    requests.push(request.url);
+    peer.on("error", () => {});
+    peer.once("close", () => closed.resolve());
+    peer.on("message", (data, isBinary) => {
+      peer.send(data, { binary: isBinary });
+      if (!isBinary) peer.close(1008, "synthetic peer detail");
+    });
+  });
+  try {
+    await once(server, "listening");
+    const apiBaseUrl = "http://127.0.0.1:" + (server.address() as AddressInfo).port;
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const binary = Uint8Array.of(255, 0, 13, 10);
+        yield* Attach.write({ data: binary });
+        expect(yield* Attach.read()).toEqual([binary]);
+        yield* Attach.write({ data: "raw text" });
+        expect(yield* Attach.read()).toEqual(["raw text"]);
+        const error = yield* Attach.read().pipe(Effect.flip);
+        expect(error).toMatchObject({ reason: "SocketCloseError", closeCode: 1008 });
+        expect(JSON.stringify(error)).not.toContain("synthetic peer detail");
+        expect(yield* Attach.write({ data: "late" }).pipe(Effect.flip)).toBe(error);
+      }).pipe(
+        Effect.provide(Attach.attach({ id: "fixture", stdin: true, stdout: true })),
+        Effect.provide(live(apiBaseUrl)),
+        Effect.provide(NodeWS.layerWebSocketConstructor),
+        Effect.timeout("5 seconds"),
+      ),
+    );
+    await closed.promise;
+    expect(requests).toEqual(["/containers/fixture/attach/ws?stream=true&stdin=true&stdout=true"]);
+  } finally {
+    for (const peer of server.clients) peer.terminate();
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+}, 10_000);
 
 it("shares one scoped raw attachment, serializes pending reads and closes the entire socket", async () => {
   const fixture = new FixtureSocket();

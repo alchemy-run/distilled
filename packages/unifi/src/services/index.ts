@@ -2,5 +2,8 @@
 export * as innerspace from "./innerspace.ts";
 export * as mobility from "./mobility.ts";
 export * as network from "./network.ts";
+export * as protectSubscribeDevices from "./protect_subscribe_devices.ts";
+export * as protectSubscribeEvents from "./protect_subscribe_events.ts";
+export * as protectSubscribeUpdates from "./protect_subscribe_updates.ts";
 export * as protect from "./protect.ts";
 export * as siteManager from "./site_manager.ts";

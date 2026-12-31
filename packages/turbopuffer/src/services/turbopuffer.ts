@@ -575,7 +575,7 @@ export interface GetNamespaceOperationRequest {
   /** The name of the namespace. */
   namespace: string;
   /** The operation token obtained when starting the copy. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 /** The copy is still in progress. */
 export interface CopyFromNamespaceOperationCase0 {
@@ -1006,7 +1006,7 @@ export const getNamespaceOperation: API.OperationMethod<
   protocol: TurbopufferProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetNamespaceOperation",
+  span: { op: "GetNamespaceOperation", input: { token: [] } },
 }));
 
 export type GetNamespaceSchemaError = TurbopufferOpError;
@@ -1156,7 +1156,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           namespace: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",

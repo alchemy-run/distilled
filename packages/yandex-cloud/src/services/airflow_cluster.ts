@@ -136,7 +136,7 @@ export interface GitSyncConfig {
   /** Subdirectory path within the repository containing DAG files. */
   subPath?: string | undefined;
   /** SSH private key for repository authentication. */
-  sshKey?: string | undefined;
+  sshKey?: Redacted.Redacted<string> | undefined;
   /** Username and password/access token for repository authentication. */
   usernameAndPassword?: GitSyncUsernameAndPassword | undefined;
 }
@@ -1083,7 +1083,7 @@ function __c3(j: number): any {
           repo: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           branch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          sshKey: S.optional(S.String),
+          sshKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           usernameAndPassword: S.optional(__S(105, __c3, 9).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "GitSyncConfig" });

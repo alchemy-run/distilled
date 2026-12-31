@@ -85,6 +85,12 @@ export interface DeleteRuleRequest {
   merchantId?: string | undefined;
 }
 export interface DeleteRuleResponse {}
+export interface GetCardRiskStatusRequest {
+  merchantId?: string | undefined;
+}
+export interface CardRiskStatus {
+  enabled: boolean;
+}
 export interface ListBlockedEmailsRequest {
   search?: string | undefined;
   page?: number | undefined;
@@ -192,6 +198,24 @@ export const deleteRule: API.OperationMethod<
   span: "DeleteRule",
 }));
 
+export type GetCardRiskStatusError = CoinflowOpError;
+/** Get card risk status Whether card risk controls are on for the merchant. While they're off, rules, blocked emails and customer states aren't enforced. */
+export const getCardRiskStatus: API.OperationMethod<
+  GetCardRiskStatusRequest,
+  CardRiskStatus,
+  GetCardRiskStatusError,
+  CoinflowOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(20, __c5, 0) as any as S.Schema<GetCardRiskStatusRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<CardRiskStatus>,
+  errors: [],
+  serviceErrors: CoinflowServiceErrors,
+  protocol: CoinflowProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCardRiskStatus",
+}));
+
 export type ListBlockedEmailsError = CoinflowOpError;
 /** List blocked emails */
 export const listBlockedEmails: API.OperationMethod<
@@ -200,8 +224,8 @@ export const listBlockedEmails: API.OperationMethod<
   ListBlockedEmailsError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<ListBlockedEmailsRequest>,
-  output: __S(23, __c5, 3) as any as S.Schema<CardRiskBlockedEmailPage>,
+  input: __S(24, __c6, 0) as any as S.Schema<ListBlockedEmailsRequest>,
+  output: __S(27, __c6, 3) as any as S.Schema<CardRiskBlockedEmailPage>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -218,8 +242,8 @@ export const listRules: API.OperationMethod<
   ListRulesError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ListRulesRequest>,
-  output: __S(26, __c6, 2) as any as S.Schema<ListRulesResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<ListRulesRequest>,
+  output: __S(30, __c7, 2) as any as S.Schema<ListRulesResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -236,8 +260,8 @@ export const removeBlockedEmails: API.OperationMethod<
   RemoveBlockedEmailsError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<RemoveBlockedEmailsRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<CardRiskRemoveBlockedEmailsResponse200>,
+  input: __S(32, __c8, 0) as any as S.Schema<RemoveBlockedEmailsRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<CardRiskRemoveBlockedEmailsResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -254,8 +278,8 @@ export const setCustomerStates: API.OperationMethod<
   SetCustomerStatesError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<SetCustomerStatesRequest>,
-  output: __S(33, __c8, 1) as any as S.Schema<CustomerCardRiskStateResult>,
+  input: __S(36, __c9, 0) as any as S.Schema<SetCustomerStatesRequest>,
+  output: __S(37, __c9, 1) as any as S.Schema<CustomerCardRiskStateResult>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -272,7 +296,7 @@ export const updateRule: API.OperationMethod<
   UpdateRuleError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<UpdateRuleRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<UpdateRuleRequest>,
   output: __S(14, __c3, 2) as any as S.Schema<CardRiskRuleResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
@@ -367,6 +391,22 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          merchantId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/merchant/card-risk/status", code: 200 })),
+      ).annotate({ identifier: "GetCardRiskStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "CardRiskStatus" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           search: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -383,17 +423,17 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "CardRiskBlockedEmailResponse" });
     case 2:
-      return S.Array(__S(21, __c5, 1));
+      return S.Array(__S(25, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(22, __c5, 2),
+          items: __S(26, __c6, 2),
           total: S.Number,
         }),
       ).annotate({ identifier: "CardRiskBlockedEmailPage" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -404,12 +444,12 @@ function __c6(j: number): any {
     case 1:
       return S.Array(__S(14, __c3, 2));
     case 2:
-      return S.suspend(() => __S(25, __c6, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(29, __c7, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRulesResponse",
       });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -429,7 +469,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CardRiskRemoveBlockedEmailsResponse200" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -448,7 +488,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CustomerCardRiskStateResult" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

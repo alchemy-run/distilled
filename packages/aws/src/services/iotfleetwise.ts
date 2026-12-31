@@ -116,12 +116,12 @@ export class DecoderManifestValidationException
     "DecoderManifestValidationException",
     {
       invalidSignals: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(737, __c23, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(769, __c24, 1)).annotate({
           identifier: "InvalidSignalDecoders",
         }),
       ),
       invalidNetworkInterfaces: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(739, __c23, 3)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(771, __c24, 3)).annotate({
           identifier: "InvalidNetworkInterfaces",
         }),
       ),
@@ -145,7 +145,7 @@ export class InvalidNodeException
     "InvalidNodeException",
     {
       invalidNodes: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(1510, __c47, 6)).annotate({ identifier: "Nodes" }),
+        /*@__PURE__*/ S.suspend(() => __S(1542, __c48, 6)).annotate({ identifier: "Nodes" }),
       ),
       reason: /*@__PURE__*/ S.optional(S.String),
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -158,7 +158,7 @@ export class InvalidSignalsException
     {
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
       invalidSignals: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(1889, __c59, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(1921, __c60, 1)).annotate({
           identifier: "InvalidSignals",
         }),
       ),
@@ -209,7 +209,7 @@ export class ValidationException
         }),
       ),
       fieldList: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(2465, __c77, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(2497, __c78, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
         }),
       ),
@@ -357,7 +357,7 @@ export type CollectionScheme =
       conditionBasedCollectionScheme: ConditionBasedCollectionScheme;
     };
 export type NodePath = string;
-export type DataExtraDimensionNodePathList = string[];
+export type DataExtraDimensionNodePathList = redacted.Redacted<string>[];
 export type S3BucketArn = string;
 export type DataFormat = "JSON" | "PARQUET" | (string & {});
 export type StorageCompressionFormat = "NONE" | "GZIP" | (string & {});
@@ -447,7 +447,7 @@ export interface CreateCampaignRequest {
   priority?: number | undefined;
   signalsToCollect?: SignalInformation[] | undefined;
   collectionScheme: CollectionScheme;
-  dataExtraDimensions?: string[] | undefined;
+  dataExtraDimensions?: redacted.Redacted<string>[] | undefined;
   tags?: Tag[] | undefined;
   dataDestinationConfigs?: DataDestinationConfig[] | undefined;
   dataPartitions?: DataPartition[] | undefined;
@@ -919,7 +919,7 @@ export interface GetCampaignResponse {
   priority?: number | undefined;
   signalsToCollect?: SignalInformation[] | undefined;
   collectionScheme?: CollectionScheme | undefined;
-  dataExtraDimensions?: string[] | undefined;
+  dataExtraDimensions?: redacted.Redacted<string>[] | undefined;
   creationTime?: Date | undefined;
   lastModificationTime?: Date | undefined;
   dataDestinationConfigs?: DataDestinationConfig[] | undefined;
@@ -1379,7 +1379,7 @@ export type UpdateCampaignAction = "APPROVE" | "SUSPEND" | "RESUME" | "UPDATE" |
 export interface UpdateCampaignRequest {
   name: string;
   description?: string | undefined;
-  dataExtraDimensions?: string[] | undefined;
+  dataExtraDimensions?: redacted.Redacted<string>[] | undefined;
   action: UpdateCampaignAction;
 }
 export interface UpdateCampaignResponse {
@@ -1691,8 +1691,8 @@ export const createDecoderManifest: API.OperationMethod<
   CreateDecoderManifestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<CreateDecoderManifestRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<CreateDecoderManifestResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreateDecoderManifestRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<CreateDecoderManifestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1733,8 +1733,8 @@ export const createFleet: API.OperationMethod<
   CreateFleetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreateFleetRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<CreateFleetResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateFleetRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<CreateFleetResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1774,8 +1774,8 @@ export const createModelManifest: API.OperationMethod<
   CreateModelManifestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<CreateModelManifestRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<CreateModelManifestResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<CreateModelManifestRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<CreateModelManifestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1813,8 +1813,8 @@ export const createSignalCatalog: API.OperationMethod<
   CreateSignalCatalogError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<CreateSignalCatalogRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<CreateSignalCatalogResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<CreateSignalCatalogRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<CreateSignalCatalogResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1853,8 +1853,8 @@ export const createStateTemplate: API.OperationMethod<
   CreateStateTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<CreateStateTemplateRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<CreateStateTemplateResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<CreateStateTemplateRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<CreateStateTemplateResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1898,7 +1898,7 @@ export const createVehicle: API.OperationMethod<
   CreateVehicleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<CreateVehicleRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<CreateVehicleRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<CreateVehicleResponse>,
   errors: [
     AccessDeniedException,
@@ -1933,7 +1933,7 @@ export const deleteCampaign: API.OperationMethod<
   DeleteCampaignError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteCampaignRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteCampaignRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<DeleteCampaignResponse>,
   errors: [
     AccessDeniedException,
@@ -1966,8 +1966,8 @@ export const deleteDecoderManifest: API.OperationMethod<
   DeleteDecoderManifestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteDecoderManifestRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<DeleteDecoderManifestResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<DeleteDecoderManifestRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<DeleteDecoderManifestResponse>,
   errors: [AccessDeniedException, ConflictException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -1994,8 +1994,8 @@ export const deleteFleet: API.OperationMethod<
   DeleteFleetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteFleetRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteFleetResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<DeleteFleetRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteFleetResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2021,8 +2021,8 @@ export const deleteModelManifest: API.OperationMethod<
   DeleteModelManifestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteModelManifestRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<DeleteModelManifestResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteModelManifestRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<DeleteModelManifestResponse>,
   errors: [AccessDeniedException, ConflictException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2048,8 +2048,8 @@ export const deleteSignalCatalog: API.OperationMethod<
   DeleteSignalCatalogError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeleteSignalCatalogRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<DeleteSignalCatalogResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<DeleteSignalCatalogRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<DeleteSignalCatalogResponse>,
   errors: [AccessDeniedException, ConflictException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2074,8 +2074,8 @@ export const deleteStateTemplate: API.OperationMethod<
   DeleteStateTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteStateTemplateRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<DeleteStateTemplateResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<DeleteStateTemplateRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<DeleteStateTemplateResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2100,8 +2100,8 @@ export const deleteVehicle: API.OperationMethod<
   DeleteVehicleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DeleteVehicleRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<DeleteVehicleResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<DeleteVehicleRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<DeleteVehicleResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2128,7 +2128,7 @@ export const disassociateVehicleFleet: API.OperationMethod<
   DisassociateVehicleFleetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DisassociateVehicleFleetRequest>,
+  input: __S(1056, __c33, 0) as any as S.Schema<DisassociateVehicleFleetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DisassociateVehicleFleetResponse>,
   errors: [
     AccessDeniedException,
@@ -2162,8 +2162,8 @@ export const getCampaign: API.OperationMethod<
   GetCampaignError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetCampaignRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<GetCampaignResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetCampaignRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<GetCampaignResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2194,8 +2194,8 @@ export const getDecoderManifest: API.OperationMethod<
   GetDecoderManifestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetDecoderManifestRequest>,
-  output: __S(1089, __c34, 1) as any as S.Schema<GetDecoderManifestResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetDecoderManifestRequest>,
+  output: __S(1121, __c35, 1) as any as S.Schema<GetDecoderManifestResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2226,8 +2226,8 @@ export const getEncryptionConfiguration: API.OperationMethod<
   GetEncryptionConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetEncryptionConfigurationRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<GetEncryptionConfigurationResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetEncryptionConfigurationRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<GetEncryptionConfigurationResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2258,8 +2258,8 @@ export const getFleet: API.OperationMethod<
   GetFleetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetFleetRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<GetFleetResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetFleetRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<GetFleetResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2288,8 +2288,8 @@ export const getLoggingOptions: API.OperationMethod<
   GetLoggingOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetLoggingOptionsRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<GetLoggingOptionsResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetLoggingOptionsRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<GetLoggingOptionsResponse>,
   errors: [AccessDeniedException, ThrottlingException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2315,8 +2315,8 @@ export const getModelManifest: API.OperationMethod<
   GetModelManifestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetModelManifestRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<GetModelManifestResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetModelManifestRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<GetModelManifestResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2353,8 +2353,8 @@ export const getRegisterAccountStatus: API.OperationMethod<
   GetRegisterAccountStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetRegisterAccountStatusRequest>,
-  output: __S(1283, __c40, 3) as any as S.Schema<GetRegisterAccountStatusResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetRegisterAccountStatusRequest>,
+  output: __S(1315, __c41, 3) as any as S.Schema<GetRegisterAccountStatusResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2385,8 +2385,8 @@ export const getSignalCatalog: API.OperationMethod<
   GetSignalCatalogError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetSignalCatalogRequest>,
-  output: __S(1314, __c41, 2) as any as S.Schema<GetSignalCatalogResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetSignalCatalogRequest>,
+  output: __S(1346, __c42, 2) as any as S.Schema<GetSignalCatalogResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2419,8 +2419,8 @@ export const getStateTemplate: API.OperationMethod<
   GetStateTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetStateTemplateRequest>,
-  output: __S(1345, __c42, 1) as any as S.Schema<GetStateTemplateResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetStateTemplateRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<GetStateTemplateResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2451,8 +2451,8 @@ export const getVehicle: API.OperationMethod<
   GetVehicleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<GetVehicleRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<GetVehicleResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetVehicleRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<GetVehicleResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2485,8 +2485,8 @@ export const getVehicleStatus: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   VehicleStatus
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetVehicleStatusRequest>,
-  output: __S(1411, __c44, 3) as any as S.Schema<GetVehicleStatusResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetVehicleStatusRequest>,
+  output: __S(1443, __c45, 3) as any as S.Schema<GetVehicleStatusResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2528,8 +2528,8 @@ export const importDecoderManifest: API.OperationMethod<
   ImportDecoderManifestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1444, __c45, 4) as any as S.Schema<ImportDecoderManifestRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<ImportDecoderManifestResponse>,
+  input: __S(1476, __c46, 4) as any as S.Schema<ImportDecoderManifestRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<ImportDecoderManifestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2567,8 +2567,8 @@ export const importSignalCatalog: API.OperationMethod<
   ImportSignalCatalogError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1537, __c48, 1) as any as S.Schema<ImportSignalCatalogRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<ImportSignalCatalogResponse>,
+  input: __S(1569, __c49, 1) as any as S.Schema<ImportSignalCatalogRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<ImportSignalCatalogResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2604,8 +2604,8 @@ export const listCampaigns: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CampaignSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<ListCampaignsRequest>,
-  output: __S(1571, __c49, 3) as any as S.Schema<ListCampaignsResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ListCampaignsRequest>,
+  output: __S(1603, __c50, 3) as any as S.Schema<ListCampaignsResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2640,8 +2640,8 @@ export const listDecoderManifestNetworkInterfaces: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   NetworkInterface
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<ListDecoderManifestNetworkInterfacesRequest>,
-  output: __S(1601, __c50, 1) as any as S.Schema<ListDecoderManifestNetworkInterfacesResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<ListDecoderManifestNetworkInterfacesRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<ListDecoderManifestNetworkInterfacesResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2680,8 +2680,8 @@ export const listDecoderManifests: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DecoderManifestSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<ListDecoderManifestsRequest>,
-  output: __S(1635, __c51, 3) as any as S.Schema<ListDecoderManifestsResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<ListDecoderManifestsRequest>,
+  output: __S(1667, __c52, 3) as any as S.Schema<ListDecoderManifestsResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2716,8 +2716,8 @@ export const listDecoderManifestSignals: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SignalDecoder
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<ListDecoderManifestSignalsRequest>,
-  output: __S(1665, __c52, 1) as any as S.Schema<ListDecoderManifestSignalsResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<ListDecoderManifestSignalsRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<ListDecoderManifestSignalsResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2757,8 +2757,8 @@ export const listFleets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FleetSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ListFleetsRequest>,
-  output: __S(1699, __c53, 3) as any as S.Schema<ListFleetsResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<ListFleetsRequest>,
+  output: __S(1731, __c54, 3) as any as S.Schema<ListFleetsResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2798,8 +2798,8 @@ export const listFleetsForVehicle: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FleetId
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<ListFleetsForVehicleRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<ListFleetsForVehicleResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<ListFleetsForVehicleRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<ListFleetsForVehicleResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -2840,8 +2840,8 @@ export const listModelManifestNodes: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Node
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ListModelManifestNodesRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<ListModelManifestNodesResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<ListModelManifestNodesRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ListModelManifestNodesResponse>,
   errors: [
     AccessDeniedException,
     LimitExceededException,
@@ -2881,8 +2881,8 @@ export const listModelManifests: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ModelManifestSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ListModelManifestsRequest>,
-  output: __S(1827, __c57, 3) as any as S.Schema<ListModelManifestsResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<ListModelManifestsRequest>,
+  output: __S(1859, __c58, 3) as any as S.Schema<ListModelManifestsResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2918,8 +2918,8 @@ export const listSignalCatalogNodes: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Node
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ListSignalCatalogNodesRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<ListSignalCatalogNodesResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ListSignalCatalogNodesRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ListSignalCatalogNodesResponse>,
   errors: [
     AccessDeniedException,
     LimitExceededException,
@@ -2962,8 +2962,8 @@ export const listSignalCatalogs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SignalCatalogSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<ListSignalCatalogsRequest>,
-  output: __S(1923, __c60, 3) as any as S.Schema<ListSignalCatalogsResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ListSignalCatalogsRequest>,
+  output: __S(1955, __c61, 3) as any as S.Schema<ListSignalCatalogsResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -2997,8 +2997,8 @@ export const listStateTemplates: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   StateTemplateSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ListStateTemplatesRequest>,
-  output: __S(1955, __c61, 3) as any as S.Schema<ListStateTemplatesResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ListStateTemplatesRequest>,
+  output: __S(1987, __c62, 3) as any as S.Schema<ListStateTemplatesResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -3030,8 +3030,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(1985, __c62, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(2017, __c63, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -3064,8 +3064,8 @@ export const listVehicles: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   VehicleSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<ListVehiclesRequest>,
-  output: __S(2019, __c63, 3) as any as S.Schema<ListVehiclesResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<ListVehiclesRequest>,
+  output: __S(2051, __c64, 3) as any as S.Schema<ListVehiclesResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: awsServiceErrorsWith(InternalServerException),
   protocol: AwsProtocol,
@@ -3100,8 +3100,8 @@ export const listVehiclesInFleet: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   VehicleName
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<ListVehiclesInFleetRequest>,
-  output: __S(2049, __c64, 1) as any as S.Schema<ListVehiclesInFleetResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<ListVehiclesInFleetRequest>,
+  output: __S(2081, __c65, 1) as any as S.Schema<ListVehiclesInFleetResponse>,
   errors: [
     AccessDeniedException,
     ResourceNotFoundException,
@@ -3142,8 +3142,8 @@ export const putEncryptionConfiguration: API.OperationMethod<
   PutEncryptionConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<PutEncryptionConfigurationRequest>,
-  output: __S(2081, __c65, 1) as any as S.Schema<PutEncryptionConfigurationResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<PutEncryptionConfigurationRequest>,
+  output: __S(2113, __c66, 1) as any as S.Schema<PutEncryptionConfigurationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3176,7 +3176,7 @@ export const putLoggingOptions: API.OperationMethod<
   PutLoggingOptionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<PutLoggingOptionsRequest>,
+  input: __S(2144, __c67, 0) as any as S.Schema<PutLoggingOptionsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<PutLoggingOptionsResponse>,
   errors: [
     AccessDeniedException,
@@ -3232,8 +3232,8 @@ export const registerAccount: API.OperationMethod<
   RegisterAccountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2146, __c67, 2) as any as S.Schema<RegisterAccountRequest>,
-  output: __S(2147, __c67, 3) as any as S.Schema<RegisterAccountResponse>,
+  input: __S(2178, __c68, 2) as any as S.Schema<RegisterAccountRequest>,
+  output: __S(2179, __c68, 3) as any as S.Schema<RegisterAccountResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3266,7 +3266,7 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<TagResourceRequest>,
+  input: __S(2208, __c69, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
@@ -3298,7 +3298,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<UntagResourceRequest>,
+  input: __S(2240, __c70, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
@@ -3331,8 +3331,8 @@ export const updateCampaign: API.OperationMethod<
   UpdateCampaignError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<UpdateCampaignRequest>,
-  output: __S(2241, __c70, 1) as any as S.Schema<UpdateCampaignResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<UpdateCampaignRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<UpdateCampaignResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3370,8 +3370,8 @@ export const updateDecoderManifest: API.OperationMethod<
   UpdateDecoderManifestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<UpdateDecoderManifestRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<UpdateDecoderManifestResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<UpdateDecoderManifestRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<UpdateDecoderManifestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3406,8 +3406,8 @@ export const updateFleet: API.OperationMethod<
   UpdateFleetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<UpdateFleetRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<UpdateFleetResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<UpdateFleetRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<UpdateFleetResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3442,8 +3442,8 @@ export const updateModelManifest: API.OperationMethod<
   UpdateModelManifestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<UpdateModelManifestRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<UpdateModelManifestResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<UpdateModelManifestRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<UpdateModelManifestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3480,8 +3480,8 @@ export const updateSignalCatalog: API.OperationMethod<
   UpdateSignalCatalogError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<UpdateSignalCatalogRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<UpdateSignalCatalogResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<UpdateSignalCatalogRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<UpdateSignalCatalogResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3520,8 +3520,8 @@ export const updateStateTemplate: API.OperationMethod<
   UpdateStateTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<UpdateStateTemplateRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<UpdateStateTemplateResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<UpdateStateTemplateRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<UpdateStateTemplateResponse>,
   errors: [
     AccessDeniedException,
     InvalidSignalsException,
@@ -3558,7 +3558,7 @@ export const updateVehicle: API.OperationMethod<
   UpdateVehicleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<UpdateVehicleRequest>,
+  input: __S(2464, __c77, 0) as any as S.Schema<UpdateVehicleRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<UpdateVehicleResponse>,
   errors: [
     AccessDeniedException,
@@ -3711,7 +3711,7 @@ function __c8(j: number): any {
           attributes: S.optional(__S(128, __c4, 0)),
           attributeUpdateMode: S.optional(S.String),
           stateTemplatesToAdd: S.optional(__S(163, __c5, 3)),
-          stateTemplatesToRemove: S.optional(__S(1472, __c46, 0)),
+          stateTemplatesToRemove: S.optional(__S(1504, __c47, 0)),
           stateTemplatesToUpdate: S.optional(__S(163, __c5, 3)),
         }),
       ).annotate({ identifier: "UpdateVehicleRequestItem" });
@@ -3770,11 +3770,11 @@ function __c10(j: number): any {
           priority: S.optional(S.Number),
           signalsToCollect: S.optional(__S(385, __c12, 1)),
           collectionScheme: __S(388, __c12, 4),
-          dataExtraDimensions: S.optional(__S(1472, __c46, 0)),
+          dataExtraDimensions: S.optional(__S(416, __c13, 0)),
           tags: S.optional(__S(193, __c6, 1)),
           dataDestinationConfigs: S.optional(__S(393, __c12, 9)),
           dataPartitions: S.optional(__S(397, __c12, 13)),
-          signalsToFetch: S.optional(__S(403, __c12, 19)),
+          signalsToFetch: S.optional(__S(402, __c12, 18)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/campaigns/{name}" }), svc, auth, proto, ver, rules),
         ),
@@ -3881,21 +3881,25 @@ function __c12(j: number): any {
         /*@__PURE__*/ S.Struct({ conditionBased: __S(399, __c12, 15) }),
       ]);
     case 17:
-      return S.Array(SensitiveString);
-    case 18:
       return S.suspend(() =>
         S.Struct({
           fullyQualifiedName: S.String,
           signalFetchConfig: __S(400, __c12, 16),
           conditionLanguageVersion: S.optional(S.Number),
-          actions: __S(401, __c12, 17),
+          actions: __S(416, __c13, 0),
         }),
       ).annotate({ identifier: "SignalFetchInformation" });
-    case 19:
-      return S.Array(__S(402, __c12, 18));
+    case 18:
+      return S.Array(__S(401, __c12, 17));
   }
 }
 function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(SensitiveString);
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3903,8 +3907,8 @@ function __c13(j: number): any {
           name: S.String.pipe(T.HttpLabel("name")),
           description: S.optional(S.String),
           modelManifestArn: S.String,
-          signalDecoders: S.optional(__S(523, __c16, 11)),
-          networkInterfaces: S.optional(__S(485, __c15, 5)),
+          signalDecoders: S.optional(__S(555, __c17, 11)),
+          networkInterfaces: S.optional(__S(517, __c16, 5)),
           defaultForUnmappedSignals: S.optional(S.String),
           tags: S.optional(__S(193, __c6, 1)),
         }).pipe(
@@ -3920,7 +3924,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateDecoderManifestRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: S.String, arn: S.String })).annotate({
@@ -3928,7 +3932,7 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3963,17 +3967,17 @@ function __c15(j: number): any {
         S.Struct({
           interfaceId: S.String,
           type: S.String,
-          canInterface: S.optional(__S(480, __c15, 0)),
-          obdInterface: S.optional(__S(481, __c15, 1)),
-          vehicleMiddleware: S.optional(__S(482, __c15, 2)),
-          customDecodingInterface: S.optional(__S(483, __c15, 3)),
+          canInterface: S.optional(__S(512, __c16, 0)),
+          obdInterface: S.optional(__S(513, __c16, 1)),
+          vehicleMiddleware: S.optional(__S(514, __c16, 2)),
+          customDecodingInterface: S.optional(__S(515, __c16, 3)),
         }),
       ).annotate({ identifier: "NetworkInterface" });
     case 5:
-      return S.Array(__S(484, __c15, 4));
+      return S.Array(__S(516, __c16, 4));
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4016,13 +4020,13 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ROS2PrimitiveMessageDefinition" });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ ros2PrimitiveMessageDefinition: __S(514, __c16, 2) }),
+        /*@__PURE__*/ S.Struct({ ros2PrimitiveMessageDefinition: __S(546, __c17, 2) }),
       ]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          memberType: S.suspend(() => __S(519, __c16, 7)).annotate({
+          memberType: S.suspend(() => __S(551, __c17, 7)).annotate({
             identifier: "StructuredMessage",
           }),
           listType: S.String,
@@ -4033,7 +4037,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fieldName: S.String,
-          dataType: S.suspend(() => __S(519, __c16, 7)).annotate({
+          dataType: S.suspend(() => __S(551, __c17, 7)).annotate({
             identifier: "StructuredMessage",
           }),
         }),
@@ -4041,26 +4045,26 @@ function __c16(j: number): any {
     case 6:
       return S.Array(
         /*@__PURE__*/ S.suspend((): S.Schema<StructuredMessageFieldNameAndDataTypePair> =>
-          __S(517, __c16, 5),
+          __S(549, __c17, 5),
         ).annotate({ identifier: "StructuredMessageFieldNameAndDataTypePair" }),
       );
     case 7:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ primitiveMessageDefinition: __S(515, __c16, 3) }),
+        /*@__PURE__*/ S.Struct({ primitiveMessageDefinition: __S(547, __c17, 3) }),
         /*@__PURE__*/ S.Struct({
           structuredMessageListDefinition: /*@__PURE__*/ S.suspend(
-            (): S.Schema<StructuredMessageListDefinition> => __S(516, __c16, 4),
+            (): S.Schema<StructuredMessageListDefinition> => __S(548, __c17, 4),
           ).annotate({ identifier: "StructuredMessageListDefinition" }),
         }),
         /*@__PURE__*/ S.Struct({
-          structuredMessageDefinition: /*@__PURE__*/ S.suspend(() => __S(518, __c16, 6)).annotate({
+          structuredMessageDefinition: /*@__PURE__*/ S.suspend(() => __S(550, __c17, 6)).annotate({
             identifier: "StructuredMessageDefinition",
           }),
         }),
       ]);
     case 8:
       return S.suspend(() =>
-        S.Struct({ topicName: S.String, structuredMessage: __S(519, __c16, 7) }),
+        S.Struct({ topicName: S.String, structuredMessage: __S(551, __c17, 7) }),
       ).annotate({ identifier: "MessageSignal" });
     case 9:
       return S.suspend(() => S.Struct({ id: S.String })).annotate({
@@ -4072,17 +4076,17 @@ function __c16(j: number): any {
           fullyQualifiedName: S.String,
           type: S.String,
           interfaceId: S.String,
-          canSignal: S.optional(__S(512, __c16, 0)),
-          obdSignal: S.optional(__S(513, __c16, 1)),
-          messageSignal: S.optional(__S(520, __c16, 8)),
-          customDecodingSignal: S.optional(__S(521, __c16, 9)),
+          canSignal: S.optional(__S(544, __c17, 0)),
+          obdSignal: S.optional(__S(545, __c17, 1)),
+          messageSignal: S.optional(__S(552, __c17, 8)),
+          customDecodingSignal: S.optional(__S(553, __c17, 9)),
         }),
       ).annotate({ identifier: "SignalDecoder" });
     case 11:
-      return S.Array(__S(522, __c16, 10));
+      return S.Array(__S(554, __c17, 10));
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4101,14 +4105,14 @@ function __c17(j: number): any {
       });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.HttpLabel("name")),
           description: S.optional(S.String),
-          nodes: __S(1472, __c46, 0),
+          nodes: __S(1504, __c47, 0),
           signalCatalogArn: S.String,
           tags: S.optional(__S(193, __c6, 1)),
         }).pipe(
@@ -4124,14 +4128,14 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateModelManifestRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.HttpLabel("name")),
           description: S.optional(S.String),
-          nodes: S.optional(__S(1510, __c47, 6)),
+          nodes: S.optional(__S(1542, __c48, 6)),
           tags: S.optional(__S(193, __c6, 1)),
         }).pipe(
           T.all(
@@ -4146,7 +4150,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateSignalCatalogRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4154,9 +4158,9 @@ function __c20(j: number): any {
           name: S.String.pipe(T.HttpLabel("name")),
           description: S.optional(S.String),
           signalCatalogArn: S.String,
-          stateTemplateProperties: __S(1472, __c46, 0),
-          dataExtraDimensions: S.optional(__S(1472, __c46, 0)),
-          metadataExtraDimensions: S.optional(__S(1472, __c46, 0)),
+          stateTemplateProperties: __S(1504, __c47, 0),
+          dataExtraDimensions: S.optional(__S(1504, __c47, 0)),
+          metadataExtraDimensions: S.optional(__S(1504, __c47, 0)),
           tags: S.optional(__S(193, __c6, 1)),
         }).pipe(
           T.all(
@@ -4171,7 +4175,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateStateTemplateRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4183,7 +4187,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateStateTemplateResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4208,7 +4212,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateVehicleRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4219,16 +4223,16 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "InvalidSignalDecoder" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ interfaceId: S.optional(S.String), reason: S.optional(S.String) }),
       ).annotate({ identifier: "InvalidNetworkInterface" });
     case 3:
-      return S.Array(__S(738, __c23, 2));
+      return S.Array(__S(770, __c24, 2));
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4245,7 +4249,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteCampaignRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4262,7 +4266,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteDecoderManifestRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4279,7 +4283,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteFleetRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4287,7 +4291,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteFleetResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4304,7 +4308,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteModelManifestRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4321,7 +4325,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteSignalCatalogRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4338,7 +4342,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteStateTemplateRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4359,7 +4363,7 @@ function __c31(j: number): any {
       });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4379,7 +4383,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DisassociateVehicleFleetRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4405,17 +4409,17 @@ function __c33(j: number): any {
           priority: S.optional(S.Number),
           signalsToCollect: S.optional(__S(385, __c12, 1)),
           collectionScheme: S.optional(__S(388, __c12, 4)),
-          dataExtraDimensions: S.optional(__S(1472, __c46, 0)),
+          dataExtraDimensions: S.optional(__S(416, __c13, 0)),
           creationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastModificationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           dataDestinationConfigs: S.optional(__S(393, __c12, 9)),
           dataPartitions: S.optional(__S(397, __c12, 13)),
-          signalsToFetch: S.optional(__S(403, __c12, 19)),
+          signalsToFetch: S.optional(__S(402, __c12, 18)),
         }),
       ).annotate({ identifier: "GetCampaignResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4445,7 +4449,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetDecoderManifestResponse" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4473,7 +4477,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetEncryptionConfigurationResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4494,7 +4498,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetFleetResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4503,12 +4507,12 @@ function __c37(j: number): any {
         ),
       ).annotate({ identifier: "GetLoggingOptionsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ cloudWatchLogDelivery: __S(1216, __c38, 0) })).annotate({
+      return S.suspend(() => S.Struct({ cloudWatchLogDelivery: __S(1248, __c39, 0) })).annotate({
         identifier: "GetLoggingOptionsResponse",
       });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4516,7 +4520,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CloudWatchLogDeliveryOptions" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4545,7 +4549,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetModelManifestResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4584,15 +4588,15 @@ function __c40(j: number): any {
         S.Struct({
           customerAccountId: S.String,
           accountStatus: S.String,
-          timestreamRegistrationResponse: S.optional(__S(1281, __c40, 1)),
-          iamRegistrationResponse: __S(1282, __c40, 2),
+          timestreamRegistrationResponse: S.optional(__S(1313, __c41, 1)),
+          iamRegistrationResponse: __S(1314, __c41, 2),
           creationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           lastModificationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "GetRegisterAccountStatusResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4625,14 +4629,14 @@ function __c41(j: number): any {
           name: S.String,
           arn: S.String,
           description: S.optional(S.String),
-          nodeCounts: S.optional(__S(1313, __c41, 1)),
+          nodeCounts: S.optional(__S(1345, __c42, 1)),
           creationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           lastModificationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "GetSignalCatalogResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4654,9 +4658,9 @@ function __c42(j: number): any {
           arn: S.optional(S.String),
           description: S.optional(S.String),
           signalCatalogArn: S.optional(S.String),
-          stateTemplateProperties: S.optional(__S(1472, __c46, 0)),
-          dataExtraDimensions: S.optional(__S(1472, __c46, 0)),
-          metadataExtraDimensions: S.optional(__S(1472, __c46, 0)),
+          stateTemplateProperties: S.optional(__S(1504, __c47, 0)),
+          dataExtraDimensions: S.optional(__S(1504, __c47, 0)),
+          metadataExtraDimensions: S.optional(__S(1504, __c47, 0)),
           creationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastModificationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           id: S.optional(S.String),
@@ -4664,7 +4668,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetStateTemplateResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4694,7 +4698,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetVehicleResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4722,14 +4726,14 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "VehicleStatus" });
     case 2:
-      return S.Array(__S(1409, __c44, 1));
+      return S.Array(__S(1441, __c45, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ campaigns: S.optional(__S(1410, __c44, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ campaigns: S.optional(__S(1442, __c45, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "GetVehicleStatusResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.Array(T.Blob);
@@ -4737,19 +4741,19 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkInterface: S.String,
-          canDbcFiles: __S(1440, __c45, 0),
+          canDbcFiles: __S(1472, __c46, 0),
           signalsMap: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "CanDbcDefinition" });
     case 2:
-      return S.Union([/*@__PURE__*/ S.Struct({ canDbc: __S(1441, __c45, 1) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ canDbc: __S(1473, __c46, 1) })]);
     case 3:
-      return S.Array(__S(1442, __c45, 2));
+      return S.Array(__S(1474, __c46, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.HttpLabel("name")),
-          networkFileDefinitions: __S(1443, __c45, 3),
+          networkFileDefinitions: __S(1475, __c46, 3),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/decoder-manifests/{name}" }),
@@ -4763,13 +4767,13 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ImportDecoderManifestRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4787,7 +4791,7 @@ function __c47(j: number): any {
           dataType: S.String,
           description: S.optional(S.String),
           unit: S.optional(S.String),
-          allowedValues: S.optional(__S(1472, __c46, 0)),
+          allowedValues: S.optional(__S(1504, __c47, 0)),
           min: S.optional(S.Number),
           max: S.optional(S.Number),
           deprecationMessage: S.optional(S.String),
@@ -4802,7 +4806,7 @@ function __c47(j: number): any {
           dataType: S.String,
           description: S.optional(S.String),
           unit: S.optional(S.String),
-          allowedValues: S.optional(__S(1472, __c46, 0)),
+          allowedValues: S.optional(__S(1504, __c47, 0)),
           min: S.optional(S.Number),
           max: S.optional(S.Number),
           assignedValue: S.optional(S.String),
@@ -4818,7 +4822,7 @@ function __c47(j: number): any {
           dataType: S.String,
           description: S.optional(S.String),
           unit: S.optional(S.String),
-          allowedValues: S.optional(__S(1472, __c46, 0)),
+          allowedValues: S.optional(__S(1504, __c47, 0)),
           min: S.optional(S.Number),
           max: S.optional(S.Number),
           assignedValue: S.optional(S.String),
@@ -4841,18 +4845,18 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CustomProperty" });
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ branch: __S(1504, __c47, 0) }),
-        /*@__PURE__*/ S.Struct({ sensor: __S(1505, __c47, 1) }),
-        /*@__PURE__*/ S.Struct({ actuator: __S(1506, __c47, 2) }),
-        /*@__PURE__*/ S.Struct({ attribute: __S(1507, __c47, 3) }),
-        /*@__PURE__*/ S.Struct({ struct: __S(1504, __c47, 0) }),
-        /*@__PURE__*/ S.Struct({ property: __S(1508, __c47, 4) }),
+        /*@__PURE__*/ S.Struct({ branch: __S(1536, __c48, 0) }),
+        /*@__PURE__*/ S.Struct({ sensor: __S(1537, __c48, 1) }),
+        /*@__PURE__*/ S.Struct({ actuator: __S(1538, __c48, 2) }),
+        /*@__PURE__*/ S.Struct({ attribute: __S(1539, __c48, 3) }),
+        /*@__PURE__*/ S.Struct({ struct: __S(1536, __c48, 0) }),
+        /*@__PURE__*/ S.Struct({ property: __S(1540, __c48, 4) }),
       ]);
     case 6:
-      return S.Array(__S(1509, __c47, 5));
+      return S.Array(__S(1541, __c48, 5));
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ vssJson: S.String })]);
@@ -4861,7 +4865,7 @@ function __c48(j: number): any {
         S.Struct({
           name: S.String.pipe(T.HttpLabel("name")),
           description: S.optional(S.String),
-          vss: S.optional(__S(1536, __c48, 0)),
+          vss: S.optional(__S(1568, __c49, 0)),
           tags: S.optional(__S(193, __c6, 1)),
         }).pipe(
           T.all(
@@ -4876,7 +4880,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ImportSignalCatalogRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4901,17 +4905,17 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "CampaignSummary" });
     case 2:
-      return S.Array(__S(1569, __c49, 1));
+      return S.Array(__S(1601, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          campaignSummaries: S.optional(__S(1570, __c49, 2)),
+          campaignSummaries: S.optional(__S(1602, __c50, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCampaignsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4933,13 +4937,13 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          networkInterfaces: S.optional(__S(485, __c15, 5)),
+          networkInterfaces: S.optional(__S(517, __c16, 5)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDecoderManifestNetworkInterfacesResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4966,14 +4970,14 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "DecoderManifestSummary" });
     case 2:
-      return S.Array(__S(1633, __c51, 1));
+      return S.Array(__S(1665, __c52, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ summaries: S.optional(__S(1634, __c51, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ summaries: S.optional(__S(1666, __c52, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDecoderManifestsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4995,13 +4999,13 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          signalDecoders: S.optional(__S(523, __c16, 11)),
+          signalDecoders: S.optional(__S(555, __c17, 11)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDecoderManifestSignalsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5023,17 +5027,17 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "FleetSummary" });
     case 2:
-      return S.Array(__S(1697, __c53, 1));
+      return S.Array(__S(1729, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fleetSummaries: S.optional(__S(1698, __c53, 2)),
+          fleetSummaries: S.optional(__S(1730, __c54, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListFleetsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5054,11 +5058,11 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ListFleetsForVehicleRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ fleets: S.optional(__S(1472, __c46, 0)), nextToken: S.optional(S.String) }),
+        S.Struct({ fleets: S.optional(__S(1504, __c47, 0)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListFleetsForVehicleResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5079,15 +5083,15 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ListModelManifestNodesRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ nodes: S.optional(__S(1510, __c47, 6)), nextToken: S.optional(S.String) }),
+        S.Struct({ nodes: S.optional(__S(1542, __c48, 6)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListModelManifestNodesResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5113,14 +5117,14 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "ModelManifestSummary" });
     case 2:
-      return S.Array(__S(1825, __c57, 1));
+      return S.Array(__S(1857, __c58, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ summaries: S.optional(__S(1826, __c57, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ summaries: S.optional(__S(1858, __c58, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListModelManifestsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5142,17 +5146,17 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ListSignalCatalogNodesRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ name: S.optional(S.String), reason: S.optional(S.String) }),
       ).annotate({ identifier: "InvalidSignal" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
+      return S.Array(__S(1920, __c60, 0));
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5173,14 +5177,14 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "SignalCatalogSummary" });
     case 2:
-      return S.Array(__S(1921, __c60, 1));
+      return S.Array(__S(1953, __c61, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ summaries: S.optional(__S(1922, __c60, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ summaries: S.optional(__S(1954, __c61, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSignalCatalogsResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5205,14 +5209,14 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "StateTemplateSummary" });
     case 2:
-      return S.Array(__S(1953, __c61, 1));
+      return S.Array(__S(1985, __c62, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ summaries: S.optional(__S(1954, __c61, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ summaries: S.optional(__S(1986, __c62, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListStateTemplatesResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5226,14 +5230,14 @@ function __c62(j: number): any {
       });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           modelManifestArn: S.optional(S.String).pipe(T.HttpQuery("modelManifestArn")),
-          attributeNames: S.optional(__S(1472, __c46, 0)).pipe(T.HttpQuery("attributeNames")),
-          attributeValues: S.optional(__S(1472, __c46, 0)).pipe(T.HttpQuery("attributeValues")),
+          attributeNames: S.optional(__S(1504, __c47, 0)).pipe(T.HttpQuery("attributeNames")),
+          attributeValues: S.optional(__S(1504, __c47, 0)).pipe(T.HttpQuery("attributeValues")),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
           listResponseScope: S.optional(S.String).pipe(T.HttpQuery("listResponseScope")),
@@ -5252,17 +5256,17 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "VehicleSummary" });
     case 2:
-      return S.Array(__S(2017, __c63, 1));
+      return S.Array(__S(2049, __c64, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          vehicleSummaries: S.optional(__S(2018, __c63, 2)),
+          vehicleSummaries: S.optional(__S(2050, __c64, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListVehiclesResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5283,11 +5287,11 @@ function __c64(j: number): any {
       ).annotate({ identifier: "ListVehiclesInFleetRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ vehicles: S.optional(__S(1472, __c46, 0)), nextToken: S.optional(S.String) }),
+        S.Struct({ vehicles: S.optional(__S(1504, __c47, 0)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListVehiclesInFleetResponse" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5312,17 +5316,17 @@ function __c65(j: number): any {
       ).annotate({ identifier: "PutEncryptionConfigurationResponse" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ cloudWatchLogDelivery: __S(1216, __c38, 0) }).pipe(
+        S.Struct({ cloudWatchLogDelivery: __S(1248, __c39, 0) }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/loggingOptions" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "PutLoggingOptionsRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5335,8 +5339,8 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timestreamResources: S.optional(__S(2144, __c67, 0)),
-          iamResources: S.optional(__S(2145, __c67, 1)),
+          timestreamResources: S.optional(__S(2176, __c68, 0)),
+          iamResources: S.optional(__S(2177, __c68, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/account/registration" }),
@@ -5352,15 +5356,15 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           registerAccountStatus: S.String,
-          timestreamResources: S.optional(__S(2144, __c67, 0)),
-          iamResources: __S(2145, __c67, 1),
+          timestreamResources: S.optional(__S(2176, __c68, 0)),
+          iamResources: __S(2177, __c68, 1),
           creationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           lastModificationTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "RegisterAccountResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5371,25 +5375,25 @@ function __c68(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ResourceARN: S.String.pipe(T.HttpQuery("resourceArn")),
-          TagKeys: __S(1472, __c46, 0).pipe(T.HttpQuery("tagKeys")),
+          TagKeys: __S(1504, __c47, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(T.all(T.Http({ method: "DELETE", uri: "/tags" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.HttpLabel("name")),
           description: S.optional(S.String),
-          dataExtraDimensions: S.optional(__S(1472, __c46, 0)),
+          dataExtraDimensions: S.optional(__S(416, __c13, 0)),
           action: S.String,
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/campaigns/{name}" }), svc, auth, proto, ver, rules),
@@ -5405,19 +5409,19 @@ function __c70(j: number): any {
       ).annotate({ identifier: "UpdateCampaignResponse" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.HttpLabel("name")),
           description: S.optional(S.String),
-          signalDecodersToAdd: S.optional(__S(523, __c16, 11)),
-          signalDecodersToUpdate: S.optional(__S(523, __c16, 11)),
-          signalDecodersToRemove: S.optional(__S(1472, __c46, 0)),
-          networkInterfacesToAdd: S.optional(__S(485, __c15, 5)),
-          networkInterfacesToUpdate: S.optional(__S(485, __c15, 5)),
-          networkInterfacesToRemove: S.optional(__S(1472, __c46, 0)),
+          signalDecodersToAdd: S.optional(__S(555, __c17, 11)),
+          signalDecodersToUpdate: S.optional(__S(555, __c17, 11)),
+          signalDecodersToRemove: S.optional(__S(1504, __c47, 0)),
+          networkInterfacesToAdd: S.optional(__S(517, __c16, 5)),
+          networkInterfacesToUpdate: S.optional(__S(517, __c16, 5)),
+          networkInterfacesToRemove: S.optional(__S(1504, __c47, 0)),
           status: S.optional(S.String),
           defaultForUnmappedSignals: S.optional(S.String),
         }).pipe(
@@ -5433,7 +5437,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UpdateDecoderManifestRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5453,15 +5457,15 @@ function __c72(j: number): any {
       ).annotate({ identifier: "UpdateFleetRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.HttpLabel("name")),
           description: S.optional(S.String),
-          nodesToAdd: S.optional(__S(1472, __c46, 0)),
-          nodesToRemove: S.optional(__S(1472, __c46, 0)),
+          nodesToAdd: S.optional(__S(1504, __c47, 0)),
+          nodesToRemove: S.optional(__S(1504, __c47, 0)),
           status: S.optional(S.String),
         }).pipe(
           T.all(
@@ -5476,16 +5480,16 @@ function __c73(j: number): any {
       ).annotate({ identifier: "UpdateModelManifestRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.HttpLabel("name")),
           description: S.optional(S.String),
-          nodesToAdd: S.optional(__S(1510, __c47, 6)),
-          nodesToUpdate: S.optional(__S(1510, __c47, 6)),
-          nodesToRemove: S.optional(__S(1472, __c46, 0)),
+          nodesToAdd: S.optional(__S(1542, __c48, 6)),
+          nodesToUpdate: S.optional(__S(1542, __c48, 6)),
+          nodesToRemove: S.optional(__S(1504, __c47, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/signal-catalogs/{name}" }),
@@ -5499,17 +5503,17 @@ function __c74(j: number): any {
       ).annotate({ identifier: "UpdateSignalCatalogRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           description: S.optional(S.String),
-          stateTemplatePropertiesToAdd: S.optional(__S(1472, __c46, 0)),
-          stateTemplatePropertiesToRemove: S.optional(__S(1472, __c46, 0)),
-          dataExtraDimensions: S.optional(__S(1472, __c46, 0)),
-          metadataExtraDimensions: S.optional(__S(1472, __c46, 0)),
+          stateTemplatePropertiesToAdd: S.optional(__S(1504, __c47, 0)),
+          stateTemplatePropertiesToRemove: S.optional(__S(1504, __c47, 0)),
+          dataExtraDimensions: S.optional(__S(1504, __c47, 0)),
+          metadataExtraDimensions: S.optional(__S(1504, __c47, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/state-templates/{identifier}" }),
@@ -5523,7 +5527,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "UpdateStateTemplateRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5534,7 +5538,7 @@ function __c76(j: number): any {
           attributes: S.optional(__S(128, __c4, 0)),
           attributeUpdateMode: S.optional(S.String),
           stateTemplatesToAdd: S.optional(__S(163, __c5, 3)),
-          stateTemplatesToRemove: S.optional(__S(1472, __c46, 0)),
+          stateTemplatesToRemove: S.optional(__S(1504, __c47, 0)),
           stateTemplatesToUpdate: S.optional(__S(163, __c5, 3)),
         }).pipe(
           T.all(
@@ -5549,14 +5553,14 @@ function __c76(j: number): any {
       ).annotate({ identifier: "UpdateVehicleRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: S.String, message: S.String })).annotate({
         identifier: "ValidationExceptionField",
       });
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(2496, __c78, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

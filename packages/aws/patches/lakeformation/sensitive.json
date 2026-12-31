@@ -1,0 +1,20 @@
+{
+  "description": "The AWS API reference documents SAMLAssertion, SecretAccessKey, SessionToken as a credential, a key or a one-time code, and the model does not mark them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.lakeformation#AssumeDecoratedRoleWithSAMLRequest/members/SAMLAssertion/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.lakeformation#GetTemporaryGlueFunctionCredentialsResponse/members/SecretAccessKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.lakeformation#GetTemporaryGlueFunctionCredentialsResponse/members/SessionToken/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

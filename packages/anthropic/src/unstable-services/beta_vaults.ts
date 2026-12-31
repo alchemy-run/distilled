@@ -117,6 +117,7 @@ export interface ArchiveCredentialRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsCredentialType = "vault_credential";
 /** Arbitrary key-value metadata attached to the credential. */
 export type BetaManagedAgentsCredentialMetadataMap = { [key: string]: string | undefined };
 /** Workload authorization grant credential details for an MCP server. */
@@ -131,20 +132,26 @@ export interface BetaManagedAgentsWagAuthResponse {
   /** The identifier of your account on the authorization server. */
   aud_tenant?: string | null | undefined;
 }
+export type BetaManagedAgentsMcpOauthAuthResponseType = "mcp_oauth";
+export type BetaManagedAgentsTokenEndpointAuthNoneResponseType = "none";
 /** Token endpoint requires no client authentication. */
 export interface BetaManagedAgentsTokenEndpointAuthNoneResponse {
-  type: string;
+  type: BetaManagedAgentsTokenEndpointAuthNoneResponseType;
 }
+export type BetaManagedAgentsTokenEndpointAuthBasicResponseType = "client_secret_basic";
 /** Token endpoint uses HTTP Basic authentication with client credentials. */
-export type BetaManagedAgentsTokenEndpointAuthBasicResponse =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsTokenEndpointAuthBasicResponse {
+  type: BetaManagedAgentsTokenEndpointAuthBasicResponseType;
+}
+export type BetaManagedAgentsTokenEndpointAuthPostResponseType = "client_secret_post";
 /** Token endpoint uses POST body authentication with client credentials. */
-export type BetaManagedAgentsTokenEndpointAuthPostResponse =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsTokenEndpointAuthPostResponse {
+  type: BetaManagedAgentsTokenEndpointAuthPostResponseType;
+}
 export type BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth =
   | BetaManagedAgentsTokenEndpointAuthNoneResponse
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse;
+  | BetaManagedAgentsTokenEndpointAuthBasicResponse
+  | BetaManagedAgentsTokenEndpointAuthPostResponse;
 /** OAuth refresh token configuration returned in credential responses. */
 export interface BetaManagedAgentsMcpOauthRefreshResponse {
   /** Token endpoint URL used to refresh the access token. */
@@ -159,7 +166,7 @@ export interface BetaManagedAgentsMcpOauthRefreshResponse {
 }
 /** OAuth credential details for an MCP server. */
 export interface BetaManagedAgentsMcpOauthAuthResponse {
-  type: string;
+  type: BetaManagedAgentsMcpOauthAuthResponseType;
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
   /** When the credential's access token expires, in RFC 3339. Absent if the expiry isn't known. */
@@ -167,25 +174,30 @@ export interface BetaManagedAgentsMcpOauthAuthResponse {
   /** Refresh token configuration, if the credential supports token refresh. */
   refresh?: BetaManagedAgentsMcpOauthRefreshResponse | null | undefined;
 }
+export type BetaManagedAgentsStaticBearerAuthResponseType = "static_bearer";
 /** Static bearer token credential details for an MCP server. */
 export interface BetaManagedAgentsStaticBearerAuthResponse {
-  type: string;
+  type: BetaManagedAgentsStaticBearerAuthResponseType;
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
 }
+export type BetaManagedAgentsEnvironmentVariableAuthResponseType = "environment_variable";
+export type BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType = "unrestricted";
 /** The secret is substituted on any host the session's Environment network policy permits egress to. */
-export type BetaManagedAgentsUnrestrictedCredentialNetworkingResponse =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsUnrestrictedCredentialNetworkingResponse {
+  type: BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType;
+}
+export type BetaManagedAgentsLimitedCredentialNetworkingResponseType = "limited";
 /** The destination hosts of the outbound requests that the credential's secret is substituted into. An entry matches the request host exactly. An entry such as `*.example.com` matches any subdomain of `example.com` but not `example.com` itself. */
 export type BetaManagedAgentsLimitedCredentialNetworkingResponseAllowedHostsList = Array<string>;
 /** The secret is substituted only on requests to the listed hosts. */
 export interface BetaManagedAgentsLimitedCredentialNetworkingResponse {
-  type: string;
+  type: BetaManagedAgentsLimitedCredentialNetworkingResponseType;
   /** The destination hosts of the outbound requests that the credential's secret is substituted into. An entry matches the request host exactly. An entry such as `*.example.com` matches any subdomain of `example.com` but not `example.com` itself. */
   allowed_hosts: BetaManagedAgentsLimitedCredentialNetworkingResponseAllowedHostsList;
 }
 export type BetaManagedAgentsCredentialNetworkingResponse =
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse
+  | BetaManagedAgentsUnrestrictedCredentialNetworkingResponse
   | BetaManagedAgentsLimitedCredentialNetworkingResponse;
 /** Where in the outbound request the secret value is substituted. */
 export interface BetaManagedAgentsInjectionLocationResponse {
@@ -196,7 +208,7 @@ export interface BetaManagedAgentsInjectionLocationResponse {
 }
 /** Environment variable credential details. The secret value is never returned. */
 export interface BetaManagedAgentsEnvironmentVariableAuthResponse {
-  type: string;
+  type: BetaManagedAgentsEnvironmentVariableAuthResponseType;
   /** Name of the environment variable. */
   secret_name: string;
   /** Outbound hosts the secret value is substituted on. */
@@ -212,7 +224,7 @@ export type BetaManagedAgentsCredentialAuth =
   | BetaManagedAgentsEnvironmentVariableAuthResponse;
 /** A credential stored in a vault. Sensitive fields are never returned in responses. */
 export interface BetaManagedAgentsCredential {
-  type: string;
+  type: BetaManagedAgentsCredentialType;
   /** The unique ID of the credential (`vcrd_...`). */
   id: string;
   /** Identifier of the vault this credential belongs to. */
@@ -239,11 +251,12 @@ export interface ArchiveVaultRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsVaultType = "vault";
 /** Arbitrary key-value metadata attached to the vault. */
 export type BetaManagedAgentsVaultMetadataMap = { [key: string]: string | undefined };
 /** A vault that stores credentials for use by agents during sessions. */
 export interface BetaManagedAgentsVault {
-  type: string;
+  type: BetaManagedAgentsVaultType;
   /** The unique ID of the vault (`vlt_...`). */
   id: string;
   /** Human-readable name for the vault. */
@@ -256,23 +269,28 @@ export interface BetaManagedAgentsVault {
   archived_at: string | null;
 }
 export type CreateCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaManagedAgentsMcpOauthCreateParamsType = "mcp_oauth";
+export type BetaManagedAgentsTokenEndpointAuthNoneParamType = "none";
 /** Token endpoint requires no client authentication. */
-export type BetaManagedAgentsTokenEndpointAuthNoneParam =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsTokenEndpointAuthNoneParam {
+  type: BetaManagedAgentsTokenEndpointAuthNoneParamType;
+}
+export type BetaManagedAgentsTokenEndpointAuthBasicParamType = "client_secret_basic";
 /** Token endpoint uses HTTP Basic authentication with client credentials. */
 export interface BetaManagedAgentsTokenEndpointAuthBasicParam {
-  type: string;
+  type: BetaManagedAgentsTokenEndpointAuthBasicParamType;
   /** The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication. */
   client_secret: Redacted.Redacted<string>;
 }
+export type BetaManagedAgentsTokenEndpointAuthPostParamType = "client_secret_post";
 /** Token endpoint uses POST body authentication with client credentials. */
 export interface BetaManagedAgentsTokenEndpointAuthPostParam {
-  type: string;
+  type: BetaManagedAgentsTokenEndpointAuthPostParamType;
   /** The OAuth client secret, sent to `token_endpoint` in the POST body. */
   client_secret: Redacted.Redacted<string>;
 }
 export type BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth =
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse
+  | BetaManagedAgentsTokenEndpointAuthNoneParam
   | BetaManagedAgentsTokenEndpointAuthBasicParam
   | BetaManagedAgentsTokenEndpointAuthPostParam;
 /** OAuth refresh token parameters for creating a credential with refresh support. */
@@ -291,7 +309,7 @@ export interface BetaManagedAgentsMcpOauthRefreshParams {
 }
 /** Parameters for creating an MCP OAuth credential. */
 export interface BetaManagedAgentsMcpOauthCreateParams {
-  type: string;
+  type: BetaManagedAgentsMcpOauthCreateParamsType;
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
   /** The OAuth access token to send to the MCP server. */
@@ -301,27 +319,32 @@ export interface BetaManagedAgentsMcpOauthCreateParams {
   /** Refresh token configuration, if the credential supports token refresh. */
   refresh?: BetaManagedAgentsMcpOauthRefreshParams | null | undefined;
 }
+export type BetaManagedAgentsStaticBearerCreateParamsType = "static_bearer";
 /** Parameters for creating a static bearer token credential. */
 export interface BetaManagedAgentsStaticBearerCreateParams {
-  type: string;
+  type: BetaManagedAgentsStaticBearerCreateParamsType;
   /** The static bearer token to send to the MCP server, such as an API key or personal access token. */
   token: Redacted.Redacted<string>;
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
 }
+export type BetaManagedAgentsEnvironmentVariableCreateParamsType = "environment_variable";
+export type BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType = "unrestricted";
 /** Substitute the secret on any host the session's Environment network policy permits egress to. The Environment's network policy is the only boundary on where the secret can reach. */
-export type BetaManagedAgentsUnrestrictedCredentialNetworkingParams =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsUnrestrictedCredentialNetworkingParams {
+  type: BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType;
+}
+export type BetaManagedAgentsLimitedCredentialNetworkingParamsType = "limited";
 /** The destination hosts of the outbound requests that the credential's secret is substituted into. Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries. */
 export type BetaManagedAgentsLimitedCredentialNetworkingParamsAllowedHostsList = Array<string>;
 /** Substitute the secret only on requests to the listed hosts. */
 export interface BetaManagedAgentsLimitedCredentialNetworkingParams {
-  type: string;
+  type: BetaManagedAgentsLimitedCredentialNetworkingParamsType;
   /** The destination hosts of the outbound requests that the credential's secret is substituted into. Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries. */
   allowed_hosts: BetaManagedAgentsLimitedCredentialNetworkingParamsAllowedHostsList;
 }
 export type BetaManagedAgentsCredentialNetworkingParams =
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse
+  | BetaManagedAgentsUnrestrictedCredentialNetworkingParams
   | BetaManagedAgentsLimitedCredentialNetworkingParams;
 /** Where in the outbound request the secret value may be substituted. */
 export interface BetaManagedAgentsInjectionLocationParams {
@@ -332,7 +355,7 @@ export interface BetaManagedAgentsInjectionLocationParams {
 }
 /** Parameters for creating an environment variable credential. */
 export interface BetaManagedAgentsEnvironmentVariableCreateParams {
-  type: string;
+  type: BetaManagedAgentsEnvironmentVariableCreateParamsType;
   /** Name of the environment variable. Immutable after create. */
   secret_name: string;
   /** The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses. */
@@ -404,9 +427,10 @@ export interface DeleteCredentialRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeletedCredentialType = "vault_credential_deleted";
 /** Confirmation of a deleted credential. */
 export interface BetaManagedAgentsDeletedCredential {
-  type: string;
+  type: BetaManagedAgentsDeletedCredentialType;
   /** The unique ID of the deleted credential (`vcrd_...`). */
   vault_credential_id: string;
   /** The unique ID of the deleted credential (`vcrd_...`). */
@@ -423,9 +447,10 @@ export interface DeleteVaultRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeletedVaultType = "vault_deleted";
 /** Confirmation of a deleted vault. */
 export interface BetaManagedAgentsDeletedVault {
-  type: string;
+  type: BetaManagedAgentsDeletedVaultType;
   /** The unique ID of the deleted vault (`vlt_...`). */
   vault_id: string;
   /** The unique ID of the deleted vault (`vlt_...`). */
@@ -507,18 +532,24 @@ export interface BetaManagedAgentsListVaultsResponse {
 }
 export type UpdateCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateCredentialRequestMetadataMap = { [key: string]: string | null | undefined };
+export type BetaManagedAgentsMcpOauthUpdateParamsType = "mcp_oauth";
+export type BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType = "client_secret_basic";
 /** Updated HTTP Basic authentication parameters for the token endpoint. */
 export interface BetaManagedAgentsTokenEndpointAuthBasicUpdateParam {
-  type: string;
+  type: BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType;
   /** A new OAuth client secret to replace the stored one. The credential must already use `client_secret_basic` or `client_secret_post`. It keeps its current `token_endpoint_auth` type, even if the `type` sent with this secret is the other one. */
   client_secret?: Redacted.Redacted<string> | null | undefined;
 }
+export type BetaManagedAgentsTokenEndpointAuthPostUpdateParamType = "client_secret_post";
 /** Updated POST body authentication parameters for the token endpoint. */
-export type BetaManagedAgentsTokenEndpointAuthPostUpdateParam =
-  BetaManagedAgentsTokenEndpointAuthBasicUpdateParam;
+export interface BetaManagedAgentsTokenEndpointAuthPostUpdateParam {
+  type: BetaManagedAgentsTokenEndpointAuthPostUpdateParamType;
+  /** A new OAuth client secret to replace the stored one. The credential must already use `client_secret_basic` or `client_secret_post`. It keeps its current `token_endpoint_auth` type, even if the `type` sent with this secret is the other one. */
+  client_secret?: Redacted.Redacted<string> | null | undefined;
+}
 export type BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth =
   | BetaManagedAgentsTokenEndpointAuthBasicUpdateParam
-  | BetaManagedAgentsTokenEndpointAuthBasicUpdateParam;
+  | BetaManagedAgentsTokenEndpointAuthPostUpdateParam;
 /** Parameters for updating OAuth refresh token configuration. */
 export interface BetaManagedAgentsMcpOauthRefreshUpdateParams {
   /** The new OAuth refresh token to replace the stored one. */
@@ -529,7 +560,7 @@ export interface BetaManagedAgentsMcpOauthRefreshUpdateParams {
 }
 /** Parameters for updating an MCP OAuth credential. The `mcp_server_url` is immutable. */
 export interface BetaManagedAgentsMcpOauthUpdateParams {
-  type: string;
+  type: BetaManagedAgentsMcpOauthUpdateParamsType;
   /** The new OAuth access token to replace the stored one. */
   access_token?: Redacted.Redacted<string> | null | undefined;
   /** When the credential's access token expires, in RFC 3339. Leave it out to keep the stored expiry. If you send a new `access_token`, send its `expires_at` too, or the new token keeps the old expiry. Must be in the future. */
@@ -537,18 +568,20 @@ export interface BetaManagedAgentsMcpOauthUpdateParams {
   /** Updated refresh token configuration. */
   refresh?: BetaManagedAgentsMcpOauthRefreshUpdateParams | null | undefined;
 }
+export type BetaManagedAgentsStaticBearerUpdateParamsType = "static_bearer";
 /** Parameters for updating a static bearer token credential. The `mcp_server_url` is immutable. */
 export interface BetaManagedAgentsStaticBearerUpdateParams {
-  type: string;
+  type: BetaManagedAgentsStaticBearerUpdateParamsType;
   /** The new static bearer token to replace the stored one. */
   token?: Redacted.Redacted<string> | null | undefined;
 }
+export type BetaManagedAgentsEnvironmentVariableUpdateParamsType = "environment_variable";
 /** Changes which parts of an outbound request the secret is substituted into. A location you leave out keeps its current setting. After the change, at least one location must be enabled. See [Authenticate with vaults](https://platform.claude.com/docs/en/managed-agents/vaults#add-a-credential) to learn more about injection locations. */
 export type BetaManagedAgentsInjectionLocationUpdateParams =
   BetaManagedAgentsInjectionLocationParams;
 /** Parameters for updating an environment variable credential. `secret_name` is immutable. */
 export interface BetaManagedAgentsEnvironmentVariableUpdateParams {
-  type: string;
+  type: BetaManagedAgentsEnvironmentVariableUpdateParamsType;
   /** The new secret value to replace the stored one. */
   secret_value?: Redacted.Redacted<string> | null | undefined;
   /** The new networking scope, which replaces the stored one as a whole. */
@@ -608,6 +641,7 @@ export interface ValidateCredentialRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsCredentialValidationType = "vault_credential_validation";
 /** Overall verdict of a credential validation probe. */
 export type BetaManagedAgentsCredentialValidationStatus = "valid" | "invalid" | "unknown";
 /** An HTTP response captured during a credential validation probe. */
@@ -643,7 +677,7 @@ export interface BetaManagedAgentsRefreshObject {
 }
 /** Result of live-probing a credential against its configured MCP server. */
 export interface BetaManagedAgentsCredentialValidation {
-  type: string;
+  type: BetaManagedAgentsCredentialValidationType;
   /** Unique identifier of the credential that was validated. */
   credential_id: string;
   /** Identifier of the vault containing the credential. */
@@ -659,34 +693,93 @@ export interface BetaManagedAgentsCredentialValidation {
   /** Details of the refresh-token exchange attempted on a 401. Null when no refresh was attempted. */
   refresh: BetaManagedAgentsRefreshObject | null;
 }
+/** The broad category of the error. */
+export type BetaInvalidRequestErrorType = "invalid_request_error";
 export interface BetaInvalidRequestError {
   /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
   message: string;
   /** The broad category of the error. */
-  type: string;
+  type: BetaInvalidRequestErrorType;
 }
-export type BetaAuthenticationError = BetaInvalidRequestError;
-export type BetaBillingError = BetaInvalidRequestError;
-export type BetaPermissionError = BetaInvalidRequestError;
-export type BetaNotFoundError = BetaInvalidRequestError;
-export type BetaRateLimitError = BetaInvalidRequestError;
-export type BetaGatewayTimeoutError = BetaInvalidRequestError;
-export type BetaAPIError = BetaInvalidRequestError;
-export type BetaOverloadedError = BetaInvalidRequestError;
+/** The broad category of the error. */
+export type BetaAuthenticationErrorType = "authentication_error";
+export interface BetaAuthenticationError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaAuthenticationErrorType;
+}
+/** The broad category of the error. */
+export type BetaBillingErrorType = "billing_error";
+export interface BetaBillingError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaBillingErrorType;
+}
+/** The broad category of the error. */
+export type BetaPermissionErrorType = "permission_error";
+export interface BetaPermissionError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaPermissionErrorType;
+}
+/** The broad category of the error. */
+export type BetaNotFoundErrorType = "not_found_error";
+export interface BetaNotFoundError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaNotFoundErrorType;
+}
+/** The broad category of the error. */
+export type BetaRateLimitErrorType = "rate_limit_error";
+export interface BetaRateLimitError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaRateLimitErrorType;
+}
+/** The broad category of the error. */
+export type BetaGatewayTimeoutErrorType = "timeout_error";
+export interface BetaGatewayTimeoutError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaGatewayTimeoutErrorType;
+}
+/** The broad category of the error. */
+export type BetaAPIErrorType = "api_error";
+export interface BetaAPIError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaAPIErrorType;
+}
+/** The broad category of the error. */
+export type BetaOverloadedErrorType = "overloaded_error";
+export interface BetaOverloadedError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaOverloadedErrorType;
+}
 export type BetaErrorResponseError =
   | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError;
+  | BetaAuthenticationError
+  | BetaBillingError
+  | BetaPermissionError
+  | BetaNotFoundError
+  | BetaRateLimitError
+  | BetaGatewayTimeoutError
+  | BetaAPIError
+  | BetaOverloadedError;
+export type BetaErrorResponseType = "error";
 export interface BetaErrorResponse {
   error: BetaErrorResponseError;
   request_id: string | null;
-  type: string;
+  type: BetaErrorResponseType;
 }
 export type ArchiveCredentialError = AnthropicOpError;
 /** Archive a Credential */

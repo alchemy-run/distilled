@@ -2581,7 +2581,7 @@ export interface RollbackDeploymentResponse {
 }
 export interface TriggerDeployHookRequest {
   /** Identifier of the deploy hook, taken from its URL. */
-  deployHookId: string;
+  deployHookId: Redacted.Redacted<string>;
 }
 export interface TriggerDeployHookResponse {
   /** Identifier of the deployment started by the deploy hook. */
@@ -3121,7 +3121,7 @@ export const triggerDeployHook: API.OperationMethod<
   protocol: CloudflarePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "TriggerDeployHook",
+  span: { op: "TriggerDeployHook", input: { deployHookId: [] } },
 }));
 
 export type UploadAssetError = CloudflareOpError;
@@ -3891,7 +3891,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deployHookId: S.String.pipe(T.Label("deploy_hook_id")),
+          deployHookId: S.String.pipe(T.Label("deploy_hook_id"), T.SensitiveValue({})),
         })
           .pipe(
             T.Http({

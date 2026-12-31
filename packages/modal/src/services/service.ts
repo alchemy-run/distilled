@@ -128,6 +128,9 @@ export type ServiceUserEnvironmentRoleEntryList = Array<ServiceUserEnvironmentRo
 export interface ServiceUserTokenMetadata {
   tokenId: string;
   expiresAt?: string | undefined;
+  /** True while a rotated token remains usable during its grace period. */
+  retiring?: boolean | undefined;
+  createdAt?: string | undefined;
 }
 export type ServiceUserTokenMetadataList = Array<ServiceUserTokenMetadata>;
 export interface ServiceUser {
@@ -357,6 +360,8 @@ function __c4(j: number): any {
         S.Struct({
           tokenId: S.String,
           expiresAt: S.optional(S.String),
+          retiring: S.optional(S.Boolean),
+          createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceUserTokenMetadata" });
     case 4:

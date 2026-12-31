@@ -1,0 +1,10 @@
+{
+  "description": "User.SecretAnswer is a security-question secret that the default sensitive-name heuristic misses.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.microsoft.ads.customermanagement#User/members/SecretAnswer/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

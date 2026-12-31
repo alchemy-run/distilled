@@ -12,15 +12,15 @@
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@aws-sdk/client-dynamodb": "3.1147.0",
-    "@aws-sdk/client-ec2": "3.1147.0",
-    "@aws-sdk/client-kms": "3.1147.0",
-    "@aws-sdk/client-lambda": "3.1147.0",
-    "@aws-sdk/client-s3": "3.1147.0",
-    "@aws-sdk/client-sts": "3.1147.0",
-    "@google-cloud/storage": "8.2.0",
+    "@aws-sdk/client-dynamodb": "3.1199.0",
+    "@aws-sdk/client-ec2": "3.1199.0",
+    "@aws-sdk/client-kms": "3.1199.0",
+    "@aws-sdk/client-lambda": "3.1199.0",
+    "@aws-sdk/client-s3": "3.1199.0",
+    "@aws-sdk/client-sts": "3.1199.0",
+    "@google-cloud/storage": "9.1.0",
     "@types/node": "catalog:",
-    "cloudflare": "7.3.0",
+    "cloudflare": "7.5.0",
     "rolldown": "catalog:",
     "tsrs": "catalog:",
     "typescript": "catalog:"

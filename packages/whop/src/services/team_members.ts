@@ -338,7 +338,7 @@ export interface GetTeamMemberRequest {
   id: string;
 }
 export interface ListAuthorizedRolesRequest {
-  /** Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. */
+  /** Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's. */
   account_id?: string | undefined;
   /** Number of results to return from the start of the range. */
   first?: number | undefined;
@@ -496,7 +496,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateAuthorizedRoleError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Create a custom role Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. Account API keys cannot create roles. */
+/** Create a custom role Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it. */
 export const createAuthorizedRole: API.OperationMethod<
   CreateAuthorizedRoleRequest,
   AuthorizedRole,
@@ -532,7 +532,7 @@ export const createTeamMember: API.OperationMethod<
 }));
 
 export type DeleteAuthorizedRoleError = Forbidden | NotFound | Conflict | WhopOpError;
-/** Delete a custom role Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope. */
+/** Delete a custom role Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it. */
 export const deleteAuthorizedRole: API.OperationMethod<
   DeleteAuthorizedRoleRequest,
   DeleteAuthorizedRoleResponse,
@@ -664,7 +664,7 @@ export const listTeamMembers: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateAuthorizedRoleError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Update a custom role Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and changing its permissions requires a user session. An OAuth token needs the `authorized_role:manage` scope. */
+/** Update a custom role Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and an OAuth token can't change its permissions. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it. */
 export const updateAuthorizedRole: API.OperationMethod<
   UpdateAuthorizedRoleRequest,
   AuthorizedRole,

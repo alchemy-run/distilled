@@ -1723,7 +1723,8 @@ export interface VPCWhiteListConfig {
   VPCs?: VPCInfoList | undefined;
 }
 export interface AccessSourceSetting {
-  SourceType: string;
+  SourceType?: string | undefined;
+  SourceNetworkType?: string | undefined;
   Action?: string | undefined;
   WOAAuth?: string | undefined;
   AuthToken?: Redacted.Redacted<string> | undefined;
@@ -2987,7 +2988,8 @@ export interface ModifyEnvResponse {
 }
 export interface ModifyEnvAccessControlRequest {
   EnvId: string;
-  Sources: AccessSourceSettingList;
+  Sources?: AccessSourceSettingList | undefined;
+  SourceNetworks?: AccessSourceSettingList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -6878,7 +6880,8 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           EnvId: S.String,
-          Sources: __S(4484, __c140, 4),
+          Sources: S.optional(__S(4484, __c140, 4)),
+          SourceNetworks: S.optional(__S(4484, __c140, 4)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tcb", version: "2018-06-08", action: "ModifyEnvAccessControl" }),
@@ -9897,7 +9900,8 @@ function __c140(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SourceType: S.String,
+          SourceType: S.optional(S.String),
+          SourceNetworkType: S.optional(S.String),
           Action: S.optional(S.String),
           WOAAuth: S.optional(S.String),
           AuthToken: S.optional(S.String.pipe(T.SensitiveValue({}))),

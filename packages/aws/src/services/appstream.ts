@@ -861,8 +861,8 @@ export type AppDisplayName = string;
 export type FilePath = redacted.Redacted<string>;
 export type LaunchParameters = redacted.Redacted<string>;
 export interface ApplicationConfig {
-  Name?: string | undefined;
-  DisplayName?: string | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
   AbsoluteAppPath?: redacted.Redacted<string> | undefined;
   AbsoluteIconPath?: redacted.Redacted<string> | undefined;
   AbsoluteManifestPath?: redacted.Redacted<string> | undefined;
@@ -5736,8 +5736,8 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Name: S.optional(S.String),
-          DisplayName: S.optional(S.String),
+          Name: S.optional(SensitiveString),
+          DisplayName: S.optional(SensitiveString),
           AbsoluteAppPath: S.optional(SensitiveString),
           AbsoluteIconPath: S.optional(SensitiveString),
           AbsoluteManifestPath: S.optional(SensitiveString),

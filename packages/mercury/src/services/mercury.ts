@@ -923,7 +923,7 @@ export interface CreateAttachmentUploadUrlRequest {
   /** The file's name, including its extension. */
   fileName: string;
 }
-/** The new attachment and the presigned URL to upload its file to. Upload the file with an HTTP @PUT@ request to @uploadUrl@, then attach it to a transaction. Mercury does not try to match the file to a transaction. */
+/** The new attachment and the presigned URL to upload its file to. Upload the file with an HTTP @PUT@ request to @uploadUrl@, then attach it to a transaction or pass @attachmentId@ when creating a reimbursement. Mercury does not try to match the file to a transaction. */
 export interface ApiV1AttachmentUploadUrlResponse {
   attachmentId: string;
   /** The presigned URL to upload the file to. */
@@ -2122,10 +2122,14 @@ export interface RecipientInviteApiResponse {
   requireTaxDocument: boolean;
   status: unknown;
 }
+/** Receipt files, in the order to show them: up to 10 `attachmentId` values from createAttachmentUploadUrl. Upload each file first. Omit for no attachments. */
+export type CreateReimbursementRequestAttachmentIdsList = Array<string>;
 export interface CreateReimbursementRequest {
   idempotencyKey?: string | undefined;
   /** The positive amount spent. */
   amount: number;
+  /** Receipt files, in the order to show them: up to 10 `attachmentId` values from createAttachmentUploadUrl. Upload each file first. Omit for no attachments. */
+  attachmentIds?: CreateReimbursementRequestAttachmentIdsList | null | undefined;
   categoryId?: string | null | undefined;
   currency: unknown;
   datePaidFor: unknown;
@@ -4174,6 +4178,8 @@ export interface ApiV1SpendRequestResponse {
   createdAt: unknown;
   duration?: unknown | null | undefined;
   expirationDate?: unknown | null | undefined;
+  /** Whether a @limit@ request asks only to move the last day of the card's current temporary limit, keeping its amount. Only @memo@ and @expirationDate@ of such a request can be updated. Omitted on @card@ requests. */
+  extendsTemporaryLimit?: boolean | null | undefined;
   id: unknown;
   /** Card issued when a card request was approved. */
   issuedCardId?: string | null | undefined;
@@ -4515,6 +4521,47 @@ export type ListAccountTransactionsRequestStatus =
   | "blocked";
 /** Sort order. Can be 'asc' or 'desc'. Defaults to 'desc' */
 export type ListAccountTransactionsRequestOrder = "asc" | "desc";
+/** Name of mercuryCategory you want to filter on. Merchant Type in the UI. */
+export type ListAccountTransactionsRequestMercuryCategory =
+  | "Other"
+  | "Advertising"
+  | "Airlines"
+  | "AlcoholAndBars"
+  | "BooksAndNewspaper"
+  | "CarRental"
+  | "Charity"
+  | "Clothing"
+  | "Conferences"
+  | "Education"
+  | "Electronics"
+  | "Entertainment"
+  | "FacilitiesExpenses"
+  | "Fees"
+  | "FoodDelivery"
+  | "FuelAndGas"
+  | "Gambling"
+  | "GovernmentServices"
+  | "Grocery"
+  | "GroundTransportation"
+  | "Insurance"
+  | "InternetAndTelephone"
+  | "Legal"
+  | "Lodging"
+  | "Medical"
+  | "Memberships"
+  | "OfficeSupplies"
+  | "OtherTravel"
+  | "Parking"
+  | "Political"
+  | "ProfessionalServices"
+  | "Restaurants"
+  | "Retail"
+  | "RideshareAndTaxis"
+  | "Shipping"
+  | "Software"
+  | "Taxes"
+  | "Utilities"
+  | "VehicleExpenses";
 export interface ListAccountTransactionsRequest {
   accountId: string;
   limit?: number | undefined;
@@ -4525,7 +4572,7 @@ export interface ListAccountTransactionsRequest {
   offset?: number | undefined;
   order?: ListAccountTransactionsRequestOrder | (string & {}) | undefined;
   requestId?: string | undefined;
-  mercuryCategory?: string | undefined;
+  mercuryCategory?: ListAccountTransactionsRequestMercuryCategory | (string & {}) | undefined;
   categoryId?: string | undefined;
 }
 export type TransactionsResponseTransactionsList = Array<Transaction>;
@@ -5120,6 +5167,47 @@ export type ListTransactionsRequestReviewGroup =
   | "missingReceiptOrNote";
 export type ListTransactionsRequestAccountIdList = Array<string>;
 export type ListTransactionsRequestCardIdList = Array<string>;
+/** Name of mercuryCategory you want to filter on. Merchant Type in the UI. */
+export type ListTransactionsRequestMercuryCategory =
+  | "Other"
+  | "Advertising"
+  | "Airlines"
+  | "AlcoholAndBars"
+  | "BooksAndNewspaper"
+  | "CarRental"
+  | "Charity"
+  | "Clothing"
+  | "Conferences"
+  | "Education"
+  | "Electronics"
+  | "Entertainment"
+  | "FacilitiesExpenses"
+  | "Fees"
+  | "FoodDelivery"
+  | "FuelAndGas"
+  | "Gambling"
+  | "GovernmentServices"
+  | "Grocery"
+  | "GroundTransportation"
+  | "Insurance"
+  | "InternetAndTelephone"
+  | "Legal"
+  | "Lodging"
+  | "Medical"
+  | "Memberships"
+  | "OfficeSupplies"
+  | "OtherTravel"
+  | "Parking"
+  | "Political"
+  | "ProfessionalServices"
+  | "Restaurants"
+  | "Retail"
+  | "RideshareAndTaxis"
+  | "Shipping"
+  | "Software"
+  | "Taxes"
+  | "Utilities"
+  | "VehicleExpenses";
 /** Sort order. Can be 'asc' or 'desc'. Defaults to 'asc' */
 export type ListTransactionsRequestOrder = "asc" | "desc";
 export interface ListTransactionsRequest {
@@ -5133,7 +5221,7 @@ export interface ListTransactionsRequest {
   postedEnd?: string | undefined;
   accountId?: ListTransactionsRequestAccountIdList | undefined;
   cardId?: ListTransactionsRequestCardIdList | undefined;
-  mercuryCategory?: string | undefined;
+  mercuryCategory?: ListTransactionsRequestMercuryCategory | (string & {}) | undefined;
   categoryId?: string | undefined;
   uncategorized?: boolean | undefined;
   start_at?: string | undefined;
@@ -5622,7 +5710,7 @@ export interface UpdateSpendRequestRequest {
   spendRequestId: string;
   idempotencyKey?: string | undefined;
   amount?: unknown | null | undefined;
-  /** When true, clears a previously set expiration date on a temporary limit request. Cannot be combined with @expirationDate@. */
+  /** When true, clears a previously set expiration date on a temporary limit request. Cannot be combined with @expirationDate@, or used when @extendsTemporaryLimit@ is true. */
   clearExpirationDate?: boolean | null | undefined;
   duration?: unknown | null | undefined;
   expirationDate?: unknown | null | undefined;
@@ -5950,7 +6038,7 @@ export type CreateAttachmentUploadUrlError =
   | Conflict
   | UnprocessableEntity
   | MercuryOpError;
-/** Request an attachment upload URL Request a presigned URL to upload a file, such as a receipt, to attach to a transaction. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it with attachUploadToTransaction. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached or deleted. The token needs the `transactions:update` scope or Read and Write access. */
+/** Request an attachment upload URL Request a presigned URL to upload a file, such as a receipt, to attach to a transaction or a reimbursement. Upload the file with an HTTP PUT request to uploadUrl within five minutes, then attach it to a transaction with attachUploadToTransaction or pass attachmentId in attachmentIds when calling createReimbursement. Mercury does not match the file to a transaction on its own. For 24 hours, a replay by the same member with the same Idempotency-Key and file name, ignoring any directories, returns the same attachment with a fresh upload URL, until the attachment is attached to a transaction or deleted. The token needs the `transactions:update` scope or Read and Write access. */
 export const createAttachmentUploadUrl: API.OperationMethod<
   CreateAttachmentUploadUrlRequest,
   ApiV1AttachmentUploadUrlResponse,
@@ -6309,8 +6397,14 @@ export const createRecipientInvite: API.OperationMethod<
   span: "CreateRecipientInvite",
 }));
 
-export type CreateReimbursementError = BadRequest | MercuryOpError;
-/** Create a reimbursement Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id. */
+export type CreateReimbursementError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | MercuryOpError;
+/** Create a reimbursement Submit a new reimbursement as the token's user. Only that user can edit or cancel it. Returns the new reimbursement id. To attach receipts, request an upload URL for each file with createAttachmentUploadUrl (which requires the `transactions:update` scope or Read and Write access), upload the file, then pass each `attachmentId` in `attachmentIds`. An organization's policy can require a receipt and block a reimbursement without one with a 422. */
 export const createReimbursement: API.OperationMethod<
   CreateReimbursementRequest,
   ApiV1CreateReimbursementResponse,
@@ -6319,7 +6413,7 @@ export const createReimbursement: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4736, __c148, 0) as any as S.Schema<CreateReimbursementRequest>,
   output: __S(4000, __c125, 0) as any as S.Schema<ApiV1CreateReimbursementResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: MercuryServiceErrors,
   protocol: MercuryProtocol,
   retry: Retry.Retry,
@@ -6985,7 +7079,7 @@ export const getBooksLedgers: API.OperationMethod<
 }));
 
 export type GetBooksLineEntriesError = BadRequest | MercuryOpError;
-/** List line entries (general ledger activity) across ledgers Returns line-level general ledger (GL) activity for a date range. Each line entry is one debit or credit posted by a journal entry to one ledger, i.e. a general ledger account in the organization's chart of accounts. Each line entry includes its ledger ID and name, its journal entry ID and description, when it was posted, its amount and whether it is a debit or a credit, its own description, its opposing ledger IDs (the ledgers on the other side of the journal entry, e.g. the bank account that paid an expense), and its tags. startDate and endDate are required. Filter with ledgerIds to read activity in specific accounts (omit it to search every ledger), with opposingLedgerIds to find lines whose other side hit specific accounts, and with debitCredit, minAmount, and maxAmount. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To discover ledger IDs, use getBooksLedgers; to read one ledger, use getBooksLedger; to read whole journal entries with all of their lines, use getBooksJournalEntries. */
+/** List line entries (general ledger activity) across ledgers Returns line-level general ledger (GL) activity for a date range. Each line entry is one debit or credit posted by a journal entry to one ledger, i.e. a general ledger account in the organization's chart of accounts. Each line entry includes its ledger ID and name, its journal entry ID and description, when it was posted, its amount and whether it is a debit or a credit, its own description, its opposing ledger IDs (the ledgers on the other side of the journal entry, e.g. the bank account that paid an expense), and its tags. startDate and endDate are required. Filter with ledgerIds to read activity in specific accounts (omit it to search every ledger), with opposingLedgerIds to find lines whose other side hit specific accounts, and with debitCredit, minAmount, and maxAmount. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To discover ledger IDs, use getBooksLedgers; to read one ledger, use getBooksLedger; to read whole journal entries with all of their lines, use listBooksJournalEntries. */
 export const getBooksLineEntries: API.OperationMethod<
   GetBooksLineEntriesRequest,
   GetBooksAPILineEntriesResponse,
@@ -8639,7 +8733,7 @@ export const updateRecipient: API.OperationMethod<
 }));
 
 export type UpdateReimbursementError = BadRequest | NotFound | MercuryOpError;
-/** Update a reimbursement Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited. */
+/** Update a reimbursement Replace the fields of an existing reimbursement. Only reimbursements still in review can be edited. Existing attachments are kept. */
 export const updateReimbursement: API.OperationMethod<
   UpdateReimbursementRequest,
   ApiV1CreateReimbursementResponse,
@@ -8662,7 +8756,7 @@ export type UpdateSpendRequestError =
   | Conflict
   | UnprocessableEntity
   | MercuryOpError;
-/** Update a spend request Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards. */
+/** Update a spend request Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards. When `extendsTemporaryLimit` is true, the request asks only for more time on the card's temporary limit: only `memo` and `expirationDate` can change, so resend the current `amount`. */
 export const updateSpendRequest: API.OperationMethod<
   UpdateSpendRequestRequest,
   ApiV1SpendRequestResponse,
@@ -9002,6 +9096,7 @@ function __c13(j: number): any {
           createdAt: S.Unknown,
           duration: S.optional(S.NullOr(S.Unknown)),
           expirationDate: S.optional(S.NullOr(S.Unknown)),
+          extendsTemporaryLimit: S.optional(S.NullOr(S.Boolean)),
           id: S.Unknown,
           issuedCardId: S.optional(S.NullOr(S.String)),
           limitPeriod: S.optional(S.NullOr(S.Unknown)),
@@ -12169,6 +12264,7 @@ function __c148(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           amount: S.Number,
+          attachmentIds: S.optional(S.NullOr(__S(6816, __c213, 0))),
           categoryId: S.optional(S.NullOr(S.String)),
           currency: S.Unknown,
           datePaidFor: S.Unknown,

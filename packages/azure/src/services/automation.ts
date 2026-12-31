@@ -257,7 +257,7 @@ export interface AutomationAccountCreateOrUpdateResponse {
 /** The properties of the create certificate operation. */
 export interface CertificateCreateOrUpdateProperties {
   /** Gets or sets the base64 encoded value of the certificate. */
-  base64Value: string;
+  base64Value: Redacted.Redacted<string>;
   /** Gets or sets the description of the certificate. */
   description?: string | undefined;
   /** Gets or sets the thumbprint of the certificate. */
@@ -313,7 +313,7 @@ export interface ConnectionTypeAssociationProperty {
 }
 /** Gets or sets the field definition properties of the connection. */
 export type ConnectionCreateOrUpdatePropertiesFieldDefinitionValuesMap = {
-  [key: string]: string | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** The properties of the create connection properties */
 export interface ConnectionCreateOrUpdateProperties {
@@ -339,7 +339,9 @@ export interface ConnectionCreateOrUpdateRequest {
   properties: ConnectionCreateOrUpdateProperties;
 }
 /** Gets the field definition values of the connection. */
-export type ConnectionPropertiesFieldDefinitionValuesMap = { [key: string]: string | undefined };
+export type ConnectionPropertiesFieldDefinitionValuesMap = {
+  [key: string]: Redacted.Redacted<string> | undefined;
+};
 /** Definition of the connection properties. */
 export interface ConnectionProperties {
   /** Gets or sets the connectionType of the connection. */
@@ -1792,9 +1794,9 @@ export interface GetAgentRegistrationInformationRequest {
 /** Definition of the agent registration keys. */
 export interface AgentRegistrationKeys {
   /** Gets or sets the primary key. */
-  primary?: string | undefined;
+  primary?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the secondary key. */
-  secondary?: string | undefined;
+  secondary?: Redacted.Redacted<string> | undefined;
 }
 /** Definition of the agent registration information type. */
 export interface AgentRegistration {
@@ -3209,7 +3211,7 @@ export interface GetVariableRequest {
 /** Definition of the variable properties */
 export interface VariableProperties {
   /** Gets or sets the value of the variable. */
-  value?: string | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the encrypted flag of the variable. */
   isEncrypted?: boolean | null | undefined;
   /** Gets or sets the creation time. */
@@ -3988,7 +3990,7 @@ export interface Key {
   /** Automation key permissions. */
   Permissions?: AutomationKeyPermissions | undefined;
   /** Value of the Automation Key used for registration. */
-  Value?: string | undefined;
+  Value?: Redacted.Redacted<string> | undefined;
 }
 /** Lists the automation keys. */
 export type KeyListResultKeysList = Array<Key>;
@@ -5425,7 +5427,7 @@ export interface UpdateCertificateResponse {
 }
 /** Gets or sets the field definition values of the connection. */
 export type ConnectionUpdatePropertiesFieldDefinitionValuesMap = {
-  [key: string]: string | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** The properties of the update connection operation. */
 export interface ConnectionUpdateProperties {
@@ -5914,7 +5916,7 @@ export interface UpdateSourceControlResponse {
 /** The properties of the update variable */
 export interface VariableUpdateProperties {
   /** Gets or sets the value of the variable. */
-  value?: string | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the description of the variable. */
   description?: string | undefined;
 }
@@ -6025,7 +6027,7 @@ export interface UpdateWebhookResponse {
 /** The properties of the create variable operation. */
 export interface VariableCreateOrUpdateProperties {
   /** Gets or sets the value of the variable. */
-  value?: string | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the description of the variable. */
   description?: string | undefined;
   /** Gets or sets the encrypted flag of the variable. */
@@ -6164,7 +6166,7 @@ export const AutomationAccountCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<AutomationAccountCreateOrUpdateRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<AutomationAccountCreateOrUpdateResponse>,
+  output: __S(152, __c9, 8) as any as S.Schema<AutomationAccountCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -6200,7 +6202,7 @@ export const ConnectionCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1729, __c108, 1) as any as S.Schema<ConnectionCreateOrUpdateRequest>,
-  output: __S(1745, __c109, 1) as any as S.Schema<ConnectionCreateOrUpdateResponse>,
+  output: __S(1746, __c109, 2) as any as S.Schema<ConnectionCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -6956,7 +6958,7 @@ export const GetAutomationAccount: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2368, __c148, 0) as any as S.Schema<GetAutomationAccountRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<GetAutomationAccountResponse>,
+  output: __S(152, __c9, 8) as any as S.Schema<GetAutomationAccountResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -6992,7 +6994,7 @@ export const GetConnection: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2400, __c150, 0) as any as S.Schema<GetConnectionRequest>,
-  output: __S(1745, __c109, 1) as any as S.Schema<GetConnectionResponse>,
+  output: __S(1746, __c109, 2) as any as S.Schema<GetConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -7244,7 +7246,7 @@ export const GetLinkedWorkspace: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c174, 0) as any as S.Schema<GetLinkedWorkspaceRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<LinkedWorkspace>,
+  output: __S(80, __c5, 0) as any as S.Schema<LinkedWorkspace>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -7352,7 +7354,7 @@ export const GetPrivateEndpointConnection: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2944, __c184, 0) as any as S.Schema<GetPrivateEndpointConnectionRequest>,
-  output: __S(128, __c8, 0) as any as S.Schema<GetPrivateEndpointConnectionResponse>,
+  output: __S(112, __c7, 0) as any as S.Schema<GetPrivateEndpointConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -9175,7 +9177,7 @@ export const UpdateAutomationAccount: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1313, __c82, 1) as any as S.Schema<UpdateAutomationAccountRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<UpdateAutomationAccountResponse>,
+  output: __S(152, __c9, 8) as any as S.Schema<UpdateAutomationAccountResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -9211,7 +9213,7 @@ export const UpdateConnection: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1345, __c84, 1) as any as S.Schema<UpdateConnectionRequest>,
-  output: __S(1745, __c109, 1) as any as S.Schema<UpdateConnectionResponse>,
+  output: __S(1746, __c109, 2) as any as S.Schema<UpdateConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -9550,8 +9552,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sku: S.optional(__S(160, __c10, 0)),
-          encryption: S.optional(__S(163, __c10, 3)),
+          sku: S.optional(__S(144, __c9, 0)),
+          encryption: S.optional(__S(147, __c9, 3)),
           publicNetworkAccess: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
           createMode: S.optional(S.String),
@@ -9568,7 +9570,7 @@ function __c0(j: number): any {
           name: S.optional(S.String),
           location: S.optional(S.String),
           identity: S.optional(__S(65, __c4, 1)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -9625,12 +9627,6 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -9638,7 +9634,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "PrivateEndpointProperty" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9651,14 +9647,14 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          privateEndpoint: S.optional(__S(96, __c6, 0)),
+          privateEndpoint: S.optional(__S(80, __c5, 0)),
           groupIds: S.optional(__S(32, __c2, 0)),
-          privateLinkServiceConnectionState: S.optional(__S(112, __c7, 0)),
+          privateLinkServiceConnectionState: S.optional(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "PrivateEndpointConnectionProperties" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9667,18 +9663,18 @@ function __c8(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          properties: S.optional(__S(113, __c7, 1)),
+          properties: S.optional(__S(97, __c6, 1)),
         }),
       ).annotate({ identifier: "PrivateEndpointConnection" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(128, __c8, 0));
+      return S.Array(__S(112, __c7, 0));
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9705,22 +9701,22 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          keyVaultProperties: S.optional(__S(161, __c10, 1)),
+          keyVaultProperties: S.optional(__S(145, __c9, 1)),
           keySource: S.optional(S.String),
-          identity: S.optional(__S(162, __c10, 2)),
+          identity: S.optional(__S(146, __c9, 2)),
         }),
       ).annotate({ identifier: "EncryptionProperties" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sku: S.optional(__S(160, __c10, 0)),
+          sku: S.optional(__S(144, __c9, 0)),
           lastModifiedBy: S.optional(S.String),
           state: S.optional(S.String),
           creationTime: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
           description: S.optional(S.String),
-          encryption: S.optional(__S(163, __c10, 3)),
-          privateEndpointConnections: S.optional(__S(144, __c9, 0)),
+          encryption: S.optional(__S(147, __c9, 3)),
+          privateEndpointConnections: S.optional(__S(128, __c8, 0)),
           publicNetworkAccess: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
           automationHybridServiceUrl: S.optional(S.String),
@@ -9734,14 +9730,14 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "UserAssignedIdentitiesProperties" });
     case 6:
-      return S.Record(S.String, __S(165, __c10, 5));
+      return S.Record(S.String, __S(149, __c9, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           principalId: S.optional(S.String),
           tenantId: S.optional(S.String),
           type: S.optional(S.String),
-          userAssignedIdentities: S.optional(__S(166, __c10, 6)),
+          userAssignedIdentities: S.optional(__S(150, __c9, 6)),
         }),
       ).annotate({ identifier: "Identity" });
     case 8:
@@ -9751,13 +9747,19 @@ function __c10(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
-          properties: S.optional(__S(164, __c10, 4)),
+          properties: S.optional(__S(148, __c9, 4)),
           etag: S.optional(S.String),
-          identity: S.optional(__S(167, __c10, 7)),
+          identity: S.optional(__S(151, __c9, 7)),
         }),
       ).annotate({ identifier: "AutomationAccountCreateOrUpdateResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
   }
 }
 function __c11(j: number): any {
@@ -9765,7 +9767,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          base64Value: S.String,
+          base64Value: S.String.pipe(T.SensitiveValue({})),
           description: S.optional(S.String),
           thumbprint: S.optional(S.String),
           isExportable: S.optional(S.Boolean),
@@ -10015,7 +10017,7 @@ function __c17(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
           source: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaskProperties" });
@@ -10205,7 +10207,7 @@ function __c23(j: number): any {
         S.Struct({
           KeyName: S.optional(S.String),
           Permissions: S.optional(S.String),
-          Value: S.optional(S.String),
+          Value: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "Key" });
     case 2:
@@ -10501,7 +10503,7 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(144, __c9, 0),
+          value: __S(128, __c8, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrivateEndpointConnectionListResult" });
@@ -10790,7 +10792,7 @@ function __c42(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           automationAccountName: S.String.pipe(T.Label()),
           runbookName: S.String.pipe(T.Label()),
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
           runOn: S.optional(S.String),
           runtimeEnvironment: S.optional(S.String),
         }).pipe(
@@ -10818,7 +10820,7 @@ function __c43(j: number): any {
           exception: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
           lastStatusModifiedTime: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
           logActivityTrace: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TestJob" });
@@ -11121,7 +11123,7 @@ function __c52(j: number): any {
           properties: __S(848, __c53, 0),
           name: S.optional(S.String),
           location: S.optional(S.String),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -11268,7 +11270,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
         }),
       ).annotate({ identifier: "PackageCreateOrUpdateRequestAllOf" });
@@ -11308,7 +11310,7 @@ function __c61(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          privateEndpoint: S.optional(__S(96, __c6, 0)),
+          privateEndpoint: S.optional(__S(80, __c5, 0)),
           groupIds: S.optional(__S(32, __c2, 0)),
           privateLinkServiceConnectionState: S.optional(__S(976, __c61, 0)),
         }),
@@ -11337,7 +11339,7 @@ function __c61(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          properties: S.optional(__S(113, __c7, 1)),
+          properties: S.optional(__S(97, __c6, 1)),
           location: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
@@ -11421,7 +11423,7 @@ function __c64(j: number): any {
           automationAccountName: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           properties: __S(848, __c53, 0),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -11443,7 +11445,7 @@ function __c65(j: number): any {
           automationAccountName: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
           properties: __S(848, __c53, 0),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -11589,7 +11591,7 @@ function __c71(j: number): any {
           properties: __S(1136, __c71, 0),
           name: S.optional(S.String),
           location: S.optional(S.String),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -11826,8 +11828,8 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sku: S.optional(__S(160, __c10, 0)),
-          encryption: S.optional(__S(163, __c10, 3)),
+          sku: S.optional(__S(144, __c9, 0)),
+          encryption: S.optional(__S(147, __c9, 3)),
           publicNetworkAccess: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
         }),
@@ -11842,7 +11844,7 @@ function __c82(j: number): any {
           name: S.optional(S.String),
           location: S.optional(S.String),
           identity: S.optional(__S(65, __c4, 1)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -11888,7 +11890,7 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          fieldDefinitionValues: S.optional(__S(80, __c5, 0)),
+          fieldDefinitionValues: S.optional(__S(1744, __c109, 0)),
         }),
       ).annotate({ identifier: "ConnectionUpdateProperties" });
     case 1:
@@ -11952,7 +11954,7 @@ function __c86(j: number): any {
           configurationName: S.String.pipe(T.Label()),
           properties: S.optional(__S(2128, __c133, 0)),
           name: S.optional(S.String),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -12023,7 +12025,7 @@ function __c89(j: number): any {
           automationAccountName: S.String.pipe(T.Label()),
           moduleName: S.String.pipe(T.Label()),
           properties: S.optional(__S(1440, __c90, 0)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -12097,7 +12099,7 @@ function __c93(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           automationAccountName: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -12118,7 +12120,7 @@ function __c94(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           automationAccountName: S.String.pipe(T.Label()),
           packageName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -12151,7 +12153,7 @@ function __c95(j: number): any {
           properties: S.optional(__S(1520, __c95, 0)),
           name: S.optional(S.String),
           location: S.optional(S.String),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -12168,7 +12170,7 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          defaultPackages: S.optional(__S(80, __c5, 0)),
+          defaultPackages: S.optional(__S(160, __c10, 0)),
         }),
       ).annotate({ identifier: "RuntimeEnvironmentUpdateProperties" });
     case 1:
@@ -12256,7 +12258,7 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "VariableUpdateProperties" });
@@ -12315,7 +12317,7 @@ function __c101(j: number): any {
         S.Struct({
           isEnabled: S.optional(S.Boolean),
           runOn: S.optional(S.String),
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebhookUpdateProperties" });
@@ -12344,7 +12346,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
           description: S.optional(S.String),
           isEncrypted: S.optional(S.Boolean),
         }),
@@ -12396,7 +12398,7 @@ function __c104(j: number): any {
         S.Struct({
           executionFrequencyInSeconds: S.optional(S.Number),
           scriptName: S.optional(S.String),
-          scriptParameters: S.optional(__S(80, __c5, 0)),
+          scriptParameters: S.optional(__S(160, __c10, 0)),
           scriptRunOn: S.optional(S.String),
           description: S.optional(S.String),
         }),
@@ -12410,7 +12412,7 @@ function __c104(j: number): any {
           watcherName: S.String.pipe(T.Label()),
           properties: S.optional(__S(1664, __c104, 0)),
           etag: S.optional(S.String),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -12431,7 +12433,7 @@ function __c105(j: number): any {
           isEnabled: S.optional(S.Boolean),
           uri: S.optional(S.String),
           expiryTime: S.optional(S.String),
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
           runbook: S.optional(__S(1760, __c110, 0)),
           runOn: S.optional(S.String),
         }),
@@ -12503,7 +12505,7 @@ function __c108(j: number): any {
         S.Struct({
           description: S.optional(S.String),
           connectionType: __S(1760, __c110, 0),
-          fieldDefinitionValues: S.optional(__S(80, __c5, 0)),
+          fieldDefinitionValues: S.optional(__S(1744, __c109, 0)),
         }),
       ).annotate({ identifier: "ConnectionCreateOrUpdateProperties" });
     case 1:
@@ -12529,23 +12531,25 @@ function __c108(j: number): any {
 function __c109(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           connectionType: S.optional(__S(1760, __c110, 0)),
-          fieldDefinitionValues: S.optional(__S(80, __c5, 0)),
+          fieldDefinitionValues: S.optional(__S(1744, __c109, 0)),
           creationTime: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectionProperties" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          properties: S.optional(__S(1744, __c109, 0)),
+          properties: S.optional(__S(1745, __c109, 1)),
         }),
       ).annotate({ identifier: "ConnectionCreateOrUpdateResponse" });
   }
@@ -13008,7 +13012,7 @@ function __c132(j: number): any {
           properties: __S(2128, __c133, 0),
           name: S.optional(S.String),
           location: S.optional(S.String),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -13097,7 +13101,7 @@ function __c137(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
           properties: S.optional(__S(2192, __c137, 0)),
           etag: S.optional(S.String),
@@ -13124,7 +13128,7 @@ function __c138(j: number): any {
           nodeConfigurationName: S.String.pipe(T.Label()),
           properties: S.optional(__S(2208, __c138, 0)),
           name: S.optional(S.String),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -13341,8 +13345,8 @@ function __c147(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primary: S.optional(S.String),
-          secondary: S.optional(S.String),
+          primary: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondary: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AgentRegistrationKeys" });
     case 1:
@@ -13527,7 +13531,7 @@ function __c156(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
           properties: S.optional(__S(2496, __c156, 0)),
         }),
@@ -13875,7 +13879,7 @@ function __c173(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
           properties: S.optional(__S(2768, __c173, 0)),
         }),
@@ -13958,7 +13962,7 @@ function __c177(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
           properties: S.optional(__S(2832, __c177, 0)),
           etag: S.optional(S.String),
@@ -14170,7 +14174,7 @@ function __c183(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
           properties: S.optional(__S(2928, __c183, 0)),
         }),
@@ -14287,7 +14291,7 @@ function __c188(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
           properties: S.optional(__S(3008, __c188, 0)),
           etag: S.optional(S.String),
@@ -14316,7 +14320,7 @@ function __c190(j: number): any {
       return S.suspend(() =>
         S.Struct({
           runbook: S.optional(__S(1760, __c110, 0)),
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
           runOn: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobCreateProperties" });
@@ -14357,7 +14361,7 @@ function __c191(j: number): any {
           exception: S.optional(S.String),
           lastModifiedTime: S.optional(S.NullOr(S.String)),
           lastStatusModifiedTime: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
           provisioningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "JobProperties" });
@@ -14571,7 +14575,7 @@ function __c201(j: number): any {
           startTime: S.optional(S.String),
           endTime: S.optional(S.NullOr(S.String)),
           configuredDuration: S.optional(S.String),
-          job: S.optional(__S(96, __c6, 0)),
+          job: S.optional(__S(80, __c5, 0)),
           creationTime: S.optional(S.String),
           createdBy: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
@@ -14750,7 +14754,7 @@ function __c207(j: number): any {
           schedule: __S(1760, __c110, 0),
           runbook: __S(1760, __c110, 0),
           runOn: S.optional(S.String),
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
         }),
       ).annotate({ identifier: "JobScheduleCreateProperties" });
     case 1:
@@ -14781,7 +14785,7 @@ function __c208(j: number): any {
           schedule: S.optional(__S(1760, __c110, 0)),
           runbook: S.optional(__S(1760, __c110, 0)),
           runOn: S.optional(S.String),
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
         }),
       ).annotate({ identifier: "JobScheduleProperties" });
     case 1:
@@ -14902,7 +14906,7 @@ function __c213(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
           isEncrypted: S.optional(S.NullOr(S.Boolean)),
           creationTime: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
@@ -14948,7 +14952,7 @@ function __c215(j: number): any {
         S.Struct({
           executionFrequencyInSeconds: S.optional(S.Number),
           scriptName: S.optional(S.String),
-          scriptParameters: S.optional(__S(80, __c5, 0)),
+          scriptParameters: S.optional(__S(160, __c10, 0)),
           scriptRunOn: S.optional(S.String),
           status: S.optional(S.String),
           creationTime: S.optional(S.String),
@@ -14966,7 +14970,7 @@ function __c215(j: number): any {
           systemData: S.optional(__S(16, __c1, 0)),
           properties: S.optional(__S(3440, __c215, 0)),
           etag: S.optional(S.String),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetWatcherResponse" });
@@ -15001,7 +15005,7 @@ function __c217(j: number): any {
           uri: S.optional(S.String),
           expiryTime: S.optional(S.String),
           lastInvokedTime: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(80, __c5, 0)),
+          parameters: S.optional(__S(160, __c10, 0)),
           runbook: S.optional(__S(1760, __c110, 0)),
           runOn: S.optional(S.String),
           creationTime: S.optional(S.String),
@@ -15075,7 +15079,7 @@ function __c219(j: number): any {
 function __c220(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(168, __c10, 8));
+      return S.Array(__S(152, __c9, 8));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -15164,7 +15168,7 @@ function __c223(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           automationAccountName: S.String.pipe(T.Label()),
           runtimeEnvironmentName: S.String.pipe(T.Label()),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
           properties: S.optional(__S(3585, __c224, 1)),
         }).pipe(
@@ -15191,7 +15195,7 @@ function __c224(j: number): any {
       return S.suspend(() =>
         S.Struct({
           runtime: S.optional(__S(3584, __c224, 0)),
-          defaultPackages: S.optional(__S(80, __c5, 0)),
+          defaultPackages: S.optional(__S(160, __c10, 0)),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "RuntimeEnvironmentProperties" });
@@ -15202,7 +15206,7 @@ function __c224(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(16, __c1, 0)),
-          tags: S.optional(__S(80, __c5, 0)),
+          tags: S.optional(__S(160, __c10, 0)),
           location: S.String,
           properties: S.optional(__S(3585, __c224, 1)),
         }),
@@ -15259,7 +15263,7 @@ function __c226(j: number): any {
         ),
       ).annotate({ identifier: "ListConnectionByAutomationAccountRequest" });
     case 1:
-      return S.Array(__S(1745, __c109, 1));
+      return S.Array(__S(1746, __c109, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({

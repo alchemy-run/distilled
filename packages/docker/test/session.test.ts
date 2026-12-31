@@ -5,7 +5,10 @@ import type { Duplex } from "node:stream";
 import * as Docker from "@distilled.cloud/docker";
 import * as Session from "@distilled.cloud/docker/Session";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
+import * as Cause from "effect/Cause";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Headers from "effect/http/Headers";
@@ -240,8 +243,141 @@ it("rejects non-101 and invalid upgrades once, releases refused scopes, and reda
   expect(signals).toHaveLength(6);
 });
 
+it("redacts the encoded request and native URL-bearing causes at both upgrade boundaries", async () => {
+  const id = "synthetic-private-path";
+  const query = "synthetic-private-query";
+  const bearer = "synthetic-private-bearer";
+  const signals: Array<AbortSignal> = [];
+  let acquisitions = 0;
+  const client = HttpClient.make((request, url, signal) => {
+    if (url.pathname.endsWith("/_ping")) {
+      return Effect.succeed(HttpClientResponse.fromWeb(request, new Response("OK")));
+    }
+    signals.push(signal);
+    expect(url.pathname).toContain(id);
+    expect(request.headers.authorization).toBe("Bearer " + bearer);
+    if (url.pathname.endsWith("/attach")) {
+      expect(url.searchParams.get("detachKeys")).toBe(query);
+    } else {
+      expect(request.body._tag).not.toBe("Empty");
+    }
+    const failure = new HttpClientError.HttpClientError({
+      reason: new HttpClientError.TransportError({
+        request,
+        description: "Could not open " + url.href,
+        cause: new Error("Native failure " + url.href, {
+          cause: new Error("Nested failure " + url.href),
+        }),
+      }),
+    });
+    return signals.length % 2 === 1
+      ? Effect.fail(failure)
+      : Effect.succeed(
+          upgraded(
+            request,
+            Effect.suspend(() => {
+              acquisitions++;
+              return Effect.fail(failure);
+            }),
+          ),
+        );
+  });
+  await Effect.runPromise(
+    Effect.gen(function* () {
+      for (const layer of [
+        Session.attach({ id, detachKeys: query, tty: false }),
+        Session.exec({ id, Tty: false, ConsoleSize: [24, 80] }),
+      ]) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const exit = yield* Effect.void.pipe(Effect.provide(layer), Effect.exit);
+          expect(Exit.isFailure(exit)).toBe(true);
+          if (Exit.isFailure(exit)) {
+            const error = Cause.findErrorOption(exit.cause);
+            expect(error._tag).toBe("Some");
+            if (error._tag === "Some" && HttpClientError.isHttpClientError(error.value)) {
+              expect(error.value.reason._tag).toBe("TransportError");
+              expect(error.value.reason.request.url).toBe("https://engine.example.test/<redacted>");
+              expect(error.value.reason.request.body._tag).toBe("Empty");
+              expect(error.value.reason.request.headers.authorization).not.toContain(bearer);
+            } else {
+              expect.fail("Expected a typed HttpClientError");
+            }
+            for (const marker of [id, query, bearer]) {
+              expect(JSON.stringify(exit.cause)).not.toContain(marker);
+              expect(Cause.pretty(exit.cause)).not.toContain(marker);
+            }
+          }
+          expect(signals.at(-1)?.aborted).toBe(true);
+          expect(yield* Docker.pingSystem({})).toBe("OK");
+        }
+      }
+    }).pipe(Effect.provide(mockLive(client, bearer)), Effect.timeout("5 seconds")),
+  );
+  expect(signals).toHaveLength(4);
+  expect(acquisitions).toBe(2);
+});
+
 const normal = new Socket.SocketError({ reason: new Socket.SocketCloseError({ code: 1000 }) });
 const abnormal = new Socket.SocketError({ reason: new Socket.SocketCloseError({ code: 1006 }) });
+
+it("serializes a half-close behind a pending write even when peer output ends first", async () => {
+  const order: Array<string> = [];
+  await Effect.runPromise(
+    Effect.gen(function* () {
+      const writing = yield* Deferred.make<void>();
+      const resume = yield* Deferred.make<void>();
+      const closing = yield* Deferred.make<void>();
+      const socket = Socket.make({
+        reader: Effect.succeed({
+          pull: Effect.fail(normal),
+          upgrade: Socket.SocketUpgradeError.unsupported,
+        }),
+        writer: Effect.acquireRelease(
+          Effect.succeed({
+            write: () =>
+              Effect.gen(function* () {
+                order.push("write");
+                yield* Deferred.succeed(writing, undefined);
+                yield* Deferred.await(resume);
+                order.push("written");
+              }),
+            writeAll: () => Effect.void,
+          }),
+          () =>
+            Effect.sync(() => {
+              order.push("half-close");
+            }),
+        ),
+      });
+      const client = HttpClient.make((request) =>
+        Effect.succeed(upgraded(request, Effect.succeed(socket))),
+      );
+      yield* Effect.gen(function* () {
+        const writer = yield* Session.write({ data: Uint8Array.of(255, 0) }).pipe(Effect.forkChild);
+        yield* Deferred.await(writing);
+        const closer = yield* Deferred.succeed(closing, undefined).pipe(
+          Effect.andThen(Session.closeStdin()),
+          Effect.forkChild,
+        );
+        yield* Deferred.await(closing);
+        expect(yield* Session.output().pipe(Stream.runCollect)).toEqual([]);
+        expect(order).toEqual(["write"]);
+        yield* Deferred.succeed(resume, undefined);
+        yield* Fiber.join(writer);
+        yield* Fiber.join(closer);
+        expect(order).toEqual(["write", "written", "half-close"]);
+        yield* Session.closeStdin();
+        expect(yield* Session.write({ data: "late" }).pipe(Effect.flip)).toMatchObject({
+          reason: "StdinClosed",
+        });
+      }).pipe(
+        Effect.provide(Session.exec({ id: "fixture", Tty: true })),
+        Effect.provide(mockLive(client)),
+      );
+    }).pipe(Effect.timeout("5 seconds")),
+  );
+  expect(order).toEqual(["write", "written", "half-close"]);
+});
 
 const socketLive = (chunks: ReadonlyArray<Uint8Array>, terminal = normal) => {
   let index = 0;

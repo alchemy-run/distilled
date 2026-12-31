@@ -4990,7 +4990,7 @@ export interface GetUserlandUserInvitesControllerRequest {
 }
 export interface GetUserlandUserInvitesControllerByTokenRequest {
   /** The token used to accept the invitation. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetUserlandUserOrganizationMembershipsControllerRequest {
   /** The unique ID of the organization membership. */
@@ -14806,7 +14806,7 @@ export const GetUserlandUserInvitesControllerByToken: API.OperationMethod<
   protocol: WorkosProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetUserlandUserInvitesControllerByToken",
+  span: { op: "GetUserlandUserInvitesControllerByToken", input: { token: [] } },
 }));
 
 export type GetUserlandUserOrganizationMembershipsControllerError = NotFound | WorkosOpError;
@@ -19797,7 +19797,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",

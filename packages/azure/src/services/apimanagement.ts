@@ -2027,7 +2027,7 @@ export interface ApiManagementServiceBackupRequest {
   /** The type of access to be used for the storage account. */
   accessType?: ApiManagementServiceBackupRequestAccessType | (string & {}) | undefined;
   /** Storage account access key. Required only if `accessType` is set to `AccessKey`. */
-  accessKey?: string | undefined;
+  accessKey?: Redacted.Redacted<string> | undefined;
   /** The Client ID of user assigned managed identity. Required only if `accessType` is set to `UserAssignedManagedIdentity`. */
   clientId?: string | undefined;
 }
@@ -7126,7 +7126,7 @@ export interface IdentityProviderContractProperties {
   /** Profile Editing Policy Name. Only applies to AAD B2C Identity Provider. */
   profileEditingPolicyName?: string | undefined;
   /** Password Reset Policy Name. Only applies to AAD B2C Identity Provider. */
-  passwordResetPolicyName?: Redacted.Redacted<string> | undefined;
+  passwordResetPolicyName?: string | undefined;
   /** The client library to be used in the developer portal. Only applies to AAD and AAD B2C Identity Provider. */
   clientLibrary?: string | undefined;
   /** Client Id of the Application in the external Identity Provider. It is App ID for Facebook login, Client ID for Google login, App ID for Microsoft. */
@@ -9047,7 +9047,7 @@ export interface IdentityProviderCreateContractProperties {
   /** Profile Editing Policy Name. Only applies to AAD B2C Identity Provider. */
   profileEditingPolicyName?: string | undefined;
   /** Password Reset Policy Name. Only applies to AAD B2C Identity Provider. */
-  passwordResetPolicyName?: Redacted.Redacted<string> | undefined;
+  passwordResetPolicyName?: string | undefined;
   /** The client library to be used in the developer portal. Only applies to AAD and AAD B2C Identity Provider. */
   clientLibrary?: string | undefined;
   /** Client Id of the Application in the external Identity Provider. It is App ID for Facebook login, Client ID for Google login, App ID for Microsoft. */
@@ -13186,9 +13186,9 @@ export interface ListSubscriptionSecretsRequest {
 }
 export interface ListSubscriptionSecretsResponse {
   /** Subscription primary key. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Subscription secondary key. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListTagApiLinkByProductRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -14492,9 +14492,9 @@ export interface ListWorkspaceSubscriptionSecretsRequest {
 }
 export interface ListWorkspaceSubscriptionSecretsResponse {
   /** Subscription primary key. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Subscription secondary key. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListWorkspaceTagApiLinkByProductRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -15641,7 +15641,7 @@ export interface RestoreApiManagementServiceRequest {
   /** The type of access to be used for the storage account. */
   accessType?: RestoreApiManagementServiceRequestAccessType | (string & {}) | undefined;
   /** Storage account access key. Required only if `accessType` is set to `AccessKey`. */
-  accessKey?: string | undefined;
+  accessKey?: Redacted.Redacted<string> | undefined;
   /** The Client ID of user assigned managed identity. Required only if `accessType` is set to `UserAssignedManagedIdentity`. */
   clientId?: string | undefined;
 }
@@ -15733,9 +15733,9 @@ export interface SubscriptionCreateParameterProperties {
   /** Subscription name. */
   displayName: string;
   /** Primary subscription key. If not specified during request key will be generated automatically. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Secondary subscription key. If not specified during request key will be generated automatically. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Initial subscription state. If no value is specified, subscription is created with Submitted state. Possible states are * active - the subscription is active, * suspended - the subscription is blocked, and the subscriber cannot call any APIs of the product, * submitted - the subscription request has been made by the developer, but has not yet been approved or rejected, * rejected - the subscription request has been denied by an administrator, * cancelled - the subscription has been cancelled by the developer or administrator, * expired - the subscription reached its expiration date and was deactivated. */
   state?: SubscriptionCreateParameterPropertiesState | (string & {}) | undefined;
   /** Determines whether tracing can be enabled */
@@ -17595,7 +17595,7 @@ export interface IdentityProviderUpdateProperties {
   /** Profile Editing Policy Name. Only applies to AAD B2C Identity Provider. */
   profileEditingPolicyName?: string | undefined;
   /** Password Reset Policy Name. Only applies to AAD B2C Identity Provider. */
-  passwordResetPolicyName?: Redacted.Redacted<string> | undefined;
+  passwordResetPolicyName?: string | undefined;
   /** The client library to be used in the developer portal. Only applies to AAD and AAD B2C Identity Provider. */
   clientLibrary?: string | undefined;
   /** Client Id of the Application in the external Identity Provider. It is App ID for Facebook login, Client ID for Google login, App ID for Microsoft. */
@@ -17948,9 +17948,9 @@ export interface SubscriptionUpdateParameterProperties {
   /** Subscription name. */
   displayName?: string | undefined;
   /** Primary subscription key. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Secondary subscription key. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Subscription state. Possible states are * active - the subscription is active, * suspended - the subscription is blocked, and the subscriber cannot call any APIs of the product, * submitted - the subscription request has been made by the developer, but has not yet been approved or rejected, * rejected - the subscription request has been denied by an administrator, * cancelled - the subscription has been cancelled by the developer or administrator, * expired - the subscription reached its expiration date and was deactivated. */
   state?: SubscriptionUpdateParameterPropertiesState | (string & {}) | undefined;
   /** Comments describing subscription state change by the administrator when the state is changed to the 'rejected'. */
@@ -33116,7 +33116,7 @@ function __c97(j: number): any {
           containerName: S.String,
           backupName: S.String,
           accessType: S.optional(S.String),
-          accessKey: S.optional(S.String),
+          accessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -34856,7 +34856,7 @@ function __c170(j: number): any {
           signupPolicyName: S.optional(S.String),
           signinPolicyName: S.optional(S.String),
           profileEditingPolicyName: S.optional(S.String),
-          passwordResetPolicyName: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordResetPolicyName: S.optional(S.String),
           clientLibrary: S.optional(S.String),
           clientId: S.String,
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -37156,7 +37156,7 @@ function __c275(j: number): any {
           signupPolicyName: S.optional(S.String),
           signinPolicyName: S.optional(S.String),
           profileEditingPolicyName: S.optional(S.String),
-          passwordResetPolicyName: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordResetPolicyName: S.optional(S.String),
           clientLibrary: S.optional(S.String),
           clientId: S.String,
           clientSecret: S.String.pipe(T.SensitiveValue({})),
@@ -41887,8 +41887,8 @@ function __c458(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ListSubscriptionSecretsResponse" });
   }
@@ -44568,7 +44568,7 @@ function __c572(j: number): any {
           containerName: S.String,
           backupName: S.String,
           accessType: S.optional(S.String),
-          accessKey: S.optional(S.String),
+          accessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           clientId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -44633,8 +44633,8 @@ function __c575(j: number): any {
           ownerId: S.optional(S.String),
           scope: S.String,
           displayName: S.String,
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           state: S.optional(S.String),
           allowTracing: S.optional(S.Boolean),
         }),
@@ -46019,7 +46019,7 @@ function __c625(j: number): any {
           signupPolicyName: S.optional(S.String),
           signinPolicyName: S.optional(S.String),
           profileEditingPolicyName: S.optional(S.String),
-          passwordResetPolicyName: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordResetPolicyName: S.optional(S.String),
           clientLibrary: S.optional(S.String),
           clientId: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -46363,8 +46363,8 @@ function __c641(j: number): any {
           scope: S.optional(S.String),
           expirationDate: S.optional(S.String),
           displayName: S.optional(S.String),
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           state: S.optional(S.String),
           stateComment: S.optional(S.String),
           allowTracing: S.optional(S.Boolean),

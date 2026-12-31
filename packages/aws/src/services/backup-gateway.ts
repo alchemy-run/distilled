@@ -170,7 +170,7 @@ export interface Tag {
 }
 export type Tags = Tag[];
 export interface CreateGatewayInput {
-  ActivationKey: string;
+  ActivationKey: redacted.Redacted<string>;
   GatewayDisplayName: string;
   GatewayType: string;
   Tags?: Tag[] | undefined;
@@ -1685,7 +1685,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ActivationKey: S.String,
+          ActivationKey: SensitiveString,
           GatewayDisplayName: S.String,
           GatewayType: S.String,
           Tags: S.optional(__S(217, __c27, 1)),

@@ -72,6 +72,22 @@ export class AlreadyInTargetState
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The XRPC error `InvalidActionEvent`. */
+export class InvalidActionEvent
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidActionEvent>()("InvalidActionEvent", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ body: { "/error": "InvalidActionEvent" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** The XRPC error `InvalidAssignment`. The report ID or queue ID is invalid. */
 export class InvalidAssignment
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -88,7 +104,7 @@ export class InvalidAssignment
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The XRPC error `InvalidStateTransition`. The requested state transition is not permitted from the report's current status */
+/** The XRPC error `InvalidStateTransition`. */
 export class InvalidStateTransition
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<InvalidStateTransition>()("InvalidStateTransition", {
@@ -152,7 +168,7 @@ export class ReportClosed
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The XRPC error `ReportNotFound`. No report exists with the given reportId or eventId */
+/** The XRPC error `ReportNotFound`. */
 export class ReportNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<ReportNotFound>()("ReportNotFound", {
@@ -747,6 +763,24 @@ export interface AssignmentView {
   reportId: number;
   startAt: string;
   endAt?: string | undefined;
+}
+export interface CloseReportRequest {
+  /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
+  atprotoProxy?: string | undefined;
+  reportId: number;
+  /** An existing action on the reported subject or its owning account. The action may predate the report. The link records the outcome without applying the action again. */
+  actionEventId?: number | undefined;
+  /** Allow closing an assigned or escalated report. */
+  overrideActiveReview?: boolean | undefined;
+  /** Optional moderator-only note recorded on the closure. */
+  internalNote?: string | undefined;
+  isAutomated?: boolean | undefined;
+  /** Optional metadata for the close activity. The server controls lifecycle and resolution fields. */
+  meta?: unknown | undefined;
+}
+export interface CloseReportResponse {
+  /** True when the report transitioned to closed. False when the report is already closed or the active review guard applies. */
+  closed: boolean;
 }
 /** If nonempty, eligible reports of the given report types (fully qualified reason NSIDs) are closed, in addition to reportId. When omitted or empty, all eligible reports in the requested subject scope are targeted, except excludedReportTypes. Assigned, escalated, and actively assigned reports are excluded unless explicitly targeted by reportId. */
 export type CloseReportsRequestReportTypesList = Array<string>;
@@ -1835,6 +1869,28 @@ export const assignModerator: API.OperationMethod<
   span: "AssignModerator",
 }));
 
+export type CloseReportError =
+  | ReportNotFound
+  | InvalidActionEvent
+  | InvalidStateTransition
+  | BlueskyOpError;
+/** Close a report as actioned with provided `actionEventId` or no-action if it is omitted. */
+export const closeReport: API.OperationMethod<
+  CloseReportRequest,
+  CloseReportResponse,
+  CloseReportError,
+  BlueskyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<CloseReportRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<CloseReportResponse>,
+  errors: [ReportNotFound, InvalidActionEvent, InvalidStateTransition],
+  serviceErrors: BlueskyServiceErrors,
+  protocol: BlueskyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CloseReport",
+}));
+
 export type CloseReportsError = BlueskyOpError;
 /** Close eligible reports on a subject matching the given criteria, optionally linking an existing moderation action. Assigned, escalated, and actively assigned reports are excluded unless explicitly targeted by reportId. Reports whose current status does not permit a transition to closed are skipped silently. */
 export const closeReports: API.OperationMethod<
@@ -1843,8 +1899,8 @@ export const closeReports: API.OperationMethod<
   CloseReportsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CloseReportsRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<CloseReportsResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<CloseReportsRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<CloseReportsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1865,8 +1921,8 @@ export const createActivity: API.OperationMethod<
   CreateActivityError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<CreateActivityRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<CreateActivityResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<CreateActivityRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<CreateActivityResponse>,
   errors: [ReportNotFound, InvalidStateTransition, AlreadyInTargetState],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1885,8 +1941,8 @@ export const getAssignments: API.PaginatedOperationMethod<
   AssignmentView
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c10, 0) as any as S.Schema<GetAssignmentsRequest>,
-    output: __S(322, __c10, 2) as any as S.Schema<GetAssignmentsResponse>,
+    input: __S(352, __c11, 0) as any as S.Schema<GetAssignmentsRequest>,
+    output: __S(354, __c11, 2) as any as S.Schema<GetAssignmentsResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1914,8 +1970,8 @@ export const getHistoricalStats: API.PaginatedOperationMethod<
   HistoricalStats
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<GetHistoricalStatsRequest>,
-    output: __S(355, __c11, 3) as any as S.Schema<GetHistoricalStatsResponse>,
+    input: __S(384, __c12, 0) as any as S.Schema<GetHistoricalStatsRequest>,
+    output: __S(387, __c12, 3) as any as S.Schema<GetHistoricalStatsResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1941,8 +1997,8 @@ export const getLatestReport: API.OperationMethod<
   GetLatestReportError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetLatestReportRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<GetLatestReportResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetLatestReportRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<GetLatestReportResponse>,
   errors: [XrpcNotFound],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1959,8 +2015,8 @@ export const getLiveStats: API.OperationMethod<
   GetLiveStatsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetLiveStatsRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<GetLiveStatsResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetLiveStatsRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<GetLiveStatsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1977,8 +2033,8 @@ export const getReport: API.OperationMethod<
   GetReportError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetReportRequest>,
-  output: __S(276, __c8, 20) as any as S.Schema<ReportView>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetReportRequest>,
+  output: __S(308, __c9, 20) as any as S.Schema<ReportView>,
   errors: [XrpcNotFound],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1995,8 +2051,8 @@ export const getStatGroupDetails: API.OperationMethod<
   GetStatGroupDetailsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetStatGroupDetailsRequest>,
-  output: __S(516, __c16, 4) as any as S.Schema<GetStatGroupDetailsResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetStatGroupDetailsRequest>,
+  output: __S(548, __c17, 4) as any as S.Schema<GetStatGroupDetailsResponse>,
   errors: [QueueNotFound],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2015,8 +2071,8 @@ export const listActivities: API.PaginatedOperationMethod<
   ReportActivityView
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(544, __c17, 0) as any as S.Schema<ListActivitiesRequest>,
-    output: __S(577, __c18, 1) as any as S.Schema<ListActivitiesResponse>,
+    input: __S(576, __c18, 0) as any as S.Schema<ListActivitiesRequest>,
+    output: __S(609, __c19, 1) as any as S.Schema<ListActivitiesResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2044,8 +2100,8 @@ export const queryActivities: API.PaginatedOperationMethod<
   ReportActivityView
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c19, 0) as any as S.Schema<QueryActivitiesRequest>,
-    output: __S(577, __c18, 1) as any as S.Schema<QueryActivitiesResponse>,
+    input: __S(640, __c20, 0) as any as S.Schema<QueryActivitiesRequest>,
+    output: __S(609, __c19, 1) as any as S.Schema<QueryActivitiesResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2073,8 +2129,8 @@ export const queryModeratorActivity: API.PaginatedOperationMethod<
   QueryModeratorActivityActivityRow
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c20, 0) as any as S.Schema<QueryModeratorActivityRequest>,
-    output: __S(643, __c20, 3) as any as S.Schema<QueryModeratorActivityResponse>,
+    input: __S(672, __c21, 0) as any as S.Schema<QueryModeratorActivityRequest>,
+    output: __S(675, __c21, 3) as any as S.Schema<QueryModeratorActivityResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2102,8 +2158,8 @@ export const queryReports: API.PaginatedOperationMethod<
   ReportView
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<QueryReportsRequest>,
-    output: __S(674, __c21, 2) as any as S.Schema<QueryReportsResponse>,
+    input: __S(704, __c22, 0) as any as S.Schema<QueryReportsRequest>,
+    output: __S(706, __c22, 2) as any as S.Schema<QueryReportsResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2135,8 +2191,8 @@ export const reassignQueue: API.OperationMethod<
   ReassignQueueError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<ReassignQueueRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<ReassignQueueResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<ReassignQueueRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<ReassignQueueResponse>,
   errors: [ReportNotFound, ReportClosed, AlreadyInTargetQueue, QueueNotFound, QueueDisabled],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2153,8 +2209,8 @@ export const refreshStats: API.OperationMethod<
   RefreshStatsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<RefreshStatsRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<RefreshStatsResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<RefreshStatsRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<RefreshStatsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2171,7 +2227,7 @@ export const unassignModerator: API.OperationMethod<
   UnassignModeratorError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<UnassignModeratorRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<UnassignModeratorRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<AssignmentView>,
   errors: [InvalidAssignment],
   serviceErrors: BlueskyServiceErrors,
@@ -2572,6 +2628,28 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
+          reportId: S.Number,
+          actionEventId: S.optional(S.Number),
+          overrideActiveReview: S.optional(S.Boolean),
+          internalNote: S.optional(S.String),
+          isAutomated: S.optional(S.Boolean),
+          meta: S.optional(S.Unknown),
+        }).pipe(T.Http({ method: "POST", uri: "/xrpc/tools.ozone.report.closeReport", code: 200 })),
+      ).annotate({ identifier: "CloseReportRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          closed: S.Boolean,
+        }),
+      ).annotate({ identifier: "CloseReportResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
           subject: S.String,
           includeAllOwned: S.optional(S.Boolean),
           reportId: S.optional(S.Number),
@@ -2589,18 +2667,18 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           closedCount: S.Number,
-          reportIds: __S(192, __c6, 0),
+          reportIds: __S(224, __c7, 0),
         }),
       ).annotate({ identifier: "CloseReportsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2620,12 +2698,12 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          activity: __S(288, __c9, 0),
+          activity: __S(320, __c10, 0),
         }),
       ).annotate({ identifier: "CreateActivityResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2659,7 +2737,7 @@ function __c8(j: number): any {
           appealed: S.optional(S.Boolean),
           suspendUntil: S.optional(S.String),
           tags: S.optional(__S(32, __c1, 0)),
-          accountStrike: S.optional(__S(256, __c8, 0)),
+          accountStrike: S.optional(__S(288, __c9, 0)),
           ageAssuranceState: S.optional(S.String),
           ageAssuranceUpdatedBy: S.optional(S.String),
         }),
@@ -2669,7 +2747,7 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          subjectStatus: S.optional(__S(257, __c8, 1)),
+          subjectStatus: S.optional(__S(289, __c9, 1)),
         }),
       ).annotate({ identifier: "ModerationModerationDetail" });
     case 4:
@@ -2680,7 +2758,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "AtprotoServerInviteCodeUse" });
     case 5:
-      return S.Array(__S(260, __c8, 4));
+      return S.Array(__S(292, __c9, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2690,11 +2768,11 @@ function __c8(j: number): any {
           forAccount: S.String,
           createdBy: S.String,
           createdAt: S.String,
-          uses: __S(261, __c8, 5),
+          uses: __S(293, __c9, 5),
         }),
       ).annotate({ identifier: "AtprotoServerInviteCode" });
     case 7:
-      return S.Array(__S(262, __c8, 6));
+      return S.Array(__S(294, __c9, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -2703,7 +2781,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "AtprotoAdminThreatSignature" });
     case 9:
-      return S.Array(__S(264, __c8, 8));
+      return S.Array(__S(296, __c9, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -2711,17 +2789,17 @@ function __c8(j: number): any {
           did: S.String,
           handle: S.String,
           email: S.optional(S.String),
-          relatedRecords: __S(258, __c8, 2),
+          relatedRecords: __S(290, __c9, 2),
           indexedAt: S.String,
-          moderation: __S(259, __c8, 3),
+          moderation: __S(291, __c9, 3),
           labels: S.optional(__S(102, __c3, 6)),
-          invitedBy: S.optional(__S(262, __c8, 6)),
-          invites: S.optional(__S(263, __c8, 7)),
+          invitedBy: S.optional(__S(294, __c9, 6)),
+          invites: S.optional(__S(295, __c9, 7)),
           invitesDisabled: S.optional(S.Boolean),
           inviteNote: S.optional(S.String),
           emailConfirmedAt: S.optional(S.String),
           deactivatedAt: S.optional(S.String),
-          threatSignatures: S.optional(__S(265, __c8, 9)),
+          threatSignatures: S.optional(__S(297, __c9, 9)),
         }),
       ).annotate({ identifier: "ModerationRepoViewDetail" });
     case 11:
@@ -2732,11 +2810,11 @@ function __c8(j: number): any {
           size: S.Number,
           createdAt: S.String,
           details: S.optional(S.Unknown),
-          moderation: S.optional(__S(259, __c8, 3)),
+          moderation: S.optional(__S(291, __c9, 3)),
         }),
       ).annotate({ identifier: "ModerationBlobView" });
     case 12:
-      return S.Array(__S(267, __c8, 11));
+      return S.Array(__S(299, __c9, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -2744,14 +2822,14 @@ function __c8(j: number): any {
           did: S.String,
           handle: S.String,
           email: S.optional(S.String),
-          relatedRecords: __S(258, __c8, 2),
+          relatedRecords: __S(290, __c9, 2),
           indexedAt: S.String,
-          moderation: __S(259, __c8, 3),
-          invitedBy: S.optional(__S(262, __c8, 6)),
+          moderation: __S(291, __c9, 3),
+          invitedBy: S.optional(__S(294, __c9, 6)),
           invitesDisabled: S.optional(S.Boolean),
           inviteNote: S.optional(S.String),
           deactivatedAt: S.optional(S.String),
-          threatSignatures: S.optional(__S(265, __c8, 9)),
+          threatSignatures: S.optional(__S(297, __c9, 9)),
         }),
       ).annotate({ identifier: "ModerationRepoView" });
     case 14:
@@ -2761,11 +2839,11 @@ function __c8(j: number): any {
           uri: S.String,
           cid: S.String,
           value: S.Unknown,
-          blobs: __S(268, __c8, 12),
+          blobs: __S(300, __c9, 12),
           labels: S.optional(__S(102, __c3, 6)),
           indexedAt: S.String,
-          moderation: __S(259, __c8, 3),
-          repo: __S(269, __c8, 13),
+          moderation: __S(291, __c9, 3),
+          repo: __S(301, __c9, 13),
         }),
       ).annotate({ identifier: "ModerationRecordViewDetail" });
     case 15:
@@ -2773,10 +2851,10 @@ function __c8(j: number): any {
         S.Struct({
           type: S.String,
           subject: S.String,
-          status: S.optional(__S(257, __c8, 1)),
-          repo: S.optional(__S(266, __c8, 10)),
+          status: S.optional(__S(289, __c9, 1)),
+          repo: S.optional(__S(298, __c9, 10)),
           profile: S.optional(S.Unknown),
-          record: S.optional(__S(270, __c8, 14)),
+          record: S.optional(__S(302, __c9, 14)),
         }),
       ).annotate({ identifier: "ModerationSubjectView" });
     case 16:
@@ -2797,11 +2875,11 @@ function __c8(j: number): any {
           createdAt: S.String,
           creatorHandle: S.optional(S.String),
           subjectHandle: S.optional(S.String),
-          modTool: S.optional(__S(272, __c8, 16)),
+          modTool: S.optional(__S(304, __c9, 16)),
         }),
       ).annotate({ identifier: "ModerationModEventView" });
     case 18:
-      return S.Array(__S(273, __c8, 17));
+      return S.Array(__S(305, __c9, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -2816,7 +2894,7 @@ function __c8(j: number): any {
           id: S.Number,
           eventId: S.Number,
           status: S.String,
-          subject: __S(271, __c8, 15),
+          subject: __S(303, __c9, 15),
           reportType: S.String,
           priorityLevel: S.optional(S.String),
           priorityScore: S.optional(S.Number),
@@ -2824,17 +2902,17 @@ function __c8(j: number): any {
           resolutionTimeSec: S.optional(S.Number),
           priorityTargetMet: S.optional(S.Boolean),
           reportedBy: S.String,
-          reporter: __S(271, __c8, 15),
+          reporter: __S(303, __c9, 15),
           comment: S.optional(S.String),
           createdAt: S.String,
           updatedAt: S.optional(S.String),
           queuedAt: S.optional(S.String),
-          actionEventIds: S.optional(__S(192, __c6, 0)),
-          actions: S.optional(__S(274, __c8, 18)),
+          actionEventIds: S.optional(__S(224, __c7, 0)),
+          actions: S.optional(__S(306, __c9, 18)),
           actionNote: S.optional(S.String),
-          subjectStatus: S.optional(__S(257, __c8, 1)),
+          subjectStatus: S.optional(__S(289, __c9, 1)),
           relatedReportCount: S.optional(S.Number),
-          assignment: S.optional(__S(275, __c8, 19)),
+          assignment: S.optional(__S(307, __c9, 19)),
           queue: S.optional(__S(126, __c3, 30)),
           isMuted: S.optional(S.Boolean),
           isAutomated: S.optional(S.Boolean),
@@ -2842,7 +2920,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ReportView" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2856,19 +2934,19 @@ function __c9(j: number): any {
           isAutomated: S.Boolean,
           createdBy: S.String,
           moderator: S.optional(__S(125, __c3, 29)),
-          report: S.optional(__S(276, __c8, 20)),
+          report: S.optional(__S(308, __c9, 20)),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "ReportActivityView" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           onlyActive: S.optional(S.Boolean.pipe(T.Query())),
-          reportIds: S.optional(__S(192, __c6, 0).pipe(T.Query())),
+          reportIds: S.optional(__S(224, __c7, 0).pipe(T.Query())),
           dids: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -2883,12 +2961,12 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          assignments: __S(321, __c10, 1),
+          assignments: __S(353, __c11, 1),
         }),
       ).annotate({ identifier: "GetAssignmentsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2933,17 +3011,17 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "HistoricalStats" });
     case 2:
-      return S.Array(__S(353, __c11, 1));
+      return S.Array(__S(385, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          stats: __S(354, __c11, 2),
+          stats: __S(386, __c12, 2),
           cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetHistoricalStatsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2955,17 +3033,17 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetLatestReportRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          report: __S(276, __c8, 20),
+          report: __S(308, __c9, 20),
         }),
       ).annotate({ identifier: "GetLatestReportResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2984,7 +3062,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetLiveStatsResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2995,7 +3073,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetReportRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3018,12 +3096,12 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "GetStatGroupDetailsReportTypeStats" });
     case 2:
-      return S.Array(__S(513, __c16, 1));
+      return S.Array(__S(545, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           totalCount: S.Number,
-          stats: __S(514, __c16, 2),
+          stats: __S(546, __c17, 2),
         }),
       ).annotate({ identifier: "GetStatGroupDetailsReportTypeBreakdown" });
     case 4:
@@ -3032,12 +3110,12 @@ function __c16(j: number): any {
           computedAt: S.String,
           startDate: S.String,
           endDate: S.String,
-          reportTypeBreakdown: __S(515, __c16, 3),
+          reportTypeBreakdown: __S(547, __c17, 3),
         }),
       ).annotate({ identifier: "GetStatGroupDetailsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3052,20 +3130,20 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListActivitiesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(288, __c9, 0));
+      return S.Array(__S(320, __c10, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          activities: __S(576, __c18, 0),
+          activities: __S(608, __c19, 0),
           cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListActivitiesResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3083,7 +3161,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "QueryActivitiesRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3114,22 +3192,22 @@ function __c20(j: number): any {
           subject: S.optional(S.String),
           reportId: S.optional(S.Number),
           actionEventId: S.optional(S.Number),
-          event: S.optional(__S(273, __c8, 17)),
-          activity: S.optional(__S(288, __c9, 0)),
+          event: S.optional(__S(305, __c9, 17)),
+          activity: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "QueryModeratorActivityActivityRow" });
     case 2:
-      return S.Array(__S(641, __c20, 1));
+      return S.Array(__S(673, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rows: __S(642, __c20, 2),
+          rows: __S(674, __c21, 2),
           cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryModeratorActivityResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3153,17 +3231,17 @@ function __c21(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/xrpc/tools.ozone.report.queryReports", code: 200 })),
       ).annotate({ identifier: "QueryReportsRequest" });
     case 1:
-      return S.Array(__S(276, __c8, 20));
+      return S.Array(__S(308, __c9, 20));
     case 2:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          reports: __S(673, __c21, 1),
+          reports: __S(705, __c22, 1),
         }),
       ).annotate({ identifier: "QueryReportsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3178,7 +3256,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ReassignQueueRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3186,7 +3264,7 @@ function __c23(j: number): any {
           atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
           startDate: S.String,
           endDate: S.String,
-          queueIds: S.optional(__S(192, __c6, 0)),
+          queueIds: S.optional(__S(224, __c7, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/xrpc/tools.ozone.report.refreshStats", code: 200 }),
         ),
@@ -3197,7 +3275,7 @@ function __c23(j: number): any {
       });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

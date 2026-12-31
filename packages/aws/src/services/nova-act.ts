@@ -303,7 +303,7 @@ export interface GetWorkflowRunResponse {
   logGroupName?: string | undefined;
 }
 export type CallId = string;
-export type CallResultContent = { text: string };
+export type CallResultContent = { text: redacted.Redacted<string> };
 export type CallResultContents = CallResultContent[];
 export interface CallResult {
   callId?: string | undefined;
@@ -1196,7 +1196,7 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([/*@__PURE__*/ S.Struct({ text: S.String })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ text: SensitiveString })]);
     case 1:
       return S.Array(__S(40, __c5, 0));
     case 2:

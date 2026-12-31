@@ -40,6 +40,33 @@ it("decodes binary channels across arbitrary splits, empty chunks and repeated s
   expect(await Effect.runPromise(Stream.runCollect(StdCopy.decode(Stream.empty)))).toEqual([]);
 });
 
+it("owns partial headers and payloads across pulls that reuse byte storage", async () => {
+  const wire = Bytes.concat([
+    frame(1, Uint8Array.of(0, 255, 7, 19, 42)),
+    frame(2, Uint8Array.of(13, 10, 0)),
+  ]);
+  for (const buffer of [new Uint8Array(3), Buffer.alloc(3)]) {
+    const source = Stream.fromIterable(
+      Array.from({ length: Math.ceil(wire.length / buffer.length) }, (_, i) => i * buffer.length),
+    ).pipe(
+      Stream.rechunk(1),
+      Stream.mapEffect((offset) =>
+        Effect.sync(() => {
+          const length = Math.min(buffer.length, wire.length - offset);
+          buffer.set(wire.subarray(offset, offset + length));
+          return buffer.subarray(0, length);
+        }),
+      ),
+    );
+    const result = await Effect.runPromise(StdCopy.decode(source).pipe(Stream.runCollect));
+    buffer.fill(0);
+    expect(result).toEqual([
+      { channel: "stdout", bytes: Uint8Array.of(0, 255, 7, 19, 42) },
+      { channel: "stderr", bytes: Uint8Array.of(13, 10, 0) },
+    ]);
+  }
+});
+
 it("keeps the valid prefix and reports typed framing errors without daemon payloads", async () => {
   const good = frame(1, Uint8Array.of(0, 255, 7));
   const reserved = header(1, 0);

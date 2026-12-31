@@ -32,7 +32,7 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 
 ## Auth
 
-- `MCP_REGISTRY_TOKEN` (optional) — sent as `Authorization: Bearer`. Omit it (or use `McpRegistry.anonymous()`) for public discovery (`listServers`, `getServerVersions`, `getServerVersion`, `getHealth`, `ping`, `getVersion`), validation (`validateServer`), and token exchange (`exchangeGithubOidcToken`, `exchangeGithubToken`, `exchangeDnsToken`, `exchangeHttpToken`, `exchangeOidcToken`). Set it (or pass `McpRegistry.fromToken(Redacted.make(jwt))`) for authenticated write operations (`publishServer`, `editServer`, `updateServerStatus`, `updateServerAllVersionsStatus`) and the registry admin operations (such as `blockNamespace` and `listSweepFindings`).
+- `MCP_REGISTRY_TOKEN` (optional) — sent as `Authorization: Bearer`. Omit it (or use `McpRegistry.anonymous()`) for public discovery (`listServers`, `getServerVersions`, `getServerVersion`, `getHealth`, `ping`, `getVersion`), validation (`validateServer` without `online: true`), and token exchange (`exchangeGithubOidcToken`, `exchangeGithubToken`, `exchangeDnsToken`, `exchangeHttpToken`, `exchangeOidcToken`). Set it (or pass `McpRegistry.fromToken(Redacted.make(jwt))`) for authenticated write operations (`publishServer`, `editServer`, `updateServerStatus`, `updateServerAllVersionsStatus`), `validateServer({ online: true, ... })` and the registry admin operations (such as `blockNamespace` and `listSweepFindings`).
 - `MCP_REGISTRY_API_BASE_URL` (optional) — override the default `https://registry.modelcontextprotocol.io` origin (useful for self-hosted or sub-registries).
 
 ### Exchanging a GitHub Actions OIDC token
@@ -68,7 +68,7 @@ publishWithOidc(Redacted.make(process.env.GITHUB_OIDC_TOKEN ?? "")).pipe(
 
 ## Pagination
 
-`listServers` (and legacy `listServersV0`) support cursor pagination via `metadata.nextCursor` using `.pages(...)` and `.items(...)`:
+`listServers` and `getServerVersions` (and legacy `listServersV0` and `getServerVersionsV0`) support cursor pagination via `metadata.nextCursor` using `.pages(...)` and `.items(...)`:
 
 ```ts
 import { Effect, Layer, Stream } from "effect";

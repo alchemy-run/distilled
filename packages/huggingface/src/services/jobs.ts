@@ -377,6 +377,7 @@ export interface CreateScheduledJobRequestJobSpecCase0 {
   network?: CreateScheduledJobRequestJobSpecCase0Network | undefined;
   resourceGroupId?: string | undefined;
 }
+export type CreateScheduledJobRequestJobSpecCase1SpaceId = "" | (string & {});
 export type CreateScheduledJobRequestJobSpecCase1ArgumentsList = Array<string>;
 export type CreateScheduledJobRequestJobSpecCase1CommandList = Array<string>;
 export type CreateScheduledJobRequestJobSpecCase1EnvironmentMap = {
@@ -458,7 +459,7 @@ export interface CreateScheduledJobRequestJobSpecCase1Network {
   aliases?: CreateScheduledJobRequestJobSpecCase1NetworkAliasesList | undefined;
 }
 export interface CreateScheduledJobRequestJobSpecCase1 {
-  spaceId?: string | undefined;
+  spaceId?: CreateScheduledJobRequestJobSpecCase1SpaceId | undefined;
   dockerImage: unknown;
   arguments?: CreateScheduledJobRequestJobSpecCase1ArgumentsList | undefined;
   command?: CreateScheduledJobRequestJobSpecCase1CommandList | undefined;
@@ -1666,6 +1667,7 @@ export interface StartJobRequestBodyCase0 {
   network?: StartJobRequestBodyCase0Network | undefined;
   resourceGroupId?: string | undefined;
 }
+export type StartJobRequestBodyCase1SpaceId = "" | (string & {});
 export type StartJobRequestBodyCase1ArgumentsList = Array<string>;
 export type StartJobRequestBodyCase1CommandList = Array<string>;
 export type StartJobRequestBodyCase1EnvironmentMap = { [key: string]: string | undefined };
@@ -1740,7 +1742,7 @@ export interface StartJobRequestBodyCase1Network {
   aliases?: StartJobRequestBodyCase1NetworkAliasesList | undefined;
 }
 export interface StartJobRequestBodyCase1 {
-  spaceId?: string | undefined;
+  spaceId?: StartJobRequestBodyCase1SpaceId | undefined;
   dockerImage: unknown;
   arguments?: StartJobRequestBodyCase1ArgumentsList | undefined;
   command?: StartJobRequestBodyCase1CommandList | undefined;

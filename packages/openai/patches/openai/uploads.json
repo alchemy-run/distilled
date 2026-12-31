@@ -1,0 +1,108 @@
+{
+  "description": "Operations that take a file. The spec gives `createContainerFile`, `createSkill`, `createSkillVersion` and `createVoice` both a JSON and a multipart body (https://github.com/openai/openai-openapi/blob/main/openapi.json); the converter reads JSON, which cannot carry a file, so they are sent as multipart, as OpenAI's own SDKs do (openai/openai-node `multipartFormRequestOptions`). `createVoice` from a recording (`CreateVoiceFromConsentRequest`: `name`, `audio_sample`, `consent`) is only in the multipart body, so its members are added and those of the prompt form become optional. A skill is uploaded as \"a single zip file\", the second form of `files`. `createFile` and `createTranscription` send a list or an object in brackets, `include[]=logprobs` and `expires_after[anchor]=created_at`, as the spec's curl examples do.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateContainerFile/traits/smithy.api#http/contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateContainerFile/traits/com.distilled.openapi#contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateSkill/traits/smithy.api#http/contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateSkill/traits/com.distilled.openapi#contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateSkillVersion/traits/smithy.api#http/contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateSkillVersion/traits/com.distilled.openapi#contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateVoice/traits/smithy.api#http/contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateVoice/traits/com.distilled.openapi#contentType",
+      "value": "multipart"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.openai#CreateSkillRequest/members/files/target",
+      "value": "smithy.api#Blob"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateSkillRequest/members/files/traits/smithy.api#documentation",
+      "value": "The skill as a zip file."
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.openai#CreateSkillVersionRequest/members/files/target",
+      "value": "smithy.api#Blob"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateSkillVersionRequest/members/files/traits/smithy.api#documentation",
+      "value": "The skill as a zip file."
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openai.openai#CreateVoiceRequest/members/type/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openai.openai#CreateVoiceRequest/members/prompt/traits/smithy.api#required"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.openai#CreateVoiceRequest/members/type/traits/smithy.api#documentation",
+      "value": "Set to `prompt` to create a voice from a text description. Leave it out to create one from `audio_sample`."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateVoiceRequest/members/audio_sample",
+      "value": {
+        "target": "smithy.api#Blob",
+        "traits": {
+          "smithy.api#documentation": "The sample audio recording to create the voice from. Requires `consent`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateVoiceRequest/members/consent",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The consent recording ID (`cons_...`) of the voice in `audio_sample`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateFile/traits/smithy.api#http/formStyle",
+      "value": "brackets"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateTranscription/traits/smithy.api#http/formStyle",
+      "value": "brackets"
+    }
+  ]
+}

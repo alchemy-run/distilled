@@ -74,6 +74,7 @@ export * as cloudstudio from "./cloudstudio.ts";
 export * as cls from "./cls.ts";
 export * as cme from "./cme.ts";
 export * as cmq from "./cmq.ts";
+export * as cmr from "./cmr.ts";
 export * as cms from "./cms.ts";
 export * as cngw from "./cngw.ts";
 export * as config from "./config.ts";

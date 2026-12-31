@@ -69,8 +69,26 @@ describe("mirror identity", () => {
     expect(meta.map(sourceDir)).toEqual(["meta-business", "meta-threads", "whatsapp"]);
   });
 
+  test("Grafana keeps the two mirrors of the packages it replaced", () => {
+    const grafana = SPEC_REPOS.filter((r) => r.package === "grafana");
+    expect(grafana.map(repositoryName)).toEqual([
+      "spec-mirror-grafana",
+      "spec-mirror-grafana-cloud",
+    ]);
+    expect(grafana.map(sourceDir)).toEqual(["grafana", "grafana-cloud"]);
+  });
+
   test("all other providers retain their package-based identity", () => {
-    const renamed = new Set(["prisma", "wechat", "reddit", "expo", "google", "meta", "microsoft"]);
+    const renamed = new Set([
+      "prisma",
+      "wechat",
+      "reddit",
+      "expo",
+      "google",
+      "meta",
+      "microsoft",
+      "grafana",
+    ]);
     for (const specRepo of SPEC_REPOS) {
       if (renamed.has(specRepo.package)) continue;
       expect(specRepo.mirror).toBeUndefined();

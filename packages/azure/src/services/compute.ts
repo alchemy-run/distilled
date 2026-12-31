@@ -3619,7 +3619,7 @@ export interface ExportLogAnalyticsRequestRateByIntervalRequest {
   /** The name of Azure region. */
   location: string;
   /** SAS Uri of the logging blob container to which LogAnalytics Api writes output logs to. */
-  blobContainerSasUri: string;
+  blobContainerSasUri: Redacted.Redacted<string>;
   /** From time of the query */
   fromTime: string;
   /** To time of the query */
@@ -3657,7 +3657,7 @@ export interface ExportLogAnalyticsThrottledRequestsRequest {
   /** The name of Azure region. */
   location: string;
   /** SAS Uri of the logging blob container to which LogAnalytics Api writes output logs to. */
-  blobContainerSasUri: string;
+  blobContainerSasUri: Redacted.Redacted<string>;
   /** From time of the query */
   fromTime: string;
   /** To time of the query */
@@ -23372,7 +23372,7 @@ function __c249(j: number): any {
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
-          blobContainerSasUri: S.String,
+          blobContainerSasUri: S.String.pipe(T.SensitiveValue({})),
           fromTime: S.String,
           toTime: S.String,
           groupByThrottlePolicy: S.optional(S.Boolean),
@@ -23417,7 +23417,7 @@ function __c251(j: number): any {
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
-          blobContainerSasUri: S.String,
+          blobContainerSasUri: S.String.pipe(T.SensitiveValue({})),
           fromTime: S.String,
           toTime: S.String,
           groupByThrottlePolicy: S.optional(S.Boolean),
