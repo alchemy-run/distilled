@@ -747,6 +747,34 @@ describe("fromEnv", () => {
     expect(calls).toHaveLength(1);
   });
 
+  test("one layer value built under two environments mints for each, and shares a token within one", async () => {
+    const { calls, layer } = fakeHttp((call) => ({
+      status: 200,
+      json: { access_token: `token-of-${call.url.pathname.split("/")[1]}`, expires_in: 3599 },
+    }));
+    const credentials = fromEnv();
+    const vars = (tenant: string) => ({
+      AZURE_TENANT_ID: tenant,
+      AZURE_CLIENT_ID: SP.clientId,
+      AZURE_CLIENT_SECRET: SECRET,
+      AZURE_SUBSCRIPTION_ID: SP.subscriptionId,
+    });
+    const tokens = [
+      await run(armToken, credentials, layer, vars("tenant-a")),
+      await run(armToken, credentials, layer, vars("tenant-b")),
+      await run(armToken, credentials, layer, vars("tenant-b")),
+    ];
+    expect(tokens.map(Redacted.value)).toEqual([
+      "token-of-tenant-a",
+      "token-of-tenant-b",
+      "token-of-tenant-b",
+    ]);
+    expect(calls.map((c) => c.url.pathname)).toEqual([
+      "/tenant-a/oauth2/v2.0/token",
+      "/tenant-b/oauth2/v2.0/token",
+    ]);
+  });
+
   test("nothing configured fails with ConfigError when the layer is built", async () => {
     const { layer } = fakeHttp(() => "unreachable");
     const error = await Effect.runPromise(
