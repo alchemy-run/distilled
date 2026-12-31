@@ -32,7 +32,7 @@ import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 
 /**
- * Unknown Microsoft Advertising error — returned when a failed response's HTTP
+ * Unknown Microsoft Advertising error -- returned when a failed response's HTTP
  * status has no mapped error class. `code` carries the extracted fault code
  * (`ErrorCode` or numeric `Code`) when present.
  */
