@@ -1809,7 +1809,6 @@ export const acceptInvitation: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: { op: "AcceptInvitation", input: { code: [] } },
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ApplyReferralCodeError = ConvexOpError;
@@ -1827,7 +1826,6 @@ export const applyReferralCode: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ApplyReferralCode",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type AuthorizeAppError = ConvexOpError;
@@ -1845,7 +1843,6 @@ export const authorizeApp: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeApp",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type AuthorizeDeviceError = ConvexOpError;
@@ -1864,7 +1861,6 @@ export const authorizeDevice: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeDevice",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type AuthorizeDiscordAccountError = ConvexOpError;
@@ -2004,7 +2000,6 @@ export const claimLinkAgent: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ClaimLinkAgent",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CompleteIntegrationAuthorizationError = ConvexOpError;
@@ -2057,7 +2052,6 @@ export const createProfileEmail: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProfileEmail",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateProjectAndProvisionDeploymentError = ConvexOpError;
@@ -2075,7 +2069,6 @@ export const createProjectAndProvisionDeployment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProjectAndProvisionDeployment",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateSetupIntentError = ConvexOpError;
@@ -2093,7 +2086,6 @@ export const createSetupIntent: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSetupIntent",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateSubscriptionError = ConvexOpError;
@@ -2111,7 +2103,6 @@ export const createSubscription: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSubscription",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type CreateTeamError = ConvexOpError;
@@ -2129,7 +2120,6 @@ export const createTeam: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTeam",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type DeleteAccessTokenError = ConvexOpError;
@@ -2439,7 +2429,6 @@ export const generateDirectorySyncConfigurationLink: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GenerateDirectorySyncConfigurationLink",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GenerateDomainPortalLinkError = ConvexOpError;
@@ -2457,7 +2446,6 @@ export const generateDomainPortalLink: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GenerateDomainPortalLink",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GenerateSsoConfigurationLinkError = ConvexOpError;
@@ -2475,7 +2463,6 @@ export const generateSsoConfigurationLink: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GenerateSsoConfigurationLink",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GetAuditLogEventsError = ConvexOpError;
@@ -2751,7 +2738,6 @@ export const getOrProvisionWorkosEnvironment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrProvisionWorkosEnvironment",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GetPeriodicBackupConfigError = ConvexOpError;
@@ -3203,7 +3189,6 @@ export const inviteWorkosTeamMember: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InviteWorkosTeamMember",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type JoinDirectorySyncedTeamError = ConvexOpError;
@@ -3507,7 +3492,6 @@ export const provisionAssociatedWorkosTeam: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProvisionAssociatedWorkosTeam",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProvisionProjectWorkosEnvironmentError = ConvexOpError;
@@ -3526,7 +3510,6 @@ export const provisionProjectWorkosEnvironment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProvisionProjectWorkosEnvironment",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type PutGroupRoleMappingError = ConvexOpError;
@@ -3578,7 +3561,6 @@ export const regenerateOauthClientSecret: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RegenerateOauthClientSecret",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type RegisterOauthAppError = ConvexOpError;
@@ -3596,7 +3578,6 @@ export const registerOauthApp: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RegisterOauthApp",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type RemoveMemberFromTeamError = ConvexOpError;
@@ -3631,7 +3612,6 @@ export const requestCloudBackup: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RequestCloudBackup",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ResendVerificationEmailError = ConvexOpError;
@@ -3649,7 +3629,6 @@ export const resendVerificationEmail: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ResendVerificationEmail",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type RestoreFromCloudBackupError = ConvexOpError;
@@ -3667,7 +3646,6 @@ export const restoreFromCloudBackup: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RestoreFromCloudBackup",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type RevokeAgentError = ConvexOpError;
@@ -3737,7 +3715,6 @@ export const startIntegrationAuthorization: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StartIntegrationAuthorization",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type TransferProjectError = ConvexOpError;
@@ -4028,7 +4005,6 @@ export const verifyProfileEmail: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: { op: "VerifyProfileEmail", input: { code: [] } },
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

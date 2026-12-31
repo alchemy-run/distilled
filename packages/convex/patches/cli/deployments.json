@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). The CLI management OpenAPI document omits deployment selection. lib/api.ts defines DeploymentAuthResponse and the requests for production, named and preview deployments. lib/deploymentSelection.ts defines ProjectSelection and reads the bare URL. deploy.ts uses instanceUrl, adminKey and isNewDeployment when claiming a preview. Keep both the input keys and the returned admin keys redacted. Treat deployment kinds as extensible like deployment types in the Management API. A 503 or a dropped response caused three attempts in a mock transport. Send provisioning and preview claims once to avoid creating a deployment twice.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). The CLI management OpenAPI document omits deployment selection. lib/api.ts defines DeploymentAuthResponse and the requests for production, named and preview deployments. lib/deploymentSelection.ts defines ProjectSelection and reads the bare URL. deploy.ts uses instanceUrl, adminKey and isNewDeployment when claiming a preview. Keep both the input keys and the returned admin keys redacted. Treat deployment kinds as extensible like deployment types in the Management API. In deploy.ts, --preview-create sends reuse: false to claim_preview_deployment and deletes and recreates an existing preview of that name. Send a claim once so a lost response cannot trigger another replacement.",
   "patches": [
     {
       "op": "add",
@@ -505,10 +505,7 @@
             "code": 200
           },
           "smithy.api#unstable": {},
-          "smithy.api#documentation": "Use null slugs with a project deploy key. Can create a deployment.",
-          "distilled.retry#policy": {
-            "maxAttempts": 1
-          }
+          "smithy.api#documentation": "Use null slugs with a project deploy key. Can create a deployment."
         }
       }
     },

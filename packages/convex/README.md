@@ -162,16 +162,29 @@ const previewIndexes = (token: Redacted.Redacted<string>) =>
 from a missing project (`ProjectNotFound`). Only the first is a reason to
 consider creating a preview with `Cli.claimPreviewDeployment`.
 
-Preview claims, provisioning, team and subscription creation, backup requests,
-secret rotation and the three snapshot calls (`Admin.startImportUpload`,
-`Admin.finishImportUpload` and `Admin.requestZipExport`) make one attempt by
-default. If the reply is lost, check what Convex created before trying again.
-Reads still retry transient failures. Use `Convex.Retry.none` to opt out.
-
 When Convex rejects a configuration change, the error keeps the server's
 message and response body. For example, a `BadRequest` with code
 `InvalidAuthConfig` can explain which URL is invalid. A message from your
 own auth code may include a value it read. Check it before logging it.
+
+### Retries
+
+The SDK retries transient failures by default. This includes writes such as
+`Management.createTeam` and `Dashboard.createTeam`, and backup requests in
+both `Deployment` and `Dashboard`. If repeating a write could create a
+duplicate, use `.pipe(Convex.Retry.none)` and check what Convex created
+before trying again.
+
+These calls already make one attempt by default.
+
+- `Cli.claimPreviewDeployment` can delete and recreate an existing preview
+  when `reuse` is `false`.
+- `Admin.startImportUpload`, `Admin.finishImportUpload` and
+  `Admin.requestZipExport` can create another upload, import or export.
+- `Cli.startDeviceAuthorization` starts a sign-in flow and
+  `Cli.exchangeDeviceCode` lets the caller control the polling interval.
+- `Dashboard.authorizeDiscordAccount` and
+  `Dashboard.completeIntegrationAuthorization` submit single-use OAuth codes.
 
 ### Device login and Vercel deployments
 
@@ -191,10 +204,13 @@ ID for both requests.
    makes one attempt. On `AuthorizationPending`, wait for the polling interval.
    If Convex sends a `BadRequest` with `error` set to `slow_down` in its body,
    [add five seconds](https://www.rfc-editor.org/rfc/rfc8628.html#section-3.5)
-   to this and all later intervals. Stop on other OAuth errors.
+   to this and all later intervals. Back off after a connection timeout.
+   Stop on other OAuth errors.
 4. To create a personal access token for a named device, provide
    `Convex.fromToken(result.accessToken)` to
-   `Management.createPersonalAccessToken({ name })` after approval.
+   `Management.createPersonalAccessToken({ name }).pipe(Convex.Retry.none)`
+   after approval. This last call uses the management API, which otherwise
+   retries transient failures.
 
 For Vercel deployments, obtain a resource token from Vercel first.
 `Cli.exchangeVercelToken` takes the full redacted `Bearer <resource token>`

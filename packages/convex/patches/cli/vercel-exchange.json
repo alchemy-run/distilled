@@ -1,5 +1,5 @@
 {
-  "description": "Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/lib/vercelOidc.ts, deployKeyFromVercelOidcToken and postForToken) calls Vercel first, then POST https://api.convex.dev/vercel/oidc/exchange with the Vercel resource token in the Bearer header, no request body, and a JSON response containing token. This second call needs the explicit resource credential only. Both tokens are sensitive. A 503 or a dropped response caused three attempts in a mock transport. Send a token exchange once so a lost reply does not repeat it.",
+  "description": "Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/lib/vercelOidc.ts, deployKeyFromVercelOidcToken and postForToken) calls Vercel first, then POST https://api.convex.dev/vercel/oidc/exchange with the Vercel resource token in the Bearer header, no request body, and a JSON response containing token. This second call needs the explicit resource credential only. Both tokens are sensitive.",
   "patches": [
     {
       "op": "add",
@@ -65,10 +65,7 @@
             "uri": "/vercel/oidc/exchange",
             "code": 200
           },
-          "smithy.api#documentation": "Exchange a Vercel integration resource token for a short-lived Convex deploy key. Pass the full Bearer authorization header for the resource token.",
-          "distilled.retry#policy": {
-            "maxAttempts": 1
-          }
+          "smithy.api#documentation": "Exchange a Vercel integration resource token for a short-lived Convex deploy key. Pass the full Bearer authorization header for the resource token."
         }
       }
     },

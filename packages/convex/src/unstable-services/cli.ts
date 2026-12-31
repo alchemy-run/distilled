@@ -849,7 +849,6 @@ export const exchangeVercelToken: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExchangeVercelToken",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GetAgentSkillsError = ConvexOpError;
@@ -1046,7 +1045,6 @@ export const getOrProvisionWorkosEnvironment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrProvisionWorkosEnvironment",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type GetProjectWorkosEnvironmentError = ConvexOpError;
@@ -1227,7 +1225,6 @@ export const inviteWorkosTeamMember: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InviteWorkosTeamMember",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type JoinPotentialVercelTeamError = ConvexOpError;
@@ -1297,7 +1294,6 @@ export const provisionAndAuthorizeDeployment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProvisionAndAuthorizeDeployment",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProvisionAssociatedWorkosTeamError = ConvexOpError;
@@ -1316,7 +1312,6 @@ export const provisionAssociatedWorkosTeam: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProvisionAssociatedWorkosTeam",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProvisionProjectWorkosEnvironmentError = ConvexOpError;
@@ -1335,7 +1330,6 @@ export const provisionProjectWorkosEnvironment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProvisionProjectWorkosEnvironment",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type RecordLocalDeploymentActivityError = ConvexOpError;
@@ -1370,7 +1364,6 @@ export const reportSelfHostedEvent: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReportSelfHostedEvent",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type StartDeviceAuthorizationError = ConvexOpError;
@@ -1407,7 +1400,6 @@ export const startLocalDeployment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StartLocalDeployment",
-  retryPolicy: { maxAttempts: 1 },
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
