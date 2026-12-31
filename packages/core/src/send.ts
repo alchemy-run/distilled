@@ -17,8 +17,9 @@
  * `Authorization` and `Cookie` when a redirect goes to another origin, so
  * an API key in `x-api-key`, `DD-API-KEY` or `X-Auth-Token` would reach the
  * new host. A hop to the same origin keeps every header; a hop to another
- * origin keeps only {@link CROSS_ORIGIN_HEADERS}. Every `HttpClient` gets
- * the same rule: the Node clients hand a `3xx` back too.
+ * origin keeps only {@link CROSS_ORIGIN_HEADERS}. A hop that would send the
+ * body to another origin, or go from https to http, fails the call. Every
+ * `HttpClient` gets the same rule: the Node clients hand a `3xx` back too.
  */
 
 import * as Context from "effect/Context";
@@ -80,14 +81,14 @@ const manualRedirects = (context: Context.Context<any>): globalThis.RequestInit 
 };
 
 /**
- * The request for the next hop of a redirect, or `undefined` when the
- * response is not one to follow.
+ * The request for the next hop of a redirect, `undefined` when the response
+ * is not one to follow, or the error for a hop that is refused.
  */
 const nextHop = (
   request: HttpClientRequest.HttpClientRequest,
   response: HttpClientResponse.HttpClientResponse,
   replayable: boolean,
-): HttpClientRequest.HttpClientRequest | undefined => {
+): HttpClientRequest.HttpClientRequest | HttpClientError.HttpClientError | undefined => {
   const status = response.status;
   const location = response.headers.location;
   if (status < 300 || status >= 400 || status === 304 || location === undefined) return undefined;
@@ -95,6 +96,18 @@ const nextHop = (
   if (Result.isFailure(parsed)) return undefined;
   const url = parsed.success;
   url.hash = "";
+
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `Url.fromString(location, request.url)` above parsed `request.url` as its base, so it is a URL
+  const from = new URL(request.url);
+  const refuse = (what: string) =>
+    new HttpClientError.HttpClientError({
+      reason: new HttpClientError.StatusCodeError({
+        request,
+        response,
+        description: `refused a redirect that ${what} (${from.origin} to ${url.origin})`,
+      }),
+    });
+  if (from.protocol === "https:" && url.protocol !== "https:") return refuse("leaves https");
 
   let method = request.method;
   let body = request.body;
@@ -108,12 +121,13 @@ const nextHop = (
     headers = Headers.remove(headers, "content-type");
     headers = Headers.remove(headers, "content-length");
     headers = Headers.remove(headers, "content-encoding");
+  } else if (body._tag !== "Empty" && url.origin !== from.origin) {
+    return refuse("sends the request body to another origin");
   } else if (body._tag !== "Empty" && !replayable) {
     // A 307 or 308 sends the body again, and the caller's stream is spent.
     return undefined;
   }
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `Url.fromString(location, request.url)` above parsed `request.url` as its base, so it is a URL
-  if (url.origin !== new URL(request.url).origin) {
+  if (url.origin !== from.origin) {
     headers = Headers.fromInput(
       Object.entries(headers).filter(([name]) => CROSS_ORIGIN_HEADERS.has(name)),
     );
@@ -306,12 +320,14 @@ export const send = (
         Effect.mapError(Telemetry.execute(context, client, request), redact),
         (response) => {
           const next = redirects < MAX_REDIRECTS ? nextHop(request, response, !once) : undefined;
-          if (next !== undefined) return hop(next, redirects + 1);
+          if (HttpClientRequest.isHttpClientRequest(next)) return hop(next, redirects + 1);
           RetryState.recordResponse(
             response.status,
             response.headers as Readonly<Record<string, string | undefined>>,
           );
-          return Effect.succeed(redactBodyErrors(response, shown));
+          return next === undefined
+            ? Effect.succeed(redactBodyErrors(response, shown))
+            : Effect.fail(redact(next));
         },
       );
     });

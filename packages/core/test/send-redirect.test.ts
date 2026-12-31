@@ -14,6 +14,7 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import type * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
@@ -166,28 +167,49 @@ describe.each(clients)("%s client", (_, layer) => {
   test("a 307 keeps the method and the body", async () => {
     const result = await send(
       layer,
-      HttpClientRequest.put(`${originA}/cross?status=307`).pipe(
-        HttpClientRequest.setHeaders(headers),
+      HttpClientRequest.put(`${originA}/same?status=307`).pipe(
         HttpClientRequest.bodyText("payload", "text/plain"),
       ),
     );
     expect(result.status).toBe(200);
-    expect(seenB[0]!.method).toBe("PUT");
-    expect(seenB[0]!.body).toBe("payload");
-    expect(seenB[0]!.headers["x-api-key"]).toBeUndefined();
+    expect(seenA[1]!.method).toBe("PUT");
+    expect(seenA[1]!.body).toBe("payload");
+  });
+
+  test.each([301, 307, 308])("a %i never sends a body to another origin", async (status) => {
+    const failure = send(
+      layer,
+      HttpClientRequest.put(`${originA}/cross?status=${status}`).pipe(
+        HttpClientRequest.bodyText("payload", "text/plain"),
+      ),
+    );
+    await expect(failure).rejects.toMatchObject({
+      reason: { _tag: "StatusCodeError", response: { status } },
+    });
+    expect(seenA).toHaveLength(1);
+    expect(seenB).toHaveLength(0);
+  });
+
+  test("a 307 without a body goes to another origin", async () => {
+    const result = await send(
+      layer,
+      HttpClientRequest.make("DELETE")(`${originA}/cross?status=307`),
+    );
+    expect(result.status).toBe(200);
+    expect(seenB[0]!.method).toBe("DELETE");
   });
 
   test("a 307 with a spent stream body is the response", async () => {
     const result = await send(
       layer,
-      HttpClientRequest.put(`${originA}/cross?status=307`).pipe(
+      HttpClientRequest.put(`${originA}/same?status=307`).pipe(
         HttpClientRequest.setBody(
           HttpBody.stream(Stream.make(new TextEncoder().encode("s")), "text/plain"),
         ),
       ),
     );
     expect(result.status).toBe(307);
-    expect(seenB).toHaveLength(0);
+    expect(seenA).toHaveLength(1);
   });
 
   test(`after ${Send.MAX_REDIRECTS} hops the last 3xx is the response`, async () => {
@@ -195,6 +217,32 @@ describe.each(clients)("%s client", (_, layer) => {
     expect(result.status).toBe(302);
     expect(seenA).toHaveLength(Send.MAX_REDIRECTS + 1);
   });
+});
+
+test("a redirect from https to http is refused", async () => {
+  const urls: Array<string> = [];
+  const client = HttpClient.make((request) =>
+    Effect.sync(() => {
+      urls.push(request.url);
+      return HttpClientResponse.fromWeb(
+        request,
+        new Response(null, { status: 302, headers: { location: "http://api.test/file" } }),
+      );
+    }),
+  );
+  const failure = Effect.runPromise(
+    Effect.contextWith((context: Context.Context<never>) =>
+      Send.send(
+        context as Context.Context<any>,
+        client,
+        HttpClientRequest.get("https://api.test/file"),
+      ),
+    ),
+  );
+  await expect(failure).rejects.toMatchObject({
+    reason: { _tag: "StatusCodeError", response: { status: 302 } },
+  });
+  expect(urls).toEqual(["https://api.test/file"]);
 });
 
 describe("fetch RequestInit", () => {
