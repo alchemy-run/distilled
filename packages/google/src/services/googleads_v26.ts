@@ -28368,6 +28368,10 @@ export interface GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse {
   /** Summary row that contains summary of metrics in results. Summary of metrics means aggregation of metrics across all results, here aggregation could be sum, average, rate, etc. */
   summaryRow?: GoogleAdsGoogleadsV26Services__GoogleAdsRow | undefined;
 }
+export type GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponseList =
+  Array<GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse>;
+export type SearchStreamCustomersGoogleAdsResponse =
+  GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponseList;
 export type GoogleAdsGoogleadsV26Services__StartIdentityVerificationRequestVerificationProgramEnum =
   | "UNSPECIFIED"
   | "UNKNOWN"
@@ -33531,25 +33535,25 @@ export type SearchStreamCustomersGoogleAdsError =
   | Conflict
   | GcpOpError;
 /** Returns all rows that match the search stream query. Streams batches of rows over a single connection without pagination overhead, making it preferred over GoogleAdsService.Search for large result sets (> 10,000 rows). To build and validate queries, use the [Google Ads Query Builder](https://developers.google.com/google-ads/api/fields/latest/overview_query_builder). List of thrown errors: [AuthenticationError]() [AuthorizationError]() [ChangeEventError]() [ChangeStatusError]() [ClickViewError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]() */
-export const searchStreamCustomersGoogleAds: API.OperationMethod<
+export const searchStreamCustomersGoogleAds: API.StreamableOperationMethod<
   SearchStreamCustomersGoogleAdsRequest,
-  GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse,
+  SearchStreamCustomersGoogleAdsResponse,
   SearchStreamCustomersGoogleAdsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(3105, __c97, 1) as any as S.Schema<SearchStreamCustomersGoogleAdsRequest>,
-  output: __S(
-    3106,
-    __c97,
-    2,
-  ) as any as S.Schema<GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse>,
+  output: __S(3108, __c97, 4) as any as S.Schema<SearchStreamCustomersGoogleAdsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(3106, __c97, 2),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "SearchStreamCustomersGoogleAds",
-}));
+})) as any;
 
 export type StartIdentityVerificationCustomersError =
   | NotFound
@@ -39686,6 +39690,12 @@ function __c97(j: number): any {
           summaryRow: S.optional(__S(2951, __c92, 7)),
         }),
       ).annotate({ identifier: "GoogleAdsGoogleadsV26Services__SearchGoogleAdsStreamResponse" });
+    case 3:
+      return S.Array(__S(3106, __c97, 2));
+    case 4:
+      return S.suspend(() => __S(3107, __c97, 3).pipe(T.RawResponseRoot())).annotate({
+        identifier: "SearchStreamCustomersGoogleAdsResponse",
+      });
   }
 }
 function __c98(j: number): any {

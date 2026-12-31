@@ -3936,6 +3936,8 @@ export interface StreamRunSessionProjectsLocationsAppsSessionsRequest extends Ru
   /** Required. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/sessions/{session}` */
   session: string;
 }
+export type RunSessionResponseList = Array<RunSessionResponse>;
+export type StreamRunSessionProjectsLocationsAppsSessionsResponse = RunSessionResponseList;
 export type BatchDeleteProjectsLocationsAppsConversationsError =
   | NotFound
   | Forbidden
@@ -5527,25 +5529,33 @@ export type StreamRunSessionProjectsLocationsAppsSessionsError =
   | Conflict
   | GcpOpError;
 /** Initiates a single-turn interaction with the CES agent. Uses server-side streaming to deliver incremental results and partial responses as they are generated. By default, complete responses (e.g., messages from callbacks or full LLM responses) are sent to the client as soon as they are available. To enable streaming individual text chunks directly from the model, set enable_text_streaming to true. */
-export const streamRunSessionProjectsLocationsAppsSessions: API.OperationMethod<
+export const streamRunSessionProjectsLocationsAppsSessions: API.StreamableOperationMethod<
   StreamRunSessionProjectsLocationsAppsSessionsRequest,
-  RunSessionResponse,
+  StreamRunSessionProjectsLocationsAppsSessionsResponse,
   StreamRunSessionProjectsLocationsAppsSessionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  RunSessionResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     3296,
     __c103,
     0,
   ) as any as S.Schema<StreamRunSessionProjectsLocationsAppsSessionsRequest>,
-  output: __S(2896, __c90, 16) as any as S.Schema<RunSessionResponse>,
+  output: __S(
+    3298,
+    __c103,
+    2,
+  ) as any as S.Schema<StreamRunSessionProjectsLocationsAppsSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(2896, __c90, 16),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "StreamRunSessionProjectsLocationsAppsSessions",
-}));
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -8738,6 +8748,12 @@ function __c103(j: number): any {
           }),
         ),
       ).annotate({ identifier: "StreamRunSessionProjectsLocationsAppsSessionsRequest" });
+    case 1:
+      return S.Array(__S(2896, __c90, 16));
+    case 2:
+      return S.suspend(() => __S(3297, __c103, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "StreamRunSessionProjectsLocationsAppsSessionsResponse",
+      });
   }
 }
 function __c104(j: number): any {

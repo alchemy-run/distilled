@@ -7708,18 +7708,26 @@ export interface StreamAnswerProjectsLocationsCollectionsDataStoresServingConfig
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/*\/servingConfigs/default_serving_config`. Or the resource name of the agent engine serving config, such as: `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_agent_answer`. (use when `enable_agent_invocation` set to true, and you have custom `AI_MODE` agent engine configured) This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
+export type GoogleCloudDiscoveryengineV1betaAnswerQueryResponseList =
+  Array<GoogleCloudDiscoveryengineV1betaAnswerQueryResponse>;
+export type StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigsResponse =
+  GoogleCloudDiscoveryengineV1betaAnswerQueryResponseList;
 export interface StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsRequest extends GoogleCloudDiscoveryengineV1betaAnswerQueryRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/*\/servingConfigs/default_serving_config`. Or the resource name of the agent engine serving config, such as: `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_agent_answer`. (use when `enable_agent_invocation` set to true, and you have custom `AI_MODE` agent engine configured) This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
+export type StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsResponse =
+  GoogleCloudDiscoveryengineV1betaAnswerQueryResponseList;
 export interface StreamAnswerProjectsLocationsDataStoresServingConfigsRequest extends GoogleCloudDiscoveryengineV1betaAnswerQueryRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The resource name of the Search serving config, such as `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_serving_config`, or `projects/*\/locations/global/collections/default_collection/dataStores/*\/servingConfigs/default_serving_config`. Or the resource name of the agent engine serving config, such as: `projects/*\/locations/global/collections/default_collection/engines/*\/servingConfigs/default_agent_answer`. (use when `enable_agent_invocation` set to true, and you have custom `AI_MODE` agent engine configured) This field is used to identify the serving configuration name, set of models used to make the search. */
   servingConfig: string;
 }
+export type StreamAnswerProjectsLocationsDataStoresServingConfigsResponse =
+  GoogleCloudDiscoveryengineV1betaAnswerQueryResponseList;
 /** Specification of an agent. */
 export interface GoogleCloudDiscoveryengineV1betaStreamAssistRequestAgentsSpecAgentSpec {
   /** Required. ID to identify the agent resource serving the request. This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) with a length limit of 63 characters. */
@@ -7836,6 +7844,10 @@ export interface GoogleCloudDiscoveryengineV1betaStreamAssistResponse {
   /** The tool names of the tools that were invoked. */
   invocationTools?: StringList | undefined;
 }
+export type GoogleCloudDiscoveryengineV1betaStreamAssistResponseList =
+  Array<GoogleCloudDiscoveryengineV1betaStreamAssistResponse>;
+export type StreamAssistProjectsLocationsCollectionsEnginesAssistantsResponse =
+  GoogleCloudDiscoveryengineV1betaStreamAssistResponseList;
 /** Cloud Storage training data input. */
 export interface GoogleCloudDiscoveryengineV1betaTrainCustomModelRequestGcsTrainingInput {
   /** The gcs query data which could be associated in train data. The data path format is `gs:///`. A newline delimited jsonl/ndjson file. For search-tuning model, each line should have the _id and text. Example: {"_id": "query1", "text": "example query"} */
@@ -7935,13 +7947,13 @@ export const answerProjectsLocationsCollectionsDataStoresServingConfigs: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8480,
-    __c265,
+    8512,
+    __c266,
     0,
   ) as any as S.Schema<AnswerProjectsLocationsCollectionsDataStoresServingConfigsRequest>,
   output: __S(
-    8797,
-    __c274,
+    8829,
+    __c275,
     29,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswerQueryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -7966,13 +7978,13 @@ export const answerProjectsLocationsCollectionsEnginesServingConfigs: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9504,
-    __c297,
+    9536,
+    __c298,
     0,
   ) as any as S.Schema<AnswerProjectsLocationsCollectionsEnginesServingConfigsRequest>,
   output: __S(
-    8797,
-    __c274,
+    8829,
+    __c275,
     29,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswerQueryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -7997,13 +8009,13 @@ export const answerProjectsLocationsDataStoresServingConfigs: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10080,
-    __c315,
+    10112,
+    __c316,
     0,
   ) as any as S.Schema<AnswerProjectsLocationsDataStoresServingConfigsRequest>,
   output: __S(
-    8797,
-    __c274,
+    8829,
+    __c275,
     29,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswerQueryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -8028,11 +8040,11 @@ export const batchCreateProjectsLocationsCollectionsDataStoresSiteSearchEngineTa
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10432,
-    __c326,
+    10464,
+    __c327,
     0,
   ) as any as S.Schema<BatchCreateProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8055,11 +8067,11 @@ export const batchCreateProjectsLocationsDataStoresSiteSearchEngineTargetSites: 
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10880,
-    __c340,
+    10912,
+    __c341,
     0,
   ) as any as S.Schema<BatchCreateProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8080,13 +8092,13 @@ export const batchGetDocumentsMetadataProjectsLocationsCollectionsDataStoresBran
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11296,
-    __c353,
+    11328,
+    __c354,
     0,
   ) as any as S.Schema<BatchGetDocumentsMetadataProjectsLocationsCollectionsDataStoresBranchesRequest>,
   output: __S(
-    11331,
-    __c354,
+    11363,
+    __c355,
     3,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaBatchGetDocumentsMetadataResponse>,
   errors: [NotFound, Forbidden],
@@ -8114,8 +8126,8 @@ export const batchGetDocumentsMetadataProjectsLocationsDataStoresBranches: API.O
     0,
   ) as any as S.Schema<BatchGetDocumentsMetadataProjectsLocationsDataStoresBranchesRequest>,
   output: __S(
-    11331,
-    __c354,
+    11363,
+    __c355,
     3,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaBatchGetDocumentsMetadataResponse>,
   errors: [NotFound, Forbidden],
@@ -8144,7 +8156,7 @@ export const batchUpdateUserLicensesProjectsLocationsUserStores: API.OperationMe
     __c11,
     2,
   ) as any as S.Schema<BatchUpdateUserLicensesProjectsLocationsUserStoresRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8171,7 +8183,7 @@ export const batchVerifyTargetSitesProjectsLocationsCollectionsDataStoresSiteSea
     __c23,
     0,
   ) as any as S.Schema<BatchVerifyTargetSitesProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8583,11 +8595,11 @@ export const createProjectsLocationsCollectionsDataStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7328,
-    __c229,
+    7360,
+    __c230,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsDataStoresRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8610,8 +8622,8 @@ export const createProjectsLocationsCollectionsDataStoresBranchesDocuments: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7840,
-    __c245,
+    7872,
+    __c246,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest>,
   output: __S(4423, __c138, 7) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDocument>,
@@ -8637,11 +8649,11 @@ export const createProjectsLocationsCollectionsDataStoresControls: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7872,
-    __c246,
+    7904,
+    __c247,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsDataStoresControlsRequest>,
-  output: __S(7919, __c247, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
+  output: __S(7951, __c248, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8664,8 +8676,8 @@ export const createProjectsLocationsCollectionsDataStoresConversations: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7968,
-    __c249,
+    8000,
+    __c250,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsDataStoresConversationsRequest>,
   output: __S(6023, __c188, 7) as any as S.Schema<GoogleCloudDiscoveryengineV1betaConversation>,
@@ -8691,11 +8703,11 @@ export const createProjectsLocationsCollectionsDataStoresSchemas: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8000,
-    __c250,
+    8032,
+    __c251,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsDataStoresSchemasRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8718,11 +8730,11 @@ export const createProjectsLocationsCollectionsDataStoresServingConfigs: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8032,
-    __c251,
+    8064,
+    __c252,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsDataStoresServingConfigsRequest>,
-  output: __S(8069, __c252, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
+  output: __S(8101, __c253, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8745,11 +8757,11 @@ export const createProjectsLocationsCollectionsDataStoresSessions: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8128,
-    __c254,
+    8160,
+    __c255,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsDataStoresSessionsRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
+  output: __S(8930, __c279, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8772,11 +8784,11 @@ export const createProjectsLocationsCollectionsDataStoresSiteSearchEngineSitemap
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8160,
-    __c255,
+    8192,
+    __c256,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsDataStoresSiteSearchEngineSitemapsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8799,11 +8811,11 @@ export const createProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetS
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8224,
-    __c257,
+    8256,
+    __c258,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8825,8 +8837,8 @@ export const createProjectsLocationsCollectionsEngines: API.OperationMethod<
   CreateProjectsLocationsCollectionsEnginesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<CreateProjectsLocationsCollectionsEnginesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(8288, __c259, 0) as any as S.Schema<CreateProjectsLocationsCollectionsEnginesRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8849,11 +8861,11 @@ export const createProjectsLocationsCollectionsEnginesAssistants: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8352,
-    __c261,
+    8384,
+    __c262,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsEnginesAssistantsRequest>,
-  output: __S(8394, __c262, 10) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAssistant>,
+  output: __S(8426, __c263, 10) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAssistant>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8877,11 +8889,11 @@ export const createProjectsLocationsCollectionsEnginesControls: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8416,
-    __c263,
+    8448,
+    __c264,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsEnginesControlsRequest>,
-  output: __S(7919, __c247, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
+  output: __S(7951, __c248, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8904,8 +8916,8 @@ export const createProjectsLocationsCollectionsEnginesConversations: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8448,
-    __c264,
+    8480,
+    __c265,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsEnginesConversationsRequest>,
   output: __S(6023, __c188, 7) as any as S.Schema<GoogleCloudDiscoveryengineV1betaConversation>,
@@ -8931,11 +8943,11 @@ export const createProjectsLocationsCollectionsEnginesServingConfigs: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9184,
-    __c287,
+    9216,
+    __c288,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsEnginesServingConfigsRequest>,
-  output: __S(8069, __c252, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
+  output: __S(8101, __c253, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8958,11 +8970,11 @@ export const createProjectsLocationsCollectionsEnginesSessions: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9216,
-    __c288,
+    9248,
+    __c289,
     0,
   ) as any as S.Schema<CreateProjectsLocationsCollectionsEnginesSessionsRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
+  output: __S(8930, __c279, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8984,8 +8996,8 @@ export const createProjectsLocationsDataStores: API.OperationMethod<
   CreateProjectsLocationsDataStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<CreateProjectsLocationsDataStoresRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(9280, __c290, 0) as any as S.Schema<CreateProjectsLocationsDataStoresRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9008,8 +9020,8 @@ export const createProjectsLocationsDataStoresBranchesDocuments: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9280,
-    __c290,
+    9312,
+    __c291,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDataStoresBranchesDocumentsRequest>,
   output: __S(4423, __c138, 7) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDocument>,
@@ -9034,8 +9046,8 @@ export const createProjectsLocationsDataStoresControls: API.OperationMethod<
   CreateProjectsLocationsDataStoresControlsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<CreateProjectsLocationsDataStoresControlsRequest>,
-  output: __S(7919, __c247, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
+  input: __S(9344, __c292, 0) as any as S.Schema<CreateProjectsLocationsDataStoresControlsRequest>,
+  output: __S(7951, __c248, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9058,8 +9070,8 @@ export const createProjectsLocationsDataStoresConversations: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9344,
-    __c292,
+    9376,
+    __c293,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDataStoresConversationsRequest>,
   output: __S(6023, __c188, 7) as any as S.Schema<GoogleCloudDiscoveryengineV1betaConversation>,
@@ -9084,8 +9096,8 @@ export const createProjectsLocationsDataStoresSchemas: API.OperationMethod<
   CreateProjectsLocationsDataStoresSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<CreateProjectsLocationsDataStoresSchemasRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(9408, __c294, 0) as any as S.Schema<CreateProjectsLocationsDataStoresSchemasRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9108,11 +9120,11 @@ export const createProjectsLocationsDataStoresServingConfigs: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9408,
-    __c294,
+    9440,
+    __c295,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDataStoresServingConfigsRequest>,
-  output: __S(8069, __c252, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
+  output: __S(8101, __c253, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9134,8 +9146,8 @@ export const createProjectsLocationsDataStoresSessions: API.OperationMethod<
   CreateProjectsLocationsDataStoresSessionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<CreateProjectsLocationsDataStoresSessionsRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
+  input: __S(9472, __c296, 0) as any as S.Schema<CreateProjectsLocationsDataStoresSessionsRequest>,
+  output: __S(8930, __c279, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9158,11 +9170,11 @@ export const createProjectsLocationsDataStoresSiteSearchEngineSitemaps: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9472,
-    __c296,
+    9504,
+    __c297,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDataStoresSiteSearchEngineSitemapsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9185,11 +9197,11 @@ export const createProjectsLocationsDataStoresSiteSearchEngineTargetSites: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9536,
-    __c298,
+    9568,
+    __c299,
     0,
   ) as any as S.Schema<CreateProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9211,8 +9223,8 @@ export const createProjectsLocationsEvaluations: API.OperationMethod<
   CreateProjectsLocationsEvaluationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c299, 0) as any as S.Schema<CreateProjectsLocationsEvaluationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(9600, __c300, 0) as any as S.Schema<CreateProjectsLocationsEvaluationsRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9236,13 +9248,13 @@ export const createProjectsLocationsIdentityMappingStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9696,
-    __c303,
+    9728,
+    __c304,
     0,
   ) as any as S.Schema<CreateProjectsLocationsIdentityMappingStoresRequest>,
   output: __S(
-    9728,
-    __c304,
+    9760,
+    __c305,
     0,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaIdentityMappingStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -9266,8 +9278,8 @@ export const createProjectsLocationsLicenseConfigs: API.OperationMethod<
   CreateProjectsLocationsLicenseConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<CreateProjectsLocationsLicenseConfigsRequest>,
-  output: __S(9792, __c306, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaLicenseConfig>,
+  input: __S(9792, __c306, 0) as any as S.Schema<CreateProjectsLocationsLicenseConfigsRequest>,
+  output: __S(9824, __c307, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaLicenseConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9289,8 +9301,8 @@ export const createProjectsLocationsSampleQuerySets: API.OperationMethod<
   CreateProjectsLocationsSampleQuerySetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c307, 0) as any as S.Schema<CreateProjectsLocationsSampleQuerySetsRequest>,
-  output: __S(9856, __c308, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuerySet>,
+  input: __S(9856, __c308, 0) as any as S.Schema<CreateProjectsLocationsSampleQuerySetsRequest>,
+  output: __S(9888, __c309, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuerySet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9313,11 +9325,11 @@ export const createProjectsLocationsSampleQuerySetsSampleQueries: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9888,
-    __c309,
+    9920,
+    __c310,
     0,
   ) as any as S.Schema<CreateProjectsLocationsSampleQuerySetsSampleQueriesRequest>,
-  output: __S(9923, __c310, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuery>,
+  output: __S(9955, __c311, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuery>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9339,8 +9351,8 @@ export const deleteProjectsLocationsCmekConfigs: API.OperationMethod<
   DeleteProjectsLocationsCmekConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<DeleteProjectsLocationsCmekConfigsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(9984, __c312, 0) as any as S.Schema<DeleteProjectsLocationsCmekConfigsRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9363,11 +9375,11 @@ export const deleteProjectsLocationsCollectionsDataStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9984,
-    __c312,
+    10016,
+    __c313,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsDataStoresRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9390,8 +9402,8 @@ export const deleteProjectsLocationsCollectionsDataStoresBranchesDocuments: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10016,
-    __c313,
+    10048,
+    __c314,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9417,8 +9429,8 @@ export const deleteProjectsLocationsCollectionsDataStoresControls: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10048,
-    __c314,
+    10080,
+    __c315,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsDataStoresControlsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9444,8 +9456,8 @@ export const deleteProjectsLocationsCollectionsDataStoresConversations: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10112,
-    __c316,
+    10144,
+    __c317,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsDataStoresConversationsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9471,11 +9483,11 @@ export const deleteProjectsLocationsCollectionsDataStoresSchemas: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10144,
-    __c317,
+    10176,
+    __c318,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsDataStoresSchemasRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9498,8 +9510,8 @@ export const deleteProjectsLocationsCollectionsDataStoresServingConfigs: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10176,
-    __c318,
+    10208,
+    __c319,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsDataStoresServingConfigsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9525,8 +9537,8 @@ export const deleteProjectsLocationsCollectionsDataStoresSessions: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10208,
-    __c319,
+    10240,
+    __c320,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsDataStoresSessionsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9552,11 +9564,11 @@ export const deleteProjectsLocationsCollectionsDataStoresSiteSearchEngineSitemap
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10240,
-    __c320,
+    10272,
+    __c321,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsDataStoresSiteSearchEngineSitemapsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9579,11 +9591,11 @@ export const deleteProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetS
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10272,
-    __c321,
+    10304,
+    __c322,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9605,8 +9617,8 @@ export const deleteProjectsLocationsCollectionsEngines: API.OperationMethod<
   DeleteProjectsLocationsCollectionsEnginesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c322, 0) as any as S.Schema<DeleteProjectsLocationsCollectionsEnginesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(10336, __c323, 0) as any as S.Schema<DeleteProjectsLocationsCollectionsEnginesRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9629,8 +9641,8 @@ export const deleteProjectsLocationsCollectionsEnginesAssistants: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10336,
-    __c323,
+    10368,
+    __c324,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsEnginesAssistantsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9657,8 +9669,8 @@ export const deleteProjectsLocationsCollectionsEnginesControls: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10368,
-    __c324,
+    10400,
+    __c325,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsEnginesControlsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9684,8 +9696,8 @@ export const deleteProjectsLocationsCollectionsEnginesConversations: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10400,
-    __c325,
+    10432,
+    __c326,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsEnginesConversationsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9711,8 +9723,8 @@ export const deleteProjectsLocationsCollectionsEnginesServingConfigs: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10560,
-    __c330,
+    10592,
+    __c331,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsEnginesServingConfigsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9738,8 +9750,8 @@ export const deleteProjectsLocationsCollectionsEnginesSessions: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10592,
-    __c331,
+    10624,
+    __c332,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsCollectionsEnginesSessionsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9764,8 +9776,8 @@ export const deleteProjectsLocationsDataStores: API.OperationMethod<
   DeleteProjectsLocationsDataStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10624, __c332, 0) as any as S.Schema<DeleteProjectsLocationsDataStoresRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(10656, __c333, 0) as any as S.Schema<DeleteProjectsLocationsDataStoresRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9788,8 +9800,8 @@ export const deleteProjectsLocationsDataStoresBranchesDocuments: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10656,
-    __c333,
+    10688,
+    __c334,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDataStoresBranchesDocumentsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9814,7 +9826,7 @@ export const deleteProjectsLocationsDataStoresControls: API.OperationMethod<
   DeleteProjectsLocationsDataStoresControlsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10688, __c334, 0) as any as S.Schema<DeleteProjectsLocationsDataStoresControlsRequest>,
+  input: __S(10720, __c335, 0) as any as S.Schema<DeleteProjectsLocationsDataStoresControlsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -9838,8 +9850,8 @@ export const deleteProjectsLocationsDataStoresConversations: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10720,
-    __c335,
+    10752,
+    __c336,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDataStoresConversationsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9864,8 +9876,8 @@ export const deleteProjectsLocationsDataStoresSchemas: API.OperationMethod<
   DeleteProjectsLocationsDataStoresSchemasError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10752, __c336, 0) as any as S.Schema<DeleteProjectsLocationsDataStoresSchemasRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(10784, __c337, 0) as any as S.Schema<DeleteProjectsLocationsDataStoresSchemasRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9888,8 +9900,8 @@ export const deleteProjectsLocationsDataStoresServingConfigs: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10784,
-    __c337,
+    10816,
+    __c338,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDataStoresServingConfigsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -9914,7 +9926,7 @@ export const deleteProjectsLocationsDataStoresSessions: API.OperationMethod<
   DeleteProjectsLocationsDataStoresSessionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c338, 0) as any as S.Schema<DeleteProjectsLocationsDataStoresSessionsRequest>,
+  input: __S(10848, __c339, 0) as any as S.Schema<DeleteProjectsLocationsDataStoresSessionsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -9938,11 +9950,11 @@ export const deleteProjectsLocationsDataStoresSiteSearchEngineSitemaps: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10848,
-    __c339,
+    10880,
+    __c340,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDataStoresSiteSearchEngineSitemapsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9965,11 +9977,11 @@ export const deleteProjectsLocationsDataStoresSiteSearchEngineTargetSites: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10912,
-    __c341,
+    10944,
+    __c342,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9992,11 +10004,11 @@ export const deleteProjectsLocationsIdentityMappingStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10944,
-    __c342,
+    10976,
+    __c343,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsIdentityMappingStoresRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10018,7 +10030,7 @@ export const deleteProjectsLocationsSampleQuerySets: API.OperationMethod<
   DeleteProjectsLocationsSampleQuerySetsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10976, __c343, 0) as any as S.Schema<DeleteProjectsLocationsSampleQuerySetsRequest>,
+  input: __S(11008, __c344, 0) as any as S.Schema<DeleteProjectsLocationsSampleQuerySetsRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -10042,8 +10054,8 @@ export const deleteProjectsLocationsSampleQuerySetsSampleQueries: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11008,
-    __c344,
+    11040,
+    __c345,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsSampleQuerySetsSampleQueriesRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GoogleProtobufEmpty>,
@@ -10069,11 +10081,11 @@ export const disableAdvancedSiteSearchProjectsLocationsCollectionsDataStoresSite
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11040,
-    __c345,
+    11072,
+    __c346,
     0,
   ) as any as S.Schema<DisableAdvancedSiteSearchProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10096,11 +10108,11 @@ export const disableAdvancedSiteSearchProjectsLocationsDataStoresSiteSearchEngin
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11072,
-    __c346,
+    11104,
+    __c347,
     0,
   ) as any as S.Schema<DisableAdvancedSiteSearchProjectsLocationsDataStoresSiteSearchEngineRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10123,13 +10135,13 @@ export const distributeLicenseConfigBillingAccountsBillingAccountLicenseConfigs:
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11105,
-    __c347,
+    11137,
+    __c348,
     1,
   ) as any as S.Schema<DistributeLicenseConfigBillingAccountsBillingAccountLicenseConfigsRequest>,
   output: __S(
-    11136,
-    __c348,
+    11168,
+    __c349,
     0,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDistributeLicenseConfigResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -10154,11 +10166,11 @@ export const enableAdvancedSiteSearchProjectsLocationsCollectionsDataStoresSiteS
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11168,
-    __c349,
+    11200,
+    __c350,
     0,
   ) as any as S.Schema<EnableAdvancedSiteSearchProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10181,11 +10193,11 @@ export const enableAdvancedSiteSearchProjectsLocationsDataStoresSiteSearchEngine
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11200,
-    __c350,
+    11232,
+    __c351,
     0,
   ) as any as S.Schema<EnableAdvancedSiteSearchProjectsLocationsDataStoresSiteSearchEngineRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10207,13 +10219,13 @@ export const fetchDomainVerificationStatusProjectsLocationsCollectionsDataStores
   GoogleCloudDiscoveryengineV1betaFetchDomainVerificationStatusResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    11232,
-    __c351,
+    11264,
+    __c352,
     0,
   ) as any as S.Schema<FetchDomainVerificationStatusProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest>,
   output: __S(
-    11233,
-    __c351,
+    11265,
+    __c352,
     1,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaFetchDomainVerificationStatusResponse>,
   errors: [NotFound, Forbidden],
@@ -10237,13 +10249,13 @@ export const fetchProjectsLocationsCollectionsDataStoresSiteSearchEngineSitemaps
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11360,
-    __c355,
+    11392,
+    __c356,
     0,
   ) as any as S.Schema<FetchProjectsLocationsCollectionsDataStoresSiteSearchEngineSitemapsRequest>,
   output: __S(
-    11394,
-    __c356,
+    11426,
+    __c357,
     2,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaFetchSitemapsResponse>,
   errors: [NotFound, Forbidden],
@@ -10266,13 +10278,13 @@ export const fetchProjectsLocationsDataStoresSiteSearchEngineSitemaps: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11424,
-    __c357,
+    11456,
+    __c358,
     0,
   ) as any as S.Schema<FetchProjectsLocationsDataStoresSiteSearchEngineSitemapsRequest>,
   output: __S(
-    11394,
-    __c356,
+    11426,
+    __c357,
     2,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaFetchSitemapsResponse>,
   errors: [NotFound, Forbidden],
@@ -10291,8 +10303,8 @@ export const getAclConfigProjectsLocations: API.OperationMethod<
   GetAclConfigProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<GetAclConfigProjectsLocationsRequest>,
-  output: __S(11520, __c360, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAclConfig>,
+  input: __S(11488, __c359, 0) as any as S.Schema<GetAclConfigProjectsLocationsRequest>,
+  output: __S(11552, __c361, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAclConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10309,8 +10321,8 @@ export const getCmekConfigProjectsLocations: API.OperationMethod<
   GetCmekConfigProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11552, __c361, 0) as any as S.Schema<GetCmekConfigProjectsLocationsRequest>,
-  output: __S(7426, __c232, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaCmekConfig>,
+  input: __S(11584, __c362, 0) as any as S.Schema<GetCmekConfigProjectsLocationsRequest>,
+  output: __S(7458, __c233, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaCmekConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10331,11 +10343,11 @@ export const getIamPolicyProjectsLocationsCollectionsDataStores: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11584,
-    __c362,
+    11616,
+    __c363,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsCollectionsDataStoresRequest>,
-  output: __S(11619, __c363, 3) as any as S.Schema<GoogleIamV1Policy>,
+  output: __S(11651, __c364, 3) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10356,11 +10368,11 @@ export const getIamPolicyProjectsLocationsCollectionsEngines: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11648,
-    __c364,
+    11680,
+    __c365,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsCollectionsEnginesRequest>,
-  output: __S(11619, __c363, 3) as any as S.Schema<GoogleIamV1Policy>,
+  output: __S(11651, __c364, 3) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10377,8 +10389,8 @@ export const getIamPolicyProjectsLocationsDataStores: API.OperationMethod<
   GetIamPolicyProjectsLocationsDataStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11680, __c365, 0) as any as S.Schema<GetIamPolicyProjectsLocationsDataStoresRequest>,
-  output: __S(11619, __c363, 3) as any as S.Schema<GoogleIamV1Policy>,
+  input: __S(11712, __c366, 0) as any as S.Schema<GetIamPolicyProjectsLocationsDataStoresRequest>,
+  output: __S(11651, __c364, 3) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10395,8 +10407,8 @@ export const getProjectsLocationsCmekConfigs: API.OperationMethod<
   GetProjectsLocationsCmekConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11712, __c366, 0) as any as S.Schema<GetProjectsLocationsCmekConfigsRequest>,
-  output: __S(7426, __c232, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaCmekConfig>,
+  input: __S(11744, __c367, 0) as any as S.Schema<GetProjectsLocationsCmekConfigsRequest>,
+  output: __S(7458, __c233, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaCmekConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10417,11 +10429,11 @@ export const getProjectsLocationsCollectionsDataConnectorOperations: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11744,
-    __c367,
+    11776,
+    __c368,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataConnectorOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10438,8 +10450,8 @@ export const getProjectsLocationsCollectionsDataStores: API.OperationMethod<
   GetProjectsLocationsCollectionsDataStoresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11776, __c368, 0) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresRequest>,
-  output: __S(7507, __c234, 19) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDataStore>,
+  input: __S(11808, __c369, 0) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresRequest>,
+  output: __S(7539, __c235, 19) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDataStore>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10489,7 +10501,7 @@ export const getProjectsLocationsCollectionsDataStoresBranchesOperations: API.Op
     __c2,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresBranchesOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10514,7 +10526,7 @@ export const getProjectsLocationsCollectionsDataStoresControls: API.OperationMet
     __c3,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresControlsRequest>,
-  output: __S(7919, __c247, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
+  output: __S(7951, __c248, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10564,7 +10576,7 @@ export const getProjectsLocationsCollectionsDataStoresModelsOperations: API.Oper
     __c5,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresModelsOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10589,7 +10601,7 @@ export const getProjectsLocationsCollectionsDataStoresOperations: API.OperationM
     __c6,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10614,7 +10626,7 @@ export const getProjectsLocationsCollectionsDataStoresSchemas: API.OperationMeth
     __c7,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresSchemasRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSchema>,
+  output: __S(7392, __c231, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSchema>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10639,7 +10651,7 @@ export const getProjectsLocationsCollectionsDataStoresSchemasOperations: API.Ope
     __c8,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresSchemasOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10664,7 +10676,7 @@ export const getProjectsLocationsCollectionsDataStoresServingConfigs: API.Operat
     __c9,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresServingConfigsRequest>,
-  output: __S(8069, __c252, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
+  output: __S(8101, __c253, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10689,7 +10701,7 @@ export const getProjectsLocationsCollectionsDataStoresSessions: API.OperationMet
     __c10,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresSessionsRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
+  output: __S(8930, __c279, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10714,7 +10726,7 @@ export const getProjectsLocationsCollectionsDataStoresSessionsAnswers: API.Opera
     __c13,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresSessionsAnswersRequest>,
-  output: __S(8833, __c276, 1) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswer>,
+  output: __S(8865, __c277, 1) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10739,7 +10751,7 @@ export const getProjectsLocationsCollectionsDataStoresSiteSearchEngineOperations
     __c14,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresSiteSearchEngineOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10764,7 +10776,7 @@ export const getProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSite
     __c15,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10531, __c329, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaTargetSite>,
+  output: __S(10563, __c330, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaTargetSite>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10789,7 +10801,7 @@ export const getProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSite
     __c16,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10807,7 +10819,7 @@ export const getProjectsLocationsCollectionsEngines: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetProjectsLocationsCollectionsEnginesRequest>,
-  output: __S(8341, __c260, 21) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEngine>,
+  output: __S(8373, __c261, 21) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEngine>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10832,7 +10844,7 @@ export const getProjectsLocationsCollectionsEnginesAssistants: API.OperationMeth
     __c18,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsEnginesAssistantsRequest>,
-  output: __S(8394, __c262, 10) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAssistant>,
+  output: __S(8426, __c263, 10) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAssistant>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10857,7 +10869,7 @@ export const getProjectsLocationsCollectionsEnginesAssistantsAgentsOperations: A
     __c19,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsEnginesAssistantsAgentsOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10879,7 +10891,7 @@ export const getProjectsLocationsCollectionsEnginesControls: API.OperationMethod
     __c20,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsEnginesControlsRequest>,
-  output: __S(7919, __c247, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
+  output: __S(7951, __c248, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10929,7 +10941,7 @@ export const getProjectsLocationsCollectionsEnginesOperations: API.OperationMeth
     __c22,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsEnginesOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10954,7 +10966,7 @@ export const getProjectsLocationsCollectionsEnginesServingConfigs: API.Operation
     __c25,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsEnginesServingConfigsRequest>,
-  output: __S(8069, __c252, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
+  output: __S(8101, __c253, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10976,7 +10988,7 @@ export const getProjectsLocationsCollectionsEnginesSessions: API.OperationMethod
     __c26,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsEnginesSessionsRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
+  output: __S(8930, __c279, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11001,7 +11013,7 @@ export const getProjectsLocationsCollectionsEnginesSessionsAnswers: API.Operatio
     __c27,
     0,
   ) as any as S.Schema<GetProjectsLocationsCollectionsEnginesSessionsAnswersRequest>,
-  output: __S(8833, __c276, 1) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswer>,
+  output: __S(8865, __c277, 1) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11019,7 +11031,7 @@ export const getProjectsLocationsCollectionsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<GetProjectsLocationsCollectionsOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11037,7 +11049,7 @@ export const getProjectsLocationsDataStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<GetProjectsLocationsDataStoresRequest>,
-  output: __S(7507, __c234, 19) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDataStore>,
+  output: __S(7539, __c235, 19) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDataStore>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11087,7 +11099,7 @@ export const getProjectsLocationsDataStoresBranchesOperations: API.OperationMeth
     __c31,
     0,
   ) as any as S.Schema<GetProjectsLocationsDataStoresBranchesOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11105,7 +11117,7 @@ export const getProjectsLocationsDataStoresControls: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<GetProjectsLocationsDataStoresControlsRequest>,
-  output: __S(7919, __c247, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
+  output: __S(7951, __c248, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11145,7 +11157,7 @@ export const getProjectsLocationsDataStoresModelsOperations: API.OperationMethod
     __c34,
     0,
   ) as any as S.Schema<GetProjectsLocationsDataStoresModelsOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11163,7 +11175,7 @@ export const getProjectsLocationsDataStoresOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<GetProjectsLocationsDataStoresOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11181,7 +11193,7 @@ export const getProjectsLocationsDataStoresSchemas: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<GetProjectsLocationsDataStoresSchemasRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSchema>,
+  output: __S(7392, __c231, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSchema>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11203,7 +11215,7 @@ export const getProjectsLocationsDataStoresServingConfigs: API.OperationMethod<
     __c38,
     0,
   ) as any as S.Schema<GetProjectsLocationsDataStoresServingConfigsRequest>,
-  output: __S(8069, __c252, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
+  output: __S(8101, __c253, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11221,7 +11233,7 @@ export const getProjectsLocationsDataStoresSessions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<GetProjectsLocationsDataStoresSessionsRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
+  output: __S(8930, __c279, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11243,7 +11255,7 @@ export const getProjectsLocationsDataStoresSessionsAnswers: API.OperationMethod<
     __c40,
     0,
   ) as any as S.Schema<GetProjectsLocationsDataStoresSessionsAnswersRequest>,
-  output: __S(8833, __c276, 1) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswer>,
+  output: __S(8865, __c277, 1) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswer>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11268,7 +11280,7 @@ export const getProjectsLocationsDataStoresSiteSearchEngineTargetSites: API.Oper
     __c41,
     0,
   ) as any as S.Schema<GetProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10531, __c329, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaTargetSite>,
+  output: __S(10563, __c330, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaTargetSite>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11286,7 +11298,7 @@ export const getProjectsLocationsEvaluations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<GetProjectsLocationsEvaluationsRequest>,
-  output: __S(9602, __c300, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEvaluation>,
+  output: __S(9634, __c301, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEvaluation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11304,7 +11316,7 @@ export const getProjectsLocationsEvaluationsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<GetProjectsLocationsEvaluationsOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11323,8 +11335,8 @@ export const getProjectsLocationsIdentityMappingStores: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<GetProjectsLocationsIdentityMappingStoresRequest>,
   output: __S(
-    9728,
-    __c304,
+    9760,
+    __c305,
     0,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaIdentityMappingStore>,
   errors: [NotFound, Forbidden],
@@ -11351,7 +11363,7 @@ export const getProjectsLocationsIdentityMappingStoresOperations: API.OperationM
     __c45,
     0,
   ) as any as S.Schema<GetProjectsLocationsIdentityMappingStoresOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11369,7 +11381,7 @@ export const getProjectsLocationsLicenseConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<GetProjectsLocationsLicenseConfigsRequest>,
-  output: __S(9792, __c306, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaLicenseConfig>,
+  output: __S(9824, __c307, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaLicenseConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11387,7 +11399,7 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11405,7 +11417,7 @@ export const getProjectsLocationsPodcastsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<GetProjectsLocationsPodcastsOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11423,7 +11435,7 @@ export const getProjectsLocationsSampleQuerySets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<GetProjectsLocationsSampleQuerySetsRequest>,
-  output: __S(9856, __c308, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuerySet>,
+  output: __S(9888, __c309, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuerySet>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11445,7 +11457,7 @@ export const getProjectsLocationsSampleQuerySetsOperations: API.OperationMethod<
     __c51,
     0,
   ) as any as S.Schema<GetProjectsLocationsSampleQuerySetsOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11470,7 +11482,7 @@ export const getProjectsLocationsSampleQuerySetsSampleQueries: API.OperationMeth
     __c52,
     0,
   ) as any as S.Schema<GetProjectsLocationsSampleQuerySetsSampleQueriesRequest>,
-  output: __S(9923, __c310, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuery>,
+  output: __S(9955, __c311, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuery>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11506,7 +11518,7 @@ export const getProjectsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<GetProjectsOperationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11531,7 +11543,7 @@ export const getSiteSearchEngineProjectsLocationsCollectionsDataStores: API.Oper
     __c56,
     0,
   ) as any as S.Schema<GetSiteSearchEngineProjectsLocationsCollectionsDataStoresRequest>,
-  output: __S(8288, __c259, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSiteSearchEngine>,
+  output: __S(8320, __c260, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSiteSearchEngine>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11553,7 +11565,7 @@ export const getSiteSearchEngineProjectsLocationsDataStores: API.OperationMethod
     __c57,
     0,
   ) as any as S.Schema<GetSiteSearchEngineProjectsLocationsDataStoresRequest>,
-  output: __S(8288, __c259, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSiteSearchEngine>,
+  output: __S(8320, __c260, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSiteSearchEngine>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11580,7 +11592,7 @@ export const importIdentityMappingsProjectsLocationsIdentityMappingStores: API.O
     __c59,
     1,
   ) as any as S.Schema<ImportIdentityMappingsProjectsLocationsIdentityMappingStoresRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11607,7 +11619,7 @@ export const importProjectsLocationsCollectionsDataStoresBranchesDocuments: API.
     __c62,
     0,
   ) as any as S.Schema<ImportProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11635,7 +11647,7 @@ export const importProjectsLocationsCollectionsDataStoresCompletionSuggestions: 
     __c68,
     0,
   ) as any as S.Schema<ImportProjectsLocationsCollectionsDataStoresCompletionSuggestionsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11663,7 +11675,7 @@ export const importProjectsLocationsCollectionsDataStoresSuggestionDenyListEntri
     __c70,
     0,
   ) as any as S.Schema<ImportProjectsLocationsCollectionsDataStoresSuggestionDenyListEntriesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11691,7 +11703,7 @@ export const importProjectsLocationsCollectionsDataStoresUserEvents: API.Operati
     __c72,
     0,
   ) as any as S.Schema<ImportProjectsLocationsCollectionsDataStoresUserEventsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11719,7 +11731,7 @@ export const importProjectsLocationsDataStoresBranchesDocuments: API.OperationMe
     __c75,
     0,
   ) as any as S.Schema<ImportProjectsLocationsDataStoresBranchesDocumentsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11747,7 +11759,7 @@ export const importProjectsLocationsDataStoresCompletionSuggestions: API.Operati
     __c76,
     0,
   ) as any as S.Schema<ImportProjectsLocationsDataStoresCompletionSuggestionsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11775,7 +11787,7 @@ export const importProjectsLocationsDataStoresSuggestionDenyListEntries: API.Ope
     __c77,
     0,
   ) as any as S.Schema<ImportProjectsLocationsDataStoresSuggestionDenyListEntriesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11799,7 +11811,7 @@ export const importProjectsLocationsDataStoresUserEvents: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<ImportProjectsLocationsDataStoresUserEventsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11827,7 +11839,7 @@ export const importProjectsLocationsSampleQuerySetsSampleQueries: API.OperationM
     __c79,
     2,
   ) as any as S.Schema<ImportProjectsLocationsSampleQuerySetsSampleQueriesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11850,7 +11862,7 @@ export const importProjectsLocationsUserEvents: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<ImportProjectsLocationsUserEventsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13202,7 +13214,7 @@ export const patchProjectsLocationsCmekConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4864, __c152, 0) as any as S.Schema<PatchProjectsLocationsCmekConfigsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13229,7 +13241,7 @@ export const patchProjectsLocationsCollectionsDataStores: API.OperationMethod<
     __c153,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsDataStoresRequest>,
-  output: __S(7507, __c234, 19) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDataStore>,
+  output: __S(7539, __c235, 19) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDataStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13283,7 +13295,7 @@ export const patchProjectsLocationsCollectionsDataStoresControls: API.OperationM
     __c155,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsDataStoresControlsRequest>,
-  output: __S(7919, __c247, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
+  output: __S(7951, __c248, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13337,7 +13349,7 @@ export const patchProjectsLocationsCollectionsDataStoresSchemas: API.OperationMe
     __c157,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsDataStoresSchemasRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13364,7 +13376,7 @@ export const patchProjectsLocationsCollectionsDataStoresServingConfigs: API.Oper
     __c158,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsDataStoresServingConfigsRequest>,
-  output: __S(8069, __c252, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
+  output: __S(8101, __c253, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13391,7 +13403,7 @@ export const patchProjectsLocationsCollectionsDataStoresSessions: API.OperationM
     __c159,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsDataStoresSessionsRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
+  output: __S(8930, __c279, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13418,7 +13430,7 @@ export const patchProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSi
     __c160,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13441,7 +13453,7 @@ export const patchProjectsLocationsCollectionsEngines: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5152, __c161, 0) as any as S.Schema<PatchProjectsLocationsCollectionsEnginesRequest>,
-  output: __S(8341, __c260, 21) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEngine>,
+  output: __S(8373, __c261, 21) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEngine>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13468,7 +13480,7 @@ export const patchProjectsLocationsCollectionsEnginesAssistants: API.OperationMe
     __c163,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsEnginesAssistantsRequest>,
-  output: __S(8394, __c262, 10) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAssistant>,
+  output: __S(8426, __c263, 10) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAssistant>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13496,7 +13508,7 @@ export const patchProjectsLocationsCollectionsEnginesControls: API.OperationMeth
     __c164,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsEnginesControlsRequest>,
-  output: __S(7919, __c247, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
+  output: __S(7951, __c248, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13550,7 +13562,7 @@ export const patchProjectsLocationsCollectionsEnginesServingConfigs: API.Operati
     __c166,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsEnginesServingConfigsRequest>,
-  output: __S(8069, __c252, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
+  output: __S(8101, __c253, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13577,7 +13589,7 @@ export const patchProjectsLocationsCollectionsEnginesSessions: API.OperationMeth
     __c167,
     0,
   ) as any as S.Schema<PatchProjectsLocationsCollectionsEnginesSessionsRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
+  output: __S(8930, __c279, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13600,7 +13612,7 @@ export const patchProjectsLocationsDataStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5376, __c168, 0) as any as S.Schema<PatchProjectsLocationsDataStoresRequest>,
-  output: __S(7507, __c234, 19) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDataStore>,
+  output: __S(7539, __c235, 19) as any as S.Schema<GoogleCloudDiscoveryengineV1betaDataStore>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13650,7 +13662,7 @@ export const patchProjectsLocationsDataStoresControls: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5440, __c170, 0) as any as S.Schema<PatchProjectsLocationsDataStoresControlsRequest>,
-  output: __S(7919, __c247, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
+  output: __S(7951, __c248, 15) as any as S.Schema<GoogleCloudDiscoveryengineV1betaControl>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13700,7 +13712,7 @@ export const patchProjectsLocationsDataStoresSchemas: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5504, __c172, 0) as any as S.Schema<PatchProjectsLocationsDataStoresSchemasRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13727,7 +13739,7 @@ export const patchProjectsLocationsDataStoresServingConfigs: API.OperationMethod
     __c174,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDataStoresServingConfigsRequest>,
-  output: __S(8069, __c252, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
+  output: __S(8101, __c253, 5) as any as S.Schema<GoogleCloudDiscoveryengineV1betaServingConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13750,7 +13762,7 @@ export const patchProjectsLocationsDataStoresSessions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5600, __c175, 0) as any as S.Schema<PatchProjectsLocationsDataStoresSessionsRequest>,
-  output: __S(8898, __c278, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
+  output: __S(8930, __c279, 2) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSession>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13777,7 +13789,7 @@ export const patchProjectsLocationsDataStoresSiteSearchEngineTargetSites: API.Op
     __c176,
     0,
   ) as any as S.Schema<PatchProjectsLocationsDataStoresSiteSearchEngineTargetSitesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13800,7 +13812,7 @@ export const patchProjectsLocationsLicenseConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5664, __c177, 0) as any as S.Schema<PatchProjectsLocationsLicenseConfigsRequest>,
-  output: __S(9792, __c306, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaLicenseConfig>,
+  output: __S(9824, __c307, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaLicenseConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13823,7 +13835,7 @@ export const patchProjectsLocationsSampleQuerySets: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5696, __c178, 0) as any as S.Schema<PatchProjectsLocationsSampleQuerySetsRequest>,
-  output: __S(9856, __c308, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuerySet>,
+  output: __S(9888, __c309, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuerySet>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13850,7 +13862,7 @@ export const patchProjectsLocationsSampleQuerySetsSampleQueries: API.OperationMe
     __c179,
     0,
   ) as any as S.Schema<PatchProjectsLocationsSampleQuerySetsSampleQueriesRequest>,
-  output: __S(9923, __c310, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuery>,
+  output: __S(9955, __c311, 3) as any as S.Schema<GoogleCloudDiscoveryengineV1betaSampleQuery>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13896,7 +13908,7 @@ export const pauseProjectsLocationsCollectionsEngines: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5792, __c181, 0) as any as S.Schema<PauseProjectsLocationsCollectionsEnginesRequest>,
-  output: __S(8341, __c260, 21) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEngine>,
+  output: __S(8373, __c261, 21) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEngine>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13914,7 +13926,7 @@ export const provisionProjects: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5824, __c182, 0) as any as S.Schema<ProvisionProjectsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13937,7 +13949,7 @@ export const provisionProjectsLocations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5888, __c184, 0) as any as S.Schema<ProvisionProjectsLocationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13964,7 +13976,7 @@ export const purgeIdentityMappingsProjectsLocationsIdentityMappingStores: API.Op
     __c191,
     1,
   ) as any as S.Schema<PurgeIdentityMappingsProjectsLocationsIdentityMappingStoresRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -13991,7 +14003,7 @@ export const purgeProjectsLocationsCollectionsDataStoresBranchesDocuments: API.O
     __c192,
     0,
   ) as any as S.Schema<PurgeProjectsLocationsCollectionsDataStoresBranchesDocumentsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14018,7 +14030,7 @@ export const purgeProjectsLocationsCollectionsDataStoresCompletionSuggestions: A
     __c194,
     0,
   ) as any as S.Schema<PurgeProjectsLocationsCollectionsDataStoresCompletionSuggestionsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14046,7 +14058,7 @@ export const purgeProjectsLocationsCollectionsDataStoresSuggestionDenyListEntrie
     __c195,
     0,
   ) as any as S.Schema<PurgeProjectsLocationsCollectionsDataStoresSuggestionDenyListEntriesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14074,7 +14086,7 @@ export const purgeProjectsLocationsCollectionsDataStoresUserEvents: API.Operatio
     __c196,
     0,
   ) as any as S.Schema<PurgeProjectsLocationsCollectionsDataStoresUserEventsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14101,7 +14113,7 @@ export const purgeProjectsLocationsDataStoresBranchesDocuments: API.OperationMet
     __c198,
     0,
   ) as any as S.Schema<PurgeProjectsLocationsDataStoresBranchesDocumentsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14128,7 +14140,7 @@ export const purgeProjectsLocationsDataStoresCompletionSuggestions: API.Operatio
     __c199,
     0,
   ) as any as S.Schema<PurgeProjectsLocationsDataStoresCompletionSuggestionsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14156,7 +14168,7 @@ export const purgeProjectsLocationsDataStoresSuggestionDenyListEntries: API.Oper
     __c200,
     0,
   ) as any as S.Schema<PurgeProjectsLocationsDataStoresSuggestionDenyListEntriesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14180,7 +14192,7 @@ export const purgeProjectsLocationsDataStoresUserEvents: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6432, __c201, 0) as any as S.Schema<PurgeProjectsLocationsDataStoresUserEventsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14326,7 +14338,7 @@ export const recrawlUrisProjectsLocationsCollectionsDataStoresSiteSearchEngine: 
     __c208,
     0,
   ) as any as S.Schema<RecrawlUrisProjectsLocationsCollectionsDataStoresSiteSearchEngineRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14353,7 +14365,7 @@ export const recrawlUrisProjectsLocationsDataStoresSiteSearchEngine: API.Operati
     __c210,
     0,
   ) as any as S.Schema<RecrawlUrisProjectsLocationsDataStoresSiteSearchEngineRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14376,7 +14388,7 @@ export const removeDedicatedCrawlRateProjectsLocations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6752, __c211, 0) as any as S.Schema<RemoveDedicatedCrawlRateProjectsLocationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14431,7 +14443,7 @@ export const resumeProjectsLocationsCollectionsEngines: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6816, __c213, 0) as any as S.Schema<ResumeProjectsLocationsCollectionsEnginesRequest>,
-  output: __S(8341, __c260, 21) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEngine>,
+  output: __S(8373, __c261, 21) as any as S.Schema<GoogleCloudDiscoveryengineV1betaEngine>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14459,8 +14471,8 @@ export const retractLicenseConfigBillingAccountsBillingAccountLicenseConfigs: AP
     1,
   ) as any as S.Schema<RetractLicenseConfigBillingAccountsBillingAccountLicenseConfigsRequest>,
   output: __S(
-    11136,
-    __c348,
+    11168,
+    __c349,
     0,
   ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaRetractLicenseConfigResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -14647,7 +14659,7 @@ export const setDedicatedCrawlRateProjectsLocations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7137, __c223, 1) as any as S.Schema<SetDedicatedCrawlRateProjectsLocationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14674,7 +14686,7 @@ export const setIamPolicyProjectsLocationsCollectionsDataStores: API.OperationMe
     __c224,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsCollectionsDataStoresRequest>,
-  output: __S(11619, __c363, 3) as any as S.Schema<GoogleIamV1Policy>,
+  output: __S(11651, __c364, 3) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14701,7 +14713,7 @@ export const setIamPolicyProjectsLocationsCollectionsEngines: API.OperationMetho
     __c226,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsCollectionsEnginesRequest>,
-  output: __S(11619, __c363, 3) as any as S.Schema<GoogleIamV1Policy>,
+  output: __S(11651, __c364, 3) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14724,7 +14736,7 @@ export const setIamPolicyProjectsLocationsDataStores: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7264, __c227, 0) as any as S.Schema<SetIamPolicyProjectsLocationsDataStoresRequest>,
-  output: __S(11619, __c363, 3) as any as S.Schema<GoogleIamV1Policy>,
+  output: __S(11651, __c364, 3) as any as S.Schema<GoogleIamV1Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14740,29 +14752,33 @@ export type StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigsErro
   | Conflict
   | GcpOpError;
 /** Answer query method (streaming). It takes one AnswerQueryRequest and returns multiple AnswerQueryResponse messages in a stream. */
-export const streamAnswerProjectsLocationsCollectionsDataStoresServingConfigs: API.OperationMethod<
+export const streamAnswerProjectsLocationsCollectionsDataStoresServingConfigs: API.StreamableOperationMethod<
   StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigsRequest,
-  GoogleCloudDiscoveryengineV1betaAnswerQueryResponse,
+  StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigsResponse,
   StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaAnswerQueryResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     7296,
     __c228,
     0,
   ) as any as S.Schema<StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigsRequest>,
   output: __S(
-    8797,
-    __c274,
-    29,
-  ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswerQueryResponse>,
+    7329,
+    __c229,
+    1,
+  ) as any as S.Schema<StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(8829, __c275, 29),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigs",
-}));
+})) as any;
 
 export type StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsError =
   | NotFound
@@ -14771,29 +14787,33 @@ export type StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsError =
   | Conflict
   | GcpOpError;
 /** Answer query method (streaming). It takes one AnswerQueryRequest and returns multiple AnswerQueryResponse messages in a stream. */
-export const streamAnswerProjectsLocationsCollectionsEnginesServingConfigs: API.OperationMethod<
+export const streamAnswerProjectsLocationsCollectionsEnginesServingConfigs: API.StreamableOperationMethod<
   StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsRequest,
-  GoogleCloudDiscoveryengineV1betaAnswerQueryResponse,
+  StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsResponse,
   StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaAnswerQueryResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
-    7520,
-    __c235,
+    7552,
+    __c236,
     0,
   ) as any as S.Schema<StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsRequest>,
   output: __S(
-    8797,
-    __c274,
-    29,
-  ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswerQueryResponse>,
+    7329,
+    __c229,
+    1,
+  ) as any as S.Schema<StreamAnswerProjectsLocationsCollectionsEnginesServingConfigsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(8829, __c275, 29),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "StreamAnswerProjectsLocationsCollectionsEnginesServingConfigs",
-}));
+})) as any;
 
 export type StreamAnswerProjectsLocationsDataStoresServingConfigsError =
   | NotFound
@@ -14802,29 +14822,33 @@ export type StreamAnswerProjectsLocationsDataStoresServingConfigsError =
   | Conflict
   | GcpOpError;
 /** Answer query method (streaming). It takes one AnswerQueryRequest and returns multiple AnswerQueryResponse messages in a stream. */
-export const streamAnswerProjectsLocationsDataStoresServingConfigs: API.OperationMethod<
+export const streamAnswerProjectsLocationsDataStoresServingConfigs: API.StreamableOperationMethod<
   StreamAnswerProjectsLocationsDataStoresServingConfigsRequest,
-  GoogleCloudDiscoveryengineV1betaAnswerQueryResponse,
+  StreamAnswerProjectsLocationsDataStoresServingConfigsResponse,
   StreamAnswerProjectsLocationsDataStoresServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaAnswerQueryResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
-    7552,
-    __c236,
+    7584,
+    __c237,
     0,
   ) as any as S.Schema<StreamAnswerProjectsLocationsDataStoresServingConfigsRequest>,
   output: __S(
-    8797,
-    __c274,
-    29,
-  ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAnswerQueryResponse>,
+    7329,
+    __c229,
+    1,
+  ) as any as S.Schema<StreamAnswerProjectsLocationsDataStoresServingConfigsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(8829, __c275, 29),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "StreamAnswerProjectsLocationsDataStoresServingConfigs",
-}));
+})) as any;
 
 export type StreamAssistProjectsLocationsCollectionsEnginesAssistantsError =
   | NotFound
@@ -14833,30 +14857,34 @@ export type StreamAssistProjectsLocationsCollectionsEnginesAssistantsError =
   | Conflict
   | GcpOpError;
 /** Assists the user with a query in a streaming fashion. */
-export const streamAssistProjectsLocationsCollectionsEnginesAssistants: API.OperationMethod<
+export const streamAssistProjectsLocationsCollectionsEnginesAssistants: API.StreamableOperationMethod<
   StreamAssistProjectsLocationsCollectionsEnginesAssistantsRequest,
-  GoogleCloudDiscoveryengineV1betaStreamAssistResponse,
+  StreamAssistProjectsLocationsCollectionsEnginesAssistantsResponse,
   StreamAssistProjectsLocationsCollectionsEnginesAssistantsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaStreamAssistResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
-    7592,
-    __c237,
+    7624,
+    __c238,
     8,
   ) as any as S.Schema<StreamAssistProjectsLocationsCollectionsEnginesAssistantsRequest>,
   output: __S(
-    7598,
-    __c237,
-    14,
-  ) as any as S.Schema<GoogleCloudDiscoveryengineV1betaStreamAssistResponse>,
+    7632,
+    __c238,
+    16,
+  ) as any as S.Schema<StreamAssistProjectsLocationsCollectionsEnginesAssistantsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(7630, __c238, 14),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "StreamAssistProjectsLocationsCollectionsEnginesAssistants",
   retryPolicy: { baseMs: 1000, capMs: 30000, factor: 1.3 },
-}));
+})) as any;
 
 export type TrainCustomModelProjectsLocationsCollectionsDataStoresError =
   | NotFound
@@ -14872,11 +14900,11 @@ export const trainCustomModelProjectsLocationsCollectionsDataStores: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7618,
-    __c238,
+    7650,
+    __c239,
     2,
   ) as any as S.Schema<TrainCustomModelProjectsLocationsCollectionsDataStoresRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14898,8 +14926,8 @@ export const tuneProjectsLocationsCollectionsEngines: API.OperationMethod<
   TuneProjectsLocationsCollectionsEnginesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<TuneProjectsLocationsCollectionsEnginesRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(7680, __c240, 0) as any as S.Schema<TuneProjectsLocationsCollectionsEnginesRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14921,8 +14949,8 @@ export const updateAclConfigProjectsLocations: API.OperationMethod<
   UpdateAclConfigProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<UpdateAclConfigProjectsLocationsRequest>,
-  output: __S(11520, __c360, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAclConfig>,
+  input: __S(7712, __c241, 0) as any as S.Schema<UpdateAclConfigProjectsLocationsRequest>,
+  output: __S(11552, __c361, 0) as any as S.Schema<GoogleCloudDiscoveryengineV1betaAclConfig>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14944,8 +14972,8 @@ export const updateCmekConfigProjectsLocations: API.OperationMethod<
   UpdateCmekConfigProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<UpdateCmekConfigProjectsLocationsRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(7744, __c242, 0) as any as S.Schema<UpdateCmekConfigProjectsLocationsRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -14968,8 +14996,8 @@ export const writeProjectsLocationsCollectionsDataStoresUserEvents: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7744,
-    __c242,
+    7776,
+    __c243,
     0,
   ) as any as S.Schema<WriteProjectsLocationsCollectionsDataStoresUserEventsRequest>,
   output: __S(2382, __c74, 14) as any as S.Schema<GoogleCloudDiscoveryengineV1betaUserEvent>,
@@ -14994,7 +15022,7 @@ export const writeProjectsLocationsDataStoresUserEvents: API.OperationMethod<
   WriteProjectsLocationsDataStoresUserEventsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<WriteProjectsLocationsDataStoresUserEventsRequest>,
+  input: __S(7808, __c244, 0) as any as S.Schema<WriteProjectsLocationsDataStoresUserEventsRequest>,
   output: __S(2382, __c74, 14) as any as S.Schema<GoogleCloudDiscoveryengineV1betaUserEvent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -15017,7 +15045,7 @@ export const writeProjectsLocationsUserEvents: API.OperationMethod<
   WriteProjectsLocationsUserEventsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<WriteProjectsLocationsUserEventsRequest>,
+  input: __S(7840, __c245, 0) as any as S.Schema<WriteProjectsLocationsUserEventsRequest>,
   output: __S(2382, __c74, 14) as any as S.Schema<GoogleCloudDiscoveryengineV1betaUserEvent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -15035,8 +15063,8 @@ function __c0(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          "matcher.fhirMatcher.fhirResources": S.optional(__S(9152, __c286, 0).pipe(T.Query())),
-          "matcher.urisMatcher.uris": S.optional(__S(9152, __c286, 0).pipe(T.Query())),
+          "matcher.fhirMatcher.fhirResources": S.optional(__S(9184, __c287, 0).pipe(T.Query())),
+          "matcher.urisMatcher.uris": S.optional(__S(9184, __c287, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16070,7 +16098,7 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(8544, __c267, 0)),
+          attributes: S.optional(__S(8576, __c268, 0)),
           factText: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaGroundingFact" });
@@ -16081,7 +16109,7 @@ function __c58(j: number): any {
         S.Struct({
           groundingSpec: S.optional(__S(1856, __c58, 0)),
           answerCandidate: S.optional(S.String),
-          userLabels: S.optional(__S(8544, __c267, 0)),
+          userLabels: S.optional(__S(8576, __c268, 0)),
           facts: S.optional(__S(1858, __c58, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaCheckGroundingRequest" });
@@ -16108,7 +16136,7 @@ function __c58(j: number): any {
           claimText: S.optional(S.String),
           score: S.optional(S.Number),
           endPos: S.optional(S.Number),
-          citationIndices: S.optional(__S(8512, __c266, 0)),
+          citationIndices: S.optional(__S(8544, __c267, 0)),
           startPos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaCheckGroundingResponseClaim" });
@@ -16123,7 +16151,7 @@ function __c58(j: number): any {
           chunkText: S.optional(S.String),
           index: S.optional(S.Number),
           uri: S.optional(S.String),
-          sourceMetadata: S.optional(__S(8544, __c267, 0)),
+          sourceMetadata: S.optional(__S(8576, __c268, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaFactChunk" });
     case 8:
@@ -16231,7 +16259,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inputUris: S.optional(__S(9152, __c286, 0)),
+          inputUris: S.optional(__S(9184, __c287, 0)),
           dataSchema: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaGcsSource" });
@@ -16243,7 +16271,7 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.optional(S.String),
-          partitionDate: S.optional(__S(8960, __c280, 0)),
+          partitionDate: S.optional(__S(8992, __c281, 0)),
           gcsStagingDir: S.optional(S.String),
           dataSchema: S.optional(S.String),
           tableId: S.optional(S.String),
@@ -16321,7 +16349,7 @@ function __c66(j: number): any {
           updateFromLatestPredefinedSchema: S.optional(S.Boolean),
           fhirStore: S.optional(S.String),
           gcsStagingDir: S.optional(S.String),
-          resourceTypes: S.optional(__S(9152, __c286, 0)),
+          resourceTypes: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaFhirStoreSource" });
     case 8:
@@ -16419,7 +16447,7 @@ function __c69(j: number): any {
         S.Struct({
           frequency: S.optional(S.BigInt.pipe(T.BigIntString())),
           suggestion: S.optional(S.String),
-          alternativePhrases: S.optional(__S(9152, __c286, 0)),
+          alternativePhrases: S.optional(__S(9184, __c287, 0)),
           groupScore: S.optional(S.Number),
           globalScore: S.optional(S.Number),
           groupId: S.optional(S.String),
@@ -16555,7 +16583,7 @@ function __c74(j: number): any {
           quantity: S.optional(S.Number),
           name: S.optional(S.String),
           id: S.optional(S.String),
-          promotionIds: S.optional(__S(9152, __c286, 0)),
+          promotionIds: S.optional(__S(9184, __c287, 0)),
           conversionValue: S.optional(S.Number),
           uri: S.optional(S.String),
         }),
@@ -16608,8 +16636,8 @@ function __c74(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(__S(9152, __c286, 0)),
-          numbers: S.optional(__S(8512, __c266, 0)),
+          text: S.optional(__S(9184, __c287, 0)),
+          numbers: S.optional(__S(8544, __c267, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaCustomAttribute" });
     case 9:
@@ -16617,7 +16645,7 @@ function __c74(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(__S(8864, __c277, 0)),
+          query: S.optional(__S(8896, __c278, 0)),
           questionIndex: S.optional(S.Number),
           answerQueryToken: S.optional(S.String),
           session: S.optional(S.String),
@@ -16642,7 +16670,7 @@ function __c74(j: number): any {
           dataTermsAccepted: S.optional(S.Boolean),
           modelArmorDisputeInfo: S.optional(__S(2379, __c74, 11)),
           componentVersion: S.optional(S.String),
-          reasons: S.optional(__S(8576, __c268, 0)),
+          reasons: S.optional(__S(8608, __c269, 0)),
           feedbackSource: S.optional(S.String),
           feedbackType: S.optional(S.String),
           comment: S.optional(S.String),
@@ -16667,7 +16695,7 @@ function __c74(j: number): any {
           documents: S.optional(__S(2369, __c74, 1)),
           searchInfo: S.optional(__S(2370, __c74, 2)),
           engine: S.optional(S.String),
-          userInfo: S.optional(__S(8610, __c269, 2)),
+          userInfo: S.optional(__S(8642, __c270, 2)),
           panel: S.optional(__S(2371, __c74, 3)),
           completionInfo: S.optional(__S(2372, __c74, 4)),
           panels: S.optional(__S(2373, __c74, 5)),
@@ -16677,11 +16705,11 @@ function __c74(j: number): any {
           pageInfo: S.optional(__S(2375, __c74, 7)),
           filter: S.optional(S.String),
           entity: S.optional(S.String),
-          promotionIds: S.optional(__S(9152, __c286, 0)),
+          promotionIds: S.optional(__S(9184, __c287, 0)),
           attributes: S.optional(__S(2377, __c74, 9)),
           dataStore: S.optional(S.String),
           feedback: S.optional(__S(2380, __c74, 12)),
-          tagIds: S.optional(__S(9152, __c286, 0)),
+          tagIds: S.optional(__S(9184, __c287, 0)),
           userPseudoId: S.optional(S.String),
           conversionType: S.optional(S.String),
           attributionToken: S.optional(S.String),
@@ -16813,7 +16841,7 @@ function __c79(j: number): any {
 function __c80(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9923, __c310, 3));
+      return S.Array(__S(9955, __c311, 3));
   }
 }
 function __c81(j: number): any {
@@ -16841,7 +16869,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extensions: S.optional(__S(9056, __c283, 0)),
+          extensions: S.optional(__S(9088, __c284, 0)),
           contentType: S.optional(S.String),
           data: S.optional(S.String),
         }),
@@ -16912,7 +16940,7 @@ function __c85(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsCmekConfigsRequest" });
     case 1:
-      return S.Array(__S(7426, __c232, 2));
+      return S.Array(__S(7458, __c233, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16945,12 +16973,12 @@ function __c86(j: number): any {
 function __c87(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10496, __c328, 0));
+      return S.Array(__S(10528, __c329, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           operations: S.optional(__S(2784, __c87, 0)),
-          unreachable: S.optional(__S(9152, __c286, 0)),
+          unreachable: S.optional(__S(9184, __c287, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
@@ -16979,7 +17007,7 @@ function __c88(j: number): any {
 function __c89(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7507, __c234, 19));
+      return S.Array(__S(7539, __c235, 19));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17067,7 +17095,7 @@ function __c93(j: number): any {
 function __c94(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7919, __c247, 15));
+      return S.Array(__S(7951, __c248, 15));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17237,7 +17265,7 @@ function __c101(j: number): any {
 function __c102(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7360, __c230, 0));
+      return S.Array(__S(7392, __c231, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17292,7 +17320,7 @@ function __c104(j: number): any {
 function __c105(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8069, __c252, 5));
+      return S.Array(__S(8101, __c253, 5));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17326,7 +17354,7 @@ function __c106(j: number): any {
 function __c107(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8898, __c278, 2));
+      return S.Array(__S(8930, __c279, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17387,7 +17415,7 @@ function __c110(j: number): any {
         S.Struct({
           totalSize: S.optional(S.Number),
           nextPageToken: S.optional(S.String),
-          targetSites: S.optional(__S(11264, __c352, 0)),
+          targetSites: S.optional(__S(11296, __c353, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaListTargetSitesResponse" });
   }
@@ -17435,7 +17463,7 @@ function __c112(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsCollectionsEnginesRequest" });
     case 1:
-      return S.Array(__S(8341, __c260, 21));
+      return S.Array(__S(8373, __c261, 21));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17483,7 +17511,7 @@ function __c114(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsCollectionsEnginesAssistantsRequest" });
     case 1:
-      return S.Array(__S(8394, __c262, 10));
+      return S.Array(__S(8426, __c263, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17703,7 +17731,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           suggestion: S.optional(S.String),
-          completableFieldPaths: S.optional(__S(9152, __c286, 0)),
+          completableFieldPaths: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaCompleteQueryResponseQuerySuggestion",
@@ -17900,7 +17928,7 @@ function __c134(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsEvaluationsRequest" });
     case 1:
-      return S.Array(__S(9602, __c300, 2));
+      return S.Array(__S(9634, __c301, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17928,7 +17956,7 @@ function __c135(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsIdentityMappingStoresRequest" });
     case 1:
-      return S.Array(__S(9728, __c304, 0));
+      return S.Array(__S(9760, __c305, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17999,15 +18027,15 @@ function __c137(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          experimentIds: S.optional(__S(9152, __c286, 0)),
+          experimentIds: S.optional(__S(9184, __c287, 0)),
           query: S.optional(S.String),
           userPseudoId: S.optional(S.String),
           boostSpec: S.optional(__S(4386, __c137, 2)),
           includeTailSuggestions: S.optional(S.Boolean),
           queryModel: S.optional(S.String),
-          userInfo: S.optional(__S(8610, __c269, 2)),
+          userInfo: S.optional(__S(8642, __c270, 2)),
           suggestionTypeSpecs: S.optional(__S(4388, __c137, 4)),
-          suggestionTypes: S.optional(__S(8576, __c268, 0)),
+          suggestionTypes: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAdvancedCompleteQueryRequest" });
     case 6:
@@ -18031,8 +18059,8 @@ function __c137(j: number): any {
       return S.suspend(() =>
         S.Struct({
           suggestion: S.optional(S.String),
-          completableFieldPaths: S.optional(__S(9152, __c286, 0)),
-          dataStore: S.optional(__S(9152, __c286, 0)),
+          completableFieldPaths: S.optional(__S(9184, __c287, 0)),
+          dataStore: S.optional(__S(9184, __c287, 0)),
           score: S.optional(S.Number),
         }),
       ).annotate({
@@ -18133,13 +18161,13 @@ function __c138(j: number): any {
           id: S.optional(S.String),
           aclInfo: S.optional(__S(4420, __c138, 4)),
           indexStatus: S.optional(__S(4421, __c138, 5)),
-          derivedStructData: S.optional(__S(9088, __c284, 0)),
+          derivedStructData: S.optional(__S(9120, __c285, 0)),
           schemaId: S.optional(S.String),
           jsonData: S.optional(S.String),
           indexTime: S.optional(S.String),
           parentDocumentId: S.optional(S.String),
           content: S.optional(__S(4422, __c138, 6)),
-          structData: S.optional(__S(9088, __c284, 0)),
+          structData: S.optional(__S(9120, __c285, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaDocument" });
   }
@@ -18147,7 +18175,7 @@ function __c138(j: number): any {
 function __c139(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9120, __c285, 0));
+      return S.Array(__S(9152, __c286, 0));
   }
 }
 function __c140(j: number): any {
@@ -18190,7 +18218,7 @@ function __c141(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsLicenseConfigsRequest" });
     case 1:
-      return S.Array(__S(9792, __c306, 0));
+      return S.Array(__S(9824, __c307, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18239,7 +18267,7 @@ function __c143(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsSampleQuerySetsRequest" });
     case 1:
-      return S.Array(__S(9856, __c308, 0));
+      return S.Array(__S(9888, __c309, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18378,8 +18406,8 @@ function __c148(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sampleQuery: S.optional(__S(9923, __c310, 3)),
-          qualityMetrics: S.optional(__S(9633, __c301, 1)),
+          sampleQuery: S.optional(__S(9955, __c311, 3)),
+          qualityMetrics: S.optional(__S(9665, __c302, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaListEvaluationResultsResponseEvaluationResult",
@@ -18416,8 +18444,8 @@ function __c149(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          systemLabels: S.optional(__S(9088, __c284, 0)),
-          userLabels: S.optional(__S(8544, __c267, 0)),
+          systemLabels: S.optional(__S(9120, __c285, 0)),
+          userLabels: S.optional(__S(8576, __c268, 0)),
         }),
       ).annotate({ identifier: "GoogleApiMonitoredResourceMetadata" });
     case 2:
@@ -18430,7 +18458,7 @@ function __c149(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bounds: S.optional(__S(8512, __c266, 0)),
+          bounds: S.optional(__S(8544, __c267, 0)),
         }),
       ).annotate({ identifier: "GoogleApiDistributionBucketOptionsExplicit" });
     case 4:
@@ -18461,7 +18489,7 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          attachments: S.optional(__S(9056, __c283, 0)),
+          attachments: S.optional(__S(9088, __c284, 0)),
           value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleApiDistributionExemplar" });
@@ -18470,7 +18498,7 @@ function __c149(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          bucketCounts: S.optional(__S(8640, __c270, 0)),
+          bucketCounts: S.optional(__S(8672, __c271, 0)),
           sumOfSquaredDeviation: S.optional(S.Number),
           count: S.optional(S.BigInt.pipe(T.BigIntString())),
           range: S.optional(__S(4770, __c149, 2)),
@@ -18509,13 +18537,13 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          labels: S.optional(__S(8544, __c267, 0)),
+          labels: S.optional(__S(8576, __c268, 0)),
         }),
       ).annotate({ identifier: "GoogleApiMonitoredResource" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(8544, __c267, 0)),
+          labels: S.optional(__S(8576, __c268, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleApiMetric" });
@@ -18559,7 +18587,7 @@ function __c149(j: number): any {
         S.Struct({
           organicCrawlRateTimeSeries: S.optional(__S(4786, __c149, 18)),
           state: S.optional(S.String),
-          error: S.optional(__S(9120, __c285, 0)),
+          error: S.optional(__S(9152, __c286, 0)),
           dedicatedCrawlRateTimeSeries: S.optional(__S(4787, __c149, 19)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaObtainCrawlRateResponse" });
@@ -18602,7 +18630,7 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7426, __c232, 2),
+          __S(7458, __c233, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             setDefault: S.optional(S.Boolean.pipe(T.Query())),
@@ -18623,7 +18651,7 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7507, __c234, 19),
+          __S(7539, __c235, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -18668,7 +18696,7 @@ function __c155(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7919, __c247, 15),
+          __S(7951, __c248, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -18710,7 +18738,7 @@ function __c157(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7360, __c230, 0),
+          __S(7392, __c231, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
@@ -18731,7 +18759,7 @@ function __c158(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8069, __c252, 5),
+          __S(8101, __c253, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -18754,7 +18782,7 @@ function __c159(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8898, __c278, 2),
+          __S(8930, __c279, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -18775,7 +18803,7 @@ function __c160(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(10531, __c329, 3),
+          __S(10563, __c330, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -18797,7 +18825,7 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8341, __c260, 21),
+          __S(8373, __c261, 21),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -18839,7 +18867,7 @@ function __c163(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8394, __c262, 10),
+          __S(8426, __c263, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -18860,7 +18888,7 @@ function __c164(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7919, __c247, 15),
+          __S(7951, __c248, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -18902,7 +18930,7 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8069, __c252, 5),
+          __S(8101, __c253, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -18923,7 +18951,7 @@ function __c167(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8898, __c278, 2),
+          __S(8930, __c279, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -18944,7 +18972,7 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7507, __c234, 19),
+          __S(7539, __c235, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -18987,7 +19015,7 @@ function __c170(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7919, __c247, 15),
+          __S(7951, __c248, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -19029,7 +19057,7 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7360, __c230, 0),
+          __S(7392, __c231, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -19070,7 +19098,7 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8069, __c252, 5),
+          __S(8101, __c253, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -19091,7 +19119,7 @@ function __c175(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8898, __c278, 2),
+          __S(8930, __c279, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -19112,7 +19140,7 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(10531, __c329, 3),
+          __S(10563, __c330, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -19134,7 +19162,7 @@ function __c177(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9792, __c306, 0),
+          __S(9824, __c307, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -19155,7 +19183,7 @@ function __c178(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9856, __c308, 0),
+          __S(9888, __c309, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -19176,7 +19204,7 @@ function __c179(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9923, __c310, 3),
+          __S(9955, __c311, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -19269,7 +19297,7 @@ function __c183(j: number): any {
           acceptDataUseTerms: S.optional(S.Boolean),
           provisionIntent: S.optional(S.String),
           preProvisionMode: S.optional(S.Boolean),
-          idpConfig: S.optional(__S(11489, __c359, 1)),
+          idpConfig: S.optional(__S(11521, __c360, 1)),
           dataUseTermsVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaProvisionProjectRequest" });
@@ -19324,11 +19352,11 @@ function __c186(j: number): any {
         S.Struct({
           filter: S.optional(S.String),
           safeSearch: S.optional(S.Boolean),
-          boostSpec: S.optional(__S(8741, __c273, 5)),
+          boostSpec: S.optional(__S(8773, __c274, 5)),
           query: S.optional(__S(6017, __c188, 1)),
           servingConfig: S.optional(S.String),
           summarySpec: S.optional(__S(6081, __c190, 1)),
-          userLabels: S.optional(__S(8544, __c267, 0)),
+          userLabels: S.optional(__S(8576, __c268, 0)),
           conversation: S.optional(__S(6023, __c188, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaConverseConversationRequest" });
@@ -19337,7 +19365,7 @@ function __c186(j: number): any {
         S.Struct({
           searchResults: S.optional(__S(5999, __c187, 15)),
           reply: S.optional(__S(6020, __c188, 4)),
-          relatedQuestions: S.optional(__S(9152, __c286, 0)),
+          relatedQuestions: S.optional(__S(9184, __c287, 0)),
           conversation: S.optional(__S(6023, __c188, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaConverseConversationResponse" });
@@ -19349,7 +19377,7 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.Struct({
           semanticRelevanceScore: S.optional(S.Number),
-          retrievalSources: S.optional(__S(8576, __c268, 0)),
+          retrievalSources: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaSearchResponseSearchResultRetrievalSignals",
@@ -19383,7 +19411,7 @@ function __c187(j: number): any {
           mimeType: S.optional(S.String),
           title: S.optional(S.String),
           uri: S.optional(S.String),
-          structData: S.optional(__S(9088, __c284, 0)),
+          structData: S.optional(__S(9120, __c285, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaChunkDocumentMetadata" });
     case 6:
@@ -19399,22 +19427,22 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSpan: S.optional(__S(5985, __c187, 1)),
-          annotationContents: S.optional(__S(9152, __c286, 0)),
+          annotationContents: S.optional(__S(9184, __c287, 0)),
           annotationMetadata: S.optional(__S(5988, __c187, 4)),
           content: S.optional(S.String),
           relevanceScore: S.optional(S.Number),
           name: S.optional(S.String),
           documentMetadata: S.optional(__S(5989, __c187, 5)),
-          dataUrls: S.optional(__S(9152, __c286, 0)),
+          dataUrls: S.optional(__S(9184, __c287, 0)),
           chunkMetadata: S.optional(__S(5991, __c187, 7)),
           id: S.optional(S.String),
-          derivedStructData: S.optional(__S(9088, __c284, 0)),
+          derivedStructData: S.optional(__S(9120, __c285, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaChunk" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(8512, __c266, 0)),
+          values: S.optional(__S(8544, __c267, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaDoubleList" });
     case 10:
@@ -19440,7 +19468,7 @@ function __c187(j: number): any {
           topicalityRank: S.optional(S.Number),
           boostingFactor: S.optional(S.Number),
           relevanceScore: S.optional(S.Number),
-          precomputedExpressionValues: S.optional(__S(8512, __c266, 0)),
+          precomputedExpressionValues: S.optional(__S(8544, __c267, 0)),
           documentAge: S.optional(S.Number),
           keywordSimilarityScore: S.optional(S.Number),
           defaultRank: S.optional(S.Number),
@@ -19469,7 +19497,7 @@ function __c188(j: number): any {
       return S.suspend(() =>
         S.Struct({
           activeDocument: S.optional(S.String),
-          contextDocuments: S.optional(__S(9152, __c286, 0)),
+          contextDocuments: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaConversationContext" });
     case 1:
@@ -19526,8 +19554,8 @@ function __c189(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scores: S.optional(__S(8512, __c266, 0)),
-          categories: S.optional(__S(9152, __c286, 0)),
+          scores: S.optional(__S(8544, __c267, 0)),
+          categories: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaSearchResponseSummarySafetyAttributes",
@@ -19535,7 +19563,7 @@ function __c189(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          blobAttachmentIndexes: S.optional(__S(8640, __c270, 0)),
+          blobAttachmentIndexes: S.optional(__S(8672, __c271, 0)),
           pageIdentifier: S.optional(S.String),
           content: S.optional(S.String),
         }),
@@ -19558,7 +19586,7 @@ function __c189(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8672, __c271, 0)),
+          data: S.optional(__S(8704, __c272, 0)),
           attributionType: S.optional(S.String),
         }),
       ).annotate({
@@ -19609,7 +19637,7 @@ function __c189(j: number): any {
       return S.suspend(() =>
         S.Struct({
           safetyAttributes: S.optional(__S(6048, __c189, 0)),
-          summarySkippedReasons: S.optional(__S(8576, __c268, 0)),
+          summarySkippedReasons: S.optional(__S(8608, __c269, 0)),
           summaryWithMetadata: S.optional(__S(6060, __c189, 12)),
           summaryText: S.optional(S.String),
         }),
@@ -19635,9 +19663,9 @@ function __c190(j: number): any {
           includeCitations: S.optional(S.Boolean),
           ignoreNonSummarySeekingQuery: S.optional(S.Boolean),
           summaryResultCount: S.optional(S.Number),
-          multimodalSpec: S.optional(__S(8705, __c272, 1)),
+          multimodalSpec: S.optional(__S(8737, __c273, 1)),
           useSemanticChunks: S.optional(S.Boolean),
-          modelPromptSpec: S.optional(__S(8704, __c272, 0)),
+          modelPromptSpec: S.optional(__S(8736, __c273, 0)),
           ignoreAdversarialQuery: S.optional(S.Boolean),
           languageCode: S.optional(S.String),
           modelSpec: S.optional(__S(6080, __c190, 0)),
@@ -19704,7 +19732,7 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          documents: S.optional(__S(9152, __c286, 0)),
+          documents: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaPurgeDocumentsRequestInlineSource",
@@ -19891,7 +19919,7 @@ function __c202(j: number): any {
           query: S.optional(S.String),
           model: S.optional(S.String),
           topN: S.optional(S.Number),
-          userLabels: S.optional(__S(8544, __c267, 0)),
+          userLabels: S.optional(__S(8576, __c268, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaRankRequest" });
     case 3:
@@ -19965,9 +19993,9 @@ function __c205(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userLabels: S.optional(__S(8544, __c267, 0)),
+          userLabels: S.optional(__S(8576, __c268, 0)),
           pageSize: S.optional(S.Number),
-          params: S.optional(__S(9088, __c284, 0)),
+          params: S.optional(__S(9120, __c285, 0)),
           validateOnly: S.optional(S.Boolean),
           userEvent: S.optional(__S(2382, __c74, 14)),
           filter: S.optional(S.String),
@@ -19977,7 +20005,7 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           document: S.optional(__S(4423, __c138, 7)),
-          metadata: S.optional(__S(9088, __c284, 0)),
+          metadata: S.optional(__S(9120, __c285, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({
@@ -19990,7 +20018,7 @@ function __c205(j: number): any {
         S.Struct({
           results: S.optional(__S(6562, __c205, 2)),
           attributionToken: S.optional(S.String),
-          missingIds: S.optional(__S(9152, __c286, 0)),
+          missingIds: S.optional(__S(9184, __c287, 0)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaRecommendResponse" });
@@ -20066,7 +20094,7 @@ function __c209(j: number): any {
       return S.suspend(() =>
         S.Struct({
           siteCredential: S.optional(S.String),
-          uris: S.optional(__S(9152, __c286, 0)),
+          uris: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaRecrawlUrisRequest" });
   }
@@ -20119,7 +20147,7 @@ function __c212(j: number): any {
           removeAllSearchHistorySuggestions: S.optional(S.Boolean),
           userPseudoId: S.optional(S.String),
           searchHistorySuggestion: S.optional(S.String),
-          userInfo: S.optional(__S(8610, __c269, 2)),
+          userInfo: S.optional(__S(8642, __c270, 2)),
           removeTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaRemoveSuggestionRequest" });
@@ -20196,7 +20224,7 @@ function __c215(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9686, __c302, 22),
+          __S(9718, __c303, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -20231,7 +20259,7 @@ function __c216(j: number): any {
       return S.suspend(() =>
         S.Struct({
           refinementAttributes: S.optional(__S(6913, __c216, 1)),
-          followUpQuestions: S.optional(__S(9152, __c286, 0)),
+          followUpQuestions: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaSearchResponseGuidedSearchResult",
@@ -20259,7 +20287,7 @@ function __c216(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          interval: S.optional(__S(9676, __c302, 12)),
+          interval: S.optional(__S(9708, __c303, 12)),
           count: S.optional(S.BigInt.pipe(T.BigIntString())),
           value: S.optional(S.String),
         }),
@@ -20280,7 +20308,7 @@ function __c216(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fieldName: S.optional(S.String),
-          values: S.optional(__S(9152, __c286, 0)),
+          values: S.optional(__S(9184, __c287, 0)),
           querySegment: S.optional(S.String),
         }),
       ).annotate({
@@ -20350,7 +20378,7 @@ function __c216(j: number): any {
         S.Struct({
           structuredExtractedFilter: S.optional(__S(6928, __c216, 16)),
           extractedFilters: S.optional(S.String),
-          classifiedIntents: S.optional(__S(9152, __c286, 0)),
+          classifiedIntents: S.optional(__S(9184, __c287, 0)),
           rewrittenQuery: S.optional(S.String),
         }),
       ).annotate({
@@ -20358,7 +20386,7 @@ function __c216(j: number): any {
           "GoogleCloudDiscoveryengineV1betaSearchResponseNaturalLanguageQueryUnderstandingInfo",
       });
     case 18:
-      return S.Array(__S(7936, __c248, 0));
+      return S.Array(__S(7968, __c249, 0));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -20392,7 +20420,7 @@ function __c216(j: number): any {
           summary: S.optional(__S(6061, __c189, 13)),
           oneBoxResults: S.optional(__S(6932, __c216, 20)),
           attributionToken: S.optional(S.String),
-          appliedControls: S.optional(__S(9152, __c286, 0)),
+          appliedControls: S.optional(__S(9184, __c287, 0)),
           results: S.optional(__S(5999, __c187, 15)),
           redirectUri: S.optional(S.String),
           correctedQuery: S.optional(S.String),
@@ -20426,7 +20454,7 @@ function __c218(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9686, __c302, 22),
+          __S(9718, __c303, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -20448,7 +20476,7 @@ function __c219(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9686, __c302, 22),
+          __S(9718, __c303, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -20468,7 +20496,7 @@ function __c220(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9686, __c302, 22),
+          __S(9718, __c303, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -20490,7 +20518,7 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9686, __c302, 22),
+          __S(9718, __c303, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -20510,7 +20538,7 @@ function __c222(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9686, __c302, 22),
+          __S(9718, __c303, 22),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -20579,7 +20607,7 @@ function __c225(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(11619, __c363, 3)),
+          policy: S.optional(__S(11651, __c364, 3)),
         }),
       ).annotate({ identifier: "GoogleIamV1SetIamPolicyRequest" });
   }
@@ -20629,7 +20657,7 @@ function __c228(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8796, __c274, 28),
+          __S(8828, __c275, 28),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -20649,9 +20677,19 @@ function __c228(j: number): any {
 function __c229(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(8829, __c275, 29));
+    case 1:
+      return S.suspend(() => __S(7328, __c229, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "StreamAnswerProjectsLocationsCollectionsDataStoresServingConfigsResponse",
+      });
+  }
+}
+function __c230(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7507, __c234, 19),
+          __S(7539, __c235, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             disableCmek: S.optional(S.Boolean.pipe(T.Query())),
@@ -20671,19 +20709,19 @@ function __c229(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsDataStoresRequest" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           jsonSchema: S.optional(S.String),
           name: S.optional(S.String),
-          structSchema: S.optional(__S(9088, __c284, 0)),
+          structSchema: S.optional(__S(9120, __c285, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSchema" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20695,7 +20733,7 @@ function __c231(j: number): any {
       });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20704,11 +20742,11 @@ function __c232(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSingleRegionKey" });
     case 1:
-      return S.Array(__S(7424, __c232, 0));
+      return S.Array(__S(7456, __c233, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          singleRegionKeys: S.optional(__S(7425, __c232, 1)),
+          singleRegionKeys: S.optional(__S(7457, __c233, 1)),
           kmsKey: S.optional(S.String),
           isDefault: S.optional(S.Boolean),
           notebooklmState: S.optional(S.String),
@@ -20720,7 +20758,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaCmekConfig" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20734,12 +20772,12 @@ function __c233(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sensitiveDataProtectionPolicy: S.optional(__S(7456, __c233, 0)),
+          sensitiveDataProtectionPolicy: S.optional(__S(7488, __c234, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaDataProtectionPolicy" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20755,7 +20793,7 @@ function __c234(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          initialFilterGroups: S.optional(__S(9152, __c286, 0)),
+          initialFilterGroups: S.optional(__S(9184, __c287, 0)),
           enableStaticIndexingForBatchIngestion: S.optional(S.Boolean),
           enableConfigurableSchema: S.optional(S.Boolean),
         }),
@@ -20765,11 +20803,11 @@ function __c234(j: number): any {
         S.Struct({
           enableTableAnnotation: S.optional(S.Boolean),
           enableImageAnnotation: S.optional(S.Boolean),
-          excludeHtmlClasses: S.optional(__S(9152, __c286, 0)),
+          excludeHtmlClasses: S.optional(__S(9184, __c287, 0)),
           enableLlmLayoutParsing: S.optional(S.Boolean),
-          excludeHtmlIds: S.optional(__S(9152, __c286, 0)),
-          excludeHtmlElements: S.optional(__S(9152, __c286, 0)),
-          structuredContentTypes: S.optional(__S(9152, __c286, 0)),
+          excludeHtmlIds: S.optional(__S(9184, __c287, 0)),
+          excludeHtmlElements: S.optional(__S(9184, __c287, 0)),
+          structuredContentTypes: S.optional(__S(9184, __c287, 0)),
           enableGetProcessedDocument: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -20780,7 +20818,7 @@ function __c234(j: number): any {
       return S.suspend(() =>
         S.Struct({
           useNativeText: S.optional(S.Boolean),
-          enhancedDocumentElements: S.optional(__S(9152, __c286, 0)),
+          enhancedDocumentElements: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({
         identifier:
@@ -20789,15 +20827,15 @@ function __c234(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          layoutParsingConfig: S.optional(__S(7490, __c234, 2)),
-          ocrParsingConfig: S.optional(__S(7491, __c234, 3)),
+          layoutParsingConfig: S.optional(__S(7522, __c235, 2)),
+          ocrParsingConfig: S.optional(__S(7523, __c235, 3)),
           digitalParsingConfig: S.optional(__S(768, __c24, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaDocumentProcessingConfigParsingConfig",
       });
     case 5:
-      return S.Record(S.String, __S(7492, __c234, 4));
+      return S.Record(S.String, __S(7524, __c235, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -20811,7 +20849,7 @@ function __c234(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          layoutBasedChunkingConfig: S.optional(__S(7494, __c234, 6)),
+          layoutBasedChunkingConfig: S.optional(__S(7526, __c235, 6)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaDocumentProcessingConfigChunkingConfig",
@@ -20819,10 +20857,10 @@ function __c234(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          parsingConfigOverrides: S.optional(__S(7493, __c234, 5)),
+          parsingConfigOverrides: S.optional(__S(7525, __c235, 5)),
           name: S.optional(S.String),
-          defaultParsingConfig: S.optional(__S(7492, __c234, 4)),
-          chunkingConfig: S.optional(__S(7495, __c234, 7)),
+          defaultParsingConfig: S.optional(__S(7524, __c235, 4)),
+          chunkingConfig: S.optional(__S(7527, __c235, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaDocumentProcessingConfig" });
     case 9:
@@ -20861,9 +20899,9 @@ function __c234(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          alloydbAiNlConfig: S.optional(__S(7498, __c234, 10)),
-          returnedFields: S.optional(__S(9152, __c286, 0)),
-          alloydbConnectionConfig: S.optional(__S(7499, __c234, 11)),
+          alloydbAiNlConfig: S.optional(__S(7530, __c235, 10)),
+          returnedFields: S.optional(__S(9184, __c287, 0)),
+          alloydbConnectionConfig: S.optional(__S(7531, __c235, 11)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaDataStoreFederatedSearchConfigAlloyDbConfig",
@@ -20871,7 +20909,7 @@ function __c234(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          notebooks: S.optional(__S(9152, __c286, 0)),
+          notebooks: S.optional(__S(9184, __c287, 0)),
           searchConfig: S.optional(S.String),
         }),
       ).annotate({
@@ -20881,9 +20919,9 @@ function __c234(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          thirdPartyOauthConfig: S.optional(__S(7497, __c234, 9)),
-          alloyDbConfig: S.optional(__S(7500, __c234, 12)),
-          notebooklmConfig: S.optional(__S(7501, __c234, 13)),
+          thirdPartyOauthConfig: S.optional(__S(7529, __c235, 9)),
+          alloyDbConfig: S.optional(__S(7532, __c235, 12)),
+          notebooklmConfig: S.optional(__S(7533, __c235, 13)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaDataStoreFederatedSearchConfig" });
     case 15:
@@ -20923,38 +20961,38 @@ function __c234(j: number): any {
           kmsKeyName: S.optional(S.String),
           name: S.optional(S.String),
           isInfobotFaqDataStore: S.optional(S.Boolean),
-          billingEstimation: S.optional(__S(7488, __c234, 0)),
-          healthcareFhirConfig: S.optional(__S(7489, __c234, 1)),
-          documentProcessingConfig: S.optional(__S(7496, __c234, 8)),
+          billingEstimation: S.optional(__S(7520, __c235, 0)),
+          healthcareFhirConfig: S.optional(__S(7521, __c235, 1)),
+          documentProcessingConfig: S.optional(__S(7528, __c235, 8)),
           contentConfig: S.optional(S.String),
-          startingSchema: S.optional(__S(7360, __c230, 0)),
-          dataProtectionPolicy: S.optional(__S(7457, __c233, 1)),
-          naturalLanguageQueryUnderstandingConfig: S.optional(__S(7392, __c231, 0)),
+          startingSchema: S.optional(__S(7392, __c231, 0)),
+          dataProtectionPolicy: S.optional(__S(7489, __c234, 1)),
+          naturalLanguageQueryUnderstandingConfig: S.optional(__S(7424, __c232, 0)),
           configurableBillingApproach: S.optional(S.String),
-          solutionTypes: S.optional(__S(8576, __c268, 0)),
+          solutionTypes: S.optional(__S(8608, __c269, 0)),
           identityMappingStore: S.optional(S.String),
           displayName: S.optional(S.String),
           industryVertical: S.optional(S.String),
           defaultSchemaId: S.optional(S.String),
           configurableBillingApproachUpdateTime: S.optional(S.String),
-          cmekConfig: S.optional(__S(7426, __c232, 2)),
-          federatedSearchConfig: S.optional(__S(7502, __c234, 14)),
-          languageInfo: S.optional(__S(7503, __c234, 15)),
+          cmekConfig: S.optional(__S(7458, __c233, 2)),
+          federatedSearchConfig: S.optional(__S(7534, __c235, 14)),
+          languageInfo: S.optional(__S(7535, __c235, 15)),
           createTime: S.optional(S.String),
-          advancedSiteSearchConfig: S.optional(__S(7504, __c234, 16)),
-          servingConfigDataStore: S.optional(__S(7505, __c234, 17)),
+          advancedSiteSearchConfig: S.optional(__S(7536, __c235, 16)),
+          servingConfigDataStore: S.optional(__S(7537, __c235, 17)),
           aclEnabled: S.optional(S.Boolean),
-          workspaceConfig: S.optional(__S(7506, __c234, 18)),
+          workspaceConfig: S.optional(__S(7538, __c235, 18)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaDataStore" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8796, __c274, 28),
+          __S(8828, __c275, 28),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -20971,12 +21009,12 @@ function __c235(j: number): any {
       });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8796, __c274, 28),
+          __S(8828, __c275, 28),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -20991,7 +21029,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "StreamAnswerProjectsLocationsDataStoresServingConfigsRequest" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21002,17 +21040,17 @@ function __c237(j: number): any {
         identifier: "GoogleCloudDiscoveryengineV1betaStreamAssistRequestAgentsSpecAgentSpec",
       });
     case 1:
-      return S.Array(__S(7584, __c237, 0));
+      return S.Array(__S(7616, __c238, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          agentSpecs: S.optional(__S(7585, __c237, 1)),
+          agentSpecs: S.optional(__S(7617, __c238, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaStreamAssistRequestAgentsSpec" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dataStoreSpecs: S.optional(__S(9025, __c282, 1)),
+          dataStoreSpecs: S.optional(__S(9057, __c283, 1)),
           filter: S.optional(S.String),
         }),
       ).annotate({
@@ -21023,7 +21061,7 @@ function __c237(j: number): any {
       return S.suspend(() =>
         S.Struct({
           imageGenerationSpec: S.optional(__S(768, __c24, 0)),
-          vertexAiSearchSpec: S.optional(__S(7587, __c237, 3)),
+          vertexAiSearchSpec: S.optional(__S(7619, __c238, 3)),
           videoGenerationSpec: S.optional(__S(768, __c24, 0)),
           webGroundingSpec: S.optional(__S(768, __c24, 0)),
         }),
@@ -21047,17 +21085,17 @@ function __c237(j: number): any {
       return S.suspend(() =>
         S.Struct({
           session: S.optional(S.String),
-          query: S.optional(__S(8864, __c277, 0)),
-          agentsSpec: S.optional(__S(7586, __c237, 2)),
-          toolsSpec: S.optional(__S(7588, __c237, 4)),
-          userMetadata: S.optional(__S(7589, __c237, 5)),
-          generationSpec: S.optional(__S(7590, __c237, 6)),
+          query: S.optional(__S(8896, __c278, 0)),
+          agentsSpec: S.optional(__S(7618, __c238, 2)),
+          toolsSpec: S.optional(__S(7620, __c238, 4)),
+          userMetadata: S.optional(__S(7621, __c238, 5)),
+          generationSpec: S.optional(__S(7622, __c238, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaStreamAssistRequest" });
     case 8:
       return S.suspend(() =>
         S.Extend(
-          __S(7591, __c237, 7),
+          __S(7623, __c238, 7),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -21088,7 +21126,7 @@ function __c237(j: number): any {
         identifier: "GoogleCloudDiscoveryengineV1betaStreamAssistResponseConnectorAuthError",
       });
     case 11:
-      return S.Array(__S(7594, __c237, 10));
+      return S.Array(__S(7626, __c238, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -21099,21 +21137,27 @@ function __c237(j: number): any {
         identifier: "GoogleCloudDiscoveryengineV1betaStreamAssistResponseInvokedSkill",
       });
     case 13:
-      return S.Array(__S(7596, __c237, 12));
+      return S.Array(__S(7628, __c238, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          answer: S.optional(__S(8952, __c279, 24)),
-          sessionInfo: S.optional(__S(7593, __c237, 9)),
+          answer: S.optional(__S(8984, __c280, 24)),
+          sessionInfo: S.optional(__S(7625, __c238, 9)),
           assistToken: S.optional(S.String),
-          connectorAuthErrors: S.optional(__S(7595, __c237, 11)),
-          invokedSkills: S.optional(__S(7597, __c237, 13)),
-          invocationTools: S.optional(__S(9152, __c286, 0)),
+          connectorAuthErrors: S.optional(__S(7627, __c238, 11)),
+          invokedSkills: S.optional(__S(7629, __c238, 13)),
+          invocationTools: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaStreamAssistResponse" });
+    case 15:
+      return S.Array(__S(7630, __c238, 14));
+    case 16:
+      return S.suspend(() => __S(7631, __c238, 15).pipe(T.RawResponseRoot())).annotate({
+        identifier: "StreamAssistProjectsLocationsCollectionsEnginesAssistantsResponse",
+      });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21131,14 +21175,14 @@ function __c238(j: number): any {
         S.Struct({
           errorConfig: S.optional(__S(2080, __c65, 0)),
           modelId: S.optional(S.String),
-          gcsTrainingInput: S.optional(__S(7616, __c238, 0)),
+          gcsTrainingInput: S.optional(__S(7648, __c239, 0)),
           modelType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaTrainCustomModelRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(7617, __c238, 1),
+          __S(7649, __c239, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             dataStore: S.String.pipe(T.Label()),
@@ -21153,7 +21197,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "TrainCustomModelProjectsLocationsCollectionsDataStoresRequest" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21171,12 +21215,12 @@ function __c239(j: number): any {
       ).annotate({ identifier: "TuneProjectsLocationsCollectionsEnginesRequest" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(11520, __c360, 0),
+          __S(11552, __c361, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -21191,12 +21235,12 @@ function __c240(j: number): any {
       ).annotate({ identifier: "UpdateAclConfigProjectsLocationsRequest" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7426, __c232, 2),
+          __S(7458, __c233, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             setDefault: S.optional(S.Boolean.pipe(T.Query())),
@@ -21212,7 +21256,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "UpdateCmekConfigProjectsLocationsRequest" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21233,7 +21277,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "WriteProjectsLocationsCollectionsDataStoresUserEventsRequest" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21254,7 +21298,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "WriteProjectsLocationsDataStoresUserEventsRequest" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21275,7 +21319,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "WriteProjectsLocationsUserEventsRequest" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21298,12 +21342,12 @@ function __c245(j: number): any {
       });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7919, __c247, 15),
+          __S(7951, __c248, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             controlId: S.optional(S.String.pipe(T.Query())),
@@ -21319,7 +21363,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsDataStoresControlsRequest" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21329,7 +21373,7 @@ function __c247(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaConditionQueryTerm" });
     case 1:
-      return S.Array(__S(7904, __c247, 0));
+      return S.Array(__S(7936, __c248, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21338,17 +21382,17 @@ function __c247(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaConditionTimeRange" });
     case 3:
-      return S.Array(__S(7906, __c247, 2));
+      return S.Array(__S(7938, __c248, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          queryTerms: S.optional(__S(7905, __c247, 1)),
+          queryTerms: S.optional(__S(7937, __c248, 1)),
           queryRegex: S.optional(S.String),
-          activeTimeRange: S.optional(__S(7907, __c247, 3)),
+          activeTimeRange: S.optional(__S(7939, __c248, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaCondition" });
     case 5:
-      return S.Array(__S(7908, __c247, 4));
+      return S.Array(__S(7940, __c248, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -21360,14 +21404,14 @@ function __c247(j: number): any {
           "GoogleCloudDiscoveryengineV1betaControlBoostActionInterpolationBoostSpecControlPoint",
       });
     case 7:
-      return S.Array(__S(7910, __c247, 6));
+      return S.Array(__S(7942, __c248, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           attributeType: S.optional(S.String),
           fieldName: S.optional(S.String),
           interpolationType: S.optional(S.String),
-          controlPoints: S.optional(__S(7911, __c247, 7)),
+          controlPoints: S.optional(__S(7943, __c248, 7)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaControlBoostActionInterpolationBoostSpec",
@@ -21375,7 +21419,7 @@ function __c247(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          interpolationBoostSpec: S.optional(__S(7912, __c247, 8)),
+          interpolationBoostSpec: S.optional(__S(7944, __c248, 8)),
           dataStore: S.optional(S.String),
           fixedBoost: S.optional(S.Number),
           filter: S.optional(S.String),
@@ -21392,20 +21436,20 @@ function __c247(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          terms: S.optional(__S(9152, __c286, 0)),
-          synonyms: S.optional(__S(9152, __c286, 0)),
+          terms: S.optional(__S(9184, __c287, 0)),
+          synonyms: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          synonyms: S.optional(__S(9152, __c286, 0)),
+          synonyms: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaControlSynonymsAction" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          searchLinkPromotion: S.optional(__S(7936, __c248, 0)),
+          searchLinkPromotion: S.optional(__S(7968, __c249, 0)),
           dataStore: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaControlPromoteAction" });
@@ -21418,23 +21462,23 @@ function __c247(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          conditions: S.optional(__S(7909, __c247, 5)),
+          conditions: S.optional(__S(7941, __c248, 5)),
           displayName: S.optional(S.String),
-          boostAction: S.optional(__S(7913, __c247, 9)),
+          boostAction: S.optional(__S(7945, __c248, 9)),
           solutionType: S.optional(S.String),
-          filterAction: S.optional(__S(7914, __c247, 10)),
-          onewaySynonymsAction: S.optional(__S(7915, __c247, 11)),
-          useCases: S.optional(__S(8576, __c268, 0)),
+          filterAction: S.optional(__S(7946, __c248, 10)),
+          onewaySynonymsAction: S.optional(__S(7947, __c248, 11)),
+          useCases: S.optional(__S(8608, __c269, 0)),
           name: S.optional(S.String),
-          synonymsAction: S.optional(__S(7916, __c247, 12)),
-          associatedServingConfigIds: S.optional(__S(9152, __c286, 0)),
-          promoteAction: S.optional(__S(7917, __c247, 13)),
-          redirectAction: S.optional(__S(7918, __c247, 14)),
+          synonymsAction: S.optional(__S(7948, __c248, 12)),
+          associatedServingConfigIds: S.optional(__S(9184, __c287, 0)),
+          promoteAction: S.optional(__S(7949, __c248, 13)),
+          redirectAction: S.optional(__S(7950, __c248, 14)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaControl" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21449,7 +21493,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSearchLinkPromotion" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21471,12 +21515,12 @@ function __c249(j: number): any {
       });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7360, __c230, 0),
+          __S(7392, __c231, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -21492,12 +21536,12 @@ function __c250(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsDataStoresSchemasRequest" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8069, __c252, 5),
+          __S(8101, __c253, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfigId: S.optional(S.String.pipe(T.Query())),
@@ -21515,7 +21559,7 @@ function __c251(j: number): any {
       });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21535,7 +21579,7 @@ function __c252(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          userDefinedClassifierSpec: S.optional(__S(8064, __c252, 0)),
+          userDefinedClassifierSpec: S.optional(__S(8096, __c253, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerGenerationSpec" });
     case 2:
@@ -21551,7 +21595,7 @@ function __c252(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          contentSearchSpec: S.optional(__S(8099, __c253, 3)),
+          contentSearchSpec: S.optional(__S(8131, __c254, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaServingConfigGenericConfig" });
     case 4:
@@ -21564,32 +21608,32 @@ function __c252(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rankingExpression: S.optional(S.String),
-          dissociateControlIds: S.optional(__S(9152, __c286, 0)),
+          dissociateControlIds: S.optional(__S(9184, __c287, 0)),
           name: S.optional(S.String),
-          synonymsControlIds: S.optional(__S(9152, __c286, 0)),
+          synonymsControlIds: S.optional(__S(9184, __c287, 0)),
           diversityLevel: S.optional(S.String),
-          answerGenerationSpec: S.optional(__S(8065, __c252, 1)),
-          mediaConfig: S.optional(__S(8066, __c252, 2)),
-          redirectControlIds: S.optional(__S(9152, __c286, 0)),
-          genericConfig: S.optional(__S(8067, __c252, 3)),
+          answerGenerationSpec: S.optional(__S(8097, __c253, 1)),
+          mediaConfig: S.optional(__S(8098, __c253, 2)),
+          redirectControlIds: S.optional(__S(9184, __c287, 0)),
+          genericConfig: S.optional(__S(8099, __c253, 3)),
           updateTime: S.optional(S.String),
-          personalizationSpec: S.optional(__S(7392, __c231, 0)),
+          personalizationSpec: S.optional(__S(7424, __c232, 0)),
           modelId: S.optional(S.String),
-          ignoreControlIds: S.optional(__S(9152, __c286, 0)),
-          promoteControlIds: S.optional(__S(9152, __c286, 0)),
-          embeddingConfig: S.optional(__S(8068, __c252, 4)),
-          onewaySynonymsControlIds: S.optional(__S(9152, __c286, 0)),
-          boostControlIds: S.optional(__S(9152, __c286, 0)),
+          ignoreControlIds: S.optional(__S(9184, __c287, 0)),
+          promoteControlIds: S.optional(__S(9184, __c287, 0)),
+          embeddingConfig: S.optional(__S(8100, __c253, 4)),
+          onewaySynonymsControlIds: S.optional(__S(9184, __c287, 0)),
+          boostControlIds: S.optional(__S(9184, __c287, 0)),
           createTime: S.optional(S.String),
-          filterControlIds: S.optional(__S(9152, __c286, 0)),
-          replacementControlIds: S.optional(__S(9152, __c286, 0)),
+          filterControlIds: S.optional(__S(9184, __c287, 0)),
+          replacementControlIds: S.optional(__S(9184, __c287, 0)),
           displayName: S.optional(S.String),
           solutionType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaServingConfig" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21627,20 +21671,20 @@ function __c253(j: number): any {
       return S.suspend(() =>
         S.Struct({
           summarySpec: S.optional(__S(6081, __c190, 1)),
-          chunkSpec: S.optional(__S(8096, __c253, 0)),
+          chunkSpec: S.optional(__S(8128, __c254, 0)),
           searchResultMode: S.optional(S.String),
-          snippetSpec: S.optional(__S(8097, __c253, 1)),
-          extractiveContentSpec: S.optional(__S(8098, __c253, 2)),
+          snippetSpec: S.optional(__S(8129, __c254, 1)),
+          extractiveContentSpec: S.optional(__S(8130, __c254, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestContentSearchSpec" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8898, __c278, 2),
+          __S(8930, __c279, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -21656,12 +21700,12 @@ function __c254(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsDataStoresSessionsRequest" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8192, __c256, 0),
+          __S(8224, __c257, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -21678,7 +21722,7 @@ function __c255(j: number): any {
       });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21690,12 +21734,12 @@ function __c256(j: number): any {
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSitemap" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(10531, __c329, 3),
+          __S(10563, __c330, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -21713,12 +21757,12 @@ function __c257(j: number): any {
       });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8341, __c260, 21),
+          __S(8373, __c261, 21),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -21734,7 +21778,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsEnginesRequest" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21746,7 +21790,7 @@ function __c259(j: number): any {
       });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21764,9 +21808,9 @@ function __c260(j: number): any {
         S.Struct({
           enablePrivateKnowledgeGraph: S.optional(S.Boolean),
           enableCloudKnowledgeGraph: S.optional(S.Boolean),
-          cloudKnowledgeGraphTypes: S.optional(__S(9152, __c286, 0)),
-          featureConfig: S.optional(__S(8320, __c260, 0)),
-          privateKnowledgeGraphTypes: S.optional(__S(9152, __c286, 0)),
+          cloudKnowledgeGraphTypes: S.optional(__S(9184, __c287, 0)),
+          featureConfig: S.optional(__S(8352, __c261, 0)),
+          privateKnowledgeGraphTypes: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaEngineKnowledgeGraphConfig" });
     case 2:
@@ -21784,7 +21828,7 @@ function __c260(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sessionTtl: S.optional(__S(8323, __c260, 3)),
+          sessionTtl: S.optional(__S(8355, __c261, 3)),
           sessionManagementPolicy: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSessionConfig" });
@@ -21821,8 +21865,8 @@ function __c260(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          mostPopularConfig: S.optional(__S(8327, __c260, 7)),
-          recommendedForYouConfig: S.optional(__S(8328, __c260, 8)),
+          mostPopularConfig: S.optional(__S(8359, __c261, 7)),
+          recommendedForYouConfig: S.optional(__S(8360, __c261, 8)),
         }),
       ).annotate({
         identifier:
@@ -21833,9 +21877,9 @@ function __c260(j: number): any {
         S.Struct({
           trainingState: S.optional(S.String),
           type: S.optional(S.String),
-          optimizationObjectiveConfig: S.optional(__S(8326, __c260, 6)),
+          optimizationObjectiveConfig: S.optional(__S(8358, __c261, 6)),
           optimizationObjective: S.optional(S.String),
-          engineFeaturesConfig: S.optional(__S(8329, __c260, 9)),
+          engineFeaturesConfig: S.optional(__S(8361, __c261, 9)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaEngineMediaRecommendationEngineConfig",
@@ -21856,7 +21900,7 @@ function __c260(j: number): any {
         S.Struct({
           dialogflowAgentToLink: S.optional(S.String),
           allowCrossRegion: S.optional(S.Boolean),
-          agentCreationConfig: S.optional(__S(8331, __c260, 11)),
+          agentCreationConfig: S.optional(__S(8363, __c261, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaEngineChatEngineConfig" });
     case 13:
@@ -21868,7 +21912,7 @@ function __c260(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          searchAddOns: S.optional(__S(8576, __c268, 0)),
+          searchAddOns: S.optional(__S(8608, __c269, 0)),
           searchTier: S.optional(S.String),
           requiredSubscriptionTier: S.optional(S.String),
         }),
@@ -21883,21 +21927,21 @@ function __c260(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember" });
     case 16:
-      return S.Array(__S(8335, __c260, 15));
+      return S.Array(__S(8367, __c261, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          deniedMembers: S.optional(__S(8336, __c260, 16)),
+          deniedMembers: S.optional(__S(8368, __c261, 16)),
           defaultAccess: S.optional(S.String),
-          allowedMembers: S.optional(__S(8336, __c260, 16)),
+          allowedMembers: S.optional(__S(8368, __c261, 16)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy" });
     case 18:
-      return S.Record(S.String, __S(8337, __c260, 17));
+      return S.Record(S.String, __S(8369, __c261, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          defaultEgressAgentGateway: S.optional(__S(8288, __c259, 0)),
+          defaultEgressAgentGateway: S.optional(__S(8320, __c260, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAgentGatewaySetting" });
     case 20:
@@ -21910,46 +21954,46 @@ function __c260(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          connectorTenantInfo: S.optional(__S(8544, __c267, 0)),
-          knowledgeGraphConfig: S.optional(__S(8321, __c260, 1)),
-          chatEngineMetadata: S.optional(__S(8322, __c260, 2)),
+          connectorTenantInfo: S.optional(__S(8576, __c268, 0)),
+          knowledgeGraphConfig: S.optional(__S(8353, __c261, 1)),
+          chatEngineMetadata: S.optional(__S(8354, __c261, 2)),
           associatedAgentRegistry: S.optional(S.String),
-          sessionConfig: S.optional(__S(8324, __c260, 4)),
+          sessionConfig: S.optional(__S(8356, __c261, 4)),
           updateTime: S.optional(S.String),
           configurableBillingApproach: S.optional(S.String),
-          effectiveFeatures: S.optional(__S(8325, __c260, 5)),
+          effectiveFeatures: S.optional(__S(8357, __c261, 5)),
           name: S.optional(S.String),
-          features: S.optional(__S(8325, __c260, 5)),
+          features: S.optional(__S(8357, __c261, 5)),
           delayedGlobalFeatureToggleStateAllowed: S.optional(S.Boolean),
-          mediaRecommendationEngineConfig: S.optional(__S(8330, __c260, 10)),
+          mediaRecommendationEngineConfig: S.optional(__S(8362, __c261, 10)),
           globalFeatureToggleState: S.optional(S.String),
           disableAnalytics: S.optional(S.Boolean),
           appType: S.optional(S.String),
           createTime: S.optional(S.String),
           solutionType: S.optional(S.String),
-          chatEngineConfig: S.optional(__S(8332, __c260, 12)),
-          commonConfig: S.optional(__S(8333, __c260, 13)),
-          modelConfigs: S.optional(__S(8325, __c260, 5)),
+          chatEngineConfig: S.optional(__S(8364, __c261, 12)),
+          commonConfig: S.optional(__S(8365, __c261, 13)),
+          modelConfigs: S.optional(__S(8357, __c261, 5)),
           marketplaceAgentVisibility: S.optional(S.String),
-          searchEngineConfig: S.optional(__S(8334, __c260, 14)),
-          cmekConfig: S.optional(__S(7426, __c232, 2)),
-          featurePolicies: S.optional(__S(8338, __c260, 18)),
+          searchEngineConfig: S.optional(__S(8366, __c261, 14)),
+          cmekConfig: S.optional(__S(7458, __c233, 2)),
+          featurePolicies: S.optional(__S(8370, __c261, 18)),
           industryVertical: S.optional(S.String),
-          agentGatewaySetting: S.optional(__S(8339, __c260, 19)),
-          observabilityConfig: S.optional(__S(8340, __c260, 20)),
+          agentGatewaySetting: S.optional(__S(8371, __c261, 19)),
+          observabilityConfig: S.optional(__S(8372, __c261, 20)),
           displayName: S.optional(S.String),
-          dataStoreIds: S.optional(__S(9152, __c286, 0)),
-          procurementContactEmails: S.optional(__S(9152, __c286, 0)),
+          dataStoreIds: S.optional(__S(9184, __c287, 0)),
+          procurementContactEmails: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaEngine" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8394, __c262, 10),
+          __S(8426, __c263, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -21965,7 +22009,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsEnginesAssistantsRequest" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21975,15 +22019,15 @@ function __c262(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAssistantToolInfo" });
     case 1:
-      return S.Array(__S(8384, __c262, 0));
+      return S.Array(__S(8416, __c263, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          toolInfo: S.optional(__S(8385, __c262, 1)),
+          toolInfo: S.optional(__S(8417, __c263, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAssistantToolList" });
     case 3:
-      return S.Record(S.String, __S(8386, __c262, 2));
+      return S.Record(S.String, __S(8418, __c263, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -21996,9 +22040,9 @@ function __c262(j: number): any {
       return S.suspend(() =>
         S.Struct({
           defaultModelId: S.optional(S.String),
-          allowedModelIds: S.optional(__S(9152, __c286, 0)),
+          allowedModelIds: S.optional(__S(9184, __c287, 0)),
           defaultLanguage: S.optional(S.String),
-          systemInstruction: S.optional(__S(8388, __c262, 4)),
+          systemInstruction: S.optional(__S(8420, __c263, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAssistantGenerationConfig" });
     case 6:
@@ -22022,38 +22066,38 @@ function __c262(j: number): any {
         identifier: "GoogleCloudDiscoveryengineV1betaAssistantCustomerPolicyBannedPhrase",
       });
     case 8:
-      return S.Array(__S(8391, __c262, 7));
+      return S.Array(__S(8423, __c263, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          modelArmorConfig: S.optional(__S(8390, __c262, 6)),
-          dataProtectionPolicy: S.optional(__S(7457, __c233, 1)),
-          bannedPhrases: S.optional(__S(8392, __c262, 8)),
+          modelArmorConfig: S.optional(__S(8422, __c263, 6)),
+          dataProtectionPolicy: S.optional(__S(7489, __c234, 1)),
+          bannedPhrases: S.optional(__S(8424, __c263, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAssistantCustomerPolicy" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          enabledTools: S.optional(__S(8387, __c262, 3)),
+          enabledTools: S.optional(__S(8419, __c263, 3)),
           webGroundingType: S.optional(S.String),
           defaultWebGroundingToggleOff: S.optional(S.Boolean),
-          generationConfig: S.optional(__S(8389, __c262, 5)),
+          generationConfig: S.optional(__S(8421, __c263, 5)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
           displayName: S.optional(S.String),
-          customerPolicy: S.optional(__S(8393, __c262, 9)),
+          customerPolicy: S.optional(__S(8425, __c263, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAssistant" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7919, __c247, 15),
+          __S(7951, __c248, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -22069,7 +22113,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsEnginesControlsRequest" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22089,12 +22133,12 @@ function __c264(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsEnginesConversationsRequest" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8796, __c274, 28),
+          __S(8828, __c275, 28),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -22111,25 +22155,25 @@ function __c265(j: number): any {
       });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22141,7 +22185,7 @@ function __c269(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          point: S.optional(__S(8608, __c269, 0)),
+          point: S.optional(__S(8640, __c270, 0)),
           address: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaUserInfoPreciseLocation" });
@@ -22151,18 +22195,18 @@ function __c269(j: number): any {
           userAgent: S.optional(S.String),
           userId: S.optional(S.String),
           timeZone: S.optional(S.String),
-          preciseLocation: S.optional(__S(8609, __c269, 1)),
+          preciseLocation: S.optional(__S(8641, __c270, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaUserInfo" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22173,7 +22217,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerBlobAttachmentBlob" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22195,7 +22239,7 @@ function __c272(j: number): any {
       });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22208,11 +22252,11 @@ function __c273(j: number): any {
           "GoogleCloudDiscoveryengineV1betaSearchRequestBoostSpecConditionBoostSpecBoostControlSpecControlPoint",
       });
     case 1:
-      return S.Array(__S(8736, __c273, 0));
+      return S.Array(__S(8768, __c274, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          controlPoints: S.optional(__S(8737, __c273, 1)),
+          controlPoints: S.optional(__S(8769, __c274, 1)),
           interpolationType: S.optional(S.String),
           fieldName: S.optional(S.String),
           attributeType: S.optional(S.String),
@@ -22225,23 +22269,23 @@ function __c273(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
-          boostControlSpec: S.optional(__S(8738, __c273, 2)),
+          boostControlSpec: S.optional(__S(8770, __c274, 2)),
           condition: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestBoostSpecConditionBoostSpec",
       });
     case 4:
-      return S.Array(__S(8739, __c273, 3));
+      return S.Array(__S(8771, __c274, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          conditionBoostSpecs: S.optional(__S(8740, __c273, 4)),
+          conditionBoostSpecs: S.optional(__S(8772, __c274, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestBoostSpec" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22253,12 +22297,12 @@ function __c274(j: number): any {
         identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSafetySpecSafetySetting",
       });
     case 1:
-      return S.Array(__S(8768, __c274, 0));
+      return S.Array(__S(8800, __c275, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           enable: S.optional(S.Boolean),
-          safetySettings: S.optional(__S(8769, __c274, 1)),
+          safetySettings: S.optional(__S(8801, __c275, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSafetySpec" });
     case 3:
@@ -22282,13 +22326,13 @@ function __c274(j: number): any {
         S.Struct({
           answerLanguageCode: S.optional(S.String),
           ignoreNonAnswerSeekingQuery: S.optional(S.Boolean),
-          promptSpec: S.optional(__S(8704, __c272, 0)),
+          promptSpec: S.optional(__S(8736, __c273, 0)),
           ignoreJailBreakingQuery: S.optional(S.Boolean),
           includeCitations: S.optional(S.Boolean),
           ignoreAdversarialQuery: S.optional(S.Boolean),
-          multimodalSpec: S.optional(__S(8705, __c272, 1)),
+          multimodalSpec: S.optional(__S(8737, __c273, 1)),
           ignoreLowRelevantContent: S.optional(S.Boolean),
-          modelSpec: S.optional(__S(8772, __c274, 4)),
+          modelSpec: S.optional(__S(8804, __c275, 4)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestAnswerGenerationSpec",
@@ -22307,10 +22351,10 @@ function __c274(j: number): any {
           maxReturnResults: S.optional(S.Number),
           searchResultMode: S.optional(S.String),
           filter: S.optional(S.String),
-          boostSpec: S.optional(__S(8741, __c273, 5)),
+          boostSpec: S.optional(__S(8773, __c274, 5)),
           orderBy: S.optional(S.String),
-          naturalLanguageQueryUnderstandingSpec: S.optional(__S(8992, __c281, 0)),
-          dataStoreSpecs: S.optional(__S(9025, __c282, 1)),
+          naturalLanguageQueryUnderstandingSpec: S.optional(__S(9024, __c282, 0)),
+          dataStoreSpecs: S.optional(__S(9057, __c283, 1)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchParams",
@@ -22330,7 +22374,7 @@ function __c274(j: number): any {
         S.Struct({
           chunk: S.optional(S.String),
           content: S.optional(S.String),
-          documentMetadata: S.optional(__S(8776, __c274, 8)),
+          documentMetadata: S.optional(__S(8808, __c275, 8)),
         }),
       ).annotate({
         identifier:
@@ -22347,7 +22391,7 @@ function __c274(j: number): any {
           "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoExtractiveAnswer",
       });
     case 11:
-      return S.Array(__S(8778, __c274, 10));
+      return S.Array(__S(8810, __c275, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -22359,16 +22403,16 @@ function __c274(j: number): any {
           "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultListSearchResultUnstructuredDocumentInfoDocumentContext",
       });
     case 13:
-      return S.Array(__S(8780, __c274, 12));
+      return S.Array(__S(8812, __c275, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           document: S.optional(S.String),
           title: S.optional(S.String),
-          extractiveAnswers: S.optional(__S(8779, __c274, 11)),
+          extractiveAnswers: S.optional(__S(8811, __c275, 11)),
           uri: S.optional(S.String),
-          extractiveSegments: S.optional(__S(8779, __c274, 11)),
-          documentContexts: S.optional(__S(8781, __c274, 13)),
+          extractiveSegments: S.optional(__S(8811, __c275, 11)),
+          documentContexts: S.optional(__S(8813, __c275, 13)),
         }),
       ).annotate({
         identifier:
@@ -22377,19 +22421,19 @@ function __c274(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          chunkInfo: S.optional(__S(8777, __c274, 9)),
-          unstructuredDocumentInfo: S.optional(__S(8782, __c274, 14)),
+          chunkInfo: S.optional(__S(8809, __c275, 9)),
+          unstructuredDocumentInfo: S.optional(__S(8814, __c275, 14)),
         }),
       ).annotate({
         identifier:
           "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultListSearchResult",
       });
     case 16:
-      return S.Array(__S(8783, __c274, 15));
+      return S.Array(__S(8815, __c275, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          searchResults: S.optional(__S(8784, __c274, 16)),
+          searchResults: S.optional(__S(8816, __c275, 16)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpecSearchResultList",
@@ -22397,8 +22441,8 @@ function __c274(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          searchParams: S.optional(__S(8775, __c274, 7)),
-          searchResultList: S.optional(__S(8785, __c274, 17)),
+          searchParams: S.optional(__S(8807, __c275, 7)),
+          searchResultList: S.optional(__S(8817, __c275, 17)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestSearchSpec" });
     case 19:
@@ -22414,7 +22458,7 @@ function __c274(j: number): any {
       return S.suspend(() =>
         S.Struct({
           content: S.optional(S.String),
-          documentMetadata: S.optional(__S(8787, __c274, 19)),
+          documentMetadata: S.optional(__S(8819, __c275, 19)),
         }),
       ).annotate({
         identifier:
@@ -22423,17 +22467,17 @@ function __c274(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          chunkInfo: S.optional(__S(8788, __c274, 20)),
+          chunkInfo: S.optional(__S(8820, __c275, 20)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestEndUserSpecEndUserMetaData",
       });
     case 22:
-      return S.Array(__S(8789, __c274, 21));
+      return S.Array(__S(8821, __c275, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          endUserMetadata: S.optional(__S(8790, __c274, 22)),
+          endUserMetadata: S.optional(__S(8822, __c275, 22)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestEndUserSpec" });
     case 24:
@@ -22448,7 +22492,7 @@ function __c274(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          modelSpec: S.optional(__S(8792, __c274, 24)),
+          modelSpec: S.optional(__S(8824, __c275, 24)),
           maxRephraseSteps: S.optional(S.Number),
           disable: S.optional(S.Boolean),
         }),
@@ -22459,7 +22503,7 @@ function __c274(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          types: S.optional(__S(8576, __c268, 0)),
+          types: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({
         identifier:
@@ -22469,8 +22513,8 @@ function __c274(j: number): any {
       return S.suspend(() =>
         S.Struct({
           disableSpellCorrection: S.optional(S.Boolean),
-          queryRephraserSpec: S.optional(__S(8793, __c274, 25)),
-          queryClassificationSpec: S.optional(__S(8794, __c274, 26)),
+          queryRephraserSpec: S.optional(__S(8825, __c275, 25)),
+          queryClassificationSpec: S.optional(__S(8826, __c275, 26)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequestQueryUnderstandingSpec",
@@ -22478,42 +22522,42 @@ function __c274(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          safetySpec: S.optional(__S(8770, __c274, 2)),
-          query: S.optional(__S(8864, __c277, 0)),
-          groundingSpec: S.optional(__S(8771, __c274, 3)),
-          userInfo: S.optional(__S(8610, __c269, 2)),
+          safetySpec: S.optional(__S(8802, __c275, 2)),
+          query: S.optional(__S(8896, __c278, 0)),
+          groundingSpec: S.optional(__S(8803, __c275, 3)),
+          userInfo: S.optional(__S(8642, __c270, 2)),
           asynchronousMode: S.optional(S.Boolean),
-          userLabels: S.optional(__S(8544, __c267, 0)),
-          answerGenerationSpec: S.optional(__S(8773, __c274, 5)),
-          relatedQuestionsSpec: S.optional(__S(8774, __c274, 6)),
-          searchSpec: S.optional(__S(8786, __c274, 18)),
-          endUserSpec: S.optional(__S(8791, __c274, 23)),
+          userLabels: S.optional(__S(8576, __c268, 0)),
+          answerGenerationSpec: S.optional(__S(8805, __c275, 5)),
+          relatedQuestionsSpec: S.optional(__S(8806, __c275, 6)),
+          searchSpec: S.optional(__S(8818, __c275, 18)),
+          endUserSpec: S.optional(__S(8823, __c275, 23)),
           userPseudoId: S.optional(S.String),
           session: S.optional(S.String),
-          queryUnderstandingSpec: S.optional(__S(8795, __c274, 27)),
+          queryUnderstandingSpec: S.optional(__S(8827, __c275, 27)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryRequest" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          answer: S.optional(__S(8833, __c276, 1)),
-          session: S.optional(__S(8898, __c278, 2)),
+          answer: S.optional(__S(8865, __c277, 1)),
+          session: S.optional(__S(8930, __c279, 2)),
           answerQueryToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryResponse" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           attributionType: S.optional(S.String),
-          data: S.optional(__S(8672, __c271, 0)),
+          data: S.optional(__S(8704, __c272, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerBlobAttachment" });
     case 1:
-      return S.Array(__S(8800, __c275, 0));
+      return S.Array(__S(8832, __c276, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22521,29 +22565,29 @@ function __c275(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerCitationSource" });
     case 3:
-      return S.Array(__S(8802, __c275, 2));
+      return S.Array(__S(8834, __c276, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sources: S.optional(__S(8803, __c275, 3)),
+          sources: S.optional(__S(8835, __c276, 3)),
           startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerCitation" });
     case 5:
-      return S.Array(__S(8804, __c275, 4));
+      return S.Array(__S(8836, __c276, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           groundingScore: S.optional(S.Number),
-          sources: S.optional(__S(8803, __c275, 3)),
+          sources: S.optional(__S(8835, __c276, 3)),
           groundingCheckRequired: S.optional(S.Boolean),
           startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerGroundingSupport" });
     case 7:
-      return S.Array(__S(8806, __c275, 6));
+      return S.Array(__S(8838, __c276, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -22555,11 +22599,11 @@ function __c275(j: number): any {
           "GoogleCloudDiscoveryengineV1betaAnswerQueryUnderstandingInfoQueryClassificationInfo",
       });
     case 9:
-      return S.Array(__S(8808, __c275, 8));
+      return S.Array(__S(8840, __c276, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          queryClassificationInfo: S.optional(__S(8809, __c275, 9)),
+          queryClassificationInfo: S.optional(__S(8841, __c276, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerQueryUnderstandingInfo" });
     case 11:
@@ -22574,11 +22618,11 @@ function __c275(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSafetyRating" });
     case 12:
-      return S.Array(__S(8811, __c275, 11));
+      return S.Array(__S(8843, __c276, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          blobAttachmentIndexes: S.optional(__S(8640, __c270, 0)),
+          blobAttachmentIndexes: S.optional(__S(8672, __c271, 0)),
           relevanceScore: S.optional(S.Number),
           pageIdentifier: S.optional(S.String),
           content: S.optional(S.String),
@@ -22588,14 +22632,14 @@ function __c275(j: number): any {
           "GoogleCloudDiscoveryengineV1betaAnswerReferenceUnstructuredDocumentInfoChunkContent",
       });
     case 14:
-      return S.Array(__S(8813, __c275, 13));
+      return S.Array(__S(8845, __c276, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           document: S.optional(S.String),
-          structData: S.optional(__S(9088, __c284, 0)),
+          structData: S.optional(__S(9120, __c285, 0)),
           uri: S.optional(S.String),
-          chunkContents: S.optional(__S(8814, __c275, 14)),
+          chunkContents: S.optional(__S(8846, __c276, 14)),
           title: S.optional(S.String),
         }),
       ).annotate({
@@ -22608,7 +22652,7 @@ function __c275(j: number): any {
           document: S.optional(S.String),
           uri: S.optional(S.String),
           title: S.optional(S.String),
-          structData: S.optional(__S(9088, __c284, 0)),
+          structData: S.optional(__S(9120, __c285, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaAnswerReferenceChunkInfoDocumentMetadata",
@@ -22617,8 +22661,8 @@ function __c275(j: number): any {
       return S.suspend(() =>
         S.Struct({
           chunk: S.optional(S.String),
-          documentMetadata: S.optional(__S(8816, __c275, 16)),
-          blobAttachmentIndexes: S.optional(__S(8640, __c270, 0)),
+          documentMetadata: S.optional(__S(8848, __c276, 16)),
+          blobAttachmentIndexes: S.optional(__S(8672, __c271, 0)),
           relevanceScore: S.optional(S.Number),
           content: S.optional(S.String),
         }),
@@ -22629,7 +22673,7 @@ function __c275(j: number): any {
           document: S.optional(S.String),
           uri: S.optional(S.String),
           title: S.optional(S.String),
-          structData: S.optional(__S(9088, __c284, 0)),
+          structData: S.optional(__S(9120, __c285, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaAnswerReferenceStructuredDocumentInfo",
@@ -22637,13 +22681,13 @@ function __c275(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          unstructuredDocumentInfo: S.optional(__S(8815, __c275, 15)),
-          chunkInfo: S.optional(__S(8817, __c275, 17)),
-          structuredDocumentInfo: S.optional(__S(8818, __c275, 18)),
+          unstructuredDocumentInfo: S.optional(__S(8847, __c276, 15)),
+          chunkInfo: S.optional(__S(8849, __c276, 17)),
+          structuredDocumentInfo: S.optional(__S(8850, __c276, 18)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerReference" });
     case 20:
-      return S.Array(__S(8819, __c275, 19));
+      return S.Array(__S(8851, __c276, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
@@ -22655,7 +22699,7 @@ function __c275(j: number): any {
           "GoogleCloudDiscoveryengineV1betaAnswerStepActionObservationSearchResultSnippetInfo",
       });
     case 22:
-      return S.Array(__S(8821, __c275, 21));
+      return S.Array(__S(8853, __c276, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
@@ -22668,14 +22712,14 @@ function __c275(j: number): any {
           "GoogleCloudDiscoveryengineV1betaAnswerStepActionObservationSearchResultChunkInfo",
       });
     case 24:
-      return S.Array(__S(8823, __c275, 23));
+      return S.Array(__S(8855, __c276, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          structData: S.optional(__S(9088, __c284, 0)),
-          snippetInfo: S.optional(__S(8822, __c275, 22)),
+          structData: S.optional(__S(9120, __c285, 0)),
+          snippetInfo: S.optional(__S(8854, __c276, 22)),
           uri: S.optional(S.String),
-          chunkInfo: S.optional(__S(8824, __c275, 24)),
+          chunkInfo: S.optional(__S(8856, __c276, 24)),
           document: S.optional(S.String),
           title: S.optional(S.String),
         }),
@@ -22683,11 +22727,11 @@ function __c275(j: number): any {
         identifier: "GoogleCloudDiscoveryengineV1betaAnswerStepActionObservationSearchResult",
       });
     case 26:
-      return S.Array(__S(8825, __c275, 25));
+      return S.Array(__S(8857, __c276, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
-          searchResults: S.optional(__S(8826, __c275, 26)),
+          searchResults: S.optional(__S(8858, __c276, 26)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerStepActionObservation" });
     case 28:
@@ -22699,16 +22743,16 @@ function __c275(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          observation: S.optional(__S(8827, __c275, 27)),
-          searchAction: S.optional(__S(8828, __c275, 28)),
+          observation: S.optional(__S(8859, __c276, 27)),
+          searchAction: S.optional(__S(8860, __c276, 28)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerStepAction" });
     case 30:
-      return S.Array(__S(8829, __c275, 29));
+      return S.Array(__S(8861, __c276, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(8830, __c275, 30)),
+          actions: S.optional(__S(8862, __c276, 30)),
           state: S.optional(S.String),
           description: S.optional(S.String),
           thought: S.optional(S.String),
@@ -22716,33 +22760,33 @@ function __c275(j: number): any {
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswerStep" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8831, __c275, 31));
+      return S.Array(__S(8863, __c276, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
           answerText: S.optional(S.String),
-          blobAttachments: S.optional(__S(8801, __c275, 1)),
+          blobAttachments: S.optional(__S(8833, __c276, 1)),
           state: S.optional(S.String),
-          citations: S.optional(__S(8805, __c275, 5)),
-          groundingSupports: S.optional(__S(8807, __c275, 7)),
+          citations: S.optional(__S(8837, __c276, 5)),
+          groundingSupports: S.optional(__S(8839, __c276, 7)),
           completeTime: S.optional(S.String),
-          queryUnderstandingInfo: S.optional(__S(8810, __c275, 10)),
-          safetyRatings: S.optional(__S(8812, __c275, 12)),
+          queryUnderstandingInfo: S.optional(__S(8842, __c276, 10)),
+          safetyRatings: S.optional(__S(8844, __c276, 12)),
           groundingScore: S.optional(S.Number),
-          references: S.optional(__S(8820, __c275, 20)),
+          references: S.optional(__S(8852, __c276, 20)),
           createTime: S.optional(S.String),
-          answerSkippedReasons: S.optional(__S(8576, __c268, 0)),
+          answerSkippedReasons: S.optional(__S(8608, __c269, 0)),
           name: S.optional(S.String),
-          steps: S.optional(__S(8832, __c276, 0)),
-          relatedQuestions: S.optional(__S(9152, __c286, 0)),
+          steps: S.optional(__S(8864, __c277, 0)),
+          relatedQuestions: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAnswer" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22753,30 +22797,30 @@ function __c277(j: number): any {
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaQuery" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          detailedAssistAnswer: S.optional(__S(8952, __c279, 24)),
+          detailedAssistAnswer: S.optional(__S(8984, __c280, 24)),
           live: S.optional(S.Boolean),
           answer: S.optional(S.String),
-          queryConfig: S.optional(__S(8544, __c267, 0)),
-          query: S.optional(__S(8864, __c277, 0)),
-          detailedAnswer: S.optional(__S(8833, __c276, 1)),
+          queryConfig: S.optional(__S(8576, __c268, 0)),
+          query: S.optional(__S(8896, __c278, 0)),
+          detailedAnswer: S.optional(__S(8865, __c277, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSessionTurn" });
     case 1:
-      return S.Array(__S(8896, __c278, 0));
+      return S.Array(__S(8928, __c279, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          turns: S.optional(__S(8897, __c278, 1)),
+          turns: S.optional(__S(8929, __c279, 1)),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           userPseudoId: S.optional(S.String),
           startTime: S.optional(S.String),
-          labels: S.optional(__S(9152, __c286, 0)),
+          labels: S.optional(__S(9184, __c287, 0)),
           isPinned: S.optional(S.Boolean),
           state: S.optional(S.String),
           pendingAsyncAssistOperationId: S.optional(S.String),
@@ -22785,12 +22829,12 @@ function __c278(j: number): any {
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSession" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          publicationDate: S.optional(__S(8960, __c280, 0)),
+          publicationDate: S.optional(__S(8992, __c281, 0)),
           endIndex: S.optional(S.Number),
           license: S.optional(S.String),
           startIndex: S.optional(S.Number),
@@ -22799,18 +22843,18 @@ function __c279(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaCitation" });
     case 1:
-      return S.Array(__S(8928, __c279, 0));
+      return S.Array(__S(8960, __c280, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          citations: S.optional(__S(8929, __c279, 1)),
+          citations: S.optional(__S(8961, __c280, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaCitationMetadata" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           startIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
-          referenceIndices: S.optional(__S(8512, __c266, 0)),
+          referenceIndices: S.optional(__S(8544, __c267, 0)),
           groundingScore: S.optional(S.Number),
           text: S.optional(S.String),
           endIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
@@ -22820,19 +22864,19 @@ function __c279(j: number): any {
           "GoogleCloudDiscoveryengineV1betaAssistantGroundedContentTextGroundingMetadataSegment",
       });
     case 4:
-      return S.Array(__S(8931, __c279, 3));
+      return S.Array(__S(8963, __c280, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           contentId: S.optional(S.String),
-          referenceIndices: S.optional(__S(8512, __c266, 0)),
+          referenceIndices: S.optional(__S(8544, __c267, 0)),
         }),
       ).annotate({
         identifier:
           "GoogleCloudDiscoveryengineV1betaAssistantGroundedContentTextGroundingMetadataVisualSegment",
       });
     case 6:
-      return S.Array(__S(8933, __c279, 5));
+      return S.Array(__S(8965, __c280, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -22853,21 +22897,21 @@ function __c279(j: number): any {
         S.Struct({
           codeSnippet: S.optional(S.String),
           content: S.optional(S.String),
-          chunkMetadata: S.optional(__S(9088, __c284, 0)),
-          documentMetadata: S.optional(__S(8935, __c279, 7)),
+          chunkMetadata: S.optional(__S(9120, __c285, 0)),
+          documentMetadata: S.optional(__S(8967, __c280, 7)),
         }),
       ).annotate({
         identifier:
           "GoogleCloudDiscoveryengineV1betaAssistantGroundedContentTextGroundingMetadataReference",
       });
     case 9:
-      return S.Array(__S(8936, __c279, 8));
+      return S.Array(__S(8968, __c280, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          segments: S.optional(__S(8932, __c279, 4)),
-          visualSegments: S.optional(__S(8934, __c279, 6)),
-          references: S.optional(__S(8937, __c279, 9)),
+          segments: S.optional(__S(8964, __c280, 4)),
+          visualSegments: S.optional(__S(8966, __c280, 6)),
+          references: S.optional(__S(8969, __c280, 9)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaAssistantGroundedContentTextGroundingMetadata",
@@ -22904,36 +22948,36 @@ function __c279(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          inlineData: S.optional(__S(8939, __c279, 11)),
-          executableCode: S.optional(__S(8940, __c279, 12)),
+          inlineData: S.optional(__S(8971, __c280, 11)),
+          executableCode: S.optional(__S(8972, __c280, 12)),
           role: S.optional(S.String),
           text: S.optional(S.String),
-          file: S.optional(__S(8941, __c279, 13)),
-          codeExecutionResult: S.optional(__S(8942, __c279, 14)),
+          file: S.optional(__S(8973, __c280, 13)),
+          codeExecutionResult: S.optional(__S(8974, __c280, 14)),
           thought: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAssistantContent" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          citationMetadata: S.optional(__S(8930, __c279, 2)),
-          textGroundingMetadata: S.optional(__S(8938, __c279, 10)),
-          content: S.optional(__S(8943, __c279, 15)),
+          citationMetadata: S.optional(__S(8962, __c280, 2)),
+          textGroundingMetadata: S.optional(__S(8970, __c280, 10)),
+          content: S.optional(__S(8975, __c280, 15)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAssistantGroundedContent" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          groundedContent: S.optional(__S(8944, __c279, 16)),
+          groundedContent: S.optional(__S(8976, __c280, 16)),
           createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAssistAnswerReply" });
     case 18:
-      return S.Array(__S(8945, __c279, 17));
+      return S.Array(__S(8977, __c280, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          bannedPhrases: S.optional(__S(9152, __c286, 0)),
+          bannedPhrases: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({
         identifier:
@@ -22942,7 +22986,7 @@ function __c279(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(9120, __c285, 0)),
+          error: S.optional(__S(9152, __c286, 0)),
           modelArmorViolation: S.optional(S.String),
         }),
       ).annotate({
@@ -22952,19 +22996,19 @@ function __c279(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          bannedPhraseEnforcementResult: S.optional(__S(8947, __c279, 19)),
-          modelArmorEnforcementResult: S.optional(__S(8948, __c279, 20)),
+          bannedPhraseEnforcementResult: S.optional(__S(8979, __c280, 19)),
+          modelArmorEnforcementResult: S.optional(__S(8980, __c280, 20)),
         }),
       ).annotate({
         identifier:
           "GoogleCloudDiscoveryengineV1betaAssistAnswerCustomerPolicyEnforcementResultPolicyEnforcementResult",
       });
     case 22:
-      return S.Array(__S(8949, __c279, 21));
+      return S.Array(__S(8981, __c280, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          policyResults: S.optional(__S(8950, __c279, 22)),
+          policyResults: S.optional(__S(8982, __c280, 22)),
           violationSource: S.optional(S.String),
           verdict: S.optional(S.String),
         }),
@@ -22974,18 +23018,18 @@ function __c279(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          assistSkippedReasons: S.optional(__S(8576, __c268, 0)),
-          replies: S.optional(__S(8946, __c279, 18)),
+          assistSkippedReasons: S.optional(__S(8608, __c269, 0)),
+          replies: S.optional(__S(8978, __c280, 18)),
           state: S.optional(S.String),
-          toolDisplayNames: S.optional(__S(8544, __c267, 0)),
-          customerPolicyEnforcementResult: S.optional(__S(8951, __c279, 23)),
-          connectorDisplayNames: S.optional(__S(8544, __c267, 0)),
+          toolDisplayNames: S.optional(__S(8576, __c268, 0)),
+          customerPolicyEnforcementResult: S.optional(__S(8983, __c280, 23)),
+          connectorDisplayNames: S.optional(__S(8576, __c268, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAssistAnswer" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22997,14 +23041,14 @@ function __c280(j: number): any {
       ).annotate({ identifier: "GoogleTypeDate" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           extractedFilterBehavior: S.optional(S.String),
-          geoSearchQueryDetectionFieldNames: S.optional(__S(9152, __c286, 0)),
-          allowedFieldNames: S.optional(__S(9152, __c286, 0)),
+          geoSearchQueryDetectionFieldNames: S.optional(__S(9184, __c287, 0)),
+          allowedFieldNames: S.optional(__S(9184, __c287, 0)),
           filterExtractionCondition: S.optional(S.String),
         }),
       ).annotate({
@@ -23013,7 +23057,7 @@ function __c281(j: number): any {
       });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23021,50 +23065,50 @@ function __c282(j: number): any {
           filter: S.optional(S.String),
           customSearchOperators: S.optional(S.String),
           numResults: S.optional(S.Number),
-          boostSpec: S.optional(__S(8741, __c273, 5)),
+          boostSpec: S.optional(__S(8773, __c274, 5)),
           dataStore: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestDataStoreSpec" });
     case 1:
-      return S.Array(__S(9024, __c282, 0));
-  }
-}
-function __c283(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(9088, __c284, 0));
+      return S.Array(__S(9056, __c283, 0));
   }
 }
 function __c284(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(__S(9120, __c285, 0));
   }
 }
 function __c285(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          details: S.optional(__S(9056, __c283, 0)),
-          code: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleRpcStatus" });
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c286(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          details: S.optional(__S(9088, __c284, 0)),
+          code: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleRpcStatus" });
   }
 }
 function __c287(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c288(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8069, __c252, 5),
+          __S(8101, __c253, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfigId: S.optional(S.String.pipe(T.Query())),
@@ -23080,12 +23124,12 @@ function __c287(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsEnginesServingConfigsRequest" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8898, __c278, 2),
+          __S(8930, __c279, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             sessionId: S.optional(S.String.pipe(T.Query())),
@@ -23101,12 +23145,12 @@ function __c288(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsCollectionsEnginesSessionsRequest" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7507, __c234, 19),
+          __S(7539, __c235, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             skipDefaultSchemaCreation: S.optional(S.Boolean.pipe(T.Query())),
@@ -23126,7 +23170,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDataStoresRequest" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23147,12 +23191,12 @@ function __c290(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDataStoresBranchesDocumentsRequest" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7919, __c247, 15),
+          __S(7951, __c248, 15),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             controlId: S.optional(S.String.pipe(T.Query())),
@@ -23168,7 +23212,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDataStoresControlsRequest" });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23188,12 +23232,12 @@ function __c292(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDataStoresConversationsRequest" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7360, __c230, 0),
+          __S(7392, __c231, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             schemaId: S.optional(S.String.pipe(T.Query())),
@@ -23209,12 +23253,12 @@ function __c293(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDataStoresSchemasRequest" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8069, __c252, 5),
+          __S(8101, __c253, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfigId: S.optional(S.String.pipe(T.Query())),
@@ -23230,12 +23274,12 @@ function __c294(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDataStoresServingConfigsRequest" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8898, __c278, 2),
+          __S(8930, __c279, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -23251,12 +23295,12 @@ function __c295(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsDataStoresSessionsRequest" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8192, __c256, 0),
+          __S(8224, __c257, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -23273,12 +23317,12 @@ function __c296(j: number): any {
       });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8796, __c274, 28),
+          __S(8828, __c275, 28),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -23293,12 +23337,12 @@ function __c297(j: number): any {
       ).annotate({ identifier: "AnswerProjectsLocationsCollectionsEnginesServingConfigsRequest" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(10531, __c329, 3),
+          __S(10563, __c330, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -23315,12 +23359,12 @@ function __c298(j: number): any {
       });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9602, __c300, 2),
+          __S(9634, __c301, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -23335,7 +23379,7 @@ function __c299(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsEvaluationsRequest" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23348,8 +23392,8 @@ function __c300(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          searchRequest: S.optional(__S(9686, __c302, 22)),
-          querySetSpec: S.optional(__S(9600, __c300, 0)),
+          searchRequest: S.optional(__S(9718, __c303, 22)),
+          querySetSpec: S.optional(__S(9632, __c301, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaEvaluationEvaluationSpec" });
     case 2:
@@ -23357,17 +23401,17 @@ function __c300(j: number): any {
         S.Struct({
           state: S.optional(S.String),
           endTime: S.optional(S.String),
-          evaluationSpec: S.optional(__S(9601, __c300, 1)),
+          evaluationSpec: S.optional(__S(9633, __c301, 1)),
           errorSamples: S.optional(__S(4448, __c139, 0)),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
-          error: S.optional(__S(9120, __c285, 0)),
-          qualityMetrics: S.optional(__S(9633, __c301, 1)),
+          error: S.optional(__S(9152, __c286, 0)),
+          qualityMetrics: S.optional(__S(9665, __c302, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaEvaluation" });
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23381,21 +23425,21 @@ function __c301(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          docPrecision: S.optional(__S(9632, __c301, 0)),
-          pageNdcg: S.optional(__S(9632, __c301, 0)),
-          docRecall: S.optional(__S(9632, __c301, 0)),
-          docNdcg: S.optional(__S(9632, __c301, 0)),
-          pageRecall: S.optional(__S(9632, __c301, 0)),
+          docPrecision: S.optional(__S(9664, __c302, 0)),
+          pageNdcg: S.optional(__S(9664, __c302, 0)),
+          docRecall: S.optional(__S(9664, __c302, 0)),
+          docNdcg: S.optional(__S(9664, __c302, 0)),
+          pageRecall: S.optional(__S(9664, __c302, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaQualityMetrics" });
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expressionsToPrecompute: S.optional(__S(9152, __c286, 0)),
+          expressionsToPrecompute: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestCustomRankingParams",
@@ -23425,8 +23469,8 @@ function __c302(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          semanticSearchThreshold: S.optional(__S(9667, __c302, 3)),
-          keywordSearchThreshold: S.optional(__S(9667, __c302, 3)),
+          semanticSearchThreshold: S.optional(__S(9699, __c303, 3)),
+          keywordSearchThreshold: S.optional(__S(9699, __c303, 3)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestRelevanceFilterSpec",
@@ -23441,12 +23485,12 @@ function __c302(j: number): any {
         identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestSearchAsYouTypeSpecField",
       });
     case 6:
-      return S.Array(__S(9669, __c302, 5));
+      return S.Array(__S(9701, __c303, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           condition: S.optional(S.String),
-          fields: S.optional(__S(9670, __c302, 6)),
+          fields: S.optional(__S(9702, __c303, 6)),
           scoreThreshold: S.optional(S.Number),
         }),
       ).annotate({
@@ -23461,18 +23505,18 @@ function __c302(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          vector: S.optional(__S(8512, __c266, 0)),
+          vector: S.optional(__S(8544, __c267, 0)),
           fieldPath: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestEmbeddingSpecEmbeddingVector",
       });
     case 10:
-      return S.Array(__S(9673, __c302, 9));
+      return S.Array(__S(9705, __c303, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          embeddingVectors: S.optional(__S(9674, __c302, 10)),
+          embeddingVectors: S.optional(__S(9706, __c303, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestEmbeddingSpec" });
     case 12:
@@ -23485,30 +23529,30 @@ function __c302(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaInterval" });
     case 13:
-      return S.Array(__S(9676, __c302, 12));
+      return S.Array(__S(9708, __c303, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
-          intervals: S.optional(__S(9677, __c302, 13)),
+          intervals: S.optional(__S(9709, __c303, 13)),
           orderBy: S.optional(S.String),
-          restrictedValues: S.optional(__S(9152, __c286, 0)),
+          restrictedValues: S.optional(__S(9184, __c287, 0)),
           caseInsensitive: S.optional(S.Boolean),
-          prefixes: S.optional(__S(9152, __c286, 0)),
-          contains: S.optional(__S(9152, __c286, 0)),
+          prefixes: S.optional(__S(9184, __c287, 0)),
+          contains: S.optional(__S(9184, __c287, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestFacetSpecFacetKey" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          excludedFilterKeys: S.optional(__S(9152, __c286, 0)),
+          excludedFilterKeys: S.optional(__S(9184, __c287, 0)),
           limit: S.optional(S.Number),
           enableDynamicPosition: S.optional(S.Boolean),
-          facetKey: S.optional(__S(9678, __c302, 14)),
+          facetKey: S.optional(__S(9710, __c303, 14)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestFacetSpec" });
     case 16:
-      return S.Array(__S(9679, __c302, 15));
+      return S.Array(__S(9711, __c303, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -23525,7 +23569,7 @@ function __c302(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSearchRequestCrowdingSpec" });
     case 19:
-      return S.Array(__S(9682, __c302, 18));
+      return S.Array(__S(9714, __c303, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -23545,58 +23589,58 @@ function __c302(j: number): any {
       return S.suspend(() =>
         S.Struct({
           session: S.optional(S.String),
-          customRankingParams: S.optional(__S(9664, __c302, 0)),
-          displaySpec: S.optional(__S(9665, __c302, 1)),
-          imageQuery: S.optional(__S(9666, __c302, 2)),
-          relevanceFilterSpec: S.optional(__S(9668, __c302, 4)),
+          customRankingParams: S.optional(__S(9696, __c303, 0)),
+          displaySpec: S.optional(__S(9697, __c303, 1)),
+          imageQuery: S.optional(__S(9698, __c303, 2)),
+          relevanceFilterSpec: S.optional(__S(9700, __c303, 4)),
           rankingExpressionBackend: S.optional(S.String),
-          userInfo: S.optional(__S(8610, __c269, 2)),
+          userInfo: S.optional(__S(8642, __c270, 2)),
           relevanceThreshold: S.optional(S.String),
-          params: S.optional(__S(9088, __c284, 0)),
+          params: S.optional(__S(9120, __c285, 0)),
           rankingExpression: S.optional(S.String),
-          userLabels: S.optional(__S(8544, __c267, 0)),
+          userLabels: S.optional(__S(8576, __c268, 0)),
           offset: S.optional(S.Number),
           numResultsPerDataStore: S.optional(S.Number),
           filter: S.optional(S.String),
           safeSearch: S.optional(S.Boolean),
-          spellCorrectionSpec: S.optional(__S(7392, __c231, 0)),
+          spellCorrectionSpec: S.optional(__S(7424, __c232, 0)),
           orderBy: S.optional(S.String),
           languageCode: S.optional(S.String),
-          searchAsYouTypeSpec: S.optional(__S(9671, __c302, 7)),
-          relevanceScoreSpec: S.optional(__S(9672, __c302, 8)),
-          embeddingSpec: S.optional(__S(9675, __c302, 11)),
-          facetSpecs: S.optional(__S(9680, __c302, 16)),
+          searchAsYouTypeSpec: S.optional(__S(9703, __c303, 7)),
+          relevanceScoreSpec: S.optional(__S(9704, __c303, 8)),
+          embeddingSpec: S.optional(__S(9707, __c303, 11)),
+          facetSpecs: S.optional(__S(9712, __c303, 16)),
           userPseudoId: S.optional(S.String),
-          pageCategories: S.optional(__S(9152, __c286, 0)),
-          personalizationSpec: S.optional(__S(7392, __c231, 0)),
-          sessionSpec: S.optional(__S(9681, __c302, 17)),
+          pageCategories: S.optional(__S(9184, __c287, 0)),
+          personalizationSpec: S.optional(__S(7424, __c232, 0)),
+          sessionSpec: S.optional(__S(9713, __c303, 17)),
           oneBoxPageSize: S.optional(S.Number),
-          dataStoreSpecs: S.optional(__S(9025, __c282, 1)),
-          naturalLanguageQueryUnderstandingSpec: S.optional(__S(8992, __c281, 0)),
+          dataStoreSpecs: S.optional(__S(9057, __c283, 1)),
+          naturalLanguageQueryUnderstandingSpec: S.optional(__S(9024, __c282, 0)),
           regionCode: S.optional(S.String),
           queryKnowledgeEnhancement: S.optional(S.String),
-          boostSpec: S.optional(__S(8741, __c273, 5)),
+          boostSpec: S.optional(__S(8773, __c274, 5)),
           servingConfig: S.optional(S.String),
           pageSize: S.optional(S.Number),
           branch: S.optional(S.String),
           entity: S.optional(S.String),
           pageToken: S.optional(S.String),
-          contentSearchSpec: S.optional(__S(8099, __c253, 3)),
-          crowdingSpecs: S.optional(__S(9683, __c302, 19)),
+          contentSearchSpec: S.optional(__S(8131, __c254, 3)),
+          crowdingSpecs: S.optional(__S(9715, __c303, 19)),
           canonicalFilter: S.optional(S.String),
           query: S.optional(S.String),
-          searchAddonSpec: S.optional(__S(9684, __c302, 20)),
-          queryExpansionSpec: S.optional(__S(9685, __c302, 21)),
+          searchAddonSpec: S.optional(__S(9716, __c303, 20)),
+          queryExpansionSpec: S.optional(__S(9717, __c303, 21)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSearchRequest" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9728, __c304, 0),
+          __S(9760, __c305, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -23614,24 +23658,24 @@ function __c303(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsIdentityMappingStoresRequest" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           kmsKeyName: S.optional(S.String),
-          cmekConfig: S.optional(__S(7426, __c232, 2)),
+          cmekConfig: S.optional(__S(7458, __c233, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaIdentityMappingStore" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9792, __c306, 0),
+          __S(9824, __c307, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -23647,34 +23691,34 @@ function __c305(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsLicenseConfigsRequest" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           subscriptionTerm: S.optional(S.String),
-          startDate: S.optional(__S(8960, __c280, 0)),
+          startDate: S.optional(__S(8992, __c281, 0)),
           subscriptionTier: S.optional(S.String),
           freeTrial: S.optional(S.Boolean),
           state: S.optional(S.String),
           name: S.optional(S.String),
           licenseCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           autoRenew: S.optional(S.Boolean),
-          endDate: S.optional(__S(8960, __c280, 0)),
+          endDate: S.optional(__S(8992, __c281, 0)),
           geminiBundle: S.optional(S.Boolean),
           earlyTerminated: S.optional(S.Boolean),
-          earlyTerminationDate: S.optional(__S(8960, __c280, 0)),
+          earlyTerminationDate: S.optional(__S(8992, __c281, 0)),
           lastUserUpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaLicenseConfig" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9856, __c308, 0),
+          __S(9888, __c309, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -23690,7 +23734,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSampleQuerySetsRequest" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23703,12 +23747,12 @@ function __c308(j: number): any {
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSampleQuerySet" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(9923, __c310, 3),
+          __S(9955, __c311, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -23724,22 +23768,22 @@ function __c309(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSampleQuerySetsSampleQueriesRequest" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uri: S.optional(S.String),
-          pageNumbers: S.optional(__S(8512, __c266, 0)),
+          pageNumbers: S.optional(__S(8544, __c267, 0)),
           score: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSampleQueryQueryEntryTarget" });
     case 1:
-      return S.Array(__S(9920, __c310, 0));
+      return S.Array(__S(9952, __c311, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targets: S.optional(__S(9921, __c310, 1)),
+          targets: S.optional(__S(9953, __c311, 1)),
           query: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSampleQueryQueryEntry" });
@@ -23748,26 +23792,9 @@ function __c310(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           createTime: S.optional(S.String),
-          queryEntry: S.optional(__S(9922, __c310, 2)),
+          queryEntry: S.optional(__S(9954, __c311, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaSampleQuery" });
-  }
-}
-function __c311(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1beta/{+name}",
-            baseUrl: "https://discoveryengine.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsCmekConfigsRequest" });
   }
 }
 function __c312(j: number): any {
@@ -23784,10 +23811,27 @@ function __c312(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsCollectionsDataStoresRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsCmekConfigsRequest" });
   }
 }
 function __c313(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1beta/{+name}",
+            baseUrl: "https://discoveryengine.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsCollectionsDataStoresRequest" });
+  }
+}
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23806,7 +23850,7 @@ function __c313(j: number): any {
       });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23823,12 +23867,12 @@ function __c314(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsCollectionsDataStoresControlsRequest" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8796, __c274, 28),
+          __S(8828, __c275, 28),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             servingConfig: S.String.pipe(T.Label()),
@@ -23843,7 +23887,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "AnswerProjectsLocationsDataStoresServingConfigsRequest" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23862,7 +23906,7 @@ function __c316(j: number): any {
       });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23879,7 +23923,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsCollectionsDataStoresSchemasRequest" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23898,7 +23942,7 @@ function __c318(j: number): any {
       });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23915,7 +23959,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsCollectionsDataStoresSessionsRequest" });
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23934,7 +23978,7 @@ function __c320(j: number): any {
       });
   }
 }
-function __c321(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23954,7 +23998,7 @@ function __c321(j: number): any {
       });
   }
 }
-function __c322(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23971,7 +24015,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsCollectionsEnginesRequest" });
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23988,7 +24032,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsCollectionsEnginesAssistantsRequest" });
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24005,7 +24049,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsCollectionsEnginesControlsRequest" });
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24022,12 +24066,12 @@ function __c325(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsCollectionsEnginesConversationsRequest" });
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(10466, __c327, 2),
+          __S(10498, __c328, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -24045,40 +24089,40 @@ function __c326(j: number): any {
       });
   }
 }
-function __c327(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          parent: S.optional(S.String),
-          targetSite: S.optional(__S(10531, __c329, 3)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaCreateTargetSiteRequest" });
-    case 1:
-      return S.Array(__S(10464, __c327, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          requests: S.optional(__S(10465, __c327, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaBatchCreateTargetSitesRequest" });
-  }
-}
 function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(9120, __c285, 0)),
-          metadata: S.optional(__S(9088, __c284, 0)),
-          response: S.optional(__S(9088, __c284, 0)),
+          parent: S.optional(S.String),
+          targetSite: S.optional(__S(10563, __c330, 3)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaCreateTargetSiteRequest" });
+    case 1:
+      return S.Array(__S(10496, __c328, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          requests: S.optional(__S(10497, __c328, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaBatchCreateTargetSitesRequest" });
+  }
+}
+function __c329(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(__S(9152, __c286, 0)),
+          metadata: S.optional(__S(9120, __c285, 0)),
+          response: S.optional(__S(9120, __c285, 0)),
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24091,7 +24135,7 @@ function __c329(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          quotaFailure: S.optional(__S(10528, __c329, 0)),
+          quotaFailure: S.optional(__S(10560, __c330, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaTargetSiteFailureReason" });
     case 2:
@@ -24105,7 +24149,7 @@ function __c329(j: number): any {
       return S.suspend(() =>
         S.Struct({
           exactMatch: S.optional(S.Boolean),
-          failureReason: S.optional(__S(10529, __c329, 1)),
+          failureReason: S.optional(__S(10561, __c330, 1)),
           type: S.optional(S.String),
           updateTime: S.optional(S.String),
           indexingStatus: S.optional(S.String),
@@ -24113,26 +24157,9 @@ function __c329(j: number): any {
           name: S.optional(S.String),
           providedUriPattern: S.optional(S.String),
           rootDomainUri: S.optional(S.String),
-          siteVerificationInfo: S.optional(__S(10530, __c329, 2)),
+          siteVerificationInfo: S.optional(__S(10562, __c330, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaTargetSite" });
-  }
-}
-function __c330(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "v1beta/{+name}",
-            baseUrl: "https://discoveryengine.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteProjectsLocationsCollectionsEnginesServingConfigsRequest" });
   }
 }
 function __c331(j: number): any {
@@ -24149,7 +24176,7 @@ function __c331(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsCollectionsEnginesSessionsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsCollectionsEnginesServingConfigsRequest" });
   }
 }
 function __c332(j: number): any {
@@ -24166,7 +24193,7 @@ function __c332(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsCollectionsEnginesSessionsRequest" });
   }
 }
 function __c333(j: number): any {
@@ -24183,7 +24210,7 @@ function __c333(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresBranchesDocumentsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresRequest" });
   }
 }
 function __c334(j: number): any {
@@ -24200,7 +24227,7 @@ function __c334(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresControlsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresBranchesDocumentsRequest" });
   }
 }
 function __c335(j: number): any {
@@ -24217,7 +24244,7 @@ function __c335(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresConversationsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresControlsRequest" });
   }
 }
 function __c336(j: number): any {
@@ -24234,7 +24261,7 @@ function __c336(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresSchemasRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresConversationsRequest" });
   }
 }
 function __c337(j: number): any {
@@ -24251,7 +24278,7 @@ function __c337(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresServingConfigsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresSchemasRequest" });
   }
 }
 function __c338(j: number): any {
@@ -24268,10 +24295,27 @@ function __c338(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresSessionsRequest" });
+      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresServingConfigsRequest" });
   }
 }
 function __c339(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "v1beta/{+name}",
+            baseUrl: "https://discoveryengine.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectsLocationsDataStoresSessionsRequest" });
+  }
+}
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24290,12 +24334,12 @@ function __c339(j: number): any {
       });
   }
 }
-function __c340(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(10466, __c327, 2),
+          __S(10498, __c328, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -24312,7 +24356,7 @@ function __c340(j: number): any {
       });
   }
 }
-function __c341(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24331,7 +24375,7 @@ function __c341(j: number): any {
       });
   }
 }
-function __c342(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24348,7 +24392,7 @@ function __c342(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsIdentityMappingStoresRequest" });
   }
 }
-function __c343(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24365,7 +24409,7 @@ function __c343(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsSampleQuerySetsRequest" });
   }
 }
-function __c344(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24382,7 +24426,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsSampleQuerySetsSampleQueriesRequest" });
   }
 }
-function __c345(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24403,7 +24447,7 @@ function __c345(j: number): any {
       });
   }
 }
-function __c346(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24423,7 +24467,7 @@ function __c346(j: number): any {
       });
   }
 }
-function __c347(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24437,7 +24481,7 @@ function __c347(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(11104, __c347, 0),
+          __S(11136, __c348, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             billingAccountLicenseConfig: S.String.pipe(T.Label()),
@@ -24454,17 +24498,17 @@ function __c347(j: number): any {
       });
   }
 }
-function __c348(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          licenseConfig: S.optional(__S(9792, __c306, 0)),
+          licenseConfig: S.optional(__S(9824, __c307, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaDistributeLicenseConfigResponse" });
   }
 }
-function __c349(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24485,7 +24529,7 @@ function __c349(j: number): any {
       });
   }
 }
-function __c350(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24505,7 +24549,7 @@ function __c350(j: number): any {
       });
   }
 }
-function __c351(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24529,7 +24573,7 @@ function __c351(j: number): any {
       return S.suspend(() =>
         S.Struct({
           totalSize: S.optional(S.Number),
-          targetSites: S.optional(__S(11264, __c352, 0)),
+          targetSites: S.optional(__S(11296, __c353, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({
@@ -24537,20 +24581,20 @@ function __c351(j: number): any {
       });
   }
 }
-function __c352(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10531, __c329, 3));
+      return S.Array(__S(10563, __c330, 3));
   }
 }
-function __c353(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "matcher.urisMatcher.uris": S.optional(__S(9152, __c286, 0).pipe(T.Query())),
-          "matcher.fhirMatcher.fhirResources": S.optional(__S(9152, __c286, 0).pipe(T.Query())),
+          "matcher.urisMatcher.uris": S.optional(__S(9184, __c287, 0).pipe(T.Query())),
+          "matcher.fhirMatcher.fhirResources": S.optional(__S(9184, __c287, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24565,7 +24609,7 @@ function __c353(j: number): any {
       });
   }
 }
-function __c354(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24583,31 +24627,31 @@ function __c354(j: number): any {
           lastRefreshedTime: S.optional(S.String),
           dataIngestionSource: S.optional(S.String),
           state: S.optional(S.String),
-          matcherValue: S.optional(__S(11328, __c354, 0)),
+          matcherValue: S.optional(__S(11360, __c355, 0)),
         }),
       ).annotate({
         identifier:
           "GoogleCloudDiscoveryengineV1betaBatchGetDocumentsMetadataResponseDocumentMetadata",
       });
     case 2:
-      return S.Array(__S(11329, __c354, 1));
+      return S.Array(__S(11361, __c355, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          documentsMetadata: S.optional(__S(11330, __c354, 2)),
+          documentsMetadata: S.optional(__S(11362, __c355, 2)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaBatchGetDocumentsMetadataResponse",
       });
   }
 }
-function __c355(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          "matcher.urisMatcher.uris": S.optional(__S(9152, __c286, 0).pipe(T.Query())),
+          "matcher.urisMatcher.uris": S.optional(__S(9184, __c287, 0).pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -24621,34 +24665,34 @@ function __c355(j: number): any {
       });
   }
 }
-function __c356(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sitemap: S.optional(__S(8192, __c256, 0)),
+          sitemap: S.optional(__S(8224, __c257, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDiscoveryengineV1betaFetchSitemapsResponseSitemapMetadata",
       });
     case 1:
-      return S.Array(__S(11392, __c356, 0));
+      return S.Array(__S(11424, __c357, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sitemapsMetadata: S.optional(__S(11393, __c356, 1)),
+          sitemapsMetadata: S.optional(__S(11425, __c357, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaFetchSitemapsResponse" });
   }
 }
-function __c357(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          "matcher.urisMatcher.uris": S.optional(__S(9152, __c286, 0).pipe(T.Query())),
+          "matcher.urisMatcher.uris": S.optional(__S(9184, __c287, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -24659,7 +24703,7 @@ function __c357(j: number): any {
       ).annotate({ identifier: "FetchProjectsLocationsDataStoresSiteSearchEngineSitemapsRequest" });
   }
 }
-function __c358(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24676,7 +24720,7 @@ function __c358(j: number): any {
       ).annotate({ identifier: "GetAclConfigProjectsLocationsRequest" });
   }
 }
-function __c359(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24687,24 +24731,24 @@ function __c359(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          externalIdpConfig: S.optional(__S(11488, __c359, 0)),
+          externalIdpConfig: S.optional(__S(11520, __c360, 0)),
           idpType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaIdpConfig" });
   }
 }
-function __c360(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          idpConfig: S.optional(__S(11489, __c359, 1)),
+          idpConfig: S.optional(__S(11521, __c360, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDiscoveryengineV1betaAclConfig" });
   }
 }
-function __c361(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24721,7 +24765,7 @@ function __c361(j: number): any {
       ).annotate({ identifier: "GetCmekConfigProjectsLocationsRequest" });
   }
 }
-function __c362(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24739,7 +24783,7 @@ function __c362(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsCollectionsDataStoresRequest" });
   }
 }
-function __c363(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24753,39 +24797,21 @@ function __c363(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(11616, __c363, 0)),
-          members: S.optional(__S(9152, __c286, 0)),
+          condition: S.optional(__S(11648, __c364, 0)),
+          members: S.optional(__S(9184, __c287, 0)),
           role: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleIamV1Binding" });
     case 2:
-      return S.Array(__S(11617, __c363, 1));
+      return S.Array(__S(11649, __c364, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(11618, __c363, 2)),
+          bindings: S.optional(__S(11650, __c364, 2)),
           etag: S.optional(S.String),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleIamV1Policy" });
-  }
-}
-function __c364(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
-          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1beta/{+resource}:getIamPolicy",
-            baseUrl: "https://discoveryengine.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetIamPolicyProjectsLocationsCollectionsEnginesRequest" });
   }
 }
 function __c365(j: number): any {
@@ -24803,7 +24829,7 @@ function __c365(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetIamPolicyProjectsLocationsDataStoresRequest" });
+      ).annotate({ identifier: "GetIamPolicyProjectsLocationsCollectionsEnginesRequest" });
   }
 }
 function __c366(j: number): any {
@@ -24812,15 +24838,16 @@ function __c366(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          resource: S.String.pipe(T.Label()),
+          "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "v1beta/{+name}",
+            uri: "v1beta/{+resource}:getIamPolicy",
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsCmekConfigsRequest" });
+      ).annotate({ identifier: "GetIamPolicyProjectsLocationsDataStoresRequest" });
   }
 }
 function __c367(j: number): any {
@@ -24837,10 +24864,27 @@ function __c367(j: number): any {
             baseUrl: "https://discoveryengine.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsCollectionsDataConnectorOperationsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsCmekConfigsRequest" });
   }
 }
 function __c368(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1beta/{+name}",
+            baseUrl: "https://discoveryengine.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsCollectionsDataConnectorOperationsRequest" });
+  }
+}
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

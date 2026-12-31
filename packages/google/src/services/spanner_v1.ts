@@ -195,6 +195,8 @@ export interface AdaptMessageResponse {
   /** Optional. Indicates whether this is the last AdaptMessageResponse in the stream. This field may be optionally set by the server. Clients should not rely on this field being set in all cases. */
   last?: boolean | undefined;
 }
+export type AdaptMessageResponseList = Array<AdaptMessageResponse>;
+export type AdaptMessageProjectsInstancesDatabasesSessionsResponse = AdaptMessageResponseList;
 export type DocumentList = Array<unknown>;
 /** A split key. */
 export interface Key {
@@ -403,6 +405,8 @@ export interface BatchWriteResponse {
   /** The mutation groups applied in this batch. The values index into the `mutation_groups` field in the corresponding `BatchWriteRequest`. */
   indexes?: IntegerList | undefined;
 }
+export type BatchWriteResponseList = Array<BatchWriteResponse>;
+export type BatchWriteProjectsInstancesDatabasesSessionsResponse = BatchWriteResponseList;
 export type ReadWriteReadLockModeEnum = "READ_LOCK_MODE_UNSPECIFIED" | "PESSIMISTIC" | "OPTIMISTIC";
 /** Message type to initiate a read-write transaction. Currently this transaction type has no options. */
 export interface ReadWrite {
@@ -1474,6 +1478,8 @@ export interface PartialResultSet {
   /** Streaming calls might be interrupted for a variety of reasons, such as TCP connection loss. If this occurs, the stream of results can be resumed by re-sending the original request and including `resume_token`. Note that executing any other transaction in the same session invalidates the token. */
   resumeToken?: string | undefined;
 }
+export type PartialResultSetList = Array<PartialResultSet>;
+export type ExecuteStreamingSqlProjectsInstancesDatabasesSessionsResponse = PartialResultSetList;
 export interface GetDdlProjectsInstancesDatabasesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -2554,6 +2560,7 @@ export interface StreamingReadProjectsInstancesDatabasesSessionsRequest extends 
   /** Required. The session in which the read should be performed. */
   session: string;
 }
+export type StreamingReadProjectsInstancesDatabasesSessionsResponse = PartialResultSetList;
 /** Request message for `TestIamPermissions` method. */
 export interface TestIamPermissionsRequest {
   /** REQUIRED: The set of permissions to check for 'resource'. Permissions with wildcards (such as '*', 'spanner.*', 'spanner.instances.*') are not allowed. */
@@ -2640,26 +2647,34 @@ export type AdaptMessageProjectsInstancesDatabasesSessionsError =
   | Conflict
   | GcpOpError;
 /** Handles a single message from the client and returns the result as a stream. The server will interpret the message frame and respond with message frames to the client. */
-export const adaptMessageProjectsInstancesDatabasesSessions: API.OperationMethod<
+export const adaptMessageProjectsInstancesDatabasesSessions: API.StreamableOperationMethod<
   AdaptMessageProjectsInstancesDatabasesSessionsRequest,
-  AdaptMessageResponse,
+  AdaptMessageProjectsInstancesDatabasesSessionsResponse,
   AdaptMessageProjectsInstancesDatabasesSessionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  AdaptMessageResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     3329,
     __c104,
     1,
   ) as any as S.Schema<AdaptMessageProjectsInstancesDatabasesSessionsRequest>,
-  output: __S(3330, __c104, 2) as any as S.Schema<AdaptMessageResponse>,
+  output: __S(
+    3332,
+    __c104,
+    4,
+  ) as any as S.Schema<AdaptMessageProjectsInstancesDatabasesSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(3330, __c104, 2),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "AdaptMessageProjectsInstancesDatabasesSessions",
   retryPolicy: { maxAttempts: 1 },
-}));
+})) as any;
 
 export type AddSplitPointsProjectsInstancesDatabasesError =
   | NotFound
@@ -2720,22 +2735,26 @@ export type BatchWriteProjectsInstancesDatabasesSessionsError =
   | Conflict
   | GcpOpError;
 /** Batches the supplied mutation groups in a collection of efficient transactions. All mutations in a group are committed atomically. However, mutations across groups can be committed non-atomically in an unspecified order and thus, they must be independent of each other. Partial failure is possible, that is, some groups might have been committed successfully, while some might have failed. The results of individual batches are streamed into the response as the batches are applied. `BatchWrite` requests are not replay protected, meaning that each mutation group can be applied more than once. Replays of non-idempotent mutations can have undesirable effects. For example, replays of an insert mutation can produce an already exists error or if you use generated or commit timestamp-based keys, it can result in additional rows being added to the mutation's table. We recommend structuring your mutation groups to be idempotent to avoid this issue. */
-export const batchWriteProjectsInstancesDatabasesSessions: API.OperationMethod<
+export const batchWriteProjectsInstancesDatabasesSessions: API.StreamableOperationMethod<
   BatchWriteProjectsInstancesDatabasesSessionsRequest,
-  BatchWriteResponse,
+  BatchWriteProjectsInstancesDatabasesSessionsResponse,
   BatchWriteProjectsInstancesDatabasesSessionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  BatchWriteResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<BatchWriteProjectsInstancesDatabasesSessionsRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<BatchWriteResponse>,
+  output: __S(6, __c0, 6) as any as S.Schema<BatchWriteProjectsInstancesDatabasesSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(4, __c0, 4),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "BatchWriteProjectsInstancesDatabasesSessions",
   retryPolicy: { maxAttempts: 1 },
-}));
+})) as any;
 
 export type BeginTransactionProjectsInstancesDatabasesSessionsError =
   | NotFound
@@ -3537,26 +3556,34 @@ export type ExecuteStreamingSqlProjectsInstancesDatabasesSessionsError =
   | SessionNotFound
   | GcpOpError;
 /** Like ExecuteSql, except returns the result set as a stream. Unlike ExecuteSql, there is no limit on the size of the returned result set. However, no individual row in the result set can exceed 100 MiB, and no column value can exceed 10 MiB. The query string can be SQL or [Graph Query Language (GQL)](https://cloud.google.com/spanner/docs/reference/standard-sql/graph-intro). */
-export const executeStreamingSqlProjectsInstancesDatabasesSessions: API.OperationMethod<
+export const executeStreamingSqlProjectsInstancesDatabasesSessions: API.StreamableOperationMethod<
   ExecuteStreamingSqlProjectsInstancesDatabasesSessionsRequest,
-  PartialResultSet,
+  ExecuteStreamingSqlProjectsInstancesDatabasesSessionsResponse,
   ExecuteStreamingSqlProjectsInstancesDatabasesSessionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  PartialResultSet
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     2144,
     __c67,
     0,
   ) as any as S.Schema<ExecuteStreamingSqlProjectsInstancesDatabasesSessionsRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<PartialResultSet>,
+  output: __S(
+    2178,
+    __c68,
+    2,
+  ) as any as S.Schema<ExecuteStreamingSqlProjectsInstancesDatabasesSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, SessionNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(2176, __c68, 0),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "ExecuteStreamingSqlProjectsInstancesDatabasesSessions",
   retryPolicy: { maxAttempts: 1 },
-}));
+})) as any;
 
 export type GetDdlProjectsInstancesDatabasesError = NotFound | Forbidden | GcpOpError;
 /** Returns the schema of a Cloud Spanner database as a list of formatted DDL statements. This method does not show pending schema updates, those may be queried using the Operations API. */
@@ -4768,26 +4795,34 @@ export type StreamingReadProjectsInstancesDatabasesSessionsError =
   | SessionNotFound
   | GcpOpError;
 /** Like Read, except returns the result set as a stream. Unlike Read, there is no limit on the size of the returned result set. However, no individual row in the result set can exceed 100 MiB, and no column value can exceed 10 MiB. */
-export const streamingReadProjectsInstancesDatabasesSessions: API.OperationMethod<
+export const streamingReadProjectsInstancesDatabasesSessions: API.StreamableOperationMethod<
   StreamingReadProjectsInstancesDatabasesSessionsRequest,
-  PartialResultSet,
+  StreamingReadProjectsInstancesDatabasesSessionsResponse,
   StreamingReadProjectsInstancesDatabasesSessionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  PartialResultSet
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     4576,
     __c143,
     0,
   ) as any as S.Schema<StreamingReadProjectsInstancesDatabasesSessionsRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<PartialResultSet>,
+  output: __S(
+    2178,
+    __c68,
+    2,
+  ) as any as S.Schema<StreamingReadProjectsInstancesDatabasesSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, SessionNotFound],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(2176, __c68, 0),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "StreamingReadProjectsInstancesDatabasesSessions",
   retryPolicy: { maxAttempts: 1 },
-}));
+})) as any;
 
 export type TestIamPermissionsProjectsInstancesError =
   | NotFound
@@ -4985,6 +5020,12 @@ function __c0(j: number): any {
           indexes: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "BatchWriteResponse" });
+    case 5:
+      return S.Array(__S(4, __c0, 4));
+    case 6:
+      return S.suspend(() => __S(5, __c0, 5).pipe(T.RawResponseRoot())).annotate({
+        identifier: "BatchWriteProjectsInstancesDatabasesSessionsResponse",
+      });
   }
 }
 function __c1(j: number): any {
@@ -6536,6 +6577,12 @@ function __c68(j: number): any {
           resumeToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartialResultSet" });
+    case 1:
+      return S.Array(__S(2176, __c68, 0));
+    case 2:
+      return S.suspend(() => __S(2177, __c68, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ExecuteStreamingSqlProjectsInstancesDatabasesSessionsResponse",
+      });
   }
 }
 function __c69(j: number): any {
@@ -7344,6 +7391,12 @@ function __c104(j: number): any {
           last: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AdaptMessageResponse" });
+    case 3:
+      return S.Array(__S(3330, __c104, 2));
+    case 4:
+      return S.suspend(() => __S(3331, __c104, 3).pipe(T.RawResponseRoot())).annotate({
+        identifier: "AdaptMessageProjectsInstancesDatabasesSessionsResponse",
+      });
   }
 }
 function __c105(j: number): any {
