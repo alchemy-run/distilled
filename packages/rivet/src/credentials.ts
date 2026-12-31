@@ -39,6 +39,12 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
   ),
 });
 
+const baseUrlOf = (url: URL): string => {
+  url.username = "";
+  url.password = "";
+  return url.href.replace(/\/+$/, "");
+};
+
 const fromEnvironment: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ envConfig.pipe(
   /*@__PURE__*/ Effect.mapError(
     () => new ConfigError({ message: "RIVET_ENDPOINT must be a valid URL" }),
@@ -53,9 +59,7 @@ const fromEnvironment: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ envCon
           url.password === ""
             ? Option.none()
             : Option.some(Redacted.make(decodeURIComponent(url.password)));
-        url.username = "";
-        url.password = "";
-        return { endpoint: url.toString().replace(/\/+$/, ""), token: fromUrl };
+        return { endpoint: baseUrlOf(url), token: fromUrl };
       },
       catch: () => new ConfigError({ message: "RIVET_ENDPOINT must be a valid URL" }),
     }).pipe(
@@ -87,11 +91,14 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 export const credentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly endpoint?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials> => {
+  const endpoint = config.endpoint ?? DEFAULT_ENDPOINT;
+  const url = URL.parse(endpoint);
+  return Layer.succeed(
     Credentials,
     Effect.succeed({
       token: config.token,
-      endpoint: (config.endpoint ?? DEFAULT_ENDPOINT).replace(/\/+$/, ""),
+      endpoint: url === null ? endpoint.replace(/\/+$/, "") : baseUrlOf(url),
     }),
   );
+};
