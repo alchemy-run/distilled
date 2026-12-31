@@ -4499,12 +4499,16 @@ export type S3OutputPath = string;
 export interface HubS3StorageConfig {
   S3OutputPath?: string | undefined;
 }
+export interface HubSecurityConfig {
+  KmsKeyId?: string | undefined;
+}
 export interface CreateHubRequest {
   HubName?: string | undefined;
   HubDescription?: string | undefined;
   HubDisplayName?: string | undefined;
   HubSearchKeywords?: string[] | undefined;
   S3StorageConfig?: HubS3StorageConfig | undefined;
+  SecurityConfig?: HubSecurityConfig | undefined;
   Tags?: Tag[] | undefined;
 }
 export type HubArn = string;
@@ -9770,6 +9774,7 @@ export interface DescribeHubResponse {
   HubDescription?: string | undefined;
   HubSearchKeywords?: string[] | undefined;
   S3StorageConfig?: HubS3StorageConfig | undefined;
+  SecurityConfig?: HubSecurityConfig | undefined;
   HubStatus: HubStatus;
   FailureReason?: string | undefined;
   CreationTime: Date;
@@ -9777,11 +9782,13 @@ export interface DescribeHubResponse {
   CreatedBy?: UserContext | undefined;
   LastModifiedBy?: UserContext | undefined;
 }
+export type IncludedData = "AllData" | "MetadataOnly" | (string & {});
 export interface DescribeHubContentRequest {
   HubName?: string | undefined;
   HubContentType?: HubContentType | undefined;
   HubContentName?: string | undefined;
   HubContentVersion?: string | undefined;
+  IncludedData?: IncludedData | undefined;
 }
 export type DocumentSchemaVersion = string;
 export type HubContentDisplayName = string;
@@ -10916,7 +10923,6 @@ export interface DescribeModelBiasJobDefinitionResponse {
     | (MonitoringStoppingCondition & { MaxRuntimeInSeconds: MonitoringMaxRuntimeInSeconds })
     | undefined;
 }
-export type IncludedData = "AllData" | "MetadataOnly" | (string & {});
 export interface DescribeModelCardRequest {
   ModelCardName?: string | undefined;
   ModelCardVersion?: number | undefined;
@@ -23537,6 +23543,8 @@ export const describeHub: API.OperationMethod<
 export type DescribeHubContentError = ResourceNotFound | CommonErrors;
 /**
  * Describe the content of a hub.
+ *
+ * To read hub content metadata without `kms:Decrypt` permission on the hub's customer managed key in KMS, set `IncludedData` to `MetadataOnly`. The default is `AllData`, which returns the full hub content. If the hub uses a customer managed key, you need `kms:Decrypt` permission on the key for `AllData`.
  */
 export const describeHubContent: API.OperationMethod<
   DescribeHubContentRequest & RegionInput,
@@ -33335,6 +33343,7 @@ function __c145(j: number): any {
           HubDescription: S.optional(S.String),
           HubSearchKeywords: S.optional(__S(419, __c13, 3)),
           S3StorageConfig: S.optional(__S(17184, __c537, 0)),
+          SecurityConfig: S.optional(__S(16928, __c529, 0)),
           HubStatus: S.optional(S.String),
           FailureReason: S.optional(S.String),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -33354,6 +33363,7 @@ function __c146(j: number): any {
           HubContentType: S.optional(S.String),
           HubContentName: S.optional(S.String),
           HubContentVersion: S.optional(S.String),
+          IncludedData: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "DescribeHubContentRequest" });
     case 1:
@@ -44366,6 +44376,7 @@ function __c535(j: number): any {
           HubDisplayName: S.optional(S.String),
           HubSearchKeywords: S.optional(__S(419, __c13, 3)),
           S3StorageConfig: S.optional(__S(17184, __c537, 0)),
+          SecurityConfig: S.optional(__S(16928, __c529, 0)),
           Tags: S.optional(__S(418, __c13, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateHubRequest" });

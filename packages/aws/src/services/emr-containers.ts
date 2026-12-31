@@ -181,13 +181,21 @@ export interface ParametricCloudWatchMonitoringConfiguration {
   logStreamNamePrefix?: string | undefined;
 }
 export type UriString = string;
+export type KmsKeyArn = string;
 export interface ParametricS3MonitoringConfiguration {
   logUri?: string | undefined;
+  encryptionKeyArn?: string | undefined;
+}
+export type AllowAWSToRetainLogs = "ENABLED" | "DISABLED" | (string & {});
+export interface ManagedLogs {
+  allowAWSToRetainLogs?: AllowAWSToRetainLogs | undefined;
+  encryptionKeyArn?: string | undefined;
 }
 export interface ParametricMonitoringConfiguration {
   persistentAppUI?: string | undefined;
   cloudWatchMonitoringConfiguration?: ParametricCloudWatchMonitoringConfiguration | undefined;
   s3MonitoringConfiguration?: ParametricS3MonitoringConfiguration | undefined;
+  managedLogs?: ManagedLogs | undefined;
 }
 export interface ParametricConfigurationOverrides {
   applicationConfiguration?: Configuration[] | undefined;
@@ -233,7 +241,6 @@ export interface JobTemplateData {
     | undefined;
   jobTags?: { [key: string]: string | undefined } | undefined;
 }
-export type KmsKeyArn = string;
 export interface CreateJobTemplateRequest {
   name: string;
   clientToken?: string | undefined;
@@ -252,11 +259,6 @@ export type EndpointType = string;
 export type ReleaseLabel = string;
 export type IAMRoleArn = string;
 export type ACMCertArn = string;
-export type AllowAWSToRetainLogs = "ENABLED" | "DISABLED" | (string & {});
-export interface ManagedLogs {
-  allowAWSToRetainLogs?: AllowAWSToRetainLogs | undefined;
-  encryptionKeyArn?: string | undefined;
-}
 export type PersistentAppUI = "ENABLED" | "DISABLED" | (string & {});
 export type LogGroupName = string;
 export interface CloudWatchMonitoringConfiguration {
@@ -2502,15 +2504,16 @@ function __c42(j: number): any {
         S.Struct({ logGroupName: S.optional(S.String), logStreamNamePrefix: S.optional(S.String) }),
       ).annotate({ identifier: "ParametricCloudWatchMonitoringConfiguration" });
     case 1:
-      return S.suspend(() => S.Struct({ logUri: S.optional(S.String) })).annotate({
-        identifier: "ParametricS3MonitoringConfiguration",
-      });
+      return S.suspend(() =>
+        S.Struct({ logUri: S.optional(S.String), encryptionKeyArn: S.optional(S.String) }),
+      ).annotate({ identifier: "ParametricS3MonitoringConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           persistentAppUI: S.optional(S.String),
           cloudWatchMonitoringConfiguration: S.optional(__S(672, __c42, 0)),
           s3MonitoringConfiguration: S.optional(__S(673, __c42, 1)),
+          managedLogs: S.optional(__S(627, __c39, 3)),
         }),
       ).annotate({ identifier: "ParametricMonitoringConfiguration" });
     case 3:
