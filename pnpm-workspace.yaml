@@ -46,7 +46,7 @@ catalog:
   tsrs: "7.1.0-beta.tsrs3"
   # Only benches/sdks: it measures the consumer typecheck with the compiler SDK users run.
   typescript: "^7.0.2"
-  vite: "8.3.4"
+  vite: "8.3.8"
   vitest: "^5.0.4"
   webpack: "^5.112.2"
   # Only benches/bundlers: the runtime the workerd bundle runs in (nightly).
@@ -73,3 +73,14 @@ overrides:
   "@aws-sdk/nested-clients": "3.997.46"
   "@aws-sdk/signature-v4-multi-region": "3.996.47"
   "@aws-sdk/token-providers": "3.1147.0"
+  # Security fixes in dependencies of dev tools (Dependabot alerts). Remove an
+  # entry when the package that depends on it asks for a fixed version itself.
+  cross-spawn: "^7.1.2"
+  fast-xml-parser: "^5.12.2"
+  parse5: "8.1.1"
+  "semver@6": "6.3.2"
+  seroval: "1.6.12"
+  tar: "^8.2.3"
+  terser: "^5.51.4"
+  "uuid@9": "11.1.1"
+  ws: "^8.23.4"
