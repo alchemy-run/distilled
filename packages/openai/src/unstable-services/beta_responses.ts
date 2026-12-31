@@ -1360,11 +1360,41 @@ export interface BetaProgramToolCallCallerParam {
 export type BetaToolCallCallerParam =
   | BetaDirectToolCallCallerParam
   | BetaProgramToolCallCallerParam;
+/** The type of the input item. Always `input_audio`. */
+export type BetaToolAudioContentType = "input_audio";
+export interface BetaReturnedInputAudioFormat {
+  /** The source encoding, such as audio/pcm or audio/wav. */
+  type: string;
+  /** The source sample rate in Hz for raw audio. */
+  sample_rate?: number | undefined;
+}
+/** The breakpoint mode. Always `explicit`. */
+export type BetaPromptCacheBreakpointParamMode = "explicit";
+/** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+export type BetaPromptCacheBreakpointParamTtl = "30m" | "12h";
+/** Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block. */
+export interface BetaPromptCacheBreakpointParam {
+  /** The breakpoint mode. Always `explicit`. */
+  mode: BetaPromptCacheBreakpointParamMode | (string & {});
+  /** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
+  ttl?: BetaPromptCacheBreakpointParamTtl | (string & {}) | undefined;
+}
+/** Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio. */
+export interface BetaToolAudioContent {
+  /** The type of the input item. Always `input_audio`. */
+  type: BetaToolAudioContentType;
+  /** The base64-encoded audio data URL. */
+  audio_url?: string | undefined;
+  /** The ID of the uploaded audio file. */
+  file_id?: string | undefined;
+  format?: BetaReturnedInputAudioFormat | undefined;
+  prompt_cache_breakpoint?: BetaPromptCacheBreakpointParam | null | undefined;
+}
 export type BetaFunctionAndCustomToolCallOutput =
   | BetaInputTextContent
   | BetaInputImageContent
   | BetaInputFileContent
-  | unknown;
+  | BetaToolAudioContent;
 /** Text, image, file, or audio output of the function call. */
 export type BetaFunctionToolCallOutputResourceOutputCase1List =
   Array<BetaFunctionAndCustomToolCallOutput>;
@@ -2801,17 +2831,6 @@ export interface BetaComputerCallOutputItemParam {
 export type BetaFunctionCallOutputItemParamType = "function_call_output";
 /** The type of the input item. Always `input_text`. */
 export type BetaInputTextContentParamType = "input_text";
-/** The breakpoint mode. Always `explicit`. */
-export type BetaPromptCacheBreakpointParamMode = "explicit";
-/** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
-export type BetaPromptCacheBreakpointParamTtl = "30m" | "12h";
-/** Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block. */
-export interface BetaPromptCacheBreakpointParam {
-  /** The breakpoint mode. Always `explicit`. */
-  mode: BetaPromptCacheBreakpointParamMode | (string & {});
-  /** The minimum lifetime of this cache breakpoint. Defaults to the request TTL. */
-  ttl?: BetaPromptCacheBreakpointParamTtl | (string & {}) | undefined;
-}
 /** A text input to the model. */
 export interface BetaInputTextContentParam {
   /** The type of the input item. Always `input_text`. */
@@ -5992,12 +6011,6 @@ export type BetaInputMessageResourceRole = "user" | "system" | "developer";
 export type BetaInputMessageResourceStatus = "in_progress" | "completed" | "incomplete";
 /** The type of the input item. Always `input_audio`. */
 export type BetaInputAudioContentType = "input_audio";
-export interface BetaReturnedInputAudioFormat {
-  /** The source encoding, such as audio/pcm or audio/wav. */
-  type: string;
-  /** The source sample rate in Hz for raw audio. */
-  sample_rate?: number | undefined;
-}
 /** An audio input to the model. */
 export interface BetaInputAudioContent {
   /** The type of the input item. Always `input_audio`. */
@@ -6276,7 +6289,7 @@ export const listInputItems: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(832, __c26, 0) as any as S.Schema<ListInputItemsRequest>,
-    output: __S(843, __c26, 11) as any as S.Schema<BetaResponseItemList>,
+    output: __S(842, __c26, 10) as any as S.Schema<BetaResponseItemList>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIProtocol,
@@ -6376,8 +6389,8 @@ function __c2(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           call_id: S.String,
           type: S.String,
-          output: __S(247, __c7, 23),
-          acknowledged_safety_checks: S.optional(S.NullOr(__S(245, __c7, 21))),
+          output: __S(249, __c7, 25),
+          acknowledged_safety_checks: S.optional(S.NullOr(__S(247, __c7, 23))),
           status: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaComputerCallOutputItemParam" });
@@ -6432,7 +6445,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "BetaFunctionCallOutputItemParam" });
     case 15:
-      return S.Union([__S(72, __c2, 8), __S(73, __c2, 9), __S(222, __c6, 30)]);
+      return S.Union([__S(72, __c2, 8), __S(73, __c2, 9), __S(224, __c7, 0)]);
     case 16:
       return S.Array(__S(79, __c2, 15));
     case 17:
@@ -6527,7 +6540,7 @@ function __c2(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          persistent: S.optional(__S(271, __c8, 15)),
+          persistent: S.optional(__S(273, __c8, 17)),
         }),
       ).annotate({ identifier: "BetaExperimentalReasoningParam" });
     case 29:
@@ -6612,7 +6625,7 @@ function __c3(j: number): any {
         S.Struct({
           stdout: S.String,
           stderr: S.String,
-          outcome: __S(259, __c8, 3),
+          outcome: __S(261, __c8, 5),
         }),
       ).annotate({ identifier: "BetaFunctionShellCallOutputContentParam" });
     case 7:
@@ -6639,7 +6652,7 @@ function __c3(j: number): any {
           call_id: S.String,
           caller: S.optional(S.NullOr(__S(217, __c6, 25))),
           status: S.String,
-          operation: __S(262, __c8, 6),
+          operation: __S(264, __c8, 8),
         }),
       ).annotate({ identifier: "BetaApplyPatchToolCallItemParam" });
     case 10:
@@ -6673,7 +6686,7 @@ function __c3(j: number): any {
           id: S.optional(S.String),
           call_id: S.String,
           caller: S.optional(S.NullOr(__S(217, __c6, 25))),
-          output: __S(220, __c6, 28),
+          output: __S(222, __c6, 30),
         }),
       ).annotate({ identifier: "BetaCustomToolCallOutput" });
     case 13:
@@ -7312,55 +7325,77 @@ function __c6(j: number): any {
     case 25:
       return S.Union([__S(128, __c4, 0), __S(216, __c6, 24)]);
     case 26:
-      return S.Union([__S(191, __c5, 31), __S(192, __c6, 0), __S(193, __c6, 1), S.Unknown]);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          sample_rate: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BetaReturnedInputAudioFormat" });
     case 27:
-      return S.Array(__S(218, __c6, 26));
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          audio_url: S.optional(S.String),
+          file_id: S.optional(S.String),
+          format: S.optional(__S(218, __c6, 26)),
+          prompt_cache_breakpoint: S.optional(S.NullOr(__S(190, __c5, 30))),
+        }),
+      ).annotate({ identifier: "BetaToolAudioContent" });
     case 28:
-      return S.Union([S.String, __S(219, __c6, 27)]);
+      return S.Union([
+        __S(191, __c5, 31),
+        __S(192, __c6, 0),
+        __S(193, __c6, 1),
+        __S(219, __c6, 27),
+      ]);
     case 29:
+      return S.Array(__S(220, __c6, 28));
+    case 30:
+      return S.Union([S.String, __S(221, __c6, 29)]);
+    case 31:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           text: S.String,
         }),
       ).annotate({ identifier: "BetaTextContent" });
-    case 30:
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           encrypted_content: S.String,
         }),
       ).annotate({ identifier: "BetaEncryptedContent" });
-    case 31:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           url: S.String,
         }),
       ).annotate({ identifier: "BetaWebSearchActionSearchSourcesItem" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(223, __c6, 31));
-    case 1:
+    case 2:
+      return S.Array(__S(225, __c7, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           query: S.optional(S.String),
           queries: S.optional(__S(132, __c4, 4)),
-          sources: S.optional(__S(224, __c7, 0)),
+          sources: S.optional(__S(226, __c7, 2)),
         }),
       ).annotate({ identifier: "BetaWebSearchActionSearch" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaWebSearchActionOpenPage" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7368,9 +7403,9 @@ function __c7(j: number): any {
           pattern: S.String,
         }),
       ).annotate({ identifier: "BetaWebSearchActionFind" });
-    case 4:
-      return S.Union([__S(225, __c7, 1), __S(226, __c7, 2), __S(227, __c7, 3)]);
-    case 5:
+    case 6:
+      return S.Union([__S(227, __c7, 3), __S(228, __c7, 4), __S(229, __c7, 5)]);
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7379,7 +7414,7 @@ function __c7(j: number): any {
           snippet: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaWebSearchResultCase0" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7393,22 +7428,22 @@ function __c7(j: number): any {
           thumbnail_height: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BetaWebSearchImageResult" });
-    case 7:
-      return S.Union([__S(229, __c7, 5), __S(230, __c7, 6)]);
-    case 8:
-      return S.Array(__S(231, __c7, 7));
     case 9:
+      return S.Union([__S(231, __c7, 7), __S(232, __c7, 8)]);
+    case 10:
+      return S.Array(__S(233, __c7, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
           id: S.String,
           type: S.String,
           status: S.String,
-          action: S.optional(__S(228, __c7, 4)),
-          results: S.optional(S.NullOr(__S(232, __c7, 8))),
+          action: S.optional(__S(230, __c7, 6)),
+          results: S.optional(S.NullOr(__S(234, __c7, 10))),
         }),
       ).annotate({ identifier: "BetaWebSearchToolCall" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7418,7 +7453,7 @@ function __c7(j: number): any {
           keys: S.optional(S.NullOr(__S(132, __c4, 4))),
         }),
       ).annotate({ identifier: "BetaClickParam" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7427,31 +7462,31 @@ function __c7(j: number): any {
           keys: S.NullOr(__S(132, __c4, 4)),
         }),
       ).annotate({ identifier: "BetaDoubleClickAction" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           x: S.Number,
           y: S.Number,
         }),
       ).annotate({ identifier: "BetaCoordParam" });
-    case 13:
-      return S.Array(__S(236, __c7, 12));
-    case 14:
+    case 15:
+      return S.Array(__S(238, __c7, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          path: __S(237, __c7, 13),
+          path: __S(239, __c7, 15),
           keys: S.optional(S.NullOr(__S(132, __c4, 4))),
         }),
       ).annotate({ identifier: "BetaDragParam" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           keys: __S(132, __c4, 4),
         }),
       ).annotate({ identifier: "BetaKeyPressAction" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7460,7 +7495,7 @@ function __c7(j: number): any {
           keys: S.optional(S.NullOr(__S(132, __c4, 4))),
         }),
       ).annotate({ identifier: "BetaMoveParam" });
-    case 17:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7471,21 +7506,21 @@ function __c7(j: number): any {
           keys: S.optional(S.NullOr(__S(132, __c4, 4))),
         }),
       ).annotate({ identifier: "BetaScrollParam" });
-    case 18:
+    case 20:
       return S.Union([
-        __S(234, __c7, 10),
-        __S(235, __c7, 11),
-        __S(238, __c7, 14),
-        __S(239, __c7, 15),
+        __S(236, __c7, 12),
+        __S(237, __c7, 13),
         __S(240, __c7, 16),
-        __S(128, __c4, 0),
         __S(241, __c7, 17),
-        __S(221, __c6, 29),
+        __S(242, __c7, 18),
+        __S(128, __c4, 0),
+        __S(243, __c7, 19),
+        __S(223, __c6, 31),
         __S(128, __c4, 0),
       ]);
-    case 19:
-      return S.Array(__S(242, __c7, 18));
-    case 20:
+    case 21:
+      return S.Array(__S(244, __c7, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -7493,22 +7528,22 @@ function __c7(j: number): any {
           message: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaComputerCallSafetyCheckParam" });
-    case 21:
-      return S.Array(__S(244, __c7, 20));
-    case 22:
+    case 23:
+      return S.Array(__S(246, __c7, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
           type: S.String,
           id: S.String,
           call_id: S.String,
-          action: S.optional(__S(242, __c7, 18)),
-          actions: S.optional(__S(243, __c7, 19)),
-          pending_safety_checks: __S(245, __c7, 21),
+          action: S.optional(__S(244, __c7, 20)),
+          actions: S.optional(__S(245, __c7, 21)),
+          pending_safety_checks: __S(247, __c7, 23),
           status: S.String,
         }),
       ).annotate({ identifier: "BetaComputerToolCall" });
-    case 23:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7516,38 +7551,38 @@ function __c7(j: number): any {
           file_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaComputerScreenshotImage" });
-    case 24:
-      return S.Array(__S(221, __c6, 29));
-    case 25:
+    case 26:
+      return S.Array(__S(223, __c6, 31));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
           type: S.String,
           id: S.String,
           encrypted_content: S.optional(S.NullOr(S.String)),
-          summary: __S(248, __c7, 24),
-          content: S.optional(__S(248, __c7, 24)),
+          summary: __S(250, __c7, 26),
+          content: S.optional(__S(250, __c7, 26)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaReasoningItem" });
-    case 26:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           moderation_stage: S.String,
           categories: __S(132, __c4, 4),
         }),
       ).annotate({ identifier: "BetaImageGenToolCallModerationDetails" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           code: S.NullOr(S.String),
           type: S.String,
           message: S.String,
           param: S.NullOr(S.String),
-          moderation_details: S.optional(__S(250, __c7, 26)),
+          moderation_details: S.optional(__S(252, __c7, 28)),
         }),
       ).annotate({ identifier: "BetaImageGenToolCallError" });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           model: S.String,
@@ -7557,7 +7592,7 @@ function __c7(j: number): any {
           reasoning_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaSvgUsage" });
-    case 29:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
@@ -7565,32 +7600,32 @@ function __c7(j: number): any {
           id: S.String,
           status: S.String,
           result: S.NullOr(S.String),
-          error: S.optional(__S(251, __c7, 27)),
+          error: S.optional(__S(253, __c7, 29)),
           size: S.optional(S.NullOr(S.String)),
           quality: S.optional(S.NullOr(S.String)),
           action: S.optional(S.NullOr(S.String)),
           background: S.optional(S.NullOr(S.String)),
           output_format: S.optional(S.NullOr(S.String)),
-          svg_usage: S.optional(__S(252, __c7, 28)),
+          svg_usage: S.optional(__S(254, __c7, 30)),
           revised_prompt: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaImageGenToolCall" });
-    case 30:
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           logs: S.String,
         }),
       ).annotate({ identifier: "BetaCodeInterpreterOutputLogs" });
-    case 31:
-      return S.Union([__S(254, __c7, 30), __S(223, __c6, 31)]);
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(255, __c7, 31));
     case 1:
+      return S.Union([__S(256, __c8, 0), __S(225, __c7, 1)]);
+    case 2:
+      return S.Array(__S(257, __c8, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
@@ -7599,19 +7634,19 @@ function __c8(j: number): any {
           status: S.String,
           container_id: S.String,
           code: S.NullOr(S.String),
-          outputs: S.NullOr(__S(256, __c8, 0)),
+          outputs: S.NullOr(__S(258, __c8, 2)),
         }),
       ).annotate({ identifier: "BetaCodeInterpreterToolCall" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           exit_code: S.Number,
         }),
       ).annotate({ identifier: "BetaFunctionShellCallOutputExitOutcome" });
-    case 3:
-      return S.Union([__S(128, __c4, 0), __S(258, __c8, 2)]);
-    case 4:
+    case 5:
+      return S.Union([__S(128, __c4, 0), __S(260, __c8, 4)]);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7619,16 +7654,16 @@ function __c8(j: number): any {
           diff: S.String,
         }),
       ).annotate({ identifier: "BetaApplyPatchCreateFileOperation" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           path: S.String,
         }),
       ).annotate({ identifier: "BetaApplyPatchDeleteFileOperation" });
-    case 6:
-      return S.Union([__S(260, __c8, 4), __S(261, __c8, 5), __S(260, __c8, 4)]);
-    case 7:
+    case 8:
+      return S.Union([__S(262, __c8, 6), __S(263, __c8, 7), __S(262, __c8, 6)]);
+    case 9:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7636,16 +7671,16 @@ function __c8(j: number): any {
           message: S.String,
         }),
       ).annotate({ identifier: "BetaMCPProtocolError" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           content: S.Unknown,
         }),
       ).annotate({ identifier: "BetaMCPToolExecutionError" });
-    case 9:
-      return S.Union([__S(263, __c8, 7), __S(264, __c8, 8), __S(263, __c8, 7)]);
-    case 10:
+    case 11:
+      return S.Union([__S(265, __c8, 9), __S(266, __c8, 10), __S(265, __c8, 9)]);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
@@ -7655,12 +7690,12 @@ function __c8(j: number): any {
           name: S.String,
           arguments: S.String,
           output: S.optional(S.NullOr(S.String)),
-          error: S.optional(S.NullOr(__S(265, __c8, 9))),
+          error: S.optional(S.NullOr(__S(267, __c8, 11))),
           status: S.optional(S.String),
           approval_request_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaMCPToolCall" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -7669,20 +7704,20 @@ function __c8(j: number): any {
           annotations: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "BetaMCPListToolsTool" });
-    case 12:
-      return S.Array(__S(267, __c8, 11));
-    case 13:
+    case 14:
+      return S.Array(__S(269, __c8, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
           type: S.String,
           id: S.String,
           server_label: S.String,
-          tools: __S(268, __c8, 12),
+          tools: __S(270, __c8, 14),
           error: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaMCPListTools" });
-    case 14:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
@@ -7693,21 +7728,21 @@ function __c8(j: number): any {
           arguments: S.String,
         }),
       ).annotate({ identifier: "BetaMCPApprovalRequest" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           deadline: S.String,
         }),
       ).annotate({ identifier: "BetaPersistentReasoning" });
-    case 16:
+    case 18:
       return S.Union([__S(128, __c4, 0), __S(130, __c4, 2)]);
-    case 17:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          format: __S(272, __c8, 16),
+          format: __S(274, __c8, 18),
         }),
       ).annotate({ identifier: "BetaResponseConfigurationUpdateText" });
-    case 18:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7715,7 +7750,7 @@ function __c8(j: number): any {
           namespace: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaFunctionToolRefParam" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -7723,22 +7758,22 @@ function __c8(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaMcpToolRefParam" });
-    case 20:
+    case 22:
       return S.Union([
-        __S(274, __c8, 18),
-        __S(274, __c8, 18),
+        __S(276, __c8, 20),
+        __S(276, __c8, 20),
         __S(189, __c5, 29),
-        __S(275, __c8, 19),
+        __S(277, __c8, 21),
         __S(128, __c4, 0),
       ]);
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          reference: __S(276, __c8, 20),
+          reference: __S(278, __c8, 22),
         }),
       ).annotate({ identifier: "BetaToolReferenceEntryParam" });
-    case 22:
-      return S.Array(__S(276, __c8, 20));
+    case 24:
+      return S.Array(__S(278, __c8, 22));
   }
 }
 function __c9(j: number): any {
@@ -7809,14 +7844,14 @@ function __c10(j: number): any {
       return S.Union([
         __S(191, __c5, 31),
         __S(206, __c6, 14),
-        __S(221, __c6, 29),
-        __S(221, __c6, 29),
-        __S(221, __c6, 29),
+        __S(223, __c6, 31),
+        __S(223, __c6, 31),
+        __S(223, __c6, 31),
         __S(207, __c6, 15),
         __S(192, __c6, 0),
         __S(321, __c10, 1),
         __S(193, __c6, 1),
-        __S(222, __c6, 30),
+        __S(224, __c7, 0),
       ]);
     case 3:
       return S.Array(__S(322, __c10, 2));
@@ -7862,8 +7897,8 @@ function __c10(j: number): any {
           type: S.String,
           id: S.String,
           call_id: S.String,
-          acknowledged_safety_checks: S.optional(__S(245, __c7, 21)),
-          output: __S(247, __c7, 23),
+          acknowledged_safety_checks: S.optional(__S(247, __c7, 23)),
+          output: __S(249, __c7, 25),
           status: S.String,
           created_by: S.optional(S.String),
         }),
@@ -7985,7 +8020,7 @@ function __c10(j: number): any {
         S.Struct({
           stdout: S.String,
           stderr: S.String,
-          outcome: __S(259, __c8, 3),
+          outcome: __S(261, __c8, 5),
           created_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaFunctionShellCallOutputContent" });
@@ -8014,7 +8049,7 @@ function __c10(j: number): any {
           call_id: S.String,
           caller: S.optional(S.NullOr(__S(217, __c6, 25))),
           status: S.String,
-          operation: __S(262, __c8, 6),
+          operation: __S(264, __c8, 8),
           created_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaApplyPatchToolCall" });
@@ -8061,7 +8096,7 @@ function __c10(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          persistent: __S(271, __c8, 15),
+          persistent: __S(273, __c8, 17),
         }),
       ).annotate({ identifier: "BetaExperimentalReasoning" });
     case 29:
@@ -8102,7 +8137,7 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(351, __c10, 31), __S(277, __c8, 21)]);
+      return S.Union([__S(351, __c10, 31), __S(279, __c8, 23)]);
     case 1:
       return S.Array(__S(352, __c11, 0));
     case 2:
@@ -8115,7 +8150,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           add: S.optional(__S(353, __c11, 1)),
-          remove: S.optional(__S(278, __c8, 22)),
+          remove: S.optional(__S(280, __c8, 24)),
         }),
       ).annotate({ identifier: "BetaIncrementalToolUpdateParam" });
     case 4:
@@ -8127,7 +8162,7 @@ function __c11(j: number): any {
           id: S.String,
           type: S.String,
           reasoning: S.optional(__S(349, __c10, 29)),
-          text: S.optional(__S(273, __c8, 17)),
+          text: S.optional(__S(275, __c8, 19)),
           tools: S.optional(__S(356, __c11, 4)),
         }),
       ).annotate({ identifier: "BetaResponseConfigurationUpdate" });
@@ -8277,10 +8312,10 @@ function __c13(j: number): any {
         __S(324, __c10, 4),
         __S(325, __c10, 5),
         __S(327, __c10, 7),
-        __S(233, __c7, 9),
-        __S(246, __c7, 22),
+        __S(235, __c7, 11),
+        __S(248, __c7, 24),
         __S(328, __c10, 8),
-        __S(249, __c7, 25),
+        __S(251, __c7, 27),
         __S(481, __c15, 1),
         __S(482, __c15, 2),
         __S(483, __c15, 3),
@@ -8291,15 +8326,15 @@ function __c13(j: number): any {
         __S(334, __c10, 14),
         __S(335, __c10, 15),
         __S(336, __c10, 16),
-        __S(253, __c7, 29),
-        __S(257, __c8, 1),
+        __S(255, __c7, 31),
+        __S(259, __c8, 3),
         __S(339, __c10, 19),
         __S(342, __c10, 22),
         __S(343, __c10, 23),
         __S(344, __c10, 24),
-        __S(266, __c8, 10),
-        __S(269, __c8, 13),
-        __S(270, __c8, 14),
+        __S(268, __c8, 12),
+        __S(271, __c8, 15),
+        __S(272, __c8, 16),
         __S(345, __c10, 25),
         __S(65, __c2, 1),
         __S(485, __c15, 5),
@@ -8351,7 +8386,7 @@ function __c13(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           type: S.String,
           reasoning: S.optional(__S(93, __c2, 29)),
-          text: S.optional(__S(273, __c8, 17)),
+          text: S.optional(__S(275, __c8, 19)),
           tools: S.optional(__S(356, __c11, 4)),
         }),
       ).annotate({ identifier: "BetaResponseConfigurationUpdateItemParam" });
@@ -8360,9 +8395,9 @@ function __c13(j: number): any {
         __S(70, __c2, 6),
         __S(210, __c6, 18),
         __S(215, __c6, 23),
-        __S(246, __c7, 22),
+        __S(248, __c7, 24),
         __S(71, __c2, 7),
-        __S(233, __c7, 9),
+        __S(235, __c7, 11),
         __S(64, __c2, 0),
         __S(78, __c2, 14),
         __S(81, __c2, 17),
@@ -8372,22 +8407,22 @@ function __c13(j: number): any {
         __S(432, __c13, 16),
         __S(433, __c13, 17),
         __S(434, __c13, 18),
-        __S(249, __c7, 25),
+        __S(251, __c7, 27),
         __S(94, __c2, 30),
         __S(95, __c2, 31),
         __S(96, __c3, 0),
         __S(97, __c3, 1),
         __S(98, __c3, 2),
-        __S(253, __c7, 29),
-        __S(257, __c8, 1),
+        __S(255, __c7, 31),
+        __S(259, __c8, 3),
         __S(101, __c3, 5),
         __S(104, __c3, 8),
         __S(105, __c3, 9),
         __S(106, __c3, 10),
-        __S(269, __c8, 13),
-        __S(270, __c8, 14),
+        __S(271, __c8, 15),
+        __S(272, __c8, 16),
         __S(107, __c3, 11),
-        __S(266, __c8, 10),
+        __S(268, __c8, 12),
         __S(108, __c3, 12),
         __S(65, __c2, 1),
       ]);
@@ -8571,7 +8606,7 @@ function __c15(j: number): any {
           name: S.optional(S.String),
           namespace: S.optional(S.String),
           caller: S.optional(S.NullOr(__S(217, __c6, 25))),
-          output: __S(220, __c6, 28),
+          output: __S(222, __c6, 30),
           status: S.String,
           created_by: S.optional(S.String),
         }),
@@ -8622,7 +8657,7 @@ function __c15(j: number): any {
           id: S.String,
           call_id: S.String,
           caller: S.optional(S.NullOr(__S(217, __c6, 25))),
-          output: __S(220, __c6, 28),
+          output: __S(222, __c6, 30),
           status: S.String,
           created_by: S.optional(S.String),
         }),
@@ -8779,7 +8814,7 @@ function __c16(j: number): any {
           name: S.optional(S.String),
           namespace: S.optional(S.String),
           caller: S.optional(S.NullOr(__S(217, __c6, 25))),
-          output: __S(220, __c6, 28),
+          output: __S(222, __c6, 30),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaFunctionToolCallOutput" });
@@ -8797,21 +8832,21 @@ function __c16(j: number): any {
         __S(324, __c10, 4),
         __S(516, __c16, 4),
         __S(215, __c6, 23),
-        __S(233, __c7, 9),
-        __S(253, __c7, 29),
-        __S(246, __c7, 22),
+        __S(235, __c7, 11),
+        __S(255, __c7, 31),
+        __S(248, __c7, 24),
         __S(328, __c10, 8),
-        __S(249, __c7, 25),
+        __S(251, __c7, 27),
         __S(336, __c10, 16),
-        __S(257, __c8, 1),
+        __S(259, __c8, 3),
         __S(339, __c10, 19),
         __S(342, __c10, 22),
         __S(343, __c10, 23),
         __S(344, __c10, 24),
-        __S(269, __c8, 13),
-        __S(270, __c8, 14),
+        __S(271, __c8, 15),
+        __S(272, __c8, 16),
         __S(345, __c10, 25),
-        __S(266, __c8, 10),
+        __S(268, __c8, 12),
         __S(65, __c2, 1),
         __S(108, __c3, 12),
         __S(357, __c11, 5),
@@ -8912,7 +8947,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "BetaToolDefinitionEntryParamInput" });
     case 7:
-      return S.Union([__S(550, __c17, 6), __S(277, __c8, 21)]);
+      return S.Union([__S(550, __c17, 6), __S(279, __c8, 23)]);
     case 8:
       return S.Array(__S(551, __c17, 7));
     case 9:
@@ -8925,7 +8960,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           add: S.optional(__S(552, __c17, 8)),
-          remove: S.optional(__S(278, __c8, 22)),
+          remove: S.optional(__S(280, __c8, 24)),
         }),
       ).annotate({ identifier: "BetaIncrementalToolUpdateParamInput" });
     case 11:
@@ -8937,7 +8972,7 @@ function __c17(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           type: S.String,
           reasoning: S.optional(__S(93, __c2, 29)),
-          text: S.optional(__S(273, __c8, 17)),
+          text: S.optional(__S(275, __c8, 19)),
           tools: S.optional(__S(555, __c17, 11)),
         }),
       ).annotate({ identifier: "BetaResponseConfigurationUpdateItemParamInput" });
@@ -8946,9 +8981,9 @@ function __c17(j: number): any {
         __S(70, __c2, 6),
         __S(210, __c6, 18),
         __S(215, __c6, 23),
-        __S(246, __c7, 22),
+        __S(248, __c7, 24),
         __S(71, __c2, 7),
-        __S(233, __c7, 9),
+        __S(235, __c7, 11),
         __S(64, __c2, 0),
         __S(78, __c2, 14),
         __S(81, __c2, 17),
@@ -8958,22 +8993,22 @@ function __c17(j: number): any {
         __S(547, __c17, 3),
         __S(548, __c17, 4),
         __S(556, __c17, 12),
-        __S(249, __c7, 25),
+        __S(251, __c7, 27),
         __S(94, __c2, 30),
         __S(95, __c2, 31),
         __S(96, __c3, 0),
         __S(97, __c3, 1),
         __S(98, __c3, 2),
-        __S(253, __c7, 29),
-        __S(257, __c8, 1),
+        __S(255, __c7, 31),
+        __S(259, __c8, 3),
         __S(101, __c3, 5),
         __S(104, __c3, 8),
         __S(105, __c3, 9),
         __S(106, __c3, 10),
-        __S(269, __c8, 13),
-        __S(270, __c8, 14),
+        __S(271, __c8, 15),
+        __S(272, __c8, 16),
         __S(107, __c3, 11),
-        __S(266, __c8, 10),
+        __S(268, __c8, 12),
         __S(108, __c3, 12),
         __S(65, __c2, 1),
       ]);
@@ -9518,7 +9553,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "BetaResponseCompletedEvent" });
     case 8:
-      return S.Union([__S(206, __c6, 14), __S(207, __c6, 15), __S(221, __c6, 29)]);
+      return S.Union([__S(206, __c6, 14), __S(207, __c6, 15), __S(223, __c6, 31)]);
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -9658,7 +9693,7 @@ function __c22(j: number): any {
           output_index: S.Number,
           summary_index: S.Number,
           sequence_number: S.Number,
-          part: __S(221, __c6, 29),
+          part: __S(223, __c6, 31),
         }),
       ).annotate({ identifier: "BetaResponseReasoningSummaryPartAddedEvent" });
     case 22:
@@ -9671,7 +9706,7 @@ function __c22(j: number): any {
           summary_index: S.Number,
           status: S.optional(S.String),
           sequence_number: S.Number,
-          part: __S(221, __c6, 29),
+          part: __S(223, __c6, 31),
         }),
       ).annotate({ identifier: "BetaResponseReasoningSummaryPartDoneEvent" });
     case 23:
@@ -9990,20 +10025,13 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          sample_rate: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BetaReturnedInputAudioFormat" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
           audio_url: S.optional(S.String),
           file_id: S.optional(S.String),
-          format: S.optional(__S(833, __c26, 1)),
+          format: S.optional(__S(218, __c6, 26)),
           prompt_cache_breakpoint: S.optional(__S(190, __c5, 30)),
         }),
       ).annotate({ identifier: "BetaInputAudioContent" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -10013,17 +10041,17 @@ function __c26(j: number): any {
           prompt_cache_breakpoint: S.optional(__S(190, __c5, 30)),
         }),
       ).annotate({ identifier: "BetaInputVideoReference" });
-    case 4:
+    case 3:
       return S.Union([
         __S(191, __c5, 31),
         __S(192, __c6, 0),
         __S(193, __c6, 1),
+        __S(833, __c26, 1),
         __S(834, __c26, 2),
-        __S(835, __c26, 3),
       ]);
+    case 4:
+      return S.Array(__S(835, __c26, 3));
     case 5:
-      return S.Array(__S(836, __c26, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -10031,10 +10059,10 @@ function __c26(j: number): any {
           type: S.String,
           role: S.String,
           status: S.optional(S.String),
-          content: __S(837, __c26, 5),
+          content: __S(836, __c26, 4),
         }),
       ).annotate({ identifier: "BetaInputMessageResource" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
@@ -10050,7 +10078,7 @@ function __c26(j: number): any {
           created_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaFunctionToolCallResource" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           agent: S.optional(S.NullOr(__S(194, __c6, 2))),
@@ -10066,15 +10094,15 @@ function __c26(j: number): any {
           created_by: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaCustomToolCallResource" });
-    case 9:
+    case 8:
       return S.Union([
-        __S(838, __c26, 6),
+        __S(837, __c26, 5),
         __S(210, __c6, 18),
         __S(215, __c6, 23),
-        __S(246, __c7, 22),
+        __S(248, __c7, 24),
         __S(328, __c10, 8),
-        __S(233, __c7, 9),
-        __S(839, __c26, 7),
+        __S(235, __c7, 11),
+        __S(838, __c26, 6),
         __S(480, __c15, 0),
         __S(324, __c10, 4),
         __S(325, __c10, 5),
@@ -10083,7 +10111,7 @@ function __c26(j: number): any {
         __S(334, __c10, 14),
         __S(335, __c10, 15),
         __S(357, __c11, 5),
-        __S(249, __c7, 25),
+        __S(251, __c7, 27),
         __S(481, __c15, 1),
         __S(482, __c15, 2),
         __S(483, __c15, 3),
@@ -10091,30 +10119,30 @@ function __c26(j: number): any {
         __S(329, __c10, 9),
         __S(330, __c10, 10),
         __S(336, __c10, 16),
-        __S(253, __c7, 29),
-        __S(257, __c8, 1),
+        __S(255, __c7, 31),
+        __S(259, __c8, 3),
         __S(339, __c10, 19),
         __S(342, __c10, 22),
         __S(343, __c10, 23),
         __S(344, __c10, 24),
-        __S(269, __c8, 13),
-        __S(270, __c8, 14),
+        __S(271, __c8, 15),
+        __S(272, __c8, 16),
         __S(345, __c10, 25),
-        __S(266, __c8, 10),
-        __S(840, __c26, 8),
+        __S(268, __c8, 12),
+        __S(839, __c26, 7),
         __S(485, __c15, 5),
         __S(486, __c15, 6),
         __S(491, __c15, 11),
         __S(489, __c15, 9),
         __S(497, __c15, 17),
       ]);
+    case 9:
+      return S.Array(__S(840, __c26, 8));
     case 10:
-      return S.Array(__S(841, __c26, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(842, __c26, 10),
+          data: __S(841, __c26, 9),
           has_more: S.Boolean,
           first_id: S.String,
           last_id: S.String,

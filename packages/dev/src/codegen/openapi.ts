@@ -487,13 +487,11 @@ export interface OpenApiConvertOptions {
    */
   readonly constEnums?: boolean;
   /**
-   * Read an object's own members beside a `oneOf`/`anyOf` (`{ properties,
-   * oneOf: [A, B] }`) as members of every arm: a union of A and B, each with
-   * them. In a request body the arms stay a union, sent as the whole body.
-   * Default false: a union keeps only what its arms declare, and a request
-   * body becomes one object with every arm's members optional.
+   * Keep a request body `{ properties, oneOf: [A, B] }` a union of A and B,
+   * each with the properties, sent as the whole body. Default false: the body
+   * becomes one object with every arm's members optional.
    */
-  readonly unionBases?: boolean;
+  readonly unionInputs?: boolean;
   /**
    * Names for the hosts an OpenAPI 3 operation (or its path item) declares
    * in its own `servers`, keyed by that URL. An operation on a named host
@@ -707,7 +705,7 @@ interface Ctx {
   readonly sensitivePatterns: readonly RegExp[];
   readonly notSecretNouns: ReadonlySet<string>;
   readonly binaryTypes: boolean;
-  readonly unionBases: boolean;
+  readonly unionInputs: boolean;
   /**
    * The operation being converted, by its final and its upstream name. Shapes
    * inline in the operation are named from the final one, which
@@ -1214,17 +1212,54 @@ const isObjectBranch = (ctx: Ctx, branch: any, depth = 0): boolean => {
   return r.type === undefined || typeOf(r) === "object";
 };
 
+/** A schema without its `oneOf`/`anyOf`, or those of the schemas it extends. */
+const withoutUnions = (ctx: Ctx, def: any, depth = 0): any => {
+  const { description: _description, oneOf: _oneOf, anyOf: _anyOf, ...own } = deref(ctx, def) ?? {};
+  if (!Array.isArray(own.allOf) || depth > MAX_SCHEMA_DEPTH) return own;
+  return { ...own, allOf: own.allOf.map((sub: any) => withoutUnions(ctx, sub, depth + 1)) };
+};
+
 /**
  * What a schema declares beside its `oneOf`/`anyOf`, as an object every arm
  * extends; `undefined` when it declares no members, or an arm is no object.
  */
 const unionBase = (ctx: Ctx, def: any): any => {
-  if (!ctx.unionBases) return undefined;
-  const { description: _description, oneOf, anyOf, ...base } = deref(ctx, def) ?? {};
-  const branches = oneOf ?? anyOf;
+  const resolved = deref(ctx, def);
+  const branches = resolved?.oneOf ?? resolved?.anyOf;
   if (!Array.isArray(branches)) return undefined;
+  const base = withoutUnions(ctx, resolved);
   if (Object.keys(flattenObject(ctx, base).properties).length === 0) return undefined;
   return branches.every((b) => isNullBranch(ctx, b) || isObjectBranch(ctx, b)) ? base : undefined;
+};
+
+/** Whether no arm declares a member: the arms only say which members go together. */
+const onlyConstrains = (ctx: Ctx, branches: readonly any[]): boolean =>
+  branches.every((b) => {
+    const r = deref(ctx, b);
+    const nested = r?.oneOf ?? r?.anyOf;
+    return (
+      Object.keys(flattenObject(ctx, b).properties).length === 0 &&
+      (!Array.isArray(nested) || onlyConstrains(ctx, nested))
+    );
+  });
+
+/** Whether an arm already has every member of `base`, as one that extends its parent does. */
+const hasBase = (ctx: Ctx, branch: any, base: any, depth = 0): boolean => {
+  const own = flattenObject(ctx, branch);
+  const shared = flattenObject(ctx, base);
+  if (
+    Object.keys(shared.properties).every((k) => k in own.properties) &&
+    [...shared.required].every((k) => own.required.has(k))
+  ) {
+    return true;
+  }
+  const r = deref(ctx, branch);
+  const nested = r?.oneOf ?? r?.anyOf;
+  return (
+    depth < MAX_SCHEMA_DEPTH &&
+    Array.isArray(nested) &&
+    nested.every((b) => hasBase(ctx, b, base, depth + 1))
+  );
 };
 
 const stringBranchLiterals = (ctx: Ctx, branch: any): readonly string[] | undefined => {
@@ -1371,9 +1406,20 @@ const convertSchema = (
     }
     if (real.length === 0) return inline(PRELUDE.Document, nullable);
     const base = unionBase(ctx, def);
+    if (base !== undefined && onlyConstrains(ctx, real)) {
+      const r = convertSchema(
+        ctx,
+        { ...base, description: def.description },
+        hint,
+        depth + 1,
+        dir,
+        reservedId,
+      );
+      return { target: r.target, nullable: nullable || r.nullable };
+    }
     // The arm goes first: of a member both declare, its own is the narrower.
     const withBase = (b: any): any => {
-      if (base === undefined) return b;
+      if (base === undefined || hasBase(ctx, b, base)) return b;
       const { description, oneOf, anyOf, ...own } = deref(ctx, b);
       const arms = oneOf ?? anyOf;
       return { description, ...(arms ? { oneOf: arms } : {}), allOf: [own, base] };
@@ -1391,7 +1437,8 @@ const convertSchema = (
         typeof b?.$ref === "string"
           ? pascal(String(b.$ref).split("/").pop() ?? `Case${i}`)
           : `Case${i}`;
-      const r = convertSchema(ctx, withBase(b), `${hint}${branchName}`, depth + 1, dir);
+      const armHint = branchName.startsWith(hint) ? branchName : `${hint}${branchName}`;
+      const r = convertSchema(ctx, withBase(b), armHint, depth + 1, dir);
       if (seenTargets.has(r.target)) return;
       seenTargets.add(r.target);
       let mn = memberIdent(branchName);
@@ -2345,7 +2392,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
     sensitivePatterns: options.sensitivePatterns ?? SENSITIVE_FIELD_PATTERNS,
     notSecretNouns: new Set(options.notSecretNouns ?? []),
     binaryTypes: options.binaryTypes ?? false,
-    unionBases: options.unionBases ?? false,
+    unionInputs: options.unionInputs ?? false,
     refDepth: 0,
   };
   const statusToErrorClass = options.statusToErrorClass ?? DEFAULT_STATUS_TO_ERROR_CLASS;
@@ -2619,7 +2666,8 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       }
       if (bodySchema !== undefined) {
         const flat = flattenObject(ctx, bodySchema, 0, true, true);
-        if (unionBase(ctx, bodySchema) === undefined && Object.keys(flat.properties).length > 0) {
+        const unionInput = ctx.unionInputs && unionBase(ctx, bodySchema) !== undefined;
+        if (!unionInput && Object.keys(flat.properties).length > 0) {
           const bodyMembers = buildMembers(
             ctx,
             flat.properties,
@@ -2714,12 +2762,15 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         });
       } else if (respSchema !== undefined) {
         const flat = flattenObject(ctx, respSchema);
-        if (unionBase(ctx, respSchema) === undefined && Object.keys(flat.properties).length > 0) {
-          const resolved = deref(ctx, respSchema);
-          const isPlainRef =
-            typeof respSchema.$ref === "string" &&
-            !Array.isArray(resolved?.allOf) &&
-            isNameable(ctx, resolved);
+        const resolved = deref(ctx, respSchema);
+        const isPlainRef =
+          typeof respSchema.$ref === "string" &&
+          !Array.isArray(resolved?.allOf) &&
+          isNameable(ctx, resolved);
+        const isUnion =
+          unionBase(ctx, respSchema) !== undefined &&
+          !onlyConstrains(ctx, resolved.oneOf ?? resolved.anyOf);
+        if ((isPlainRef || !isUnion) && Object.keys(flat.properties).length > 0) {
           if (isPlainRef) {
             // Reuse the named component shape as the output directly.
             outputTarget = convertSchema(ctx, respSchema, opName, 0, "out").target;

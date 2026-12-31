@@ -455,6 +455,23 @@ export type UserExternalAccountsList = Array<ExternalAccountWithVerification>;
 export type SAMLAccountObject = "saml_account";
 export type SAMLAccountPublicMetadataMap = { [key: string]: unknown | undefined };
 export type SAMLAccountVerification = VerificationSaml | VerificationTicket;
+export type SAMLAccountConnectionDomainsList = Array<string>;
+export interface SAMLAccountConnection {
+  id: string;
+  name: string;
+  domain?: string | undefined;
+  domains?: SAMLAccountConnectionDomainsList | undefined;
+  active: boolean;
+  provider: string;
+  sync_user_attributes: boolean;
+  allow_subdomains?: boolean | undefined;
+  allow_idp_initiated?: boolean | undefined;
+  disable_additional_identifications?: boolean | undefined;
+  /** Unix timestamp of creation. */
+  created_at: number;
+  /** Unix timestamp of last update. */
+  updated_at: number;
+}
 export interface SAMLAccount {
   id: string;
   /** String representing the object's type. Objects of the same type share the same value. */
@@ -469,7 +486,7 @@ export interface SAMLAccount {
   last_authenticated_at?: number | null | undefined;
   public_metadata?: SAMLAccountPublicMetadataMap | undefined;
   verification: SAMLAccountVerification | null;
-  saml_connection?: unknown | null | undefined;
+  saml_connection?: SAMLAccountConnection | null | undefined;
 }
 export type UserSamlAccountsList = Array<SAMLAccount>;
 /** String representing the object's type. Objects of the same type share the same value. */
@@ -481,6 +498,25 @@ export type EnterpriseAccountVerification =
   | VerificationTicket
   | VerificationSaml
   | VerificationOauth;
+export type EnterpriseAccountConnectionDomainsList = Array<string>;
+export interface EnterpriseAccountConnection {
+  id: string;
+  protocol: string;
+  provider: string;
+  name: string;
+  logo_public_url: string | null;
+  domain?: string | undefined;
+  domains?: EnterpriseAccountConnectionDomainsList | undefined;
+  active: boolean;
+  sync_user_attributes: boolean;
+  allow_subdomains: boolean;
+  allow_idp_initiated: boolean;
+  disable_additional_identifications: boolean;
+  /** Unix timestamp of creation. */
+  created_at: number;
+  /** Unix timestamp of last update. */
+  updated_at: number;
+}
 export interface EnterpriseAccount {
   id: string;
   /** String representing the object's type. Objects of the same type share the same value. */
@@ -497,7 +533,7 @@ export interface EnterpriseAccount {
   enterprise_connection_id?: string | null | undefined;
   public_metadata?: EnterpriseAccountPublicMetadataMap | undefined;
   verification: EnterpriseAccountVerification | null;
-  enterprise_connection?: unknown | null | undefined;
+  enterprise_connection?: EnterpriseAccountConnection | null | undefined;
   /** Unix timestamp of last authentication. */
   last_authenticated_at?: number | null | undefined;
 }
@@ -2747,7 +2783,7 @@ export const banUser: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<BanUserRequest>,
-  output: __S(2774, __c86, 22) as any as S.Schema<User>,
+  output: __S(2776, __c86, 24) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -2968,7 +3004,7 @@ export const createInstanceUser: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<CreateInstanceUserRequest>,
-  output: __S(2774, __c86, 22) as any as S.Schema<User>,
+  output: __S(2776, __c86, 24) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3268,7 +3304,7 @@ export const deleteUserProfileImage: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<DeleteUserProfileImageRequest>,
-  output: __S(2774, __c86, 22) as any as S.Schema<User>,
+  output: __S(2776, __c86, 24) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -4160,7 +4196,7 @@ export const setUserProfileImage: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<SetUserProfileImageRequest>,
-  output: __S(2774, __c86, 22) as any as S.Schema<User>,
+  output: __S(2776, __c86, 24) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -4202,7 +4238,7 @@ export const unbanUser: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<UnbanUserRequest>,
-  output: __S(2774, __c86, 22) as any as S.Schema<User>,
+  output: __S(2776, __c86, 24) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -4274,7 +4310,7 @@ export const updateInstanceUser: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2944, __c92, 0) as any as S.Schema<UpdateInstanceUserRequest>,
-  output: __S(2774, __c86, 22) as any as S.Schema<User>,
+  output: __S(2776, __c86, 24) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -4394,7 +4430,7 @@ export const updateUserMetadata: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3168, __c99, 0) as any as S.Schema<UpdateUserMetadataRequest>,
-  output: __S(2774, __c86, 22) as any as S.Schema<User>,
+  output: __S(2776, __c86, 24) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -6673,6 +6709,23 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          name: S.String,
+          domain: S.optional(S.String),
+          domains: S.optional(__S(2656, __c83, 0)),
+          active: S.Boolean,
+          provider: S.String,
+          sync_user_attributes: S.Boolean,
+          allow_subdomains: S.optional(S.Boolean),
+          allow_idp_initiated: S.optional(S.Boolean),
+          disable_additional_identifications: S.optional(S.Boolean),
+          created_at: S.Number,
+          updated_at: S.Number,
+        }),
+      ).annotate({ identifier: "SAMLAccountConnection" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
           object: S.String,
           provider: S.String,
           active: S.Boolean,
@@ -6683,12 +6736,31 @@ function __c86(j: number): any {
           last_authenticated_at: S.optional(S.NullOr(S.Number)),
           public_metadata: S.optional(__S(0, __c0, 0)),
           verification: S.NullOr(S.Unknown),
-          saml_connection: S.optional(S.NullOr(S.Unknown)),
+          saml_connection: S.optional(S.NullOr(__S(2766, __c86, 14))),
         }),
       ).annotate({ identifier: "SAMLAccount" });
-    case 15:
-      return S.Array(__S(2766, __c86, 14));
     case 16:
+      return S.Array(__S(2767, __c86, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          protocol: S.String,
+          provider: S.String,
+          name: S.String,
+          logo_public_url: S.NullOr(S.String),
+          domain: S.optional(S.String),
+          domains: S.optional(__S(2656, __c83, 0)),
+          active: S.Boolean,
+          sync_user_attributes: S.Boolean,
+          allow_subdomains: S.Boolean,
+          allow_idp_initiated: S.Boolean,
+          disable_additional_identifications: S.Boolean,
+          created_at: S.Number,
+          updated_at: S.Number,
+        }),
+      ).annotate({ identifier: "EnterpriseAccountConnection" });
+    case 18:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -6703,37 +6775,37 @@ function __c86(j: number): any {
           enterprise_connection_id: S.optional(S.NullOr(S.String)),
           public_metadata: S.optional(__S(0, __c0, 0)),
           verification: S.NullOr(S.Unknown),
-          enterprise_connection: S.optional(S.NullOr(S.Unknown)),
+          enterprise_connection: S.optional(S.NullOr(__S(2769, __c86, 17))),
           last_authenticated_at: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "EnterpriseAccount" });
-    case 17:
-      return S.Array(__S(2768, __c86, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          display_name: S.String,
-        }),
-      ).annotate({ identifier: "SCIMUserMetadataGroupsItem" });
     case 19:
       return S.Array(__S(2770, __c86, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          display_name: S.String,
+        }),
+      ).annotate({ identifier: "SCIMUserMetadataGroupsItem" });
+    case 21:
+      return S.Array(__S(2772, __c86, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
           directory_name: S.String,
           provider: S.String,
           enterprise_connection_id: S.NullOr(S.String),
-          groups: S.optional(__S(2771, __c86, 19)),
+          groups: S.optional(__S(2773, __c86, 21)),
           directory_id: S.String,
           directory_enabled: S.Boolean,
           external_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SCIMUserMetadata" });
-    case 21:
-      return S.Array(__S(2772, __c86, 20));
-    case 22:
+    case 23:
+      return S.Array(__S(2774, __c86, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -6765,8 +6837,8 @@ function __c86(j: number): any {
           mfa_disabled_at: S.NullOr(S.Number),
           password_last_updated_at: S.optional(S.NullOr(S.Number)),
           external_accounts: __S(2765, __c86, 13),
-          saml_accounts: __S(2767, __c86, 15),
-          enterprise_accounts: __S(2769, __c86, 17),
+          saml_accounts: __S(2768, __c86, 16),
+          enterprise_accounts: __S(2771, __c86, 19),
           organization_memberships: S.optional(__S(2722, __c85, 2)),
           last_sign_in_at: S.NullOr(S.Number),
           banned: S.Boolean,
@@ -6783,9 +6855,9 @@ function __c86(j: number): any {
           legal_accepted_at: S.NullOr(S.Number),
           bypass_client_trust: S.optional(S.Boolean),
           app_review_account: S.optional(S.Boolean),
-          directories: S.optional(__S(2773, __c86, 21)),
-          directory: S.optional(__S(2772, __c86, 20)),
-          scim: S.optional(S.NullOr(__S(2772, __c86, 20))),
+          directories: S.optional(__S(2775, __c86, 23)),
+          directory: S.optional(__S(2774, __c86, 22)),
+          scim: S.optional(S.NullOr(__S(2774, __c86, 22))),
         }),
       ).annotate({ identifier: "User" });
   }

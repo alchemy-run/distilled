@@ -3376,7 +3376,7 @@ export interface GetAgentSkillRequest {
   /** The agent skill key */
   skillKey: string;
 }
-export interface MaintainerMember {
+export interface AIConfigMaintainerMaintainerMember {
   /** The member ID */
   _id: string;
   /** The member email address */
@@ -3387,15 +3387,19 @@ export interface MaintainerMember {
   lastName?: string | undefined;
   /** The member role */
   role: string;
+  kind: string;
 }
-export interface AiConfigsMaintainerTeam {
+export interface AIConfigMaintainerAiConfigsMaintainerTeam {
   /** The team key */
   key: string;
   /** The team name */
   name: string;
+  kind: string;
 }
 /** The member or team that maintains this resource */
-export type AIConfigMaintainer = MaintainerMember | AiConfigsMaintainerTeam;
+export type AIConfigMaintainer =
+  | AIConfigMaintainerMaintainerMember
+  | AIConfigMaintainerAiConfigsMaintainerTeam;
 /** Tags for the agent skill. Tags can be used in custom role policies. */
 export type AgentSkillTagsList = Array<string>;
 /** A version of an AI tool in the same project that an agent skill version pins. */
@@ -22540,13 +22544,6 @@ function __c348(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "AiConfigsMaintainerTeam" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           name: S.String,
           kind: S.String,
           description: S.optional(S.String),
@@ -22567,6 +22564,13 @@ function __c348(j: number): any {
           defaults: S.optional(__S(9440, __c295, 0)),
         }),
       ).annotate({ identifier: "ExpandedFlagRep" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "AIConfigRep" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22579,9 +22583,9 @@ function __c348(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          aiConfig: S.optional(__S(11136, __c348, 0)),
+          aiConfig: S.optional(__S(11137, __c348, 1)),
           experiment: S.optional(__S(11138, __c348, 2)),
-          flag: S.optional(__S(11137, __c348, 1)),
+          flag: S.optional(__S(11136, __c348, 0)),
           segment: S.optional(__S(11237, __c351, 5)),
         }),
       ).annotate({ identifier: "ExpandedResourceRep" });
@@ -22614,7 +22618,7 @@ function __c348(j: number): any {
           approvalSettings: S.optional(__S(10592, __c331, 0)),
           project: S.optional(__S(11200, __c350, 0)),
           environments: S.optional(__S(3680, __c115, 0)),
-          flag: S.optional(__S(11137, __c348, 1)),
+          flag: S.optional(__S(11136, __c348, 0)),
           resource: S.optional(__S(11139, __c348, 3)),
         }),
       ).annotate({ identifier: "ExpandableApprovalRequestResponse" });

@@ -91,8 +91,17 @@ export interface JobDefinition {
   region?: string | undefined;
 }
 export type CreateJobDefinitionSecretsRequestRegion = "fr-par" | "nl-ams" | "pl-waw";
+export interface CreateJobDefinitionSecretsRequestSecretConfig {
+  secret_manager_id?: string | undefined;
+  secret_manager_version?: string | undefined;
+  /** One of path, env_var_name is required. */
+  path?: string | null | undefined;
+  /** One of path, env_var_name is required. */
+  env_var_name?: string | null | undefined;
+}
 /** List of secrets to inject into the job. */
-export type CreateJobDefinitionSecretsRequestSecretsList = Array<unknown>;
+export type CreateJobDefinitionSecretsRequestSecretsList =
+  Array<CreateJobDefinitionSecretsRequestSecretConfig>;
 export interface CreateJobDefinitionSecretsRequest {
   /** The region you want to target */
   region?: CreateJobDefinitionSecretsRequestRegion | (string & {}) | undefined;
@@ -101,8 +110,26 @@ export interface CreateJobDefinitionSecretsRequest {
   /** List of secrets to inject into the job. */
   secrets: CreateJobDefinitionSecretsRequestSecretsList;
 }
+export interface SecretFile {
+  path?: string | undefined;
+}
+export interface SecretEnvVar {
+  name?: string | undefined;
+}
+export interface Secret {
+  /** UUID of the secret reference within the job. */
+  secret_id?: string | undefined;
+  /** UUID of the secret in Secret Manager. */
+  secret_manager_id?: string | undefined;
+  /** Version of the secret in Secret Manager. */
+  secret_manager_version?: string | undefined;
+  /** File secret mounted inside the job. One of file, env_var is required. */
+  file?: SecretFile | null | undefined;
+  /** Environment variable used to expose the secret. One of file, env_var is required. */
+  env_var?: SecretEnvVar | null | undefined;
+}
 /** List of secrets created. */
-export type CreateJobDefinitionSecretsResponseSecretsList = Array<unknown>;
+export type CreateJobDefinitionSecretsResponseSecretsList = Array<Secret>;
 export interface CreateJobDefinitionSecretsResponse {
   /** List of secrets created. */
   secrets?: CreateJobDefinitionSecretsResponseSecretsList | undefined;
@@ -208,7 +235,7 @@ export interface ListJobDefinitionSecretsRequest {
   job_definition_id: string;
 }
 /** List of secret references within a job definition. */
-export type ListJobDefinitionSecretsResponseSecretsList = Array<unknown>;
+export type ListJobDefinitionSecretsResponseSecretsList = Array<Secret>;
 export interface ListJobDefinitionSecretsResponse {
   /** List of secret references within a job definition. */
   secrets?: ListJobDefinitionSecretsResponseSecretsList | undefined;
@@ -338,8 +365,8 @@ export const createJobDefinitionSecrets: API.OperationMethod<
   CreateJobDefinitionSecretsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CreateJobDefinitionSecretsRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<CreateJobDefinitionSecretsResponse>,
+  input: __S(14, __c3, 2) as any as S.Schema<CreateJobDefinitionSecretsRequest>,
+  output: __S(15, __c3, 3) as any as S.Schema<CreateJobDefinitionSecretsResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -356,8 +383,8 @@ export const deleteJobDefinition: API.OperationMethod<
   DeleteJobDefinitionError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<DeleteJobDefinitionRequest>,
-  output: __S(40, __c10, 0) as any as S.Schema<DeleteJobDefinitionResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<DeleteJobDefinitionRequest>,
+  output: __S(44, __c11, 0) as any as S.Schema<DeleteJobDefinitionResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -374,8 +401,8 @@ export const deleteJobDefinitionSecret: API.OperationMethod<
   DeleteJobDefinitionSecretError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<DeleteJobDefinitionSecretRequest>,
-  output: __S(40, __c10, 0) as any as S.Schema<DeleteJobDefinitionSecretResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<DeleteJobDefinitionSecretRequest>,
+  output: __S(44, __c11, 0) as any as S.Schema<DeleteJobDefinitionSecretResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -392,7 +419,7 @@ export const getJobDefinition: API.OperationMethod<
   GetJobDefinitionError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetJobDefinitionRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetJobDefinitionRequest>,
   output: __S(9, __c2, 1) as any as S.Schema<JobDefinition>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -406,12 +433,12 @@ export type GetJobDefinitionSecretError = ScalewayOpError;
 /** Get a secret references within a job definition */
 export const getJobDefinitionSecret: API.OperationMethod<
   GetJobDefinitionSecretRequest,
-  unknown,
+  Secret,
   GetJobDefinitionSecretError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetJobDefinitionSecretRequest>,
-  output: S.Unknown,
+  input: __S(56, __c14, 0) as any as S.Schema<GetJobDefinitionSecretRequest>,
+  output: __S(18, __c4, 2) as any as S.Schema<Secret>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -428,8 +455,8 @@ export const getJobRun: API.OperationMethod<
   GetJobRunError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<GetJobRunRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<JobRun>,
+  input: __S(60, __c15, 0) as any as S.Schema<GetJobRunRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<JobRun>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -448,8 +475,8 @@ export const listJobDefinitions: API.PaginatedOperationMethod<
   JobDefinition
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c16, 0) as any as S.Schema<ListJobDefinitionsRequest>,
-    output: __S(66, __c16, 2) as any as S.Schema<ListJobDefinitionsResponse>,
+    input: __S(68, __c17, 0) as any as S.Schema<ListJobDefinitionsRequest>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListJobDefinitionsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -475,8 +502,8 @@ export const listJobDefinitionSecrets: API.OperationMethod<
   ListJobDefinitionSecretsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<ListJobDefinitionSecretsRequest>,
-  output: __S(69, __c17, 1) as any as S.Schema<ListJobDefinitionSecretsResponse>,
+  input: __S(72, __c18, 0) as any as S.Schema<ListJobDefinitionSecretsRequest>,
+  output: __S(73, __c18, 1) as any as S.Schema<ListJobDefinitionSecretsResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -495,8 +522,8 @@ export const listJobRuns: API.PaginatedOperationMethod<
   JobRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(73, __c18, 1) as any as S.Schema<ListJobRunsRequest>,
-    output: __S(74, __c18, 2) as any as S.Schema<ListJobRunsResponse>,
+    input: __S(77, __c19, 1) as any as S.Schema<ListJobRunsRequest>,
+    output: __S(78, __c19, 2) as any as S.Schema<ListJobRunsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -522,8 +549,8 @@ export const startJobDefinition: API.OperationMethod<
   StartJobDefinitionError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<StartJobDefinitionRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<StartJobDefinitionResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<StartJobDefinitionRequest>,
+  output: __S(25, __c6, 1) as any as S.Schema<StartJobDefinitionResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -540,8 +567,8 @@ export const stopJobRun: API.OperationMethod<
   StopJobRunError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<StopJobRunRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<JobRun>,
+  input: __S(28, __c7, 0) as any as S.Schema<StopJobRunRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<JobRun>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -558,7 +585,7 @@ export const updateJobDefinition: API.OperationMethod<
   UpdateJobDefinitionError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29, __c7, 1) as any as S.Schema<UpdateJobDefinitionRequest>,
+  input: __S(33, __c8, 1) as any as S.Schema<UpdateJobDefinitionRequest>,
   output: __S(9, __c2, 1) as any as S.Schema<JobDefinition>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -572,12 +599,12 @@ export type UpdateJobDefinitionSecretError = ScalewayOpError;
 /** Update a secret reference within a job definition */
 export const updateJobDefinitionSecret: API.OperationMethod<
   UpdateJobDefinitionSecretRequest,
-  unknown,
+  Secret,
   UpdateJobDefinitionSecretError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<UpdateJobDefinitionSecretRequest>,
-  output: S.Unknown,
+  input: __S(36, __c9, 0) as any as S.Schema<UpdateJobDefinitionSecretRequest>,
+  output: __S(18, __c4, 2) as any as S.Schema<Secret>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -664,9 +691,20 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          secret_manager_id: S.optional(S.String),
+          secret_manager_version: S.optional(S.String),
+          path: S.optional(S.NullOr(S.String)),
+          env_var_name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateJobDefinitionSecretsRequestSecretConfig" });
+    case 1:
+      return S.Array(__S(12, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           region: S.optional(S.String.pipe(T.Label())),
           job_definition_id: S.String.pipe(T.Label()),
-          secrets: __S(16, __c4, 0),
+          secrets: __S(13, __c3, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -676,10 +714,10 @@ function __c3(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateJobDefinitionSecretsRequest" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          secrets: S.optional(__S(16, __c4, 0)),
+          secrets: S.optional(__S(20, __c5, 0)),
         }),
       ).annotate({ identifier: "CreateJobDefinitionSecretsResponse" });
   }
@@ -687,10 +725,36 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecretFile" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecretEnvVar" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          secret_id: S.optional(S.String),
+          secret_manager_id: S.optional(S.String),
+          secret_manager_version: S.optional(S.String),
+          file: S.optional(S.NullOr(__S(16, __c4, 0))),
+          env_var: S.optional(S.NullOr(__S(17, __c4, 1))),
+        }),
+      ).annotate({ identifier: "Secret" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(18, __c4, 2));
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -712,12 +776,12 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          job_runs: S.optional(__S(76, __c19, 0)),
+          job_runs: S.optional(__S(80, __c20, 0)),
         }),
       ).annotate({ identifier: "StartJobDefinitionResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -735,7 +799,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "StopJobRunRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -758,7 +822,7 @@ function __c7(j: number): any {
           environment_variables: S.optional(S.NullOr(__S(4, __c1, 0))),
           description: S.optional(S.NullOr(S.String)),
           job_timeout: S.optional(S.NullOr(S.String)),
-          cron_schedule: S.optional(__S(28, __c7, 0)),
+          cron_schedule: S.optional(__S(32, __c8, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -770,7 +834,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdateJobDefinitionRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -792,7 +856,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdateJobDefinitionSecretRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -810,13 +874,13 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteJobDefinitionRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteJobDefinitionResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -835,7 +899,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteJobDefinitionSecretRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -853,7 +917,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetJobDefinitionRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -872,7 +936,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetJobDefinitionSecretRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -890,7 +954,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetJobRunRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -915,7 +979,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "JobRun" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -940,13 +1004,13 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          job_definitions: __S(65, __c16, 1),
+          job_definitions: __S(69, __c17, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListJobDefinitionsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -965,13 +1029,13 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          secrets: S.optional(__S(16, __c4, 0)),
+          secrets: S.optional(__S(20, __c5, 0)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListJobDefinitionSecretsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -986,7 +1050,7 @@ function __c18(j: number): any {
           project_id: S.optional(S.String.pipe(T.Query())),
           organization_id: S.optional(S.String.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
-          states: S.optional(__S(72, __c18, 0).pipe(T.Query())),
+          states: S.optional(__S(76, __c19, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -999,16 +1063,16 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          job_runs: __S(76, __c19, 0),
+          job_runs: __S(80, __c20, 0),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListJobRunsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(60, __c15, 0));
+      return S.Array(__S(64, __c16, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

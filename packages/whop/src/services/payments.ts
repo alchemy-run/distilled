@@ -1981,8 +1981,221 @@ export interface PaymentRegisterDiscountFlatAmount {
 export type PaymentRegisterDiscount =
   | PaymentRegisterDiscountPercentage
   | PaymentRegisterDiscountFlatAmount;
+/** Billing model for the variant. */
+export type CreatePaymentRequestLineItemsItemVariantBillingType = "renewal" | "one_time";
+/** Currency code for the variant prices. */
+export type CreatePaymentRequestLineItemsItemVariantCurrency =
+  | "usd"
+  | "sgd"
+  | "inr"
+  | "aud"
+  | "brl"
+  | "cad"
+  | "dkk"
+  | "eur"
+  | "nok"
+  | "gbp"
+  | "sek"
+  | "chf"
+  | "hkd"
+  | "huf"
+  | "jpy"
+  | "mxn"
+  | "myr"
+  | "pln"
+  | "czk"
+  | "nzd"
+  | "aed"
+  | "eth"
+  | "ape"
+  | "cop"
+  | "ron"
+  | "thb"
+  | "bgn"
+  | "idr"
+  | "dop"
+  | "php"
+  | "try"
+  | "krw"
+  | "twd"
+  | "vnd"
+  | "pkr"
+  | "clp"
+  | "uyu"
+  | "ars"
+  | "zar"
+  | "dzd"
+  | "tnd"
+  | "mad"
+  | "kes"
+  | "kwd"
+  | "jod"
+  | "all"
+  | "xcd"
+  | "amd"
+  | "bsd"
+  | "bhd"
+  | "bob"
+  | "bam"
+  | "khr"
+  | "crc"
+  | "xof"
+  | "egp"
+  | "etb"
+  | "gmd"
+  | "ghs"
+  | "gtq"
+  | "gyd"
+  | "ils"
+  | "jmd"
+  | "mop"
+  | "mga"
+  | "mur"
+  | "mdl"
+  | "mnt"
+  | "nad"
+  | "ngn"
+  | "mkd"
+  | "omr"
+  | "pyg"
+  | "pen"
+  | "qar"
+  | "rwf"
+  | "sar"
+  | "rsd"
+  | "lkr"
+  | "tzs"
+  | "ttd"
+  | "uzs"
+  | "rub"
+  | "btc"
+  | "cny"
+  | "usdt"
+  | "kzt"
+  | "awg"
+  | "whop_usd"
+  | "xau"
+  | "hnl";
+/** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+export type CreatePaymentRequestLineItemsItemVariantOverrideTaxType =
+  | "exclusive"
+  | "inclusive"
+  | "unspecified";
+/** Global affiliate program status. */
+export type CreatePaymentRequestLineItemsItemVariantProductGlobalAffiliateStatus =
+  | "enabled"
+  | "disabled";
+/** Product visibility. Defaults to hidden. */
+export type CreatePaymentRequestLineItemsItemVariantProductVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create a product by external identifier. Mutually exclusive with product_id. */
+export interface CreatePaymentRequestLineItemsItemVariantProduct {
+  /** Whether to collect a shipping address at checkout. */
+  collect_shipping_address?: boolean | null | undefined;
+  /** Custom card statement descriptor for the product, starting with WHOP*. */
+  custom_statement_descriptor?: string | null | undefined;
+  /** Product description. */
+  description?: string | null | undefined;
+  /** Your unique identifier for the product. */
+  external_identifier: string;
+  /** Percentage of revenue paid to global affiliates. */
+  global_affiliate_percentage?: number | null | undefined;
+  /** Global affiliate program status. */
+  global_affiliate_status?:
+    | CreatePaymentRequestLineItemsItemVariantProductGlobalAffiliateStatus
+    | (string & {})
+    | null
+    | undefined;
+  /** Product headline. */
+  headline?: string | null | undefined;
+  /** Product tax code identifier. */
+  product_tax_code_id?: string | null | undefined;
+  /** Where to redirect the buyer after purchase. */
+  redirect_purchase_url?: string | null | undefined;
+  /** Product route. */
+  route?: string | null | undefined;
+  /** Product title. */
+  title: string;
+  /** Product visibility. Defaults to hidden. */
+  visibility?:
+    | CreatePaymentRequestLineItemsItemVariantProductVisibility
+    | (string & {})
+    | undefined;
+}
+/** Whether the variant is visible to customers. */
+export type CreatePaymentRequestLineItemsItemVariantVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create the variant for this entry by its attributes. Unknown properties return an error. Creating a variant requires `plan:create`, and creating or updating a product requires the matching product permission. */
+export interface CreatePaymentRequestLineItemsItemVariant {
+  /** Whether more than one unit can be purchased in an order. Renewal variants cannot enable it. When `false`, checkouts, carts, and invoices reject a quantity above 1. */
+  allow_multiple_quantity?: boolean | null | undefined;
+  /** Application fee the platform collects per unit, in the variant currency (5.00 means $5.00 for USD). Must be positive and below the initial price for one-time variants or renewal price for recurring variants. Paid to the parent account alongside other processing fees; collection is capped to remaining proceeds. Applies to subsequent payments on recurring variants. Only valid for subaccounts with a parent account. */
+  application_fee_amount?: number | null | undefined;
+  /** Recurring billing interval in days. */
+  billing_period?: number | null | undefined;
+  /** Billing model for the variant. */
+  billing_type?:
+    | CreatePaymentRequestLineItemsItemVariantBillingType
+    | (string & {})
+    | null
+    | undefined;
+  /** Currency code for the variant prices. */
+  currency: CreatePaymentRequestLineItemsItemVariantCurrency | (string & {});
+  /** Variant description. Maximum 1000 characters. */
+  description?: string | null | undefined;
+  /** Days until access expires. */
+  expiration_days?: number | null | undefined;
+  /** Create a new variant instead of reusing a matching variant. */
+  force_create_new_plan?: boolean | null | undefined;
+  /** Additional amount charged on the first purchase, in the variant currency. For recurring variants without a trial, the first charge includes this amount plus renewal_price. */
+  initial_price?: number | null | undefined;
+  /** Internal notes for the account. */
+  internal_notes?: string | null | undefined;
+  /** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+  override_tax_type?:
+    | CreatePaymentRequestLineItemsItemVariantOverrideTaxType
+    | (string & {})
+    | null
+    | undefined;
+  /** Find or create a product by external identifier. Mutually exclusive with product_id. */
+  product?: CreatePaymentRequestLineItemsItemVariantProduct | null | undefined;
+  /** Existing product ID belonging to the account, prefixed `prod_`. Mutually exclusive with `product`. */
+  product_id?: string | null | undefined;
+  /** Where the customer is sent after paying for this variant. Must be a valid URL that is not another Whop checkout link. */
+  redirect_url?: string | null | undefined;
+  /** Recurring price in the variant currency. */
+  renewal_price?: number | null | undefined;
+  /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
+  split_pay_required_payments?: number | null | undefined;
+  /** Variant title. Maximum 80 characters. */
+  title?: string | null | undefined;
+  /** Free trial days before renewal. */
+  trial_period_days?: number | null | undefined;
+  /** Whether the variant is visible to customers. */
+  visibility?:
+    | CreatePaymentRequestLineItemsItemVariantVisibility
+    | (string & {})
+    | null
+    | undefined;
+}
+export interface CreatePaymentRequestLineItemsItem {
+  /** A discount typed at the register for this line. It comes off the line's price for its full quantity, and can't be more than that price. Only with a `card_present` `payment_method`, and requires `payment:manage` on the account. Whop takes each line's discount off the line, then the promo code, then the payment's `discount`. Tax is calculated on the discounted amounts. */
+  discount?: PaymentRegisterDiscount | null | undefined;
+  /** How many units of the variant to purchase. Defaults to 1; more than 1 requires the variant to allow multiple quantities. */
+  quantity?: number | null | undefined;
+  /** Find or create the variant for this entry by its attributes. Unknown properties return an error. Creating a variant requires `plan:create`, and creating or updating a product requires the matching product permission. */
+  variant?: CreatePaymentRequestLineItemsItemVariant | undefined;
+  /** An existing variant to charge for, prefixed `plan_`. Mutually exclusive with `variant`. Each variant may appear once -- use `quantity` for multiple units. */
+  variant_id?: string | undefined;
+}
 /** What the buyer is purchasing. Each entry takes exactly one of `variant_id` or an inline `variant`. One entry charges that variant; several entries form a cart, which requires every variant to be compatible, belong to this account, and use the same currency. Mutually exclusive with `variant_id` and `variant`. */
-export type CreatePaymentRequestLineItemsList = Array<unknown>;
+export type CreatePaymentRequestLineItemsList = Array<CreatePaymentRequestLineItemsItem>;
 /** Custom metadata to attach to the payment. */
 export type CreatePaymentRequestMetadataMap = { [key: string]: string | undefined };
 /** The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does. */
@@ -3052,8 +3265,30 @@ export interface RetryPaymentRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+/** Product for the line, matched by `external_identifier`. Created hidden if it doesn't exist. An existing product must be hidden. */
+export interface UpdatePaymentRequestLineItemsItemVariantProduct {
+  /** Your identifier for the product. */
+  external_identifier: string;
+  /** Product name, shown as the line's label on the receipt. */
+  title: string;
+}
+/** A line to add. Each product holds one added line, so a new line for the same product replaces it. */
+export interface UpdatePaymentRequestLineItemsItemVariant {
+  /** Price in the payment's currency, up to two decimal places. `0` removes the product's added line. */
+  initial_price: number;
+  /** Product for the line, matched by `external_identifier`. Created hidden if it doesn't exist. An existing product must be hidden. */
+  product: UpdatePaymentRequestLineItemsItemVariantProduct;
+}
+export interface UpdatePaymentRequestLineItemsItem {
+  /** A line already on the payment to keep, prefixed `li_`. */
+  id?: string | undefined;
+  /** A line to add. Each product holds one added line, so a new line for the same product replaces it. */
+  variant?: UpdatePaymentRequestLineItemsItemVariant | undefined;
+  /** Variant ID, prefixed `plan_`, to move the line with this `id` to. Only on a paid payment that isn't `card_present`. */
+  variant_id?: string | undefined;
+}
 /** The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed. */
-export type UpdatePaymentRequestLineItemsList = Array<unknown>;
+export type UpdatePaymentRequestLineItemsList = Array<UpdatePaymentRequestLineItemsItem>;
 /** Changes to the payment's own key-value data, merged key by key: a value sets the key and null removes it. Keys left out are unchanged. At most 50 keys, with keys up to 100 characters and text values up to 500. Keys Whop manages are refused. */
 export type UpdatePaymentRequestMetadataMap = { [key: string]: unknown | null | undefined };
 /** The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. */
@@ -3157,7 +3392,7 @@ export const createPayment: API.OperationMethod<
   CreatePaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(675, __c21, 3) as any as S.Schema<CreatePaymentRequest>,
+  input: __S(677, __c21, 5) as any as S.Schema<CreatePaymentRequest>,
   output: __S(663, __c20, 23) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
@@ -3367,7 +3602,7 @@ export const updatePayment: API.OperationMethod<
   UpdatePaymentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(321, __c10, 1) as any as S.Schema<UpdatePaymentRequest>,
+  input: __S(325, __c10, 5) as any as S.Schema<UpdatePaymentRequest>,
   output: __S(663, __c20, 23) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
@@ -3722,13 +3957,37 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+      return S.suspend(() =>
+        S.Struct({
+          external_identifier: S.String,
+          title: S.String,
+        }),
+      ).annotate({ identifier: "UpdatePaymentRequestLineItemsItemVariantProduct" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          initial_price: S.Number,
+          product: __S(320, __c10, 0),
+        }),
+      ).annotate({ identifier: "UpdatePaymentRequestLineItemsItemVariant" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          variant: S.optional(__S(321, __c10, 1)),
+          variant_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdatePaymentRequestLineItemsItem" });
+    case 3:
+      return S.Array(__S(322, __c10, 2));
+    case 4:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
-          line_items: S.optional(__S(705, __c22, 1)),
-          metadata: S.optional(__S(320, __c10, 0)),
+          line_items: S.optional(__S(323, __c10, 3)),
+          metadata: S.optional(__S(324, __c10, 4)),
           return_url: S.optional(S.String),
           shipping_address: S.optional(S.NullOr(__S(704, __c22, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/payments/{id}", code: 200 })),
@@ -4292,26 +4551,37 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          discount: S.optional(S.NullOr(S.Unknown)),
+          quantity: S.optional(S.NullOr(S.Number)),
+          variant: S.optional(__S(577, __c18, 1)),
+          variant_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePaymentRequestLineItemsItem" });
+    case 1:
+      return S.Array(__S(672, __c21, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           platform: S.String,
           reader: S.optional(S.String),
           send_receipt_email: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreatePaymentRequestPaymentMethodCardPresent" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           request_shipping: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreatePaymentRequestPaymentMethodPaypal" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          card_present: S.optional(__S(672, __c21, 0)),
-          paypal: S.optional(__S(673, __c21, 1)),
+          card_present: S.optional(__S(674, __c21, 2)),
+          paypal: S.optional(__S(675, __c21, 3)),
           type: S.String,
         }),
       ).annotate({ identifier: "CreatePaymentRequestPaymentMethod" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String,
@@ -4329,12 +4599,12 @@ function __c21(j: number): any {
           discount: S.optional(S.NullOr(S.Unknown)),
           email: S.optional(S.NullOr(S.String)),
           ip_address: S.optional(S.NullOr(S.String)),
-          line_items: S.optional(__S(705, __c22, 1)),
+          line_items: S.optional(__S(673, __c21, 1)),
           member_id: S.optional(S.NullOr(S.String)),
           membership_id: S.optional(S.NullOr(S.String)),
           metadata: S.optional(S.NullOr(__S(512, __c16, 0))),
           off_session: S.optional(S.NullOr(S.Boolean)),
-          payment_method: S.optional(S.NullOr(__S(674, __c21, 2))),
+          payment_method: S.optional(S.NullOr(__S(676, __c21, 4))),
           payment_method_id: S.optional(S.NullOr(S.String)),
           quote_id: S.optional(S.NullOr(S.String)),
           return_url: S.optional(S.NullOr(S.String)),
@@ -4362,8 +4632,6 @@ function __c22(j: number): any {
           state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreatePaymentRequestBillingAddress" });
-    case 1:
-      return S.Array(S.Unknown);
   }
 }
 function __c23(j: number): any {

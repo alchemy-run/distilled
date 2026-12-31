@@ -98,7 +98,14 @@ export interface CreatePerimeterRequestMetadata {
   /** The Perimeter name. Unique within the owner. */
   name: string;
 }
-export type CreatePerimeterRequestAuthorizedWorkloadsList = Array<unknown>;
+export interface CreatePerimeterRequestAuthorizedWorkloadsItem {
+  ownerId: string;
+  projectId?: string | undefined;
+  allProjects?: boolean | undefined;
+  workloadType: string;
+}
+export type CreatePerimeterRequestAuthorizedWorkloadsList =
+  Array<CreatePerimeterRequestAuthorizedWorkloadsItem>;
 export interface CreatePerimeterRequestDefaultRouteCase0 {
   directInternet: unknown;
 }
@@ -118,7 +125,32 @@ export interface CreatePerimeterRequestDefaultRouteCase1 {
 export type CreatePerimeterRequestDefaultRoute =
   | CreatePerimeterRequestDefaultRouteCase0
   | CreatePerimeterRequestDefaultRouteCase1;
-export type CreatePerimeterRequestRoutesList = Array<unknown>;
+export type CreatePerimeterRequestRoutesItemMatchDomainsList = Array<string>;
+export type CreatePerimeterRequestRoutesItemMatchCidrsList = Array<string>;
+export interface CreatePerimeterRequestRoutesItemMatch {
+  domains?: CreatePerimeterRequestRoutesItemMatchDomainsList | undefined;
+  cidrs?: CreatePerimeterRequestRoutesItemMatchCidrsList | undefined;
+}
+export type CreatePerimeterRequestRoutesItemRouteCase0 = CreatePerimeterRequestDefaultRouteCase0;
+export type CreatePerimeterRequestRoutesItemRouteCase1SecureComputeNetworksItem =
+  CreatePerimeterRequestDefaultRouteCase1SecureComputeNetworksItem;
+export type CreatePerimeterRequestRoutesItemRouteCase1SecureComputeNetworksList =
+  Array<CreatePerimeterRequestDefaultRouteCase1SecureComputeNetworksItem>;
+export interface CreatePerimeterRequestRoutesItemRouteCase1SecureCompute {
+  networks: CreatePerimeterRequestRoutesItemRouteCase1SecureComputeNetworksList;
+}
+export interface CreatePerimeterRequestRoutesItemRouteCase1 {
+  secureCompute: CreatePerimeterRequestRoutesItemRouteCase1SecureCompute;
+}
+export type CreatePerimeterRequestRoutesItemRoute =
+  | CreatePerimeterRequestDefaultRouteCase0
+  | CreatePerimeterRequestRoutesItemRouteCase1;
+export interface CreatePerimeterRequestRoutesItem {
+  match: CreatePerimeterRequestRoutesItemMatch;
+  useDefault?: unknown | undefined;
+  route?: CreatePerimeterRequestRoutesItemRoute | undefined;
+}
+export type CreatePerimeterRequestRoutesList = Array<CreatePerimeterRequestRoutesItem>;
 export interface CreatePerimeterRequest {
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -359,8 +391,11 @@ export interface ListPerimeterVersionsResponse {
   pagination: ListPerimetersResponsePagination;
   versions: ListPerimeterVersionsResponseVersionsList;
 }
+export type PutPerimeterRequestAuthorizedWorkloadsItem =
+  CreatePerimeterRequestAuthorizedWorkloadsItem;
 /** An empty array authorizes no workloads. */
-export type PutPerimeterRequestAuthorizedWorkloadsList = Array<unknown>;
+export type PutPerimeterRequestAuthorizedWorkloadsList =
+  Array<CreatePerimeterRequestAuthorizedWorkloadsItem>;
 export type PutPerimeterRequestDefaultRouteCase0 = CreatePerimeterRequestDefaultRouteCase0;
 export type PutPerimeterRequestDefaultRouteCase1SecureComputeNetworksItem =
   CreatePerimeterRequestDefaultRouteCase1SecureComputeNetworksItem;
@@ -375,7 +410,32 @@ export interface PutPerimeterRequestDefaultRouteCase1 {
 export type PutPerimeterRequestDefaultRoute =
   | CreatePerimeterRequestDefaultRouteCase0
   | PutPerimeterRequestDefaultRouteCase1;
-export type PutPerimeterRequestRoutesList = Array<unknown>;
+export type PutPerimeterRequestRoutesItemMatchDomainsList = Array<string>;
+export type PutPerimeterRequestRoutesItemMatchCidrsList = Array<string>;
+export interface PutPerimeterRequestRoutesItemMatch {
+  domains?: PutPerimeterRequestRoutesItemMatchDomainsList | undefined;
+  cidrs?: PutPerimeterRequestRoutesItemMatchCidrsList | undefined;
+}
+export type PutPerimeterRequestRoutesItemRouteCase0 = CreatePerimeterRequestDefaultRouteCase0;
+export type PutPerimeterRequestRoutesItemRouteCase1SecureComputeNetworksItem =
+  CreatePerimeterRequestDefaultRouteCase1SecureComputeNetworksItem;
+export type PutPerimeterRequestRoutesItemRouteCase1SecureComputeNetworksList =
+  Array<CreatePerimeterRequestDefaultRouteCase1SecureComputeNetworksItem>;
+export interface PutPerimeterRequestRoutesItemRouteCase1SecureCompute {
+  networks: PutPerimeterRequestRoutesItemRouteCase1SecureComputeNetworksList;
+}
+export interface PutPerimeterRequestRoutesItemRouteCase1 {
+  secureCompute: PutPerimeterRequestRoutesItemRouteCase1SecureCompute;
+}
+export type PutPerimeterRequestRoutesItemRoute =
+  | CreatePerimeterRequestDefaultRouteCase0
+  | PutPerimeterRequestRoutesItemRouteCase1;
+export interface PutPerimeterRequestRoutesItem {
+  match: PutPerimeterRequestRoutesItemMatch;
+  useDefault?: unknown | undefined;
+  route?: PutPerimeterRequestRoutesItemRoute | undefined;
+}
+export type PutPerimeterRequestRoutesList = Array<PutPerimeterRequestRoutesItem>;
 export interface PutPerimeterRequest {
   /** The perimeter ID. */
   perimeterId: string;
@@ -429,7 +489,7 @@ export const createPerimeter: API.OperationMethod<
   CreatePerimeterError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25, __c3, 1) as any as S.Schema<CreatePerimeterRequest>,
+  input: __S(27, __c3, 3) as any as S.Schema<CreatePerimeterRequest>,
   output: __S(43, __c5, 3) as any as S.Schema<Perimeter>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
@@ -542,7 +602,7 @@ export const putPerimeter: API.OperationMethod<
   PutPerimeterError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<PutPerimeterRequest>,
+  input: __S(2, __c0, 2) as any as S.Schema<PutPerimeterRequest>,
   output: __S(43, __c5, 3) as any as S.Schema<Perimeter>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
@@ -594,14 +654,24 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          match: __S(35, __c4, 3),
+          useDefault: S.optional(S.Unknown),
+          route: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "PutPerimeterRequestRoutesItem" });
+    case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           perimeterId: S.String.pipe(T.Label()),
           previousVersion: S.Number.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           policy: S.NullOr(S.Unknown),
-          authorizedWorkloads: __S(32, __c4, 0),
+          authorizedWorkloads: __S(33, __c4, 1),
           defaultRoute: S.Unknown,
-          routes: S.optional(__S(32, __c4, 0)),
+          routes: S.optional(__S(1, __c0, 1)),
           description: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/perimeters/{perimeterId}", code: 200 })),
       ).annotate({ identifier: "PutPerimeterRequest" });
@@ -650,13 +720,23 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          match: __S(35, __c4, 3),
+          useDefault: S.optional(S.Unknown),
+          route: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreatePerimeterRequestRoutesItem" });
+    case 2:
+      return S.Array(__S(25, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           metadata: __S(24, __c3, 0),
           policy: S.optional(S.Unknown),
-          authorizedWorkloads: S.optional(__S(32, __c4, 0)),
+          authorizedWorkloads: S.optional(__S(33, __c4, 1)),
           defaultRoute: S.Unknown,
-          routes: S.optional(__S(32, __c4, 0)),
+          routes: S.optional(__S(26, __c3, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/perimeters", code: 200 })),
       ).annotate({ identifier: "CreatePerimeterRequest" });
   }
@@ -664,7 +744,25 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          ownerId: S.String,
+          projectId: S.optional(S.String),
+          allProjects: S.optional(S.Boolean),
+          workloadType: S.String,
+        }),
+      ).annotate({ identifier: "CreatePerimeterRequestAuthorizedWorkloadsItem" });
+    case 1:
+      return S.Array(__S(32, __c4, 0));
+    case 2:
+      return S.Array(S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          domains: S.optional(__S(34, __c4, 2)),
+          cidrs: S.optional(__S(34, __c4, 2)),
+        }),
+      ).annotate({ identifier: "CreatePerimeterRequestRoutesItemMatch" });
   }
 }
 function __c5(j: number): any {

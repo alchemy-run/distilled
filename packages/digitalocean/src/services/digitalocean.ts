@@ -5376,6 +5376,17 @@ export type EndpointVersionSpecInputToolsList = Array<string>;
 export type EndpointConfigPreloadToolsList = Array<string>;
 /** Maps up to 100 tool slugs to output-view names. */
 export type EndpointConfigOutputViewsMap = { [key: string]: string | undefined };
+/** Provider-qualified tool slugs to cache. Every listed tool must resolve for the team and have a catalog cache policy, or session creation fails. Use slugs without version suffixes or toolbelt references. An empty array enables no tools. */
+export type SessionCacheToolsList = Array<string>;
+/** Opts the session into result caching. Omit config.cache to leave caching off. Set exactly one of tools or allEligible. Caching must also be enabled for the team. Tool selection and permission rules still apply to every call. */
+export interface SessionCache {
+  /** Provider-qualified tool slugs to cache. Every listed tool must resolve for the team and have a catalog cache policy, or session creation fails. Use slugs without version suffixes or toolbelt references. An empty array enables no tools. */
+  tools?: SessionCacheToolsList | undefined;
+  /** Enables caching for every called tool version with a catalog cache policy, including tools that become eligible after session creation. Do not combine with tools. */
+  allEligible?: boolean | undefined;
+  /** Maximum cache lifetime in seconds for this session. Omit to use each tool's lifetime, up to 300 seconds. A smaller tool lifetime or provider response cache header can shorten it. Per-call max_age_seconds can require a fresher result but cannot increase this limit. */
+  maxAgeSeconds?: number | undefined;
+}
 /** Version options, stored and returned as supplied. Omission leaves config absent; an explicit empty object is preserved. Property names are camelCase, as in the session API; other keys are stored but have no effect. */
 export interface EndpointConfig {
   /** Tool names, optionally version-pinned, or version-pinned toolbelt references. */
@@ -5384,7 +5395,7 @@ export interface EndpointConfig {
   outputViews?: EndpointConfigOutputViewsMap | undefined;
   /** Instructions for tools in this version. */
   customInstructions?: string | undefined;
-  cache?: unknown | undefined;
+  cache?: SessionCache | undefined;
   [key: string]: unknown;
 }
 /** VPC binding supplied at creation. Omitted when no binding was supplied. region is output-only; requests containing it are rejected. */
@@ -8151,6 +8162,23 @@ export interface AlertCondition {
   /** Time window over which the metric is evaluated. Allowed values: - `EVALUATION_WINDOW_1M` = `1m` - `EVALUATION_WINDOW_5M` = `5m` - `EVALUATION_WINDOW_10M` = `10m` - `EVALUATION_WINDOW_15M` = `15m` - `EVALUATION_WINDOW_30M` = `30m` - `EVALUATION_WINDOW_1H` = `1h` */
   window?: AlertConditionWindow | (string & {}) | undefined;
 }
+/** Comparison operator applied to the aggregated metric value. Allowed values: - `THRESHOLD_OPERATOR_EQUAL` = equal - `THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL` = `less_than_or_equal` - `THRESHOLD_OPERATOR_LESS_THAN` = `less_than` - `THRESHOLD_OPERATOR_GREATER_THAN` = `greater_than` - `THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL` = `greater_than_or_equal` - `THRESHOLD_OPERATOR_NOT_EQUAL` = `not_equal` */
+export type AlertThresholdsOperator =
+  | "THRESHOLD_OPERATOR_EQUAL"
+  | "THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL"
+  | "THRESHOLD_OPERATOR_LESS_THAN"
+  | "THRESHOLD_OPERATOR_GREATER_THAN"
+  | "THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL"
+  | "THRESHOLD_OPERATOR_NOT_EQUAL";
+/** Threshold configuration for the alert rule. At least one of `warning` or `critical` must be set. */
+export interface AlertThresholds {
+  /** Warning threshold value. */
+  warning?: number | undefined;
+  /** Critical threshold value. */
+  critical?: number | undefined;
+  /** Comparison operator applied to the aggregated metric value. Allowed values: - `THRESHOLD_OPERATOR_EQUAL` = equal - `THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL` = `less_than_or_equal` - `THRESHOLD_OPERATOR_LESS_THAN` = `less_than` - `THRESHOLD_OPERATOR_GREATER_THAN` = `greater_than` - `THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL` = `greater_than_or_equal` - `THRESHOLD_OPERATOR_NOT_EQUAL` = `not_equal` */
+  operator: AlertThresholdsOperator | (string & {});
+}
 export type NotificationChannelBindingNotifyOnItem = "SEVERITY_WARNING" | "SEVERITY_CRITICAL";
 /** Severities that trigger this channel. Allowed values: - `SEVERITY_WARNING` = warning - `SEVERITY_CRITICAL` = critical */
 export type NotificationChannelBindingNotifyOnList = Array<
@@ -8178,7 +8206,7 @@ export interface CreateInsightAlertRuleRequestSpec {
   name: string;
   query: MetricsQuery;
   condition?: AlertCondition | undefined;
-  thresholds: unknown;
+  thresholds: AlertThresholds;
   /** Notification channels to notify when the rule fires. */
   notification_channels: CreateInsightAlertRuleRequestSpecNotificationChannelsList;
   /** Minimum wait before re-notifying a still-firing alert. Defaults to `RE_ALERT_DURATION_4H` on create when omitted. Allowed values: - `RE_ALERT_DURATION_30M` = `30m` - `RE_ALERT_DURATION_1H` = `1h` - `RE_ALERT_DURATION_4H` = `4h` - `RE_ALERT_DURATION_NEVER` = never */
@@ -8208,7 +8236,7 @@ export interface AlertRuleSpec {
   name: string;
   query: MetricsQuery;
   condition?: AlertCondition | undefined;
-  thresholds: unknown;
+  thresholds: AlertThresholds;
   /** Notification channels to notify when the rule fires. */
   notification_channels?: AlertRuleSpecNotificationChannelsList | undefined;
   /** Minimum wait before re-notifying a still-firing alert. Defaults to `RE_ALERT_DURATION_4H` on create when omitted. Allowed values: - `RE_ALERT_DURATION_30M` = `30m` - `RE_ALERT_DURATION_1H` = `1h` - `RE_ALERT_DURATION_4H` = `4h` - `RE_ALERT_DURATION_NEVER` = never */
@@ -19462,6 +19490,7 @@ export interface SpansTimeRange {
   from: SpansTimeBound;
   to: SpansTimeBound;
 }
+export type SpansFilterConditionCase0Operator = "FILTER_OPERATOR_EXISTS";
 /** Optional attribute scope, matched case-insensitively. Use `FIELD_SCOPE_RESOURCE` to match a resource attribute or `FIELD_SCOPE_ATTRIBUTES` to match a span attribute. The aliases `resource` and `resource.attributes` are accepted for resource attributes; `attribute`, `attributes`, and `span.attributes` are accepted for span attributes. Omit for well-known fields or to search both attribute maps. */
 export type SpansFilterFieldScope =
   | "FIELD_SCOPE_RESOURCE"
@@ -19477,6 +19506,61 @@ export interface SpansFilterField {
   name: string;
   /** Optional attribute scope, matched case-insensitively. Use `FIELD_SCOPE_RESOURCE` to match a resource attribute or `FIELD_SCOPE_ATTRIBUTES` to match a span attribute. The aliases `resource` and `resource.attributes` are accepted for resource attributes; `attribute`, `attributes`, and `span.attributes` are accepted for span attributes. Omit for well-known fields or to search both attribute maps. */
   scope?: SpansFilterFieldScope | (string & {}) | undefined;
+}
+export type SpansFilterValueStringArrayValueValuesList = Array<string>;
+export interface SpansFilterValueStringArrayValue {
+  values: SpansFilterValueStringArrayValueValuesList;
+}
+export type SpansFilterValueNumberArrayValueValuesList = Array<number>;
+export interface SpansFilterValueNumberArrayValue {
+  values: SpansFilterValueNumberArrayValueValuesList;
+}
+/** A typed literal or list value for a spans filter condition. Exactly one kind is set per message. */
+export interface SpansFilterValue {
+  string_value?: string | undefined;
+  number_value?: number | undefined;
+  string_array_value?: SpansFilterValueStringArrayValue | undefined;
+  number_array_value?: SpansFilterValueNumberArrayValue | undefined;
+}
+export interface SpansFilterConditionCase0 {
+  operator: SpansFilterConditionCase0Operator;
+  field: SpansFilterField;
+  value?: SpansFilterValue | undefined;
+}
+export type SpansFilterConditionCase1Operator =
+  | "FILTER_OPERATOR_EQ"
+  | "FILTER_OPERATOR_NEQ"
+  | "FILTER_OPERATOR_IN"
+  | "FILTER_OPERATOR_GTE"
+  | "FILTER_OPERATOR_LTE";
+export interface SpansFilterConditionCase1 {
+  operator: SpansFilterConditionCase1Operator | (string & {});
+  field: SpansFilterField;
+  value: SpansFilterValue;
+}
+/** A single field comparison in a spans filter expression. */
+export type SpansFilterCondition = SpansFilterConditionCase0 | SpansFilterConditionCase1;
+export type SpansFilterExpressionAndExpressionsList = Array<SpansFilterExpression>;
+export interface SpansFilterExpressionAnd {
+  expressions: SpansFilterExpressionAndExpressionsList;
+}
+export type SpansFilterExpressionOrExpressionsList = Array<SpansFilterExpression>;
+export interface SpansFilterExpressionOr {
+  expressions: SpansFilterExpressionOrExpressionsList;
+}
+/** A substring search across the span name, service name, and status message. */
+export interface SpansFilterExpressionTextSearch {
+  /** The search string. Leading and trailing whitespace is trimmed, and the remaining string must not be empty. */
+  query: string;
+}
+/** A boolean filter tree for spans queries. Exactly one node is set per message. Trees may be nested at most 16 levels deep and contain at most 256 nodes in total. */
+export interface SpansFilterExpression {
+  condition?: SpansFilterCondition | undefined;
+  and?: SpansFilterExpressionAnd | undefined;
+  or?: SpansFilterExpressionOr | undefined;
+  not?: SpansFilterExpression | undefined;
+  /** A substring search across the span name, service name, and status message. */
+  text_search?: SpansFilterExpressionTextSearch | undefined;
 }
 /** The sort direction, matched case-insensitively. Omit to use the server default. */
 export type SpansOrderByDirection = "asc" | "desc";
@@ -19497,7 +19581,7 @@ export interface InsightsPostSpansSearchRequest {
   /** The datacenter region slug for the query. */
   region: string;
   time_range: SpansTimeRange;
-  filter?: unknown | undefined;
+  filter?: SpansFilterExpression | undefined;
   /** Sort clauses applied to the result set. Defaults to `start_time` descending when omitted. */
   order_by?: InsightsPostSpansSearchRequestOrderByList | undefined;
   pagination?: SpansPaginationRequest | undefined;
@@ -19562,6 +19646,7 @@ export interface TracesTimeRange {
   from: TracesTimeInstant;
   to: TracesTimeInstant;
 }
+export type TracesFilterConditionCase0Operator = "FILTER_OPERATOR_EXISTS";
 /** Restricts the lookup to one attribute map and is matched case-insensitively. `FIELD_SCOPE_RESOURCE` reads resource attributes and accepts `resource` or `resource.attributes` as aliases. `FIELD_SCOPE_ATTRIBUTES` reads span attributes and accepts `attribute`, `attributes`, or `span.attributes` as aliases. Omit to use the built-in column mapping described for `name`. Ignored in traces `order_by`. */
 export type TracesFieldRefScope =
   | "FIELD_SCOPE_RESOURCE"
@@ -19577,6 +19662,58 @@ export interface TracesFieldRef {
   name: string;
   /** Restricts the lookup to one attribute map and is matched case-insensitively. `FIELD_SCOPE_RESOURCE` reads resource attributes and accepts `resource` or `resource.attributes` as aliases. `FIELD_SCOPE_ATTRIBUTES` reads span attributes and accepts `attribute`, `attributes`, or `span.attributes` as aliases. Omit to use the built-in column mapping described for `name`. Ignored in traces `order_by`. */
   scope?: TracesFieldRefScope | (string & {}) | undefined;
+}
+export type TracesFilterValueStringArrayValueValuesList = Array<string>;
+export interface TracesFilterValueStringArrayValue {
+  values: TracesFilterValueStringArrayValueValuesList;
+}
+export type TracesFilterValueNumberArrayValueValuesList = Array<number>;
+export interface TracesFilterValueNumberArrayValue {
+  values: TracesFilterValueNumberArrayValueValuesList;
+}
+/** A typed literal or list value for a traces filter condition. Exactly one kind is set per message. */
+export interface TracesFilterValue {
+  string_value?: string | undefined;
+  number_value?: number | undefined;
+  string_array_value?: TracesFilterValueStringArrayValue | undefined;
+  number_array_value?: TracesFilterValueNumberArrayValue | undefined;
+}
+export interface TracesFilterConditionCase0 {
+  operator: TracesFilterConditionCase0Operator;
+  field: TracesFieldRef;
+  value?: TracesFilterValue | undefined;
+}
+export type TracesFilterConditionCase1Operator =
+  | "FILTER_OPERATOR_EQ"
+  | "FILTER_OPERATOR_NEQ"
+  | "FILTER_OPERATOR_IN"
+  | "FILTER_OPERATOR_GTE"
+  | "FILTER_OPERATOR_LTE";
+export interface TracesFilterConditionCase1 {
+  operator: TracesFilterConditionCase1Operator | (string & {});
+  field: TracesFieldRef;
+  value: TracesFilterValue;
+}
+/** A single field comparison in a traces filter expression. */
+export type TracesFilterCondition = TracesFilterConditionCase0 | TracesFilterConditionCase1;
+export type TracesFilterExpressionAndExpressionsList = Array<TracesFilterExpression>;
+export interface TracesFilterExpressionAnd {
+  expressions: TracesFilterExpressionAndExpressionsList;
+}
+export type TracesFilterExpressionOrExpressionsList = Array<TracesFilterExpression>;
+export interface TracesFilterExpressionOr {
+  expressions: TracesFilterExpressionOrExpressionsList;
+}
+/** A substring search across span names, service names, and status messages. */
+export type TracesFilterExpressionTextSearch = SpansFilterExpressionTextSearch;
+/** A boolean filter tree for traces queries. Exactly one node is set per message. Trees may be nested at most 16 levels deep and contain at most 256 nodes in total. */
+export interface TracesFilterExpression {
+  condition?: TracesFilterCondition | undefined;
+  and?: TracesFilterExpressionAnd | undefined;
+  or?: TracesFilterExpressionOr | undefined;
+  not?: TracesFilterExpression | undefined;
+  /** A substring search across span names, service names, and status messages. */
+  text_search?: SpansFilterExpressionTextSearch | undefined;
 }
 /** The sort direction, matched case-insensitively. Omit to use the server default. */
 export type TracesOrderByDirection = "asc" | "desc";
@@ -19597,7 +19734,7 @@ export interface InsightsPostTracesSearchRequest {
   /** The datacenter region slug for the query. */
   region: string;
   time_range: TracesTimeRange;
-  filter?: unknown | undefined;
+  filter?: TracesFilterExpression | undefined;
   /** Sort clauses applied in order. Defaults to `started` descending. */
   order_by?: InsightsPostTracesSearchRequestOrderByList | undefined;
   pagination?: TracesPaginationRequest | undefined;
@@ -39396,8 +39533,8 @@ export const insightsPostLogsSearch: API.OperationMethod<
   InsightsPostLogsSearchError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25995, __c812, 11) as any as S.Schema<InsightsPostLogsSearchRequest>,
-  output: __S(25999, __c812, 15) as any as S.Schema<LogsSearchResponse>,
+  input: __S(25994, __c812, 10) as any as S.Schema<InsightsPostLogsSearchRequest>,
+  output: __S(25998, __c812, 14) as any as S.Schema<LogsSearchResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -39414,8 +39551,8 @@ export const insightsPostSpansSearch: API.OperationMethod<
   InsightsPostSpansSearchError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26050, __c814, 2) as any as S.Schema<InsightsPostSpansSearchRequest>,
-  output: __S(26054, __c814, 6) as any as S.Schema<SpansSearchResponse>,
+  input: __S(26053, __c814, 5) as any as S.Schema<InsightsPostSpansSearchRequest>,
+  output: __S(26057, __c814, 9) as any as S.Schema<SpansSearchResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -39432,8 +39569,8 @@ export const insightsPostTracesSearch: API.OperationMethod<
   InsightsPostTracesSearchError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26114, __c816, 2) as any as S.Schema<InsightsPostTracesSearchRequest>,
-  output: __S(26118, __c816, 6) as any as S.Schema<TracesSearchResponse>,
+  input: __S(26117, __c816, 5) as any as S.Schema<InsightsPostTracesSearchRequest>,
+  output: __S(26121, __c816, 9) as any as S.Schema<TracesSearchResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -48628,8 +48765,8 @@ function __c32(j: number): any {
           name: S.String,
           query: __S(1058, __c33, 2),
           condition: S.optional(__S(1059, __c33, 3)),
-          thresholds: S.Unknown,
-          notification_channels: __S(1061, __c33, 5),
+          thresholds: __S(1060, __c33, 4),
+          notification_channels: __S(1062, __c33, 6),
           re_alert_duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInsightAlertRuleRequestSpec" });
@@ -48672,28 +48809,36 @@ function __c33(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          warning: S.optional(S.Number),
+          critical: S.optional(S.Number),
+          operator: S.String,
+        }),
+      ).annotate({ identifier: "AlertThresholds" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           notification_channel_id: S.String,
           notify_on: S.optional(__S(13984, __c437, 0)),
         }),
       ).annotate({ identifier: "NotificationChannelBinding" });
-    case 5:
-      return S.Array(__S(1060, __c33, 4));
     case 6:
+      return S.Array(__S(1061, __c33, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           query: __S(1058, __c33, 2),
           condition: S.optional(__S(1059, __c33, 3)),
-          thresholds: S.Unknown,
-          notification_channels: S.optional(__S(1061, __c33, 5)),
+          thresholds: __S(1060, __c33, 4),
+          notification_channels: S.optional(__S(1062, __c33, 6)),
           re_alert_duration: S.optional(S.String),
         }),
       ).annotate({ identifier: "AlertRuleSpec" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          spec: __S(1062, __c33, 6),
+          spec: __S(1063, __c33, 7),
           status: S.String,
           created_at: S.String,
           updated_at: S.String,
@@ -48706,7 +48851,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          alert_rule: __S(1063, __c33, 7),
+          alert_rule: __S(1064, __c33, 8),
         }),
       ).annotate({ identifier: "CreateInsightAlertRuleResponse" });
   }
@@ -57025,7 +57170,7 @@ function __c466(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: __S(31528, __c985, 8),
+          version: __S(31529, __c985, 9),
         }),
       ).annotate({ identifier: "EndpointVersionResponse" });
   }
@@ -64269,7 +64414,7 @@ function __c812(j: number): any {
         }),
       ).annotate({ identifier: "LogsFilterCondition" });
     case 6:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(25993, __c812, 9)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(25992, __c812, 8)));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -64279,39 +64424,33 @@ function __c812(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          query: S.String,
-        }),
-      ).annotate({ identifier: "LogsFilterExpressionTextSearch" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
           condition: S.optional(__S(25989, __c812, 5)),
           and: S.optional(__S(25991, __c812, 7)),
           or: S.optional(__S(25991, __c812, 7)),
-          not: S.optional(__S(25993, __c812, 9)),
-          text_search: S.optional(__S(25992, __c812, 8)),
+          not: S.optional(__S(25992, __c812, 8)),
+          text_search: S.optional(__S(26017, __c813, 1)),
         }),
       ).annotate({ identifier: "LogsFilterExpression" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number),
           cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogsPaginationRequest" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           region: S.String.pipe(T.Label()),
           time_range: __S(25985, __c812, 1),
-          filter: S.optional(__S(25993, __c812, 9)),
-          order_by: S.optional(__S(26018, __c813, 2)),
-          pagination: S.optional(__S(25994, __c812, 10)),
+          filter: S.optional(__S(25992, __c812, 8)),
+          order_by: S.optional(__S(26019, __c813, 3)),
+          pagination: S.optional(__S(25993, __c812, 9)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/insights/query/{region}/logs/search", code: 200 }),
         ),
       ).annotate({ identifier: "InsightsPostLogsSearchRequest" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           timestamp: S.String,
@@ -64325,20 +64464,20 @@ function __c812(j: number): any {
           attributes: S.optional(__S(13952, __c436, 0)),
         }),
       ).annotate({ identifier: "LogsLogRecord" });
+    case 12:
+      return S.Array(__S(25995, __c812, 11));
     case 13:
-      return S.Array(__S(25996, __c812, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
           has_more: S.optional(S.Boolean),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogsPaginationResponse" });
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(25997, __c812, 13)),
-          pagination: S.optional(__S(25998, __c812, 14)),
+          data: S.optional(__S(25996, __c812, 12)),
+          pagination: S.optional(__S(25997, __c812, 13)),
         }),
       ).annotate({ identifier: "LogsSearchResponse" });
   }
@@ -64355,12 +64494,18 @@ function __c813(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          query: S.String,
+        }),
+      ).annotate({ identifier: "LogsFilterExpressionTextSearch" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           field: __S(26016, __c813, 0),
           direction: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogsOrderBy" });
-    case 2:
-      return S.Array(__S(26017, __c813, 1));
+    case 3:
+      return S.Array(__S(26018, __c813, 2));
   }
 }
 function __c814(j: number): any {
@@ -64380,18 +64525,36 @@ function __c814(j: number): any {
         }),
       ).annotate({ identifier: "SpansTimeRange" });
     case 2:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(26052, __c814, 4)));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          expressions: __S(26050, __c814, 2),
+        }),
+      ).annotate({ identifier: "SpansFilterExpressionAnd" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(S.Unknown),
+          and: S.optional(__S(26051, __c814, 3)),
+          or: S.optional(__S(26051, __c814, 3)),
+          not: S.optional(__S(26052, __c814, 4)),
+          text_search: S.optional(__S(26017, __c813, 1)),
+        }),
+      ).annotate({ identifier: "SpansFilterExpression" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           region: S.String.pipe(T.Label()),
           time_range: __S(26049, __c814, 1),
-          filter: S.optional(S.Unknown),
-          order_by: S.optional(__S(26018, __c813, 2)),
+          filter: S.optional(__S(26052, __c814, 4)),
+          order_by: S.optional(__S(26019, __c813, 3)),
           pagination: S.optional(__S(26080, __c815, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/insights/query/{region}/spans/search", code: 200 }),
         ),
       ).annotate({ identifier: "InsightsPostSpansSearchRequest" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           trace_id: S.optional(S.String),
@@ -64410,19 +64573,19 @@ function __c814(j: number): any {
           region: S.optional(S.String),
         }),
       ).annotate({ identifier: "SpanRecord" });
-    case 4:
-      return S.Array(__S(26051, __c814, 3));
-    case 5:
+    case 7:
+      return S.Array(__S(26054, __c814, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           has_more: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SpansPaginationResponse" });
-    case 6:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(26052, __c814, 4)),
-          pagination: S.optional(__S(26053, __c814, 5)),
+          data: S.optional(__S(26055, __c814, 7)),
+          pagination: S.optional(__S(26056, __c814, 8)),
         }),
       ).annotate({ identifier: "SpansSearchResponse" });
   }
@@ -64454,18 +64617,36 @@ function __c816(j: number): any {
         }),
       ).annotate({ identifier: "TracesTimeRange" });
     case 2:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(26116, __c816, 4)));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          expressions: __S(26114, __c816, 2),
+        }),
+      ).annotate({ identifier: "TracesFilterExpressionAnd" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.optional(S.Unknown),
+          and: S.optional(__S(26115, __c816, 3)),
+          or: S.optional(__S(26115, __c816, 3)),
+          not: S.optional(__S(26116, __c816, 4)),
+          text_search: S.optional(__S(26017, __c813, 1)),
+        }),
+      ).annotate({ identifier: "TracesFilterExpression" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           region: S.String.pipe(T.Label()),
           time_range: __S(26113, __c816, 1),
-          filter: S.optional(S.Unknown),
-          order_by: S.optional(__S(26018, __c813, 2)),
+          filter: S.optional(__S(26116, __c816, 4)),
+          order_by: S.optional(__S(26019, __c813, 3)),
           pagination: S.optional(__S(26080, __c815, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/insights/query/{region}/traces/search", code: 200 }),
         ),
       ).annotate({ identifier: "InsightsPostTracesSearchRequest" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           trace_id: S.String,
@@ -64478,19 +64659,19 @@ function __c816(j: number): any {
           span_names: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "TracesTraceSummary" });
-    case 4:
-      return S.Array(__S(26115, __c816, 3));
-    case 5:
+    case 7:
+      return S.Array(__S(26118, __c816, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           has_more: S.Boolean,
         }),
       ).annotate({ identifier: "TracesPaginationResponse" });
-    case 6:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          data: __S(26116, __c816, 4),
-          pagination: __S(26117, __c816, 5),
+          data: __S(26119, __c816, 7),
+          pagination: __S(26120, __c816, 8),
         }),
       ).annotate({ identifier: "TracesSearchResponse" });
   }
@@ -66535,7 +66716,7 @@ function __c903(j: number): any {
         ),
       ).annotate({ identifier: "ListEndpointVersionsRequest" });
     case 1:
-      return S.Array(__S(31528, __c985, 8));
+      return S.Array(__S(31529, __c985, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -68445,7 +68626,7 @@ function __c982(j: number): any {
           selected_connection_ids: S.optional(__S(160, __c5, 0)),
           policy: S.optional(S.NullOr(__S(31458, __c983, 2))),
           tools: S.optional(__S(160, __c5, 0)),
-          config: S.optional(__S(31520, __c985, 0)),
+          config: S.optional(__S(31521, __c985, 1)),
           network: S.optional(__S(31459, __c983, 3)),
           insights: S.optional(S.NullOr(__S(31584, __c987, 0))),
         }),
@@ -68494,7 +68675,7 @@ function __c984(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endpoint: __S(31552, __c986, 0),
-          version: __S(31528, __c985, 8),
+          version: __S(31529, __c985, 9),
           mcp_url: S.String,
           version_mcp_url: S.String,
         }),
@@ -68505,17 +68686,25 @@ function __c985(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          tools: S.optional(__S(160, __c5, 0)),
+          allEligible: S.optional(S.Boolean),
+          maxAgeSeconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SessionCache" });
+    case 1:
+      return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             preloadTools: S.optional(__S(160, __c5, 0)),
             outputViews: S.optional(__S(13952, __c436, 0)),
             customInstructions: S.optional(S.String),
-            cache: S.optional(S.Unknown),
+            cache: S.optional(__S(31520, __c985, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "EndpointConfig" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           tool: S.String,
@@ -68525,16 +68714,16 @@ function __c985(j: number): any {
           connectionProvider: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndpointPolicyRulesItem" });
-    case 2:
-      return S.Array(__S(31521, __c985, 1));
     case 3:
+      return S.Array(__S(31522, __c985, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           defaultAction: S.optional(S.String),
-          rules: S.optional(__S(31522, __c985, 2)),
+          rules: S.optional(__S(31523, __c985, 3)),
         }),
       ).annotate({ identifier: "EndpointPolicy" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
@@ -68542,22 +68731,22 @@ function __c985(j: number): any {
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "ToolsReferencesItem" });
-    case 5:
-      return S.Array(__S(31524, __c985, 4));
     case 6:
+      return S.Array(__S(31525, __c985, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          references: S.optional(__S(31525, __c985, 5)),
+          references: S.optional(__S(31526, __c985, 6)),
         }),
       ).annotate({ identifier: "Tools" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           vpcUuid: S.String,
           region: S.String,
         }),
       ).annotate({ identifier: "EndpointNetworkResponse" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -68570,10 +68759,10 @@ function __c985(j: number): any {
           additional_connection_ids: S.optional(__S(160, __c5, 0)),
           selected_connection_ids: S.optional(__S(160, __c5, 0)),
           connection_access_contract_version: S.optional(S.Number),
-          policy: S.NullOr(__S(31523, __c985, 3)),
-          tools: S.optional(__S(31526, __c985, 6)),
-          config: S.optional(__S(31520, __c985, 0)),
-          network: S.optional(__S(31527, __c985, 7)),
+          policy: S.NullOr(__S(31524, __c985, 4)),
+          tools: S.optional(__S(31527, __c985, 7)),
+          config: S.optional(__S(31521, __c985, 1)),
+          network: S.optional(__S(31528, __c985, 8)),
           insights: S.optional(__S(31584, __c987, 0)),
           mcp_url: S.optional(S.String),
           created_at: S.String,
@@ -68591,7 +68780,7 @@ function __c986(j: number): any {
           name: S.String,
           actor_id: S.String,
           is_default: S.optional(S.Boolean),
-          head_version: S.optional(S.NullOr(__S(31528, __c985, 8))),
+          head_version: S.optional(S.NullOr(__S(31529, __c985, 9))),
           insights: S.optional(S.NullOr(__S(31584, __c987, 0))),
           logs_locked: S.optional(S.Boolean),
           mcp_url: S.optional(S.String),
@@ -68857,7 +69046,7 @@ function __c998(j: number): any {
           selected_connection_ids: S.optional(__S(160, __c5, 0)),
           policy: S.optional(S.NullOr(__S(31458, __c983, 2))),
           tools: S.optional(__S(160, __c5, 0)),
-          config: S.optional(__S(31520, __c985, 0)),
+          config: S.optional(__S(31521, __c985, 1)),
           network: S.optional(__S(31459, __c983, 3)),
           insights: S.optional(S.NullOr(__S(31584, __c987, 0))),
         }).pipe(
@@ -68933,7 +69122,7 @@ function __c1001(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/insights/alert-rules", code: 200 })),
       ).annotate({ identifier: "ListInsightAlertRulesRequest" });
     case 1:
-      return S.Array(__S(1063, __c33, 7));
+      return S.Array(__S(1064, __c33, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -75095,7 +75284,7 @@ function __c1300(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          spec: __S(1062, __c33, 6),
+          spec: __S(1063, __c33, 7),
           status: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/insights/alert-rules/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateInsightAlertRuleRequest" });

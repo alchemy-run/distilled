@@ -399,18 +399,30 @@ export interface GlobalConfigTokenMetadata {
 export type PatchEdgeConfigItemsRequestItemsItemCase0Operation = "create";
 export interface PatchEdgeConfigItemsRequestItemsItemCase0 {
   operation: PatchEdgeConfigItemsRequestItemsItemCase0Operation;
+  key: string;
+  value: unknown;
+  description?: string | null | undefined;
 }
 export type PatchEdgeConfigItemsRequestItemsItemCase1Operation = "update" | "upsert";
 export interface PatchEdgeConfigItemsRequestItemsItemCase1 {
   operation: PatchEdgeConfigItemsRequestItemsItemCase1Operation | (string & {});
+  key: string;
+  value: unknown;
+  description?: string | null | undefined;
 }
 export type PatchEdgeConfigItemsRequestItemsItemCase2Operation = "update" | "upsert";
 export interface PatchEdgeConfigItemsRequestItemsItemCase2 {
   operation: PatchEdgeConfigItemsRequestItemsItemCase2Operation | (string & {});
+  key: string;
+  value?: unknown | undefined;
+  description: string | null;
 }
 export type PatchEdgeConfigItemsRequestItemsItemCase3Operation = "delete";
 export interface PatchEdgeConfigItemsRequestItemsItemCase3 {
   operation: PatchEdgeConfigItemsRequestItemsItemCase3Operation;
+  key: string;
+  value?: unknown | undefined;
+  description?: string | null | undefined;
 }
 export type PatchEdgeConfigItemsRequestItemsItem =
   | PatchEdgeConfigItemsRequestItemsItemCase0
