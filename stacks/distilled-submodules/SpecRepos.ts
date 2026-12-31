@@ -88,6 +88,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "clickhouse-cloud" },
   { package: "cloudflare" },
   { package: "clowder" },
+  { package: "codex" },
   { package: "coinbase" },
   { package: "coinflow" },
   { package: "confluence" },
