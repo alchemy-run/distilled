@@ -721,6 +721,46 @@ describe("data-plane protocol details", () => {
     expect(calls).toHaveLength(0);
     expect(error).toMatchObject({ _tag: "InvalidInput", member: "vaultBaseUrl" });
   });
+
+  test("a token only goes to an https endpoint without a user name, or to this machine", async () => {
+    const get = (vaultBaseUrl: string) => secrets.GetSecret({ vaultBaseUrl, secretName: "s" });
+    for (const refused of [
+      "http://attacker.example",
+      "https://my-vault.vault.azure.net@attacker.example",
+      "https://user:pass@my-vault.vault.azure.net",
+      "ftp://my-vault.vault.azure.net",
+      "my-vault.vault.azure.net",
+    ]) {
+      const { calls, layer } = capture();
+      const error = await Effect.runPromise(
+        get(refused).pipe(
+          Retry.none,
+          Effect.provide(credentials()),
+          Effect.provide(layer),
+          Effect.flip,
+        ),
+      );
+      expect(calls, refused).toHaveLength(0);
+      expect(error, refused).toMatchObject({ _tag: "InvalidInput", member: "vaultBaseUrl" });
+    }
+    for (const allowed of ["http://127.0.0.1:8443", "http://localhost:8443", "http://[::1]:8443"]) {
+      const req = await send(get(allowed));
+      expect(req.url).toBe(`${allowed}/secrets/s/?api-version=2026-04-01`);
+      expect(req.headers.authorization).toBe(vault);
+    }
+  });
+
+  test("a SAS-signed Storage URL may use plain http: it carries no token", async () => {
+    const req = await send(
+      blob.GetBlobTags({
+        url: "http://azurite:10000/devstoreaccount1?sv=2024-11-04&sig=abc",
+        containerName: "c",
+        blob: "b",
+      }),
+    );
+    expect(req.url).toContain("http://azurite:10000/devstoreaccount1/c/b");
+    expect(req.headers.authorization).toBeUndefined();
+  });
 });
 
 describe("ACR token cache", () => {
