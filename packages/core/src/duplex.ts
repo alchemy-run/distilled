@@ -246,13 +246,20 @@ const decode = <E>(
   body: unknown,
   onInvalid: (invalid: InvalidMessage) => E,
 ): Effect.Effect<unknown, E> =>
-  Effect.withFiber((fiber) => {
-    const value = mapKeys(schema.ast, body, "decode", undefined, true);
-    const cause = checkResponse(fiber.context as Context.Context<any>, schema.ast, value);
-    return cause === undefined
-      ? Effect.succeed(wrapSensitive(schema.ast, value))
-      : Effect.fail(onInvalid({ type, body, cause }));
-  });
+  Effect.withFiber((fiber) =>
+    Effect.flatten(
+      Effect.try({
+        try: (): Effect.Effect<unknown, E> => {
+          const value = mapKeys(schema.ast, body, "decode", undefined, true);
+          const cause = checkResponse(fiber.context as Context.Context<any>, schema.ast, value);
+          return cause === undefined
+            ? Effect.succeed(wrapSensitive(schema.ast, value))
+            : Effect.fail(onInvalid({ type, body, cause }));
+        },
+        catch: (cause) => onInvalid({ type, body, cause }),
+      }),
+    ),
+  );
 
 const passThrough = (tag: string) =>
   Rpc.make(tag, { payload: Schema.Unknown, success: Schema.Unknown, error: Schema.Unknown });
@@ -481,6 +488,9 @@ export const open = <E, R = never>(
       }
     }).pipe(
       Effect.catch((error: E | Cause.Done) => end(Cause.isDone(error) ? undefined : { error })),
+      Effect.catchDefect((cause) =>
+        end({ error: onInvalid({ type: "incoming", body: undefined, cause }) }),
+      ),
       Effect.forkScoped,
     );
 

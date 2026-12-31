@@ -1,4 +1,4 @@
-import type * as Cause from "effect/Cause";
+import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -62,6 +62,15 @@ const cancel = Duplex.notify(() => ({
 }));
 const Update = S.Struct({ text: S.String });
 const updates = Duplex.events(() => ({ protocol, type: "session/update", input: Update }));
+interface Tree {
+  readonly name?: string | undefined;
+  readonly child?: Tree | undefined;
+}
+const Tree: S.Schema<Tree> = S.Struct({
+  name: S.optional(S.String.pipe(T.Body("tree_name"))),
+  child: S.optional(S.suspend((): S.Schema<Tree> => Tree)),
+});
+const trees = Duplex.events(() => ({ protocol, type: "session/tree", input: Tree }));
 
 /** The other side: plain JSON in and out. */
 const connectPeer = Effect.fn(function* (
@@ -75,7 +84,10 @@ const connectPeer = Effect.fn(function* (
   const inbox = yield* Queue.unbounded<string, PeerError | Cause.Done>();
   let closes = 0;
   const connection = yield* Duplex.open({
-    events: [{ type: "session/update", input: Update }],
+    events: [
+      { type: "session/update", input: Update },
+      { type: "session/tree", input: Tree },
+    ],
     asks: [
       {
         key: "onRequestPermission",
@@ -114,6 +126,7 @@ const connectPeer = Effect.fn(function* (
     sayText: (text: string) => Effect.asVoid(Queue.offer(inbox, text)),
     hangUp: Effect.asVoid(Queue.end(inbox)),
     drop: (reason: string) => Effect.asVoid(Queue.fail(inbox, new PeerError({ reason }))),
+    crash: (defect: unknown) => Effect.asVoid(Queue.failCause(inbox, Cause.die(defect))),
     closes: () => closes,
   };
 });
@@ -361,6 +374,21 @@ describe("failures are typed", () => {
       }),
     ));
 
+  test("an event nested too deep to read fails its stream only", () =>
+    scoped(
+      Effect.gen(function* () {
+        const { on, next, say, sayText } = yield* connectPeer();
+        const depth = 200_000;
+        const params = `${'{"child":'.repeat(depth)}{}${"}".repeat(depth)}`;
+        yield* sayText(`{"jsonrpc":"2.0","method":"session/tree","params":${params}}`);
+        const error = yield* Effect.flip(on(Stream.runDrain(trees())));
+        expect(error).toEqual(new PeerError({ reason: "invalid session/tree" }));
+        const fiber = yield* Effect.forkChild(on(newSession({ cwd: "/" })));
+        yield* say({ id: (yield* next).id, result: { sessionId: "s" } });
+        expect(yield* Fiber.join(fiber)).toEqual({ sessionId: "s" });
+      }),
+    ));
+
   test("an unreadable frame fails the waiting requests and keeps the connection", () =>
     scoped(
       Effect.gen(function* () {
@@ -387,6 +415,21 @@ describe("failures are typed", () => {
         expect(yield* Effect.flip(on(Stream.runDrain(updates())))).toEqual(dropped);
         expect(yield* Effect.flip(on(newSession({ cwd: "/" })))).toEqual(dropped);
         expect(yield* Effect.flip(on(cancel({ sessionId: "s" })))).toEqual(dropped);
+        expect(closes()).toBe(1);
+      }),
+    ));
+
+  test("a defect while reading ends the connection", () =>
+    scoped(
+      Effect.gen(function* () {
+        const { on, next, crash, closes } = yield* connectPeer();
+        const fiber = yield* Effect.forkChild(Effect.flip(on(newSession({ cwd: "/" }))));
+        yield* next;
+        yield* crash(new Error("bug"));
+        const crashed = new PeerError({ reason: "invalid incoming" });
+        expect(yield* Fiber.join(fiber)).toEqual(crashed);
+        expect(yield* Effect.flip(on(Stream.runDrain(updates())))).toEqual(crashed);
+        expect(yield* Effect.flip(on(newSession({ cwd: "/" })))).toEqual(crashed);
         expect(closes()).toBe(1);
       }),
     ));
