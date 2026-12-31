@@ -147,6 +147,24 @@ describe("operation span from the telemetry traits", () => {
     expect(span!.attributes.has("test.token")).toBe(false);
   });
 
+  test("debug spans hold no URL path or query", async () => {
+    const spans = await traced({ zone_id: "zone-secret", token: "query-secret" }, "debug");
+    const attempt = spans.find((span) => span.name === "Attempt");
+    expect(Object.fromEntries(attempt!.attributes)).toEqual({
+      "distilled.attempt": 1,
+      "http.request.resend_count": 0,
+      "http.request.method": "GET",
+      "server.address": "api.test",
+      "server.port": 8443,
+      "http.response.status_code": 200,
+      "http.response.header.x-request-id": ["req-1"],
+    });
+    for (const span of spans) {
+      if (span.name === "Test.GetZone") continue;
+      expect(JSON.stringify([...span.attributes])).not.toMatch(/zone-secret|query-secret/);
+    }
+  });
+
   test("without an exporter there is no span", async () => {
     const spans = await traced({ zone_id: "z1" }, "operation", false);
     expect(spans).toEqual([]);

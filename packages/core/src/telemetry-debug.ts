@@ -10,7 +10,8 @@
  *
  * With it, the operation span is the parent of:
  *
- *   - one `Attempt` span per try, with Effect's HTTP span under it;
+ *   - one `Attempt` span per try, with the request's method and host and
+ *     the response's status (no URL path or query);
  *   - INTERNAL spans at trace level `Debug` for first-call setup,
  *     serialize, sign, deserialize, backoff sleeps and the caller's read
  *     of a streamed output (`Tracer.MinimumTraceLevel` can drop them);
