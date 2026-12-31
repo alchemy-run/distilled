@@ -16,6 +16,7 @@ import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
+import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { ARM_SCOPE, check, Credentials } from "../src/credentials.ts";
 import { AzureDataPlaneProtocol } from "../src/data-plane-protocol.ts";
@@ -503,6 +504,49 @@ describe("data-plane protocol details", () => {
     expect(exchange.get("access_token")).toBe("aad:https://containerregistry.azure.net/.default");
     expect(new URLSearchParams(calls[1]!.body).get("refresh_token")).toBe("acr-refresh");
     expect(calls[2]!.headers.authorization).toBe("Bearer acr-access");
+  });
+
+  test("Container Registry lists follow the Link response header to the last page", async () => {
+    const calls: string[] = [];
+    const pages = [
+      { body: { repositories: ["a", "b"] }, link: '</acr/v1/_catalog?last=b&n=2>; rel="next"' },
+      { body: { repositories: ["c", "d"] }, link: '</acr/v1/_catalog?last=d&n=2>; rel="next"' },
+      { body: { repositories: ["e"] }, link: undefined },
+    ];
+    let page = 0;
+    const registry = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.sync(() => {
+          const token = url.pathname.startsWith("/oauth2/");
+          if (!token) calls.push(`${request.method} ${url.pathname}${url.search}`);
+          const reply = token
+            ? { body: { refresh_token: "acr-refresh", access_token: "acr-access" } }
+            : pages[page++]!;
+          return HttpClientResponse.fromWeb(
+            request,
+            new Response(JSON.stringify(reply.body), {
+              status: 200,
+              headers: {
+                "Content-Type": "application/json",
+                ...("link" in reply && reply.link ? { Link: reply.link } : {}),
+              },
+            }),
+          );
+        }),
+      ),
+    );
+    const items = await Effect.runPromise(
+      Stream.runCollect(
+        acr.GetContainerRegistryRepositories.items({ endpoint: "https://myreg.azurecr.io", n: 2 }),
+      ).pipe(Retry.none, Effect.provide(credentials()), Effect.provide(registry)),
+    );
+    expect(Array.from(items)).toEqual(["a", "b", "c", "d", "e"]);
+    expect(calls).toEqual([
+      "GET /acr/v1/_catalog?n=2&api-version=2021-07-01",
+      "GET /acr/v1/_catalog?last=b&n=2&api-version=2021-07-01",
+      "GET /acr/v1/_catalog?last=d&n=2&api-version=2021-07-01",
+    ]);
   });
 
   test("Storage pins x-ms-version as a header, never api-version", async () => {
