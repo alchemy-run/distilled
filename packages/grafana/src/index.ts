@@ -19,6 +19,7 @@ export * as T from "./traits.ts";
 export {
   GrafanaApisProtocol,
   GrafanaProtocol,
+  type GrafanaApisOpContext,
   type GrafanaApisOpError,
   type GrafanaOpError,
   type GrafanaOpContext,

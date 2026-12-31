@@ -13,7 +13,7 @@
  *             `/apis` routes start at the instance's URL.
  *             `GrafanaApisProtocol`, which only the `/apis` modules use,
  *             fills in a `{namespace}` the call leaves out, from the
- *             `Namespace` layer or else by asking Grafana (src/namespace.ts).
+ *             `Namespace` service (src/namespace.ts).
  *
  *   response: 2xx JSON is the payload (sensitive members delivered as
  *             `Redacted`); non-2xx `{ message?, status? }` bodies, and the
@@ -33,7 +33,7 @@ import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
 import { Credentials } from "./credentials.ts";
 import { UnknownGrafanaError, GrafanaParseError, type GrafanaServiceError } from "./errors.ts";
-import { current as currentNamespace } from "./namespace.ts";
+import { current as currentNamespace, type Namespace } from "./namespace.ts";
 
 /**
  * What every generated Grafana operation fails with besides its own errors:
@@ -54,6 +54,9 @@ export type GrafanaApisOpError = GrafanaServiceError | ErrorOf<typeof GrafanaApi
 
 /** Context (requirements) shared by every generated Grafana operation. */
 export type GrafanaOpContext = Credentials | HttpClient.HttpClient;
+
+/** {@link GrafanaOpContext} for the operations of the `/apis` modules. */
+export type GrafanaApisOpContext = GrafanaOpContext | Namespace;
 
 const namespaced = /*@__PURE__*/ new WeakMap<AST.AST, boolean>();
 

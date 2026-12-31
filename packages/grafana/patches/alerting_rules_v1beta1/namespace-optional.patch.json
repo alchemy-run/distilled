@@ -1,0 +1,137 @@
+{
+  "description": "Every namespaced route requires `namespace`, but the caller need not know it: Grafana answers it for the credentials at `GET /apis/iam.grafana.app/v0alpha1/whoami` (`default`, `org-<id>`, or `stacks-<stack id>` on Grafana Cloud; Grafana 13.4.0 and Grafana Cloud, 2026-12-31). `GrafanaApisProtocol` fills in a missing one, so the member is optional.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListAlertRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#CreateAlertRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeletecollectionAlertRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListAlertRuleSearchV1beta1Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#GetAlertRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceAlertRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateAlertRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeleteAlertRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#GetAlertRuleStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceAlertRuleStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateAlertRuleStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListRecordingRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#CreateRecordingRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeletecollectionRecordingRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListRecordingRuleSearchV1beta1Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#GetRecordingRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceRecordingRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateRecordingRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeleteRecordingRuleRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#GetRecordingRuleStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceRecordingRuleStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateRecordingRuleStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListRuleSequenceRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#CreateRuleSequenceRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeletecollectionRuleSequenceRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListRuleSequenceSearchV1beta1Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#GetRuleSequenceRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceRuleSequenceRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateRuleSequenceRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeleteRuleSequenceRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#GetRuleSequenceStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceRuleSequenceStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateRuleSequenceStatusRequest/members/namespace/traits/smithy.api#required"
+    }
+  ]
+}

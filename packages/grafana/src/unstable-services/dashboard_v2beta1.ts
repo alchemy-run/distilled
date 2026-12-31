@@ -7,14 +7,14 @@ import { paginateCursor } from "../pagination.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -2518,7 +2518,7 @@ export const createDashboard: API.OperationMethod<
   CreateDashboardRequest,
   Dashboard,
   CreateDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateDashboardRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<Dashboard>,
@@ -2536,7 +2536,7 @@ export const createDashboardPreferences: API.OperationMethod<
   CreateDashboardPreferencesRequest,
   DashboardPreferences,
   CreateDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<CreateDashboardPreferencesRequest>,
   output: __S(321, __c10, 1) as any as S.Schema<DashboardPreferences>,
@@ -2554,7 +2554,7 @@ export const createNotebook: API.OperationMethod<
   CreateNotebookRequest,
   Notebook,
   CreateNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<CreateNotebookRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<Notebook>,
@@ -2572,7 +2572,7 @@ export const createVariable: API.OperationMethod<
   CreateVariableRequest,
   Variable,
   CreateVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<CreateVariableRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<Variable>,
@@ -2590,7 +2590,7 @@ export const deletecollectionNotebook: API.OperationMethod<
   DeletecollectionNotebookRequest,
   Status,
   DeletecollectionNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<DeletecollectionNotebookRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
@@ -2608,7 +2608,7 @@ export const deletecollectionVariable: API.OperationMethod<
   DeletecollectionVariableRequest,
   Status,
   DeletecollectionVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<DeletecollectionVariableRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
@@ -2626,7 +2626,7 @@ export const deleteDashboard: API.OperationMethod<
   DeleteDashboardRequest,
   Status,
   DeleteDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<DeleteDashboardRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
@@ -2644,7 +2644,7 @@ export const deleteDashboardPreferences: API.OperationMethod<
   DeleteDashboardPreferencesRequest,
   Status,
   DeleteDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<DeleteDashboardPreferencesRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
@@ -2662,7 +2662,7 @@ export const deleteNotebook: API.OperationMethod<
   DeleteNotebookRequest,
   Status,
   DeleteNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<DeleteNotebookRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
@@ -2680,7 +2680,7 @@ export const deleteVariable: API.OperationMethod<
   DeleteVariableRequest,
   Status,
   DeleteVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<DeleteVariableRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
@@ -2698,7 +2698,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(355, __c11, 3) as any as S.Schema<APIResourceList>,
@@ -2716,7 +2716,7 @@ export const getDashboard: API.OperationMethod<
   GetDashboardRequest,
   Dashboard,
   GetDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetDashboardRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<Dashboard>,
@@ -2734,7 +2734,7 @@ export const getDashboardDto: API.OperationMethod<
   GetDashboardDtoRequest,
   DashboardWithAccessInfo,
   GetDashboardDtoError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetDashboardDtoRequest>,
   output: __S(420, __c13, 4) as any as S.Schema<DashboardWithAccessInfo>,
@@ -2752,7 +2752,7 @@ export const getDashboardPreferences: API.OperationMethod<
   GetDashboardPreferencesRequest,
   DashboardPreferences,
   GetDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetDashboardPreferencesRequest>,
   output: __S(321, __c10, 1) as any as S.Schema<DashboardPreferences>,
@@ -2770,7 +2770,7 @@ export const getMergedDashboardPreferences: API.OperationMethod<
   GetMergedDashboardPreferencesRequest,
   DashboardPreferencesMerged,
   GetMergedDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetMergedDashboardPreferencesRequest>,
   output: __S(484, __c15, 4) as any as S.Schema<DashboardPreferencesMerged>,
@@ -2788,7 +2788,7 @@ export const getNotebook: API.OperationMethod<
   GetNotebookRequest,
   Notebook,
   GetNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetNotebookRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<Notebook>,
@@ -2806,7 +2806,7 @@ export const getVariable: API.OperationMethod<
   GetVariableRequest,
   Variable,
   GetVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetVariableRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<Variable>,
@@ -2824,7 +2824,7 @@ export const listDashboard: API.PaginatedOperationMethod<
   ListDashboardRequest,
   DashboardList,
   ListDashboardError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   Dashboard
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -2853,7 +2853,7 @@ export const listDashboardHybridSearchV2beta1: API.OperationMethod<
   ListDashboardHybridSearchV2beta1Request,
   HybridSearchResults,
   ListDashboardHybridSearchV2beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(612, __c19, 4) as any as S.Schema<ListDashboardHybridSearchV2beta1Request>,
   output: __S(618, __c19, 10) as any as S.Schema<HybridSearchResults>,
@@ -2871,7 +2871,7 @@ export const listDashboardPreferences: API.OperationMethod<
   ListDashboardPreferencesRequest,
   DashboardPreferencesList,
   ListDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListDashboardPreferencesRequest>,
   output: __S(674, __c21, 2) as any as S.Schema<DashboardPreferencesList>,
@@ -2889,7 +2889,7 @@ export const listDashboardSearchV2beta1: API.PaginatedOperationMethod<
   ListDashboardSearchV2beta1Request,
   SearchResults,
   ListDashboardSearchV2beta1Error,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -2918,7 +2918,7 @@ export const listDashboardTrashV2beta1: API.PaginatedOperationMethod<
   ListDashboardTrashV2beta1Request,
   TrashResults,
   ListDashboardTrashV2beta1Error,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -2947,7 +2947,7 @@ export const listNotebook: API.OperationMethod<
   ListNotebookRequest,
   NotebookList,
   ListNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListNotebookRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<NotebookList>,
@@ -2965,7 +2965,7 @@ export const listNotebookSearchV2beta1: API.OperationMethod<
   ListNotebookSearchV2beta1Request,
   SearchResults,
   ListNotebookSearchV2beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListNotebookSearchV2beta1Request>,
   output: __S(902, __c28, 6) as any as S.Schema<SearchResults>,
@@ -2983,7 +2983,7 @@ export const listVariable: API.PaginatedOperationMethod<
   ListVariableRequest,
   VariableList,
   ListVariableError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   Variable
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -3012,7 +3012,7 @@ export const listVariableSearchV2beta1: API.PaginatedOperationMethod<
   ListVariableSearchV2beta1Request,
   SearchResults,
   ListVariableSearchV2beta1Error,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -3041,7 +3041,7 @@ export const replaceDashboard: API.OperationMethod<
   ReplaceDashboardRequest,
   Dashboard,
   ReplaceDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ReplaceDashboardRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<Dashboard>,
@@ -3059,7 +3059,7 @@ export const replaceDashboardPreferences: API.OperationMethod<
   ReplaceDashboardPreferencesRequest,
   DashboardPreferences,
   ReplaceDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ReplaceDashboardPreferencesRequest>,
   output: __S(321, __c10, 1) as any as S.Schema<DashboardPreferences>,
@@ -3077,7 +3077,7 @@ export const replaceNotebook: API.OperationMethod<
   ReplaceNotebookRequest,
   Notebook,
   ReplaceNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<ReplaceNotebookRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<Notebook>,
@@ -3095,7 +3095,7 @@ export const replaceVariable: API.OperationMethod<
   ReplaceVariableRequest,
   Variable,
   ReplaceVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<ReplaceVariableRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<Variable>,
@@ -3113,7 +3113,7 @@ export const updateDashboard: API.OperationMethod<
   UpdateDashboardRequest,
   Dashboard,
   UpdateDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<UpdateDashboardRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<Dashboard>,
@@ -3131,7 +3131,7 @@ export const updateDashboardPreferences: API.OperationMethod<
   UpdateDashboardPreferencesRequest,
   DashboardPreferences,
   UpdateDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<UpdateDashboardPreferencesRequest>,
   output: __S(321, __c10, 1) as any as S.Schema<DashboardPreferences>,
@@ -3149,7 +3149,7 @@ export const updateNotebook: API.OperationMethod<
   UpdateNotebookRequest,
   Notebook,
   UpdateNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<UpdateNotebookRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<Notebook>,
@@ -3167,7 +3167,7 @@ export const updateVariable: API.OperationMethod<
   UpdateVariableRequest,
   Variable,
   UpdateVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<UpdateVariableRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<Variable>,

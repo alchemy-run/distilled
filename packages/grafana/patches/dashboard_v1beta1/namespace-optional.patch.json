@@ -1,0 +1,45 @@
+{
+  "description": "Every namespaced route requires `namespace`, but the caller need not know it: Grafana answers it for the credentials at `GET /apis/iam.grafana.app/v0alpha1/whoami` (`default`, `org-<id>`, or `stacks-<stack id>` on Grafana Cloud; Grafana 13.4.0 and Grafana Cloud, 2026-12-31). `GrafanaApisProtocol` fills in a missing one, so the member is optional.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#ListDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#CreateDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#ListDashboardSearchV1beta1Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#ListDashboardHybridSearchV1beta1Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#ListDashboardTrashV1beta1Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#GetDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#ReplaceDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#UpdateDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#DeleteDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#GetDashboardDtoRequest/members/namespace/traits/smithy.api#required"
+    }
+  ]
+}

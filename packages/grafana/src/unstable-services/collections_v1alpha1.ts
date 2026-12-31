@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -373,17 +373,21 @@ export interface UpdateStarsRequest {
 }
 export type AddStarError = GrafanaApisOpError;
 /** Add a starred item */
-export const addStar: API.OperationMethod<AddStarRequest, Stars, AddStarError, GrafanaOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(0, __c0, 0) as any as S.Schema<AddStarRequest>,
-    output: __S(41, __c2, 9) as any as S.Schema<Stars>,
-    errors: [],
-    serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaApisProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "AddStar",
-  }));
+export const addStar: API.OperationMethod<
+  AddStarRequest,
+  Stars,
+  AddStarError,
+  GrafanaApisOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<AddStarRequest>,
+  output: __S(41, __c2, 9) as any as S.Schema<Stars>,
+  errors: [],
+  serviceErrors: GrafanaServiceErrors,
+  protocol: GrafanaApisProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddStar",
+}));
 
 export type CreateStarsError = GrafanaApisOpError;
 /** create Stars */
@@ -391,7 +395,7 @@ export const createStars: API.OperationMethod<
   CreateStarsRequest,
   Stars,
   CreateStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<CreateStarsRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,
@@ -409,7 +413,7 @@ export const deleteStars: API.OperationMethod<
   DeleteStarsRequest,
   Status,
   DeleteStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<DeleteStarsRequest>,
   output: __S(68, __c4, 4) as any as S.Schema<Status>,
@@ -427,7 +431,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(99, __c6, 3) as any as S.Schema<APIResourceList>,
@@ -445,7 +449,7 @@ export const getStars: API.OperationMethod<
   GetStarsRequest,
   Stars,
   GetStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetStarsRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,
@@ -463,7 +467,7 @@ export const listStars: API.OperationMethod<
   ListStarsRequest,
   StarsList,
   ListStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListStarsRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<StarsList>,
@@ -481,7 +485,7 @@ export const removeStar: API.OperationMethod<
   RemoveStarRequest,
   Stars,
   RemoveStarError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<RemoveStarRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,
@@ -499,7 +503,7 @@ export const replaceStars: API.OperationMethod<
   ReplaceStarsRequest,
   Stars,
   ReplaceStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<ReplaceStarsRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,
@@ -517,7 +521,7 @@ export const updateStars: API.OperationMethod<
   UpdateStarsRequest,
   Stars,
   UpdateStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<UpdateStarsRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,

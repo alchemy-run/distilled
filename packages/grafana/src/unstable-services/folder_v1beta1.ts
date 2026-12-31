@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -745,7 +745,7 @@ export const createFolder: API.OperationMethod<
   CreateFolderRequest,
   Folder,
   CreateFolderError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateFolderRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
@@ -763,7 +763,7 @@ export const deleteFolder: API.OperationMethod<
   DeleteFolderRequest,
   Status,
   DeleteFolderError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeleteFolderRequest>,
   output: __S(132, __c4, 4) as any as S.Schema<Status>,
@@ -781,7 +781,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(419, __c13, 3) as any as S.Schema<APIResourceList>,
@@ -799,7 +799,7 @@ export const getFolder: API.OperationMethod<
   GetFolderRequest,
   Folder,
   GetFolderError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetFolderRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
@@ -817,7 +817,7 @@ export const getFolderAccess: API.OperationMethod<
   GetFolderAccessRequest,
   FolderAccessInfo,
   GetFolderAccessError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetFolderAccessRequest>,
   output: __S(482, __c15, 2) as any as S.Schema<FolderAccessInfo>,
@@ -835,7 +835,7 @@ export const getFolderChildren: API.OperationMethod<
   GetFolderChildrenRequest,
   FolderList,
   GetFolderChildrenError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetFolderChildrenRequest>,
   output: __S(545, __c17, 1) as any as S.Schema<FolderList>,
@@ -853,7 +853,7 @@ export const getFolderCounts: API.OperationMethod<
   GetFolderCountsRequest,
   DescendantCounts,
   GetFolderCountsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<GetFolderCountsRequest>,
   output: __S(579, __c18, 3) as any as S.Schema<DescendantCounts>,
@@ -871,7 +871,7 @@ export const getFolderParents: API.OperationMethod<
   GetFolderParentsRequest,
   FolderInfoList,
   GetFolderParentsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<GetFolderParentsRequest>,
   output: __S(611, __c19, 3) as any as S.Schema<FolderInfoList>,
@@ -889,7 +889,7 @@ export const getFolderStatus: API.OperationMethod<
   GetFolderStatusRequest,
   Folder,
   GetFolderStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<GetFolderStatusRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
@@ -907,7 +907,7 @@ export const listFolder: API.OperationMethod<
   ListFolderRequest,
   FolderList,
   ListFolderError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListFolderRequest>,
   output: __S(545, __c17, 1) as any as S.Schema<FolderList>,
@@ -925,7 +925,7 @@ export const listFolderHybridSearchV1beta1: API.OperationMethod<
   ListFolderHybridSearchV1beta1Request,
   HybridSearchResults,
   ListFolderHybridSearchV1beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(196, __c6, 4) as any as S.Schema<ListFolderHybridSearchV1beta1Request>,
   output: __S(202, __c6, 10) as any as S.Schema<HybridSearchResults>,
@@ -943,7 +943,7 @@ export const listFolderSearchV1beta1: API.OperationMethod<
   ListFolderSearchV1beta1Request,
   SearchResults,
   ListFolderSearchV1beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(268, __c8, 12) as any as S.Schema<ListFolderSearchV1beta1Request>,
   output: __S(276, __c8, 20) as any as S.Schema<SearchResults>,
@@ -961,7 +961,7 @@ export const replaceFolder: API.OperationMethod<
   ReplaceFolderRequest,
   Folder,
   ReplaceFolderError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ReplaceFolderRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
@@ -979,7 +979,7 @@ export const replaceFolderStatus: API.OperationMethod<
   ReplaceFolderStatusRequest,
   Folder,
   ReplaceFolderStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ReplaceFolderStatusRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
@@ -997,7 +997,7 @@ export const updateFolder: API.OperationMethod<
   UpdateFolderRequest,
   Folder,
   UpdateFolderError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<UpdateFolderRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
@@ -1015,7 +1015,7 @@ export const updateFolderStatus: API.OperationMethod<
   UpdateFolderStatusRequest,
   Folder,
   UpdateFolderStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<UpdateFolderStatusRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,

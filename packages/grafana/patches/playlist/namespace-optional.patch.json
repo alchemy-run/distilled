@@ -1,0 +1,49 @@
+{
+  "description": "Every namespaced route requires `namespace`, but the caller need not know it: Grafana answers it for the credentials at `GET /apis/iam.grafana.app/v0alpha1/whoami` (`default`, `org-<id>`, or `stacks-<stack id>` on Grafana Cloud; Grafana 13.4.0 and Grafana Cloud, 2026-12-31). `GrafanaApisProtocol` fills in a missing one, so the member is optional.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#ListPlaylistRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#CreatePlaylistRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#DeletecollectionPlaylistRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#ListPlaylistSearchV1Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#GetPlaylistRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#ReplacePlaylistRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#UpdatePlaylistRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#DeletePlaylistRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#GetPlaylistStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#ReplacePlaylistStatusRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.playlist.v1#UpdatePlaylistStatusRequest/members/namespace/traits/smithy.api#required"
+    }
+  ]
+}

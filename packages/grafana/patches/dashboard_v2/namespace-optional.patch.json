@@ -1,0 +1,77 @@
+{
+  "description": "Every namespaced route requires `namespace`, but the caller need not know it: Grafana answers it for the credentials at `GET /apis/iam.grafana.app/v0alpha1/whoami` (`default`, `org-<id>`, or `stacks-<stack id>` on Grafana Cloud; Grafana 13.4.0 and Grafana Cloud, 2026-12-31). `GrafanaApisProtocol` fills in a missing one, so the member is optional.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#ListDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#CreateDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#ListDashboardSearchV2Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#ListDashboardHybridSearchV2Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#ListDashboardTrashV2Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#GetDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#ReplaceDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#UpdateDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#DeleteDashboardRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#GetDashboardDtoRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#ListVariableRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#CreateVariableRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#DeletecollectionVariableRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#ListVariableSearchV2Request/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#GetVariableRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#ReplaceVariableRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#UpdateVariableRequest/members/namespace/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.grafana.dashboard.v2#DeleteVariableRequest/members/namespace/traits/smithy.api#required"
+    }
+  ]
+}

@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -653,7 +653,7 @@ export const createDashboard: API.OperationMethod<
   CreateDashboardRequest,
   Dashboard,
   CreateDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateDashboardRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<Dashboard>,
@@ -671,7 +671,7 @@ export const deleteDashboard: API.OperationMethod<
   DeleteDashboardRequest,
   Status,
   DeleteDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<DeleteDashboardRequest>,
   output: __S(100, __c6, 4) as any as S.Schema<Status>,
@@ -689,7 +689,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(147, __c9, 3) as any as S.Schema<APIResourceList>,
@@ -707,7 +707,7 @@ export const getDashboard: API.OperationMethod<
   GetDashboardRequest,
   Dashboard,
   GetDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<GetDashboardRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<Dashboard>,
@@ -725,7 +725,7 @@ export const getDashboardDto: API.OperationMethod<
   GetDashboardDtoRequest,
   DashboardWithAccessInfo,
   GetDashboardDtoError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<GetDashboardDtoRequest>,
   output: __S(180, __c11, 4) as any as S.Schema<DashboardWithAccessInfo>,
@@ -743,7 +743,7 @@ export const listDashboard: API.OperationMethod<
   ListDashboardRequest,
   DashboardList,
   ListDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<ListDashboardRequest>,
   output: __S(194, __c12, 2) as any as S.Schema<DashboardList>,
@@ -761,7 +761,7 @@ export const listDashboardHybridSearchV1beta1: API.OperationMethod<
   ListDashboardHybridSearchV1beta1Request,
   HybridSearchResults,
   ListDashboardHybridSearchV1beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(212, __c13, 4) as any as S.Schema<ListDashboardHybridSearchV1beta1Request>,
   output: __S(218, __c13, 10) as any as S.Schema<HybridSearchResults>,
@@ -779,7 +779,7 @@ export const listDashboardSearchV1beta1: API.OperationMethod<
   ListDashboardSearchV1beta1Request,
   SearchResults,
   ListDashboardSearchV1beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(243, __c15, 3) as any as S.Schema<ListDashboardSearchV1beta1Request>,
   output: __S(247, __c15, 7) as any as S.Schema<SearchResults>,
@@ -797,7 +797,7 @@ export const listDashboardTrashV1beta1: API.OperationMethod<
   ListDashboardTrashV1beta1Request,
   TrashResults,
   ListDashboardTrashV1beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<ListDashboardTrashV1beta1Request>,
   output: __S(273, __c17, 1) as any as S.Schema<TrashResults>,
@@ -815,7 +815,7 @@ export const replaceDashboard: API.OperationMethod<
   ReplaceDashboardRequest,
   Dashboard,
   ReplaceDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<ReplaceDashboardRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<Dashboard>,
@@ -833,7 +833,7 @@ export const updateDashboard: API.OperationMethod<
   UpdateDashboardRequest,
   Dashboard,
   UpdateDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<UpdateDashboardRequest>,
   output: __S(80, __c5, 0) as any as S.Schema<Dashboard>,

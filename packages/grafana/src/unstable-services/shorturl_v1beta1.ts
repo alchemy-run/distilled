@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -622,7 +622,7 @@ export const createShortURL: API.OperationMethod<
   CreateShortURLRequest,
   ShortURL,
   CreateShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateShortURLRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
@@ -640,7 +640,7 @@ export const deletecollectionShortURL: API.OperationMethod<
   DeletecollectionShortURLRequest,
   Status,
   DeletecollectionShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeletecollectionShortURLRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
@@ -658,7 +658,7 @@ export const deleteShortURL: API.OperationMethod<
   DeleteShortURLRequest,
   Status,
   DeleteShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<DeleteShortURLRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
@@ -676,7 +676,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(355, __c11, 3) as any as S.Schema<APIResourceList>,
@@ -694,7 +694,7 @@ export const getShortURL: API.OperationMethod<
   GetShortURLRequest,
   ShortURL,
   GetShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetShortURLRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
@@ -712,7 +712,7 @@ export const getShortURLGoto: API.OperationMethod<
   GetShortURLGotoRequest,
   GetGotoResponse,
   GetShortURLGotoError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetShortURLGotoRequest>,
   output: __S(417, __c13, 1) as any as S.Schema<GetGotoResponse>,
@@ -730,7 +730,7 @@ export const getShortURLStatus: API.OperationMethod<
   GetShortURLStatusRequest,
   ShortURL,
   GetShortURLStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetShortURLStatusRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
@@ -748,7 +748,7 @@ export const listShortURL: API.OperationMethod<
   ListShortURLRequest,
   ShortURLList,
   ListShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListShortURLRequest>,
   output: __S(482, __c15, 2) as any as S.Schema<ShortURLList>,
@@ -766,7 +766,7 @@ export const listShortURLSearchV1beta1: API.OperationMethod<
   ListShortURLSearchV1beta1Request,
   SearchResults,
   ListShortURLSearchV1beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(524, __c16, 12) as any as S.Schema<ListShortURLSearchV1beta1Request>,
   output: __S(532, __c16, 20) as any as S.Schema<SearchResults>,
@@ -784,7 +784,7 @@ export const replaceShortURL: API.OperationMethod<
   ReplaceShortURLRequest,
   ShortURL,
   ReplaceShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ReplaceShortURLRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
@@ -802,7 +802,7 @@ export const replaceShortURLStatus: API.OperationMethod<
   ReplaceShortURLStatusRequest,
   ShortURL,
   ReplaceShortURLStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ReplaceShortURLStatusRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
@@ -820,7 +820,7 @@ export const updateShortURL: API.OperationMethod<
   UpdateShortURLRequest,
   ShortURL,
   UpdateShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<UpdateShortURLRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
@@ -838,7 +838,7 @@ export const updateShortURLStatus: API.OperationMethod<
   UpdateShortURLStatusRequest,
   ShortURL,
   UpdateShortURLStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<UpdateShortURLStatusRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,

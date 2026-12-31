@@ -7,14 +7,14 @@ import { paginateCursor } from "../pagination.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -1516,7 +1516,7 @@ export const createDashboard: API.OperationMethod<
   CreateDashboardRequest,
   Dashboard,
   CreateDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateDashboardRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<Dashboard>,
@@ -1534,7 +1534,7 @@ export const createVariable: API.OperationMethod<
   CreateVariableRequest,
   Variable,
   CreateVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<CreateVariableRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<Variable>,
@@ -1552,7 +1552,7 @@ export const deleteDashboard: API.OperationMethod<
   DeleteDashboardRequest,
   Status,
   DeleteDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<DeleteDashboardRequest>,
   output: __S(419, __c13, 3) as any as S.Schema<Status>,
@@ -1570,7 +1570,7 @@ export const deleteVariable: API.OperationMethod<
   DeleteVariableRequest,
   Status,
   DeleteVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeleteVariableRequest>,
   output: __S(419, __c13, 3) as any as S.Schema<Status>,
@@ -1588,7 +1588,7 @@ export const deleteVariableCollection: API.OperationMethod<
   DeleteVariableCollectionRequest,
   VariableList,
   DeleteVariableCollectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteVariableCollectionRequest>,
   output: __S(545, __c17, 1) as any as S.Schema<VariableList>,
@@ -1606,7 +1606,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(579, __c18, 3) as any as S.Schema<APIResourceList>,
@@ -1624,7 +1624,7 @@ export const getDashboard: API.OperationMethod<
   GetDashboardRequest,
   Dashboard,
   GetDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<GetDashboardRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<Dashboard>,
@@ -1642,7 +1642,7 @@ export const getDashboardDto: API.OperationMethod<
   GetDashboardDtoRequest,
   DashboardWithAccessInfo,
   GetDashboardDtoError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<GetDashboardDtoRequest>,
   output: __S(644, __c20, 4) as any as S.Schema<DashboardWithAccessInfo>,
@@ -1660,7 +1660,7 @@ export const getVariable: API.OperationMethod<
   GetVariableRequest,
   Variable,
   GetVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<GetVariableRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<Variable>,
@@ -1678,7 +1678,7 @@ export const listDashboards: API.PaginatedOperationMethod<
   ListDashboardsRequest,
   DashboardList,
   ListDashboardsError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   Dashboard
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -1707,7 +1707,7 @@ export const listVariables: API.PaginatedOperationMethod<
   ListVariablesRequest,
   VariableList,
   ListVariablesError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   Variable
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -1736,7 +1736,7 @@ export const replaceDashboard: API.OperationMethod<
   ReplaceDashboardRequest,
   Dashboard,
   ReplaceDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ReplaceDashboardRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<Dashboard>,
@@ -1754,7 +1754,7 @@ export const replaceVariable: API.OperationMethod<
   ReplaceVariableRequest,
   Variable,
   ReplaceVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ReplaceVariableRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<Variable>,
@@ -1772,7 +1772,7 @@ export const updateDashboard: API.OperationMethod<
   UpdateDashboardRequest,
   Dashboard,
   UpdateDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<UpdateDashboardRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<Dashboard>,
@@ -1790,7 +1790,7 @@ export const updateVariable: API.OperationMethod<
   UpdateVariableRequest,
   Variable,
   UpdateVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<UpdateVariableRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<Variable>,

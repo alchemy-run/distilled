@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -381,7 +381,7 @@ export const createUserStorage: API.OperationMethod<
   CreateUserStorageRequest,
   UserStorage,
   CreateUserStorageError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateUserStorageRequest>,
   output: __S(23, __c2, 7) as any as S.Schema<UserStorage>,
@@ -399,7 +399,7 @@ export const deletecollectionUserStorage: API.OperationMethod<
   DeletecollectionUserStorageRequest,
   Status,
   DeletecollectionUserStorageError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<DeletecollectionUserStorageRequest>,
   output: __S(35, __c4, 3) as any as S.Schema<Status>,
@@ -417,7 +417,7 @@ export const deleteUserStorage: API.OperationMethod<
   DeleteUserStorageRequest,
   Status,
   DeleteUserStorageError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<DeleteUserStorageRequest>,
   output: __S(35, __c4, 3) as any as S.Schema<Status>,
@@ -435,7 +435,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(59, __c7, 3) as any as S.Schema<APIResourceList>,
@@ -453,7 +453,7 @@ export const getUserStorage: API.OperationMethod<
   GetUserStorageRequest,
   UserStorage,
   GetUserStorageError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<GetUserStorageRequest>,
   output: __S(23, __c2, 7) as any as S.Schema<UserStorage>,
@@ -471,7 +471,7 @@ export const listUserStorage: API.OperationMethod<
   ListUserStorageRequest,
   UserStorageList,
   ListUserStorageError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<ListUserStorageRequest>,
   output: __S(74, __c9, 2) as any as S.Schema<UserStorageList>,
@@ -489,7 +489,7 @@ export const replaceUserStorage: API.OperationMethod<
   ReplaceUserStorageRequest,
   UserStorage,
   ReplaceUserStorageError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<ReplaceUserStorageRequest>,
   output: __S(23, __c2, 7) as any as S.Schema<UserStorage>,
@@ -507,7 +507,7 @@ export const updateUserStorage: API.OperationMethod<
   UpdateUserStorageRequest,
   UserStorage,
   UpdateUserStorageError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<UpdateUserStorageRequest>,
   output: __S(23, __c2, 7) as any as S.Schema<UserStorage>,

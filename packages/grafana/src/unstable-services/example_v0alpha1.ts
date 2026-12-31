@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -464,7 +464,7 @@ export const createExample: API.OperationMethod<
   CreateExampleRequest,
   Example,
   CreateExampleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateExampleRequest>,
   output: __S(43, __c2, 11) as any as S.Schema<Example>,
@@ -482,7 +482,7 @@ export const deletecollectionExample: API.OperationMethod<
   DeletecollectionExampleRequest,
   Status,
   DeletecollectionExampleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<DeletecollectionExampleRequest>,
   output: __S(67, __c4, 3) as any as S.Schema<Status>,
@@ -500,7 +500,7 @@ export const deleteExample: API.OperationMethod<
   DeleteExampleRequest,
   Status,
   DeleteExampleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<DeleteExampleRequest>,
   output: __S(67, __c4, 3) as any as S.Schema<Status>,
@@ -518,7 +518,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(131, __c8, 3) as any as S.Schema<APIResourceList>,
@@ -536,7 +536,7 @@ export const getExample: API.OperationMethod<
   GetExampleRequest,
   Example,
   GetExampleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<GetExampleRequest>,
   output: __S(43, __c2, 11) as any as S.Schema<Example>,
@@ -554,7 +554,7 @@ export const getExampleStatus: API.OperationMethod<
   GetExampleStatusRequest,
   Example,
   GetExampleStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<GetExampleStatusRequest>,
   output: __S(43, __c2, 11) as any as S.Schema<Example>,
@@ -572,7 +572,7 @@ export const listExample: API.OperationMethod<
   ListExampleRequest,
   ExampleList,
   ListExampleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<ListExampleRequest>,
   output: __S(178, __c11, 2) as any as S.Schema<ExampleList>,
@@ -590,7 +590,7 @@ export const replaceExample: API.OperationMethod<
   ReplaceExampleRequest,
   Example,
   ReplaceExampleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<ReplaceExampleRequest>,
   output: __S(43, __c2, 11) as any as S.Schema<Example>,
@@ -608,7 +608,7 @@ export const replaceExampleStatus: API.OperationMethod<
   ReplaceExampleStatusRequest,
   Example,
   ReplaceExampleStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<ReplaceExampleStatusRequest>,
   output: __S(43, __c2, 11) as any as S.Schema<Example>,
@@ -626,7 +626,7 @@ export const updateExample: API.OperationMethod<
   UpdateExampleRequest,
   Example,
   UpdateExampleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<UpdateExampleRequest>,
   output: __S(43, __c2, 11) as any as S.Schema<Example>,
@@ -644,7 +644,7 @@ export const updateExampleStatus: API.OperationMethod<
   UpdateExampleStatusRequest,
   Example,
   UpdateExampleStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<UpdateExampleStatusRequest>,
   output: __S(43, __c2, 11) as any as S.Schema<Example>,

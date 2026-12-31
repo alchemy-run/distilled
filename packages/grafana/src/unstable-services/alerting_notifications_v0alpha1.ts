@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -1718,7 +1718,7 @@ export const createConfig: API.OperationMethod<
   CreateConfigRequest,
   Config,
   CreateConfigError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateConfigRequest>,
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
@@ -1736,7 +1736,7 @@ export const createInhibitionRule: API.OperationMethod<
   CreateInhibitionRuleRequest,
   InhibitionRule,
   CreateInhibitionRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<CreateInhibitionRuleRequest>,
   output: __S(193, __c6, 1) as any as S.Schema<InhibitionRule>,
@@ -1754,7 +1754,7 @@ export const createReceiver: API.OperationMethod<
   CreateReceiverRequest,
   Receiver,
   CreateReceiverError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreateReceiverRequest>,
   output: __S(644, __c20, 4) as any as S.Schema<Receiver>,
@@ -1772,7 +1772,7 @@ export const createReceiverTest: API.OperationMethod<
   CreateReceiverTestRequest,
   CreateReceiverIntegrationTestResponse,
   CreateReceiverTestError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<CreateReceiverTestRequest>,
   output: __S(1025, __c32, 1) as any as S.Schema<CreateReceiverIntegrationTestResponse>,
@@ -1790,7 +1790,7 @@ export const createRoutingTree: API.OperationMethod<
   CreateRoutingTreeRequest,
   RoutingTree,
   CreateRoutingTreeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<CreateRoutingTreeRequest>,
   output: __S(1413, __c44, 5) as any as S.Schema<RoutingTree>,
@@ -1808,7 +1808,7 @@ export const createTemplateGroup: API.OperationMethod<
   CreateTemplateGroupRequest,
   TemplateGroup,
   CreateTemplateGroupError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<CreateTemplateGroupRequest>,
   output: __S(1793, __c56, 1) as any as S.Schema<TemplateGroup>,
@@ -1826,7 +1826,7 @@ export const createTimeInterval: API.OperationMethod<
   CreateTimeIntervalRequest,
   TimeInterval,
   CreateTimeIntervalError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<CreateTimeIntervalRequest>,
   output: __S(1989, __c62, 5) as any as S.Schema<TimeInterval>,
@@ -1844,7 +1844,7 @@ export const deletecollectionConfig: API.OperationMethod<
   DeletecollectionConfigRequest,
   Status,
   DeletecollectionConfigError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<DeletecollectionConfigRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -1862,7 +1862,7 @@ export const deletecollectionInhibitionRule: API.OperationMethod<
   DeletecollectionInhibitionRuleRequest,
   Status,
   DeletecollectionInhibitionRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c66, 0) as any as S.Schema<DeletecollectionInhibitionRuleRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -1880,7 +1880,7 @@ export const deletecollectionReceiver: API.OperationMethod<
   DeletecollectionReceiverRequest,
   Status,
   DeletecollectionReceiverError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<DeletecollectionReceiverRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -1898,7 +1898,7 @@ export const deletecollectionRoutingTree: API.OperationMethod<
   DeletecollectionRoutingTreeRequest,
   Status,
   DeletecollectionRoutingTreeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<DeletecollectionRoutingTreeRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -1916,7 +1916,7 @@ export const deletecollectionTemplateGroup: API.OperationMethod<
   DeletecollectionTemplateGroupRequest,
   Status,
   DeletecollectionTemplateGroupError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeletecollectionTemplateGroupRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -1934,7 +1934,7 @@ export const deletecollectionTimeInterval: API.OperationMethod<
   DeletecollectionTimeIntervalRequest,
   Status,
   DeletecollectionTimeIntervalError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<DeletecollectionTimeIntervalRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -1952,7 +1952,7 @@ export const deleteConfig: API.OperationMethod<
   DeleteConfigRequest,
   Status,
   DeleteConfigError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<DeleteConfigRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -1970,7 +1970,7 @@ export const deleteInhibitionRule: API.OperationMethod<
   DeleteInhibitionRuleRequest,
   Status,
   DeleteInhibitionRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<DeleteInhibitionRuleRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -1988,7 +1988,7 @@ export const deleteReceiver: API.OperationMethod<
   DeleteReceiverRequest,
   Status,
   DeleteReceiverError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeleteReceiverRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -2006,7 +2006,7 @@ export const deleteRoutingTree: API.OperationMethod<
   DeleteRoutingTreeRequest,
   Status,
   DeleteRoutingTreeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteRoutingTreeRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -2024,7 +2024,7 @@ export const deleteTemplateGroup: API.OperationMethod<
   DeleteTemplateGroupRequest,
   Status,
   DeleteTemplateGroupError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeleteTemplateGroupRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -2042,7 +2042,7 @@ export const deleteTimeInterval: API.OperationMethod<
   DeleteTimeIntervalRequest,
   Status,
   DeleteTimeIntervalError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteTimeIntervalRequest>,
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
@@ -2060,7 +2060,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(547, __c17, 3) as any as S.Schema<APIResourceList>,
@@ -2078,7 +2078,7 @@ export const getConfig: API.OperationMethod<
   GetConfigRequest,
   Config,
   GetConfigError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<GetConfigRequest>,
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
@@ -2096,7 +2096,7 @@ export const getConfigStatus: API.OperationMethod<
   GetConfigStatusRequest,
   Config,
   GetConfigStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<GetConfigStatusRequest>,
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
@@ -2114,7 +2114,7 @@ export const getInhibitionRule: API.OperationMethod<
   GetInhibitionRuleRequest,
   InhibitionRule,
   GetInhibitionRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<GetInhibitionRuleRequest>,
   output: __S(193, __c6, 1) as any as S.Schema<InhibitionRule>,
@@ -2131,7 +2131,7 @@ export const getIntegrationtypeschemas: API.OperationMethod<
   GetIntegrationtypeschemasRequest,
   GetIntegrationtypeschemasResponse,
   GetIntegrationtypeschemasError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<GetIntegrationtypeschemasRequest>,
   output: __S(781, __c24, 13) as any as S.Schema<GetIntegrationtypeschemasResponse>,
@@ -2149,7 +2149,7 @@ export const getReceiver: API.OperationMethod<
   GetReceiverRequest,
   Receiver,
   GetReceiverError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<GetReceiverRequest>,
   output: __S(644, __c20, 4) as any as S.Schema<Receiver>,
@@ -2167,7 +2167,7 @@ export const getRoutingTree: API.OperationMethod<
   GetRoutingTreeRequest,
   RoutingTree,
   GetRoutingTreeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<GetRoutingTreeRequest>,
   output: __S(1413, __c44, 5) as any as S.Schema<RoutingTree>,
@@ -2185,7 +2185,7 @@ export const getTemplateGroup: API.OperationMethod<
   GetTemplateGroupRequest,
   TemplateGroup,
   GetTemplateGroupError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<GetTemplateGroupRequest>,
   output: __S(1793, __c56, 1) as any as S.Schema<TemplateGroup>,
@@ -2203,7 +2203,7 @@ export const getTimeInterval: API.OperationMethod<
   GetTimeIntervalRequest,
   TimeInterval,
   GetTimeIntervalError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<GetTimeIntervalRequest>,
   output: __S(1989, __c62, 5) as any as S.Schema<TimeInterval>,
@@ -2221,7 +2221,7 @@ export const listConfig: API.OperationMethod<
   ListConfigRequest,
   ConfigList,
   ListConfigError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<ListConfigRequest>,
   output: __S(930, __c29, 2) as any as S.Schema<ConfigList>,
@@ -2239,7 +2239,7 @@ export const listConfigSearchV0alpha1: API.OperationMethod<
   ListConfigSearchV0alpha1Request,
   SearchResults,
   ListConfigSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListConfigSearchV0alpha1Request>,
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
@@ -2257,7 +2257,7 @@ export const listInhibitionRule: API.OperationMethod<
   ListInhibitionRuleRequest,
   InhibitionRuleList,
   ListInhibitionRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<ListInhibitionRuleRequest>,
   output: __S(1058, __c33, 2) as any as S.Schema<InhibitionRuleList>,
@@ -2275,7 +2275,7 @@ export const listInhibitionRuleSearchV0alpha1: API.OperationMethod<
   ListInhibitionRuleSearchV0alpha1Request,
   SearchResults,
   ListInhibitionRuleSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListInhibitionRuleSearchV0alpha1Request>,
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
@@ -2293,7 +2293,7 @@ export const listReceiver: API.OperationMethod<
   ListReceiverRequest,
   ReceiverList,
   ListReceiverError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListReceiverRequest>,
   output: __S(1122, __c35, 2) as any as S.Schema<ReceiverList>,
@@ -2311,7 +2311,7 @@ export const listReceiverSearchV0alpha1: API.OperationMethod<
   ListReceiverSearchV0alpha1Request,
   SearchResults,
   ListReceiverSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<ListReceiverSearchV0alpha1Request>,
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
@@ -2329,7 +2329,7 @@ export const listRoutingTree: API.OperationMethod<
   ListRoutingTreeRequest,
   RoutingTreeList,
   ListRoutingTreeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<ListRoutingTreeRequest>,
   output: __S(1186, __c37, 2) as any as S.Schema<RoutingTreeList>,
@@ -2347,7 +2347,7 @@ export const listRoutingTreeSearchV0alpha1: API.OperationMethod<
   ListRoutingTreeSearchV0alpha1Request,
   SearchResults,
   ListRoutingTreeSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<ListRoutingTreeSearchV0alpha1Request>,
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
@@ -2365,7 +2365,7 @@ export const listTemplateGroup: API.OperationMethod<
   ListTemplateGroupRequest,
   TemplateGroupList,
   ListTemplateGroupError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<ListTemplateGroupRequest>,
   output: __S(1250, __c39, 2) as any as S.Schema<TemplateGroupList>,
@@ -2383,7 +2383,7 @@ export const listTemplateGroupSearchV0alpha1: API.OperationMethod<
   ListTemplateGroupSearchV0alpha1Request,
   SearchResults,
   ListTemplateGroupSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<ListTemplateGroupSearchV0alpha1Request>,
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
@@ -2401,7 +2401,7 @@ export const listTimeInterval: API.OperationMethod<
   ListTimeIntervalRequest,
   TimeIntervalList,
   ListTimeIntervalError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<ListTimeIntervalRequest>,
   output: __S(1314, __c41, 2) as any as S.Schema<TimeIntervalList>,
@@ -2419,7 +2419,7 @@ export const listTimeIntervalSearchV0alpha1: API.OperationMethod<
   ListTimeIntervalSearchV0alpha1Request,
   SearchResults,
   ListTimeIntervalSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<ListTimeIntervalSearchV0alpha1Request>,
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
@@ -2437,7 +2437,7 @@ export const replaceConfig: API.OperationMethod<
   ReplaceConfigRequest,
   Config,
   ReplaceConfigError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<ReplaceConfigRequest>,
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
@@ -2455,7 +2455,7 @@ export const replaceConfigStatus: API.OperationMethod<
   ReplaceConfigStatusRequest,
   Config,
   ReplaceConfigStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<ReplaceConfigStatusRequest>,
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
@@ -2473,7 +2473,7 @@ export const replaceInhibitionRule: API.OperationMethod<
   ReplaceInhibitionRuleRequest,
   InhibitionRule,
   ReplaceInhibitionRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<ReplaceInhibitionRuleRequest>,
   output: __S(193, __c6, 1) as any as S.Schema<InhibitionRule>,
@@ -2491,7 +2491,7 @@ export const replaceReceiver: API.OperationMethod<
   ReplaceReceiverRequest,
   Receiver,
   ReplaceReceiverError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<ReplaceReceiverRequest>,
   output: __S(644, __c20, 4) as any as S.Schema<Receiver>,
@@ -2509,7 +2509,7 @@ export const replaceRoutingTree: API.OperationMethod<
   ReplaceRoutingTreeRequest,
   RoutingTree,
   ReplaceRoutingTreeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<ReplaceRoutingTreeRequest>,
   output: __S(1413, __c44, 5) as any as S.Schema<RoutingTree>,
@@ -2527,7 +2527,7 @@ export const replaceTemplateGroup: API.OperationMethod<
   ReplaceTemplateGroupRequest,
   TemplateGroup,
   ReplaceTemplateGroupError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<ReplaceTemplateGroupRequest>,
   output: __S(1793, __c56, 1) as any as S.Schema<TemplateGroup>,
@@ -2545,7 +2545,7 @@ export const replaceTimeInterval: API.OperationMethod<
   ReplaceTimeIntervalRequest,
   TimeInterval,
   ReplaceTimeIntervalError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<ReplaceTimeIntervalRequest>,
   output: __S(1989, __c62, 5) as any as S.Schema<TimeInterval>,
@@ -2563,7 +2563,7 @@ export const updateConfig: API.OperationMethod<
   UpdateConfigRequest,
   Config,
   UpdateConfigError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<UpdateConfigRequest>,
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
@@ -2581,7 +2581,7 @@ export const updateConfigStatus: API.OperationMethod<
   UpdateConfigStatusRequest,
   Config,
   UpdateConfigStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<UpdateConfigStatusRequest>,
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
@@ -2599,7 +2599,7 @@ export const updateInhibitionRule: API.OperationMethod<
   UpdateInhibitionRuleRequest,
   InhibitionRule,
   UpdateInhibitionRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<UpdateInhibitionRuleRequest>,
   output: __S(193, __c6, 1) as any as S.Schema<InhibitionRule>,
@@ -2617,7 +2617,7 @@ export const updateReceiver: API.OperationMethod<
   UpdateReceiverRequest,
   Receiver,
   UpdateReceiverError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<UpdateReceiverRequest>,
   output: __S(644, __c20, 4) as any as S.Schema<Receiver>,
@@ -2635,7 +2635,7 @@ export const updateRoutingTree: API.OperationMethod<
   UpdateRoutingTreeRequest,
   RoutingTree,
   UpdateRoutingTreeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<UpdateRoutingTreeRequest>,
   output: __S(1413, __c44, 5) as any as S.Schema<RoutingTree>,
@@ -2653,7 +2653,7 @@ export const updateTemplateGroup: API.OperationMethod<
   UpdateTemplateGroupRequest,
   TemplateGroup,
   UpdateTemplateGroupError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1888, __c59, 0) as any as S.Schema<UpdateTemplateGroupRequest>,
   output: __S(1793, __c56, 1) as any as S.Schema<TemplateGroup>,
@@ -2671,7 +2671,7 @@ export const updateTimeInterval: API.OperationMethod<
   UpdateTimeIntervalRequest,
   TimeInterval,
   UpdateTimeIntervalError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<UpdateTimeIntervalRequest>,
   output: __S(1989, __c62, 5) as any as S.Schema<TimeInterval>,

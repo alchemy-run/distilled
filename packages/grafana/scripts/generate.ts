@@ -71,7 +71,8 @@ const isApisModel = (model: { shapes: Record<string, any> }): boolean =>
 /**
  * Grafana's provider spec for the shared smithy→SDK compiler. The `/apis`
  * modules use `GrafanaApisProtocol`, which fills in the namespace, so only
- * their operations can fail with `NamespaceLookupFailed`.
+ * their operations need `Namespace` and can fail with
+ * `NamespaceLookupFailed`.
  */
 const grafanaSpec = (apis: boolean): SdkSpec => ({
   nullableTrait: NULLABLE_TRAIT,
@@ -117,7 +118,7 @@ const grafanaSpec = (apis: boolean): SdkSpec => ({
   },
 
   operationDecl: {
-    contextType: "GrafanaOpContext",
+    contextType: apis ? "GrafanaApisOpContext" : "GrafanaOpContext",
     commonErrorType: apis ? "GrafanaApisOpError" : "GrafanaOpError",
     serviceErrors: "GrafanaServiceErrors",
     protocol: apis ? "GrafanaApisProtocol" : "GrafanaProtocol",

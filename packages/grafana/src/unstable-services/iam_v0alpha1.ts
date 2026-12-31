@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -813,7 +813,7 @@ export const createTeamLBACRule: API.OperationMethod<
   CreateTeamLBACRuleRequest,
   TeamLBACRule,
   CreateTeamLBACRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateTeamLBACRuleRequest>,
   output: __S(74, __c2, 10) as any as S.Schema<TeamLBACRule>,
@@ -831,7 +831,7 @@ export const deleteTeamLBACRule: API.OperationMethod<
   DeleteTeamLBACRuleRequest,
   Status,
   DeleteTeamLBACRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeleteTeamLBACRuleRequest>,
   output: __S(132, __c4, 4) as any as S.Schema<Status>,
@@ -849,7 +849,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(515, __c16, 3) as any as S.Schema<APIResourceList>,
@@ -867,7 +867,7 @@ export const getApisIamGrafanaAppV0alpha1NamespaceTeamlbacusage: API.OperationMe
   GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageRequest,
   GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageResponse,
   GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
     608,
@@ -893,7 +893,7 @@ export const getDisplayMapping: API.OperationMethod<
   GetDisplayMappingRequest,
   DisplayList,
   GetDisplayMappingError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<GetDisplayMappingRequest>,
   output: __S(675, __c21, 3) as any as S.Schema<DisplayList>,
@@ -911,7 +911,7 @@ export const getTeamLBACRule: API.OperationMethod<
   GetTeamLBACRuleRequest,
   TeamLBACRule,
   GetTeamLBACRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<GetTeamLBACRuleRequest>,
   output: __S(74, __c2, 10) as any as S.Schema<TeamLBACRule>,
@@ -929,7 +929,7 @@ export const getTeamLBACRuleForSubject: API.OperationMethod<
   GetTeamLBACRuleForSubjectRequest,
   GetTeamLBACRuleForSubjectResponse,
   GetTeamLBACRuleForSubjectError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<GetTeamLBACRuleForSubjectRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<GetTeamLBACRuleForSubjectResponse>,
@@ -947,7 +947,7 @@ export const getTeamLBACRuleForSubjectWithPath: API.OperationMethod<
   GetTeamLBACRuleForSubjectWithPathRequest,
   GetTeamLBACRuleForSubjectWithPathResponse,
   GetTeamLBACRuleForSubjectWithPathError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<GetTeamLBACRuleForSubjectWithPathRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<GetTeamLBACRuleForSubjectWithPathResponse>,
@@ -965,7 +965,7 @@ export const getWhoAmI: API.OperationMethod<
   GetWhoAmIRequest,
   CurrentUserInfo,
   GetWhoAmIError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<GetWhoAmIRequest>,
   output: __S(865, __c27, 1) as any as S.Schema<CurrentUserInfo>,
@@ -983,7 +983,7 @@ export const listAuthInfoSearchV0alpha1: API.OperationMethod<
   ListAuthInfoSearchV0alpha1Request,
   SearchResults,
   ListAuthInfoSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<ListAuthInfoSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1001,7 +1001,7 @@ export const listExternalGroupMappingSearchV0alpha1: API.OperationMethod<
   ListExternalGroupMappingSearchV0alpha1Request,
   SearchResults,
   ListExternalGroupMappingSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<ListExternalGroupMappingSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1019,7 +1019,7 @@ export const listGlobalRoleBindingSearchV0alpha1: API.OperationMethod<
   ListGlobalRoleBindingSearchV0alpha1Request,
   SearchResults,
   ListGlobalRoleBindingSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ListGlobalRoleBindingSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1037,7 +1037,7 @@ export const listRoleBindingSearchV0alpha1: API.OperationMethod<
   ListRoleBindingSearchV0alpha1Request,
   SearchResults,
   ListRoleBindingSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ListRoleBindingSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1055,7 +1055,7 @@ export const listRoleSearchV0alpha1: API.OperationMethod<
   ListRoleSearchV0alpha1Request,
   SearchResults,
   ListRoleSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ListRoleSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1073,7 +1073,7 @@ export const listServiceAccountSearchV0alpha1: API.OperationMethod<
   ListServiceAccountSearchV0alpha1Request,
   SearchResults,
   ListServiceAccountSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListServiceAccountSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1091,7 +1091,7 @@ export const listTeamBindingSearchV0alpha1: API.OperationMethod<
   ListTeamBindingSearchV0alpha1Request,
   SearchResults,
   ListTeamBindingSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListTeamBindingSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1109,7 +1109,7 @@ export const listTeamLBACRule: API.OperationMethod<
   ListTeamLBACRuleRequest,
   TeamLBACRuleList,
   ListTeamLBACRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListTeamLBACRuleRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<TeamLBACRuleList>,
@@ -1127,7 +1127,7 @@ export const listTeamLBACRuleSearchV0alpha1: API.OperationMethod<
   ListTeamLBACRuleSearchV0alpha1Request,
   SearchResults,
   ListTeamLBACRuleSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListTeamLBACRuleSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1145,7 +1145,7 @@ export const listTeamSearchV0alpha1: API.OperationMethod<
   ListTeamSearchV0alpha1Request,
   SearchResults,
   ListTeamSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListTeamSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1163,7 +1163,7 @@ export const listUserSearchV0alpha1: API.OperationMethod<
   ListUserSearchV0alpha1Request,
   SearchResults,
   ListUserSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListUserSearchV0alpha1Request>,
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
@@ -1181,7 +1181,7 @@ export const replaceTeamLBACRule: API.OperationMethod<
   ReplaceTeamLBACRuleRequest,
   TeamLBACRule,
   ReplaceTeamLBACRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ReplaceTeamLBACRuleRequest>,
   output: __S(74, __c2, 10) as any as S.Schema<TeamLBACRule>,
@@ -1199,7 +1199,7 @@ export const updateTeamLBACRule: API.OperationMethod<
   UpdateTeamLBACRuleRequest,
   TeamLBACRule,
   UpdateTeamLBACRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<UpdateTeamLBACRuleRequest>,
   output: __S(74, __c2, 10) as any as S.Schema<TeamLBACRule>,

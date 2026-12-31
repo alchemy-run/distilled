@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -623,7 +623,7 @@ export const createPlaylist: API.OperationMethod<
   CreatePlaylistRequest,
   Playlist,
   CreatePlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreatePlaylistRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
@@ -641,7 +641,7 @@ export const deletecollectionPlaylist: API.OperationMethod<
   DeletecollectionPlaylistRequest,
   Status,
   DeletecollectionPlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeletecollectionPlaylistRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
@@ -659,7 +659,7 @@ export const deletePlaylist: API.OperationMethod<
   DeletePlaylistRequest,
   Status,
   DeletePlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeletePlaylistRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
@@ -677,7 +677,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(323, __c10, 3) as any as S.Schema<APIResourceList>,
@@ -695,7 +695,7 @@ export const getPlaylist: API.OperationMethod<
   GetPlaylistRequest,
   Playlist,
   GetPlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetPlaylistRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
@@ -713,7 +713,7 @@ export const getPlaylistStatus: API.OperationMethod<
   GetPlaylistStatusRequest,
   Playlist,
   GetPlaylistStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetPlaylistStatusRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
@@ -731,7 +731,7 @@ export const listPlaylist: API.OperationMethod<
   ListPlaylistRequest,
   PlaylistList,
   ListPlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListPlaylistRequest>,
   output: __S(418, __c13, 2) as any as S.Schema<PlaylistList>,
@@ -749,7 +749,7 @@ export const listPlaylistSearchV0alpha1: API.OperationMethod<
   ListPlaylistSearchV0alpha1Request,
   SearchResults,
   ListPlaylistSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(460, __c14, 12) as any as S.Schema<ListPlaylistSearchV0alpha1Request>,
   output: __S(468, __c14, 20) as any as S.Schema<SearchResults>,
@@ -767,7 +767,7 @@ export const replacePlaylist: API.OperationMethod<
   ReplacePlaylistRequest,
   Playlist,
   ReplacePlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ReplacePlaylistRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
@@ -785,7 +785,7 @@ export const replacePlaylistStatus: API.OperationMethod<
   ReplacePlaylistStatusRequest,
   Playlist,
   ReplacePlaylistStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<ReplacePlaylistStatusRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
@@ -803,7 +803,7 @@ export const updatePlaylist: API.OperationMethod<
   UpdatePlaylistRequest,
   Playlist,
   UpdatePlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<UpdatePlaylistRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
@@ -821,7 +821,7 @@ export const updatePlaylistStatus: API.OperationMethod<
   UpdatePlaylistStatusRequest,
   Playlist,
   UpdatePlaylistStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<UpdatePlaylistStatusRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,

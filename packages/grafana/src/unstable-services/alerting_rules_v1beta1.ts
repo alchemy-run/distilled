@@ -7,14 +7,14 @@ import { paginateCursor } from "../pagination.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -1276,7 +1276,7 @@ export const createAlertRule: API.OperationMethod<
   CreateAlertRuleRequest,
   AlertRule,
   CreateAlertRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateAlertRuleRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<AlertRule>,
@@ -1294,7 +1294,7 @@ export const createRecordingRule: API.OperationMethod<
   CreateRecordingRuleRequest,
   RecordingRule,
   CreateRecordingRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CreateRecordingRuleRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<RecordingRule>,
@@ -1312,7 +1312,7 @@ export const createRuleSequence: API.OperationMethod<
   CreateRuleSequenceRequest,
   RuleSequence,
   CreateRuleSequenceError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreateRuleSequenceRequest>,
   output: __S(612, __c19, 4) as any as S.Schema<RuleSequence>,
@@ -1330,7 +1330,7 @@ export const deleteAlertRule: API.OperationMethod<
   DeleteAlertRuleRequest,
   AlertRule,
   DeleteAlertRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<DeleteAlertRuleRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<AlertRule>,
@@ -1348,7 +1348,7 @@ export const deleteAlertRuleCollection: API.OperationMethod<
   DeleteAlertRuleCollectionRequest,
   Status,
   DeleteAlertRuleCollectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<DeleteAlertRuleCollectionRequest>,
   output: __S(1187, __c37, 3) as any as S.Schema<Status>,
@@ -1366,7 +1366,7 @@ export const deleteRecordingRule: API.OperationMethod<
   DeleteRecordingRuleRequest,
   RecordingRule,
   DeleteRecordingRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<DeleteRecordingRuleRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<RecordingRule>,
@@ -1384,7 +1384,7 @@ export const deleteRecordingRuleCollection: API.OperationMethod<
   DeleteRecordingRuleCollectionRequest,
   Status,
   DeleteRecordingRuleCollectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<DeleteRecordingRuleCollectionRequest>,
   output: __S(1187, __c37, 3) as any as S.Schema<Status>,
@@ -1402,7 +1402,7 @@ export const deleteRuleSequence: API.OperationMethod<
   DeleteRuleSequenceRequest,
   RuleSequence,
   DeleteRuleSequenceError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<DeleteRuleSequenceRequest>,
   output: __S(612, __c19, 4) as any as S.Schema<RuleSequence>,
@@ -1420,7 +1420,7 @@ export const deleteRuleSequenceCollection: API.OperationMethod<
   DeleteRuleSequenceCollectionRequest,
   Status,
   DeleteRuleSequenceCollectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<DeleteRuleSequenceCollectionRequest>,
   output: __S(1187, __c37, 3) as any as S.Schema<Status>,
@@ -1438,7 +1438,7 @@ export const getAlertRule: API.OperationMethod<
   GetAlertRuleRequest,
   AlertRule,
   GetAlertRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<GetAlertRuleRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<AlertRule>,
@@ -1456,7 +1456,7 @@ export const getAlertRuleStatus: API.OperationMethod<
   GetAlertRuleStatusRequest,
   AlertRule,
   GetAlertRuleStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<GetAlertRuleStatusRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<AlertRule>,
@@ -1474,7 +1474,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(291, __c9, 3) as any as S.Schema<APIResourceList>,
@@ -1492,7 +1492,7 @@ export const getRecordingRule: API.OperationMethod<
   GetRecordingRuleRequest,
   RecordingRule,
   GetRecordingRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetRecordingRuleRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<RecordingRule>,
@@ -1510,7 +1510,7 @@ export const getRecordingRuleStatus: API.OperationMethod<
   GetRecordingRuleStatusRequest,
   RecordingRule,
   GetRecordingRuleStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetRecordingRuleStatusRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<RecordingRule>,
@@ -1528,7 +1528,7 @@ export const getRuleSequence: API.OperationMethod<
   GetRuleSequenceRequest,
   RuleSequence,
   GetRuleSequenceError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetRuleSequenceRequest>,
   output: __S(612, __c19, 4) as any as S.Schema<RuleSequence>,
@@ -1546,7 +1546,7 @@ export const getRuleSequenceStatus: API.OperationMethod<
   GetRuleSequenceStatusRequest,
   RuleSequence,
   GetRuleSequenceStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetRuleSequenceStatusRequest>,
   output: __S(612, __c19, 4) as any as S.Schema<RuleSequence>,
@@ -1564,7 +1564,7 @@ export const listAlertRules: API.PaginatedOperationMethod<
   ListAlertRulesRequest,
   AlertRuleList,
   ListAlertRulesError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   AlertRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -1593,7 +1593,7 @@ export const listRecordingRules: API.PaginatedOperationMethod<
   ListRecordingRulesRequest,
   RecordingRuleList,
   ListRecordingRulesError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   RecordingRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -1622,7 +1622,7 @@ export const listRuleSequences: API.PaginatedOperationMethod<
   ListRuleSequencesRequest,
   RuleSequenceList,
   ListRuleSequencesError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   RuleSequence
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -1651,7 +1651,7 @@ export const replaceAlertRule: API.OperationMethod<
   ReplaceAlertRuleRequest,
   AlertRule,
   ReplaceAlertRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ReplaceAlertRuleRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<AlertRule>,
@@ -1669,7 +1669,7 @@ export const replaceAlertRuleStatus: API.OperationMethod<
   ReplaceAlertRuleStatusRequest,
   AlertRule,
   ReplaceAlertRuleStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<ReplaceAlertRuleStatusRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<AlertRule>,
@@ -1687,7 +1687,7 @@ export const replaceRecordingRule: API.OperationMethod<
   ReplaceRecordingRuleRequest,
   RecordingRule,
   ReplaceRecordingRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ReplaceRecordingRuleRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<RecordingRule>,
@@ -1705,7 +1705,7 @@ export const replaceRecordingRuleStatus: API.OperationMethod<
   ReplaceRecordingRuleStatusRequest,
   RecordingRule,
   ReplaceRecordingRuleStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<ReplaceRecordingRuleStatusRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<RecordingRule>,
@@ -1723,7 +1723,7 @@ export const replaceRuleSequence: API.OperationMethod<
   ReplaceRuleSequenceRequest,
   RuleSequence,
   ReplaceRuleSequenceError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<ReplaceRuleSequenceRequest>,
   output: __S(612, __c19, 4) as any as S.Schema<RuleSequence>,
@@ -1741,7 +1741,7 @@ export const replaceRuleSequenceStatus: API.OperationMethod<
   ReplaceRuleSequenceStatusRequest,
   RuleSequence,
   ReplaceRuleSequenceStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<ReplaceRuleSequenceStatusRequest>,
   output: __S(612, __c19, 4) as any as S.Schema<RuleSequence>,
@@ -1759,7 +1759,7 @@ export const searchAlertRules: API.OperationMethod<
   SearchAlertRulesRequest,
   SearchResults,
   SearchAlertRulesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<SearchAlertRulesRequest>,
   output: __S(851, __c26, 19) as any as S.Schema<SearchResults>,
@@ -1777,7 +1777,7 @@ export const searchRecordingRules: API.OperationMethod<
   SearchRecordingRulesRequest,
   SearchResults,
   SearchRecordingRulesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<SearchRecordingRulesRequest>,
   output: __S(851, __c26, 19) as any as S.Schema<SearchResults>,
@@ -1795,7 +1795,7 @@ export const searchRuleSequences: API.PaginatedOperationMethod<
   SearchRuleSequencesRequest,
   SearchResults,
   SearchRuleSequencesError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -1824,7 +1824,7 @@ export const updateAlertRule: API.OperationMethod<
   UpdateAlertRuleRequest,
   AlertRule,
   UpdateAlertRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<UpdateAlertRuleRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<AlertRule>,
@@ -1842,7 +1842,7 @@ export const updateAlertRuleStatus: API.OperationMethod<
   UpdateAlertRuleStatusRequest,
   AlertRule,
   UpdateAlertRuleStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<UpdateAlertRuleStatusRequest>,
   output: __S(164, __c5, 4) as any as S.Schema<AlertRule>,
@@ -1860,7 +1860,7 @@ export const updateRecordingRule: API.OperationMethod<
   UpdateRecordingRuleRequest,
   RecordingRule,
   UpdateRecordingRuleError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<UpdateRecordingRuleRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<RecordingRule>,
@@ -1878,7 +1878,7 @@ export const updateRecordingRuleStatus: API.OperationMethod<
   UpdateRecordingRuleStatusRequest,
   RecordingRule,
   UpdateRecordingRuleStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<UpdateRecordingRuleStatusRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<RecordingRule>,
@@ -1896,7 +1896,7 @@ export const updateRuleSequence: API.OperationMethod<
   UpdateRuleSequenceRequest,
   RuleSequence,
   UpdateRuleSequenceError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<UpdateRuleSequenceRequest>,
   output: __S(612, __c19, 4) as any as S.Schema<RuleSequence>,
@@ -1914,7 +1914,7 @@ export const updateRuleSequenceStatus: API.OperationMethod<
   UpdateRuleSequenceStatusRequest,
   RuleSequence,
   UpdateRuleSequenceStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<UpdateRuleSequenceStatusRequest>,
   output: __S(612, __c19, 4) as any as S.Schema<RuleSequence>,

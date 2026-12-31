@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -375,7 +375,7 @@ export const createPreferences: API.OperationMethod<
   CreatePreferencesRequest,
   Preferences,
   CreatePreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreatePreferencesRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,
@@ -393,7 +393,7 @@ export const deletePreferences: API.OperationMethod<
   DeletePreferencesRequest,
   Status,
   DeletePreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<DeletePreferencesRequest>,
   output: __S(52, __c3, 4) as any as S.Schema<Status>,
@@ -411,7 +411,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(83, __c5, 3) as any as S.Schema<APIResourceList>,
@@ -429,7 +429,7 @@ export const getMergedPreferences: API.OperationMethod<
   GetMergedPreferencesRequest,
   Preferences,
   GetMergedPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetMergedPreferencesRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,
@@ -447,7 +447,7 @@ export const getPreferences: API.OperationMethod<
   GetPreferencesRequest,
   Preferences,
   GetPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetPreferencesRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,
@@ -465,7 +465,7 @@ export const listPreferences: API.OperationMethod<
   ListPreferencesRequest,
   PreferencesList,
   ListPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListPreferencesRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<PreferencesList>,
@@ -483,7 +483,7 @@ export const replacePreferences: API.OperationMethod<
   ReplacePreferencesRequest,
   Preferences,
   ReplacePreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<ReplacePreferencesRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,
@@ -501,7 +501,7 @@ export const updatePreferences: API.OperationMethod<
   UpdatePreferencesRequest,
   Preferences,
   UpdatePreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<UpdatePreferencesRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,

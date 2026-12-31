@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -763,7 +763,7 @@ export const checkDeletecollection: API.OperationMethod<
   CheckDeletecollectionRequest,
   Status,
   CheckDeletecollectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CheckDeletecollectionRequest>,
   output: __S(11, __c1, 3) as any as S.Schema<Status>,
@@ -781,7 +781,7 @@ export const createCheck: API.OperationMethod<
   CreateCheckRequest,
   Check,
   CreateCheckError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<CreateCheckRequest>,
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
@@ -799,7 +799,7 @@ export const createCheckType: API.OperationMethod<
   CreateCheckTypeRequest,
   CheckType,
   CreateCheckTypeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c18, 0) as any as S.Schema<CreateCheckTypeRequest>,
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
@@ -816,7 +816,7 @@ export const createRegister: API.OperationMethod<
   CreateRegisterRequest,
   CreateRegisterResponse,
   CreateRegisterError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<CreateRegisterRequest>,
   output: __S(185, __c23, 1) as any as S.Schema<CreateRegisterResponse>,
@@ -834,7 +834,7 @@ export const deleteCheck: API.OperationMethod<
   DeleteCheckRequest,
   Status,
   DeleteCheckError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c24, 0) as any as S.Schema<DeleteCheckRequest>,
   output: __S(11, __c1, 3) as any as S.Schema<Status>,
@@ -852,7 +852,7 @@ export const deleteCheckType: API.OperationMethod<
   DeleteCheckTypeRequest,
   Status,
   DeleteCheckTypeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<DeleteCheckTypeRequest>,
   output: __S(11, __c1, 3) as any as S.Schema<Status>,
@@ -870,7 +870,7 @@ export const deletecollectionCheckType: API.OperationMethod<
   DeletecollectionCheckTypeRequest,
   Status,
   DeletecollectionCheckTypeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c26, 0) as any as S.Schema<DeletecollectionCheckTypeRequest>,
   output: __S(11, __c1, 3) as any as S.Schema<Status>,
@@ -888,7 +888,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(219, __c27, 3) as any as S.Schema<APIResourceList>,
@@ -906,7 +906,7 @@ export const getCheck: API.OperationMethod<
   GetCheckRequest,
   Check,
   GetCheckError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<GetCheckRequest>,
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
@@ -924,7 +924,7 @@ export const getCheckStatus: API.OperationMethod<
   GetCheckStatusRequest,
   Check,
   GetCheckStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<GetCheckStatusRequest>,
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
@@ -942,7 +942,7 @@ export const getCheckType: API.OperationMethod<
   GetCheckTypeRequest,
   CheckType,
   GetCheckTypeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<GetCheckTypeRequest>,
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
@@ -960,7 +960,7 @@ export const getCheckTypeStatus: API.OperationMethod<
   GetCheckTypeStatusRequest,
   CheckType,
   GetCheckTypeStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<GetCheckTypeStatusRequest>,
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
@@ -977,7 +977,7 @@ export const getTranslations: API.OperationMethod<
   GetTranslationsRequest,
   GetTranslationsResponse,
   GetTranslationsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<GetTranslationsRequest>,
   output: __S(81, __c10, 1) as any as S.Schema<GetTranslationsResponse>,
@@ -995,7 +995,7 @@ export const listCheck: API.OperationMethod<
   ListCheckRequest,
   CheckList,
   ListCheckError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<ListCheckRequest>,
   output: __S(90, __c11, 2) as any as S.Schema<CheckList>,
@@ -1013,7 +1013,7 @@ export const listCheckType: API.OperationMethod<
   ListCheckTypeRequest,
   CheckTypeList,
   ListCheckTypeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<ListCheckTypeRequest>,
   output: __S(98, __c12, 2) as any as S.Schema<CheckTypeList>,
@@ -1031,7 +1031,7 @@ export const replaceCheck: API.OperationMethod<
   ReplaceCheckRequest,
   Check,
   ReplaceCheckError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<ReplaceCheckRequest>,
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
@@ -1049,7 +1049,7 @@ export const replaceCheckStatus: API.OperationMethod<
   ReplaceCheckStatusRequest,
   Check,
   ReplaceCheckStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<ReplaceCheckStatusRequest>,
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
@@ -1067,7 +1067,7 @@ export const replaceCheckType: API.OperationMethod<
   ReplaceCheckTypeRequest,
   CheckType,
   ReplaceCheckTypeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<ReplaceCheckTypeRequest>,
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
@@ -1085,7 +1085,7 @@ export const replaceCheckTypeStatus: API.OperationMethod<
   ReplaceCheckTypeStatusRequest,
   CheckType,
   ReplaceCheckTypeStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<ReplaceCheckTypeStatusRequest>,
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
@@ -1103,7 +1103,7 @@ export const updateCheck: API.OperationMethod<
   UpdateCheckRequest,
   Check,
   UpdateCheckError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<UpdateCheckRequest>,
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
@@ -1121,7 +1121,7 @@ export const updateCheckStatus: API.OperationMethod<
   UpdateCheckStatusRequest,
   Check,
   UpdateCheckStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<UpdateCheckStatusRequest>,
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
@@ -1139,7 +1139,7 @@ export const updateCheckType: API.OperationMethod<
   UpdateCheckTypeRequest,
   CheckType,
   UpdateCheckTypeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(168, __c21, 0) as any as S.Schema<UpdateCheckTypeRequest>,
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
@@ -1157,7 +1157,7 @@ export const updateCheckTypeStatus: API.OperationMethod<
   UpdateCheckTypeStatusRequest,
   CheckType,
   UpdateCheckTypeStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<UpdateCheckTypeStatusRequest>,
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,

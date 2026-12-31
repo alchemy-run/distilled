@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -2113,7 +2113,7 @@ export const createConnection: API.OperationMethod<
   CreateConnectionRequest,
   Connection,
   CreateConnectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateConnectionRequest>,
   output: __S(138, __c4, 10) as any as S.Schema<Connection>,
@@ -2131,7 +2131,7 @@ export const createConnectionAuthorize: API.OperationMethod<
   CreateConnectionAuthorizeRequest,
   ConnectionAuthorizeRequest,
   CreateConnectionAuthorizeError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CreateConnectionAuthorizeRequest>,
   output: __S(195, __c6, 3) as any as S.Schema<ConnectionAuthorizeRequest>,
@@ -2149,7 +2149,7 @@ export const createJob: API.OperationMethod<
   CreateJobRequest,
   Job,
   CreateJobError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreateJobRequest>,
   output: __S(643, __c20, 3) as any as S.Schema<Job>,
@@ -2167,7 +2167,7 @@ export const createRepository: API.OperationMethod<
   CreateRepositoryRequest,
   Repository,
   CreateRepositoryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<CreateRepositoryRequest>,
   output: __S(1200, __c37, 16) as any as S.Schema<Repository>,
@@ -2185,7 +2185,7 @@ export const createRepositoryFilesWithPath: API.OperationMethod<
   CreateRepositoryFilesWithPathRequest,
   ResourceWrapper,
   CreateRepositoryFilesWithPathError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<CreateRepositoryFilesWithPathRequest>,
   output: __S(1635, __c51, 3) as any as S.Schema<ResourceWrapper>,
@@ -2203,7 +2203,7 @@ export const createRepositoryJobs: API.OperationMethod<
   CreateRepositoryJobsRequest,
   Job,
   CreateRepositoryJobsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1984, __c62, 0) as any as S.Schema<CreateRepositoryJobsRequest>,
   output: __S(643, __c20, 3) as any as S.Schema<Job>,
@@ -2221,7 +2221,7 @@ export const createRepositoryWebhook: API.OperationMethod<
   CreateRepositoryWebhookRequest,
   WebhookResponse,
   CreateRepositoryWebhookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<CreateRepositoryWebhookRequest>,
   output: __S(2017, __c63, 1) as any as S.Schema<WebhookResponse>,
@@ -2239,7 +2239,7 @@ export const deletecollectionConnection: API.OperationMethod<
   DeletecollectionConnectionRequest,
   Status,
   DeletecollectionConnectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<DeletecollectionConnectionRequest>,
   output: __S(2083, __c65, 3) as any as S.Schema<Status>,
@@ -2257,7 +2257,7 @@ export const deletecollectionJob: API.OperationMethod<
   DeletecollectionJobRequest,
   Status,
   DeletecollectionJobError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<DeletecollectionJobRequest>,
   output: __S(2083, __c65, 3) as any as S.Schema<Status>,
@@ -2275,7 +2275,7 @@ export const deletecollectionRepository: API.OperationMethod<
   DeletecollectionRepositoryRequest,
   Status,
   DeletecollectionRepositoryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<DeletecollectionRepositoryRequest>,
   output: __S(2083, __c65, 3) as any as S.Schema<Status>,
@@ -2293,7 +2293,7 @@ export const deleteConnection: API.OperationMethod<
   DeleteConnectionRequest,
   Status,
   DeleteConnectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<DeleteConnectionRequest>,
   output: __S(2083, __c65, 3) as any as S.Schema<Status>,
@@ -2311,7 +2311,7 @@ export const deleteJob: API.OperationMethod<
   DeleteJobRequest,
   Status,
   DeleteJobError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<DeleteJobRequest>,
   output: __S(2083, __c65, 3) as any as S.Schema<Status>,
@@ -2329,7 +2329,7 @@ export const deleteRepository: API.OperationMethod<
   DeleteRepositoryRequest,
   Repository,
   DeleteRepositoryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeleteRepositoryRequest>,
   output: __S(1200, __c37, 16) as any as S.Schema<Repository>,
@@ -2347,7 +2347,7 @@ export const deleteRepositoryFilesWithPath: API.OperationMethod<
   DeleteRepositoryFilesWithPathRequest,
   ResourceWrapper,
   DeleteRepositoryFilesWithPathError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<DeleteRepositoryFilesWithPathRequest>,
   output: __S(1635, __c51, 3) as any as S.Schema<ResourceWrapper>,
@@ -2365,7 +2365,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(355, __c11, 3) as any as S.Schema<APIResourceList>,
@@ -2383,7 +2383,7 @@ export const getConnection: API.OperationMethod<
   GetConnectionRequest,
   Connection,
   GetConnectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetConnectionRequest>,
   output: __S(138, __c4, 10) as any as S.Schema<Connection>,
@@ -2401,7 +2401,7 @@ export const getConnectionRepositories: API.OperationMethod<
   GetConnectionRepositoriesRequest,
   GetConnectionRepositoriesResponse,
   GetConnectionRepositoriesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetConnectionRepositoriesRequest>,
   output: __S(449, __c14, 1) as any as S.Schema<GetConnectionRepositoriesResponse>,
@@ -2419,7 +2419,7 @@ export const getConnectionStatus: API.OperationMethod<
   GetConnectionStatusRequest,
   Connection,
   GetConnectionStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetConnectionStatusRequest>,
   output: __S(138, __c4, 10) as any as S.Schema<Connection>,
@@ -2437,7 +2437,7 @@ export const getFrontendSettings: API.OperationMethod<
   GetFrontendSettingsRequest,
   RepositoryViewList,
   GetFrontendSettingsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetFrontendSettingsRequest>,
   output: __S(517, __c16, 5) as any as S.Schema<RepositoryViewList>,
@@ -2451,7 +2451,7 @@ export const getFrontendSettings: API.OperationMethod<
 
 export type GetJobError = GrafanaApisOpError;
 /** read the specified Job */
-export const getJob: API.OperationMethod<GetJobRequest, Job, GetJobError, GrafanaOpContext> =
+export const getJob: API.OperationMethod<GetJobRequest, Job, GetJobError, GrafanaApisOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(544, __c17, 0) as any as S.Schema<GetJobRequest>,
     output: __S(643, __c20, 3) as any as S.Schema<Job>,
@@ -2469,7 +2469,7 @@ export const getRepository: API.OperationMethod<
   GetRepositoryRequest,
   Repository,
   GetRepositoryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<GetRepositoryRequest>,
   output: __S(1200, __c37, 16) as any as S.Schema<Repository>,
@@ -2487,7 +2487,7 @@ export const getRepositoryFiles: API.OperationMethod<
   GetRepositoryFilesRequest,
   GetRepositoryFilesResponse,
   GetRepositoryFilesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<GetRepositoryFilesRequest>,
   output: __S(449, __c14, 1) as any as S.Schema<GetRepositoryFilesResponse>,
@@ -2505,7 +2505,7 @@ export const getRepositoryFilesWithPath: API.OperationMethod<
   GetRepositoryFilesWithPathRequest,
   ResourceWrapper,
   GetRepositoryFilesWithPathError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<GetRepositoryFilesWithPathRequest>,
   output: __S(1635, __c51, 3) as any as S.Schema<ResourceWrapper>,
@@ -2523,7 +2523,7 @@ export const getRepositoryHistory: API.OperationMethod<
   GetRepositoryHistoryRequest,
   GetRepositoryHistoryResponse,
   GetRepositoryHistoryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<GetRepositoryHistoryRequest>,
   output: __S(832, __c26, 0) as any as S.Schema<GetRepositoryHistoryResponse>,
@@ -2541,7 +2541,7 @@ export const getRepositoryHistoryWithPath: API.OperationMethod<
   GetRepositoryHistoryWithPathRequest,
   GetRepositoryHistoryWithPathResponse,
   GetRepositoryHistoryWithPathError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<GetRepositoryHistoryWithPathRequest>,
   output: __S(832, __c26, 0) as any as S.Schema<GetRepositoryHistoryWithPathResponse>,
@@ -2559,7 +2559,7 @@ export const getRepositoryJobs: API.OperationMethod<
   GetRepositoryJobsRequest,
   JobList,
   GetRepositoryJobsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<GetRepositoryJobsRequest>,
   output: __S(929, __c29, 1) as any as S.Schema<JobList>,
@@ -2577,7 +2577,7 @@ export const getRepositoryJobsWithPath: API.OperationMethod<
   GetRepositoryJobsWithPathRequest,
   Job,
   GetRepositoryJobsWithPathError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<GetRepositoryJobsWithPathRequest>,
   output: __S(643, __c20, 3) as any as S.Schema<Job>,
@@ -2595,7 +2595,7 @@ export const getRepositoryRefs: API.OperationMethod<
   GetRepositoryRefsRequest,
   GetRepositoryRefsResponse,
   GetRepositoryRefsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<GetRepositoryRefsRequest>,
   output: __S(449, __c14, 1) as any as S.Schema<GetRepositoryRefsResponse>,
@@ -2613,7 +2613,7 @@ export const getRepositoryRenderWithPath: API.OperationMethod<
   GetRepositoryRenderWithPathRequest,
   GetRepositoryRenderWithPathResponse,
   GetRepositoryRenderWithPathError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<GetRepositoryRenderWithPathRequest>,
   output: __S(1025, __c32, 1) as any as S.Schema<GetRepositoryRenderWithPathResponse>,
@@ -2631,7 +2631,7 @@ export const getRepositoryResources: API.OperationMethod<
   GetRepositoryResourcesRequest,
   ResourceList,
   GetRepositoryResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<GetRepositoryResourcesRequest>,
   output: __S(1059, __c33, 3) as any as S.Schema<ResourceList>,
@@ -2649,7 +2649,7 @@ export const getRepositoryStats: API.OperationMethod<
   GetRepositoryStatsRequest,
   ResourceCountList,
   GetRepositoryStatsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<GetRepositoryStatsRequest>,
   output: __S(1217, __c38, 1) as any as S.Schema<ResourceCountList>,
@@ -2667,7 +2667,7 @@ export const getRepositoryStatus: API.OperationMethod<
   GetRepositoryStatusRequest,
   Repository,
   GetRepositoryStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<GetRepositoryStatusRequest>,
   output: __S(1200, __c37, 16) as any as S.Schema<Repository>,
@@ -2685,7 +2685,7 @@ export const getResourceStats: API.OperationMethod<
   GetResourceStatsRequest,
   ResourceStats,
   GetResourceStatsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<GetResourceStatsRequest>,
   output: __S(1283, __c40, 3) as any as S.Schema<ResourceStats>,
@@ -2703,7 +2703,7 @@ export const listConnection: API.OperationMethod<
   ListConnectionRequest,
   ConnectionList,
   ListConnectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<ListConnectionRequest>,
   output: __S(1314, __c41, 2) as any as S.Schema<ConnectionList>,
@@ -2721,7 +2721,7 @@ export const listConnectionSearchV0alpha1: API.OperationMethod<
   ListConnectionSearchV0alpha1Request,
   SearchResults,
   ListConnectionSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<ListConnectionSearchV0alpha1Request>,
   output: __S(1395, __c43, 19) as any as S.Schema<SearchResults>,
@@ -2735,17 +2735,21 @@ export const listConnectionSearchV0alpha1: API.OperationMethod<
 
 export type ListJobError = GrafanaApisOpError;
 /** list or watch objects of kind Job */
-export const listJob: API.OperationMethod<ListJobRequest, JobList, ListJobError, GrafanaOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(1408, __c44, 0) as any as S.Schema<ListJobRequest>,
-    output: __S(929, __c29, 1) as any as S.Schema<JobList>,
-    errors: [],
-    serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaApisProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListJob",
-  }));
+export const listJob: API.OperationMethod<
+  ListJobRequest,
+  JobList,
+  ListJobError,
+  GrafanaApisOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1408, __c44, 0) as any as S.Schema<ListJobRequest>,
+  output: __S(929, __c29, 1) as any as S.Schema<JobList>,
+  errors: [],
+  serviceErrors: GrafanaServiceErrors,
+  protocol: GrafanaApisProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListJob",
+}));
 
 export type ListJobSearchV0alpha1Error = GrafanaApisOpError;
 /** Search Job resources in a namespace. */
@@ -2753,7 +2757,7 @@ export const listJobSearchV0alpha1: API.OperationMethod<
   ListJobSearchV0alpha1Request,
   SearchResults,
   ListJobSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<ListJobSearchV0alpha1Request>,
   output: __S(1395, __c43, 19) as any as S.Schema<SearchResults>,
@@ -2771,7 +2775,7 @@ export const listRepository: API.OperationMethod<
   ListRepositoryRequest,
   RepositoryList,
   ListRepositoryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<ListRepositoryRequest>,
   output: __S(1474, __c46, 2) as any as S.Schema<RepositoryList>,
@@ -2789,7 +2793,7 @@ export const listRepositorySearchV0alpha1: API.OperationMethod<
   ListRepositorySearchV0alpha1Request,
   SearchResults,
   ListRepositorySearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<ListRepositorySearchV0alpha1Request>,
   output: __S(1395, __c43, 19) as any as S.Schema<SearchResults>,
@@ -2807,7 +2811,7 @@ export const replaceConnection: API.OperationMethod<
   ReplaceConnectionRequest,
   Connection,
   ReplaceConnectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<ReplaceConnectionRequest>,
   output: __S(138, __c4, 10) as any as S.Schema<Connection>,
@@ -2825,7 +2829,7 @@ export const replaceConnectionStatus: API.OperationMethod<
   ReplaceConnectionStatusRequest,
   Connection,
   ReplaceConnectionStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<ReplaceConnectionStatusRequest>,
   output: __S(138, __c4, 10) as any as S.Schema<Connection>,
@@ -2843,7 +2847,7 @@ export const replaceJob: API.OperationMethod<
   ReplaceJobRequest,
   Job,
   ReplaceJobError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<ReplaceJobRequest>,
   output: __S(643, __c20, 3) as any as S.Schema<Job>,
@@ -2861,7 +2865,7 @@ export const replaceRepository: API.OperationMethod<
   ReplaceRepositoryRequest,
   Repository,
   ReplaceRepositoryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<ReplaceRepositoryRequest>,
   output: __S(1200, __c37, 16) as any as S.Schema<Repository>,
@@ -2879,7 +2883,7 @@ export const replaceRepositoryFilesWithPath: API.OperationMethod<
   ReplaceRepositoryFilesWithPathRequest,
   ResourceWrapper,
   ReplaceRepositoryFilesWithPathError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<ReplaceRepositoryFilesWithPathRequest>,
   output: __S(1635, __c51, 3) as any as S.Schema<ResourceWrapper>,
@@ -2897,7 +2901,7 @@ export const replaceRepositoryStatus: API.OperationMethod<
   ReplaceRepositoryStatusRequest,
   Repository,
   ReplaceRepositoryStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<ReplaceRepositoryStatusRequest>,
   output: __S(1200, __c37, 16) as any as S.Schema<Repository>,
@@ -2915,7 +2919,7 @@ export const updateConnection: API.OperationMethod<
   UpdateConnectionRequest,
   Connection,
   UpdateConnectionError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<UpdateConnectionRequest>,
   output: __S(138, __c4, 10) as any as S.Schema<Connection>,
@@ -2933,7 +2937,7 @@ export const updateConnectionStatus: API.OperationMethod<
   UpdateConnectionStatusRequest,
   Connection,
   UpdateConnectionStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<UpdateConnectionStatusRequest>,
   output: __S(138, __c4, 10) as any as S.Schema<Connection>,
@@ -2951,7 +2955,7 @@ export const updateJob: API.OperationMethod<
   UpdateJobRequest,
   Job,
   UpdateJobError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1888, __c59, 0) as any as S.Schema<UpdateJobRequest>,
   output: __S(643, __c20, 3) as any as S.Schema<Job>,
@@ -2969,7 +2973,7 @@ export const updateRepository: API.OperationMethod<
   UpdateRepositoryRequest,
   Repository,
   UpdateRepositoryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<UpdateRepositoryRequest>,
   output: __S(1200, __c37, 16) as any as S.Schema<Repository>,
@@ -2987,7 +2991,7 @@ export const updateRepositoryStatus: API.OperationMethod<
   UpdateRepositoryStatusRequest,
   Repository,
   UpdateRepositoryStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<UpdateRepositoryStatusRequest>,
   output: __S(1200, __c37, 16) as any as S.Schema<Repository>,

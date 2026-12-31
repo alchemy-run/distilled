@@ -72,18 +72,26 @@ yield* Folder.replaceFolder({
 
 ### Namespaces
 
-These calls go to a namespace: `default` for organization 1, `org-<id>` for another organization, `stacks-<stack id>` on Grafana Cloud. A call uses its own `namespace` first, then the `Namespace` layer:
+These calls go to a namespace: `default` for organization 1, `org-<id>` for another organization, `stacks-<stack id>` on Grafana Cloud. Set it with the credentials, or leave it out:
+
+```ts
+Grafana.fromApiKey({ apiKey, apiBaseUrl, namespace: "stacks-12345" });
+```
+
+Without `namespace` (or `GRAFANA_NAMESPACE`, for `CredentialsFromEnv`), the first call that needs one asks Grafana which namespace the credentials act on (`GET /apis/iam.grafana.app/v0alpha1/whoami`), so the same code works on a self-hosted Grafana and on Grafana Cloud. If Grafana doesn't answer one, the call fails with `NamespaceLookupFailed`. The endpoint is alpha; set the namespace to skip it.
+
+To send some calls to another namespace:
 
 ```ts
 // Every call in the scope:
-program.pipe(Effect.provide(Grafana.Namespace.of("stacks-12345")));
+program.pipe(Effect.provide(Grafana.Namespace.of("org-2")));
 // One call:
-Folder.getFolder({ name: "team-a", namespace: "stacks-12345" });
+Folder.getFolder({ name: "team-a", namespace: "org-2" });
 ```
 
-With neither, the SDK asks Grafana which namespace the credentials act on (`GET /apis/iam.grafana.app/v0alpha1/whoami`), so the same code works on a self-hosted Grafana and on Grafana Cloud. If Grafana doesn't answer one, the call fails with `NamespaceLookupFailed`. `Grafana.Namespace.current` gives the namespace a call without one goes to. The endpoint is alpha; pass `namespace` or `Namespace.of` to skip it.
+A call's own `namespace` wins. Otherwise the layer provided closest to the call does, so put `Namespace.of` inside the credentials layer. `Grafana.Namespace.current` gives the namespace a call without one goes to.
 
-The answer is kept per checked credentials object. A credentials layer built once, at startup, asks once; one built per request (`Grafana.fromApiKey({ apiKey: env.GRAFANA_TOKEN })` inside a Worker's `fetch`) asks on every request, so set `Namespace.of` there. A later switch of a user's current organization is not seen.
+The answer is kept per credentials layer. A layer created per request (`Grafana.fromApiKey({ apiKey: env.GRAFANA_TOKEN })` inside a Worker's `fetch`) asks on every request, so set `namespace` there. A later switch of a user's current organization is not seen.
 
 ### Updates
 
@@ -109,7 +117,7 @@ The search and trash operations of the stable groups are under `unstable/` too, 
 
 The legacy and `/apis` modules use the same `Credentials`.
 
-`CredentialsFromEnv` reads `GRAFANA_TOKEN`, a service account token sent as `Authorization: Bearer`. Without one (a blank token counts as unset) it reads `GRAFANA_USER` and `GRAFANA_PASSWORD`, sent as HTTP Basic. Optional: `GRAFANA_URL` (default `http://localhost:3000`) and `GRAFANA_ORG_ID`, a positive whole number. The layer checks them when it is built, and fails with `ConfigError` for a malformed value.
+`CredentialsFromEnv` reads `GRAFANA_TOKEN`, a service account token sent as `Authorization: Bearer`. Without one (a blank token counts as unset) it reads `GRAFANA_USER` and `GRAFANA_PASSWORD`, sent as HTTP Basic. Optional: `GRAFANA_URL` (default `http://localhost:3000`), `GRAFANA_ORG_ID`, a positive whole number, and `GRAFANA_NAMESPACE` (see [Namespaces](#namespaces)). The layer checks them when it is built, and fails with `ConfigError` for a malformed value.
 
 A Grafana Cloud stack takes service account tokens only. User names and passwords are for self-hosted Grafana.
 

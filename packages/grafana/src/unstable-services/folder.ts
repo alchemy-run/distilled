@@ -7,14 +7,14 @@ import { paginateCursor } from "../pagination.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -264,7 +264,7 @@ export const hybridSearchFolders: API.OperationMethod<
   HybridSearchFoldersRequest,
   HybridSearchResults,
   HybridSearchFoldersError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<HybridSearchFoldersRequest>,
   output: __S(10, __c0, 10) as any as S.Schema<HybridSearchResults>,
@@ -282,7 +282,7 @@ export const searchFolders: API.PaginatedOperationMethod<
   SearchFoldersRequest,
   SearchResults,
   SearchFoldersError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({

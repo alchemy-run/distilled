@@ -7,14 +7,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -897,7 +897,7 @@ export const createPlugin: API.OperationMethod<
   CreatePluginRequest,
   Plugin,
   CreatePluginError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreatePluginRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
@@ -915,7 +915,7 @@ export const deletecollectionPlugin: API.OperationMethod<
   DeletecollectionPluginRequest,
   Status,
   DeletecollectionPluginError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeletecollectionPluginRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
@@ -933,7 +933,7 @@ export const deletePlugin: API.OperationMethod<
   DeletePluginRequest,
   Status,
   DeletePluginError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeletePluginRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
@@ -951,7 +951,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(451, __c14, 3) as any as S.Schema<APIResourceList>,
@@ -965,17 +965,21 @@ export const getAPIResources: API.OperationMethod<
 
 export type GetMetaError = GrafanaApisOpError;
 /** read the specified Meta */
-export const getMeta: API.OperationMethod<GetMetaRequest, Meta, GetMetaError, GrafanaOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(480, __c15, 0) as any as S.Schema<GetMetaRequest>,
-    output: __S(555, __c17, 11) as any as S.Schema<Meta>,
-    errors: [],
-    serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaApisProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetMeta",
-  }));
+export const getMeta: API.OperationMethod<
+  GetMetaRequest,
+  Meta,
+  GetMetaError,
+  GrafanaApisOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c15, 0) as any as S.Schema<GetMetaRequest>,
+  output: __S(555, __c17, 11) as any as S.Schema<Meta>,
+  errors: [],
+  serviceErrors: GrafanaServiceErrors,
+  protocol: GrafanaApisProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMeta",
+}));
 
 export type GetMetaStatusError = GrafanaApisOpError;
 /** read status of the specified Meta */
@@ -983,7 +987,7 @@ export const getMetaStatus: API.OperationMethod<
   GetMetaStatusRequest,
   Meta,
   GetMetaStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<GetMetaStatusRequest>,
   output: __S(555, __c17, 11) as any as S.Schema<Meta>,
@@ -1001,7 +1005,7 @@ export const getPlugin: API.OperationMethod<
   GetPluginRequest,
   Plugin,
   GetPluginError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<GetPluginRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
@@ -1019,7 +1023,7 @@ export const getPluginStatus: API.OperationMethod<
   GetPluginStatusRequest,
   Plugin,
   GetPluginStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<GetPluginStatusRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
@@ -1037,7 +1041,7 @@ export const listMeta2: API.OperationMethod<
   ListMetaRequest,
   MetaList,
   ListMeta2Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListMetaRequest>,
   output: __S(674, __c21, 2) as any as S.Schema<MetaList>,
@@ -1055,7 +1059,7 @@ export const listPlugin: API.OperationMethod<
   ListPluginRequest,
   PluginList,
   ListPluginError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<ListPluginRequest>,
   output: __S(706, __c22, 2) as any as S.Schema<PluginList>,
@@ -1073,7 +1077,7 @@ export const replaceMetaStatus: API.OperationMethod<
   ReplaceMetaStatusRequest,
   Meta,
   ReplaceMetaStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ReplaceMetaStatusRequest>,
   output: __S(555, __c17, 11) as any as S.Schema<Meta>,
@@ -1091,7 +1095,7 @@ export const replacePlugin: API.OperationMethod<
   ReplacePluginRequest,
   Plugin,
   ReplacePluginError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ReplacePluginRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
@@ -1109,7 +1113,7 @@ export const replacePluginStatus: API.OperationMethod<
   ReplacePluginStatusRequest,
   Plugin,
   ReplacePluginStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ReplacePluginStatusRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
@@ -1127,7 +1131,7 @@ export const updateMetaStatus: API.OperationMethod<
   UpdateMetaStatusRequest,
   Meta,
   UpdateMetaStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<UpdateMetaStatusRequest>,
   output: __S(555, __c17, 11) as any as S.Schema<Meta>,
@@ -1145,7 +1149,7 @@ export const updatePlugin: API.OperationMethod<
   UpdatePluginRequest,
   Plugin,
   UpdatePluginError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<UpdatePluginRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
@@ -1163,7 +1167,7 @@ export const updatePluginStatus: API.OperationMethod<
   UpdatePluginStatusRequest,
   Plugin,
   UpdatePluginStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<UpdatePluginStatusRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,

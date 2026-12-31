@@ -6,14 +6,14 @@ import { GrafanaServiceErrors } from "../errors.ts";
 import {
   GrafanaApisProtocol,
   type GrafanaApisOpError,
-  type GrafanaOpContext,
+  type GrafanaApisOpContext,
 } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaApisOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -793,7 +793,7 @@ export const createDummy: API.OperationMethod<
   CreateDummyRequest,
   Dummy,
   CreateDummyError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateDummyRequest>,
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
@@ -810,7 +810,7 @@ export const createNotificationquery: API.OperationMethod<
   CreateNotificationqueryRequest,
   CreateNotificationqueryResponse,
   CreateNotificationqueryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(163, __c5, 3) as any as S.Schema<CreateNotificationqueryRequest>,
   output: __S(170, __c5, 10) as any as S.Schema<CreateNotificationqueryResponse>,
@@ -827,7 +827,7 @@ export const createNotificationsqueryalerts: API.OperationMethod<
   CreateNotificationsqueryalertsRequest,
   CreateNotificationsqueryalertsResponse,
   CreateNotificationsqueryalertsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<CreateNotificationsqueryalertsRequest>,
   output: __S(385, __c12, 1) as any as S.Schema<CreateNotificationsqueryalertsResponse>,
@@ -845,7 +845,7 @@ export const deletecollectionDummy: API.OperationMethod<
   DeletecollectionDummyRequest,
   Status,
   DeletecollectionDummyError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeletecollectionDummyRequest>,
   output: __S(451, __c14, 3) as any as S.Schema<Status>,
@@ -863,7 +863,7 @@ export const deleteDummy: API.OperationMethod<
   DeleteDummyRequest,
   Status,
   DeleteDummyError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteDummyRequest>,
   output: __S(451, __c14, 3) as any as S.Schema<Status>,
@@ -880,7 +880,7 @@ export const getAlertstatehistory: API.OperationMethod<
   GetAlertstatehistoryRequest,
   GetAlertstatehistoryResponse,
   GetAlertstatehistoryError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetAlertstatehistoryRequest>,
   output: __S(545, __c17, 1) as any as S.Schema<GetAlertstatehistoryResponse>,
@@ -898,7 +898,7 @@ export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(579, __c18, 3) as any as S.Schema<APIResourceList>,
@@ -916,7 +916,7 @@ export const getDummy: API.OperationMethod<
   GetDummyRequest,
   Dummy,
   GetDummyError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<GetDummyRequest>,
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
@@ -934,7 +934,7 @@ export const getDummyStatus: API.OperationMethod<
   GetDummyStatusRequest,
   Dummy,
   GetDummyStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<GetDummyStatusRequest>,
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
@@ -952,7 +952,7 @@ export const listDummy: API.OperationMethod<
   ListDummyRequest,
   DummyList,
   ListDummyError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListDummyRequest>,
   output: __S(674, __c21, 2) as any as S.Schema<DummyList>,
@@ -970,7 +970,7 @@ export const listDummySearchV0alpha1: API.OperationMethod<
   ListDummySearchV0alpha1Request,
   SearchResults,
   ListDummySearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(236, __c7, 12) as any as S.Schema<ListDummySearchV0alpha1Request>,
   output: __S(244, __c7, 20) as any as S.Schema<SearchResults>,
@@ -988,7 +988,7 @@ export const replaceDummy: API.OperationMethod<
   ReplaceDummyRequest,
   Dummy,
   ReplaceDummyError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ReplaceDummyRequest>,
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
@@ -1006,7 +1006,7 @@ export const replaceDummyStatus: API.OperationMethod<
   ReplaceDummyStatusRequest,
   Dummy,
   ReplaceDummyStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ReplaceDummyStatusRequest>,
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
@@ -1024,7 +1024,7 @@ export const updateDummy: API.OperationMethod<
   UpdateDummyRequest,
   Dummy,
   UpdateDummyError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<UpdateDummyRequest>,
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
@@ -1042,7 +1042,7 @@ export const updateDummyStatus: API.OperationMethod<
   UpdateDummyStatusRequest,
   Dummy,
   UpdateDummyStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<UpdateDummyStatusRequest>,
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
