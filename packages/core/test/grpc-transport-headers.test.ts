@@ -20,7 +20,7 @@ vi.mock("cloudflare:sockets", () => ({
 
 const server = http2.createServer();
 server.on("session", () => connections.opened++);
-server.on("stream", (stream) => {
+server.on("stream", (stream: http2.ServerHttp2Stream) => {
   stream.respond({ ":status": 200 });
   stream.end();
 });
