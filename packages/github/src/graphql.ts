@@ -9374,7 +9374,7 @@ export interface EnterpriseIdentityProvider {
   readonly id: string;
   readonly idpCertificate: string | null;
   readonly issuer: string | null;
-  readonly recoveryCodes: ReadonlyArray<string> | null;
+  readonly recoveryCodes: ReadonlyArray<Redacted.Redacted<string>> | null;
   readonly signatureMethod: "RSA_SHA1" | "RSA_SHA256" | "RSA_SHA384" | "RSA_SHA512" | null;
   readonly ssoUrl: string | null;
 }
@@ -29087,7 +29087,7 @@ const EnterpriseIdentityProviderFields: TypeMeta["fields"] = {
   id: scalarField("id", { type: "ID!" }),
   idpCertificate: scalarField("idpCertificate", { type: "X509Certificate", check: "string" }),
   issuer: scalarField("issuer", { type: "String" }),
-  recoveryCodes: scalarField("recoveryCodes", { type: "[String!]" }),
+  recoveryCodes: scalarField("recoveryCodes", { sensitive: true, type: "[String!]" }),
   signatureMethod: scalarField("signatureMethod", {
     type: "SamlSignatureAlgorithm",
     check: "string",
