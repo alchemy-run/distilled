@@ -33,6 +33,7 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Equal from "effect/Equal";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 import * as Layer from "effect/Layer";
@@ -209,11 +210,16 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * - `MICROSOFT_GRAPH_API_BASE_URL` -- optional override of the API base URL.
  *
  * The bearer token wins when both are set. The environment is read, and the
- * tenant checked, once: when the layer is built.
+ * tenant checked, when the layer is built. Builds that read the same service
+ * principal share one token cache.
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ (() => {
-  // One token cache for the process: the environment names one identity.
-  let fromSecret: Effect.Effect<Config, CredentialsError, HttpClient.HttpClient> | undefined;
+  let kept:
+    | {
+        readonly config: ClientSecretConfig;
+        readonly resolve: Effect.Effect<Config, CredentialsError, HttpClient.HttpClient>;
+      }
+    | undefined;
   return Layer.effect(
     Credentials,
     Effect.gen(function* () {
@@ -237,18 +243,26 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
             "MICROSOFT_GRAPH_BEARER_TOKEN, or AZURE_TENANT_ID + AZURE_CLIENT_ID + AZURE_CLIENT_SECRET, environment variables are required",
         });
       }
-      if (fromSecret === undefined) {
-        const made = yield* clientSecretCredentials({
-          tenantId: env.tenantId.value,
-          clientId: env.clientId.value,
-          clientSecret: env.clientSecret.value,
-          authorityHost: Option.getOrUndefined(env.authorityHost),
-          apiBaseUrl: env.apiBaseUrl,
-        });
-        // A concurrent first build may have made one already; keep one.
-        fromSecret ??= made;
+      const config: ClientSecretConfig = {
+        tenantId: env.tenantId.value,
+        clientId: env.clientId.value,
+        clientSecret: env.clientSecret.value,
+        authorityHost: Option.getOrUndefined(env.authorityHost),
+        apiBaseUrl: env.apiBaseUrl,
+      };
+      if (
+        kept !== undefined &&
+        kept.config.tenantId === config.tenantId &&
+        kept.config.clientId === config.clientId &&
+        kept.config.authorityHost === config.authorityHost &&
+        kept.config.apiBaseUrl === config.apiBaseUrl &&
+        Equal.equals(kept.config.clientSecret, config.clientSecret)
+      ) {
+        return kept.resolve;
       }
-      return fromSecret;
+      const resolve = yield* clientSecretCredentials(config);
+      kept = { config, resolve };
+      return resolve;
     }),
   );
 })();
