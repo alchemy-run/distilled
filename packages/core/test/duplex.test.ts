@@ -382,18 +382,22 @@ describe("failures are typed", () => {
       }),
     ));
 
-  test("an event nested too deep to read fails its stream only", () =>
+  test("an event nested too deep to read is a failed item, and the connection goes on", () =>
     scoped(
       Effect.gen(function* () {
-        const { on, next, say, sayText } = yield* connectPeer();
+        const { on, next, say, sayText, hangUp } = yield* connectPeer();
         const depth = 200_000;
         const params = `${'{"child":'.repeat(depth)}{}${"}".repeat(depth)}`;
         yield* sayText(`{"jsonrpc":"2.0","method":"session/tree","params":${params}}`);
-        const error = yield* Effect.flip(on(Stream.runDrain(trees())));
-        expect(error).toEqual(new PeerError({ reason: "invalid session/tree" }));
+        yield* say({ method: "session/tree", params: { tree_name: "next" } });
         const fiber = yield* Effect.forkChild(on(newSession({ cwd: "/" })));
         yield* say({ id: (yield* next).id, result: { sessionId: "s" } });
         expect(yield* Fiber.join(fiber)).toEqual({ sessionId: "s" });
+        yield* hangUp;
+        expect(yield* on(Stream.runCollect(trees()))).toEqual([
+          Result.fail(new PeerError({ reason: "invalid session/tree" })),
+          Result.succeed({ name: "next" }),
+        ]);
       }),
     ));
 
