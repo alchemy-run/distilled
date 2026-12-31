@@ -1,5 +1,5 @@
 {
-  "description": "Convex CLI 1.52.0 lib/env.ts defines the nullable environment change list. lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse. On 2026-12-30 POST /api/update_environment_variables with a space in the name returned 400 EnvironmentVariableNameInvalid on a local backend. Removing a variable used by auth.config.js returned 400 AuthConfigMissingEnvironmentVariable. Removing a required variable declared in the app definition returned 400 RequiredEnvironmentVariable. See crates/local_backend/src/environment_variables.rs in convex/convex-backend for the shared handler. GetIndexesArgs in crates/local_backend/src/dashboard.rs uses camelCase. On local backend 26984c6 the documented component_id returned the root index for a child component. Only componentId returned the child index.",
+  "description": "Convex CLI 1.52.0 lib/env.ts defines the nullable environment change list. lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse. It only filters when both sessionId and clientRequestCounter are present. On 2026-12-31 the local backend returned all four entries with either filter alone, 400 for clientRequestCounter=null and 500 for sessionId=null with a counter. Omit absent query parameters instead of encoding null. On 2026-12-30 POST /api/update_environment_variables with a space in the name returned 400 EnvironmentVariableNameInvalid on a local backend. Removing a variable used by auth.config.js returned 400 AuthConfigMissingEnvironmentVariable. Removing a required variable declared in the app definition returned 400 RequiredEnvironmentVariable. See crates/local_backend/src/environment_variables.rs in convex/convex-backend for the shared handler. GetIndexesArgs in crates/local_backend/src/dashboard.rs uses camelCase. On local backend 26984c6 the documented component_id returned the root index for a child component. Only componentId returned the child index.",
   "patches": [
     {
       "op": "add",
@@ -97,9 +97,17 @@
       "value": "cursor"
     },
     {
+      "op": "remove",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/sessionId/traits/com.distilled.openapi#nullable"
+    },
+    {
       "op": "add",
       "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/sessionId/traits/smithy.api#httpQuery",
       "value": "sessionId"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/clientRequestCounter/traits/com.distilled.openapi#nullable"
     },
     {
       "op": "add",
@@ -124,7 +132,7 @@
             "code": 200
           },
           "smithy.api#unstable": {},
-          "smithy.api#documentation": "Read one batch of function logs. Pass newCursor on the next poll."
+          "smithy.api#documentation": "Read one batch of function logs. Pass both sessionId and clientRequestCounter to filter by request, or omit both. Pass newCursor on the next poll."
         }
       }
     },

@@ -24,15 +24,18 @@
 
 import { ConfigError } from "@distilled.cloud/core/errors";
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { getAnn, InvalidInput } from "@distilled.cloud/core/protocol-http";
 import {
   restProtocol,
   type RestErrorInfo,
   type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
+import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import { Credentials, DEFAULT_API_BASE_URL, type Config } from "./credentials.ts";
 import { ConvexParseError, UnknownConvexError, type ConvexServiceError } from "./errors.ts";
@@ -144,12 +147,35 @@ export const ConvexPublicCliProtocol = /*@__PURE__*/ restProtocol({
 });
 
 /** Component administration, logs, and snapshots on a deployment. */
-export const ConvexAdminProtocol = /*@__PURE__*/ restProtocol({
+const adminRest = /*@__PURE__*/ restProtocol({
   credentials: withToken,
   baseUrl: (creds) => deploymentBaseUrl(creds, ""),
   headers: (creds) => ({ Authorization: `Convex ${Redacted.value(creds.token)}` }),
   ...shared,
 });
+
+export const ConvexAdminProtocol: typeof adminRest = {
+  ...adminRest,
+  call(op, input) {
+    // Convex silently returns all logs if it receives only half a request ID.
+    const route = getAnn(op.inputAst, httpSymbol) as HttpTrait | undefined;
+    if (route?.uri === "/api/stream_function_logs" && Predicate.isObject(input)) {
+      const { sessionId, clientRequestCounter } = input;
+      if (
+        (sessionId !== undefined || clientRequestCounter !== undefined) &&
+        (typeof sessionId !== "string" || typeof clientRequestCounter !== "number")
+      )
+        return Effect.fail(
+          new InvalidInput({
+            member: typeof sessionId !== "string" ? "sessionId" : "clientRequestCounter",
+            message:
+              "Pass both sessionId and clientRequestCounter to filter function logs, or omit both.",
+          }),
+        );
+    }
+    return adminRest.call!(op, input);
+  },
+};
 
 /** Network checks use the deployment URL without sending credentials. */
 export type DiagnosticContext = ConvexOpContext;

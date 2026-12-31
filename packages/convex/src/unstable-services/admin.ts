@@ -262,8 +262,8 @@ export interface StartImportUploadResponse {
 }
 export interface StreamFunctionLogsRequest {
   cursor: number;
-  sessionId?: string | null | undefined;
-  clientRequestCounter?: number | null | undefined;
+  sessionId?: string | undefined;
+  clientRequestCounter?: number | undefined;
 }
 export type UdfTypeJson = "Query" | "Mutation" | "Action" | "HttpAction" | "Init";
 export type FunctionExecutionJsonCase0LogLinesList = Array<unknown>;
@@ -580,7 +580,7 @@ export const startImportUpload: API.OperationMethod<
 }));
 
 export type StreamFunctionLogsError = ConvexOpError;
-/** Read one batch of function logs. Pass newCursor on the next poll. */
+/** Read one batch of function logs. Pass both sessionId and clientRequestCounter to filter by request, or omit both. Pass newCursor on the next poll. */
 export const streamFunctionLogs: API.OperationMethod<
   StreamFunctionLogsRequest,
   StreamUdfExecutionResponse,
@@ -832,8 +832,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cursor: S.Number.pipe(T.Query()),
-          sessionId: S.optional(S.NullOr(S.String).pipe(T.Query())),
-          clientRequestCounter: S.optional(S.NullOr(S.Number).pipe(T.Query())),
+          sessionId: S.optional(S.String.pipe(T.Query())),
+          clientRequestCounter: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/stream_function_logs", code: 200 })),
       ).annotate({ identifier: "StreamFunctionLogsRequest" });
     case 1:

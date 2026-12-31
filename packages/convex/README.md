@@ -120,7 +120,9 @@ also covers calls in Convex CLI 1.52.0 that the specifications omit, including
 preview authorization, snapshot transfers and local deployment management.
 
 `Admin.streamFunctionLogs({ cursor })` returns a batch of entries and the
-next cursor. Check `entry.kind === "Completion"` before reading
+next cursor. To read logs for one request, pass `{ cursor, sessionId, clientRequestCounter }`.
+Supplying only one filter or passing `null` fails with `InvalidInput` before the SDK sends a request.
+Check `entry.kind === "Completion"` before reading
 `entry.usageStats` or `entry.occInfo`. Progress entries have no final counts.
 Convex publishes the [log schemas](https://github.com/convex/convex-backend/blob/main/npm-packages/convex/function-logs-openapi.json)
 separately from the dashboard routes.
