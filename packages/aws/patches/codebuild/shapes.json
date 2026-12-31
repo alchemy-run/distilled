@@ -1,0 +1,10 @@
+{
+  "description": "CodeBuild: Webhook.secret is the secret token of the repository's webhook (CodeBuild API reference, Webhook), and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.codebuild#Webhook/members/secret/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}
