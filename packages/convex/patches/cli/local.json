@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/localDeployment/bigBrain.ts and lib/localDeployment/dashboard.ts send these local project and optional event requests. The CLI management spec omits them. Self-hosted dashboard events can run without a Convex login. The CLI bigBrainFetch helper adds Authorization only if present. The CLI declares eventFields as an optional Record<string, unknown>. lib/localDeployment/dashboard.ts uses the same persistent anonymous identifier as CLI login. Mark selfHostedUuid sensitive too.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/localDeployment/bigBrain.ts and lib/localDeployment/dashboard.ts send these local project and optional event requests. The CLI management spec omits them. Self-hosted dashboard events can run without a Convex login. The CLI bigBrainFetch helper adds Authorization only if present. The CLI declares eventFields as an optional Record<string, unknown>. lib/localDeployment/dashboard.ts uses the same persistent anonymous identifier as CLI login. Mark selfHostedUuid sensitive too. A 503 or a dropped response caused three attempts in a mock transport. Send each start request and each self-hosted event once to avoid repeated allocations or duplicate telemetry.",
   "patches": [
     {
       "op": "add",
@@ -219,7 +219,10 @@
             "uri": "/api/local_deployment/start",
             "code": 200
           },
-          "smithy.api#unstable": {}
+          "smithy.api#unstable": {},
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
         }
       }
     },
@@ -455,7 +458,10 @@
             "code": 200
           },
           "smithy.api#unstable": {},
-          "smithy.api#auth": []
+          "smithy.api#auth": [],
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
         }
       }
     },

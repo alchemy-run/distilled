@@ -30,10 +30,21 @@ const isBeta = (op: Record<string, any>): boolean =>
   Array.isArray(op.tags) && op.tags.includes("beta");
 
 // The CLI and dashboard use separate API roots. Keep their routes out of the stable API.
-const internal = (name: string, file: string, serviceName: string, prefix: string) => ({
+const internal = (
+  name: string,
+  file: string,
+  serviceName: string,
+  prefix: string,
+  operationNames?: Record<string, string>,
+) => ({
   name,
   specPath: `specs/spec-mirror-convex/specs/${file}-openapi.json`,
-  options: { namespace: "com.convex." + name, serviceName, unstableOperation: () => true },
+  options: {
+    namespace: "com.convex." + name,
+    serviceName,
+    operationNames,
+    unstableOperation: () => true,
+  },
   preprocess(spec: { paths: Record<string, unknown> }) {
     spec.paths = Object.fromEntries(
       Object.entries(spec.paths).map(([path, item]) => [prefix + path, item]),
@@ -49,7 +60,9 @@ await runOpenApiConvert({
   specs: [
     internal("cli", "cli-management", "ConvexCli", "/api"),
     internal("dashboard", "dashboard-management", "ConvexDashboard", "/api/dashboard"),
-    internal("admin", "dashboard-deployment", "ConvexAdmin", "/api"),
+    internal("admin", "dashboard-deployment", "ConvexAdmin", "/api", {
+      "GET /api/shapes2": "getTableShapes",
+    }),
     {
       name: "management",
       specPath: "specs/spec-mirror-convex/specs/management-openapi.json",

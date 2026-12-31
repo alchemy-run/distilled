@@ -243,6 +243,11 @@ export interface GetInstanceNameResponse {
   /** Media type of the body, from the response's `Content-Type` header (e.g. `image/jpeg`). */
   contentType?: string | undefined;
 }
+export interface GetTableShapesRequest {
+  /** Component ID to get shapes for */
+  component?: string | undefined;
+}
+export type GetTableShapesResponse = unknown;
 export interface PerformImportRequest {
   importId: string;
 }
@@ -251,11 +256,6 @@ export interface RequestZipExportRequest {
   includeStorage: boolean;
 }
 export interface RequestZipExportResponse {}
-export interface Shapes2Request {
-  /** Component ID to get shapes for */
-  component?: string | undefined;
-}
-export type Shapes2Response = unknown;
 export interface StartImportUploadRequest {}
 export interface StartImportUploadResponse {
   uploadToken: Redacted.Redacted<string>;
@@ -508,6 +508,24 @@ export const getInstanceName: API.OperationMethod<
   span: "GetInstanceName",
 }));
 
+export type GetTableShapesError = ConvexOpError;
+/** Get table shapes Returns the schema shapes for all tables in the specified component. */
+export const getTableShapes: API.OperationMethod<
+  GetTableShapesRequest,
+  GetTableShapesResponse,
+  GetTableShapesError,
+  ConvexOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<GetTableShapesRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<GetTableShapesResponse>,
+  errors: [],
+  serviceErrors: ConvexServiceErrors,
+  protocol: ConvexAdminProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTableShapes",
+}));
+
 export type PerformImportError = InvalidImport | ConvexOpError;
 export const performImport: API.OperationMethod<
   PerformImportRequest,
@@ -515,7 +533,7 @@ export const performImport: API.OperationMethod<
   PerformImportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<PerformImportRequest>,
+  input: __S(96, __c12, 0) as any as S.Schema<PerformImportRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<PerformImportResponse>,
   errors: [InvalidImport],
   serviceErrors: ConvexServiceErrors,
@@ -532,7 +550,7 @@ export const requestZipExport: API.OperationMethod<
   RequestZipExportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<RequestZipExportRequest>,
+  input: __S(104, __c13, 0) as any as S.Schema<RequestZipExportRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RequestZipExportResponse>,
   errors: [ExportInProgress],
   serviceErrors: ConvexServiceErrors,
@@ -541,24 +559,6 @@ export const requestZipExport: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "RequestZipExport",
   retryPolicy: { maxAttempts: 1 },
-}));
-
-export type Shapes2Error = ConvexOpError;
-/** Get table shapes Returns the schema shapes for all tables in the specified component. */
-export const shapes2: API.OperationMethod<
-  Shapes2Request,
-  Shapes2Response,
-  Shapes2Error,
-  ConvexOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<Shapes2Request>,
-  output: __S(105, __c13, 1) as any as S.Schema<Shapes2Response>,
-  errors: [],
-  serviceErrors: ConvexServiceErrors,
-  protocol: ConvexAdminProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Shapes2",
 }));
 
 export type StartImportUploadError = ConvexOpError;
@@ -783,9 +783,13 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          importId: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/api/perform_import", code: 200 })),
-      ).annotate({ identifier: "PerformImportRequest" });
+          component: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/shapes2", code: 200 })),
+      ).annotate({ identifier: "GetTableShapesRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetTableShapesResponse",
+      });
   }
 }
 function __c12(j: number): any {
@@ -793,9 +797,9 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          includeStorage: S.Boolean.pipe(T.Query()),
-        }).pipe(T.Http({ method: "POST", uri: "/api/export/request/zip", code: 200 })),
-      ).annotate({ identifier: "RequestZipExportRequest" });
+          importId: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/api/perform_import", code: 200 })),
+      ).annotate({ identifier: "PerformImportRequest" });
   }
 }
 function __c13(j: number): any {
@@ -803,13 +807,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          component: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/shapes2", code: 200 })),
-      ).annotate({ identifier: "Shapes2Request" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "Shapes2Response",
-      });
+          includeStorage: S.Boolean.pipe(T.Query()),
+        }).pipe(T.Http({ method: "POST", uri: "/api/export/request/zip", code: 200 })),
+      ).annotate({ identifier: "RequestZipExportRequest" });
   }
 }
 function __c14(j: number): any {

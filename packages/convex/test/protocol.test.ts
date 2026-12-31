@@ -4,6 +4,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Redacted from "effect/Redacted";
 import { expect, test } from "vitest";
 import { Credentials, fromDeployment } from "../src/credentials.ts";
+import * as Deployment from "../src/services/deployment.ts";
 import * as Admin from "../src/unstable-services/admin.ts";
 import * as Cli from "../src/unstable-services/cli.ts";
 
@@ -52,4 +53,27 @@ test("route public, management and deployment requests without forwarding creden
     ["deployment.test", "Convex key"],
     ["deployment.test", undefined],
   ]);
+});
+
+test("both deployment APIs preserve the server's diagnostic and response body", async () => {
+  const body = { code: "InvalidAuthConfig", message: "Invalid JWKS URL in the auth config." };
+  const client = HttpClient.make((request) =>
+    Effect.succeed(HttpClientResponse.fromWeb(request, Response.json(body, { status: 400 }))),
+  );
+  const changes = [{ name: "ISSUER", value: null }];
+  const errors = await Effect.runPromise(
+    Effect.gen(function* () {
+      const versioned = yield* Effect.flip(Deployment.patchEnvironmentVariables({ changes }));
+      const admin = yield* Effect.flip(Admin.updateEnvironmentVariables({ changes }));
+      return [versioned, admin];
+    }).pipe(
+      Effect.provideService(HttpClient.HttpClient, client),
+      Effect.provide(
+        fromDeployment({ url: "https://deployment.test", token: Redacted.make("key") }),
+      ),
+    ),
+  );
+  for (const error of errors) {
+    expect(error).toMatchObject({ _tag: "BadRequest", message: body.message, body });
+  }
 });

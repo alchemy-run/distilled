@@ -1,5 +1,5 @@
 {
-  "description": "Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/lib/login.ts) uses Issuer.discover, deviceAuthorization and handle.poll with public client authentication. Its bundled openid-client submits form-encoded client_id and scope=openid, then client_id, device_code and the RFC 8628 grant type. On 2026-12-30 GET https://auth.convex.dev/.well-known/openid-configuration advertised the two endpoints. POST /oauth2/device_authorization returned 200 with device_code, user_code, verification_uri, verification_uri_complete, expires_in and interval. The first poll after the interval returned HTTP 400 with error authorization_pending. Success fields follow RFC 8628 section 3.5, RFC 6749 section 5.1 and the CLI token reader. Keep codes, the complete verification URL and tokens sensitive. The CLI handles access_denied and expired_token in lib/login.ts. Its bundled openid-client also handles slow_down. See https://www.rfc-editor.org/rfc/rfc8628.html#section-3.5 and RFC 6749 section 5.2 for the HTTP 400 responses.",
+  "description": "Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/lib/login.ts) uses Issuer.discover, deviceAuthorization and handle.poll with public client authentication. Its bundled openid-client submits form-encoded client_id and scope=openid, then client_id, device_code and the RFC 8628 grant type. On 2026-12-30 GET https://auth.convex.dev/.well-known/openid-configuration advertised the two endpoints. POST /oauth2/device_authorization returned 200 with device_code, user_code, verification_uri, verification_uri_complete, expires_in and interval. The first poll after the interval returned HTTP 400 with error authorization_pending. Success fields follow RFC 8628 section 3.5, RFC 6749 section 5.1 and the CLI token reader. Keep codes, the complete verification URL and tokens sensitive. A 503 or a dropped response caused three attempts in a mock transport. Send each device request once so the caller controls the polling interval and a code is never automatically exchanged twice.",
   "patches": [
     {
       "op": "add",
@@ -236,7 +236,10 @@
             "code": 200,
             "contentType": "form-urlencoded"
           },
-          "smithy.api#documentation": "Request a device code. The CLI sends scope openid. Show the user the verification URL and user code, and keep the device code private."
+          "smithy.api#documentation": "Request a device code. The CLI sends scope openid. Show the user the verification URL and user code, and keep the device code private.",
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
         }
       }
     },
@@ -285,84 +288,6 @@
             }
           ],
           "smithy.api#documentation": "The user has not completed device authorization. Wait for the polling interval before checking again."
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.cli#SlowDown",
-      "value": {
-        "type": "structure",
-        "members": {
-          "message": {
-            "target": "smithy.api#String",
-            "traits": {}
-          }
-        },
-        "traits": {
-          "smithy.api#error": "client",
-          "smithy.api#httpError": 400,
-          "com.distilled.openapi#errorMatchers": [
-            {
-              "status": 400,
-              "body": {
-                "/error": "slow_down"
-              }
-            }
-          ],
-          "smithy.api#documentation": "Increase the polling interval by five seconds for this and all later requests."
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.cli#AccessDenied",
-      "value": {
-        "type": "structure",
-        "members": {
-          "message": {
-            "target": "smithy.api#String",
-            "traits": {}
-          }
-        },
-        "traits": {
-          "smithy.api#error": "client",
-          "smithy.api#httpError": 400,
-          "com.distilled.openapi#errorMatchers": [
-            {
-              "status": 400,
-              "body": {
-                "/error": "access_denied"
-              }
-            }
-          ],
-          "smithy.api#documentation": "The user denied device authorization. Stop polling."
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.cli#ExpiredToken",
-      "value": {
-        "type": "structure",
-        "members": {
-          "message": {
-            "target": "smithy.api#String",
-            "traits": {}
-          }
-        },
-        "traits": {
-          "smithy.api#error": "client",
-          "smithy.api#httpError": 400,
-          "com.distilled.openapi#errorMatchers": [
-            {
-              "status": 400,
-              "body": {
-                "/error": "expired_token"
-              }
-            }
-          ],
-          "smithy.api#documentation": "The device code expired. Stop polling."
         }
       }
     },
@@ -456,15 +381,6 @@
         "errors": [
           {
             "target": "com.convex.cli#AuthorizationPending"
-          },
-          {
-            "target": "com.convex.cli#SlowDown"
-          },
-          {
-            "target": "com.convex.cli#AccessDenied"
-          },
-          {
-            "target": "com.convex.cli#ExpiredToken"
           }
         ],
         "traits": {
@@ -477,7 +393,10 @@
             "code": 200,
             "contentType": "form-urlencoded"
           },
-          "smithy.api#documentation": "Exchange a device code once. Respect the issuer's polling interval and expiry."
+          "smithy.api#documentation": "Exchange a device code once. Respect the issuer's polling interval and expiry.",
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
         }
       }
     },

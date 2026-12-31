@@ -1,5 +1,5 @@
 {
-  "description": "Mark secrets sensitive. Log stream request arguments are safe to mark inside union cases, because the protocol unwraps Redacted anywhere in a request; convert already marks `apiKey`, so this adds `ddApiKey` and `dsn`. Responses are different: union cases decode opaque, so a Redacted type there is false. `hmacSecret` in create responses and configs stays a plain string for callers to wrap. The rotated webhook secret decodes as Redacted.",
+  "description": "Mark secrets sensitive. Log stream request arguments are safe to mark inside union cases, because the protocol unwraps Redacted anywhere in a request; convert already marks `apiKey`, so this adds `ddApiKey` and `dsn`. Responses are different: union cases decode opaque, so a Redacted type there is false. `hmacSecret` in create responses and configs stays a plain string for callers to wrap. The rotated webhook secret decodes as Redacted. The deployment spec allows secrets in PATCH /environment_variables. A debug trace of changes: [{ name: \"KEY\", value: \"example\" }] printed the value on input. Mark the list sensitive so debug logs omit the changes without changing the public input type.",
   "patches": [
     {
       "op": "add",
@@ -24,6 +24,11 @@
     {
       "op": "add",
       "path": "/shapes/com.convex.deployment#UpdateLogStreamArgsCase3/members/dsn/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.deployment#PatchEnvironmentVariablesRequest/members/changes/traits/smithy.api#sensitive",
       "value": {}
     }
   ]

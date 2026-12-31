@@ -160,14 +160,18 @@ const previewIndexes = (token: Redacted.Redacted<string>) =>
 
 `Cli.authorizePreview` distinguishes a missing preview (`PreviewNotFound`)
 from a missing project (`ProjectNotFound`). Only the first is a reason to
-consider creating a preview with `Cli.claimPreviewDeployment`. Use
-`Convex.Retry.none` to disable automatic retries and check the outcome
-before repeating a create request after a lost reply.
+consider creating a preview with `Cli.claimPreviewDeployment`.
 
-`Admin.startImportUpload`, `Admin.finishImportUpload` and
-`Admin.requestZipExport` make one attempt by default. If you lose the
-reply, check the deployment before trying again. Convex may already have
-started the import or export.
+Preview claims, provisioning, team and subscription creation, backup requests,
+secret rotation and the three snapshot calls (`Admin.startImportUpload`,
+`Admin.finishImportUpload` and `Admin.requestZipExport`) make one attempt by
+default. If the reply is lost, check what Convex created before trying again.
+Reads still retry transient failures. Use `Convex.Retry.none` to opt out.
+
+When Convex rejects a configuration change, the error keeps the server's
+message and response body. For example, a `BadRequest` with code
+`InvalidAuthConfig` can explain which URL is invalid. A message from your
+own auth code may include a value it read. Check it before logging it.
 
 ### Device login and Vercel deployments
 
@@ -184,11 +188,10 @@ ID for both requests.
    device login. Show the verification URL and user code to the person
    signing in. Keep the device code private.
 3. `Cli.exchangeDeviceCode({ clientId, deviceCode, grantType: "urn:ietf:params:oauth:grant-type:device_code" })`
-   checks once. On `AuthorizationPending`, wait for the polling interval.
-   On `SlowDown`, add five seconds to this and all later intervals.
-   Stop on other errors, including `AccessDenied` and `ExpiredToken`.
-   Use `Convex.Retry.none` so your application controls the
-   [polling interval](https://www.rfc-editor.org/rfc/rfc8628.html#section-3.5).
+   makes one attempt. On `AuthorizationPending`, wait for the polling interval.
+   If Convex sends a `BadRequest` with `error` set to `slow_down` in its body,
+   [add five seconds](https://www.rfc-editor.org/rfc/rfc8628.html#section-3.5)
+   to this and all later intervals. Stop on other OAuth errors.
 4. To create a personal access token for a named device, provide
    `Convex.fromToken(result.accessToken)` to
    `Management.createPersonalAccessToken({ name })` after approval.

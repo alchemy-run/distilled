@@ -1,5 +1,5 @@
 {
-  "description": "Convex Cloud, 2026-12-30. Looking up a deleted project by slug returned 404 ProjectNotFound. WorkOS health returned 400 WorkOSEnvironmentNotProvisioned without an integration and 404 DeploymentNotFound after deletion. The official dashboard (https://github.com/convex/convex-backend/tree/498db5e0870533a655ac14645be910300c2ac72c/npm-packages/dashboard/src/) checks response codes in pages/invite/[inviteId].tsx, pages/verify.tsx, components/teamSettings/integrations/WorkOSTeamIntegrationCard.tsx and components/teamSettings/teamAuthentication/ReviewDirectoryChanges.tsx. Listing staged members on a team without directory sync returned 404 DirectoryNotConfigured, as described in api/directorySync.ts. Match codes only on the calls that report them.",
+  "description": "Convex Cloud, 2026-12-30. Looking up a deleted project by slug returned 404 ProjectNotFound. WorkOS health returned 400 WorkOSEnvironmentNotProvisioned without an integration and 404 DeploymentNotFound after deletion. Listing staged members on a team without directory sync returned 404 DirectoryNotConfigured.",
   "patches": [
     {
       "op": "add",
@@ -41,116 +41,6 @@
             {
               "body": {
                 "/code": "DirectoryNotConfigured"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.dashboard#EmailAlreadyExists",
-      "value": {
-        "type": "structure",
-        "members": {
-          "message": {
-            "target": "smithy.api#String"
-          }
-        },
-        "traits": {
-          "smithy.api#error": "client",
-          "com.distilled.openapi#errorMatchers": [
-            {
-              "body": {
-                "/code": "EmailAlreadyExists"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.dashboard#EmailNotVerified",
-      "value": {
-        "type": "structure",
-        "members": {
-          "message": {
-            "target": "smithy.api#String"
-          }
-        },
-        "traits": {
-          "smithy.api#error": "client",
-          "com.distilled.openapi#errorMatchers": [
-            {
-              "body": {
-                "/code": "EmailNotVerified"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.dashboard#InvalidVerificationCode",
-      "value": {
-        "type": "structure",
-        "members": {
-          "message": {
-            "target": "smithy.api#String"
-          }
-        },
-        "traits": {
-          "smithy.api#error": "client",
-          "com.distilled.openapi#errorMatchers": [
-            {
-              "body": {
-                "/code": "InvalidVerificationCode"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.dashboard#InvitationNotFound",
-      "value": {
-        "type": "structure",
-        "members": {
-          "message": {
-            "target": "smithy.api#String"
-          }
-        },
-        "traits": {
-          "smithy.api#error": "client",
-          "com.distilled.openapi#errorMatchers": [
-            {
-              "body": {
-                "/code": "InvitationNotFound"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.dashboard#MemberAlreadyOnTeam",
-      "value": {
-        "type": "structure",
-        "members": {
-          "message": {
-            "target": "smithy.api#String"
-          }
-        },
-        "traits": {
-          "smithy.api#error": "client",
-          "com.distilled.openapi#errorMatchers": [
-            {
-              "body": {
-                "/code": "MemberAlreadyOnTeam"
               }
             }
           ]
@@ -205,43 +95,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.convex.dashboard#WorkosAccountAlreadyExistsWithThisEmail",
-      "value": {
-        "type": "structure",
-        "members": {
-          "message": {
-            "target": "smithy.api#String"
-          }
-        },
-        "traits": {
-          "smithy.api#error": "client",
-          "com.distilled.openapi#errorMatchers": [
-            {
-              "body": {
-                "/code": "WorkosAccountAlreadyExistsWithThisEmail"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.dashboard#AcceptInvitation/errors",
-      "value": [
-        {
-          "target": "com.convex.dashboard#EmailNotVerified"
-        },
-        {
-          "target": "com.convex.dashboard#InvitationNotFound"
-        },
-        {
-          "target": "com.convex.dashboard#MemberAlreadyOnTeam"
-        }
-      ]
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.convex.dashboard#GetProjectBySlug/errors",
       "value": [
         {
@@ -267,27 +120,6 @@
       "value": [
         {
           "target": "com.convex.dashboard#DirectoryNotConfigured"
-        }
-      ]
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.dashboard#ProvisionAssociatedWorkosTeam/errors",
-      "value": [
-        {
-          "target": "com.convex.dashboard#WorkosAccountAlreadyExistsWithThisEmail"
-        }
-      ]
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.convex.dashboard#VerifyProfileEmail/errors",
-      "value": [
-        {
-          "target": "com.convex.dashboard#EmailAlreadyExists"
-        },
-        {
-          "target": "com.convex.dashboard#InvalidVerificationCode"
         }
       ]
     }

@@ -2758,7 +2758,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(233, __c29, 1),
+          changes: __S(233, __c29, 1).pipe(T.SensitiveValue({})),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/environment_variables", code: 200 })),
       ).annotate({ identifier: "PatchEnvironmentVariablesRequest" });
