@@ -1887,6 +1887,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             "set `clientStreams: true` on the SdkSpec only if its protocol implements `duplex`",
         );
       }
+      if (streamsRequests && STREAM_WHEN_TRAIT in (ctx.op.def.traits ?? {})) {
+        throw new Error(`${ctx.op.id}: client streaming is incompatible with streamWhen`);
+      }
       if (streamsRequests && !streamsOutput(ctx.op.def.traits)) {
         throw new Error(
           `${ctx.op.id}: client streaming with one response is not supported yet; ` +

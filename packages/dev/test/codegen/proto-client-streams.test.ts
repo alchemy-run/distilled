@@ -3,7 +3,11 @@ import { chunkSchemas } from "../../src/codegen/chunk.ts";
 import { datafyOperations } from "../../src/codegen/datafy.ts";
 import { dedupeSchemas } from "../../src/codegen/dedupe.ts";
 import { generateService, RETRY_POLICY_TRAIT, type SdkSpec } from "../../src/codegen/generator.ts";
-import { CLIENT_STREAMING_TRAIT, SERVER_STREAMING_TRAIT } from "../../src/codegen/members.ts";
+import {
+  CLIENT_STREAMING_TRAIT,
+  SERVER_STREAMING_TRAIT,
+  STREAM_WHEN_TRAIT,
+} from "../../src/codegen/members.ts";
 import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "../../src/codegen/prelude.ts";
 import { privatizeSchemas } from "../../src/codegen/privatize.ts";
 import {
@@ -225,6 +229,47 @@ describe("generator: bidirectional operations", () => {
       /client streaming with one response/,
     );
   });
+
+  test.each([
+    ["Unary", true, "streamable"],
+    ["Bidi", false, "bidi"],
+    ["Client", false, "client-only"],
+    ["Client", true, "incompatible"],
+    ["Bidi", true, "incompatible"],
+  ] as const)(
+    "generator cardinality %s with streamWhen=%s is %s",
+    (name, conditional, expected) => {
+      const model = only([name]);
+      const id = `com.card#${name}`;
+      const op = model.shapes[id]!;
+      if (conditional) {
+        op.traits = {
+          ...op.traits,
+          [STREAM_WHEN_TRAIT]: { input: { data: "QQ==" }, items: op.output.target },
+        };
+      }
+      const table = protoDescriptors([file], {
+        collectServerStreams: true,
+        collectClientStreams: true,
+      });
+      expect(() => assertDescriptorsCover([model], table)).not.toThrow();
+      const generate = () => generateService(model, { ...spec, clientStreams: true }).code;
+      switch (expected) {
+        case "streamable":
+          expect(generate()).toContain("API.makeStreamable(");
+          break;
+        case "bidi":
+          expect(generate()).toContain("API.makeBidiStreaming(");
+          break;
+        case "client-only":
+          expect(generate).toThrow(/client streaming with one response/);
+          break;
+        case "incompatible":
+          expect(generate).toThrow(`${id}: client streaming is incompatible with streamWhen`);
+          break;
+      }
+    },
+  );
 
   test("the post-passes keep a bidirectional operation and the schemas it uses", () => {
     const code = [
