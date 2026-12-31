@@ -487,6 +487,14 @@ export interface OpenApiConvertOptions {
    */
   readonly constEnums?: boolean;
   /**
+   * Read an object's own members beside a `oneOf`/`anyOf` (`{ properties,
+   * oneOf: [A, B] }`) as members of every arm: a union of A and B, each with
+   * them. In a request body the arms stay a union, sent as the whole body.
+   * Default false: a union keeps only what its arms declare, and a request
+   * body becomes one object with every arm's members optional.
+   */
+  readonly unionBases?: boolean;
+  /**
    * Names for the hosts an OpenAPI 3 operation (or its path item) declares
    * in its own `servers`, keyed by that URL. An operation on a named host
    * carries the name as `smithy.api#http.server` (`T.Http({ server })`), and
@@ -699,6 +707,7 @@ interface Ctx {
   readonly sensitivePatterns: readonly RegExp[];
   readonly notSecretNouns: ReadonlySet<string>;
   readonly binaryTypes: boolean;
+  readonly unionBases: boolean;
   /**
    * The operation being converted, by its final and its upstream name. Shapes
    * inline in the operation are named from the final one, which
@@ -1195,6 +1204,29 @@ const stringEnumMembers = (values: readonly string[]): Record<string, any> => {
   return members;
 };
 
+/** Whether a union arm can carry an object's members: an object, or only constraints on one. */
+const isObjectBranch = (ctx: Ctx, branch: any, depth = 0): boolean => {
+  const r = deref(ctx, branch);
+  if (!r || typeof r !== "object" || depth > MAX_SCHEMA_DEPTH) return false;
+  if (r.const !== undefined || r.enum !== undefined) return false;
+  const branches = r.oneOf ?? r.anyOf;
+  if (Array.isArray(branches)) return branches.every((b) => isObjectBranch(ctx, b, depth + 1));
+  return r.type === undefined || typeOf(r) === "object";
+};
+
+/**
+ * What a schema declares beside its `oneOf`/`anyOf`, as an object every arm
+ * extends; `undefined` when it declares no members, or an arm is no object.
+ */
+const unionBase = (ctx: Ctx, def: any): any => {
+  if (!ctx.unionBases) return undefined;
+  const { description: _description, oneOf, anyOf, ...base } = deref(ctx, def) ?? {};
+  const branches = oneOf ?? anyOf;
+  if (!Array.isArray(branches)) return undefined;
+  if (Object.keys(flattenObject(ctx, base).properties).length === 0) return undefined;
+  return branches.every((b) => isNullBranch(ctx, b) || isObjectBranch(ctx, b)) ? base : undefined;
+};
+
 const stringBranchLiterals = (ctx: Ctx, branch: any): readonly string[] | undefined => {
   const r = deref(ctx, branch);
   if (!r || typeof r !== "object") return undefined;
@@ -1338,8 +1370,16 @@ const convertSchema = (
       else real.push(b);
     }
     if (real.length === 0) return inline(PRELUDE.Document, nullable);
+    const base = unionBase(ctx, def);
+    // The arm goes first: of a member both declare, its own is the narrower.
+    const withBase = (b: any): any => {
+      if (base === undefined) return b;
+      const { description, oneOf, anyOf, ...own } = deref(ctx, b);
+      const arms = oneOf ?? anyOf;
+      return { description, ...(arms ? { oneOf: arms } : {}), allOf: [own, base] };
+    };
     if (real.length === 1) {
-      const r = convertSchema(ctx, real[0], hint, depth + 1, dir, reservedId);
+      const r = convertSchema(ctx, withBase(real[0]), hint, depth + 1, dir, reservedId);
       return { target: r.target, nullable: nullable || r.nullable };
     }
     // Distinct branches → a union shape. Members are synthesized case names;
@@ -1351,7 +1391,7 @@ const convertSchema = (
         typeof b?.$ref === "string"
           ? pascal(String(b.$ref).split("/").pop() ?? `Case${i}`)
           : `Case${i}`;
-      const r = convertSchema(ctx, b, `${hint}${branchName}`, depth + 1, dir);
+      const r = convertSchema(ctx, withBase(b), `${hint}${branchName}`, depth + 1, dir);
       if (seenTargets.has(r.target)) return;
       seenTargets.add(r.target);
       let mn = memberIdent(branchName);
@@ -2305,6 +2345,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
     sensitivePatterns: options.sensitivePatterns ?? SENSITIVE_FIELD_PATTERNS,
     notSecretNouns: new Set(options.notSecretNouns ?? []),
     binaryTypes: options.binaryTypes ?? false,
+    unionBases: options.unionBases ?? false,
     refDepth: 0,
   };
   const statusToErrorClass = options.statusToErrorClass ?? DEFAULT_STATUS_TO_ERROR_CLASS;
@@ -2578,7 +2619,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       }
       if (bodySchema !== undefined) {
         const flat = flattenObject(ctx, bodySchema, 0, true, true);
-        if (Object.keys(flat.properties).length > 0) {
+        if (unionBase(ctx, bodySchema) === undefined && Object.keys(flat.properties).length > 0) {
           const bodyMembers = buildMembers(
             ctx,
             flat.properties,
@@ -2673,7 +2714,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         });
       } else if (respSchema !== undefined) {
         const flat = flattenObject(ctx, respSchema);
-        if (Object.keys(flat.properties).length > 0) {
+        if (unionBase(ctx, respSchema) === undefined && Object.keys(flat.properties).length > 0) {
           const resolved = deref(ctx, respSchema);
           const isPlainRef =
             typeof respSchema.$ref === "string" &&

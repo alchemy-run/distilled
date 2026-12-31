@@ -120,8 +120,6 @@ export interface CloseSessionResponse {
   /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
   _meta?: CloseSessionResponseMetaMap | null | undefined;
 }
-/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
-export type CreateElicitationRequestMetaMap = { [key: string]: unknown | undefined };
 /** Object schema type. */
 export type ElicitationSchemaType = "object";
 /** Email address format. */
@@ -334,12 +332,11 @@ export interface ElicitationSchema {
   /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
   _meta?: ElicitationSchemaMetaMap | null | undefined;
 }
-export type CreateElicitationRequestMode = "form";
-export interface CreateElicitationRequest {
-  /** A human-readable message describing what input is needed. */
-  message: string;
-  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
-  _meta?: CreateElicitationRequestMetaMap | null | undefined;
+export type CreateElicitationRequestCase0Mode = "form";
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type CreateElicitationRequestCase0MetaMap = { [key: string]: unknown | undefined };
+/** Form-based elicitation where the client renders a form from the provided schema. */
+export interface CreateElicitationRequestCase0 {
   /** The session this elicitation is tied to. */
   sessionId?: string | undefined;
   /** Optional tool call within the session. Optional. Omitted and `null` are equivalent and mean the elicitation is scoped to the session without a specific tool call. */
@@ -347,13 +344,71 @@ export interface CreateElicitationRequest {
   /** The request this elicitation is tied to. */
   requestId?: RequestId | null | undefined;
   /** A JSON Schema describing the form fields to present to the user. */
-  requestedSchema?: ElicitationSchema | undefined;
-  mode?: CreateElicitationRequestMode | (string & {}) | undefined;
-  /** The unique identifier for this elicitation. */
-  elicitationId?: string | undefined;
-  /** The URL to direct the user to. */
-  url?: string | undefined;
+  requestedSchema: ElicitationSchema;
+  mode: CreateElicitationRequestCase0Mode;
+  /** A human-readable message describing what input is needed. */
+  message: string;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: CreateElicitationRequestCase0MetaMap | null | undefined;
 }
+export type CreateElicitationRequestCase1Mode = "url";
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type CreateElicitationRequestCase1MetaMap = { [key: string]: unknown | undefined };
+/** URL-based elicitation where the client directs the user to a URL. */
+export interface CreateElicitationRequestCase1 {
+  /** The session this elicitation is tied to. */
+  sessionId?: string | undefined;
+  /** Optional tool call within the session. Optional. Omitted and `null` are equivalent and mean the elicitation is scoped to the session without a specific tool call. */
+  toolCallId?: string | null | undefined;
+  /** The request this elicitation is tied to. */
+  requestId?: RequestId | null | undefined;
+  /** The unique identifier for this elicitation. */
+  elicitationId: string;
+  /** The URL to direct the user to. */
+  url: string;
+  mode: CreateElicitationRequestCase1Mode;
+  /** A human-readable message describing what input is needed. */
+  message: string;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: CreateElicitationRequestCase1MetaMap | null | undefined;
+}
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type CreateElicitationRequestCase2Case0MetaMap = { [key: string]: unknown | undefined };
+/** Tied to a session, optionally to a specific tool call within that session. */
+export interface CreateElicitationRequestCase2Case0 {
+  /** The session this elicitation is tied to. */
+  sessionId: string;
+  /** Optional tool call within the session. Optional. Omitted and `null` are equivalent and mean the elicitation is scoped to the session without a specific tool call. */
+  toolCallId?: string | null | undefined;
+  /** Custom or future elicitation mode. Values beginning with `_` are reserved for implementation-specific extensions. Unknown values that do not begin with `_` are reserved for future ACP variants. */
+  mode: string;
+  /** A human-readable message describing what input is needed. */
+  message: string;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: CreateElicitationRequestCase2Case0MetaMap | null | undefined;
+}
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type CreateElicitationRequestCase2Case1MetaMap = { [key: string]: unknown | undefined };
+/** Tied to a specific JSON-RPC request outside of a session (e.g., during auth/configuration phases before any session is started). */
+export interface CreateElicitationRequestCase2Case1 {
+  /** The request this elicitation is tied to. */
+  requestId: RequestId | null;
+  /** Custom or future elicitation mode. Values beginning with `_` are reserved for implementation-specific extensions. Unknown values that do not begin with `_` are reserved for future ACP variants. */
+  mode: string;
+  /** A human-readable message describing what input is needed. */
+  message: string;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: CreateElicitationRequestCase2Case1MetaMap | null | undefined;
+}
+/** Custom or future elicitation mode. Values beginning with `_` are reserved for implementation-specific extensions. Unknown values that do not begin with `_` are reserved for future ACP variants. Clients that do not understand this mode SHOULD preserve the raw payload when storing, replaying, proxying, or forwarding elicitation requests. They MUST NOT render it as a known elicitation mode. */
+export type CreateElicitationRequestCase2 =
+  | CreateElicitationRequestCase2Case0
+  | CreateElicitationRequestCase2Case1;
+/** Request from the agent to elicit structured user input. The agent sends this to the client to request information from the user, either via a form or by directing them to a URL. Elicitations are tied to a session (optionally a tool call) or a request. */
+export type CreateElicitationRequest =
+  | CreateElicitationRequestCase0
+  | CreateElicitationRequestCase1
+  | CreateElicitationRequestCase2;
 /** String array value accepted in elicitation response content. */
 export type ElicitationContentValueCase4List = Array<string>;
 /** Allowed wire representations for `ElicitationContentValue`. */
@@ -368,26 +423,42 @@ export type CreateElicitationResponseCase0ContentMap = {
   [key: string]: ElicitationContentValue | undefined;
 };
 export type CreateElicitationResponseCase0Action = "accept";
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type CreateElicitationResponseCase0MetaMap = { [key: string]: unknown | undefined };
 /** The user accepted and provided content. */
 export interface CreateElicitationResponseCase0 {
   /** The user-provided content, if any, as an object matching the requested schema. */
   content?: CreateElicitationResponseCase0ContentMap | null | undefined;
   action: CreateElicitationResponseCase0Action;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: CreateElicitationResponseCase0MetaMap | null | undefined;
 }
 export type CreateElicitationResponseCase1Action = "decline";
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type CreateElicitationResponseCase1MetaMap = { [key: string]: unknown | undefined };
 /** The user declined the elicitation. */
 export interface CreateElicitationResponseCase1 {
   action: CreateElicitationResponseCase1Action;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: CreateElicitationResponseCase1MetaMap | null | undefined;
 }
 export type CreateElicitationResponseCase2Action = "cancel";
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type CreateElicitationResponseCase2MetaMap = { [key: string]: unknown | undefined };
 /** The elicitation was cancelled. */
 export interface CreateElicitationResponseCase2 {
   action: CreateElicitationResponseCase2Action;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: CreateElicitationResponseCase2MetaMap | null | undefined;
 }
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type CreateElicitationResponseCase3MetaMap = { [key: string]: unknown | undefined };
 /** Custom or future elicitation action. Values beginning with `_` are reserved for implementation-specific extensions. Unknown values that do not begin with `_` are reserved for future ACP variants. Agents that do not understand this action SHOULD preserve the raw payload when storing, replaying, proxying, or forwarding elicitation responses. They MUST NOT treat it as a known elicitation action. */
 export interface CreateElicitationResponseCase3 {
   /** Custom or future elicitation action. Values beginning with `_` are reserved for implementation-specific extensions. Unknown values that do not begin with `_` are reserved for future ACP variants. */
   action: string;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. Optional. Omitted and `null` are equivalent and mean no metadata. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: CreateElicitationResponseCase3MetaMap | null | undefined;
   [key: string]: unknown;
 }
 /** Response from the client to an elicitation request. */
@@ -1098,16 +1169,28 @@ export interface SystemPrompt {
   _meta?: SystemPromptMetaMap | null | undefined;
 }
 export type InitialSessionConfigOptionCase0Type = "boolean";
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type InitialSessionConfigOptionCase0MetaMap = { [key: string]: unknown | undefined };
 /** A boolean value (`type: "boolean"`). */
 export interface InitialSessionConfigOptionCase0 {
   type: InitialSessionConfigOptionCase0Type;
   /** The boolean value. */
   value: boolean;
+  /** The ID of the configuration option to set. */
+  configId: string;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: InitialSessionConfigOptionCase0MetaMap | null | undefined;
 }
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type InitialSessionConfigOptionCase1MetaMap = { [key: string]: unknown | undefined };
 /** A `SessionConfigValueId` string value. This is the default when `type` is absent on the wire. Unknown `type` values with string payloads also gracefully deserialize into this variant. */
 export interface InitialSessionConfigOptionCase1 {
   /** The value ID. */
   value: string;
+  /** The ID of the configuration option to set. */
+  configId: string;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: InitialSessionConfigOptionCase1MetaMap | null | undefined;
 }
 /** An initial value for a config option, sent in `configOptions` on a session setup request. An entry has the parameters of `session/set_config_option` without `sessionId`. The Agent MUST ignore an entry with an unknown `configId`, a `type` that does not match the option, or a value that is not allowed. Unlike `session/set_config_option`, it does not reject the request. Clients MUST NOT send `type: "boolean"` entries unless they advertised `clientCapabilities.session.configOptions.boolean`. See protocol docs: [Initial values](https://agentclientprotocol.com/protocol/v1/session-config-options#initial-values) */
 export type InitialSessionConfigOption =
@@ -1196,6 +1279,16 @@ export type SessionConfigSelectOptions =
   | SessionConfigSelectOptionsCase0List
   | SessionConfigSelectOptionsCase1List;
 export type SessionConfigOptionCase0Type = "select";
+/** Semantic category for a session configuration option. This is intended to help Clients distinguish broadly common selectors (e.g. model selector vs session mode selector vs thought/reasoning level) for UX purposes (keyboard shortcuts, icons, placement). It MUST NOT be required for correctness. Clients MUST handle missing or unknown categories gracefully. Category names beginning with `_` are free for custom use, like other ACP extension methods. Category names that do not begin with `_` are reserved for the ACP spec. */
+export type SessionConfigOptionCategory =
+  | "mode"
+  | "model"
+  | "model_config"
+  | "speed"
+  | "thought_level"
+  | (string & {});
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type SessionConfigOptionCase0MetaMap = { [key: string]: unknown | undefined };
 /** Single-value selector (dropdown). */
 export interface SessionConfigOptionCase0 {
   /** The currently selected value. */
@@ -1203,13 +1296,35 @@ export interface SessionConfigOptionCase0 {
   /** The set of selectable options. */
   options: SessionConfigSelectOptions;
   type: SessionConfigOptionCase0Type;
+  /** Unique identifier for the configuration option. */
+  id: string;
+  /** Human-readable label for the option. */
+  name: string;
+  /** Optional description for the Client to display to the user. */
+  description?: string | null | undefined;
+  /** Optional semantic category for this option (UX only). */
+  category?: SessionConfigOptionCategory | null | undefined;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: SessionConfigOptionCase0MetaMap | null | undefined;
 }
 export type SessionConfigOptionCase1Type = "boolean";
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type SessionConfigOptionCase1MetaMap = { [key: string]: unknown | undefined };
 /** Boolean on/off toggle. */
 export interface SessionConfigOptionCase1 {
   /** The current value of the boolean option. */
   currentValue: boolean;
   type: SessionConfigOptionCase1Type;
+  /** Unique identifier for the configuration option. */
+  id: string;
+  /** Human-readable label for the option. */
+  name: string;
+  /** Optional description for the Client to display to the user. */
+  description?: string | null | undefined;
+  /** Optional semantic category for this option (UX only). */
+  category?: SessionConfigOptionCategory | null | undefined;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: SessionConfigOptionCase1MetaMap | null | undefined;
 }
 /** A session configuration option selector and its current state. */
 export type SessionConfigOption = SessionConfigOptionCase0 | SessionConfigOptionCase1;
@@ -2176,20 +2291,38 @@ export interface SessionUpdatesRequest {
   _meta?: SessionUpdatesRequestMetaMap | null | undefined;
 }
 export interface SessionUpdatesResponse {}
+export type SetSessionConfigOptionRequestCase0Type = "boolean";
 /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
-export type SetSessionConfigOptionRequestMetaMap = { [key: string]: unknown | undefined };
-export type SetSessionConfigOptionRequestType = "boolean";
-export interface SetSessionConfigOptionRequest {
+export type SetSessionConfigOptionRequestCase0MetaMap = { [key: string]: unknown | undefined };
+/** A boolean value (`type: "boolean"`). */
+export interface SetSessionConfigOptionRequestCase0 {
+  type: SetSessionConfigOptionRequestCase0Type;
+  /** The boolean value. */
+  value: boolean;
   /** The ID of the session to set the configuration option for. */
   sessionId: string;
   /** The ID of the configuration option to set. */
   configId: string;
   /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
-  _meta?: SetSessionConfigOptionRequestMetaMap | null | undefined;
-  type?: SetSessionConfigOptionRequestType | (string & {}) | undefined;
-  /** The boolean value. */
-  value?: boolean | undefined;
+  _meta?: SetSessionConfigOptionRequestCase0MetaMap | null | undefined;
 }
+/** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+export type SetSessionConfigOptionRequestCase1MetaMap = { [key: string]: unknown | undefined };
+/** A `SessionConfigValueId` string value. This is the default when `type` is absent on the wire. Unknown `type` values with string payloads also gracefully deserialize into this variant. */
+export interface SetSessionConfigOptionRequestCase1 {
+  /** The value ID. */
+  value: string;
+  /** The ID of the session to set the configuration option for. */
+  sessionId: string;
+  /** The ID of the configuration option to set. */
+  configId: string;
+  /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
+  _meta?: SetSessionConfigOptionRequestCase1MetaMap | null | undefined;
+}
+/** Request parameters for setting a session configuration option. */
+export type SetSessionConfigOptionRequest =
+  | SetSessionConfigOptionRequestCase0
+  | SetSessionConfigOptionRequestCase1;
 /** The full set of configuration options and their current values. */
 export type SetSessionConfigOptionResponseConfigOptionsList = Array<SessionConfigOption>;
 /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
@@ -2400,7 +2533,7 @@ export const elicitationCompletes: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: AcpProtocol,
   type: "elicitation/complete",
-  input: __S(35, __c1, 3) as any as S.Schema<ElicitationCompletesRequest>,
+  input: __S(40, __c1, 8) as any as S.Schema<ElicitationCompletesRequest>,
 }));
 
 export type InitializeError = AcpOpError;
@@ -2411,8 +2544,8 @@ export const initialize: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: AcpProtocol,
     type: "initialize",
-    input: __S(43, __c1, 11) as any as S.Schema<InitializeRequest>,
-    output: __S(56, __c1, 24) as any as S.Schema<InitializeResponse>,
+    input: __S(48, __c1, 16) as any as S.Schema<InitializeRequest>,
+    output: __S(61, __c1, 29) as any as S.Schema<InitializeResponse>,
     errors: [],
   }));
 
@@ -2424,8 +2557,8 @@ export const listSessions: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: AcpProtocol,
     type: "session/list",
-    input: __S(58, __c1, 26) as any as S.Schema<ListSessionsRequest>,
-    output: __S(61, __c1, 29) as any as S.Schema<ListSessionsResponse>,
+    input: __S(63, __c1, 31) as any as S.Schema<ListSessionsRequest>,
+    output: __S(66, __c2, 2) as any as S.Schema<ListSessionsResponse>,
     errors: [],
   }));
 
@@ -2437,8 +2570,8 @@ export const loadSession: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: AcpProtocol,
     type: "session/load",
-    input: __S(84, __c2, 20) as any as S.Schema<LoadSessionRequest>,
-    output: __S(96, __c3, 0) as any as S.Schema<LoadSessionResponse>,
+    input: __S(89, __c2, 25) as any as S.Schema<LoadSessionRequest>,
+    output: __S(101, __c3, 5) as any as S.Schema<LoadSessionResponse>,
     errors: [],
   }));
 
@@ -2464,8 +2597,8 @@ export const newSession: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: AcpProtocol,
     type: "session/new",
-    input: __S(97, __c3, 1) as any as S.Schema<NewSessionRequest>,
-    output: __S(98, __c3, 2) as any as S.Schema<NewSessionResponse>,
+    input: __S(102, __c3, 6) as any as S.Schema<NewSessionRequest>,
+    output: __S(103, __c3, 7) as any as S.Schema<NewSessionResponse>,
     errors: [],
   }));
 
@@ -2477,8 +2610,8 @@ export const prompt: (
   () => ({
     protocol: AcpProtocol,
     type: "session/prompt",
-    input: __S(99, __c3, 3) as any as S.Schema<PromptRequest>,
-    output: __S(101, __c3, 5) as any as S.Schema<PromptResponse>,
+    input: __S(104, __c3, 8) as any as S.Schema<PromptRequest>,
+    output: __S(106, __c3, 10) as any as S.Schema<PromptResponse>,
     errors: [],
   }),
 );
@@ -2491,8 +2624,8 @@ export const resumeSession: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: AcpProtocol,
     type: "session/resume",
-    input: __S(121, __c3, 25) as any as S.Schema<ResumeSessionRequest>,
-    output: __S(96, __c3, 0) as any as S.Schema<ResumeSessionResponse>,
+    input: __S(126, __c3, 30) as any as S.Schema<ResumeSessionRequest>,
+    output: __S(101, __c3, 5) as any as S.Schema<ResumeSessionResponse>,
     errors: [],
   }));
 
@@ -2504,8 +2637,8 @@ export const sessionOptions: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: AcpProtocol,
     type: "session/options",
-    input: __S(122, __c3, 26) as any as S.Schema<SessionOptionsRequest>,
-    output: __S(96, __c3, 0) as any as S.Schema<SessionOptionsResponse>,
+    input: __S(127, __c3, 31) as any as S.Schema<SessionOptionsRequest>,
+    output: __S(101, __c3, 5) as any as S.Schema<SessionOptionsResponse>,
     errors: [],
   }));
 
@@ -2514,7 +2647,7 @@ export const sessionUpdates: () => Stream.Stream<SessionUpdatesRequest, AcpOpErr
   /*@__PURE__*/ Duplex.events(() => ({
     protocol: AcpProtocol,
     type: "session/update",
-    input: __S(157, __c4, 29) as any as S.Schema<SessionUpdatesRequest>,
+    input: __S(162, __c5, 2) as any as S.Schema<SessionUpdatesRequest>,
   }));
 
 export type SetSessionConfigOptionError = AcpOpError;
@@ -2525,8 +2658,8 @@ export const setSessionConfigOption: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: AcpProtocol,
     type: "session/set_config_option",
-    input: __S(158, __c4, 30) as any as S.Schema<SetSessionConfigOptionRequest>,
-    output: __S(159, __c4, 31) as any as S.Schema<SetSessionConfigOptionResponse>,
+    input: __S(165, __c5, 5) as any as S.Schema<SetSessionConfigOptionRequest>,
+    output: __S(166, __c5, 6) as any as S.Schema<SetSessionConfigOptionResponse>,
     errors: [],
   }));
 
@@ -2538,7 +2671,7 @@ export const setSessionMode: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: AcpProtocol,
     type: "session/set_mode",
-    input: __S(160, __c5, 0) as any as S.Schema<SetSessionModeRequest>,
+    input: __S(167, __c5, 7) as any as S.Schema<SetSessionModeRequest>,
     output: __S(2, __c0, 2) as any as S.Schema<SetSessionModeResponse>,
     errors: [],
   }));
@@ -2551,8 +2684,8 @@ export const setSessionTitle: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: AcpProtocol,
     type: "session/set_title",
-    input: __S(161, __c5, 1) as any as S.Schema<SetSessionTitleRequest>,
-    output: __S(162, __c5, 2) as any as S.Schema<SetSessionTitleResponse>,
+    input: __S(168, __c5, 8) as any as S.Schema<SetSessionTitleRequest>,
+    output: __S(169, __c5, 9) as any as S.Schema<SetSessionTitleResponse>,
     errors: [],
   }));
 
@@ -2564,9 +2697,9 @@ export const EVENTS: () => ReadonlyArray<Duplex.Event> = /*@__PURE__*/ Duplex.me
   },
   {
     type: "elicitation/complete",
-    input: __S(35, __c1, 3) as any as S.Schema<ElicitationCompletesRequest>,
+    input: __S(40, __c1, 8) as any as S.Schema<ElicitationCompletesRequest>,
   },
-  { type: "session/update", input: __S(157, __c4, 29) as any as S.Schema<SessionUpdatesRequest> },
+  { type: "session/update", input: __S(162, __c5, 2) as any as S.Schema<SessionUpdatesRequest> },
 ]);
 
 /** Every question the peer asks. */
@@ -2574,55 +2707,55 @@ export const ASKS: () => ReadonlyArray<Duplex.Ask> = /*@__PURE__*/ Duplex.messag
   {
     key: "onCreateElicitation",
     type: "elicitation/create",
-    input: __S(24, __c0, 24) as any as S.Schema<CreateElicitationRequest>,
-    output: __S(30, __c0, 30) as any as S.Schema<CreateElicitationResponse>,
+    input: __S(29, __c0, 29) as any as S.Schema<CreateElicitationRequest>,
+    output: __S(35, __c1, 3) as any as S.Schema<CreateElicitationResponse>,
   },
   {
     key: "onCreateTerminal",
     type: "terminal/create",
-    input: __S(33, __c1, 1) as any as S.Schema<CreateTerminalRequest>,
-    output: __S(34, __c1, 2) as any as S.Schema<CreateTerminalResponse>,
+    input: __S(38, __c1, 6) as any as S.Schema<CreateTerminalRequest>,
+    output: __S(39, __c1, 7) as any as S.Schema<CreateTerminalResponse>,
   },
   {
     key: "onKillTerminal",
     type: "terminal/kill",
-    input: __S(57, __c1, 25) as any as S.Schema<KillTerminalRequest>,
+    input: __S(62, __c1, 30) as any as S.Schema<KillTerminalRequest>,
     output: __S(2, __c0, 2) as any as S.Schema<KillTerminalResponse>,
   },
   {
     key: "onReadTextFile",
     type: "fs/read_text_file",
-    input: __S(102, __c3, 6) as any as S.Schema<ReadTextFileRequest>,
-    output: __S(103, __c3, 7) as any as S.Schema<ReadTextFileResponse>,
+    input: __S(107, __c3, 11) as any as S.Schema<ReadTextFileRequest>,
+    output: __S(108, __c3, 12) as any as S.Schema<ReadTextFileResponse>,
   },
   {
     key: "onReleaseTerminal",
     type: "terminal/release",
-    input: __S(57, __c1, 25) as any as S.Schema<ReleaseTerminalRequest>,
+    input: __S(62, __c1, 30) as any as S.Schema<ReleaseTerminalRequest>,
     output: __S(2, __c0, 2) as any as S.Schema<ReleaseTerminalResponse>,
   },
   {
     key: "onRequestPermission",
     type: "session/request_permission",
-    input: __S(116, __c3, 20) as any as S.Schema<RequestPermissionRequest>,
-    output: __S(120, __c3, 24) as any as S.Schema<RequestPermissionResponse>,
+    input: __S(121, __c3, 25) as any as S.Schema<RequestPermissionRequest>,
+    output: __S(125, __c3, 29) as any as S.Schema<RequestPermissionResponse>,
   },
   {
     key: "onTerminalOutput",
     type: "terminal/output",
-    input: __S(57, __c1, 25) as any as S.Schema<TerminalOutputRequest>,
-    output: __S(164, __c5, 4) as any as S.Schema<TerminalOutputResponse>,
+    input: __S(62, __c1, 30) as any as S.Schema<TerminalOutputRequest>,
+    output: __S(171, __c5, 11) as any as S.Schema<TerminalOutputResponse>,
   },
   {
     key: "onWaitForTerminalExit",
     type: "terminal/wait_for_exit",
-    input: __S(57, __c1, 25) as any as S.Schema<WaitForTerminalExitRequest>,
-    output: __S(163, __c5, 3) as any as S.Schema<WaitForTerminalExitResponse>,
+    input: __S(62, __c1, 30) as any as S.Schema<WaitForTerminalExitRequest>,
+    output: __S(170, __c5, 10) as any as S.Schema<WaitForTerminalExitResponse>,
   },
   {
     key: "onWriteTextFile",
     type: "fs/write_text_file",
-    input: __S(165, __c5, 5) as any as S.Schema<WriteTextFileRequest>,
+    input: __S(172, __c5, 12) as any as S.Schema<WriteTextFileRequest>,
     output: __S(2, __c0, 2) as any as S.Schema<WriteTextFileResponse>,
   },
 ]);
@@ -2840,46 +2973,87 @@ function __c0(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          message: S.String,
-          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionId: S.optional(S.String),
           toolCallId: S.optional(S.NullOr(S.String)),
           requestId: S.optional(S.NullOr(__S(6, __c0, 6))),
-          requestedSchema: S.optional(__S(23, __c0, 23)),
-          mode: S.optional(S.String),
-          elicitationId: S.optional(S.String),
-          url: S.optional(S.String),
+          requestedSchema: __S(23, __c0, 23),
+          mode: S.String,
+          message: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
-      ).annotate({ identifier: "CreateElicitationRequest" });
+      ).annotate({ identifier: "CreateElicitationRequestCase0" });
     case 25:
-      return S.Union([S.String, S.Number, S.Number, S.Boolean, __S(10, __c0, 10)]);
+      return S.suspend(() =>
+        S.Struct({
+          sessionId: S.optional(S.String),
+          toolCallId: S.optional(S.NullOr(S.String)),
+          requestId: S.optional(S.NullOr(__S(6, __c0, 6))),
+          elicitationId: S.String,
+          url: S.String,
+          mode: S.String,
+          message: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "CreateElicitationRequestCase1" });
     case 26:
-      return S.Record(S.String, __S(25, __c0, 25));
+      return S.suspend(() =>
+        S.Struct({
+          sessionId: S.String,
+          toolCallId: S.optional(S.NullOr(S.String)),
+          mode: S.String,
+          message: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "CreateElicitationRequestCase2Case0" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.NullOr(__S(26, __c0, 26))),
+          requestId: S.NullOr(__S(6, __c0, 6)),
+          mode: S.String,
+          message: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "CreateElicitationRequestCase2Case1" });
+    case 28:
+      return S.Union([__S(26, __c0, 26), __S(27, __c0, 27)]);
+    case 29:
+      return S.Union([__S(24, __c0, 24), __S(25, __c0, 25), __S(28, __c0, 28)]);
+    case 30:
+      return S.Union([S.String, S.Number, S.Number, S.Boolean, __S(10, __c0, 10)]);
+    case 31:
+      return S.Record(S.String, __S(30, __c0, 30));
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.NullOr(__S(31, __c0, 31))),
           action: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "CreateElicitationResponseCase0" });
-    case 28:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "CreateElicitationResponseCase1" });
-    case 29:
+    case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             action: S.String,
+            _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CreateElicitationResponseCase3" });
-    case 30:
-      return S.Union([__S(27, __c0, 27), __S(28, __c0, 28), __S(28, __c0, 28), __S(29, __c0, 29)]);
-    case 31:
+    case 3:
+      return S.Union([__S(32, __c1, 0), __S(33, __c1, 1), __S(33, __c1, 1), __S(34, __c1, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -2887,39 +3061,35 @@ function __c0(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "EnvVariable" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(31, __c0, 31));
-    case 1:
+    case 5:
+      return S.Array(__S(36, __c1, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
           command: S.String,
           args: S.optional(__S(10, __c0, 10)),
-          env: S.optional(__S(32, __c1, 0)),
+          env: S.optional(__S(37, __c1, 5)),
           cwd: S.optional(S.NullOr(S.String)),
           outputByteLimit: S.optional(S.NullOr(S.Number)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "CreateTerminalRequest" });
-    case 2:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           terminalId: S.String,
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "CreateTerminalResponse" });
-    case 3:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           elicitationId: S.String,
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ElicitationCompletesRequest" });
-    case 4:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           readTextFile: S.optional(S.Boolean),
@@ -2927,30 +3097,30 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "FileSystemCapabilities" });
-    case 5:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           boolean: S.optional(S.NullOr(__S(2, __c0, 2))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SessionConfigOptionsCapabilities" });
-    case 6:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           compaction: S.optional(S.NullOr(S.Unknown)),
-          configOptions: S.optional(S.NullOr(__S(37, __c1, 5))),
+          configOptions: S.optional(S.NullOr(__S(42, __c1, 10))),
           notices: S.optional(S.NullOr(S.Unknown)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ClientSessionCapabilities" });
-    case 7:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           terminal: S.optional(S.Boolean),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "AuthCapabilities" });
-    case 8:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           form: S.optional(S.NullOr(__S(2, __c0, 2))),
@@ -2958,20 +3128,20 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ElicitationCapabilities" });
-    case 9:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          fs: S.optional(__S(36, __c1, 4)),
+          fs: S.optional(__S(41, __c1, 9)),
           terminal: S.optional(S.Boolean),
-          session: S.optional(S.NullOr(__S(38, __c1, 6))),
+          session: S.optional(S.NullOr(__S(43, __c1, 11))),
           subagents: S.optional(S.NullOr(__S(2, __c0, 2))),
           plan: S.optional(S.NullOr(__S(2, __c0, 2))),
-          auth: S.optional(__S(39, __c1, 7)),
-          elicitation: S.optional(S.NullOr(__S(40, __c1, 8))),
+          auth: S.optional(__S(44, __c1, 12)),
+          elicitation: S.optional(S.NullOr(__S(45, __c1, 13))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ClientCapabilities" });
-    case 10:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -2980,16 +3150,16 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "Implementation" });
-    case 11:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           protocolVersion: S.Number,
-          clientCapabilities: S.optional(__S(41, __c1, 9)),
-          clientInfo: S.optional(S.NullOr(__S(42, __c1, 10))),
+          clientCapabilities: S.optional(__S(46, __c1, 14)),
+          clientInfo: S.optional(S.NullOr(__S(47, __c1, 15))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "InitializeRequest" });
-    case 12:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           image: S.optional(S.Boolean),
@@ -2998,7 +3168,7 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "PromptCapabilities" });
-    case 13:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           http: S.optional(S.Boolean),
@@ -3006,27 +3176,27 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "McpCapabilities" });
-    case 14:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           override: S.optional(S.NullOr(__S(2, __c0, 2))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SessionSystemPromptModeCapabilities" });
-    case 15:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.NullOr(__S(46, __c1, 14))),
+          mode: S.optional(S.NullOr(__S(51, __c1, 19))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SessionSystemPromptCapabilities" });
-    case 16:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           list: S.optional(S.NullOr(__S(2, __c0, 2))),
           delete: S.optional(S.NullOr(__S(2, __c0, 2))),
           additionalDirectories: S.optional(S.NullOr(__S(2, __c0, 2))),
-          systemPrompt: S.optional(S.NullOr(__S(47, __c1, 15))),
+          systemPrompt: S.optional(S.NullOr(__S(52, __c1, 20))),
           options: S.optional(S.NullOr(__S(2, __c0, 2))),
           title: S.optional(S.NullOr(__S(2, __c0, 2))),
           resume: S.optional(S.NullOr(__S(2, __c0, 2))),
@@ -3034,7 +3204,7 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SessionCapabilities" });
-    case 17:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.NullOr(__S(2, __c0, 2))),
@@ -3042,32 +3212,32 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "AgentAuthCapabilities" });
-    case 18:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           loadSession: S.optional(S.Boolean),
-          promptCapabilities: S.optional(__S(44, __c1, 12)),
-          mcpCapabilities: S.optional(__S(45, __c1, 13)),
-          sessionCapabilities: S.optional(__S(48, __c1, 16)),
-          auth: S.optional(__S(49, __c1, 17)),
+          promptCapabilities: S.optional(__S(49, __c1, 17)),
+          mcpCapabilities: S.optional(__S(50, __c1, 18)),
+          sessionCapabilities: S.optional(__S(53, __c1, 21)),
+          auth: S.optional(__S(54, __c1, 22)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "AgentCapabilities" });
-    case 19:
+    case 24:
       return S.Record(S.String, S.String);
-    case 20:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
           args: S.optional(__S(10, __c0, 10)),
-          env: S.optional(__S(51, __c1, 19)),
+          env: S.optional(__S(56, __c1, 24)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           type: S.String,
         }),
       ).annotate({ identifier: "AuthMethodCase0" });
-    case 21:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3076,21 +3246,21 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "AuthMethodAgent" });
-    case 22:
-      return S.Union([__S(52, __c1, 20), __S(53, __c1, 21)]);
-    case 23:
-      return S.Array(__S(54, __c1, 22));
-    case 24:
+    case 27:
+      return S.Union([__S(57, __c1, 25), __S(58, __c1, 26)]);
+    case 28:
+      return S.Array(__S(59, __c1, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           protocolVersion: S.Number,
-          agentCapabilities: S.optional(__S(50, __c1, 18)),
-          authMethods: S.optional(__S(55, __c1, 23)),
-          agentInfo: S.optional(S.NullOr(__S(42, __c1, 10))),
+          agentCapabilities: S.optional(__S(55, __c1, 23)),
+          authMethods: S.optional(__S(60, __c1, 28)),
+          agentInfo: S.optional(S.NullOr(__S(47, __c1, 15))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "InitializeResponse" });
-    case 25:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
@@ -3098,7 +3268,7 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "KillTerminalRequest" });
-    case 26:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           cwd: S.optional(S.NullOr(S.String)),
@@ -3106,7 +3276,11 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ListSessionsRequest" });
-    case 27:
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
@@ -3117,70 +3291,66 @@ function __c1(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SessionInfo" });
-    case 28:
-      return S.Array(__S(59, __c1, 27));
-    case 29:
+    case 1:
+      return S.Array(__S(64, __c2, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          sessions: __S(60, __c1, 28),
+          sessions: __S(65, __c2, 1),
           nextCursor: S.optional(S.NullOr(S.String)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ListSessionsResponse" });
-    case 30:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           url: S.String,
-          headers: __S(32, __c1, 0),
+          headers: __S(37, __c1, 5),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           type: S.String,
         }),
       ).annotate({ identifier: "McpServerCase0" });
-    case 31:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           command: S.String,
           args: __S(10, __c0, 10),
-          env: __S(32, __c1, 0),
+          env: __S(37, __c1, 5),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "McpServerStdio" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([__S(62, __c1, 30), __S(62, __c1, 30), __S(63, __c1, 31)]);
-    case 1:
-      return S.Array(__S(64, __c2, 0));
-    case 2:
+    case 5:
+      return S.Union([__S(67, __c2, 3), __S(67, __c2, 3), __S(68, __c2, 4)]);
+    case 6:
+      return S.Array(__S(69, __c2, 5));
+    case 7:
       return S.Union([S.String, S.String]);
-    case 3:
-      return S.Array(__S(66, __c2, 2));
-    case 4:
+    case 8:
+      return S.Array(__S(71, __c2, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          audience: S.optional(S.NullOr(__S(67, __c2, 3))),
+          audience: S.optional(S.NullOr(__S(72, __c2, 8))),
           lastModified: S.optional(S.NullOr(S.String)),
           priority: S.optional(S.NullOr(S.Number)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "Annotations" });
-    case 5:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(68, __c2, 4))),
+          annotations: S.optional(S.NullOr(__S(73, __c2, 9))),
           text: S.String,
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           type: S.String,
         }),
       ).annotate({ identifier: "ContentBlockCase0" });
-    case 6:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(68, __c2, 4))),
+          annotations: S.optional(S.NullOr(__S(73, __c2, 9))),
           data: S.String,
           mimeType: S.String,
           uri: S.optional(S.NullOr(S.String)),
@@ -3188,20 +3358,20 @@ function __c2(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ContentBlockCase1" });
-    case 7:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(68, __c2, 4))),
+          annotations: S.optional(S.NullOr(__S(73, __c2, 9))),
           data: S.String,
           mimeType: S.String,
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           type: S.String,
         }),
       ).annotate({ identifier: "ContentBlockCase2" });
-    case 8:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(68, __c2, 4))),
+          annotations: S.optional(S.NullOr(__S(73, __c2, 9))),
           description: S.optional(S.NullOr(S.String)),
           mimeType: S.optional(S.NullOr(S.String)),
           name: S.String,
@@ -3212,7 +3382,7 @@ function __c2(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ContentBlockCase3" });
-    case 9:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           mimeType: S.optional(S.NullOr(S.String)),
@@ -3221,7 +3391,7 @@ function __c2(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "TextResourceContents" });
-    case 10:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           blob: S.String,
@@ -3230,75 +3400,79 @@ function __c2(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "BlobResourceContents" });
-    case 11:
-      return S.Union([__S(73, __c2, 9), __S(74, __c2, 10)]);
-    case 12:
+    case 16:
+      return S.Union([__S(78, __c2, 14), __S(79, __c2, 15)]);
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(68, __c2, 4))),
-          resource: __S(75, __c2, 11),
+          annotations: S.optional(S.NullOr(__S(73, __c2, 9))),
+          resource: __S(80, __c2, 16),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           type: S.String,
         }),
       ).annotate({ identifier: "ContentBlockCase4" });
-    case 13:
-      return S.Union([
-        __S(69, __c2, 5),
-        __S(70, __c2, 6),
-        __S(71, __c2, 7),
-        __S(72, __c2, 8),
-        __S(76, __c2, 12),
-      ]);
-    case 14:
-      return S.Array(__S(77, __c2, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          content: __S(78, __c2, 14),
-          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
-        }),
-      ).annotate({ identifier: "SystemPrompt" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: S.Boolean,
-        }),
-      ).annotate({ identifier: "InitialSessionConfigOptionCase0" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.String,
-        }),
-      ).annotate({ identifier: "InitialSessionConfigOptionCase1" });
     case 18:
-      return S.Union([__S(80, __c2, 16), __S(81, __c2, 17)]);
+      return S.Union([
+        __S(74, __c2, 10),
+        __S(75, __c2, 11),
+        __S(76, __c2, 12),
+        __S(77, __c2, 13),
+        __S(81, __c2, 17),
+      ]);
     case 19:
       return S.Array(__S(82, __c2, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          mcpServers: __S(65, __c2, 1),
-          cwd: S.String,
-          additionalDirectories: S.optional(__S(10, __c0, 10)),
-          sessionId: S.String,
-          systemPrompt: S.optional(S.NullOr(__S(79, __c2, 15))),
-          configOptions: S.optional(__S(83, __c2, 19)),
+          mode: S.String,
+          content: __S(83, __c2, 19),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
-      ).annotate({ identifier: "LoadSessionRequest" });
+      ).annotate({ identifier: "SystemPrompt" });
     case 21:
-      return S.Array(__S(53, __c1, 21));
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.Boolean,
+          configId: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "InitialSessionConfigOptionCase0" });
     case 22:
       return S.suspend(() =>
         S.Struct({
+          value: S.String,
+          configId: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "InitialSessionConfigOptionCase1" });
+    case 23:
+      return S.Union([__S(85, __c2, 21), __S(86, __c2, 22)]);
+    case 24:
+      return S.Array(__S(87, __c2, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          mcpServers: __S(70, __c2, 6),
+          cwd: S.String,
+          additionalDirectories: S.optional(__S(10, __c0, 10)),
+          sessionId: S.String,
+          systemPrompt: S.optional(S.NullOr(__S(84, __c2, 20))),
+          configOptions: S.optional(__S(88, __c2, 24)),
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "LoadSessionRequest" });
+    case 26:
+      return S.Array(__S(58, __c1, 26));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
           currentModeId: S.String,
-          availableModes: __S(85, __c2, 21),
+          availableModes: __S(90, __c2, 26),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SessionModeState" });
-    case 23:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           value: S.String,
@@ -3307,38 +3481,17 @@ function __c2(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SessionConfigSelectOption" });
-    case 24:
-      return S.Array(__S(87, __c2, 23));
-    case 25:
+    case 29:
+      return S.Array(__S(92, __c2, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
           group: S.String,
           name: S.String,
-          options: __S(88, __c2, 24),
+          options: __S(93, __c2, 29),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SessionConfigSelectGroup" });
-    case 26:
-      return S.Array(__S(89, __c2, 25));
-    case 27:
-      return S.Union([__S(88, __c2, 24), __S(90, __c2, 26)]);
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          currentValue: S.String,
-          options: __S(91, __c2, 27),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "SessionConfigOptionCase0" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          currentValue: S.Boolean,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "SessionConfigOptionCase1" });
-    case 30:
-      return S.Union([__S(92, __c2, 28), __S(93, __c2, 29)]);
     case 31:
       return S.Array(__S(94, __c2, 30));
   }
@@ -3346,51 +3499,82 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([__S(93, __c2, 29), __S(95, __c2, 31)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          modes: S.optional(S.NullOr(__S(86, __c2, 22))),
-          configOptions: S.optional(S.NullOr(__S(95, __c2, 31))),
+          currentValue: S.String,
+          options: __S(96, __c3, 0),
+          type: S.String,
+          id: S.String,
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          category: S.optional(S.NullOr(S.String)),
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "SessionConfigOptionCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          currentValue: S.Boolean,
+          type: S.String,
+          id: S.String,
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          category: S.optional(S.NullOr(S.String)),
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "SessionConfigOptionCase1" });
+    case 3:
+      return S.Union([__S(97, __c3, 1), __S(98, __c3, 2)]);
+    case 4:
+      return S.Array(__S(99, __c3, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          modes: S.optional(S.NullOr(__S(91, __c2, 27))),
+          configOptions: S.optional(S.NullOr(__S(100, __c3, 4))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "LoadSessionResponse" });
-    case 1:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           cwd: S.String,
           additionalDirectories: S.optional(__S(10, __c0, 10)),
-          mcpServers: __S(65, __c2, 1),
-          systemPrompt: S.optional(S.NullOr(__S(79, __c2, 15))),
-          configOptions: S.optional(__S(83, __c2, 19)),
+          mcpServers: __S(70, __c2, 6),
+          systemPrompt: S.optional(S.NullOr(__S(84, __c2, 20))),
+          configOptions: S.optional(__S(88, __c2, 24)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "NewSessionRequest" });
-    case 2:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
-          modes: S.optional(S.NullOr(__S(86, __c2, 22))),
-          configOptions: S.optional(S.NullOr(__S(95, __c2, 31))),
+          modes: S.optional(S.NullOr(__S(91, __c2, 27))),
+          configOptions: S.optional(S.NullOr(__S(100, __c3, 4))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "NewSessionResponse" });
-    case 3:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
-          prompt: __S(78, __c2, 14),
+          prompt: __S(83, __c2, 19),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "PromptRequest" });
-    case 4:
+    case 9:
       return S.Union([S.String, S.String, S.String, S.String, S.String]);
-    case 5:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          stopReason: __S(100, __c3, 4),
+          stopReason: __S(105, __c3, 9),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "PromptResponse" });
-    case 6:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
@@ -3400,14 +3584,14 @@ function __c3(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ReadTextFileRequest" });
-    case 7:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           content: S.String,
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ReadTextFileResponse" });
-    case 8:
+    case 13:
       return S.Union([
         S.String,
         S.String,
@@ -3420,15 +3604,15 @@ function __c3(j: number): any {
         S.String,
         S.String,
       ]);
-    case 9:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          content: __S(77, __c2, 13),
+          content: __S(82, __c2, 18),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           type: S.String,
         }),
       ).annotate({ identifier: "ToolCallContentCase0" });
-    case 10:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           path: S.String,
@@ -3438,7 +3622,7 @@ function __c3(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ToolCallContentCase1" });
-    case 11:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           terminalId: S.String,
@@ -3446,7 +3630,7 @@ function __c3(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ToolCallContentCase2" });
-    case 12:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
@@ -3454,16 +3638,16 @@ function __c3(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ToolCallContentCase3" });
-    case 13:
+    case 18:
       return S.Union([
-        __S(105, __c3, 9),
-        __S(106, __c3, 10),
-        __S(107, __c3, 11),
-        __S(108, __c3, 12),
+        __S(110, __c3, 14),
+        __S(111, __c3, 15),
+        __S(112, __c3, 16),
+        __S(113, __c3, 17),
       ]);
-    case 14:
-      return S.Array(__S(109, __c3, 13));
-    case 15:
+    case 19:
+      return S.Array(__S(114, __c3, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           path: S.String,
@@ -3471,24 +3655,24 @@ function __c3(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ToolCallLocation" });
-    case 16:
-      return S.Array(__S(111, __c3, 15));
-    case 17:
+    case 21:
+      return S.Array(__S(116, __c3, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           toolCallId: S.String,
-          kind: S.optional(S.NullOr(__S(104, __c3, 8))),
+          kind: S.optional(S.NullOr(__S(109, __c3, 13))),
           status: S.optional(S.NullOr(__S(9, __c0, 9))),
           title: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          content: S.optional(S.NullOr(__S(110, __c3, 14))),
-          locations: S.optional(S.NullOr(__S(112, __c3, 16))),
+          content: S.optional(S.NullOr(__S(115, __c3, 19))),
+          locations: S.optional(S.NullOr(__S(117, __c3, 21))),
           rawInput: S.optional(S.Unknown),
           rawOutput: S.optional(S.Unknown),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ToolCallUpdate" });
-    case 18:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           optionId: S.String,
@@ -3497,24 +3681,24 @@ function __c3(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "PermissionOption" });
-    case 19:
-      return S.Array(__S(114, __c3, 18));
-    case 20:
+    case 24:
+      return S.Array(__S(119, __c3, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
-          toolCall: __S(113, __c3, 17),
-          options: __S(115, __c3, 19),
+          toolCall: __S(118, __c3, 22),
+          options: __S(120, __c3, 24),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "RequestPermissionRequest" });
-    case 21:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           outcome: S.String,
         }),
       ).annotate({ identifier: "RequestPermissionOutcomeCase0" });
-    case 22:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           optionId: S.String,
@@ -3522,28 +3706,28 @@ function __c3(j: number): any {
           outcome: S.String,
         }),
       ).annotate({ identifier: "RequestPermissionOutcomeCase1" });
-    case 23:
-      return S.Union([__S(117, __c3, 21), __S(118, __c3, 22)]);
-    case 24:
+    case 28:
+      return S.Union([__S(122, __c3, 26), __S(123, __c3, 27)]);
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          outcome: __S(119, __c3, 23),
+          outcome: __S(124, __c3, 28),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "RequestPermissionResponse" });
-    case 25:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
           cwd: S.String,
           additionalDirectories: S.optional(__S(10, __c0, 10)),
-          mcpServers: S.optional(__S(65, __c2, 1)),
-          systemPrompt: S.optional(S.NullOr(__S(79, __c2, 15))),
-          configOptions: S.optional(__S(83, __c2, 19)),
+          mcpServers: S.optional(__S(70, __c2, 6)),
+          systemPrompt: S.optional(S.NullOr(__S(84, __c2, 20))),
+          configOptions: S.optional(__S(88, __c2, 24)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "ResumeSessionRequest" });
-    case 26:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           cwd: S.String,
@@ -3552,82 +3736,82 @@ function __c3(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SessionOptionsRequest" });
-    case 27:
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          content: __S(77, __c2, 13),
+          content: __S(82, __c2, 18),
           messageId: S.optional(S.NullOr(S.String)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase0" });
-    case 28:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           toolCallId: S.String,
           title: S.String,
           name: S.optional(S.NullOr(S.String)),
-          kind: S.optional(__S(104, __c3, 8)),
+          kind: S.optional(__S(109, __c3, 13)),
           status: S.optional(__S(9, __c0, 9)),
-          content: S.optional(__S(110, __c3, 14)),
-          locations: S.optional(__S(112, __c3, 16)),
+          content: S.optional(__S(115, __c3, 19)),
+          locations: S.optional(__S(117, __c3, 21)),
           rawInput: S.optional(S.Unknown),
           rawOutput: S.optional(S.Unknown),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase3" });
-    case 29:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           toolCallId: S.String,
-          kind: S.optional(S.NullOr(__S(104, __c3, 8))),
+          kind: S.optional(S.NullOr(__S(109, __c3, 13))),
           status: S.optional(S.NullOr(__S(9, __c0, 9))),
           title: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          content: S.optional(S.NullOr(__S(110, __c3, 14))),
-          locations: S.optional(S.NullOr(__S(112, __c3, 16))),
+          content: S.optional(S.NullOr(__S(115, __c3, 19))),
+          locations: S.optional(S.NullOr(__S(117, __c3, 21))),
           rawInput: S.optional(S.Unknown),
           rawOutput: S.optional(S.Unknown),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase4" });
-    case 30:
+    case 3:
       return S.Union([S.String, S.String, S.String]);
-    case 31:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           content: S.String,
-          priority: __S(126, __c3, 30),
-          status: __S(126, __c3, 30),
+          priority: __S(131, __c4, 3),
+          status: __S(131, __c4, 3),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "PlanEntry" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(127, __c3, 31));
-    case 1:
+    case 5:
+      return S.Array(__S(132, __c4, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(128, __c4, 0),
+          entries: __S(133, __c4, 5),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase5" });
-    case 2:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           planId: S.String,
-          entries: __S(128, __c4, 0),
+          entries: __S(133, __c4, 5),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           type: S.String,
         }),
       ).annotate({ identifier: "PlanUpdateContentCase0" });
-    case 3:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           planId: S.String,
@@ -3637,17 +3821,17 @@ function __c4(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "PlanUpdateContentCase1" });
-    case 4:
-      return S.Union([__S(130, __c4, 2), __S(131, __c4, 3)]);
-    case 5:
+    case 9:
+      return S.Union([__S(135, __c4, 7), __S(136, __c4, 8)]);
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          plan: __S(132, __c4, 4),
+          plan: __S(137, __c4, 9),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase6" });
-    case 6:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           planId: S.String,
@@ -3655,33 +3839,33 @@ function __c4(j: number): any {
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase7" });
-    case 7:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           hint: S.String,
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "UnstructuredCommandInput" });
-    case 8:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           description: S.String,
-          input: S.optional(S.NullOr(__S(135, __c4, 7))),
+          input: S.optional(S.NullOr(__S(140, __c4, 12))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "AvailableCommand" });
-    case 9:
-      return S.Array(__S(136, __c4, 8));
-    case 10:
+    case 14:
+      return S.Array(__S(141, __c4, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          availableCommands: __S(137, __c4, 9),
+          availableCommands: __S(142, __c4, 14),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase8" });
-    case 11:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           currentModeId: S.String,
@@ -3689,15 +3873,15 @@ function __c4(j: number): any {
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase9" });
-    case 12:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          configOptions: __S(95, __c2, 31),
+          configOptions: __S(100, __c3, 4),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase10" });
-    case 13:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.NullOr(S.String)),
@@ -3706,7 +3890,7 @@ function __c4(j: number): any {
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase11" });
-    case 14:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           amount: S.Number,
@@ -3714,17 +3898,17 @@ function __c4(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "Cost" });
-    case 15:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           used: S.Number,
           size: S.Number,
-          cost: S.optional(S.NullOr(__S(142, __c4, 14))),
+          cost: S.optional(S.NullOr(__S(147, __c4, 19))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase12" });
-    case 16:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           severity: S.String,
@@ -3734,41 +3918,41 @@ function __c4(j: number): any {
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase13" });
-    case 17:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           compactionId: S.String,
           status: S.String,
-          summary: S.optional(S.NullOr(__S(78, __c2, 14))),
+          summary: S.optional(S.NullOr(__S(83, __c2, 19))),
           error: S.optional(S.NullOr(S.String)),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase14" });
-    case 18:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           compactionId: S.String,
-          content: __S(77, __c2, 13),
+          content: __S(82, __c2, 18),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase15" });
-    case 19:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           cancel: S.optional(S.NullOr(__S(2, __c0, 2))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SubagentSessionCapabilities" });
-    case 20:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           state: S.String,
         }),
       ).annotate({ identifier: "StateUpdateCase0" });
-    case 21:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
@@ -3776,19 +3960,19 @@ function __c4(j: number): any {
           data: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Error" });
-    case 22:
+    case 27:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             stopReason: S.optional(S.String),
-            error: S.optional(S.NullOr(__S(149, __c4, 21))),
+            error: S.optional(S.NullOr(__S(154, __c4, 26))),
             _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
             state: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "StateUpdateCase1" });
-    case 23:
+    case 28:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -3797,29 +3981,29 @@ function __c4(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "StateUpdateCase4" });
-    case 24:
+    case 29:
       return S.Union([
-        __S(148, __c4, 20),
-        __S(150, __c4, 22),
-        __S(148, __c4, 20),
-        __S(148, __c4, 20),
-        __S(151, __c4, 23),
+        __S(153, __c4, 25),
+        __S(155, __c4, 27),
+        __S(153, __c4, 25),
+        __S(153, __c4, 25),
+        __S(156, __c4, 28),
       ]);
-    case 25:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
           title: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          capabilities: S.optional(S.NullOr(__S(147, __c4, 19))),
-          state: S.optional(S.NullOr(__S(152, __c4, 24))),
+          capabilities: S.optional(S.NullOr(__S(152, __c4, 24))),
+          state: S.optional(S.NullOr(__S(157, __c4, 29))),
           cwd: S.optional(S.NullOr(S.String)),
           additionalDirectories: S.optional(S.NullOr(__S(10, __c0, 10))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase16" });
-    case 26:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           messageId: S.String,
@@ -3827,67 +4011,11 @@ function __c4(j: number): any {
           recipientSessionId: S.optional(S.NullOr(S.String)),
           senderMessageId: S.optional(S.NullOr(S.String)),
           recipientMessageId: S.optional(S.NullOr(S.String)),
-          content: S.optional(S.NullOr(__S(78, __c2, 14))),
+          content: S.optional(S.NullOr(__S(83, __c2, 19))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
           sessionUpdate: S.String,
         }),
       ).annotate({ identifier: "SessionUpdateCase17" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          messageId: S.String,
-          content: __S(77, __c2, 13),
-          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
-          sessionUpdate: S.String,
-        }),
-      ).annotate({ identifier: "SessionUpdateCase18" });
-    case 28:
-      return S.Union([
-        __S(123, __c3, 27),
-        __S(123, __c3, 27),
-        __S(123, __c3, 27),
-        __S(124, __c3, 28),
-        __S(125, __c3, 29),
-        __S(129, __c4, 1),
-        __S(133, __c4, 5),
-        __S(134, __c4, 6),
-        __S(138, __c4, 10),
-        __S(139, __c4, 11),
-        __S(140, __c4, 12),
-        __S(141, __c4, 13),
-        __S(143, __c4, 15),
-        __S(144, __c4, 16),
-        __S(145, __c4, 17),
-        __S(146, __c4, 18),
-        __S(153, __c4, 25),
-        __S(154, __c4, 26),
-        __S(155, __c4, 27),
-      ]);
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          sessionId: S.String,
-          update: __S(156, __c4, 28),
-          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
-        }),
-      ).annotate({ identifier: "SessionUpdatesRequest" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          sessionId: S.String,
-          configId: S.String,
-          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
-          type: S.optional(S.String),
-          value: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SetSessionConfigOptionRequest" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          configOptions: __S(95, __c2, 31),
-          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
-        }),
-      ).annotate({ identifier: "SetSessionConfigOptionResponse" });
   }
 }
 function __c5(j: number): any {
@@ -3895,12 +4023,79 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          messageId: S.String,
+          content: __S(82, __c2, 18),
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+          sessionUpdate: S.String,
+        }),
+      ).annotate({ identifier: "SessionUpdateCase18" });
+    case 1:
+      return S.Union([
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(128, __c4, 0),
+        __S(129, __c4, 1),
+        __S(130, __c4, 2),
+        __S(134, __c4, 6),
+        __S(138, __c4, 10),
+        __S(139, __c4, 11),
+        __S(143, __c4, 15),
+        __S(144, __c4, 16),
+        __S(145, __c4, 17),
+        __S(146, __c4, 18),
+        __S(148, __c4, 20),
+        __S(149, __c4, 21),
+        __S(150, __c4, 22),
+        __S(151, __c4, 23),
+        __S(158, __c4, 30),
+        __S(159, __c4, 31),
+        __S(160, __c5, 0),
+      ]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sessionId: S.String,
+          update: __S(161, __c5, 1),
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "SessionUpdatesRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.Boolean,
+          sessionId: S.String,
+          configId: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "SetSessionConfigOptionRequestCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          sessionId: S.String,
+          configId: S.String,
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "SetSessionConfigOptionRequestCase1" });
+    case 5:
+      return S.Union([__S(163, __c5, 3), __S(164, __c5, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          configOptions: __S(100, __c3, 4),
+          _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
+        }),
+      ).annotate({ identifier: "SetSessionConfigOptionResponse" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           sessionId: S.String,
           modeId: S.String,
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SetSessionModeRequest" });
-    case 1:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
@@ -3908,14 +4103,14 @@ function __c5(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SetSessionTitleRequest" });
-    case 2:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           title: S.String,
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "SetSessionTitleResponse" });
-    case 3:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           exitCode: S.optional(S.NullOr(S.Number)),
@@ -3923,16 +4118,16 @@ function __c5(j: number): any {
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "TerminalExitStatus" });
-    case 4:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           output: S.String,
           truncated: S.Boolean,
-          exitStatus: S.optional(S.NullOr(__S(163, __c5, 3))),
+          exitStatus: S.optional(S.NullOr(__S(170, __c5, 10))),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "TerminalOutputResponse" });
-    case 5:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,

@@ -2239,9 +2239,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         outputTsType: tsRef(op.def.__output),
         outputSchema: ref(op.def.__output, indexOf.size),
         errorNames: errNames,
-        inputOptional: memberInfos(shapes[op.def.__input] ?? {}, op.def.__input).every(
-          (m) => !m.required,
-        ),
+        inputOptional:
+          shapes[op.def.__input]?.type !== "union" &&
+          memberInfos(shapes[op.def.__input] ?? {}, op.def.__input).every((m) => !m.required),
         outputMembers: shapes[op.def.__output]?.members,
         doc: oneLine(op.def.traits?.["smithy.api#documentation"]),
         pagination: op.def.__pagination,

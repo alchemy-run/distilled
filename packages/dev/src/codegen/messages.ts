@@ -106,6 +106,7 @@ export const convertMessagesToSmithy = (
     },
     {
       binaryTypes: true,
+      unionBases: true,
       ...options,
       operationNaming: "as-is",
       statusToErrorClass: {},
