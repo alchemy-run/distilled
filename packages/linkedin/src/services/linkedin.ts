@@ -2726,7 +2726,25 @@ export interface CreateCreativeResponse {
   /** The id of the created entity. */
   xRestliId?: string | undefined;
 }
-export interface CreateCredibilitySignalV2Request {}
+export interface CredibilitySignalV2ActivityMetric {
+  activityLabelKey: string;
+  displayValue: string;
+}
+export type CredibilitySignalV2ActivityMetricsList = Array<CredibilitySignalV2ActivityMetric>;
+export interface CreateCredibilitySignalV2Request {
+  /** The profile entity type. LinkedIn supports only `APP`. */
+  entityType?: string | undefined;
+  /** The issuer value LinkedIn gave the partner. */
+  issuer?: string | undefined;
+  /** A JSON-encoded string: `externalId` and `productVanityName`, and optionally `capabilityTemplateId`, `isTopUser` and `topUserPercentile`. */
+  metadata?: string | undefined;
+  /** At most two metrics. On an update, the list replaces the stored one and an empty list clears it. */
+  activityMetrics?: CredibilitySignalV2ActivityMetricsList | undefined;
+  /** The member's username on the partner's platform. Needs `LinkedIn-Version` 202609 or later. */
+  username?: string | undefined;
+  /** The URL of the member's account on the partner's platform. Needs `LinkedIn-Version` 202609 or later. */
+  userAccountUrl?: string | undefined;
+}
 export interface CreateCredibilitySignalV2Response {
   /** The id of the created entity. */
   xRestliId?: string | undefined;
@@ -10098,8 +10116,30 @@ export interface ReplaceCampaignConversionRequest {
 }
 export type ReplaceCampaignConversionResponseBodyMap = { [key: string]: unknown | undefined };
 export type ReplaceCampaignConversionResponse = ReplaceCampaignConversionResponseBodyMap;
+export interface CredibilitySignalV2Article {
+  articleUrl: string;
+}
+export interface CredibilitySignalV2OffLinkedInDeliverable {
+  article?: CredibilitySignalV2Article | undefined;
+}
+export type CredibilitySignalV2OffLinkedInDeliverablesList =
+  Array<CredibilitySignalV2OffLinkedInDeliverable>;
 export interface ReplaceCredibilitySignalV2Request {
   credibilitySignalV2Id: string;
+  /** The profile entity type. LinkedIn supports only `APP`. */
+  entityType?: string | undefined;
+  /** The issuer value LinkedIn gave the partner. */
+  issuer?: string | undefined;
+  /** A JSON-encoded string: `externalId` and `productVanityName`, and optionally `capabilityTemplateId`, `isTopUser` and `topUserPercentile`. */
+  metadata?: string | undefined;
+  /** At most two metrics. On an update, the list replaces the stored one and an empty list clears it. */
+  activityMetrics?: CredibilitySignalV2ActivityMetricsList | undefined;
+  /** The member's username on the partner's platform. Needs `LinkedIn-Version` 202609 or later. */
+  username?: string | undefined;
+  /** The URL of the member's account on the partner's platform. Needs `LinkedIn-Version` 202609 or later. */
+  userAccountUrl?: string | undefined;
+  /** At most two articles, for approved partners. The list replaces the stored one and an empty list clears it. Needs `entityType` `APP` and `LinkedIn-Version` 202610 or 202611. */
+  offLinkedInDeliverables?: CredibilitySignalV2OffLinkedInDeliverablesList | undefined;
 }
 export type ReplaceCredibilitySignalV2ResponseBodyMap = { [key: string]: unknown | undefined };
 export type ReplaceCredibilitySignalV2Response = ReplaceCredibilitySignalV2ResponseBodyMap;
@@ -11051,7 +11091,7 @@ export const batchCreateCreatives: API.OperationMethod<
   BatchCreateCreativesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14117, __c441, 5) as any as S.Schema<BatchCreateCreativesRequest>,
+  input: __S(14149, __c442, 5) as any as S.Schema<BatchCreateCreativesRequest>,
   output: __S(9762, __c305, 2) as any as S.Schema<BatchCreateCreativesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -11069,7 +11109,7 @@ export const batchCreateDmpSegmentCompanies: API.OperationMethod<
   BatchCreateDmpSegmentCompaniesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14786, __c462, 2) as any as S.Schema<BatchCreateDmpSegmentCompaniesRequest>,
+  input: __S(14818, __c463, 2) as any as S.Schema<BatchCreateDmpSegmentCompaniesRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<BatchCreateDmpSegmentCompaniesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12233,7 +12273,7 @@ export const createDmpSegment: API.OperationMethod<
   CreateDmpSegmentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13890, __c434, 2) as any as S.Schema<CreateDmpSegmentRequest>,
+  input: __S(13922, __c435, 2) as any as S.Schema<CreateDmpSegmentRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12252,8 +12292,8 @@ export const createDmpSegmentBusinessObjectiveBasedAudience: API.OperationMethod
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13920,
-    __c435,
+    13952,
+    __c436,
     0,
   ) as any as S.Schema<CreateDmpSegmentBusinessObjectiveBasedAudienceRequest>,
   output: __S(
@@ -12277,7 +12317,7 @@ export const createDmpSegmentCompany: API.OperationMethod<
   CreateDmpSegmentCompanyError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13952, __c436, 0) as any as S.Schema<CreateDmpSegmentCompanyRequest>,
+  input: __S(13984, __c437, 0) as any as S.Schema<CreateDmpSegmentCompanyRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentCompanyResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12295,7 +12335,7 @@ export const createDmpSegmentDestination: API.OperationMethod<
   CreateDmpSegmentDestinationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13984, __c437, 0) as any as S.Schema<CreateDmpSegmentDestinationRequest>,
+  input: __S(14016, __c438, 0) as any as S.Schema<CreateDmpSegmentDestinationRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentDestinationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12313,7 +12353,7 @@ export const createDmpSegmentEngagementRule: API.OperationMethod<
   CreateDmpSegmentEngagementRuleError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14016, __c438, 0) as any as S.Schema<CreateDmpSegmentEngagementRuleRequest>,
+  input: __S(14048, __c439, 0) as any as S.Schema<CreateDmpSegmentEngagementRuleRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentEngagementRuleResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12331,7 +12371,7 @@ export const createDmpSegmentListUpload: API.OperationMethod<
   CreateDmpSegmentListUploadError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14048, __c439, 0) as any as S.Schema<CreateDmpSegmentListUploadRequest>,
+  input: __S(14080, __c440, 0) as any as S.Schema<CreateDmpSegmentListUploadRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentListUploadResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12349,7 +12389,7 @@ export const createDmpSegmentUser: API.OperationMethod<
   CreateDmpSegmentUserError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14080, __c440, 0) as any as S.Schema<CreateDmpSegmentUserRequest>,
+  input: __S(14112, __c441, 0) as any as S.Schema<CreateDmpSegmentUserRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentUserResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12367,8 +12407,8 @@ export const createEvent: API.OperationMethod<
   CreateEventError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14277, __c446, 5) as any as S.Schema<CreateEventRequest>,
-  output: __S(14283, __c446, 11) as any as S.Schema<CreateEventResponse>,
+  input: __S(14309, __c447, 5) as any as S.Schema<CreateEventRequest>,
+  output: __S(14315, __c447, 11) as any as S.Schema<CreateEventResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12385,8 +12425,8 @@ export const createGlobalPublisherList: API.OperationMethod<
   CreateGlobalPublisherListError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14368, __c449, 0) as any as S.Schema<CreateGlobalPublisherListRequest>,
-  output: __S(14369, __c449, 1) as any as S.Schema<CreateGlobalPublisherListResponse>,
+  input: __S(14400, __c450, 0) as any as S.Schema<CreateGlobalPublisherListRequest>,
+  output: __S(14401, __c450, 1) as any as S.Schema<CreateGlobalPublisherListResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12403,8 +12443,8 @@ export const createInlineAdAccountCreative: API.OperationMethod<
   CreateInlineAdAccountCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14432, __c451, 0) as any as S.Schema<CreateInlineAdAccountCreativeRequest>,
-  output: __S(14439, __c451, 7) as any as S.Schema<CreateInlineAdAccountCreativeResponse>,
+  input: __S(14464, __c452, 0) as any as S.Schema<CreateInlineAdAccountCreativeRequest>,
+  output: __S(14471, __c452, 7) as any as S.Schema<CreateInlineAdAccountCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12421,7 +12461,7 @@ export const createInlineCreative: API.OperationMethod<
   CreateInlineCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14464, __c452, 0) as any as S.Schema<CreateInlineCreativeRequest>,
+  input: __S(14496, __c453, 0) as any as S.Schema<CreateInlineCreativeRequest>,
   output: __S(1632, __c51, 0) as any as S.Schema<CreateInlineCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12439,7 +12479,7 @@ export const createInMailContent: API.OperationMethod<
   CreateInMailContentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14500, __c453, 4) as any as S.Schema<CreateInMailContentRequest>,
+  input: __S(14532, __c454, 4) as any as S.Schema<CreateInMailContentRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateInMailContentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12457,7 +12497,7 @@ export const createInsightTag: API.OperationMethod<
   CreateInsightTagError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14528, __c454, 0) as any as S.Schema<CreateInsightTagRequest>,
+  input: __S(14560, __c455, 0) as any as S.Schema<CreateInsightTagRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateInsightTagResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12475,7 +12515,7 @@ export const createInsightTagDomain: API.OperationMethod<
   CreateInsightTagDomainError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14562, __c455, 2) as any as S.Schema<CreateInsightTagDomainRequest>,
+  input: __S(14594, __c456, 2) as any as S.Schema<CreateInsightTagDomainRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateInsightTagDomainResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12493,7 +12533,7 @@ export const createLeadForm: API.OperationMethod<
   CreateLeadFormError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14629, __c457, 5) as any as S.Schema<CreateLeadFormRequest>,
+  input: __S(14661, __c458, 5) as any as S.Schema<CreateLeadFormRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateLeadFormResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12511,7 +12551,7 @@ export const createLeadNotification: API.OperationMethod<
   CreateLeadNotificationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14689, __c459, 1) as any as S.Schema<CreateLeadNotificationRequest>,
+  input: __S(14721, __c460, 1) as any as S.Schema<CreateLeadNotificationRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateLeadNotificationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12529,8 +12569,8 @@ export const createLiveVideo: API.OperationMethod<
   CreateLiveVideoError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14752, __c461, 0) as any as S.Schema<CreateLiveVideoRequest>,
-  output: __S(14755, __c461, 3) as any as S.Schema<CreateLiveVideoResponse>,
+  input: __S(14784, __c462, 0) as any as S.Schema<CreateLiveVideoRequest>,
+  output: __S(14787, __c462, 3) as any as S.Schema<CreateLiveVideoResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12547,7 +12587,7 @@ export const createMediaPlan: API.OperationMethod<
   CreateMediaPlanError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14816, __c463, 0) as any as S.Schema<CreateMediaPlanRequest>,
+  input: __S(14848, __c464, 0) as any as S.Schema<CreateMediaPlanRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateMediaPlanResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12565,8 +12605,8 @@ export const createPost: API.OperationMethod<
   CreatePostError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14894, __c465, 14) as any as S.Schema<CreatePostRequest>,
-  output: __S(14896, __c465, 16) as any as S.Schema<CreatePostResponse>,
+  input: __S(14926, __c466, 14) as any as S.Schema<CreatePostRequest>,
+  output: __S(14928, __c466, 16) as any as S.Schema<CreatePostResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12583,7 +12623,7 @@ export const createProfileComponent: API.OperationMethod<
   CreateProfileComponentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14976, __c468, 0) as any as S.Schema<CreateProfileComponentRequest>,
+  input: __S(15008, __c469, 0) as any as S.Schema<CreateProfileComponentRequest>,
   output: __S(1058, __c33, 2) as any as S.Schema<CreateProfileComponentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12601,8 +12641,8 @@ export const createReaction: API.OperationMethod<
   CreateReactionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15008, __c469, 0) as any as S.Schema<CreateReactionRequest>,
-  output: __S(15009, __c469, 1) as any as S.Schema<CreateReactionResponse>,
+  input: __S(15040, __c470, 0) as any as S.Schema<CreateReactionRequest>,
+  output: __S(15041, __c470, 1) as any as S.Schema<CreateReactionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12619,7 +12659,7 @@ export const createShare: API.OperationMethod<
   CreateShareError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15047, __c470, 7) as any as S.Schema<CreateShareRequest>,
+  input: __S(15079, __c471, 7) as any as S.Schema<CreateShareRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateShareResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12637,8 +12677,8 @@ export const createSocialActionComment: API.OperationMethod<
   CreateSocialActionCommentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15074, __c471, 2) as any as S.Schema<CreateSocialActionCommentRequest>,
-  output: __S(15089, __c471, 17) as any as S.Schema<CreateSocialActionCommentResponse>,
+  input: __S(15106, __c472, 2) as any as S.Schema<CreateSocialActionCommentRequest>,
+  output: __S(15121, __c472, 17) as any as S.Schema<CreateSocialActionCommentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12655,8 +12695,8 @@ export const createSocialActionLike: API.OperationMethod<
   CreateSocialActionLikeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15328, __c479, 0) as any as S.Schema<CreateSocialActionLikeRequest>,
-  output: __S(15329, __c479, 1) as any as S.Schema<CreateSocialActionLikeResponse>,
+  input: __S(15360, __c480, 0) as any as S.Schema<CreateSocialActionLikeRequest>,
+  output: __S(15361, __c480, 1) as any as S.Schema<CreateSocialActionLikeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12673,7 +12713,7 @@ export const createThirdPartyTrackingTag: API.OperationMethod<
   CreateThirdPartyTrackingTagError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15360, __c480, 0) as any as S.Schema<CreateThirdPartyTrackingTagRequest>,
+  input: __S(15392, __c481, 0) as any as S.Schema<CreateThirdPartyTrackingTagRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateThirdPartyTrackingTagResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12691,7 +12731,7 @@ export const createUgcPost: API.OperationMethod<
   CreateUgcPostError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15399, __c481, 7) as any as S.Schema<CreateUgcPostRequest>,
+  input: __S(15431, __c482, 7) as any as S.Schema<CreateUgcPostRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateUgcPostResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12709,7 +12749,7 @@ export const deleteAdAccountAdCampaign: API.OperationMethod<
   DeleteAdAccountAdCampaignError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15456, __c483, 0) as any as S.Schema<DeleteAdAccountAdCampaignRequest>,
+  input: __S(15488, __c484, 0) as any as S.Schema<DeleteAdAccountAdCampaignRequest>,
   output: __S(1632, __c51, 0) as any as S.Schema<DeleteAdAccountAdCampaignResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -16331,7 +16371,7 @@ export const replaceCredibilitySignalV2: API.OperationMethod<
   ReplaceCredibilitySignalV2Error,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c296, 0) as any as S.Schema<ReplaceCredibilitySignalV2Request>,
+  input: __S(9475, __c296, 3) as any as S.Schema<ReplaceCredibilitySignalV2Request>,
   output: __S(1632, __c51, 0) as any as S.Schema<ReplaceCredibilitySignalV2Response>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -17708,7 +17748,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uploadUrl: S.optional(S.String),
-          headers: S.optional(__S(15424, __c482, 0)),
+          headers: S.optional(__S(15456, __c483, 0)),
         }),
       ).annotate({ identifier: "EndLiveAssetActionResponseValueUploadMechanismValue" });
     case 2:
@@ -18283,8 +18323,8 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(__S(14848, __c464, 0)),
-          start: S.optional(__S(14848, __c464, 0)),
+          end: S.optional(__S(14880, __c465, 0)),
+          start: S.optional(__S(14880, __c465, 0)),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByAnalyticsResponseElementsItemDateRange" });
   }
@@ -18750,7 +18790,7 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(2312, __c72, 8)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindAdLiftTestResultsByAdLiftTestsResponse" });
   }
@@ -18974,7 +19014,7 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(2596, __c81, 4)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindAdSupplyForecastsByCriteriaResponse" });
   }
@@ -19023,7 +19063,7 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(2628, __c82, 4)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindAdSupplyForecastsByCriteriaV2Response" });
   }
@@ -19308,7 +19348,7 @@ function __c96(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(3079, __c96, 7)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindAudienceCountsV2ByTargetingCriteriaV2Response" });
   }
@@ -19371,7 +19411,7 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(3109, __c97, 5)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindBoostAnalyticsByBoostAnalyticsResponse" });
   }
@@ -19558,7 +19598,7 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(3393, __c106, 1)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindCampaignConversionsByCampaignsResponse" });
   }
@@ -19602,7 +19642,7 @@ function __c107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(3426, __c107, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindConversionsByAccountResponse" });
   }
@@ -19624,7 +19664,7 @@ function __c108(j: number): any {
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14208, __c444, 0)),
           callToAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindCreativesByCriteriaResponseElementsItemContentFollow" });
@@ -19634,8 +19674,8 @@ function __c108(j: number): any {
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14144, __c442, 0)),
-          buttonLabel: S.optional(__S(14144, __c442, 0)),
+          headline: S.optional(__S(14176, __c443, 0)),
+          buttonLabel: S.optional(__S(14176, __c443, 0)),
         }),
       ).annotate({ identifier: "FindCreativesByCriteriaResponseElementsItemContentJobs" });
     case 3:
@@ -19864,7 +19904,7 @@ function __c114(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          liveVideo: S.optional(__S(14304, __c447, 0)),
+          liveVideo: S.optional(__S(14336, __c448, 0)),
         }),
       ).annotate({
         identifier:
@@ -20165,7 +20205,7 @@ function __c127(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          consents: S.optional(__S(14659, __c458, 3)),
+          consents: S.optional(__S(14691, __c459, 3)),
           legalInfoId: S.optional(S.Number),
           privacyPolicyUrl: S.optional(S.String),
           legalDisclaimer: S.optional(__S(11552, __c361, 0)),
@@ -20184,7 +20224,7 @@ function __c127(j: number): any {
       return S.suspend(() =>
         S.Struct({
           owner: S.optional(__S(4032, __c126, 0)),
-          hiddenFields: S.optional(__S(14657, __c458, 1)),
+          hiddenFields: S.optional(__S(14689, __c459, 1)),
           versionId: S.optional(S.Number),
           creationLocale: S.optional(__S(5184, __c162, 0)),
           created: S.optional(S.Number),
@@ -20219,7 +20259,7 @@ function __c128(j: number): any {
           id: S.optional(S.Number),
           leadType: S.optional(S.String),
           versionedForm: S.optional(S.String),
-          associatedEntity: S.optional(__S(14720, __c460, 0)),
+          associatedEntity: S.optional(__S(14752, __c461, 0)),
         }),
       ).annotate({ identifier: "FindLeadNotificationsByCriteriaResponseResults" });
     case 3:
@@ -20266,7 +20306,7 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(4193, __c131, 1)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindMemberBoostStatusByBoostStatusResponse" });
   }
@@ -20288,7 +20328,7 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          metricType: S.optional(__S(15424, __c482, 0)),
+          metricType: S.optional(__S(15456, __c483, 0)),
           targetEntity: S.optional(__S(4288, __c134, 0)),
           dateRange: S.optional(__S(4258, __c133, 2)),
         }),
@@ -20299,7 +20339,7 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(4226, __c132, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByEntityResponse" });
   }
@@ -20309,8 +20349,8 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(__S(14848, __c464, 0)),
-          end: S.optional(__S(14848, __c464, 0)),
+          start: S.optional(__S(14880, __c465, 0)),
+          end: S.optional(__S(14880, __c465, 0)),
         }),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByEntityRequestDateRange" });
     case 1:
@@ -20379,7 +20419,7 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          metricType: S.optional(__S(15424, __c482, 0)),
+          metricType: S.optional(__S(15456, __c483, 0)),
           dateRange: S.optional(__S(4258, __c133, 2)),
         }),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByMeResponseElementsItem" });
@@ -20389,7 +20429,7 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(4354, __c136, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByMeResponse" });
   }
@@ -20422,7 +20462,7 @@ function __c137(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(4386, __c137, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindMemberCreatorVideoAnalyticsByEntityResponse" });
   }
@@ -20529,7 +20569,7 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(4513, __c141, 1)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "FindOrganizationAclsByOrganizationResponse" });
   }
@@ -20827,7 +20867,7 @@ function __c145(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
           elements: S.optional(__S(4643, __c145, 3)),
         }),
       ).annotate({
@@ -21533,8 +21573,8 @@ function __c167(j: number): any {
           targetBudgetMicros: S.optional(S.Number),
           optimizationType: S.optional(S.String),
           objectiveType: S.optional(S.String),
-          startDateOn: S.optional(__S(14848, __c464, 0)),
-          endDateOn: S.optional(__S(14848, __c464, 0)),
+          startDateOn: S.optional(__S(14880, __c465, 0)),
+          endDateOn: S.optional(__S(14880, __c465, 0)),
           enableAudienceNetwork: S.optional(S.Boolean),
           enableAudienceExpansion: S.optional(S.Boolean),
         }),
@@ -21564,7 +21604,7 @@ function __c168(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(14400, __c450, 0)),
+          value: S.optional(__S(14432, __c451, 0)),
         }),
       ).annotate({ identifier: "GenerateRestrictionsDownloadUrlAdPublisherRestrictionResponse" });
   }
@@ -21992,7 +22032,7 @@ function __c181(j: number): any {
       return S.suspend(() =>
         S.Struct({
           experimentId: S.optional(S.Number),
-          generatedOn: S.optional(__S(14848, __c464, 0)),
+          generatedOn: S.optional(__S(14880, __c465, 0)),
           pValue: S.optional(S.Number),
           minimumDetectableEffect: S.optional(S.Number),
           winner: S.optional(S.String),
@@ -22143,7 +22183,7 @@ function __c186(j: number): any {
           playlistType: S.optional(S.String),
           representations: S.optional(__S(5959, __c186, 7)),
           durationInMicroseconds: S.optional(S.Number),
-          displayAspectRatio: S.optional(__S(15136, __c473, 0)),
+          displayAspectRatio: S.optional(__S(15168, __c474, 0)),
         }),
       ).annotate({
         identifier:
@@ -22314,11 +22354,11 @@ function __c194(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(__S(14176, __c443, 0)),
+          description: S.optional(__S(14208, __c444, 0)),
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14208, __c444, 0)),
           callToAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetCreativeResponseContentFollow" });
@@ -22328,8 +22368,8 @@ function __c194(j: number): any {
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14208, __c444, 0)),
+          buttonLabel: S.optional(__S(14208, __c444, 0)),
         }),
       ).annotate({ identifier: "GetCreativeResponseContentJobs" });
     case 3:
@@ -22351,7 +22391,7 @@ function __c194(j: number): any {
           jobs: S.optional(__S(6210, __c194, 2)),
           spotlight: S.optional(__S(6211, __c194, 3)),
           textAd: S.optional(__S(9856, __c308, 0)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14240, __c445, 0)),
         }),
       ).annotate({ identifier: "GetCreativeResponseContent" });
     case 5:
@@ -22796,7 +22836,7 @@ function __c209(j: number): any {
         }),
       ).annotate({ identifier: "GetEventResponseType" });
     case 4:
-      return S.Array(__S(15424, __c482, 0));
+      return S.Array(__S(15456, __c483, 0));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -23201,12 +23241,12 @@ function __c228(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          storageSize: S.optional(__S(15169, __c474, 1)),
-          storageAspectRatio: S.optional(__S(15136, __c473, 0)),
+          storageSize: S.optional(__S(15201, __c475, 1)),
+          storageAspectRatio: S.optional(__S(15168, __c474, 0)),
           mediaType: S.optional(S.String),
-          rawCodecSpec: S.optional(__S(15168, __c474, 0)),
+          rawCodecSpec: S.optional(__S(15200, __c475, 0)),
           displaySize: S.optional(__S(7297, __c228, 1)),
-          displayAspectRatio: S.optional(__S(15136, __c473, 0)),
+          displayAspectRatio: S.optional(__S(15168, __c474, 0)),
         }),
       ).annotate({ identifier: "GetMeResponseProfilePictureDisplayImageElementsItemDataValue" });
     case 3:
@@ -23240,7 +23280,7 @@ function __c228(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(7303, __c228, 7)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "GetMeResponseProfilePictureDisplayImage" });
     case 9:
@@ -23660,7 +23700,7 @@ function __c241(j: number): any {
           id: S.optional(S.String),
           lastModified: S.optional(__S(6560, __c205, 0)),
           owner: S.optional(S.String),
-          text: S.optional(__S(14944, __c467, 0)),
+          text: S.optional(__S(14976, __c468, 0)),
         }),
       ).annotate({ identifier: "GetShareResponse" });
   }
@@ -23700,8 +23740,8 @@ function __c243(j: number): any {
           lastModified: S.optional(__S(7808, __c244, 0)),
           likesSummary: S.optional(__S(7809, __c244, 1)),
           parentComment: S.optional(S.String),
-          message: S.optional(__S(15296, __c478, 0)),
-          content: S.optional(__S(15201, __c475, 1)),
+          message: S.optional(__S(15328, __c479, 0)),
+          content: S.optional(__S(15233, __c476, 1)),
           object: S.optional(S.String),
           commentsSummary: S.optional(__S(7810, __c244, 2)),
           agent: S.optional(S.String),
@@ -24391,7 +24431,7 @@ function __c269(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(8612, __c269, 4)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "ListAdLiftTestAdLiftTestSurveysResponse" });
   }
@@ -24475,7 +24515,7 @@ function __c272(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(8706, __c272, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "ListCountryGroupsResponse" });
   }
@@ -24500,7 +24540,7 @@ function __c273(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(8737, __c273, 1)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "ListDmpEngagementSourceTypeDmpEngagementTriggersResponse" });
   }
@@ -24603,7 +24643,7 @@ function __c277(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(8866, __c277, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "ListDmpSegmentEngagementRulesResponse" });
   }
@@ -24715,7 +24755,7 @@ function __c281(j: number): any {
       return S.suspend(() =>
         S.Struct({
           elements: S.optional(__S(8998, __c281, 6)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          paging: S.optional(__S(15136, __c473, 0)),
         }),
       ).annotate({ identifier: "ListOrganizationAuthorizationsResponseElementsItem" });
     case 8:
@@ -24748,7 +24788,7 @@ function __c282(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          entity: S.optional(__S(15232, __c476, 0)),
+          entity: S.optional(__S(15264, __c477, 0)),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSocialActionCommentsResponseElementsItemContentItem" });
@@ -24763,7 +24803,7 @@ function __c282(j: number): any {
           id: S.optional(S.String),
           lastModified: S.optional(__S(7808, __c244, 0)),
           likesSummary: S.optional(__S(7809, __c244, 1)),
-          message: S.optional(__S(15296, __c478, 0)),
+          message: S.optional(__S(15328, __c479, 0)),
           content: S.optional(__S(9026, __c282, 2)),
           object: S.optional(S.String),
           parentComment: S.optional(S.String),
@@ -24797,9 +24837,9 @@ function __c283(j: number): any {
         S.Struct({
           actor: S.optional(S.String),
           agent: S.optional(S.String),
-          lastModified: S.optional(__S(15264, __c477, 0)),
+          lastModified: S.optional(__S(15296, __c478, 0)),
           id: S.optional(S.String),
-          created: S.optional(__S(15264, __c477, 0)),
+          created: S.optional(__S(15296, __c478, 0)),
           object: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSocialActionLikesResponseElementsItem" });
@@ -24854,7 +24894,7 @@ function __c286(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(__S(14912, __c466, 0)),
+          media: S.optional(__S(14944, __c467, 0)),
         }),
       ).annotate({
         identifier: "LivePreviewForCreativeInlineAdPreviewRequestCreativeInlineContentPostContent",
@@ -24862,7 +24902,7 @@ function __c286(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          adContext: S.optional(__S(14913, __c466, 1)),
+          adContext: S.optional(__S(14945, __c467, 1)),
           author: S.optional(S.String),
           commentary: S.optional(S.String),
           visibility: S.optional(S.String),
@@ -25083,7 +25123,7 @@ function __c292(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(15424, __c482, 0)),
+          headers: S.optional(__S(15456, __c483, 0)),
           byteRange: S.optional(__S(9346, __c292, 2)),
           url: S.optional(S.String),
           urlExpiresAt: S.optional(S.Number),
@@ -25097,7 +25137,7 @@ function __c292(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uploadUrl: S.optional(S.String),
-          headers: S.optional(__S(15424, __c482, 0)),
+          headers: S.optional(__S(15456, __c483, 0)),
           partUploadRequests: S.optional(__S(9348, __c292, 4)),
           metadata: S.optional(S.String),
         }),
@@ -25177,7 +25217,28 @@ function __c296(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          articleUrl: S.String,
+        }),
+      ).annotate({ identifier: "CredibilitySignalV2Article" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          article: S.optional(__S(9472, __c296, 0)),
+        }),
+      ).annotate({ identifier: "CredibilitySignalV2OffLinkedInDeliverable" });
+    case 2:
+      return S.Array(__S(9473, __c296, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           credibilitySignalV2Id: S.String.pipe(T.Label()),
+          entityType: S.optional(S.String),
+          issuer: S.optional(S.String),
+          metadata: S.optional(S.String),
+          activityMetrics: S.optional(__S(13889, __c434, 1)),
+          username: S.optional(S.String),
+          userAccountUrl: S.optional(S.String),
+          offLinkedInDeliverables: S.optional(__S(9474, __c296, 2)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -25381,7 +25442,7 @@ function __c306(j: number): any {
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14208, __c444, 0)),
           callToAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetCreativesResponseResultsValueContentFollow" });
@@ -25392,7 +25453,7 @@ function __c306(j: number): any {
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
           headline: S.optional(__S(9793, __c306, 1)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          buttonLabel: S.optional(__S(14208, __c444, 0)),
         }),
       ).annotate({ identifier: "BatchGetCreativesResponseResultsValueContentJobs" });
     case 4:
@@ -25402,7 +25463,7 @@ function __c306(j: number): any {
           jobs: S.optional(__S(9795, __c306, 3)),
           spotlight: S.optional(__S(9824, __c307, 0)),
           textAd: S.optional(__S(9856, __c308, 0)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14240, __c445, 0)),
         }),
       ).annotate({ identifier: "BatchGetCreativesResponseResultsValueContent" });
     case 5:
@@ -25893,7 +25954,7 @@ function __c323(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bodySource: S.optional(__S(14944, __c467, 0)),
+          bodySource: S.optional(__S(14976, __c468, 0)),
         }),
       ).annotate({ identifier: "UpdateConversationAdSponsoredMessageContentRequestPatchSet" });
     case 1:
@@ -25956,7 +26017,7 @@ function __c325(j: number): any {
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14208, __c444, 0)),
           description: S.optional(__S(3488, __c109, 0)),
           callToAction: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
@@ -25965,8 +26026,8 @@ function __c325(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          headline: S.optional(__S(14176, __c443, 0)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14208, __c444, 0)),
+          buttonLabel: S.optional(__S(14208, __c444, 0)),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
@@ -25999,7 +26060,7 @@ function __c325(j: number): any {
           jobs: S.optional(__S(10401, __c325, 1)),
           spotlight: S.optional(__S(10402, __c325, 2)),
           textAd: S.optional(__S(10403, __c325, 3)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14240, __c445, 0)),
         }),
       ).annotate({ identifier: "UpdateCreativeRequestPatchSetContent" });
     case 5:
@@ -26094,7 +26155,7 @@ function __c328(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          external: S.optional(__S(14336, __c448, 0)),
+          external: S.optional(__S(14368, __c449, 0)),
         }),
       ).annotate({ identifier: "UpdateEventRequestPatchSetTypeOnlineFormat" });
     case 3:
@@ -26263,7 +26324,7 @@ function __c336(j: number): any {
         S.Struct({
           account: S.String.pipe(T.Label()),
           domainName: S.String.pipe(T.Label()),
-          patch: S.optional(__S(14593, __c456, 1)),
+          patch: S.optional(__S(14625, __c457, 1)),
         })
           .pipe(
             T.Http({
@@ -26499,10 +26560,10 @@ function __c343(j: number): any {
         S.Struct({
           actor: S.optional(S.String),
           agent: S.optional(S.String),
-          created: S.optional(__S(15264, __c477, 0)),
-          lastModified: S.optional(__S(15264, __c477, 0)),
+          created: S.optional(__S(15296, __c478, 0)),
+          lastModified: S.optional(__S(15296, __c478, 0)),
           id: S.optional(S.String),
-          message: S.optional(__S(15296, __c478, 0)),
+          message: S.optional(__S(15328, __c479, 0)),
           likesSummary: S.optional(__S(12256, __c383, 0)),
           object: S.optional(S.String),
         }),
@@ -28983,8 +29044,8 @@ function __c432(j: number): any {
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
-          description: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14208, __c444, 0)),
+          description: S.optional(__S(14208, __c444, 0)),
           callToAction: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
         }),
@@ -28994,8 +29055,8 @@ function __c432(j: number): any {
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14208, __c444, 0)),
+          buttonLabel: S.optional(__S(14208, __c444, 0)),
           showMemberProfilePhoto: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateCreativeRequestContentJobs" });
@@ -29017,8 +29078,8 @@ function __c432(j: number): any {
           follow: S.optional(__S(13824, __c432, 0)),
           jobs: S.optional(__S(13825, __c432, 1)),
           spotlight: S.optional(__S(13826, __c432, 2)),
-          textAd: S.optional(__S(14240, __c445, 0)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          textAd: S.optional(__S(14272, __c446, 0)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14240, __c445, 0)),
         }),
       ).annotate({ identifier: "CreateCreativeRequestContent" });
     case 4:
@@ -29035,7 +29096,14 @@ function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/rest/credibilitySignalV2", code: 200 })),
+        S.Struct({
+          entityType: S.optional(S.String),
+          issuer: S.optional(S.String),
+          metadata: S.optional(S.String),
+          activityMetrics: S.optional(__S(13889, __c434, 1)),
+          username: S.optional(S.String),
+          userAccountUrl: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/rest/credibilitySignalV2", code: 200 })),
       ).annotate({ identifier: "CreateCredibilitySignalV2Request" });
   }
 }
@@ -29044,11 +29112,24 @@ function __c434(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          activityLabelKey: S.String,
+          displayValue: S.String,
+        }),
+      ).annotate({ identifier: "CredibilitySignalV2ActivityMetric" });
+    case 1:
+      return S.Array(__S(13888, __c434, 0));
+  }
+}
+function __c435(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           destination: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateDmpSegmentRequestDestinationsItem" });
     case 1:
-      return S.Array(__S(13888, __c434, 0));
+      return S.Array(__S(13920, __c435, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29056,12 +29137,12 @@ function __c434(j: number): any {
           sourcePlatform: S.optional(S.String),
           account: S.optional(S.String),
           type: S.optional(S.String),
-          destinations: S.optional(__S(13889, __c434, 1)),
+          destinations: S.optional(__S(13921, __c435, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/dmpSegments", code: 200 })),
       ).annotate({ identifier: "CreateDmpSegmentRequest" });
   }
 }
-function __c435(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29080,7 +29161,7 @@ function __c435(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentBusinessObjectiveBasedAudienceRequest" });
   }
 }
-function __c436(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29101,7 +29182,7 @@ function __c436(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentCompanyRequest" });
   }
 }
-function __c437(j: number): any {
+function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29118,7 +29199,7 @@ function __c437(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentDestinationRequest" });
   }
 }
-function __c438(j: number): any {
+function __c439(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29137,7 +29218,7 @@ function __c438(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentEngagementRuleRequest" });
   }
 }
-function __c439(j: number): any {
+function __c440(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29154,7 +29235,7 @@ function __c439(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentListUploadRequest" });
   }
 }
-function __c440(j: number): any {
+function __c441(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29173,15 +29254,15 @@ function __c440(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentUserRequest" });
   }
 }
-function __c441(j: number): any {
+function __c442(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
-          description: S.optional(__S(14144, __c442, 0)),
+          headline: S.optional(__S(14208, __c444, 0)),
+          description: S.optional(__S(14176, __c443, 0)),
           callToAction: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
         }),
@@ -29191,41 +29272,41 @@ function __c441(j: number): any {
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14144, __c442, 0)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14176, __c443, 0)),
+          buttonLabel: S.optional(__S(14208, __c444, 0)),
           showMemberProfilePhoto: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContentJobs" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          follow: S.optional(__S(14112, __c441, 0)),
-          jobs: S.optional(__S(14113, __c441, 1)),
-          textAd: S.optional(__S(14240, __c445, 0)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          follow: S.optional(__S(14144, __c442, 0)),
+          jobs: S.optional(__S(14145, __c442, 1)),
+          textAd: S.optional(__S(14272, __c446, 0)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14240, __c445, 0)),
         }),
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContent" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(14114, __c441, 2)),
+          content: S.optional(__S(14146, __c442, 2)),
           campaign: S.optional(S.String),
           intendedStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItem" });
     case 4:
-      return S.Array(__S(14115, __c441, 3));
+      return S.Array(__S(14147, __c442, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(14116, __c441, 4)),
+          elements: S.optional(__S(14148, __c442, 4)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/creatives", code: 200 }))
           .pipe(T.RestliMethod("BATCH_CREATE")),
       ).annotate({ identifier: "BatchCreateCreativesRequest" });
   }
 }
-function __c442(j: number): any {
+function __c443(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29236,7 +29317,7 @@ function __c442(j: number): any {
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContentFollowDescription" });
   }
 }
-function __c443(j: number): any {
+function __c444(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29246,7 +29327,7 @@ function __c443(j: number): any {
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContentFollowHeadline" });
   }
 }
-function __c444(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29258,7 +29339,7 @@ function __c444(j: number): any {
       });
   }
 }
-function __c445(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29271,19 +29352,19 @@ function __c445(j: number): any {
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContentTextAd" });
   }
 }
-function __c446(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          liveVideo: S.optional(__S(14304, __c447, 0)),
-          external: S.optional(__S(14336, __c448, 0)),
+          liveVideo: S.optional(__S(14336, __c448, 0)),
+          external: S.optional(__S(14368, __c449, 0)),
         }),
       ).annotate({ identifier: "CreateEventRequestTypeOnlineFormat" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(__S(14272, __c446, 0)),
+          format: S.optional(__S(14304, __c447, 0)),
         }),
       ).annotate({ identifier: "CreateEventRequestTypeOnline" });
     case 2:
@@ -29297,8 +29378,8 @@ function __c446(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          online: S.optional(__S(14273, __c446, 1)),
-          inPerson: S.optional(__S(14274, __c446, 2)),
+          online: S.optional(__S(14305, __c447, 1)),
+          inPerson: S.optional(__S(14306, __c447, 2)),
         }),
       ).annotate({ identifier: "CreateEventRequestType" });
     case 4:
@@ -29311,9 +29392,9 @@ function __c446(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(__S(11552, __c361, 0)),
-          type: S.optional(__S(14275, __c446, 3)),
+          type: S.optional(__S(14307, __c447, 3)),
           organizer: S.optional(S.String),
-          leadGenFormSpec: S.optional(__S(14276, __c446, 4)),
+          leadGenFormSpec: S.optional(__S(14308, __c447, 4)),
           startsAt: S.optional(S.Number),
           backgroundImage: S.optional(S.String),
           hasDarkUgc: S.optional(S.Boolean),
@@ -29329,14 +29410,14 @@ function __c446(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          liveVideo: S.optional(__S(14278, __c446, 6)),
-          external: S.optional(__S(14336, __c448, 0)),
+          liveVideo: S.optional(__S(14310, __c447, 6)),
+          external: S.optional(__S(14368, __c449, 0)),
         }),
       ).annotate({ identifier: "CreateEventResponseTypeOnlineFormat" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(__S(14279, __c446, 7)),
+          format: S.optional(__S(14311, __c447, 7)),
         }),
       ).annotate({ identifier: "CreateEventResponseTypeOnline" });
     case 9:
@@ -29350,8 +29431,8 @@ function __c446(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          online: S.optional(__S(14280, __c446, 8)),
-          inPerson: S.optional(__S(14281, __c446, 9)),
+          online: S.optional(__S(14312, __c447, 8)),
+          inPerson: S.optional(__S(14313, __c447, 9)),
         }),
       ).annotate({ identifier: "CreateEventResponseType" });
     case 11:
@@ -29366,7 +29447,7 @@ function __c446(j: number): any {
           startsAt: S.optional(S.Number),
           id: S.optional(S.Number),
           lastModified: S.optional(__S(6560, __c205, 0)),
-          type: S.optional(__S(14282, __c446, 10)),
+          type: S.optional(__S(14314, __c447, 10)),
           backgroundImage: S.optional(S.String),
           hasDarkUgc: S.optional(S.Boolean),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
@@ -29374,7 +29455,7 @@ function __c446(j: number): any {
       ).annotate({ identifier: "CreateEventResponse" });
   }
 }
-function __c447(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29384,7 +29465,7 @@ function __c447(j: number): any {
       ).annotate({ identifier: "CreateEventRequestTypeOnlineFormatLiveVideo" });
   }
 }
-function __c448(j: number): any {
+function __c449(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29395,7 +29476,7 @@ function __c448(j: number): any {
       ).annotate({ identifier: "CreateEventRequestTypeOnlineFormatExternal" });
   }
 }
-function __c449(j: number): any {
+function __c450(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29406,13 +29487,13 @@ function __c449(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(14400, __c450, 0)),
+          value: S.optional(__S(14432, __c451, 0)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateGlobalPublisherListResponse" });
   }
 }
-function __c450(j: number): any {
+function __c451(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29422,7 +29503,7 @@ function __c450(j: number): any {
       ).annotate({ identifier: "CreateGlobalPublisherListResponseValue" });
   }
 }
-function __c451(j: number): any {
+function __c452(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29458,7 +29539,7 @@ function __c451(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(__S(14434, __c451, 2)),
+          media: S.optional(__S(14466, __c452, 2)),
         }),
       ).annotate({
         identifier: "CreateInlineAdAccountCreativeResponseCreativeInlineContentPostContent",
@@ -29466,13 +29547,13 @@ function __c451(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          adContext: S.optional(__S(14433, __c451, 1)),
+          adContext: S.optional(__S(14465, __c452, 1)),
           author: S.optional(S.String),
           commentary: S.optional(S.String),
           visibility: S.optional(S.String),
           lifecycleState: S.optional(S.String),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
-          content: S.optional(__S(14435, __c451, 3)),
+          content: S.optional(__S(14467, __c452, 3)),
           contentCallToActionLabel: S.optional(S.String),
           contentLandingPage: S.optional(S.String),
         }),
@@ -29480,13 +29561,13 @@ function __c451(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          post: S.optional(__S(14436, __c451, 4)),
+          post: S.optional(__S(14468, __c452, 4)),
         }),
       ).annotate({ identifier: "CreateInlineAdAccountCreativeResponseCreativeInlineContent" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          inlineContent: S.optional(__S(14437, __c451, 5)),
+          inlineContent: S.optional(__S(14469, __c452, 5)),
           campaign: S.optional(S.String),
           intendedStatus: S.optional(S.String),
           name: S.optional(S.String),
@@ -29495,12 +29576,12 @@ function __c451(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          creative: S.optional(__S(14438, __c451, 6)),
+          creative: S.optional(__S(14470, __c452, 6)),
         }),
       ).annotate({ identifier: "CreateInlineAdAccountCreativeResponse" });
   }
 }
-function __c452(j: number): any {
+function __c453(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29510,7 +29591,7 @@ function __c452(j: number): any {
       ).annotate({ identifier: "CreateInlineCreativeRequest" });
   }
 }
-function __c453(j: number): any {
+function __c454(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29537,9 +29618,9 @@ function __c453(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          regular: S.optional(__S(14496, __c453, 0)),
-          guidedReplies: S.optional(__S(14497, __c453, 1)),
-          form: S.optional(__S(14498, __c453, 2)),
+          regular: S.optional(__S(14528, __c454, 0)),
+          guidedReplies: S.optional(__S(14529, __c454, 1)),
+          form: S.optional(__S(14530, __c454, 2)),
         }),
       ).annotate({ identifier: "CreateInMailContentRequestSubContent" });
     case 4:
@@ -29551,12 +29632,12 @@ function __c453(j: number): any {
           sender: S.optional(S.String),
           customFooter: S.optional(S.String),
           htmlBody: S.optional(S.String),
-          subContent: S.optional(__S(14499, __c453, 3)),
+          subContent: S.optional(__S(14531, __c454, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/inMailContents", code: 200 })),
       ).annotate({ identifier: "CreateInMailContentRequest" });
   }
 }
-function __c454(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29566,26 +29647,26 @@ function __c454(j: number): any {
       ).annotate({ identifier: "CreateInsightTagRequest" });
   }
 }
-function __c455(j: number): any {
+function __c456(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          patch: S.optional(__S(14593, __c456, 1)),
+          patch: S.optional(__S(14625, __c457, 1)),
         }),
       ).annotate({ identifier: "CreateInsightTagDomainRequestEntitiesValue" });
     case 1:
-      return S.Record(S.String, __S(14560, __c455, 0));
+      return S.Record(S.String, __S(14592, __c456, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ids: S.optional(__S(11297, __c353, 1).pipe(T.Query())),
-          entities: S.optional(__S(14561, __c455, 1)),
+          entities: S.optional(__S(14593, __c456, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/insightTagDomains", code: 200 })),
       ).annotate({ identifier: "CreateInsightTagDomainRequest" });
   }
 }
-function __c456(j: number): any {
+function __c457(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29596,12 +29677,12 @@ function __c456(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(14592, __c456, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(14624, __c457, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "CreateInsightTagDomainRequestEntitiesValuePatch" });
   }
 }
-function __c457(j: number): any {
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29614,16 +29695,16 @@ function __c457(j: number): any {
         S.Struct({
           question: S.optional(__S(11552, __c361, 0)),
           name: S.optional(S.String),
-          questionDetails: S.optional(__S(14624, __c457, 0)),
+          questionDetails: S.optional(__S(14656, __c458, 0)),
           predefinedField: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateLeadFormRequestContentQuestionsItem" });
     case 2:
-      return S.Array(__S(14625, __c457, 1));
+      return S.Array(__S(14657, __c458, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          consents: S.optional(__S(14659, __c458, 3)),
+          consents: S.optional(__S(14691, __c459, 3)),
           privacyPolicyUrl: S.optional(S.String),
           legalDisclaimer: S.optional(__S(11552, __c361, 0)),
         }),
@@ -29631,27 +29712,27 @@ function __c457(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          questions: S.optional(__S(14626, __c457, 2)),
+          questions: S.optional(__S(14658, __c458, 2)),
           description: S.optional(__S(11552, __c361, 0)),
           headline: S.optional(__S(11552, __c361, 0)),
           postSubmissionInfo: S.optional(__S(11586, __c362, 2)),
-          legalInfo: S.optional(__S(14627, __c457, 3)),
+          legalInfo: S.optional(__S(14659, __c458, 3)),
         }),
       ).annotate({ identifier: "CreateLeadFormRequestContent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           owner: S.optional(__S(128, __c4, 0)),
-          hiddenFields: S.optional(__S(14657, __c458, 1)),
+          hiddenFields: S.optional(__S(14689, __c459, 1)),
           creationLocale: S.optional(__S(5184, __c162, 0)),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          content: S.optional(__S(14628, __c457, 4)),
+          content: S.optional(__S(14660, __c458, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/leadForms", code: 200 })),
       ).annotate({ identifier: "CreateLeadFormRequest" });
   }
 }
-function __c458(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29661,7 +29742,7 @@ function __c458(j: number): any {
         }),
       ).annotate({ identifier: "CreateLeadFormRequestHiddenFieldsItem" });
     case 1:
-      return S.Array(__S(14656, __c458, 0));
+      return S.Array(__S(14688, __c459, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29671,10 +29752,10 @@ function __c458(j: number): any {
         }),
       ).annotate({ identifier: "CreateLeadFormRequestContentLegalInfoConsentsItem" });
     case 3:
-      return S.Array(__S(14658, __c458, 2));
+      return S.Array(__S(14690, __c459, 2));
   }
 }
-function __c459(j: number): any {
+function __c460(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29687,15 +29768,15 @@ function __c459(j: number): any {
       return S.suspend(() =>
         S.Struct({
           webhook: S.optional(S.String),
-          owner: S.optional(__S(14688, __c459, 0)),
+          owner: S.optional(__S(14720, __c460, 0)),
           leadType: S.optional(S.String),
-          associatedEntity: S.optional(__S(14720, __c460, 0)),
+          associatedEntity: S.optional(__S(14752, __c461, 0)),
           versionedForm: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/rest/leadNotifications", code: 200 })),
       ).annotate({ identifier: "CreateLeadNotificationRequest" });
   }
 }
-function __c460(j: number): any {
+function __c461(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29705,7 +29786,7 @@ function __c460(j: number): any {
       ).annotate({ identifier: "CreateLeadNotificationRequestAssociatedEntity" });
   }
 }
-function __c461(j: number): any {
+function __c462(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29722,7 +29803,7 @@ function __c461(j: number): any {
       return S.suspend(() =>
         S.Struct({
           media: S.optional(S.String),
-          title: S.optional(__S(14753, __c461, 1)),
+          title: S.optional(__S(14785, __c462, 1)),
         }),
       ).annotate({ identifier: "CreateLiveVideoResponseAnnouncementImage" });
     case 3:
@@ -29730,7 +29811,7 @@ function __c461(j: number): any {
         S.Struct({
           id: S.optional(S.Number),
           scheduledAt: S.optional(S.Number),
-          announcementImage: S.optional(__S(14754, __c461, 2)),
+          announcementImage: S.optional(__S(14786, __c462, 2)),
           liveVideoAsset: S.optional(S.Unknown),
           state: S.optional(S.String),
           ugcPost: S.optional(S.Unknown),
@@ -29743,7 +29824,7 @@ function __c461(j: number): any {
       ).annotate({ identifier: "CreateLiveVideoResponse" });
   }
 }
-function __c462(j: number): any {
+function __c463(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29753,12 +29834,12 @@ function __c462(j: number): any {
         }),
       ).annotate({ identifier: "BatchCreateDmpSegmentCompaniesRequestElementsItem" });
     case 1:
-      return S.Array(__S(14784, __c462, 0));
+      return S.Array(__S(14816, __c463, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           dmpSegmentId: S.String.pipe(T.Label()),
-          elements: S.optional(__S(14785, __c462, 1)),
+          elements: S.optional(__S(14817, __c463, 1)),
         })
           .pipe(
             T.Http({
@@ -29771,7 +29852,7 @@ function __c462(j: number): any {
       ).annotate({ identifier: "BatchCreateDmpSegmentCompaniesRequest" });
   }
 }
-function __c463(j: number): any {
+function __c464(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29783,8 +29864,8 @@ function __c463(j: number): any {
           currencyCode: S.optional(S.String),
           objectiveType: S.optional(S.String),
           optimizationType: S.optional(S.String),
-          startDateOn: S.optional(__S(14848, __c464, 0)),
-          endDateOn: S.optional(__S(14848, __c464, 0)),
+          startDateOn: S.optional(__S(14880, __c465, 0)),
+          endDateOn: S.optional(__S(14880, __c465, 0)),
           targetBudgetMicros: S.optional(S.Number),
           enableAudienceNetwork: S.optional(S.Boolean),
           enableAudienceExpansion: S.optional(S.Boolean),
@@ -29793,7 +29874,7 @@ function __c463(j: number): any {
       ).annotate({ identifier: "CreateMediaPlanRequest" });
   }
 }
-function __c464(j: number): any {
+function __c465(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29805,7 +29886,7 @@ function __c464(j: number): any {
       ).annotate({ identifier: "CreateMediaPlanRequestStartDateOn" });
   }
 }
-function __c465(j: number): any {
+function __c466(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29831,15 +29912,15 @@ function __c465(j: number): any {
         }),
       ).annotate({ identifier: "CreatePostRequestContentMultiImageImagesItem" });
     case 3:
-      return S.Array(__S(14882, __c465, 2));
+      return S.Array(__S(14914, __c466, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          images: S.optional(__S(14883, __c465, 3)),
+          images: S.optional(__S(14915, __c466, 3)),
         }),
       ).annotate({ identifier: "CreatePostRequestContentMultiImage" });
     case 5:
-      return S.Array(__S(14944, __c467, 0));
+      return S.Array(__S(14976, __c468, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -29850,8 +29931,8 @@ function __c465(j: number): any {
       return S.suspend(() =>
         S.Struct({
           question: S.optional(S.String),
-          options: S.optional(__S(14885, __c465, 5)),
-          settings: S.optional(__S(14886, __c465, 6)),
+          options: S.optional(__S(14917, __c466, 5)),
+          settings: S.optional(__S(14918, __c466, 6)),
         }),
       ).annotate({ identifier: "CreatePostRequestContentPoll" });
     case 8:
@@ -29866,27 +29947,27 @@ function __c465(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(__S(14912, __c466, 0)),
+          media: S.optional(__S(14944, __c467, 0)),
           landingPage: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreatePostRequestContentCarouselCardsItem" });
     case 10:
-      return S.Array(__S(14889, __c465, 9));
+      return S.Array(__S(14921, __c466, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          cards: S.optional(__S(14890, __c465, 10)),
+          cards: S.optional(__S(14922, __c466, 10)),
         }),
       ).annotate({ identifier: "CreatePostRequestContentCarousel" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(__S(14881, __c465, 1)),
-          multiImage: S.optional(__S(14884, __c465, 4)),
-          poll: S.optional(__S(14887, __c465, 7)),
-          article: S.optional(__S(14888, __c465, 8)),
+          media: S.optional(__S(14913, __c466, 1)),
+          multiImage: S.optional(__S(14916, __c466, 4)),
+          poll: S.optional(__S(14919, __c466, 7)),
+          article: S.optional(__S(14920, __c466, 8)),
           reference: S.optional(__S(11872, __c371, 0)),
-          carousel: S.optional(__S(14891, __c465, 11)),
+          carousel: S.optional(__S(14923, __c466, 11)),
         }),
       ).annotate({ identifier: "CreatePostRequestContent" });
     case 13:
@@ -29901,12 +29982,12 @@ function __c465(j: number): any {
           author: S.optional(S.String),
           commentary: S.optional(S.String),
           visibility: S.optional(S.String),
-          distribution: S.optional(__S(14880, __c465, 0)),
-          content: S.optional(__S(14892, __c465, 12)),
+          distribution: S.optional(__S(14912, __c466, 0)),
+          content: S.optional(__S(14924, __c466, 12)),
           lifecycleState: S.optional(S.String),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
-          reshareContext: S.optional(__S(14893, __c465, 13)),
-          adContext: S.optional(__S(14913, __c466, 1)),
+          reshareContext: S.optional(__S(14925, __c466, 13)),
+          adContext: S.optional(__S(14945, __c467, 1)),
           contentLandingPage: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/rest/posts", code: 200 })),
       ).annotate({ identifier: "CreatePostRequest" });
@@ -29923,16 +30004,16 @@ function __c465(j: number): any {
           author: S.optional(S.String),
           commentary: S.optional(S.String),
           visibility: S.optional(S.String),
-          distribution: S.optional(__S(14880, __c465, 0)),
+          distribution: S.optional(__S(14912, __c466, 0)),
           lifecycleState: S.optional(S.String),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
-          reshareContext: S.optional(__S(14895, __c465, 15)),
+          reshareContext: S.optional(__S(14927, __c466, 15)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreatePostResponse" });
   }
 }
-function __c466(j: number): any {
+function __c467(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29950,7 +30031,7 @@ function __c466(j: number): any {
       ).annotate({ identifier: "CreatePostRequestAdContext" });
   }
 }
-function __c467(j: number): any {
+function __c468(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29960,7 +30041,7 @@ function __c467(j: number): any {
       ).annotate({ identifier: "CreatePostRequestContentPollOptionsItem" });
   }
 }
-function __c468(j: number): any {
+function __c469(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29968,7 +30049,7 @@ function __c468(j: number): any {
       ).annotate({ identifier: "CreateProfileComponentRequest" });
   }
 }
-function __c469(j: number): any {
+function __c470(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29991,7 +30072,7 @@ function __c469(j: number): any {
       ).annotate({ identifier: "CreateReactionResponse" });
   }
 }
-function __c470(j: number): any {
+function __c471(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30000,20 +30081,20 @@ function __c470(j: number): any {
         }),
       ).annotate({ identifier: "CreateShareRequestContentContentEntitiesItemThumbnailsItem" });
     case 1:
-      return S.Array(__S(15040, __c470, 0));
+      return S.Array(__S(15072, __c471, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           entityLocation: S.optional(S.String),
-          thumbnails: S.optional(__S(15041, __c470, 1)),
+          thumbnails: S.optional(__S(15073, __c471, 1)),
         }),
       ).annotate({ identifier: "CreateShareRequestContentContentEntitiesItem" });
     case 3:
-      return S.Array(__S(15042, __c470, 2));
+      return S.Array(__S(15074, __c471, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          contentEntities: S.optional(__S(15043, __c470, 3)),
+          contentEntities: S.optional(__S(15075, __c471, 3)),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateShareRequestContent" });
@@ -30030,39 +30111,39 @@ function __c470(j: number): any {
       return S.suspend(() =>
         S.Struct({
           externalEntities: S.optional(__S(13696, __c428, 0)),
-          linkedInDistributionTarget: S.optional(__S(15045, __c470, 5)),
+          linkedInDistributionTarget: S.optional(__S(15077, __c471, 5)),
         }),
       ).annotate({ identifier: "CreateShareRequestDistribution" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(15044, __c470, 4)),
-          distribution: S.optional(__S(15046, __c470, 6)),
+          content: S.optional(__S(15076, __c471, 4)),
+          distribution: S.optional(__S(15078, __c471, 6)),
           owner: S.optional(S.String),
           subject: S.optional(S.String),
-          text: S.optional(__S(14944, __c467, 0)),
+          text: S.optional(__S(14976, __c468, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/shares", code: 200 })),
       ).annotate({ identifier: "CreateShareRequest" });
   }
 }
-function __c471(j: number): any {
+function __c472(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          entity: S.optional(__S(15232, __c476, 0)),
+          entity: S.optional(__S(15264, __c477, 0)),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentRequestContentItem" });
     case 1:
-      return S.Array(__S(15072, __c471, 0));
+      return S.Array(__S(15104, __c472, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           socialActionId: S.String.pipe(T.Label()),
           actor: S.optional(S.String),
           object: S.optional(S.String),
-          message: S.optional(__S(14944, __c467, 0)),
-          content: S.optional(__S(15073, __c471, 1)),
+          message: S.optional(__S(14976, __c468, 0)),
+          content: S.optional(__S(15105, __c472, 1)),
           parentComment: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -30087,18 +30168,18 @@ function __c471(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mediaType: S.optional(S.String),
-          rawCodecSpec: S.optional(__S(15168, __c474, 0)),
-          displaySize: S.optional(__S(15075, __c471, 3)),
-          storageSize: S.optional(__S(15169, __c474, 1)),
-          storageAspectRatio: S.optional(__S(15136, __c473, 0)),
-          displayAspectRatio: S.optional(__S(15136, __c473, 0)),
+          rawCodecSpec: S.optional(__S(15200, __c475, 0)),
+          displaySize: S.optional(__S(15107, __c472, 3)),
+          storageSize: S.optional(__S(15201, __c475, 1)),
+          storageAspectRatio: S.optional(__S(15168, __c474, 0)),
+          displayAspectRatio: S.optional(__S(15168, __c474, 0)),
         }),
       ).annotate({
         identifier:
           "CreateSocialActionCommentResponseElementsItemActorProfilePictureDisplayImageElementsItemDataValue",
       });
     case 5:
-      return S.Record(S.String, __S(15076, __c471, 4));
+      return S.Record(S.String, __S(15108, __c472, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -30114,26 +30195,26 @@ function __c471(j: number): any {
           "CreateSocialActionCommentResponseElementsItemActorProfilePictureDisplayImageElementsItemIdentifiersItem",
       });
     case 7:
-      return S.Array(__S(15078, __c471, 6));
+      return S.Array(__S(15110, __c472, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           artifact: S.optional(S.String),
           authorizationMethod: S.optional(S.String),
-          data: S.optional(__S(15077, __c471, 5)),
-          identifiers: S.optional(__S(15079, __c471, 7)),
+          data: S.optional(__S(15109, __c472, 5)),
+          identifiers: S.optional(__S(15111, __c472, 7)),
         }),
       ).annotate({
         identifier:
           "CreateSocialActionCommentResponseElementsItemActorProfilePictureDisplayImageElementsItem",
       });
     case 9:
-      return S.Array(__S(15080, __c471, 8));
+      return S.Array(__S(15112, __c472, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(15104, __c472, 0)),
-          elements: S.optional(__S(15081, __c471, 9)),
+          paging: S.optional(__S(15136, __c473, 0)),
+          elements: S.optional(__S(15113, __c472, 9)),
         }),
       ).annotate({
         identifier: "CreateSocialActionCommentResponseElementsItemActorProfilePictureDisplayImage",
@@ -30142,7 +30223,7 @@ function __c471(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayImage: S.optional(S.String),
-          displayImage_: S.optional(__S(15082, __c471, 10).pipe(T.Body("displayImage~"))),
+          displayImage_: S.optional(__S(15114, __c472, 10).pipe(T.Body("displayImage~"))),
         }),
       ).annotate({
         identifier: "CreateSocialActionCommentResponseElementsItemActorProfilePicture",
@@ -30154,7 +30235,7 @@ function __c471(j: number): any {
           lastName: S.optional(__S(11744, __c367, 0)),
           vanityName: S.optional(S.String),
           localizedHeadline: S.optional(S.String),
-          profilePicture: S.optional(__S(15083, __c471, 11)),
+          profilePicture: S.optional(__S(15115, __c472, 11)),
           firstName: S.optional(__S(11744, __c367, 0)),
           id: S.optional(S.String),
           headline: S.optional(__S(11744, __c367, 0)),
@@ -30181,40 +30262,40 @@ function __c471(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          actor_: S.optional(__S(15084, __c471, 12).pipe(T.Body("actor~"))),
+          actor_: S.optional(__S(15116, __c472, 12).pipe(T.Body("actor~"))),
           created: S.optional(__S(6560, __c205, 0)),
-          message: S.optional(__S(15296, __c478, 0)),
+          message: S.optional(__S(15328, __c479, 0)),
           actor: S.optional(S.String),
-          commentsSummary: S.optional(__S(15085, __c471, 13)),
+          commentsSummary: S.optional(__S(15117, __c472, 13)),
           commentUrn: S.optional(S.String),
           id: S.optional(S.String),
           lastModified: S.optional(__S(6560, __c205, 0)),
-          likesSummary: S.optional(__S(15086, __c471, 14)),
+          likesSummary: S.optional(__S(15118, __c472, 14)),
           object: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentResponseElementsItem" });
     case 16:
-      return S.Array(__S(15087, __c471, 15));
+      return S.Array(__S(15119, __c472, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           actor: S.optional(S.String),
           agent: S.optional(S.String),
           commentUrn: S.optional(S.String),
-          created: S.optional(__S(15264, __c477, 0)),
+          created: S.optional(__S(15296, __c478, 0)),
           id: S.optional(S.String),
-          lastModified: S.optional(__S(15264, __c477, 0)),
-          message: S.optional(__S(15296, __c478, 0)),
-          content: S.optional(__S(15201, __c475, 1)),
+          lastModified: S.optional(__S(15296, __c478, 0)),
+          message: S.optional(__S(15328, __c479, 0)),
+          content: S.optional(__S(15233, __c476, 1)),
           object: S.optional(S.String),
-          elements: S.optional(__S(15088, __c471, 16)),
+          elements: S.optional(__S(15120, __c472, 16)),
           likesSummary: S.optional(__S(12256, __c383, 0)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentResponse" });
   }
 }
-function __c472(j: number): any {
+function __c473(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30229,7 +30310,7 @@ function __c472(j: number): any {
       });
   }
 }
-function __c473(j: number): any {
+function __c474(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30244,7 +30325,7 @@ function __c473(j: number): any {
       });
   }
 }
-function __c474(j: number): any {
+function __c475(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30268,20 +30349,20 @@ function __c474(j: number): any {
       });
   }
 }
-function __c475(j: number): any {
+function __c476(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          entity: S.optional(__S(15232, __c476, 0)),
+          entity: S.optional(__S(15264, __c477, 0)),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentResponseContentItem" });
     case 1:
-      return S.Array(__S(15200, __c475, 0));
+      return S.Array(__S(15232, __c476, 0));
   }
 }
-function __c476(j: number): any {
+function __c477(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30291,7 +30372,7 @@ function __c476(j: number): any {
       ).annotate({ identifier: "CreateSocialActionCommentRequestContentItemEntity" });
   }
 }
-function __c477(j: number): any {
+function __c478(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30303,7 +30384,7 @@ function __c477(j: number): any {
       ).annotate({ identifier: "CreateSocialActionCommentResponseCreated" });
   }
 }
-function __c478(j: number): any {
+function __c479(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30314,7 +30395,7 @@ function __c478(j: number): any {
       ).annotate({ identifier: "CreateSocialActionCommentResponseMessage" });
   }
 }
-function __c479(j: number): any {
+function __c480(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30340,7 +30421,7 @@ function __c479(j: number): any {
       ).annotate({ identifier: "CreateSocialActionLikeResponse" });
   }
 }
-function __c480(j: number): any {
+function __c481(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30353,28 +30434,28 @@ function __c480(j: number): any {
       ).annotate({ identifier: "CreateThirdPartyTrackingTagRequest" });
   }
 }
-function __c481(j: number): any {
+function __c482(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           media: S.optional(S.String),
           status: S.optional(S.String),
-          title: S.optional(__S(15296, __c478, 0)),
+          title: S.optional(__S(15328, __c479, 0)),
         }),
       ).annotate({ identifier: "CreateUgcPostRequestSpecificContentValueMediaItem" });
     case 1:
-      return S.Array(__S(15392, __c481, 0));
+      return S.Array(__S(15424, __c482, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(__S(15393, __c481, 1)),
-          shareCommentary: S.optional(__S(15296, __c478, 0)),
+          media: S.optional(__S(15425, __c482, 1)),
+          shareCommentary: S.optional(__S(15328, __c479, 0)),
           shareMediaCategory: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateUgcPostRequestSpecificContentValue" });
     case 3:
-      return S.Record(S.String, __S(15394, __c481, 2));
+      return S.Record(S.String, __S(15426, __c482, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -30384,11 +30465,11 @@ function __c481(j: number): any {
         }),
       ).annotate({ identifier: "CreateUgcPostRequestTargetAudienceTargetedEntitiesItem" });
     case 5:
-      return S.Array(__S(15396, __c481, 4));
+      return S.Array(__S(15428, __c482, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          targetedEntities: S.optional(__S(15397, __c481, 5)),
+          targetedEntities: S.optional(__S(15429, __c482, 5)),
         }),
       ).annotate({ identifier: "CreateUgcPostRequestTargetAudience" });
     case 7:
@@ -30396,20 +30477,20 @@ function __c481(j: number): any {
         S.Struct({
           author: S.optional(S.String),
           lifecycleState: S.optional(S.String),
-          specificContent: S.optional(__S(15395, __c481, 3)),
-          targetAudience: S.optional(__S(15398, __c481, 6)),
-          visibility: S.optional(__S(15424, __c482, 0)),
+          specificContent: S.optional(__S(15427, __c482, 3)),
+          targetAudience: S.optional(__S(15430, __c482, 6)),
+          visibility: S.optional(__S(15456, __c483, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/ugcPosts", code: 200 })),
       ).annotate({ identifier: "CreateUgcPostRequest" });
   }
 }
-function __c482(j: number): any {
+function __c483(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c483(j: number): any {
+function __c484(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
