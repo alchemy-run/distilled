@@ -6,7 +6,13 @@ import * as UrlParams from "effect/http/UrlParams";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
-import { check, type Config, credentials, fromCatalogConfig } from "../src/credentials.ts";
+import {
+  check,
+  type Config,
+  Credentials,
+  credentials,
+  fromCatalogConfig,
+} from "../src/credentials.ts";
 import { AuthenticationTimeout, Forbidden, NotFound } from "../src/errors.ts";
 import { baseUrlFor, type IcebergOpContext } from "../src/protocol.ts";
 import {
@@ -188,10 +194,13 @@ describe("IcebergProtocol", () => {
 });
 
 describe("fromCatalogConfig", () => {
-  const resolve = (respond: (request: Recorded) => Response) => {
+  const resolve = (
+    respond: (request: Recorded) => Response,
+    uri = "https://catalog.test/acct/bucket",
+  ) => {
     const { client, requests } = makeClient(respond);
     const layer = fromCatalogConfig({
-      uri: "https://catalog.test/acct/bucket",
+      uri,
       warehouse: "acct_bucket",
       token: Redacted.make("t0k"),
     }).pipe(Layer.provide(Layer.succeed(HttpClient.HttpClient, client)));
@@ -213,6 +222,37 @@ describe("fromCatalogConfig", () => {
     );
     expect(requests[0]!.headers.authorization).toBe("Bearer t0k");
     expect(config).toMatchObject({ uri: "https://other.test", prefix: "p-9" });
+  });
+
+  const resolvedUri = async (configured: string, override: string) => {
+    const { layer } = resolve(
+      () => json(200, { defaults: {}, overrides: { uri: override } }),
+      configured,
+    );
+    const result = await Effect.runPromise(
+      Effect.result(Effect.flatten(Credentials).pipe(Effect.provide(layer))),
+    );
+    return result._tag === "Success" ? result.success.uri : result.failure._tag;
+  };
+
+  test.each([
+    ["https://catalog.test", "https://other.test/acct/bucket/", "https://other.test/acct/bucket"],
+    ["http://localhost:8181", "http://rest:8181/ice", "http://rest:8181/ice"],
+    ["http://localhost:8181", "https://other.test", "https://other.test"],
+  ])("a catalog at %s can move clients to %s", async (configured, override, uri) => {
+    expect(await resolvedUri(configured, override)).toBe(uri);
+  });
+
+  test.each([
+    "http://169.254.169.254/latest",
+    "file:///etc/passwd",
+    "localhost:8181",
+    "https://user:pw@other.test/a",
+    "https://other.test/a?x=1",
+    "https://other.test/a#x",
+    "",
+  ])("an https catalog can't move clients to %j", async (override) => {
+    expect(await resolvedUri("https://catalog.test", override)).toBe("ConfigError");
   });
 
   test("fails with ConfigError carrying the catalog's message", async () => {

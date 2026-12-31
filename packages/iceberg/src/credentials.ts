@@ -24,6 +24,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Context from "effect/Context";
@@ -112,8 +113,9 @@ export const credentials = (config: Config): Layer.Layer<Credentials, ConfigErro
  * Resolve a warehouse to its catalog configuration once, at layer build:
  * `GET <uri>/v1/config?warehouse=<warehouse>`, then use the catalog's
  * `overrides` -- `prefix`, and `uri` when the catalog redirects clients to
- * another endpoint -- exactly as Iceberg clients do. The prefix the catalog
- * hands out is checked there too.
+ * another endpoint -- as Iceberg clients do. Both are checked there too: the
+ * token goes to the `uri`, so one that is not an http(s) URL, or that moves an
+ * `https://` catalog to `http://`, is a `ConfigError`.
  *
  * @example
  * ```ts
@@ -150,8 +152,11 @@ export const fromCatalogConfig = (options: {
     Effect.flatMap((config: unknown) => {
       if (typeof config !== "object") return Effect.fail(failure("the response is not JSON"));
       const overrides = readOverrides(config);
+      const uri =
+        overrides.uri === undefined ? options.uri : checkOverrideUri(overrides.uri, options.uri);
+      if (typeof uri !== "string") return Effect.fail(failure(uri.message));
       return Effect.succeed({
-        uri: overrides.uri ?? options.uri,
+        uri,
         prefix: overrides.prefix,
         token: options.token,
       });
@@ -159,6 +164,24 @@ export const fromCatalogConfig = (options: {
   );
 
   return layer(resolve);
+};
+
+const checkOverrideUri = (value: string, configured: string): string | ConfigError => {
+  const refuse = (reason: string) =>
+    new ConfigError({ message: `overrides.uri ${JSON.stringify(String(value))} ${reason}` });
+  if (!/^https?:\/\//i.test(value)) return refuse("must be an https:// or http:// URL");
+  if (!URL.canParse(value)) return refuse("is not a URL");
+  const url = new URL(value);
+  const path = url.pathname.replace(/\/+$/, "");
+  url.pathname = "";
+  const origin = originFromConfig("overrides.uri", url.href);
+  if (typeof origin !== "string") {
+    return refuse("must name a DNS host or IP address, with no user, query or fragment");
+  }
+  if (url.protocol === "http:" && !/^\s*http:/i.test(configured)) {
+    return refuse("must use https://, as the configured catalog URI does");
+  }
+  return `${origin}${path}`;
 };
 
 const readOverrides = (body: unknown): { prefix?: string; uri?: string } => {
