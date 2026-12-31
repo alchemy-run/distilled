@@ -1004,6 +1004,8 @@
     { "path": "./packages/mcp-registry/tsconfig.scripts.json" },
     { "path": "./packages/clowder/tsconfig.json" },
     { "path": "./packages/clowder/tsconfig.scripts.json" },
+    { "path": "./packages/codex/tsconfig.json" },
+    { "path": "./packages/codex/tsconfig.scripts.json" },
     { "path": "./packages/bunny/tsconfig.json" },
     { "path": "./packages/bunny/tsconfig.test.json" },
     { "path": "./packages/bunny/tsconfig.scripts.json" }
