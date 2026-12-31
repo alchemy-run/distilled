@@ -6,6 +6,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { fromAccessToken } from "../src/credential-providers/from-access-token.ts";
 import { Credentials } from "../src/credentials-service.ts";
@@ -509,6 +510,66 @@ describe("success decoding", () => {
     expect(
       (await run(getProjectsLocationsSecrets({ name: "projects/p/secrets/s" }), layer)) as unknown,
     ).toBe("plain");
+  });
+});
+
+describe("media download", () => {
+  // `storage.objects.get` declares `supportsMediaDownload`, so its request
+  // keeps `alt`. `alt=media` returns the object's bytes instead of its JSON.
+  const download = (alt?: "json" | "media") =>
+    getObjects({ bucket: "my-bucket", object: "photo.jpg", ...(alt ? { alt } : {}) });
+
+  test("alt=media is sent and the response bytes come back as a stream", async () => {
+    const bytes = new Uint8Array([0xff, 0xd8, 0xff, 0x00, 0x01]);
+    const calls: Captured[] = [];
+    const google = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.sync(() => {
+          calls.push({
+            method: request.method,
+            url,
+            headers: { ...request.headers },
+            body: undefined,
+          });
+          return HttpClientResponse.fromWeb(
+            request,
+            new Response(bytes, { status: 200, headers: { "content-type": "image/jpeg" } }),
+          );
+        }),
+      ),
+    );
+    const out = await run(download("media"), google);
+    expect(calls[0]!.url.href).toBe(
+      "https://storage.googleapis.com/storage/v1/b/my-bucket/o/photo.jpg?alt=media",
+    );
+    expect(out.contentType).toBe("image/jpeg");
+    expect(Array.from(await Effect.runPromise(Stream.mkUint8Array(out.body)))).toEqual(
+      Array.from(bytes),
+    );
+  });
+
+  test("a failed alt=media request is still the error envelope, not bytes", async () => {
+    const { layer } = fakeGoogle(
+      404,
+      envelope(404, "NOT_FOUND", "No such object: my-bucket/missing"),
+    );
+    const error = await runFlip(
+      getObjects({ bucket: "my-bucket", object: "missing", alt: "media" }),
+      layer,
+    );
+    expect(error).toMatchObject({
+      _tag: "NotFound",
+      code: 404,
+      status: "NOT_FOUND",
+      message: "No such object: my-bucket/missing",
+    });
+  });
+
+  test("a request without alt still asks for JSON", async () => {
+    const { calls, layer } = fakeGoogle(200, JSON.stringify({ name: "photo.jpg" }));
+    expect(await run(download(), layer)).toEqual({ name: "photo.jpg" });
+    expect(calls[0]!.url.searchParams.get("alt")).toBe("json");
   });
 });
 

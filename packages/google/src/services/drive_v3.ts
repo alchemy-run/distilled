@@ -1176,9 +1176,12 @@ export interface EmptyTrashFilesRequest {
   enforceSingleParent?: boolean | undefined;
 }
 export interface EmptyTrashFilesResponse {}
+export type ExportFilesAltEnum = "json" | "media" | "proto";
 export interface ExportFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Data format for response. */
+  alt?: ExportFilesAltEnum | (string & {}) | undefined;
   /** Required. The MIME type of the format requested for this export. For a list of supported MIME types, see [Export MIME types for Google Workspace documents](/workspace/drive/api/guides/ref-export-formats). */
   mimeType: string;
   /** The ID of the file. */
@@ -1413,9 +1416,12 @@ export interface GetDrivesRequest {
   /** The ID of the shared drive. */
   driveId: string;
 }
+export type GetFilesAltEnum = "json" | "media" | "proto";
 export interface GetFilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Data format for response. */
+  alt?: GetFilesAltEnum | (string & {}) | undefined;
   /** A comma-separated list of IDs of labels to include in the `labelInfo` part of the response. */
   includeLabels?: string | undefined;
   /** The ID of the file. */
@@ -1461,9 +1467,12 @@ export interface GetRepliesRequest {
   /** The ID of the reply. */
   replyId: string;
 }
+export type GetRevisionsAltEnum = "json" | "media" | "proto";
 export interface GetRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Data format for response. */
+  alt?: GetRevisionsAltEnum | (string & {}) | undefined;
   /** The ID of the revision. */
   revisionId: string;
   /** The ID of the file. */
@@ -3723,6 +3732,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          alt: S.optional(S.String.pipe(T.Query())),
           mimeType: S.String.pipe(T.Query()),
           fileId: S.String.pipe(T.Label()),
         }).pipe(
@@ -4017,6 +4027,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          alt: S.optional(S.String.pipe(T.Query())),
           includeLabels: S.optional(S.String.pipe(T.Query())),
           fileId: S.String.pipe(T.Label()),
           supportsTeamDrives: S.optional(S.Boolean.pipe(T.Query())),
@@ -4097,6 +4108,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          alt: S.optional(S.String.pipe(T.Query())),
           revisionId: S.String.pipe(T.Label()),
           fileId: S.String.pipe(T.Label()),
           acknowledgeAbuse: S.optional(S.Boolean.pipe(T.Query())),

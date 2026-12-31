@@ -33,6 +33,9 @@
  *     (`{ root, path, resumable }`, from `protocols.simple.path` and
  *     whether `protocols.resumable` exists); GcpProtocol sends the file
  *     to that URL.
+ *   • a method with `supportsMediaDownload` keeps the global `alt` query
+ *     parameter. `alt=media` asks for the resource's bytes instead of its
+ *     JSON metadata; GcpProtocol then streams the response body.
  *   • outputs reference the response schema directly (none → synthesized
  *     empty `<Op>Response`).
  *   • pagination → `smithy.api#paginated { inputToken: "pageToken",
@@ -122,6 +125,8 @@ interface MethodObject {
   request?: { $ref: string };
   response?: { $ref: string };
   mediaUpload?: MediaUpload;
+  /** Discovery marks a method whose bytes `alt=media` returns. */
+  supportsMediaDownload?: boolean;
 }
 
 /**
@@ -212,8 +217,10 @@ const RESERVED_SCHEMA_NAMES = new Set([
 
 /**
  * Global discovery parameters present on every method — never emitted: the
- * protocol owns them (`alt`, auth, upload). `fields` (partial response) is
- * kept: some methods return a field only when the caller names it.
+ * protocol owns them (auth, upload, and `alt` on a method that cannot
+ * download media). `fields` (partial response) is kept: some methods return
+ * a field only when the caller names it. A method with
+ * `supportsMediaDownload` keeps `alt`, so `alt=media` can ask for the bytes.
  */
 const GLOBAL_PARAMS = new Set([
   "alt",
@@ -285,6 +292,7 @@ interface CollectedOperation {
   responseRef?: string;
   description?: string;
   mediaUpload?: MediaUpload;
+  supportsMediaDownload?: boolean;
 }
 
 const collectOperations = (doc: DiscoveryDoc): CollectedOperation[] => {
@@ -318,6 +326,7 @@ const collectOperations = (doc: DiscoveryDoc): CollectedOperation[] => {
       responseRef: method.response?.$ref,
       description: method.description,
       mediaUpload: method.mediaUpload,
+      supportsMediaDownload: method.supportsMediaDownload,
     };
   };
   const walkResources = (resources: Record<string, ResourceObject>, parentPath: string[]): void => {
@@ -610,7 +619,9 @@ const convertDoc = (doc: DiscoveryDoc, retryOf: RetryLookup): object => {
       op.requestRef !== undefined &&
       Object.hasOwn(doc.schemas?.[op.requestRef]?.properties ?? {}, "fields");
     const opParams = Object.entries(op.parameters).filter(
-      ([name]) => !GLOBAL_PARAMS.has(name) && !(name === "fields" && bodyHasFields),
+      ([name]) =>
+        !(GLOBAL_PARAMS.has(name) && !(name === "alt" && op.supportsMediaDownload)) &&
+        !(name === "fields" && bodyHasFields),
     );
 
     // Input shape (named from the collision-free base so the Request type

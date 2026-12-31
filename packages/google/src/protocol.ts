@@ -12,14 +12,15 @@
  *             multi-segment resource names) keep their `/` and `%XX`
  *             escapes and encode the rest, with core's label checks;
  *             query params (arrays as repeated `k=v`), plus `alt=json`
- *             on every request; a single
+ *             on every request unless the caller asks for `alt=media`; a single
  *             `HttpBody()` member as the whole JSON request body; a
  *             `Media()` member as a file sent to the method's upload URL
  *             (`./media-upload.ts`), which `call` finishes for a
  *             resumable upload.
  *
  *   response: 2xx JSON body returned as-is (GCP wire names are already the
- *             TS-facing names). Failures carry the standard GCP error
+ *             TS-facing names). An `alt=media` request instead returns the
+ *             raw bytes as a stream. Failures carry the standard GCP error
  *             envelope `{ error: { code, message, status, details } }` --
  *             dispatch is per-op matcher classes (`matchTypedError`, which
  *             reads their declared `status` and `details` under `error`)
@@ -54,17 +55,23 @@ import {
   responseErrorFields,
 } from "@distilled.cloud/core/protocol-http";
 import {
+  BinaryResponse,
+  BinaryStream,
   declaredStatusClass,
   type RawBody,
+  RawResponse,
+  readBinaryResponse,
   unwrapRedactedDeep,
   validateSuccess,
 } from "@distilled.cloud/core/protocol-rest";
 import { withResponseStatus } from "@distilled.cloud/core/response-status";
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import * as S from "@distilled.cloud/core/schema-lite";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Send from "@distilled.cloud/core/send";
 import {
   bodySymbol,
+  Header,
   headerSymbol,
   httpBodySymbol,
   httpSymbol,
@@ -211,7 +218,12 @@ interface Built {
   readonly resumable?: ResumableUpload;
   /** The body is the caller's stream, sent once. */
   readonly oneShot: boolean;
+  /** The caller asked for the resource's bytes (`alt=media`). */
+  readonly media: boolean;
 }
+
+/** Requests whose caller asked for `alt=media`, so decode streams the body. */
+const mediaRequests = /*@__PURE__*/ new WeakSet<HttpClientRequest.HttpClientRequest>();
 
 /**
  * The headers every request of a call carries: the bearer token, and the
@@ -334,8 +346,10 @@ const buildWith =
       }
       // Ask for JSON: an API whose discovery `alt` defaults to something else
       // (Groups Settings defaults to `atom`) answers in that format otherwise.
-      // Google's own clients send `alt=json` on every request.
+      // Google's own clients send `alt=json` on every request. A caller that
+      // sets `alt=media` wants the resource's bytes, so that choice stays.
       if (!query.has("alt")) query.set("alt", "json");
+      const download = query.get("alt") === "media";
 
       // Optional overrides, read from the calling fiber like Credentials but
       // never listed in an operation's requirements.
@@ -377,6 +391,7 @@ const buildWith =
         return {
           request: opening(http.media.root, mediaUri, session.contentType, session.size),
           oneShot: false,
+          media: false,
         } satisfies Built;
       }
 
@@ -389,7 +404,8 @@ const buildWith =
         if (body !== undefined && http.method !== "GET" && http.method !== "HEAD") {
           request = request.pipe(HttpClientRequest.bodyJsonUnsafe(body));
         }
-        return { request, oneShot: false } satisfies Built;
+        if (download) mediaRequests.add(request);
+        return { request, oneShot: false, media: download } satisfies Built;
       }
 
       // A file goes to the method's upload URL (see ./media-upload.ts).
@@ -418,12 +434,14 @@ const buildWith =
             ),
           ),
           oneShot,
+          media: false,
         } satisfies Built;
       }
       return {
         request: opening(http.media.root, mediaUri, contentType, size),
         resumable: { media, contentType, headers, oneShot },
         oneShot,
+        media: false,
       } satisfies Built;
     });
 
@@ -433,8 +451,27 @@ const buildPublic = buildWith(Effect.succeed<Record<string, string>>({}));
 const encode = (args: EncodeArgs) => Effect.map(build(args), (built) => built.request);
 const encodePublic = (args: EncodeArgs) => Effect.map(buildPublic(args), (built) => built.request);
 
+/**
+ * The output `readBinaryResponse` reads for an `alt=media` body: the bytes as
+ * a stream, plus the response's `Content-Type`. The generated output is the
+ * resource's JSON metadata, so the media shape is built here instead of
+ * replacing that schema.
+ */
+const mediaOutput: AST.AST = S.Struct({
+  body: BinaryStream.pipe(RawResponse(), BinaryResponse()),
+  contentType: S.optional(S.String.pipe(Header("Content-Type"))),
+}).ast;
+
 export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
   Effect.gen(function* () {
+    // `alt=media` returns the resource's raw bytes (an object, a Drive file),
+    // which reading as text would corrupt. Stream them, the way every other
+    // SDK returns a binary download. A body read that fails later fails the
+    // stream with its `HttpClientError`.
+    if (response.status < 400 && mediaRequests.has(response.request)) {
+      const streamed = readBinaryResponse(response, mediaOutput);
+      if (streamed !== undefined) return yield* streamed;
+    }
     // Read as text and parse tolerantly -- some error responses (proxies,
     // HTML error pages) carry non-JSON bodies. A body read that fails (reset
     // or abort mid-body) fails the call with its `HttpClientError`.

@@ -1334,8 +1334,11 @@ export interface GetObjectAccessControlsRequest {
   /** The project to be billed for this request. Required for Requester Pays buckets. */
   userProject?: string | undefined;
 }
+export type GetObjectsAltEnum = "json" | "media";
 export type GetObjectsProjectionEnum = "full" | "noAcl";
 export interface GetObjectsRequest {
+  /** Data format for the response. */
+  alt?: GetObjectsAltEnum | (string & {}) | undefined;
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Name of the bucket in which the object resides. */
@@ -5259,6 +5262,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          alt: S.optional(S.String.pipe(T.Query())),
           fields: S.optional(S.String.pipe(T.Query())),
           bucket: S.String.pipe(T.Label()),
           generation: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
