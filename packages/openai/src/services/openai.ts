@@ -6852,7 +6852,7 @@ export interface CreateEmbeddingResponse {
   /** The usage information for the request. */
   usage: CreateEmbeddingResponseUsage;
 }
-/** The intended purpose of the uploaded file. One of: - `assistants`: Used in the Assistants API - `batch`: Used in the Batch API - `fine-tune`: Used for fine-tuning - `vision`: Images used for vision fine-tuning - `user_data`: Flexible file type for any purpose - `evals`: Used for eval data sets */
+/** The intended purpose of the uploaded file. Use `user_data` for [file inputs](https://developers.openai.com/api/docs/guides/file-inputs) and `batch` for [Batch API](https://developers.openai.com/api/docs/guides/batch) input files. */
 export type CreateFileRequestPurpose =
   | "assistants"
   | "batch"
@@ -6872,7 +6872,7 @@ export interface FileExpirationAfter {
 export interface CreateFileRequest {
   /** The File object (not file name) to be uploaded. */
   file: Blob | Uint8Array | ArrayBuffer;
-  /** The intended purpose of the uploaded file. One of: - `assistants`: Used in the Assistants API - `batch`: Used in the Batch API - `fine-tune`: Used for fine-tuning - `vision`: Images used for vision fine-tuning - `user_data`: Flexible file type for any purpose - `evals`: Used for eval data sets */
+  /** The intended purpose of the uploaded file. Use `user_data` for [file inputs](https://developers.openai.com/api/docs/guides/file-inputs) and `batch` for [Batch API](https://developers.openai.com/api/docs/guides/batch) input files. */
   purpose: CreateFileRequestPurpose | (string & {});
   expires_after?: FileExpirationAfter | undefined;
 }
@@ -11774,7 +11774,7 @@ export const createEmbedding: API.OperationMethod<
 }));
 
 export type CreateFileError = OpenAIOpError;
-/** Upload file Upload a file that can be used across various endpoints. Individual files can be up to 512 MB, and each project can store up to 2.5 TB of files in total. There is no organization-wide storage limit. Uploads to this endpoint are rate-limited to 1,000 requests per minute per authenticated user. - The Assistants API supports files up to 2 million tokens and of specific file types. See the [Assistants Tools guide](https://developers.openai.com/api/docs/guides/tools) for details. - The Fine-tuning API only supports `.jsonl` files. The input also has certain required formats for fine-tuning [chat](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) or [completions](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) models. - The Batch API only supports `.jsonl` files up to 200 MB in size. The input also has a specific required [format](https://developers.openai.com/api/docs/guides/batch#1-prepare-your-batch-file). - For Retrieval or `file_search` ingestion, upload files here first. If you need to attach multiple uploaded files to the same vector store, use [`/vector_stores/{vector_store_id}/file_batches`](https://developers.openai.com/api/reference/resources/vector_stores/subresources/file_batches/methods/create) instead of attaching them one by one. Vector store attachment has separate limits from file upload, including 2,000 attached files per minute per organization. Please [contact us](https://help.openai.com/) if you need to increase these storage limits. */
+/** Upload file Upload a file that can be used across various endpoints. Individual files can be up to 512 MB, and each project can store up to 2.5 TB of files in total. There is no organization-wide storage limit. Uploads to this endpoint are rate-limited to 1,000 requests per minute per authenticated user. - To use a PDF as [file input](https://developers.openai.com/api/docs/guides/file-inputs) in the Responses API, set `purpose` to `user_data`. Pass the returned `id` as the `file_id` of an `input_file` content item. By default, `user_data` files persist until deleted. Set `expires_after` to delete the file automatically after a specified interval. - Uploads with the legacy `fine-tune` purpose require a `.jsonl` file. - The Batch API only supports `.jsonl` files up to 200 MB in size. The input also has a specific required [format](https://developers.openai.com/api/docs/guides/batch#1-prepare-your-batch-file). - For Retrieval or `file_search` ingestion, upload files here first. If you need to attach multiple uploaded files to the same vector store, use [`/vector_stores/{vector_store_id}/file_batches`](https://developers.openai.com/api/reference/resources/vector_stores/subresources/file_batches/methods/create) instead of attaching them one by one. Vector store attachment has separate limits from file upload, including 2,000 attached files per minute per organization. Please [contact us](https://help.openai.com/) if you need to increase these storage limits. */
 export const createFile: API.OperationMethod<
   CreateFileRequest,
   OpenAIFile,
