@@ -77,6 +77,11 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 
 A function that throws still answers 200, so check `status` on the result.
 
+`Deployment.updateEnvironmentVariables` uses the [same Convex handler as the CLI](https://github.com/convex/convex-backend/blob/26984c6a3edad03fda0d181642f0eb25b1107ed2/crates/local_backend/src/environment_variables.rs#L242-L263).
+Set `value: null` to delete a variable. For more control, use
+`Deployment.patchEnvironmentVariables` with `secret: true` on a change
+or `dryRun: true` on the request.
+
 ## Authenticated function calls
 
 The functions client never forwards the token from `fromDeployment`. Pass
@@ -135,7 +140,7 @@ separately from the dashboard routes.
 | Import under `@distilled.cloud/convex` | Use | Credentials |
 | --- | --- | --- |
 | `unstable/cli` | Select, provision and authorize deployments, manage CLI accounts | Bearer token for management. Public version, sign-in and self-hosted event calls omit it. |
-| `unstable/dashboard` | Manage teams, projects, integrations and usage | Bearer token |
+| `unstable/dashboard` | Manage teams, projects, integrations and usage | [Bearer token with access to the operation](#dashboard-access) |
 | `unstable/admin` | Deployment indexes, logs, imports, exports and diagnostics | Deployment URL and key. Diagnostics only need the URL. |
 
 For an existing preview, authorize the branch by name. Use the returned
@@ -173,6 +178,23 @@ When Convex rejects a configuration change, the error keeps the server's
 message and response body. For example, a `BadRequest` with code
 `InvalidAuthConfig` can explain which URL is invalid. A message from your
 own auth code may include a value it read. Check it before logging it.
+
+### Dashboard access
+
+Convex checks access per operation. A team token that can read projects
+can still be denied access to usage data. Here are results from the same
+requests on one Convex Cloud team.
+
+| Dashboard operation | Team access token | CLI login token |
+| --- | --- | --- |
+| `getProjectBySlug`, `getPeriodicBackupConfig` | 200 | 200 |
+| `getTeamUsageState` | 400 `UsageAccessDenied` | 200 |
+| `getTeamEntitlements`, `getTeamCurrentBillingPeriod` | 403 `ServiceAccountCannotManageTeam` | 200 |
+| `getSso`, `listDirectorySyncGroups` | 403 `NotAllowed` | 200 |
+| `listAgents` | 403 `WorkOSSessionRequired` | 403 `WorkOSSessionRequired` |
+
+Check the Convex code in the error body as well as the HTTP status.
+For example, `getTeamUsageState` reported an access denial as `BadRequest`.
 
 ### Dashboard pagination
 
