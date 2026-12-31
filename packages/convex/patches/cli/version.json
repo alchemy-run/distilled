@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/versionApi.ts defines public calls to version.convex.dev with client metadata. lib/localDeployment/download.ts queries the backend version on the same host. None use management credentials. GET https://version.convex.dev/v1/version also returned cursorRulesHash alongside guidelinesHash.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/versionApi.ts defines public calls to version.convex.dev with client metadata. lib/localDeployment/download.ts queries the backend version on the same host. None use management credentials. GET https://version.convex.dev/v1/version also returned cursorRulesHash alongside guidelinesHash. On 2026-12-31 the version, agent_skills and local_backend_version routes each returned 200 without client metadata. The catalog returned both active and deleted skills. In agentSkillStatusSchema only a deleted skill carries deletedAt.",
   "patches": [
     {
       "op": "add",
@@ -10,14 +10,12 @@
           "convexClient": {
             "target": "smithy.api#String",
             "traits": {
-              "smithy.api#required": {},
               "smithy.api#httpHeader": "Convex-Client"
             }
           },
           "interactive": {
             "target": "smithy.api#String",
             "traits": {
-              "smithy.api#required": {},
               "smithy.api#httpHeader": "Convex-Interactive"
             }
           },
@@ -113,7 +111,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.convex.cli#SkillStatusKind",
+      "path": "/shapes/com.convex.cli#ActiveSkillKind",
       "value": {
         "type": "enum",
         "members": {
@@ -122,7 +120,31 @@
             "traits": {
               "smithy.api#enumValue": "active"
             }
-          },
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ActiveSkillStatus",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": {
+            "target": "com.convex.cli#ActiveSkillKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#DeletedSkillKind",
+      "value": {
+        "type": "enum",
+        "members": {
           "DELETED": {
             "target": "smithy.api#Unit",
             "traits": {
@@ -134,19 +156,36 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.convex.cli#SkillStatus",
+      "path": "/shapes/com.convex.cli#DeletedSkillStatus",
       "value": {
         "type": "structure",
         "members": {
           "kind": {
-            "target": "com.convex.cli#SkillStatusKind",
+            "target": "com.convex.cli#DeletedSkillKind",
             "traits": {
               "smithy.api#required": {}
             }
           },
           "deletedAt": {
             "target": "smithy.api#Double",
-            "traits": {}
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#SkillStatus",
+      "value": {
+        "type": "union",
+        "members": {
+          "active": {
+            "target": "com.convex.cli#ActiveSkillStatus"
+          },
+          "deleted": {
+            "target": "com.convex.cli#DeletedSkillStatus"
           }
         }
       }
@@ -201,36 +240,9 @@
       }
     },
     {
-      "op": "add",
-      "path": "/shapes/com.convex.cli#GetAgentSkillsRequest",
-      "value": {
-        "type": "structure",
-        "members": {
-          "convexClient": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {},
-              "smithy.api#httpHeader": "Convex-Client"
-            }
-          },
-          "interactive": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#required": {},
-              "smithy.api#httpHeader": "Convex-Interactive"
-            }
-          },
-          "agentMode": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#httpHeader": "Convex-Agent-Mode"
-            }
-          }
-        },
-        "traits": {
-          "smithy.api#input": {}
-        }
-      }
+      "op": "copy",
+      "from": "/shapes/com.convex.cli#GetCliVersionRequest",
+      "path": "/shapes/com.convex.cli#GetAgentSkillsRequest"
     },
     {
       "op": "add",
@@ -297,7 +309,6 @@
           "convexClient": {
             "target": "smithy.api#String",
             "traits": {
-              "smithy.api#required": {},
               "smithy.api#httpHeader": "Convex-Client"
             }
           }

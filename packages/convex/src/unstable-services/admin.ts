@@ -233,7 +233,29 @@ export interface GetIndexesRequest {
   /** Component ID to get indexes for */
   componentId?: string | undefined;
 }
-export type GetIndexesResponseIndexesList = Array<unknown>;
+export type IndexFieldNames = Array<string>;
+export interface SearchIndexFields {
+  searchField: string;
+  filterFields: IndexFieldNames;
+}
+export interface VectorIndexFields {
+  vectorField: string;
+  dimensions: number;
+  filterFields: IndexFieldNames;
+}
+export type IndexFields = IndexFieldNames | SearchIndexFields | VectorIndexFields;
+export type IndexBackfillState = "in_progress" | "done";
+export interface IndexBackfill {
+  state: IndexBackfillState;
+}
+export interface IndexMetadata {
+  table: string;
+  name: string;
+  fields: IndexFields;
+  backfill: IndexBackfill;
+  staged: boolean;
+}
+export type GetIndexesResponseIndexesList = Array<IndexMetadata>;
 export interface GetIndexesResponse {
   indexes: GetIndexesResponseIndexesList;
 }
@@ -247,7 +269,8 @@ export interface GetTableShapesRequest {
   /** Component ID to get shapes for */
   component?: string | undefined;
 }
-export type GetTableShapesResponse = unknown;
+export type TableShapes = { [key: string]: unknown | undefined };
+export type GetTableShapesResponse = TableShapes;
 export interface PerformImportRequest {
   importId: string;
 }
@@ -264,9 +287,26 @@ export interface StreamFunctionLogsRequest {
   cursor: number;
   sessionId?: string | undefined;
   clientRequestCounter?: number | undefined;
+  /** Convex returns structured log lines for supported CLI and dashboard versions. Omit for text lines. */
+  convexClient?: string | undefined;
 }
 export type UdfTypeJson = "Query" | "Mutation" | "Action" | "HttpAction" | "Init";
-export type FunctionExecutionJsonCase0LogLinesList = Array<unknown>;
+export type LogLineJsonMessagesList = Array<string>;
+export type LogLevelJson = "DEBUG" | "ERROR" | "WARN" | "INFO" | "LOG";
+export interface SystemLogMetadataJson {
+  code: string;
+}
+export interface LogLineJson {
+  messages: LogLineJsonMessagesList;
+  isTruncated: boolean;
+  timestamp: number;
+  level: LogLevelJson;
+  systemMetadata?: SystemLogMetadataJson | null | undefined;
+  componentPath?: string | null | undefined;
+  udfPath?: string | null | undefined;
+}
+export type LogLine = string | LogLineJson;
+export type FunctionExecutionJsonCase0LogLinesList = Array<LogLine>;
 export interface UsageStatsJson {
   databaseReadBytes: number;
   databaseWriteBytes: number;
@@ -318,7 +358,7 @@ export interface FunctionExecutionJsonCase0 {
   environment: string;
   kind: FunctionExecutionJsonCase0Kind;
 }
-export type FunctionExecutionJsonCase1LogLinesList = Array<unknown>;
+export type FunctionExecutionJsonCase1LogLinesList = Array<LogLine>;
 export type FunctionExecutionJsonCase1Kind = "Progress";
 export interface FunctionExecutionJsonCase1 {
   udfType: UdfTypeJson;
@@ -359,8 +399,8 @@ export const checkAdminKey: API.OperationMethod<
   CheckAdminKeyError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<CheckAdminKeyRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<CheckAdminKeyResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<CheckAdminKeyRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<CheckAdminKeyResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -378,7 +418,7 @@ export const deleteComponent: API.OperationMethod<
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteComponentRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteComponentResponse>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteComponentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -394,8 +434,8 @@ export const deleteScheduledFunctionsTable: API.OperationMethod<
   DeleteScheduledFunctionsTableError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeleteScheduledFunctionsTableRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteScheduledFunctionsTableResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<DeleteScheduledFunctionsTableRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteScheduledFunctionsTableResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -412,8 +452,8 @@ export const deleteTables: API.OperationMethod<
   DeleteTablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteTablesRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DeleteTablesResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<DeleteTablesRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<DeleteTablesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -430,8 +470,8 @@ export const downloadZipExport: API.OperationMethod<
   DownloadZipExportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DownloadZipExportRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<DownloadZipExportResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<DownloadZipExportRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<DownloadZipExportResponse>,
   errors: [BadSnapshotId, ExportNotFound],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -444,8 +484,8 @@ export type EchoError = ConvexOpError;
 /** Echo a binary payload for the CLI network check. */
 export const echo: API.OperationMethod<EchoRequest, EchoResponse, EchoError, DiagnosticContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(48, __c6, 0) as any as S.Schema<EchoRequest>,
-    output: __S(40, __c5, 0) as any as S.Schema<EchoResponse>,
+    input: __S(96, __c6, 0) as any as S.Schema<EchoRequest>,
+    output: __S(80, __c5, 0) as any as S.Schema<EchoResponse>,
     errors: [],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexDiagnosticProtocol,
@@ -461,8 +501,8 @@ export const finishImportUpload: API.OperationMethod<
   FinishImportUploadError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(58, __c7, 2) as any as S.Schema<FinishImportUploadRequest>,
-  output: __S(59, __c7, 3) as any as S.Schema<FinishImportUploadResponse>,
+  input: __S(114, __c7, 2) as any as S.Schema<FinishImportUploadRequest>,
+  output: __S(115, __c7, 3) as any as S.Schema<FinishImportUploadResponse>,
   errors: [ImportInvalidName, InvalidName],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -480,8 +520,8 @@ export const getIndexes: API.OperationMethod<
   GetIndexesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetIndexesRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<GetIndexesResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetIndexesRequest>,
+  output: __S(135, __c8, 7) as any as S.Schema<GetIndexesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -498,8 +538,8 @@ export const getInstanceName: API.OperationMethod<
   GetInstanceNameError,
   DiagnosticContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetInstanceNameRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<GetInstanceNameResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetInstanceNameRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<GetInstanceNameResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDiagnosticProtocol,
@@ -516,8 +556,8 @@ export const getTableShapes: API.OperationMethod<
   GetTableShapesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetTableShapesRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<GetTableShapesResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetTableShapesRequest>,
+  output: __S(162, __c10, 2) as any as S.Schema<GetTableShapesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -533,8 +573,8 @@ export const performImport: API.OperationMethod<
   PerformImportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<PerformImportRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<PerformImportResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<PerformImportRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<PerformImportResponse>,
   errors: [InvalidImport],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -550,8 +590,8 @@ export const requestZipExport: API.OperationMethod<
   RequestZipExportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<RequestZipExportRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<RequestZipExportResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<RequestZipExportRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<RequestZipExportResponse>,
   errors: [ExportInProgress],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -568,8 +608,8 @@ export const startImportUpload: API.OperationMethod<
   StartImportUploadError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<StartImportUploadRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<StartImportUploadResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<StartImportUploadRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<StartImportUploadResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -587,8 +627,8 @@ export const streamFunctionLogs: API.OperationMethod<
   StreamFunctionLogsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<StreamFunctionLogsRequest>,
-  output: __S(127, __c15, 7) as any as S.Schema<StreamUdfExecutionResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<StreamFunctionLogsRequest>,
+  output: __S(235, __c14, 11) as any as S.Schema<StreamUdfExecutionResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -609,8 +649,8 @@ export const updateEnvironmentVariables: API.OperationMethod<
   UpdateEnvironmentVariablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(130, __c16, 2) as any as S.Schema<UpdateEnvironmentVariablesRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<UpdateEnvironmentVariablesResponse>,
+  input: __S(242, __c15, 2) as any as S.Schema<UpdateEnvironmentVariablesRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<UpdateEnvironmentVariablesResponse>,
   errors: [
     AuthConfigMissingEnvironmentVariable,
     RequiredEnvironmentVariable,
@@ -631,8 +671,8 @@ export const uploadImportPart: API.OperationMethod<
   UploadImportPartError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<UploadImportPartRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<UploadImportPartResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<UploadImportPartRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<UploadImportPartResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexAdminProtocol,
@@ -675,7 +715,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tableNames: __S(152, __c19, 0),
+          tableNames: __S(288, __c18, 0),
           componentId: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/api/delete_tables", code: 200 })),
       ).annotate({ identifier: "DeleteTablesRequest" });
@@ -735,9 +775,9 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          import: __S(56, __c7, 0),
+          import: __S(112, __c7, 0),
           uploadToken: S.String.pipe(T.SensitiveValue({})),
-          partTokens: __S(57, __c7, 1),
+          partTokens: __S(113, __c7, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/import/finish_upload", code: 200 })),
       ).annotate({ identifier: "FinishImportUploadRequest" });
     case 3:
@@ -759,7 +799,42 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          indexes: __S(72, __c9, 0),
+          searchField: S.String,
+          filterFields: __S(288, __c18, 0),
+        }),
+      ).annotate({ identifier: "SearchIndexFields" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          vectorField: S.String,
+          dimensions: S.Number,
+          filterFields: __S(288, __c18, 0),
+        }),
+      ).annotate({ identifier: "VectorIndexFields" });
+    case 3:
+      return S.Union([__S(288, __c18, 0), __S(129, __c8, 1), __S(130, __c8, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+        }),
+      ).annotate({ identifier: "IndexBackfill" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          table: S.String,
+          name: S.String,
+          fields: __S(131, __c8, 3),
+          backfill: __S(132, __c8, 4),
+          staged: S.Boolean,
+        }),
+      ).annotate({ identifier: "IndexMetadata" });
+    case 6:
+      return S.Array(__S(133, __c8, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          indexes: __S(134, __c8, 6),
         }),
       ).annotate({ identifier: "GetIndexesResponse" });
   }
@@ -767,18 +842,12 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/instance_name", code: 200 })),
       ).annotate({ identifier: "GetInstanceNameRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -787,12 +856,14 @@ function __c11(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/shapes2", code: 200 })),
       ).annotate({ identifier: "GetTableShapesRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.Record(S.String, S.Unknown);
+    case 2:
+      return S.suspend(() => __S(161, __c10, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetTableShapesResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -802,7 +873,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "PerformImportRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -812,7 +883,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "RequestZipExportRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -826,7 +897,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "StartImportUploadResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -834,9 +905,32 @@ function __c15(j: number): any {
           cursor: S.Number.pipe(T.Query()),
           sessionId: S.optional(S.String.pipe(T.Query())),
           clientRequestCounter: S.optional(S.Number.pipe(T.Query())),
+          convexClient: S.optional(S.String.pipe(T.Header("Convex-Client"))),
         }).pipe(T.Http({ method: "GET", uri: "/api/stream_function_logs", code: 200 })),
       ).annotate({ identifier: "StreamFunctionLogsRequest" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+        }),
+      ).annotate({ identifier: "SystemLogMetadataJson" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          messages: __S(288, __c18, 0),
+          isTruncated: S.Boolean,
+          timestamp: S.Number,
+          level: S.String,
+          systemMetadata: S.optional(S.NullOr(__S(225, __c14, 1))),
+          componentPath: S.optional(S.NullOr(S.String)),
+          udfPath: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "LogLineJson" });
+    case 3:
+      return S.Union([S.String, __S(226, __c14, 2)]);
+    case 4:
+      return S.Array(__S(227, __c14, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           databaseReadBytes: S.Number,
@@ -858,7 +952,7 @@ function __c15(j: number): any {
           memoryUsedMb: S.Number,
         }),
       ).annotate({ identifier: "UsageStatsJson" });
-    case 2:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           tableName: S.optional(S.NullOr(S.String)),
@@ -868,13 +962,13 @@ function __c15(j: number): any {
           retryCount: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "OccInfoJson" });
-    case 3:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           udfType: S.String,
           componentPath: S.optional(S.NullOr(S.String)),
           identifier: S.String,
-          logLines: __S(72, __c9, 0),
+          logLines: __S(228, __c14, 4),
           timestamp: S.Number,
           cachedResult: S.Boolean,
           caller: S.String,
@@ -885,9 +979,9 @@ function __c15(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           requestId: S.String,
           executionId: S.String,
-          usageStats: __S(121, __c15, 1),
+          usageStats: __S(229, __c14, 5),
           returnBytes: S.optional(S.NullOr(S.Number)),
-          occInfo: S.optional(S.NullOr(__S(122, __c15, 2))),
+          occInfo: S.optional(S.NullOr(__S(230, __c14, 6))),
           willRetry: S.optional(S.NullOr(S.Boolean)),
           executionTimestamp: S.Number,
           identityType: S.String,
@@ -895,33 +989,33 @@ function __c15(j: number): any {
           kind: S.String,
         }),
       ).annotate({ identifier: "FunctionExecutionJsonCase0" });
-    case 4:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           udfType: S.String,
           componentPath: S.optional(S.NullOr(S.String)),
           identifier: S.String,
           timestamp: S.Number,
-          logLines: __S(72, __c9, 0),
+          logLines: __S(228, __c14, 4),
           requestId: S.String,
           executionId: S.String,
           kind: S.String,
         }),
       ).annotate({ identifier: "FunctionExecutionJsonCase1" });
-    case 5:
-      return S.Union([__S(123, __c15, 3), __S(124, __c15, 4)]);
-    case 6:
-      return S.Array(__S(125, __c15, 5));
-    case 7:
+    case 9:
+      return S.Union([__S(231, __c14, 7), __S(232, __c14, 8)]);
+    case 10:
+      return S.Array(__S(233, __c14, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(126, __c15, 6),
+          entries: __S(234, __c14, 10),
           newCursor: S.Number,
         }),
       ).annotate({ identifier: "StreamUdfExecutionResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -931,16 +1025,16 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "EnvironmentChange" });
     case 1:
-      return S.Array(__S(128, __c16, 0));
+      return S.Array(__S(240, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(129, __c16, 1),
+          changes: __S(241, __c15, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/update_environment_variables", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentVariablesRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -963,7 +1057,7 @@ function __c17(j: number): any {
       });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -973,13 +1067,13 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          allowedOps: __S(152, __c19, 0),
+          allowedOps: __S(288, __c18, 0),
           isReadOnly: S.Boolean,
         }),
       ).annotate({ identifier: "CheckAdminKeyResponse" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);

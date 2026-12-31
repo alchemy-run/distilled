@@ -259,15 +259,20 @@ export interface ExchangeVercelTokenResponse {
   token: Redacted.Redacted<string>;
 }
 export interface GetAgentSkillsRequest {
-  convexClient: string;
-  interactive: string;
+  convexClient?: string | undefined;
+  interactive?: string | undefined;
   agentMode?: string | undefined;
 }
-export type SkillStatusKind = "active" | "deleted";
-export interface SkillStatus {
-  kind: SkillStatusKind;
-  deletedAt?: number | undefined;
+export type ActiveSkillKind = "active";
+export interface ActiveSkillStatus {
+  kind: ActiveSkillKind;
 }
+export type DeletedSkillKind = "deleted";
+export interface DeletedSkillStatus {
+  kind: DeletedSkillKind;
+  deletedAt: number;
+}
+export type SkillStatus = ActiveSkillStatus | DeletedSkillStatus;
 export interface SkillEntry {
   skillName: string;
   status: SkillStatus;
@@ -307,8 +312,8 @@ export interface ProjectDetails {
 export type GetCliProjectsForTeamResponseBodyList = Array<ProjectDetails>;
 export type GetCliProjectsForTeamResponse = GetCliProjectsForTeamResponseBodyList;
 export interface GetCliVersionRequest {
-  convexClient: string;
-  interactive: string;
+  convexClient?: string | undefined;
+  interactive?: string | undefined;
   agentMode?: string | undefined;
 }
 export interface GetCliVersionResponse {
@@ -347,7 +352,7 @@ export interface HasAssociatedWorkOSTeamResponse {
   adminConvexEmail?: string | null | undefined;
 }
 export interface GetLocalBackendVersionRequest {
-  convexClient: string;
+  convexClient?: string | undefined;
 }
 export interface GetLocalBackendVersionResponse {
   version: string;
@@ -468,7 +473,7 @@ export interface GetWorkosEnvironmentHealthRequest {
 }
 export interface GetWorkosInvitationEligibleEmailsRequest {
   /** Convex team ID */
-  teamId: string;
+  teamId: number;
 }
 export type InvitationEligibleEmailsResponseEligibleEmailsList = Array<string>;
 export interface InvitationEligibleEmailsResponse {
@@ -478,7 +483,7 @@ export interface InvitationEligibleEmailsResponse {
 }
 export interface GetWorkosTeamHealthRequest {
   /** Convex team ID */
-  teamId: string;
+  teamId: number;
 }
 export type WorkOSProductionState = "active" | "inactive" | "suspended" | "deleting";
 export interface WorkOSTeamInfo {
@@ -860,7 +865,7 @@ export const getAgentSkills: API.OperationMethod<
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<GetAgentSkillsRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<GetAgentSkillsResponse>,
+  output: __S(101, __c12, 5) as any as S.Schema<GetAgentSkillsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -1225,6 +1230,7 @@ export const inviteWorkosTeamMember: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InviteWorkosTeamMember",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type JoinPotentialVercelTeamError = ConvexOpError;
@@ -1312,6 +1318,7 @@ export const provisionAssociatedWorkosTeam: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProvisionAssociatedWorkosTeam",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type ProvisionProjectWorkosEnvironmentError = ConvexOpError;
@@ -1330,6 +1337,7 @@ export const provisionProjectWorkosEnvironment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProvisionProjectWorkosEnvironment",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type RecordLocalDeploymentActivityError = ConvexOpError;
@@ -1364,6 +1372,7 @@ export const reportSelfHostedEvent: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReportSelfHostedEvent",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 export type StartDeviceAuthorizationError = ConvexOpError;
@@ -1400,6 +1409,7 @@ export const startLocalDeployment: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StartLocalDeployment",
+  retryPolicy: { maxAttempts: 1 },
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1603,8 +1613,8 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          convexClient: S.String.pipe(T.Header("Convex-Client")),
-          interactive: S.String.pipe(T.Header("Convex-Interactive")),
+          convexClient: S.optional(S.String.pipe(T.Header("Convex-Client"))),
+          interactive: S.optional(S.String.pipe(T.Header("Convex-Interactive"))),
           agentMode: S.optional(S.String.pipe(T.Header("Convex-Agent-Mode"))),
         }).pipe(
           T.Http({
@@ -1619,26 +1629,28 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          deletedAt: S.optional(S.Number),
+          deletedAt: S.Number,
         }),
-      ).annotate({ identifier: "SkillStatus" });
+      ).annotate({ identifier: "DeletedSkillStatus" });
     case 2:
+      return S.Union([__S(8, __c1, 0), __S(97, __c12, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           skillName: S.String,
-          status: __S(97, __c12, 1),
+          status: __S(98, __c12, 2),
           hash: S.String,
           lastSeenRepoSha: S.String,
           lastSeenAt: S.Number,
         }),
       ).annotate({ identifier: "SkillEntry" });
-    case 3:
-      return S.Array(__S(98, __c12, 2));
     case 4:
+      return S.Array(__S(99, __c12, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           latestRepoSha: S.NullOr(S.String),
-          skills: __S(99, __c12, 3),
+          skills: __S(100, __c12, 4),
         }),
       ).annotate({ identifier: "GetAgentSkillsResponse" });
   }
@@ -1702,8 +1714,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          convexClient: S.String.pipe(T.Header("Convex-Client")),
-          interactive: S.String.pipe(T.Header("Convex-Interactive")),
+          convexClient: S.optional(S.String.pipe(T.Header("Convex-Client"))),
+          interactive: S.optional(S.String.pipe(T.Header("Convex-Interactive"))),
           agentMode: S.optional(S.String.pipe(T.Header("Convex-Agent-Mode"))),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/version", code: 200, server: "version.convex.dev" }),
@@ -1796,7 +1808,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          convexClient: S.String.pipe(T.Header("Convex-Client")),
+          convexClient: S.optional(S.String.pipe(T.Header("Convex-Client"))),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2057,7 +2069,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2080,7 +2092,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.String.pipe(T.Label("team_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/teams/{team_id}/workos_team_health", code: 200 }),
         ),

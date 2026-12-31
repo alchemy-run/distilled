@@ -1,5 +1,5 @@
 {
-  "description": "The Convex dashboard management spec sends authorizationCode to /discord/authorize and code with state and sessionBinding to /integrations/{integration}/callback. Do not resubmit an OAuth authorization code on a lost response (RFC 6749 section 4.1.2, https://www.rfc-editor.org/rfc/rfc6749#section-4.1.2). Convex's dashboard-management-openapi.json documents POST create_subscription, request_cloud_backup and create_project_and_provision_deployment without an idempotency key or a guarantee that replay is safe. Send each once so a lost reply or 5xx does not automatically resubmit a billing or provisioning request.",
+  "description": "Convex's dashboard-management-openapi.json documents these POSTs without an idempotency key. A second attempt can create a resource, initiate a restore or a billing change, send another email, issue fresh credentials or resubmit a code. The agent claim description explicitly says linking again replaces the team and name. Do not reuse OAuth authorization codes (RFC 6749 section 4.1.2, https://www.rfc-editor.org/rfc/rfc6749#section-4.1.2). Let the caller check the result when a response is lost.",
   "patches": [
     {
       "op": "add",
@@ -32,6 +32,146 @@
     {
       "op": "add",
       "path": "/shapes/com.convex.dashboard#CreateProjectAndProvisionDeployment/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CreateTeam/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#RestoreFromCloudBackup/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ChangeSubscriptionPlan/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CreateSetupIntent/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CreateProfileEmail/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ResendVerificationEmail/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#VerifyProfileEmail/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#AcceptInvitation/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#StartIntegrationAuthorization/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#AuthorizeDevice/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#AuthorizeApp/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#LinkAgentClaim/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#RegisterOauthApp/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#RegenerateOauthClientSecret/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GenerateSsoConfigurationLink/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GenerateDomainPortalLink/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GenerateDirectorySyncConfigurationLink/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#InviteWorkosTeamMember/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ProvisionAssociatedWorkosTeam/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ProvisionProjectWorkosEnvironment/traits/distilled.retry#policy",
       "value": {
         "maxAttempts": 1
       }

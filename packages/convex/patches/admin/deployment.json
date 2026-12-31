@@ -1,5 +1,5 @@
 {
-  "description": "Convex CLI 1.52.0 lib/env.ts defines the nullable environment change list. lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse. It only filters when both sessionId and clientRequestCounter are present. On 2026-12-31 the local backend returned all four entries with either filter alone, 400 for clientRequestCounter=null and 500 for sessionId=null with a counter. Omit absent query parameters instead of encoding null. On 2026-12-30 POST /api/update_environment_variables with a space in the name returned 400 EnvironmentVariableNameInvalid on a local backend. Removing a variable used by auth.config.js returned 400 AuthConfigMissingEnvironmentVariable. Removing a required variable declared in the app definition returned 400 RequiredEnvironmentVariable. See crates/local_backend/src/environment_variables.rs in convex/convex-backend for the shared handler. GetIndexesArgs in crates/local_backend/src/dashboard.rs uses camelCase. On local backend 26984c6 the documented component_id returned the root index for a child component. Only componentId returned the child index.",
+  "description": "Convex CLI 1.52.0 lib/env.ts defines the nullable environment change list. lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse. Its client version check selects structured log lines for supported CLI and dashboard clients. On local backend 26984c6 the same entries returned strings without Convex-Client and LogLineJson objects with npm-cli-1.52.0, matching the LogLine union in lib/logs.ts. It only filters when both sessionId and clientRequestCounter are present. On 2026-12-31 the local backend returned all four entries with either filter alone, 400 for clientRequestCounter=null and 500 for sessionId=null with a counter. Omit absent query parameters instead of encoding null. On 2026-12-30 POST /api/update_environment_variables with a space in the name returned 400 EnvironmentVariableNameInvalid on a local backend. Removing a variable used by auth.config.js returned 400 AuthConfigMissingEnvironmentVariable. Removing a required variable declared in the app definition returned 400 RequiredEnvironmentVariable. See crates/local_backend/src/environment_variables.rs in convex/convex-backend for the shared handler. GetIndexesArgs in crates/local_backend/src/dashboard.rs uses camelCase. On local backend 26984c6 the documented component_id returned the root index for a child component. Only componentId returned the child index.",
   "patches": [
     {
       "op": "add",
@@ -113,6 +113,42 @@
       "op": "add",
       "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/clientRequestCounter/traits/smithy.api#httpQuery",
       "value": "clientRequestCounter"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/convexClient",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Convex-Client",
+          "smithy.api#documentation": "Convex returns structured log lines for supported CLI and dashboard versions. Omit for text lines."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#LogLine",
+      "value": {
+        "type": "union",
+        "members": {
+          "text": {
+            "target": "smithy.api#String"
+          },
+          "structured": {
+            "target": "com.convex.admin#LogLineJson"
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.admin#FunctionExecutionJsonCase0LogLinesList/member/target",
+      "value": "com.convex.admin#LogLine"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.admin#FunctionExecutionJsonCase1LogLinesList/member/target",
+      "value": "com.convex.admin#LogLine"
     },
     {
       "op": "add",

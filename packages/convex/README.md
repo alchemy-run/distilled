@@ -124,6 +124,11 @@ next cursor. To read logs for one request, pass `{ cursor, sessionId, clientRequ
 Supplying only one filter or passing `null` fails with `InvalidInput` before the SDK sends a request.
 Check `entry.kind === "Completion"` before reading
 `entry.usageStats` or `entry.occInfo`. Progress entries have no final counts.
+
+Convex returns text in `entry.logLines` by default. For structured logs,
+pass a supported CLI or dashboard version in `convexClient` (the `Convex-Client`
+header). When `typeof line !== "string"`, read `line.level`, `line.timestamp`
+and `line.messages`.
 Convex publishes the [log schemas](https://github.com/convex/convex-backend/blob/main/npm-packages/convex/function-logs-openapi.json)
 separately from the dashboard routes.
 
@@ -171,24 +176,27 @@ own auth code may include a value it read. Check it before logging it.
 
 ### Retries
 
-The SDK retries transient failures by default. This includes writes such as
-`Management.createTeam`, `Dashboard.createTeam` and `Deployment.requestBackup`.
-If repeating a write could create a duplicate, use `.pipe(Convex.Retry.none)`
-and check what Convex created before trying again.
+The SDK normally retries transient failures. Some CLI, dashboard and admin calls
+make one attempt by default because repeating them can have side effects.
 
-These calls already make one attempt by default.
+- `Cli.claimPreviewDeployment` can replace a preview. The CLI module also
+  avoids repeating local registrations and self-hosted events. Device sign-in
+  and token polling make one attempt so the caller controls the interval.
+- `Admin.startImportUpload`, `Admin.finishImportUpload` and `Admin.requestZipExport`
+  can create another upload, import or export.
+- The CLI and dashboard both send WorkOS invitations and provision WorkOS teams
+  and project environments once per call.
+- The dashboard sends one request for team and project creation, backup requests
+  and restores, subscription creation and plan changes, and payment setup.
+  The same applies to verification emails, one-use codes, agent claims,
+  OAuth app registration, secret rotation and sign-in or portal links.
 
-- `Cli.claimPreviewDeployment` can delete and recreate an existing preview
-  when `reuse` is `false`.
-- `Admin.startImportUpload`, `Admin.finishImportUpload` and
-  `Admin.requestZipExport` can create another upload, import or export.
-- `Cli.startDeviceAuthorization` starts a sign-in flow and
-  `Cli.exchangeDeviceCode` lets the caller control the polling interval.
-- `Dashboard.createSubscription`, `Dashboard.requestCloudBackup` and
-  `Dashboard.createProjectAndProvisionDeployment` can change billing or create
-  resources. If the reply is lost, check the team or deployment before retrying.
-- `Dashboard.authorizeDiscordAccount` and
-  `Dashboard.completeIntegrationAuthorization` submit single-use OAuth codes.
+Other writes, including `Management.createTeam` and `Deployment.requestBackup`,
+still use the standard retry policy. An explicit policy such as
+`Convex.Retry.transient` replaces the defaults, including the single attempt.
+To keep a call from retrying even under a broader policy, apply
+`.pipe(Convex.Retry.none)` directly to the call. After a lost reply, check
+what Convex changed before repeating the request.
 
 ### Device login and Vercel deployments
 
