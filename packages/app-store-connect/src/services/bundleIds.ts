@@ -880,8 +880,6 @@ export interface ListBundleIdBundleIdCapabilitiesRequest {
   "fields[bundleIdCapabilities]"?:
     | ListBundleIdBundleIdCapabilitiesRequestFieldsBundleIdCapabilitiesList
     | undefined;
-  /** maximum resources per page */
-  limit?: number | undefined;
   /** where the page starts: the `cursor` in the previous page's `links.next`. `.pages()` and `.items()` send it for you */
   cursor?: string | undefined;
 }
@@ -899,8 +897,6 @@ export interface BundleIdCapabilitiesWithoutIncludesResponse {
 export interface ListBundleIdBundleIdCapabilityLinkagesRequest {
   /** the id of the requested resource */
   id: string;
-  /** maximum resources per page */
-  limit?: number | undefined;
   /** where the page starts: the `cursor` in the previous page's `links.next`. `.pages()` and `.items()` send it for you */
   cursor?: string | undefined;
 }
@@ -1258,7 +1254,6 @@ export const listBundleIdBundleIdCapabilities: API.PaginatedOperationMethod<
       inputToken: "cursor",
       outputToken: "links.next",
       items: "data",
-      pageSize: "limit",
     } as const,
   }),
   paginateNextLink,
@@ -1287,7 +1282,6 @@ export const listBundleIdBundleIdCapabilityLinkages: API.PaginatedOperationMetho
       inputToken: "cursor",
       outputToken: "links.next",
       items: "data",
-      pageSize: "limit",
     } as const,
   }),
   paginateNextLink,
@@ -1845,7 +1839,6 @@ function __c18(j: number): any {
           "fields[bundleIdCapabilities]": S.optional(
             __S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/bundleIdCapabilities", code: 200 }),
@@ -1881,7 +1874,6 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
