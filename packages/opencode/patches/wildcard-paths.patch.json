@@ -1,0 +1,70 @@
+{
+  "description": "Give the three file routes that end in a bare `*` (FsRead, ExperimentalSkillFile, ExperimentalArtifactsView) a `path` input. The spec declares no parameter for the wildcard, so the call sent the literal `*`. OpenCode's official client (packages/client/src/promise/generated/client.ts and types.ts in https://github.com/anomalyco/opencode, commit 7daf7e7199, 2026-12-31) takes a string `path` for all three and puts it after the prefix, encoding each segment and keeping the `/` between them, as core does for the greedy label `{path+}`. `path` is optional on ExperimentalArtifactsView, because the server (packages/server/src/handlers/artifact.ts) reads an empty path as no path.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.opencode.api#FsRead/traits/smithy.api#http/uri",
+      "value": "/api/fs/read/*"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.opencode.api#FsRead/traits/smithy.api#http/uri",
+      "value": "/api/fs/read/{path+}"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.opencode.api#FsReadRequest/members/path",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "File to read, relative to the requested location. Example: `src/index.ts`."
+        }
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.opencode.api#ExperimentalSkillFile/traits/smithy.api#http/uri",
+      "value": "/api/experimental/skill/{skillID}/file/*"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.opencode.api#ExperimentalSkillFile/traits/smithy.api#http/uri",
+      "value": "/api/experimental/skill/{skillID}/file/{path+}"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.opencode.api#ExperimentalSkillFileRequest/members/path",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "File to read, relative to the skill's folder. Example: `SKILL.md`."
+        }
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsView/traits/smithy.api#http/uri",
+      "value": "/api/experimental/artifacts/{artifactID}/view/*"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsView/traits/smithy.api#http/uri",
+      "value": "/api/experimental/artifacts/{artifactID}/view/{path+}"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsViewRequest/members/path",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpLabel": {},
+          "smithy.api#documentation": "File to serve, relative to the artifact's root. Example: `assets/app.js`. Omit to use the artifact's entry file."
+        }
+      }
+    }
+  ]
+}

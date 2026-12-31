@@ -62,6 +62,7 @@ export interface Ask extends Event {
 export class AskRefused
   extends /*@__PURE__*/ Lite.TaggedError<AskRefused>()("AskRefused", {
     message: Lite.String,
+    /** Without one, JSON-RPC sends -32603: what -32000 to -32099 mean differs by protocol. */
     code: /*@__PURE__*/ Lite.optional(Lite.Number),
   }) {}
 
@@ -79,7 +80,7 @@ export type MessageId = string | number;
 /** Our answer to an ask. The last three say why no handler answered it. */
 export type Answer =
   | { readonly _tag: "Success"; readonly value: unknown }
-  | { readonly _tag: "Failure"; readonly code: number | undefined; readonly message: string }
+  | { readonly _tag: "Failure"; readonly code?: number; readonly message: string }
   | { readonly _tag: "MethodNotFound" }
   | { readonly _tag: "InvalidPayload"; readonly message: string }
   | { readonly _tag: "HandlerCrashed" };
@@ -405,7 +406,7 @@ export const open = <E, R = never>(
                     error instanceof AskRefused
                       ? Effect.succeed<Answer>({
                           _tag: "Failure",
-                          code: error.code,
+                          ...(error.code === undefined ? {} : { code: error.code }),
                           message: error.message,
                         })
                       : crashed(ask, "returned a value that can't be sent")(error),
@@ -638,7 +639,7 @@ const jsonRpcAnswer = (answer: Answer) => {
     case "Success":
       return { result: answer.value };
     case "Failure":
-      return { error: { code: answer.code ?? -32000, message: answer.message } };
+      return { error: { code: answer.code ?? -32603, message: answer.message } };
     case "MethodNotFound":
       return { error: { code: -32601, message: "Method not found" } };
     case "InvalidPayload":

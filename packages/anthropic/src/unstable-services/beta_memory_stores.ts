@@ -96,11 +96,12 @@ export interface ArchiveMemoryStoreRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsMemoryStoreType = "memory_store";
 /** Key-value pairs for your own use, such as the end user that the store belongs to. A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. You can't filter lists by metadata. */
 export type BetaManagedAgentsMemoryStoreMetadataMap = { [key: string]: string | undefined };
 /** A `memory_store`: a named container for agent memories, scoped to a workspace. Attach a store to a session via `resources[]` to mount it as a directory the agent can read and write. */
 export interface BetaManagedAgentsMemoryStore {
-  type: string;
+  type: BetaManagedAgentsMemoryStoreType;
   /** The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session. */
   id: string;
   /** Human-readable name for the store. 1-255 characters. The store's mount-path slug under `/mnt/memory/` is derived from this name. */
@@ -135,9 +136,10 @@ export interface CreateMemoryRequest {
   /** The UTF-8 text content of the new memory. Pass `""` to create an empty memory. The maximum size is 100 kB (102,400 bytes). */
   content: string | null;
 }
+export type BetaManagedAgentsMemoryType = "memory";
 /** A text document at a path inside a memory store. `content` is `null` when the response uses `view=basic`. `content_size_bytes` and `content_sha256` are always set, so you can detect changes without fetching the content. To retrieve, update, or delete a memory, pass its ID, which stays the same when its path changes. See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#view-and-edit-memories) to learn more about working with memories. */
 export interface BetaManagedAgentsMemory {
-  type: string;
+  type: BetaManagedAgentsMemoryType;
   /** The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes. To retrieve, update, or delete the memory, pass this ID. */
   id: string;
   /** ID of the memory store this memory belongs to (a `memstore_...` value). */
@@ -190,9 +192,10 @@ export interface DeleteMemoryRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeletedMemoryType = "memory_deleted";
 /** The confirmation that [Delete a Memory](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete) returns. Deleting a memory doesn't delete its versions. [List Memory Versions](https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list) returns them while they are retained: each version is kept for at least the version retention period after it was written, unless the store itself is deleted. See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about how long versions are kept. */
 export interface BetaManagedAgentsDeletedMemory {
-  type: string;
+  type: BetaManagedAgentsDeletedMemoryType;
   /** ID of the deleted memory (a `mem_...` value). */
   id: string;
 }
@@ -207,9 +210,10 @@ export interface DeleteMemoryStoreRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeletedMemoryStoreType = "memory_store_deleted";
 /** Confirmation that a `memory_store` was deleted. */
 export interface BetaManagedAgentsDeletedMemoryStore {
-  type: string;
+  type: BetaManagedAgentsDeletedMemoryStoreType;
   /** ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no longer retrievable. */
   id: string;
 }
@@ -254,29 +258,34 @@ export interface GetMemoryVersionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsMemoryVersionType = "memory_version";
 /** The kind of change that a memory version records. Every change to a memory adds one version. If you update a memory and nothing changes, the memory doesn't get a new version. */
 export type BetaManagedAgentsMemoryVersionOperation = "created" | "modified" | "deleted";
+export type BetaManagedAgentsSessionActorType = "session_actor";
 /** An agent acting during a session, for example through the session's mounted filesystem. It names the session itself, not the user or API key that started the session. */
 export interface BetaManagedAgentsSessionActor {
-  type: string;
+  type: BetaManagedAgentsSessionActorType;
   /** ID of the session (a `sesn_...` value). Look up the session via [Retrieve a session](/en/api/beta/sessions/retrieve) for further provenance. */
   session_id: string;
 }
+export type BetaManagedAgentsApiActorType = "api_actor";
 /** A direct caller of the public API, identified by the API key that authenticated the request. */
 export interface BetaManagedAgentsApiActor {
-  type: string;
+  type: BetaManagedAgentsApiActorType;
   /** ID of the API key (an `apikey_...` value). This identifies the key, not the secret. */
   api_key_id: string;
 }
+export type BetaManagedAgentsUserActorType = "user_actor";
 /** A human user, for example acting through the Anthropic Console. */
 export interface BetaManagedAgentsUserActor {
-  type: string;
+  type: BetaManagedAgentsUserActorType;
   /** ID of the user (a `user_...` value). */
   user_id: string;
 }
+export type BetaManagedAgentsServiceAccountActorType = "service_account_actor";
 /** A workload authenticated as a service account, for example via Workload Identity Federation. */
 export interface BetaManagedAgentsServiceAccountActor {
-  type: string;
+  type: BetaManagedAgentsServiceAccountActorType;
   /** ID of the service account (a `svac_...` value). */
   service_account_id: string;
 }
@@ -288,7 +297,7 @@ export type BetaManagedAgentsActor =
   | BetaManagedAgentsServiceAccountActor;
 /** One entry in a memory's history, recording a single change and who made it. Every change to a memory adds one version. Only redaction can change a version after that. Versions belong to the memory store and stay after the memory is deleted. Each version is retained for at least the version retention period after it was written, unless the store itself is deleted. Retrieving a redacted version succeeds, with `content`, `path`, `content_size_bytes`, and `content_sha256` set to `null`. Check `redacted_at` to find out whether a version was redacted. See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about memory versions. */
 export interface BetaManagedAgentsMemoryVersion {
-  type: string;
+  type: BetaManagedAgentsMemoryVersionType;
   /** Unique identifier for this version (a `memver_...` value). */
   id: string;
   /** ID of the memory store this version belongs to (a `memstore_...` value). */
@@ -335,9 +344,10 @@ export interface ListMemoriesRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsMemoryPrefixType = "memory_prefix";
 /** A directory marker that [List Memories](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list) returns instead of the memories below the requested `depth`. It stands for one or more memories whose paths start with `path`. It isn't a stored object and doesn't have an ID. Each marker counts toward the page `limit`. */
 export interface BetaManagedAgentsMemoryPrefix {
-  type: string;
+  type: BetaManagedAgentsMemoryPrefixType;
   /** The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pass this value as `path_prefix` on a subsequent list call to drill into the directory. */
   path: string;
 }
@@ -436,9 +446,10 @@ export interface RedactMemoryVersionRequest {
   anthropicWorkspaceId?: string | undefined;
 }
 export type UpdateMemoryRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaManagedAgentsContentSha256PreconditionType = "content_sha256";
 /** A precondition that applies an update only if the memory's current content has the hash in `content_sha256`. If the hashes differ, the request fails with HTTP status 409. Retrieve the memory and retry. If the memory already has exactly the requested `content` and `path`, the request succeeds even though the hashes differ. */
 export interface BetaManagedAgentsContentSha256Precondition {
-  type: string;
+  type: BetaManagedAgentsContentSha256PreconditionType | (string & {});
   /** Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically the `content_sha256` returned by a prior read or list call. Because the server applies no content normalization, clients can also compute this locally as the SHA-256 of the UTF-8 content bytes. */
   content_sha256?: string | undefined;
 }

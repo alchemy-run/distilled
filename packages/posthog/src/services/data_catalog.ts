@@ -797,7 +797,7 @@ export interface SuggestedMetric {
   agents: AgentSource | null;
   /** How hard the query is to write by hand: 1 low, 2 medium, 3 high, 0 when it does not parse. */
   complexity: number;
-  /** Rank score from complexity and the people who built or viewed the measures. A higher score ranks first. 0 on scans before the score existed. */
+  /** Usage score: 2 for each time the query was written and 1 for each person who only viewed it. Metrics that several people built rank first, then the higher score. 0 on scans before the score existed. */
   priority: number;
 }
 /** The rows of this page, highest rank first. Empty for a reader without query access. */
@@ -893,7 +893,7 @@ export interface ProposedMetric {
   agents: AgentSource | null;
   /** How hard the query is to write by hand: 1 low, 2 medium, 3 high, 0 when it does not parse. */
   complexity: number;
-  /** Rank score from complexity, the people who built or viewed the measures, and how many measures the proposal merges. A higher score ranks first. */
+  /** Usage score: 2 for each time the query was written and 1 for each person who only viewed it. Metrics that several people built rank first, then the higher score. */
   priority: number;
 }
 export interface MetricSuggestion {

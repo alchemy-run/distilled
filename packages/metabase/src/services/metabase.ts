@@ -23173,7 +23173,7 @@ export const putDashboardCards: API.OperationMethod<
 }));
 
 export type PutDatabaseError = MetabaseOpError;
-/** PUT /api/database/{id} Update a `Database`. */
+/** PUT /api/database/{id} Update a `Database`. A 409 with the `error-code` `connection-changed` means that another request changed the connection settings or the engine after this request read them. Nothing in this request was saved. */
 export const putDatabase: API.OperationMethod<
   PutDatabaseRequest,
   PutDatabaseResponse,

@@ -132,16 +132,16 @@ export interface ApplicationTransferParam {
 export type ApplicationTransferParamList = Array<ApplicationTransferParam>;
 /** Application resources represent applications installed on the domain that support transferring ownership of user data. */
 export interface Application {
-  /** Identifies the resource as a DataTransfer Application Resource. */
-  kind?: string | undefined;
   /** The list of all possible transfer parameters for this application. These parameters select which categories of the user's data to transfer. */
   transferParams?: ApplicationTransferParamList | undefined;
+  /** Identifies the resource as a DataTransfer Application Resource. */
+  kind?: string | undefined;
+  /** Etag of the resource. */
+  etag?: string | undefined;
   /** The application's name. */
   name?: string | undefined;
   /** The application's ID. Retrievable by using the [`applications.list()`](https://developers.google.com/workspace/admin/data-transfer/reference/rest/v1/applications/list) method. */
   id?: bigint | undefined;
-  /** Etag of the resource. */
-  etag?: string | undefined;
 }
 export interface GetTransfersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -161,22 +161,22 @@ export interface ApplicationDataTransfer {
 export type ApplicationDataTransferList = Array<ApplicationDataTransfer>;
 /** A Transfer resource represents the transfer of the ownership of user data between users. */
 export interface DataTransfer {
-  /** ETag of the resource. */
-  etag?: string | undefined;
   /** ID of the user whose data is being transferred. */
   oldOwnerUserId?: string | undefined;
-  /** Read-only. The time at which the data transfer was requested. */
-  requestTime?: string | undefined;
   /** ID of the user to whom the data is being transferred. */
   newOwnerUserId?: string | undefined;
+  /** Read-only. The time at which the data transfer was requested. */
+  requestTime?: string | undefined;
   /** Read-only. Overall transfer status. */
   overallTransferStatusCode?: string | undefined;
-  /** The list of per-application data transfer resources. It contains details of the applications associated with this transfer resource, and also specifies the applications for which data transfer has to be done at the time of the transfer resource creation. */
-  applicationDataTransfers?: ApplicationDataTransferList | undefined;
   /** Identifies the resource as a DataTransfer request. */
   kind?: string | undefined;
+  /** ETag of the resource. */
+  etag?: string | undefined;
   /** Read-only. The transfer's ID. */
   id?: string | undefined;
+  /** The list of per-application data transfer resources. It contains details of the applications associated with this transfer resource, and also specifies the applications for which data transfer has to be done at the time of the transfer resource creation. */
+  applicationDataTransfers?: ApplicationDataTransferList | undefined;
 }
 export interface InsertTransfersRequest extends DataTransfer {
   /** Selector specifying which fields to include in a partial response. */
@@ -185,52 +185,52 @@ export interface InsertTransfersRequest extends DataTransfer {
 export interface ListApplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Token to specify next page in the list. */
+  pageToken?: string | undefined;
   /** Immutable ID of the Google Workspace account. */
   customerId?: string | undefined;
   /** Maximum number of results to return. Default is 100. */
   maxResults?: number | undefined;
-  /** Token to specify next page in the list. */
-  pageToken?: string | undefined;
 }
 export type ApplicationList = Array<Application>;
 /** Template for a collection of Applications. */
 export interface ApplicationsListResponse {
   /** Token to specify the next page in the list. */
   nextPageToken?: string | undefined;
-  /** The list of applications that support data transfer and are also installed for the customer. */
-  applications?: ApplicationList | undefined;
   /** Identifies the resource as a collection of Applications. */
   kind?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
+  /** The list of applications that support data transfer and are also installed for the customer. */
+  applications?: ApplicationList | undefined;
 }
 export interface ListTransfersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Status of the transfer. */
-  status?: string | undefined;
-  /** Destination user's profile ID. */
-  newOwnerUserId?: string | undefined;
-  /** Immutable ID of the Google Workspace account. */
-  customerId?: string | undefined;
-  /** Maximum number of results to return. Default is 100. */
-  maxResults?: number | undefined;
-  /** Source user's profile ID. */
-  oldOwnerUserId?: string | undefined;
   /** Token to specify the next page in the list. */
   pageToken?: string | undefined;
+  /** Immutable ID of the Google Workspace account. */
+  customerId?: string | undefined;
+  /** Source user's profile ID. */
+  oldOwnerUserId?: string | undefined;
+  /** Destination user's profile ID. */
+  newOwnerUserId?: string | undefined;
+  /** Status of the transfer. */
+  status?: string | undefined;
+  /** Maximum number of results to return. Default is 100. */
+  maxResults?: number | undefined;
 }
 export type DataTransferList = Array<DataTransfer>;
 /** Template for a collection of DataTransfer resources. */
 export interface DataTransfersListResponse {
-  /** List of data transfer requests. */
-  dataTransfers?: DataTransferList | undefined;
+  /** Identifies the resource as a collection of data transfer requests. */
+  kind?: string | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
   /** Token to specify the next page in the list. */
   nextPageToken?: string | undefined;
-  /** Identifies the resource as a collection of data transfer requests. */
-  kind?: string | undefined;
+  /** List of data transfer requests. */
+  dataTransfers?: DataTransferList | undefined;
 }
 export type GetApplicationsError = NotFound | Forbidden | GcpOpError;
 /** Retrieves information about an application for the given application ID. */
@@ -364,11 +364,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           transferParams: S.optional(__S(6, __c1, 2)),
+          kind: S.optional(S.String),
+          etag: S.optional(S.String),
           name: S.optional(S.String),
           id: S.optional(S.BigInt.pipe(T.BigIntString())),
-          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Application" });
   }
@@ -405,14 +405,14 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           oldOwnerUserId: S.optional(S.String),
-          requestTime: S.optional(S.String),
           newOwnerUserId: S.optional(S.String),
+          requestTime: S.optional(S.String),
           overallTransferStatusCode: S.optional(S.String),
-          applicationDataTransfers: S.optional(__S(17, __c4, 1)),
           kind: S.optional(S.String),
+          etag: S.optional(S.String),
           id: S.optional(S.String),
+          applicationDataTransfers: S.optional(__S(17, __c4, 1)),
         }),
       ).annotate({ identifier: "DataTransfer" });
   }
@@ -442,9 +442,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           customerId: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -459,9 +459,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          applications: S.optional(__S(25, __c6, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
+          applications: S.optional(__S(25, __c6, 1)),
         }),
       ).annotate({ identifier: "ApplicationsListResponse" });
   }
@@ -472,12 +472,12 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          newOwnerUserId: S.optional(S.String.pipe(T.Query())),
-          customerId: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          oldOwnerUserId: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          customerId: S.optional(S.String.pipe(T.Query())),
+          oldOwnerUserId: S.optional(S.String.pipe(T.Query())),
+          newOwnerUserId: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -491,10 +491,10 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dataTransfers: S.optional(__S(29, __c7, 1)),
+          kind: S.optional(S.String),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          kind: S.optional(S.String),
+          dataTransfers: S.optional(__S(29, __c7, 1)),
         }),
       ).annotate({ identifier: "DataTransfersListResponse" });
   }

@@ -1,0 +1,20 @@
+{
+  "description": "The three `/v1/subscribe/*` operations are WebSocket subscriptions. The spec documents each as a `GET` answering `200 application/json`, but its own text says \"A WebSocket subscription that broadcasts Protect events\" (and the same for devices and model updates): the console upgrades the connection and pushes one JSON message of the 200 schema per frame. The `com.ui#webSocket` trait moves each operation out of the REST model and into a model of its own, whose one event message is that schema (scripts/convert.ts). Source: the operation summaries and descriptions in the published Protect OpenAPI document.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.ui.protect#GetV1SubscribeDevices/traits/com.ui#webSocket",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.ui.protect#GetV1SubscribeEvents/traits/com.ui#webSocket",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.ui.protect#GetV1SubscribeUpdates/traits/com.ui#webSocket",
+      "value": {}
+    }
+  ]
+}

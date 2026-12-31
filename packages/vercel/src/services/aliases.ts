@@ -307,6 +307,32 @@ export interface GetAliasResponse {
   /** The date when the alias was updated in milliseconds since the UNIX epoch */
   updatedAt?: number | null | undefined;
 }
+export interface GetUrlProtectionBypassRequest {
+  /** The alias or deployment ID */
+  id: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface GetUrlProtectionBypassResponseCustomShareableLink {
+  authFailCallback?: string | undefined;
+  shareParam?: string | undefined;
+}
+export type GetUrlProtectionBypassResponseProtectionBypassValueScope = "shareable-link";
+export interface GetUrlProtectionBypassResponseProtectionBypassValue {
+  createdAt: number;
+  createdBy: string;
+  expires?: number | undefined;
+  scope: GetUrlProtectionBypassResponseProtectionBypassValueScope;
+}
+export type GetUrlProtectionBypassResponseProtectionBypassMap = {
+  [key: string]: GetUrlProtectionBypassResponseProtectionBypassValue | undefined;
+};
+export interface GetUrlProtectionBypassResponse {
+  customShareableLink?: GetUrlProtectionBypassResponseCustomShareableLink | undefined;
+  protectionBypass: GetUrlProtectionBypassResponseProtectionBypassMap;
+}
 export type ListAliasesRequestDomainCase0List = Array<string>;
 /** Get only aliases of the given domain name */
 export type ListAliasesRequestDomain = ListAliasesRequestDomainCase0List | string;
@@ -597,8 +623,8 @@ export const assignAlias: API.OperationMethod<
   AssignAliasError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<AssignAliasRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<AssignAliasResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<AssignAliasRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<AssignAliasResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -615,8 +641,8 @@ export const deleteAlias: API.OperationMethod<
   DeleteAliasError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeleteAliasRequest>,
-  output: __S(17, __c2, 1) as any as S.Schema<DeleteAliasResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<DeleteAliasRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<DeleteAliasResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -633,14 +659,32 @@ export const getAlias: API.OperationMethod<
   GetAliasError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetAliasRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<GetAliasResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetAliasRequest>,
+  output: __S(35, __c4, 3) as any as S.Schema<GetAliasResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAlias",
+}));
+
+export type GetUrlProtectionBypassError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Get the shareable links for a URL Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link. */
+export const getUrlProtectionBypass: API.OperationMethod<
+  GetUrlProtectionBypassRequest,
+  GetUrlProtectionBypassResponse,
+  GetUrlProtectionBypassError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(49, __c6, 1) as any as S.Schema<GetUrlProtectionBypassRequest>,
+  output: __S(52, __c6, 4) as any as S.Schema<GetUrlProtectionBypassResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetUrlProtectionBypass",
 }));
 
 export type ListAliasesError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -651,8 +695,8 @@ export const listAliases: API.OperationMethod<
   ListAliasesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ListAliasesRequest>,
-  output: __S(46, __c5, 6) as any as S.Schema<ListAliasesResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<ListAliasesRequest>,
+  output: __S(62, __c7, 6) as any as S.Schema<ListAliasesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -669,8 +713,8 @@ export const listDeploymentAliases: API.OperationMethod<
   ListDeploymentAliasesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ListDeploymentAliasesRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<ListDeploymentAliasesResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<ListDeploymentAliasesRequest>,
+  output: __S(4, __c0, 4) as any as S.Schema<ListDeploymentAliasesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -692,8 +736,8 @@ export const patchUrlProtectionBypass: API.OperationMethod<
   PatchUrlProtectionBypassError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<PatchUrlProtectionBypassRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<PatchUrlProtectionBypassResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<PatchUrlProtectionBypassRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<PatchUrlProtectionBypassResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -711,18 +755,50 @@ function __c0(j: number): any {
           id: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/deployments/{id}/aliases", code: 200 })),
+      ).annotate({ identifier: "ListDeploymentAliasesRequest" });
+    case 1:
+      return S.Record(S.String, S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.String,
+          created: S.String,
+          protectionBypass: S.optional(__S(1, __c0, 1)),
+          redirect: S.optional(S.NullOr(S.String)),
+          uid: S.String,
+        }),
+      ).annotate({ identifier: "ListDeploymentAliasesResponseAliasesItem" });
+    case 3:
+      return S.Array(__S(2, __c0, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          aliases: __S(3, __c0, 3),
+        }),
+      ).annotate({ identifier: "ListDeploymentAliasesResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "PATCH", uri: "/aliases/{id}/protection-bypass", code: 200 })),
       ).annotate({ identifier: "PatchUrlProtectionBypassRequest" });
     case 1:
       return S.Record(S.String, S.Unknown);
     case 2:
-      return S.suspend(() => __S(1, __c0, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(9, __c1, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "PatchUrlProtectionBypassResponse",
       });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -745,7 +821,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "AssignAliasResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -763,7 +839,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteAliasResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -781,7 +857,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applications: S.Unknown,
-          defaultApp: __S(34, __c4, 2),
+          defaultApp: __S(42, __c5, 2),
           inheritStandardProtectionAsAll: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetAliasResponseMicrofrontends" });
@@ -793,13 +869,13 @@ function __c3(j: number): any {
           alias: S.String,
           created: S.String,
           createdAt: S.optional(S.NullOr(S.Number)),
-          creator: S.optional(__S(32, __c4, 0)),
+          creator: S.optional(__S(40, __c5, 0)),
           deletedAt: S.optional(S.NullOr(S.Number)),
-          deployment: S.optional(__S(33, __c4, 1)),
+          deployment: S.optional(__S(41, __c5, 1)),
           deploymentId: S.NullOr(S.String),
-          microfrontends: S.optional(__S(25, __c3, 1)),
+          microfrontends: S.optional(__S(33, __c4, 1)),
           projectId: S.NullOr(S.String),
-          protectionBypass: S.optional(__S(26, __c3, 2)),
+          protectionBypass: S.optional(__S(34, __c4, 2)),
           redirect: S.optional(S.NullOr(S.String)),
           redirectStatusCode: S.optional(S.NullOr(S.Number)),
           uid: S.String,
@@ -808,7 +884,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetAliasResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -834,7 +910,44 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetAliasResponseMicrofrontendsDefaultApp" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          createdBy: S.String,
+          expires: S.optional(S.Number),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "GetAliasResponseProtectionBypassValueCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/aliases/{id}/protection-bypass", code: 200 })),
+      ).annotate({ identifier: "GetUrlProtectionBypassRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          authFailCallback: S.optional(S.String),
+          shareParam: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetUrlProtectionBypassResponseCustomShareableLink" });
+    case 3:
+      return S.Record(S.String, __S(48, __c6, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          customShareableLink: S.optional(__S(50, __c6, 2)),
+          protectionBypass: __S(51, __c6, 3),
+        }),
+      ).annotate({ identifier: "GetUrlProtectionBypassResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -854,7 +967,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applications: S.Unknown,
-          defaultApp: __S(34, __c4, 2),
+          defaultApp: __S(42, __c5, 2),
           inheritStandardProtectionAsAll: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ListAliasesResponseAliasesItemMicrofrontends" });
@@ -866,13 +979,13 @@ function __c5(j: number): any {
           alias: S.String,
           created: S.String,
           createdAt: S.optional(S.Number),
-          creator: S.optional(__S(32, __c4, 0)),
+          creator: S.optional(__S(40, __c5, 0)),
           deletedAt: S.optional(S.NullOr(S.Number)),
-          deployment: S.optional(__S(33, __c4, 1)),
+          deployment: S.optional(__S(41, __c5, 1)),
           deploymentId: S.NullOr(S.String),
-          microfrontends: S.optional(__S(41, __c5, 1)),
+          microfrontends: S.optional(__S(57, __c7, 1)),
           projectId: S.NullOr(S.String),
-          protectionBypass: S.optional(__S(42, __c5, 2)),
+          protectionBypass: S.optional(__S(58, __c7, 2)),
           redirect: S.optional(S.NullOr(S.String)),
           redirectStatusCode: S.optional(S.NullOr(S.Number)),
           uid: S.String,
@@ -880,7 +993,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ListAliasesResponseAliasesItem" });
     case 4:
-      return S.Array(__S(43, __c5, 3));
+      return S.Array(__S(59, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -892,42 +1005,10 @@ function __c5(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          aliases: __S(44, __c5, 4),
-          pagination: __S(45, __c5, 5),
+          aliases: __S(60, __c7, 4),
+          pagination: __S(61, __c7, 5),
         }),
       ).annotate({ identifier: "ListAliasesResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/deployments/{id}/aliases", code: 200 })),
-      ).annotate({ identifier: "ListDeploymentAliasesRequest" });
-    case 1:
-      return S.Record(S.String, S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.String,
-          created: S.String,
-          protectionBypass: S.optional(__S(49, __c6, 1)),
-          redirect: S.optional(S.NullOr(S.String)),
-          uid: S.String,
-        }),
-      ).annotate({ identifier: "ListDeploymentAliasesResponseAliasesItem" });
-    case 3:
-      return S.Array(__S(50, __c6, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          aliases: __S(51, __c6, 3),
-        }),
-      ).annotate({ identifier: "ListDeploymentAliasesResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

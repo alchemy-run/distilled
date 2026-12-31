@@ -244,6 +244,7 @@ export interface CreateResourceResponse {
   environmentId: string;
   name: string;
   description: string | null;
+  icon: string | null;
   type: CreateResourceResponseType;
   spec: string | null;
   deployedSpec: string | null;
@@ -519,6 +520,7 @@ export interface GetResourceResponse {
   environmentId: string;
   name: string;
   description: string | null;
+  icon: string | null;
   type: GetResourceResponseType;
   spec: string | null;
   deployedSpec: string | null;
@@ -652,6 +654,7 @@ export interface ListResourcesResponseBodyItem {
   environmentId: string;
   name: string;
   description: string | null;
+  icon: string | null;
   type: ListResourcesResponseBodyItemType;
   spec: string | null;
   deployedSpec: string | null;
@@ -852,6 +855,7 @@ export interface UpdateResourceRequest {
   resourceId: string;
   name?: string | undefined;
   description?: string | null | undefined;
+  icon?: string | null | undefined;
   spec?: string | undefined;
   git?: CreateResourceRequestGit | null | undefined;
   /** Every Variable of the resource. Values interpolate like Compose at deploy: `${NAME}` reads another Variable and `$$` is a literal `$`. */
@@ -881,6 +885,7 @@ export interface UpdateResourceResponse {
   environmentId: string;
   name: string;
   description: string | null;
+  icon: string | null;
   type: UpdateResourceResponseType;
   spec: string | null;
   deployedSpec: string | null;
@@ -1628,7 +1633,7 @@ export type UpdateResourceError =
   | Conflict
   | PayloadTooLarge
   | ClowderOpError;
-/** Update a resource Saves changes for the next deployment. Fields left out keep their value; `git: null` detaches the Git source, and `variables` replaces every Variable. Each part saves on its own, so a failed part leaves the ones before it saved. A Compose `spec` without a Git source has its `environment` entries moved into `variables`, so the saved spec can differ from the one sent. */
+/** Update a resource Saves changes for the next deployment. Fields left out keep their value. Set `icon` to an HTTPS image URL, a base64 data URL such as `data:image/png;base64,...`, or `null` to clear it. `git: null` detaches the Git source, and `variables` replaces every Variable. Each part saves on its own, so a failed part leaves the ones before it saved. A Compose `spec` without a Git source has its `environment` entries moved into `variables`, so the saved spec can differ from the one sent. */
 export const updateResource: API.OperationMethod<
   UpdateResourceRequest,
   UpdateResourceResponse,
@@ -2164,6 +2169,7 @@ function __c37(j: number): any {
           resourceId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
+          icon: S.optional(S.NullOr(S.String)),
           spec: S.optional(S.String),
           git: S.optional(S.NullOr(__S(192, __c48, 0))),
           variables: S.optional(__S(180, __c45, 0)),
@@ -2317,6 +2323,7 @@ function __c47(j: number): any {
           environmentId: S.String,
           name: S.String,
           description: S.NullOr(S.String),
+          icon: S.NullOr(S.String),
           type: S.String,
           spec: S.NullOr(S.String),
           deployedSpec: S.NullOr(S.String),

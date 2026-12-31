@@ -1233,6 +1233,7 @@ export type ArchiveProjectResponse = unknown;
 export interface AssignIssueRequest {
   /** The ID or key of the issue to be assigned. */
   issueIdOrKey: string;
+  notifyUsers?: boolean | undefined;
   /** The account ID of the user, which uniquely identifies the user across all Atlassian products. For example, *5b10ac8d82e05b22cc7d4ef5*. Required in requests. */
   accountId?: string | undefined;
   /** This property is no longer available and will be removed from the documentation soon. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/) for details. */
@@ -2344,6 +2345,7 @@ export interface CreateIssueRequest {
   updateHistory?: boolean | undefined;
   /** EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice. */
   preferFieldAssociatedErrors?: boolean | undefined;
+  notifyUsers?: boolean | undefined;
   /** List of issue screen fields to update, specifying the sub-field to update and its value for each field. This field provides a straightforward option when setting a sub-field. When multiple sub-fields or other operations are required, use `update`. Fields included in here cannot be included in `update`. */
   fields?: CreateIssueRequestFieldsMap | undefined;
   /** Additional issue history details. */
@@ -2500,6 +2502,7 @@ export interface IssueUpdateDetailsInput {
 }
 export type CreateIssuesRequestIssueUpdatesList = Array<IssueUpdateDetailsInput>;
 export interface CreateIssuesRequest {
+  notifyUsers?: boolean | undefined;
   issueUpdates?: CreateIssuesRequestIssueUpdatesList | undefined;
 }
 export interface BulkOperationErrorResult {
@@ -4227,6 +4230,7 @@ export interface DeleteIssueRequest {
   issueIdOrKey: string;
   /** Whether the issue's subtasks are deleted when the issue is deleted. */
   deleteSubtasks?: boolean | undefined;
+  notifyUsers?: boolean | undefined;
 }
 export interface DeleteIssueResponse {}
 export interface DeleteIssueFieldOptionRequest {
@@ -4529,6 +4533,7 @@ export interface DoTransitionRequest {
   issueIdOrKey: string;
   /** EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice. */
   preferFieldAssociatedErrors?: boolean | undefined;
+  notifyUsers?: boolean | undefined;
   /** List of issue screen fields to update, specifying the sub-field to update and its value for each field. This field provides a straightforward option when setting a sub-field. When multiple sub-fields or other operations are required, use `update`. Fields included in here cannot be included in `update`. */
   fields?: DoTransitionRequestFieldsMap | undefined;
   /** Additional issue history details. */
@@ -22984,6 +22989,7 @@ function __c41(j: number): any {
         S.Struct({
           issueIdOrKey: S.String.pipe(T.Label()),
           preferFieldAssociatedErrors: S.optional(S.Boolean.pipe(T.Query())),
+          notifyUsers: S.optional(S.Boolean.pipe(T.Query())),
           fields: S.optional(__S(9824, __c307, 0)),
           historyMetadata: S.optional(__S(10273, __c321, 1)),
           properties: S.optional(__S(19584, __c612, 0)),
@@ -26371,6 +26377,7 @@ function __c211(j: number): any {
       return S.suspend(() =>
         S.Struct({
           issueIdOrKey: S.String.pipe(T.Label()),
+          notifyUsers: S.optional(S.Boolean.pipe(T.Query())),
           accountId: S.optional(S.String),
           key: S.optional(S.String),
           name: S.optional(S.String),
@@ -32575,6 +32582,7 @@ function __c503(j: number): any {
         S.Struct({
           updateHistory: S.optional(S.Boolean.pipe(T.Query())),
           preferFieldAssociatedErrors: S.optional(S.Boolean.pipe(T.Query())),
+          notifyUsers: S.optional(S.Boolean.pipe(T.Query())),
           fields: S.optional(__S(9824, __c307, 0)),
           historyMetadata: S.optional(__S(10273, __c321, 1)),
           properties: S.optional(__S(19584, __c612, 0)),
@@ -33328,6 +33336,7 @@ function __c540(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          notifyUsers: S.optional(S.Boolean.pipe(T.Query())),
           issueUpdates: S.optional(__S(17281, __c540, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/api/3/issue/bulk", code: 200 })),
       ).annotate({ identifier: "CreateIssuesRequest" });
@@ -35818,6 +35827,7 @@ function __c639(j: number): any {
         S.Struct({
           issueIdOrKey: S.String.pipe(T.Label()),
           deleteSubtasks: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
+          notifyUsers: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/rest/api/3/issue/{issueIdOrKey}", code: 200 })),
       ).annotate({ identifier: "DeleteIssueRequest" });
   }

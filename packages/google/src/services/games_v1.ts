@@ -116,6 +116,36 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Wrapper for the value. */
+export interface PropertyValue {
+  /** A boolean value. */
+  boolValue?: boolean | undefined;
+  /** A double value. */
+  doubleValue?: number | undefined;
+  /** An integer value. */
+  intValue?: bigint | undefined;
+  /** A string value. */
+  stringValue?: string | undefined;
+  /** A duration value. */
+  durationValue?: string | undefined;
+}
+export type PropertyValueMap = { [key: string]: PropertyValue | undefined };
+/** A representation of a single player game event triggered by a player's event in a game. This might be completing a level, unlocking an item, or finishing a match. */
+export interface PlayerGameEvent {
+  /** Optional. Key-value properties providing details about the event. - Maximum number of properties: 25. - Property key maximum length: 100 characters. - String values within PropertyValue maximum length: 1024 characters. */
+  eventProperties?: PropertyValueMap | undefined;
+  /** Required. Client-defined name of the event (e.g., "run_completed", "level_up"). Maximum length: 100 characters. */
+  eventName?: string | undefined;
+  /** Required. A unique client-generated UUID for this specific event instance. Used for server-side idempotency and deduplication. Submitting an event with a previously recorded event_id for the same player will be ignored. */
+  eventId?: string | undefined;
+  /** Required. The time from the client when this specific event was performed. */
+  eventTime?: string | undefined;
+}
+export type PlayerGameEventList = Array<PlayerGameEvent>;
+export type DeveloperIntegrityVerdictSourceEnum =
+  | "SOURCE_UNSPECIFIED"
+  | "DEVELOPER_INTERNAL"
+  | "PLAY_INTEGRITY";
 export type DeveloperIntegrityVerdictCategoryEnum =
   | "CATEGORY_UNSPECIFIED"
   | "DEVICE_UNTRUSTED"
@@ -124,60 +154,30 @@ export type DeveloperIntegrityVerdictCategoryEnum =
   | "ENVIRONMENT_RISK"
   | "IMPOSSIBLE_GAMEPLAY"
   | "OTHER";
-export type DeveloperIntegrityVerdictSourceEnum =
-  | "SOURCE_UNSPECIFIED"
-  | "DEVELOPER_INTERNAL"
-  | "PLAY_INTEGRITY";
 /** Represents a developer-provided fraud or integrity verdict. */
 export interface DeveloperIntegrityVerdict {
   /** Optional. Diagnostic reason code or internal error code for the integrity verdict. Must not contain personally identifiable information (PII) or user-specific data (such as names, emails, IP addresses, or device identifiers). Maximum length: 128 characters. This information might be used to explain to players why they were banned if they appeal, so avoid including sensitive internal details. */
   description?: string | undefined;
-  /** Required. The standardized verdict category. */
-  category?: DeveloperIntegrityVerdictCategoryEnum | (string & {}) | undefined;
   /** Required. The source that issued the verdict. */
   source?: DeveloperIntegrityVerdictSourceEnum | (string & {}) | undefined;
+  /** Required. The standardized verdict category. */
+  category?: DeveloperIntegrityVerdictCategoryEnum | (string & {}) | undefined;
 }
 export type DeveloperIntegrityVerdictList = Array<DeveloperIntegrityVerdict>;
-/** Wrapper for the value. */
-export interface PropertyValue {
-  /** A double value. */
-  doubleValue?: number | undefined;
-  /** A duration value. */
-  durationValue?: string | undefined;
-  /** An integer value. */
-  intValue?: bigint | undefined;
-  /** A string value. */
-  stringValue?: string | undefined;
-  /** A boolean value. */
-  boolValue?: boolean | undefined;
-}
-export type PropertyValueMap = { [key: string]: PropertyValue | undefined };
-/** A representation of a single player game event triggered by a player's event in a game. This might be completing a level, unlocking an item, or finishing a match. */
-export interface PlayerGameEvent {
-  /** Required. The time from the client when this specific event was performed. */
-  eventTime?: string | undefined;
-  /** Optional. Key-value properties providing details about the event. - Maximum number of properties: 25. - Property key maximum length: 100 characters. - String values within PropertyValue maximum length: 1024 characters. */
-  eventProperties?: PropertyValueMap | undefined;
-  /** Required. Client-defined name of the event (e.g., "run_completed", "level_up"). Maximum length: 100 characters. */
-  eventName?: string | undefined;
-  /** Required. A unique client-generated UUID for this specific event instance. Used for server-side idempotency and deduplication. Submitting an event with a previously recorded event_id for the same player will be ignored. */
-  eventId?: string | undefined;
-}
-export type PlayerGameEventList = Array<PlayerGameEvent>;
 /** Request message for PlayerGameEvents.BatchRecordEvents Next ID: 8 */
 export interface BatchRecordEventsRequest {
-  /** Required. The time from the client when this specific batch of events was submitted. */
-  requestTime?: string | undefined;
-  /** Optional. Developer-provided fraud or integrity verdicts passed as a request parameter. Maximum of 10 integrity verdicts per batch request. */
-  integrityVerdicts?: DeveloperIntegrityVerdictList | undefined;
-  /** Optional. The salt used to generate content binding for the DroidGuard blob. This is used to prevent replay attacks. */
-  salt?: string | undefined;
-  /** Required. Application package name (e.g., "com.example.game"). */
-  packageName?: string | undefined;
-  /** Optional. The DroidGuard blob generated by the client. This is used to detect abuse signals from the devices */
-  droidGuardBlob?: string | undefined;
   /** Required. A list of player game events to be recorded. Maximum of 30 events per batch request. */
   events?: PlayerGameEventList | undefined;
+  /** Required. The time from the client when this specific batch of events was submitted. */
+  requestTime?: string | undefined;
+  /** Optional. The salt used to generate content binding for the DroidGuard blob. This is used to prevent replay attacks. */
+  salt?: string | undefined;
+  /** Optional. The DroidGuard blob generated by the client. This is used to detect abuse signals from the devices */
+  droidGuardBlob?: string | undefined;
+  /** Optional. Developer-provided fraud or integrity verdicts passed as a request parameter. Maximum of 10 integrity verdicts per batch request. */
+  integrityVerdicts?: DeveloperIntegrityVerdictList | undefined;
+  /** Required. Application package name (e.g., "com.example.game"). */
+  packageName?: string | undefined;
 }
 export interface BatchRecordEventsGameStatsRequest extends BatchRecordEventsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -189,12 +189,12 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 export type StatusMap = { [key: string]: Status | undefined };
 /** A successful response indicates that the batch of events has been processed. */
@@ -211,10 +211,10 @@ export interface CheckRevisionsRequest {
 export type RevisionCheckResponseRevisionStatusEnum = "OK" | "DEPRECATED" | "INVALID";
 /** A third party checking a revision response. */
 export interface RevisionCheckResponse {
-  /** The version of the API this client revision should use when calling API methods. */
-  apiVersion?: string | undefined;
   /** The result of the revision check. */
   revisionStatus?: RevisionCheckResponseRevisionStatusEnum | undefined;
+  /** The version of the API this client revision should use when calling API methods. */
+  apiVersion?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#revisionCheckResponse`. */
   kind?: string | undefined;
 }
@@ -222,19 +222,19 @@ export type StringList = Array<string>;
 export interface GamesPlayerTokensRecallRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
-  sessionId: string;
   /** Required. The application IDs from the Google Play developer console for the games to return scoped ids for. */
   applicationIds?: StringList | undefined;
+  /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
+  sessionId: string;
 }
 /** Recall token data returned from RetrievePlayerTokens RPC */
 export interface RecallToken {
-  /** Required. Whether the persona identified by the token is linked to multiple PGS Players */
-  multiPlayerPersona?: boolean | undefined;
   /** Required. Value of the Recall token as it is provided by the client via LinkPersona RPC */
   token?: Redacted.Redacted<string> | undefined;
   /** Optional. Optional expiration time of the token */
   expireTime?: string | undefined;
+  /** Required. Whether the persona identified by the token is linked to multiple PGS Players */
+  multiPlayerPersona?: boolean | undefined;
 }
 /** Recall tokens for a game. */
 export interface GamePlayerToken {
@@ -252,10 +252,10 @@ export interface RetrieveGamesPlayerTokensResponse {
 export interface GeneratePlayGroupingApiTokenAccesstokensRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. App package name to generate the token for (e.g. com.example.mygame). */
-  packageName?: string | undefined;
   /** Required. Persona to associate with the token. Persona is a developer-provided stable identifier of the user. Must be deterministically generated (e.g. as a one-way hash) from the user account ID and user profile ID (if the app has the concept), according to the developer's own user identity system. */
   persona?: string | undefined;
+  /** Required. App package name to generate the token for (e.g. com.example.mygame). */
+  packageName?: string | undefined;
 }
 /** Token data returned from GeneratePlayGroupingApiToken RPC. */
 export interface PlayGroupingApiToken {
@@ -270,12 +270,12 @@ export interface GeneratePlayGroupingApiTokenResponse {
 export interface GenerateRecallPlayGroupingApiTokenAccesstokensRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. See https://developer.android.com/games/pgs/recall/recall-setup on how to integrate with Recall and get session ID. */
-  recallSessionId?: string | undefined;
-  /** Required. App package name to generate the token for (e.g. com.example.mygame). */
-  packageName?: string | undefined;
   /** Required. Persona to associate with the token. Persona is a developer-provided stable identifier of the user. Must be deterministically generated (e.g. as a one-way hash) from the user account ID and user profile ID (if the app has the concept), according to the developer's own user identity system. */
   persona?: string | undefined;
+  /** Required. App package name to generate the token for (e.g. com.example.mygame). */
+  packageName?: string | undefined;
+  /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. See https://developer.android.com/games/pgs/recall/recall-setup on how to integrate with Recall and get session ID. */
+  recallSessionId?: string | undefined;
 }
 /** Response for the GenerateRecallPlayGroupingApiToken RPC. */
 export interface GenerateRecallPlayGroupingApiTokenResponse {
@@ -286,126 +286,126 @@ export type GetApplicationsPlatformTypeEnum = "ANDROID" | "IOS" | "WEB_APP";
 export interface GetApplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The preferred language to use for strings returned by this method. */
-  language?: string | undefined;
   /** Restrict application details returned to the specific platform. */
   platformType?: GetApplicationsPlatformTypeEnum | (string & {}) | undefined;
+  /** The preferred language to use for strings returned by this method. */
+  language?: string | undefined;
   /** The application ID from the Google Play developer console. */
   applicationId: string;
 }
-/** An image asset object. */
-export interface ImageAsset {
-  /** The name of the asset. */
-  name?: string | undefined;
-  /** The URL of the asset. */
-  url?: string | undefined;
-  /** The height of the asset. */
-  height?: number | undefined;
-  /** The width of the asset. */
-  width?: number | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#imageAsset`. */
-  kind?: string | undefined;
-}
-export type ImageAssetList = Array<ImageAsset>;
 export type ApplicationEnabledFeaturesItemEnum = "SNAPSHOTS";
 export type ApplicationEnabledFeaturesItemEnumList = Array<ApplicationEnabledFeaturesItemEnum>;
 /** An application category object. */
 export interface ApplicationCategory {
+  /** The primary category. */
+  primary?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#applicationCategory`. */
   kind?: string | undefined;
   /** The secondary category. */
   secondary?: string | undefined;
-  /** The primary category. */
-  primary?: string | undefined;
-}
-/** The iOS details resource. */
-export interface InstanceIosDetails {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#instanceIosDetails`. */
-  kind?: string | undefined;
-  /** iTunes App ID. */
-  itunesAppId?: string | undefined;
-  /** Indicates that this instance is the default for new installations on iPhone devices. */
-  preferredForIphone?: boolean | undefined;
-  /** Flag to indicate if this instance supports iPad. */
-  supportIpad?: boolean | undefined;
-  /** Indicates that this instance is the default for new installations on iPad devices. */
-  preferredForIpad?: boolean | undefined;
-  /** Flag to indicate if this instance supports iPhone. */
-  supportIphone?: boolean | undefined;
-  /** Bundle identifier. */
-  bundleIdentifier?: string | undefined;
-}
-/** The Android instance details resource. */
-export interface InstanceAndroidDetails {
-  /** Android package name which maps to Google Play URL. */
-  packageName?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#instanceAndroidDetails`. */
-  kind?: string | undefined;
-  /** Flag indicating whether the anti-piracy check is enabled. */
-  enablePiracyCheck?: boolean | undefined;
-  /** Indicates that this instance is the default for new installations. */
-  preferred?: boolean | undefined;
 }
 /** The Web details resource. */
 export interface InstanceWebDetails {
   /** Launch URL for the game. */
   launchUrl?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#instanceWebDetails`. */
+  kind?: string | undefined;
   /** Indicates that this instance is the default for new installations. */
   preferred?: boolean | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#instanceWebDetails`. */
+}
+/** The iOS details resource. */
+export interface InstanceIosDetails {
+  /** Flag to indicate if this instance supports iPhone. */
+  supportIphone?: boolean | undefined;
+  /** Indicates that this instance is the default for new installations on iPad devices. */
+  preferredForIpad?: boolean | undefined;
+  /** iTunes App ID. */
+  itunesAppId?: string | undefined;
+  /** Flag to indicate if this instance supports iPad. */
+  supportIpad?: boolean | undefined;
+  /** Bundle identifier. */
+  bundleIdentifier?: string | undefined;
+  /** Indicates that this instance is the default for new installations on iPhone devices. */
+  preferredForIphone?: boolean | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#instanceIosDetails`. */
   kind?: string | undefined;
 }
 export type InstancePlatformTypeEnum = "ANDROID" | "IOS" | "WEB_APP";
+/** The Android instance details resource. */
+export interface InstanceAndroidDetails {
+  /** Indicates that this instance is the default for new installations. */
+  preferred?: boolean | undefined;
+  /** Flag indicating whether the anti-piracy check is enabled. */
+  enablePiracyCheck?: boolean | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#instanceAndroidDetails`. */
+  kind?: string | undefined;
+  /** Android package name which maps to Google Play URL. */
+  packageName?: string | undefined;
+}
 /** The Instance resource. */
 export interface Instance {
-  /** URI which shows where a user can acquire this instance. */
-  acquisitionUri?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#instance`. */
-  kind?: string | undefined;
-  /** Flag to show if this game instance supports realtime play. */
-  realtimePlay?: boolean | undefined;
-  /** Localized display name. */
-  name?: string | undefined;
+  /** Platform dependent details for Web. */
+  webInstance?: InstanceWebDetails | undefined;
   /** Flag to show if this game instance supports turn based play. */
   turnBasedPlay?: boolean | undefined;
   /** Platform dependent details for iOS. */
   iosInstance?: InstanceIosDetails | undefined;
-  /** Platform dependent details for Android. */
-  androidInstance?: InstanceAndroidDetails | undefined;
-  /** Platform dependent details for Web. */
-  webInstance?: InstanceWebDetails | undefined;
+  /** URI which shows where a user can acquire this instance. */
+  acquisitionUri?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#instance`. */
+  kind?: string | undefined;
+  /** Localized display name. */
+  name?: string | undefined;
   /** The platform type. */
   platformType?: InstancePlatformTypeEnum | undefined;
+  /** Flag to show if this game instance supports realtime play. */
+  realtimePlay?: boolean | undefined;
+  /** Platform dependent details for Android. */
+  androidInstance?: InstanceAndroidDetails | undefined;
 }
 export type InstanceList = Array<Instance>;
+/** An image asset object. */
+export interface ImageAsset {
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#imageAsset`. */
+  kind?: string | undefined;
+  /** The URL of the asset. */
+  url?: string | undefined;
+  /** The name of the asset. */
+  name?: string | undefined;
+  /** The width of the asset. */
+  width?: number | undefined;
+  /** The height of the asset. */
+  height?: number | undefined;
+}
+export type ImageAssetList = Array<ImageAsset>;
 /** The Application resource. */
 export interface Application {
-  /** The description of the application. */
-  description?: string | undefined;
-  /** The assets of the application. */
-  assets?: ImageAssetList | undefined;
-  /** The author of the application. */
-  author?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#application`. */
-  kind?: string | undefined;
+  /** The name of the application. */
+  name?: string | undefined;
   /** The number of leaderboards visible to the currently authenticated player. */
   leaderboard_count?: number | undefined;
   /** A list of features that have been enabled for the application. */
   enabledFeatures?: ApplicationEnabledFeaturesItemEnumList | undefined;
-  /** The name of the application. */
-  name?: string | undefined;
-  /** The category of the application. */
-  category?: ApplicationCategory | undefined;
   /** A hint to the client UI for what color to use as an app-themed color. The color is given as an RGB triplet (e.g. "E0E0E0"). */
   themeColor?: string | undefined;
+  /** The category of the application. */
+  category?: ApplicationCategory | undefined;
   /** The number of achievements visible to the currently authenticated player. */
   achievement_count?: number | undefined;
-  /** The instances of the application. */
-  instances?: InstanceList | undefined;
   /** The ID of the application. */
   id?: string | undefined;
   /** The last updated timestamp of the application. */
   lastUpdatedTimestamp?: bigint | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#application`. */
+  kind?: string | undefined;
+  /** The description of the application. */
+  description?: string | undefined;
+  /** The instances of the application. */
+  instances?: InstanceList | undefined;
+  /** The assets of the application. */
+  assets?: ImageAssetList | undefined;
+  /** The author of the application. */
+  author?: string | undefined;
 }
 export type GetEndPointApplicationsEndPointTypeEnum = "PROFILE_CREATION" | "PROFILE_SETTINGS";
 export interface GetEndPointApplicationsRequest {
@@ -432,18 +432,18 @@ export interface GetLeaderboardsRequest {
 export type LeaderboardOrderEnum = "LARGER_IS_BETTER" | "SMALLER_IS_BETTER";
 /** The Leaderboard resource. */
 export interface Leaderboard {
+  /** The leaderboard ID. */
+  id?: string | undefined;
+  /** How scores are ordered. */
+  order?: LeaderboardOrderEnum | undefined;
   /** The icon for the leaderboard. */
   iconUrl?: string | undefined;
   /** The name of the leaderboard. */
   name?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#leaderboard`. */
   kind?: string | undefined;
-  /** How scores are ordered. */
-  order?: LeaderboardOrderEnum | undefined;
   /** Indicates whether the icon image being returned is a default image, or is game-provided. */
   isIconUrlDefault?: boolean | undefined;
-  /** The leaderboard ID. */
-  id?: string | undefined;
 }
 export interface GetMetagameConfigMetagameRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -451,24 +451,24 @@ export interface GetMetagameConfigMetagameRequest {
 }
 /** 1P/3P metadata about a user's level. */
 export interface PlayerLevel {
-  /** The level for the user. */
-  level?: number | undefined;
-  /** The maximum experience points for this level. */
-  maxExperiencePoints?: bigint | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerLevel`. */
   kind?: string | undefined;
+  /** The level for the user. */
+  level?: number | undefined;
   /** The minimum experience points for this level. */
   minExperiencePoints?: bigint | undefined;
+  /** The maximum experience points for this level. */
+  maxExperiencePoints?: bigint | undefined;
 }
 export type PlayerLevelList = Array<PlayerLevel>;
 /** The metagame config resource */
 export interface MetagameConfig {
+  /** Current version of the metagame configuration data. When this data is updated, the version number will be increased by one. */
+  currentVersion?: number | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#metagameConfig`. */
   kind?: string | undefined;
   /** The list of player levels. */
   playerLevels?: PlayerLevelList | undefined;
-  /** Current version of the metagame configuration data. When this data is updated, the version number will be increased by one. */
-  currentVersion?: number | undefined;
 }
 export interface GetMultipleApplicationPlayerIdsPlayersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -492,18 +492,12 @@ export interface GetMultipleApplicationPlayerIdsResponse {
 export interface GetPlayersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Consistency token of the player id. The call returns a 'not found' result when the token is present and invalid. Empty value is ignored. See also GlobalPlayerIdConsistencyTokenProto */
+  playerIdConsistencyToken?: string | undefined;
   /** A player ID. A value of `me` may be used in place of the authenticated player's ID. */
   playerId: string;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
-  /** Consistency token of the player id. The call returns a 'not found' result when the token is present and invalid. Empty value is ignored. See also GlobalPlayerIdConsistencyTokenProto */
-  playerIdConsistencyToken?: string | undefined;
-}
-export interface PlayerName {
-  /** The family name of this player. In some places, this is known as the last name. */
-  familyName?: string | undefined;
-  /** The given name of this player. In some places, this is known as the first name. */
-  givenName?: string | undefined;
 }
 export type ProfileSettingsFriendsListVisibilityEnum =
   | "VISIBLE"
@@ -511,54 +505,60 @@ export type ProfileSettingsFriendsListVisibilityEnum =
   | "UNAVAILABLE";
 /** Profile settings */
 export interface ProfileSettings {
-  friendsListVisibility?: ProfileSettingsFriendsListVisibilityEnum | undefined;
-  /** Whether the player's profile is visible to the currently signed in player. */
-  profileVisible?: boolean | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#profileSettings`. */
   kind?: string | undefined;
+  /** Whether the player's profile is visible to the currently signed in player. */
+  profileVisible?: boolean | undefined;
+  friendsListVisibility?: ProfileSettingsFriendsListVisibilityEnum | undefined;
+}
+export type PlayerFriendStatusEnum = "NO_RELATIONSHIP" | "FRIEND";
+export interface PlayerName {
+  /** The family name of this player. In some places, this is known as the last name. */
+  familyName?: string | undefined;
+  /** The given name of this player. In some places, this is known as the first name. */
+  givenName?: string | undefined;
 }
 /** 1P/3P metadata about the player's experience. */
 export interface PlayerExperienceInfo {
-  /** The current number of experience points for the player. */
-  currentExperiencePoints?: bigint | undefined;
-  /** The current level of the player. */
-  currentLevel?: PlayerLevel | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerExperienceInfo`. */
-  kind?: string | undefined;
-  /** The timestamp when the player was leveled up, in millis since Unix epoch UTC. */
-  lastLevelUpTimestampMillis?: bigint | undefined;
   /** The next level of the player. If the current level is the maximum level, this should be same as the current level. */
   nextLevel?: PlayerLevel | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerExperienceInfo`. */
+  kind?: string | undefined;
+  /** The current number of experience points for the player. */
+  currentExperiencePoints?: bigint | undefined;
+  /** The timestamp when the player was leveled up, in millis since Unix epoch UTC. */
+  lastLevelUpTimestampMillis?: bigint | undefined;
+  /** The current level of the player. */
+  currentLevel?: PlayerLevel | undefined;
 }
-export type PlayerFriendStatusEnum = "NO_RELATIONSHIP" | "FRIEND";
 /** A Player resource. */
 export interface Player {
-  /** The url to the portrait mode player banner image. */
-  bannerUrlPortrait?: string | undefined;
-  /** The player ID that was used for this player the first time they signed into the game in question. This is only populated for calls to player.get for the requesting player, only if the player ID has subsequently changed, and only to clients that support remapping player IDs. */
-  originalPlayerId?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#player` */
-  kind?: string | undefined;
-  /** A representation of the individual components of the name. */
-  name?: PlayerName | undefined;
-  /** The name to display for the player. */
-  displayName?: string | undefined;
-  /** The url to the landscape mode player banner image. */
-  bannerUrlLandscape?: string | undefined;
-  /** The ID of the player. */
-  playerId?: string | undefined;
-  /** The base URL for the image that represents the player. */
-  avatarImageUrl?: string | undefined;
   /** The player's profile settings. Controls whether or not the player's profile is visible to other players. */
   profileSettings?: ProfileSettings | undefined;
-  /** The player's title rewarded for their game activities. */
-  title?: string | undefined;
-  /** An object to represent Play Game experience information for the player. */
-  experienceInfo?: PlayerExperienceInfo | undefined;
-  /** The friend status of the given player, relative to the requester. This is unset if the player is not sharing their friends list with the game. */
-  friendStatus?: PlayerFriendStatusEnum | undefined;
   /** Per-application unique player identifier. */
   gamePlayerId?: string | undefined;
+  /** The friend status of the given player, relative to the requester. This is unset if the player is not sharing their friends list with the game. */
+  friendStatus?: PlayerFriendStatusEnum | undefined;
+  /** The name to display for the player. */
+  displayName?: string | undefined;
+  /** A representation of the individual components of the name. */
+  name?: PlayerName | undefined;
+  /** The url to the landscape mode player banner image. */
+  bannerUrlLandscape?: string | undefined;
+  /** The player's title rewarded for their game activities. */
+  title?: string | undefined;
+  /** The player ID that was used for this player the first time they signed into the game in question. This is only populated for calls to player.get for the requesting player, only if the player ID has subsequently changed, and only to clients that support remapping player IDs. */
+  originalPlayerId?: string | undefined;
+  /** The base URL for the image that represents the player. */
+  avatarImageUrl?: string | undefined;
+  /** An object to represent Play Game experience information for the player. */
+  experienceInfo?: PlayerExperienceInfo | undefined;
+  /** The ID of the player. */
+  playerId?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#player` */
+  kind?: string | undefined;
+  /** The url to the portrait mode player banner image. */
+  bannerUrlPortrait?: string | undefined;
 }
 export interface GetScopedPlayerIdsPlayersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -576,69 +576,69 @@ export type GetScoresIncludeRankTypeEnum = "ALL" | "PUBLIC" | "SOCIAL" | "FRIEND
 export interface GetScoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The time span for the scores and ranks you're requesting. */
-  timeSpan: GetScoresTimeSpanEnum | (string & {});
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
-  /** The ID of the leaderboard. Can be set to 'ALL' to retrieve data for all leaderboards for this application. */
-  leaderboardId: string;
-  /** A player ID. A value of `me` may be used in place of the authenticated player's ID. */
-  playerId: string;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
-  /** The types of ranks to return. If the parameter is omitted, no ranks will be returned. */
-  includeRankType?: GetScoresIncludeRankTypeEnum | (string & {}) | undefined;
+  /** The ID of the leaderboard. Can be set to 'ALL' to retrieve data for all leaderboards for this application. */
+  leaderboardId: string;
+  /** The time span for the scores and ranks you're requesting. */
+  timeSpan: GetScoresTimeSpanEnum | (string & {});
   /** The maximum number of leaderboard scores to return in the response. For any response, the actual number of leaderboard scores returned may be less than the specified `maxResults`. */
   maxResults?: number | undefined;
+  /** The types of ranks to return. If the parameter is omitted, no ranks will be returned. */
+  includeRankType?: GetScoresIncludeRankTypeEnum | (string & {}) | undefined;
+  /** A player ID. A value of `me` may be used in place of the authenticated player's ID. */
+  playerId: string;
 }
+export type PlayerLeaderboardScoreTimeSpanEnum = "ALL_TIME" | "WEEKLY" | "DAILY";
 /** A score rank in a leaderboard. */
 export interface LeaderboardScoreRank {
-  /** The rank in the leaderboard. */
-  rank?: bigint | undefined;
   /** The number of scores in the leaderboard. */
   numScores?: bigint | undefined;
-  /** The number of scores in the leaderboard as a string. */
-  formattedNumScores?: string | undefined;
   /** The rank in the leaderboard as a string. */
   formattedRank?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#leaderboardScoreRank`. */
   kind?: string | undefined;
+  /** The number of scores in the leaderboard as a string. */
+  formattedNumScores?: string | undefined;
+  /** The rank in the leaderboard. */
+  rank?: bigint | undefined;
 }
-export type PlayerLeaderboardScoreTimeSpanEnum = "ALL_TIME" | "WEEKLY" | "DAILY";
 /** A player leaderboard score object. */
 export interface PlayerLeaderboardScore {
-  /** Additional information about the score. Values must contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
-  scoreTag?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerLeaderboardScore`. */
+  kind?: string | undefined;
+  /** The time span of this score. */
+  timeSpan?: PlayerLeaderboardScoreTimeSpanEnum | undefined;
+  /** The formatted value of this score. */
+  scoreString?: string | undefined;
   /** The ID of the leaderboard this score is in. */
   leaderboard_id?: string | undefined;
   /** The rank of the score in the friends collection for this leaderboard. */
   friendsRank?: LeaderboardScoreRank | undefined;
-  /** The timestamp at which this score was recorded, in milliseconds since the epoch in UTC. */
-  writeTimestamp?: bigint | undefined;
-  /** The social rank of the score in this leaderboard. */
-  socialRank?: LeaderboardScoreRank | undefined;
-  /** The numerical value of this score. */
-  scoreValue?: bigint | undefined;
-  /** The formatted value of this score. */
-  scoreString?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerLeaderboardScore`. */
-  kind?: string | undefined;
   /** The public rank of the score in this leaderboard. This object will not be present if the user is not sharing their scores publicly. */
   publicRank?: LeaderboardScoreRank | undefined;
-  /** The time span of this score. */
-  timeSpan?: PlayerLeaderboardScoreTimeSpanEnum | undefined;
+  /** The social rank of the score in this leaderboard. */
+  socialRank?: LeaderboardScoreRank | undefined;
+  /** The timestamp at which this score was recorded, in milliseconds since the epoch in UTC. */
+  writeTimestamp?: bigint | undefined;
+  /** Additional information about the score. Values must contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
+  scoreTag?: string | undefined;
+  /** The numerical value of this score. */
+  scoreValue?: bigint | undefined;
 }
 export type PlayerLeaderboardScoreList = Array<PlayerLeaderboardScore>;
 /** A list of player leaderboard scores. */
 export interface PlayerLeaderboardScoreListResponse {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerLeaderboardScoreListResponse`. */
-  kind?: string | undefined;
   /** The pagination token for the next page of results. */
   nextPageToken?: string | undefined;
-  /** The leaderboard scores. */
-  items: PlayerLeaderboardScoreList;
   /** The Player resources for the owner of this score. */
   player?: Player | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerLeaderboardScoreListResponse`. */
+  kind?: string | undefined;
+  /** The leaderboard scores. */
+  items: PlayerLeaderboardScoreList;
 }
 export interface GetSnapshotsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -655,37 +655,37 @@ export interface SnapshotImage {
   url?: string | undefined;
   /** The MIME type of the image. */
   mime_type?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#snapshotImage`. */
-  kind?: string | undefined;
-  /** The width of the image. */
-  width?: number | undefined;
   /** The height of the image. */
   height?: number | undefined;
+  /** The width of the image. */
+  width?: number | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#snapshotImage`. */
+  kind?: string | undefined;
 }
 /** An snapshot object. */
 export interface Snapshot {
-  /** The type of this snapshot. */
-  type?: SnapshotTypeEnum | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#snapshot`. */
-  kind?: string | undefined;
-  /** The cover image of this snapshot. May be absent if there is no image. */
-  coverImage?: SnapshotImage | undefined;
-  /** The progress value (64-bit integer set by developer) associated with this snapshot. */
-  progressValue?: bigint | undefined;
-  /** The ID of the snapshot. */
-  id?: string | undefined;
+  /** The description of this snapshot. */
+  description?: string | undefined;
   /** The ID of the file underlying this snapshot in the Drive API. Only present if the snapshot is a view on a Drive file and the file is owned by the caller. */
   driveId?: string | undefined;
   /** The title of this snapshot. */
   title?: string | undefined;
-  /** The timestamp (in millis since Unix epoch) of the last modification to this snapshot. */
-  lastModifiedMillis?: bigint | undefined;
+  /** The progress value (64-bit integer set by developer) associated with this snapshot. */
+  progressValue?: bigint | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#snapshot`. */
+  kind?: string | undefined;
+  /** The type of this snapshot. */
+  type?: SnapshotTypeEnum | undefined;
   /** The duration associated with this snapshot, in millis. */
   durationMillis?: bigint | undefined;
+  /** The timestamp (in millis since Unix epoch) of the last modification to this snapshot. */
+  lastModifiedMillis?: bigint | undefined;
+  /** The ID of the snapshot. */
+  id?: string | undefined;
+  /** The cover image of this snapshot. May be absent if there is no image. */
+  coverImage?: SnapshotImage | undefined;
   /** The unique name provided when the snapshot was created. */
   uniqueName?: string | undefined;
-  /** The description of this snapshot. */
-  description?: string | undefined;
 }
 export interface GetStatsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -695,26 +695,26 @@ export interface GetStatsRequest {
 export interface StatsResponse {
   /** Number of days since the player last played this game. E.g., 0, 1, 5, 10, ... . Not populated if there is not enough information. */
   days_since_last_played?: number | undefined;
-  /** Average session length in minutes of the player. E.g., 1, 30, 60, ... . Not populated if there is not enough information. */
-  avg_session_length_minutes?: number | undefined;
-  /** The approximation of the sessions percentile of the player within the last 30 days, where a session begins when the player is connected to Play Games Services and ends when they are disconnected. E.g., 0, 0.25, 0.5, 0.75. Not populated if there is not enough information. */
-  num_sessions_percentile?: number | undefined;
-  /** The approximate number of sessions of the player within the last 28 days, where a session begins when the player is connected to Play Games Services and ends when they are disconnected. E.g., 0, 1, 5, 10, ... . Not populated if there is not enough information. */
-  num_sessions?: number | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#statsResponse`. */
-  kind?: string | undefined;
   /** The approximate spend percentile of the player in this game. E.g., 0, 0.25, 0.5, 0.75. Not populated if there is not enough information. */
   spend_percentile?: number | undefined;
+  /** Average session length in minutes of the player. E.g., 1, 30, 60, ... . Not populated if there is not enough information. */
+  avg_session_length_minutes?: number | undefined;
+  /** The approximate number of sessions of the player within the last 28 days, where a session begins when the player is connected to Play Games Services and ends when they are disconnected. E.g., 0, 1, 5, 10, ... . Not populated if there is not enough information. */
+  num_sessions?: number | undefined;
+  /** The probability of the player going to spend beyond a threshold amount of money. E.g., 0, 0.25, 0.50, 0.75. Not populated if there is not enough information. */
+  high_spender_probability?: number | undefined;
+  /** The approximation of the sessions percentile of the player within the last 30 days, where a session begins when the player is connected to Play Games Services and ends when they are disconnected. E.g., 0, 0.25, 0.5, 0.75. Not populated if there is not enough information. */
+  num_sessions_percentile?: number | undefined;
   /** The probability of the player going to spend the game in the next seven days. E.g., 0, 0.25, 0.50, 0.75. Not populated if there is not enough information. */
   spend_probability?: number | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#statsResponse`. */
+  kind?: string | undefined;
+  /** The predicted amount of money that the player going to spend in the next 28 days. E.g., 1, 30, 60, ... . Not populated if there is not enough information. */
+  total_spend_next_28_days?: number | undefined;
   /** Number of in-app purchases made by the player in this game. E.g., 0, 1, 5, 10, ... . Not populated if there is not enough information. */
   num_purchases?: number | undefined;
   /** The probability of the player not returning to play the game in the next day. E.g., 0, 0.1, 0.5, ..., 1.0. Not populated if there is not enough information. */
   churn_probability?: number | undefined;
-  /** The probability of the player going to spend beyond a threshold amount of money. E.g., 0, 0.25, 0.50, 0.75. Not populated if there is not enough information. */
-  high_spender_probability?: number | undefined;
-  /** The predicted amount of money that the player going to spend in the next 28 days. E.g., 1, 30, 60, ... . Not populated if there is not enough information. */
-  total_spend_next_28_days?: number | undefined;
 }
 export interface GetTokensRecallRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -731,21 +731,21 @@ export interface RetrievePlayerTokensResponse {
 export interface IncrementAchievementsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The ID of the achievement used by this method. */
+  achievementId: string;
   /** A randomly generated numeric ID for each request specified by the caller. This number is used at the server to ensure that the request is handled correctly across retries. */
   requestId?: bigint | undefined;
   /** Required. The number of steps to increment. */
   stepsToIncrement: number;
-  /** The ID of the achievement used by this method. */
-  achievementId: string;
 }
 /** An achievement increment response */
 export interface AchievementIncrementResponse {
-  /** The current steps recorded for this incremental achievement. */
-  currentSteps?: number | undefined;
   /** Whether the current steps for the achievement has reached the number of steps required to unlock. */
   newlyUnlocked?: boolean | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementIncrementResponse`. */
   kind?: string | undefined;
+  /** The current steps recorded for this incremental achievement. */
+  currentSteps?: number | undefined;
 }
 export interface LastTokenFromAllDeveloperGamesRecallRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -764,23 +764,23 @@ export type LinkPersonaRequestConflictingLinksResolutionPolicyEnum =
   | "CREATE_NEW_LINK";
 /** Request to link an in-game account with a PGS principal (encoded in the session id). */
 export interface LinkPersonaRequest {
-  /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
-  sessionId?: string | undefined;
   /** Required. Stable identifier of the in-game account. Please refrain from re-using the same persona for different games. */
   persona?: string | undefined;
-  /** Input only. Optional expiration time. */
-  expireTime?: string | undefined;
-  /** Required. Cardinality constraint to observe when linking a persona to a player in the scope of a game. */
-  cardinalityConstraint?: LinkPersonaRequestCardinalityConstraintEnum | (string & {}) | undefined;
-  /** Required. Value of the token to create. Opaque to Play Games and assumed to be non-stable (encrypted with key rotation). */
-  token?: Redacted.Redacted<string> | undefined;
   /** Input only. Optional time-to-live. */
   ttl?: string | undefined;
+  /** Required. Cardinality constraint to observe when linking a persona to a player in the scope of a game. */
+  cardinalityConstraint?: LinkPersonaRequestCardinalityConstraintEnum | (string & {}) | undefined;
   /** Required. Resolution policy to apply when the linking of a persona to a player would result in violating the specified cardinality constraint. */
   conflictingLinksResolutionPolicy?:
     | LinkPersonaRequestConflictingLinksResolutionPolicyEnum
     | (string & {})
     | undefined;
+  /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
+  sessionId?: string | undefined;
+  /** Input only. Optional expiration time. */
+  expireTime?: string | undefined;
+  /** Required. Value of the token to create. Opaque to Play Games and assumed to be non-stable (encrypted with key rotation). */
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface LinkPersonaRecallRequest extends LinkPersonaRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -795,135 +795,135 @@ export interface LinkPersonaResponse {
 export interface ListAchievementDefinitionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The token returned by the previous request. */
-  pageToken?: string | undefined;
-  /** The maximum number of achievement resources to return in the response, used for paging. For any response, the actual number of achievement resources returned may be less than the specified `maxResults`. */
-  maxResults?: number | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
+  /** The maximum number of achievement resources to return in the response, used for paging. For any response, the actual number of achievement resources returned may be less than the specified `maxResults`. */
+  maxResults?: number | undefined;
+  /** The token returned by the previous request. */
+  pageToken?: string | undefined;
 }
+export type AchievementDefinitionInitialStateEnum = "HIDDEN" | "REVEALED" | "UNLOCKED";
 export type AchievementDefinitionAchievementTypeEnum = "STANDARD" | "INCREMENTAL";
 export type AchievementDefinitionAchievementLifecycleStateEnum =
   | "ACHIEVEMENT_LIFECYCLE_STATE_UNSPECIFIED"
   | "ACHIEVEMENT_LIFECYCLE_STATE_ACTIVE"
   | "ACHIEVEMENT_LIFECYCLE_STATE_ARCHIVED";
-export type AchievementDefinitionInitialStateEnum = "HIDDEN" | "REVEALED" | "UNLOCKED";
 /** An achievement definition object. */
 export interface AchievementDefinition {
-  /** The image URL for the revealed achievement icon. */
-  revealedIconUrl?: string | undefined;
-  /** Experience points which will be earned when unlocking this achievement. */
-  experiencePoints?: bigint | undefined;
-  /** The description of the achievement. */
-  description?: string | undefined;
-  /** The image URL for the unlocked achievement icon. */
-  unlockedIconUrl?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementDefinition`. */
-  kind?: string | undefined;
-  /** The type of the achievement. */
-  achievementType?: AchievementDefinitionAchievementTypeEnum | undefined;
-  /** The name of the achievement. */
-  name?: string | undefined;
-  /** The total steps for an incremental achievement as a string. */
-  formattedTotalSteps?: string | undefined;
-  /** Indicates whether the revealed icon image being returned is a default image, or is provided by the game. */
-  isRevealedIconUrlDefault?: boolean | undefined;
-  /** The total steps for an incremental achievement. */
-  totalSteps?: number | undefined;
-  /** Output only. The lifecycle state of the achievement. */
-  achievementLifecycleState?: AchievementDefinitionAchievementLifecycleStateEnum | undefined;
-  /** The initial state of the achievement. */
-  initialState?: AchievementDefinitionInitialStateEnum | undefined;
-  /** Indicates whether the unlocked icon image being returned is a default image, or is game-provided. */
-  isUnlockedIconUrlDefault?: boolean | undefined;
   /** The ID of the achievement. */
   id?: string | undefined;
+  /** The name of the achievement. */
+  name?: string | undefined;
+  /** Experience points which will be earned when unlocking this achievement. */
+  experiencePoints?: bigint | undefined;
+  /** The initial state of the achievement. */
+  initialState?: AchievementDefinitionInitialStateEnum | undefined;
+  /** The total steps for an incremental achievement. */
+  totalSteps?: number | undefined;
+  /** The image URL for the unlocked achievement icon. */
+  unlockedIconUrl?: string | undefined;
+  /** Indicates whether the unlocked icon image being returned is a default image, or is game-provided. */
+  isUnlockedIconUrlDefault?: boolean | undefined;
+  /** Indicates whether the revealed icon image being returned is a default image, or is provided by the game. */
+  isRevealedIconUrlDefault?: boolean | undefined;
+  /** The type of the achievement. */
+  achievementType?: AchievementDefinitionAchievementTypeEnum | undefined;
+  /** Output only. The lifecycle state of the achievement. */
+  achievementLifecycleState?: AchievementDefinitionAchievementLifecycleStateEnum | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementDefinition`. */
+  kind?: string | undefined;
+  /** The description of the achievement. */
+  description?: string | undefined;
+  /** The total steps for an incremental achievement as a string. */
+  formattedTotalSteps?: string | undefined;
+  /** The image URL for the revealed achievement icon. */
+  revealedIconUrl?: string | undefined;
 }
 export type AchievementDefinitionList = Array<AchievementDefinition>;
 /** A list of achievement definition objects. */
 export interface AchievementDefinitionsListResponse {
-  /** The achievement definitions. */
-  items: AchievementDefinitionList;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementDefinitionsListResponse`. */
   kind?: string | undefined;
   /** Token corresponding to the next page of results. */
   nextPageToken?: string | undefined;
+  /** The achievement definitions. */
+  items: AchievementDefinitionList;
 }
 export type ListAchievementsStateEnum = "ALL" | "HIDDEN" | "REVEALED" | "UNLOCKED";
 export interface ListAchievementsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The token returned by the previous request. */
-  pageToken?: string | undefined;
-  /** The maximum number of achievement resources to return in the response, used for paging. For any response, the actual number of achievement resources returned may be less than the specified `maxResults`. */
-  maxResults?: number | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** Tells the server to return only achievements with the specified state. If this parameter isn't specified, all achievements are returned. */
   state?: ListAchievementsStateEnum | (string & {}) | undefined;
+  /** The token returned by the previous request. */
+  pageToken?: string | undefined;
   /** A player ID. A value of `me` may be used in place of the authenticated player's ID. */
   playerId: string;
+  /** The maximum number of achievement resources to return in the response, used for paging. For any response, the actual number of achievement resources returned may be less than the specified `maxResults`. */
+  maxResults?: number | undefined;
 }
 export type PlayerAchievementAchievementStateEnum = "HIDDEN" | "REVEALED" | "UNLOCKED";
 /** An achievement object. */
 export interface PlayerAchievement {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerAchievement`. */
-  kind?: string | undefined;
   /** Experience points earned for the achievement. This field is absent for achievements that have not yet been unlocked and 0 for achievements that have been unlocked by testers but that are unpublished. */
   experiencePoints?: bigint | undefined;
-  /** The current steps for an incremental achievement. */
-  currentSteps?: number | undefined;
-  /** The ID of the achievement. */
-  id?: string | undefined;
-  /** The state of the achievement. */
-  achievementState?: PlayerAchievementAchievementStateEnum | undefined;
-  /** The current steps for an incremental achievement as a string. */
-  formattedCurrentStepsString?: string | undefined;
   /** The timestamp of the last modification to this achievement's state. */
   lastUpdatedTimestamp?: bigint | undefined;
+  /** The ID of the achievement. */
+  id?: string | undefined;
+  /** The current steps for an incremental achievement as a string. */
+  formattedCurrentStepsString?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerAchievement`. */
+  kind?: string | undefined;
+  /** The state of the achievement. */
+  achievementState?: PlayerAchievementAchievementStateEnum | undefined;
+  /** The current steps for an incremental achievement. */
+  currentSteps?: number | undefined;
 }
 export type PlayerAchievementList = Array<PlayerAchievement>;
 /** A list of achievement objects. */
 export interface PlayerAchievementListResponse {
-  /** Token corresponding to the next page of results. */
-  nextPageToken?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerAchievementListResponse`. */
   kind?: string | undefined;
+  /** Token corresponding to the next page of results. */
+  nextPageToken?: string | undefined;
   /** The achievements. */
   items: PlayerAchievementList;
 }
 export interface ListByPlayerEventsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The preferred language to use for strings returned by this method. */
-  language?: string | undefined;
   /** The maximum number of events to return in the response, used for paging. For any response, the actual number of events to return may be less than the specified maxResults. */
   maxResults?: number | undefined;
+  /** The preferred language to use for strings returned by this method. */
+  language?: string | undefined;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
 }
 /** An event status resource. */
 export interface PlayerEvent {
-  /** The current number of times this event has occurred, as a string. The formatting of this string depends on the configuration of your event in the Play Games Developer Console. */
-  formattedNumEvents?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerEvent`. */
-  kind?: string | undefined;
   /** The current number of times this event has occurred. */
   numEvents?: bigint | undefined;
-  /** The ID of the player. */
-  playerId?: string | undefined;
+  /** The current number of times this event has occurred, as a string. The formatting of this string depends on the configuration of your event in the Play Games Developer Console. */
+  formattedNumEvents?: string | undefined;
   /** The ID of the event definition. */
   definitionId?: string | undefined;
+  /** The ID of the player. */
+  playerId?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerEvent`. */
+  kind?: string | undefined;
 }
 export type PlayerEventList = Array<PlayerEvent>;
 /** A ListByPlayer response. */
 export interface PlayerEventListResponse {
   /** The player events. */
   items: PlayerEventList;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerEventListResponse`. */
-  kind?: string | undefined;
   /** The pagination token for the next page of results. */
   nextPageToken?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerEventListResponse`. */
+  kind?: string | undefined;
 }
 export type ListCategoriesByPlayerMetagameCollectionEnum = "ALL";
 export interface ListCategoriesByPlayerMetagameRequest {
@@ -942,32 +942,32 @@ export interface ListCategoriesByPlayerMetagameRequest {
 }
 /** Data related to individual game categories. */
 export interface Category {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#category`. */
-  kind?: string | undefined;
-  /** Experience points earned in this category. */
-  experiencePoints?: bigint | undefined;
   /** The category name. */
   category?: string | undefined;
+  /** Experience points earned in this category. */
+  experiencePoints?: bigint | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#category`. */
+  kind?: string | undefined;
 }
 export type CategoryList = Array<Category>;
 /** A third party list metagame categories response. */
 export interface CategoryListResponse {
+  /** Token corresponding to the next page of results. */
+  nextPageToken?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#categoryListResponse`. */
   kind?: string | undefined;
   /** The list of categories with usage data. */
   items: CategoryList;
-  /** Token corresponding to the next page of results. */
-  nextPageToken?: string | undefined;
 }
 export interface ListDefinitionsEventsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The token returned by the previous request. */
+  pageToken?: string | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
   /** The maximum number of event definitions to return in the response, used for paging. For any response, the actual number of event definitions to return may be less than the specified `maxResults`. */
   maxResults?: number | undefined;
-  /** The token returned by the previous request. */
-  pageToken?: string | undefined;
 }
 /** An event child relationship resource. */
 export interface EventChild {
@@ -980,65 +980,65 @@ export type EventChildList = Array<EventChild>;
 export type EventDefinitionVisibilityEnum = "REVEALED" | "HIDDEN";
 /** An event definition resource. */
 export interface EventDefinition {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventDefinition`. */
-  kind?: string | undefined;
-  /** Indicates whether the icon image being returned is a default image, or is game-provided. */
-  isDefaultImageUrl?: boolean | undefined;
-  /** The base URL for the image that represents the event. */
-  imageUrl?: string | undefined;
-  /** The name to display for the event. */
-  displayName?: string | undefined;
-  /** A list of events that are a child of this event. */
-  childEvents?: EventChildList | undefined;
-  /** Description of what this event represents. */
-  description?: string | undefined;
   /** The ID of the event. */
   id?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventDefinition`. */
+  kind?: string | undefined;
+  /** Description of what this event represents. */
+  description?: string | undefined;
+  /** Indicates whether the icon image being returned is a default image, or is game-provided. */
+  isDefaultImageUrl?: boolean | undefined;
+  /** A list of events that are a child of this event. */
+  childEvents?: EventChildList | undefined;
+  /** The base URL for the image that represents the event. */
+  imageUrl?: string | undefined;
   /** The visibility of event being tracked in this definition. */
   visibility?: EventDefinitionVisibilityEnum | undefined;
+  /** The name to display for the event. */
+  displayName?: string | undefined;
 }
 export type EventDefinitionList = Array<EventDefinition>;
 /** A ListDefinitions response. */
 export interface EventDefinitionListResponse {
+  /** The pagination token for the next page of results. */
+  nextPageToken?: string | undefined;
   /** The event definitions. */
   items: EventDefinitionList;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventDefinitionListResponse`. */
   kind?: string | undefined;
-  /** The pagination token for the next page of results. */
-  nextPageToken?: string | undefined;
 }
 export interface ListLeaderboardsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
-  /** The maximum number of leaderboards to return in the response. For any response, the actual number of leaderboards returned may be less than the specified `maxResults`. */
-  maxResults?: number | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
+  /** The maximum number of leaderboards to return in the response. For any response, the actual number of leaderboards returned may be less than the specified `maxResults`. */
+  maxResults?: number | undefined;
 }
 export type LeaderboardList = Array<Leaderboard>;
 /** A list of leaderboard objects. */
 export interface LeaderboardListResponse {
-  /** Token corresponding to the next page of results. */
-  nextPageToken?: string | undefined;
   /** The leaderboards. */
   items: LeaderboardList;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#leaderboardListResponse`. */
   kind?: string | undefined;
+  /** Token corresponding to the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export type ListPlayersCollectionEnum = "CONNECTED" | "VISIBLE" | "FRIENDS_ALL";
 export interface ListPlayersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Collection of players being retrieved */
-  collection: ListPlayersCollectionEnum | (string & {});
-  /** The preferred language to use for strings returned by this method. */
-  language?: string | undefined;
-  /** The maximum number of player resources to return in the response, used for paging. For any response, the actual number of player resources returned may be less than the specified `maxResults`. */
-  maxResults?: number | undefined;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
+  /** Collection of players being retrieved */
+  collection: ListPlayersCollectionEnum | (string & {});
+  /** The maximum number of player resources to return in the response, used for paging. For any response, the actual number of player resources returned may be less than the specified `maxResults`. */
+  maxResults?: number | undefined;
+  /** The preferred language to use for strings returned by this method. */
+  language?: string | undefined;
 }
 export type PlayerList = Array<Player>;
 /** A third party player list response. */
@@ -1055,54 +1055,54 @@ export type ListScoresCollectionEnum = "PUBLIC" | "SOCIAL" | "FRIENDS";
 export interface ListScoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The preferred language to use for strings returned by this method. */
-  language?: string | undefined;
   /** Required. The time span for the scores and ranks you're requesting. */
   timeSpan: ListScoresTimeSpanEnum | (string & {});
-  /** The collection of scores you're requesting. */
-  collection: ListScoresCollectionEnum | (string & {});
+  /** The preferred language to use for strings returned by this method. */
+  language?: string | undefined;
   /** The maximum number of leaderboard scores to return in the response. For any response, the actual number of leaderboard scores returned may be less than the specified `maxResults`. */
   maxResults?: number | undefined;
-  /** The ID of the leaderboard. */
-  leaderboardId: string;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
+  /** The ID of the leaderboard. */
+  leaderboardId: string;
+  /** The collection of scores you're requesting. */
+  collection: ListScoresCollectionEnum | (string & {});
 }
 export type LeaderboardEntryTimeSpanEnum = "ALL_TIME" | "WEEKLY" | "DAILY";
 /** The Leaderboard Entry resource. */
 export interface LeaderboardEntry {
-  /** The localized string for the numerical value of this score. */
-  formattedScore?: string | undefined;
   /** The localized string for the rank of this score for this leaderboard. */
   formattedScoreRank?: string | undefined;
-  /** The player who holds this score. */
-  player?: Player | undefined;
-  /** Additional information about the score. Values must contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
-  scoreTag?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#leaderboardEntry`. */
   kind?: string | undefined;
-  /** The time span of this high score. */
-  timeSpan?: LeaderboardEntryTimeSpanEnum | undefined;
-  /** The rank of this score for this leaderboard. */
-  scoreRank?: bigint | undefined;
+  /** Additional information about the score. Values must contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
+  scoreTag?: string | undefined;
   /** The timestamp at which this score was recorded, in milliseconds since the epoch in UTC. */
   writeTimestampMillis?: bigint | undefined;
+  /** The rank of this score for this leaderboard. */
+  scoreRank?: bigint | undefined;
+  /** The player who holds this score. */
+  player?: Player | undefined;
+  /** The time span of this high score. */
+  timeSpan?: LeaderboardEntryTimeSpanEnum | undefined;
   /** The numerical value of this score. */
   scoreValue?: bigint | undefined;
+  /** The localized string for the numerical value of this score. */
+  formattedScore?: string | undefined;
 }
 export type LeaderboardEntryList = Array<LeaderboardEntry>;
 /** A ListScores response. */
 export interface LeaderboardScores {
-  /** The pagination token for the previous page of results. */
-  prevPageToken?: string | undefined;
-  /** The scores in the leaderboard. */
-  items: LeaderboardEntryList;
-  /** The pagination token for the next page of results. */
-  nextPageToken?: string | undefined;
   /** The score of the requesting player on the leaderboard. The player's score may appear both here and in the list of scores above. If you are viewing a public leaderboard and the player is not sharing their gameplay information publicly, the `scoreRank`and `formattedScoreRank` values will not be present. */
   playerScore?: LeaderboardEntry | undefined;
+  /** The pagination token for the previous page of results. */
+  prevPageToken?: string | undefined;
   /** The total number of scores in the leaderboard. */
   numScores?: bigint | undefined;
+  /** The pagination token for the next page of results. */
+  nextPageToken?: string | undefined;
+  /** The scores in the leaderboard. */
+  items: LeaderboardEntryList;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#leaderboardScores`. */
   kind?: string | undefined;
 }
@@ -1111,44 +1111,44 @@ export interface ListSnapshotsRequest {
   fields?: string | undefined;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
-  /** The maximum number of snapshot resources to return in the response, used for paging. For any response, the actual number of snapshot resources returned may be less than the specified `maxResults`. */
-  maxResults?: number | undefined;
   /** A player ID. A value of `me` may be used in place of the authenticated player's ID. */
   playerId: string;
+  /** The maximum number of snapshot resources to return in the response, used for paging. For any response, the actual number of snapshot resources returned may be less than the specified `maxResults`. */
+  maxResults?: number | undefined;
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
 }
 export type SnapshotList = Array<Snapshot>;
 /** A third party list snapshots response. */
 export interface SnapshotListResponse {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#snapshotListResponse`. */
-  kind?: string | undefined;
-  /** Token corresponding to the next page of results. If there are no more results, the token is omitted. */
-  nextPageToken?: string | undefined;
   /** The snapshots. */
   items: SnapshotList;
+  /** Token corresponding to the next page of results. If there are no more results, the token is omitted. */
+  nextPageToken?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#snapshotListResponse`. */
+  kind?: string | undefined;
 }
-export type ListWindowScoresCollectionEnum = "PUBLIC" | "SOCIAL" | "FRIENDS";
 export type ListWindowScoresTimeSpanEnum = "ALL_TIME" | "WEEKLY" | "DAILY";
+export type ListWindowScoresCollectionEnum = "PUBLIC" | "SOCIAL" | "FRIENDS";
 export interface ListWindowScoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The preferred number of scores to return above the player's score. More scores may be returned if the player is at the bottom of the leaderboard; fewer may be returned if the player is at the top. Must be less than or equal to maxResults. */
-  resultsAbove?: number | undefined;
-  /** The maximum number of leaderboard scores to return in the response. For any response, the actual number of leaderboard scores returned may be less than the specified `maxResults`. */
-  maxResults?: number | undefined;
-  /** True if the top scores should be returned when the player is not in the leaderboard. Defaults to true. */
-  returnTopIfAbsent?: boolean | undefined;
-  /** The collection of scores you're requesting. */
-  collection: ListWindowScoresCollectionEnum | (string & {});
-  /** The ID of the leaderboard. */
-  leaderboardId: string;
-  /** The preferred language to use for strings returned by this method. */
-  language?: string | undefined;
   /** Required. The time span for the scores and ranks you're requesting. */
   timeSpan: ListWindowScoresTimeSpanEnum | (string & {});
+  /** True if the top scores should be returned when the player is not in the leaderboard. Defaults to true. */
+  returnTopIfAbsent?: boolean | undefined;
+  /** The preferred number of scores to return above the player's score. More scores may be returned if the player is at the bottom of the leaderboard; fewer may be returned if the player is at the top. Must be less than or equal to maxResults. */
+  resultsAbove?: number | undefined;
+  /** The preferred language to use for strings returned by this method. */
+  language?: string | undefined;
+  /** The collection of scores you're requesting. */
+  collection: ListWindowScoresCollectionEnum | (string & {});
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
+  /** The ID of the leaderboard. */
+  leaderboardId: string;
+  /** The maximum number of leaderboard scores to return in the response. For any response, the actual number of leaderboard scores returned may be less than the specified `maxResults`. */
+  maxResults?: number | undefined;
 }
 export interface PlayedApplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1157,20 +1157,20 @@ export interface PlayedApplicationsRequest {
 export interface PlayedApplicationsResponse {}
 /** An event period update resource. */
 export interface EventUpdateRequest {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventUpdateRequest`. */
-  kind?: string | undefined;
   /** The number of times this event occurred in this time period. */
   updateCount?: bigint | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventUpdateRequest`. */
+  kind?: string | undefined;
   /** The ID of the event being modified in this update. */
   definitionId?: string | undefined;
 }
 export type EventUpdateRequestList = Array<EventUpdateRequest>;
 /** An event period time range. */
 export interface EventPeriodRange {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventPeriodRange`. */
-  kind?: string | undefined;
   /** The time when this update period ends, in millis, since 1970 UTC (Unix Epoch). */
   periodEndMillis?: bigint | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventPeriodRange`. */
+  kind?: string | undefined;
   /** The time when this update period begins, in millis, since 1970 UTC (Unix Epoch). */
   periodStartMillis?: bigint | undefined;
 }
@@ -1190,10 +1190,10 @@ export interface EventRecordRequest {
   requestId?: bigint | undefined;
   /** The current time when this update was sent, in milliseconds, since 1970 UTC (Unix Epoch). */
   currentTimeMillis?: bigint | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventRecordRequest`. */
-  kind?: string | undefined;
   /** A list of the time period updates being made in this request. */
   timePeriods?: EventPeriodUpdateList | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventRecordRequest`. */
+  kind?: string | undefined;
 }
 export interface RecordEventsRequest extends EventRecordRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1201,6 +1201,17 @@ export interface RecordEventsRequest extends EventRecordRequest {
   /** The preferred language to use for strings returned by this method. */
   language?: string | undefined;
 }
+export type EventRecordFailureFailureCauseEnum = "NOT_FOUND" | "INVALID_UPDATE_VALUE";
+/** An event update failure resource. */
+export interface EventRecordFailure {
+  /** The ID of the event that was not updated. */
+  eventId?: string | undefined;
+  /** The cause for the update failure. */
+  failureCause?: EventRecordFailureFailureCauseEnum | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventRecordFailure`. */
+  kind?: string | undefined;
+}
+export type EventRecordFailureList = Array<EventRecordFailure>;
 export type EventBatchRecordFailureFailureCauseEnum =
   | "TOO_LARGE"
   | "TIME_PERIOD_EXPIRED"
@@ -1210,35 +1221,24 @@ export type EventBatchRecordFailureFailureCauseEnum =
   | "RECORD_RATE_HIGH";
 /** A batch update failure resource. */
 export interface EventBatchRecordFailure {
-  /** The cause for the update failure. */
-  failureCause?: EventBatchRecordFailureFailureCauseEnum | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventBatchRecordFailure`. */
-  kind?: string | undefined;
   /** The time range which was rejected; empty for a request-wide failure. */
   range?: EventPeriodRange | undefined;
-}
-export type EventBatchRecordFailureList = Array<EventBatchRecordFailure>;
-export type EventRecordFailureFailureCauseEnum = "NOT_FOUND" | "INVALID_UPDATE_VALUE";
-/** An event update failure resource. */
-export interface EventRecordFailure {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventRecordFailure`. */
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventBatchRecordFailure`. */
   kind?: string | undefined;
   /** The cause for the update failure. */
-  failureCause?: EventRecordFailureFailureCauseEnum | undefined;
-  /** The ID of the event that was not updated. */
-  eventId?: string | undefined;
+  failureCause?: EventBatchRecordFailureFailureCauseEnum | undefined;
 }
-export type EventRecordFailureList = Array<EventRecordFailure>;
+export type EventBatchRecordFailureList = Array<EventBatchRecordFailure>;
 /** An event period update resource. */
 export interface EventUpdateResponse {
-  /** Any batch-wide failures which occurred applying updates. */
-  batchFailures?: EventBatchRecordFailureList | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventUpdateResponse`. */
-  kind?: string | undefined;
   /** Any failures updating a particular event. */
   eventFailures?: EventRecordFailureList | undefined;
+  /** Any batch-wide failures which occurred applying updates. */
+  batchFailures?: EventBatchRecordFailureList | undefined;
   /** The current status of any updated events */
   playerEvents?: PlayerEventList | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#eventUpdateResponse`. */
+  kind?: string | undefined;
 }
 /** Request to remove all Recall tokens associated with a persona for an app. */
 export interface ResetPersonaRequest {
@@ -1263,48 +1263,48 @@ export interface RevealAchievementsRequest {
 export type AchievementRevealResponseCurrentStateEnum = "REVEALED" | "UNLOCKED";
 /** An achievement reveal response */
 export interface AchievementRevealResponse {
-  /** The current state of the achievement for which a reveal was attempted. This might be `UNLOCKED` if the achievement was already unlocked. */
-  currentState?: AchievementRevealResponseCurrentStateEnum | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementRevealResponse`. */
   kind?: string | undefined;
+  /** The current state of the achievement for which a reveal was attempted. This might be `UNLOCKED` if the achievement was already unlocked. */
+  currentState?: AchievementRevealResponseCurrentStateEnum | undefined;
 }
 export interface SetStepsAtLeastAchievementsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The minimum value to set the steps to. */
-  steps: number;
   /** The ID of the achievement used by this method. */
   achievementId: string;
+  /** Required. The minimum value to set the steps to. */
+  steps: number;
 }
 /** An achievement set steps at least response. */
 export interface AchievementSetStepsAtLeastResponse {
-  /** Whether the current steps for the achievement has reached the number of steps required to unlock. */
-  newlyUnlocked?: boolean | undefined;
   /** The current steps recorded for this incremental achievement. */
   currentSteps?: number | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementSetStepsAtLeastResponse`. */
   kind?: string | undefined;
+  /** Whether the current steps for the achievement has reached the number of steps required to unlock. */
+  newlyUnlocked?: boolean | undefined;
 }
 /** A request to submit a score to leaderboards. */
 export interface ScoreSubmission {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#scoreSubmission`. */
-  kind?: string | undefined;
   /** Additional information about this score. Values will contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
   scoreTag?: string | undefined;
-  /** Signature Values will contain URI-safe characters as defined by section 2.3 of RFC 3986. */
-  signature?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#scoreSubmission`. */
+  kind?: string | undefined;
   /** The new score being submitted. */
   score?: bigint | undefined;
+  /** Signature Values will contain URI-safe characters as defined by section 2.3 of RFC 3986. */
+  signature?: string | undefined;
   /** The leaderboard this score is being submitted to. */
   leaderboardId?: string | undefined;
 }
 export type ScoreSubmissionList = Array<ScoreSubmission>;
 /** A list of score submission requests. */
 export interface PlayerScoreSubmissionList {
-  /** The score submissions. */
-  scores?: ScoreSubmissionList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerScoreSubmissionList`. */
   kind?: string | undefined;
+  /** The score submissions. */
+  scores?: ScoreSubmissionList | undefined;
 }
 export interface SubmitMultipleScoresRequest extends PlayerScoreSubmissionList {
   /** Selector specifying which fields to include in a partial response. */
@@ -1315,16 +1315,16 @@ export interface SubmitMultipleScoresRequest extends PlayerScoreSubmissionList {
 export type PlayerScoreTimeSpanEnum = "ALL_TIME" | "WEEKLY" | "DAILY";
 /** A player score. */
 export interface PlayerScore {
-  /** The time span for this player score. */
-  timeSpan?: PlayerScoreTimeSpanEnum | undefined;
   /** The formatted score for this player score. */
   formattedScore?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerScore`. */
+  kind?: string | undefined;
   /** Additional information about this score. Values will contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
   scoreTag?: string | undefined;
   /** The numerical value for this player score. */
   score?: bigint | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerScore`. */
-  kind?: string | undefined;
+  /** The time span for this player score. */
+  timeSpan?: PlayerScoreTimeSpanEnum | undefined;
 }
 export type PlayerScoreList = Array<PlayerScore>;
 export type PlayerScoreResponseBeatenScoreTimeSpansItemEnum = "ALL_TIME" | "WEEKLY" | "DAILY";
@@ -1332,18 +1332,18 @@ export type PlayerScoreResponseBeatenScoreTimeSpansItemEnumList =
   Array<PlayerScoreResponseBeatenScoreTimeSpansItemEnum>;
 /** A list of leaderboard entry resources. */
 export interface PlayerScoreResponse {
-  /** The formatted value of the submitted score. */
-  formattedScore?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerScoreResponse`. */
   kind?: string | undefined;
-  /** Additional information about this score. Values will contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
-  scoreTag?: string | undefined;
   /** The leaderboard ID that this score was submitted to. */
   leaderboardId?: string | undefined;
   /** The scores in time spans that have not been beaten. As an example, the submitted score may be better than the player's `DAILY` score, but not better than the player's scores for the `WEEKLY` or `ALL_TIME` time spans. */
   unbeatenScores?: PlayerScoreList | undefined;
+  /** The formatted value of the submitted score. */
+  formattedScore?: string | undefined;
   /** The time spans where the submitted score is better than the existing score for that time span. */
   beatenScoreTimeSpans?: PlayerScoreResponseBeatenScoreTimeSpansItemEnumList | undefined;
+  /** Additional information about this score. Values will contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
+  scoreTag?: string | undefined;
 }
 export type PlayerScoreResponseList = Array<PlayerScoreResponse>;
 /** A list of score submission statuses. */
@@ -1356,23 +1356,23 @@ export interface PlayerScoreListResponse {
 export interface SubmitScoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The preferred language to use for strings returned by this method. */
-  language?: string | undefined;
   /** Required. The score you're submitting. The submitted score is ignored if it is worse than a previously submitted score, where worse depends on the leaderboard sort order. The meaning of the score value depends on the leaderboard format type. For fixed-point, the score represents the raw value. For time, the score represents elapsed time in milliseconds. For currency, the score represents a value in micro units. */
   score: bigint;
-  /** The ID of the leaderboard. */
-  leaderboardId: string;
   /** Additional information about the score you're submitting. Values must contain no more than 64 URI-safe characters as defined by section 2.3 of RFC 3986. */
   scoreTag?: string | undefined;
+  /** The ID of the leaderboard. */
+  leaderboardId: string;
+  /** The preferred language to use for strings returned by this method. */
+  language?: string | undefined;
 }
 /** Request to remove a Recall token linking PGS principal and an in-game account */
 export interface UnlinkPersonaRequest {
   /** Value of the Recall token as it was provided by the client in LinkPersona RPC */
   token?: Redacted.Redacted<string> | undefined;
-  /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
-  sessionId?: string | undefined;
   /** Value of the 'persona' field as it was provided by the client in LinkPersona RPC */
   persona?: string | undefined;
+  /** Required. Opaque server-generated string that encodes all the necessary information to identify the PGS player / Google user and application. */
+  sessionId?: string | undefined;
 }
 export interface UnlinkPersonaRecallRequest extends UnlinkPersonaRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1397,19 +1397,19 @@ export interface AchievementUnlockResponse {
   newlyUnlocked?: boolean | undefined;
 }
 /** The payload to request to increment an achievement. */
-export interface GamesAchievementSetStepsAtLeast {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#GamesAchievementSetStepsAtLeast`. */
+export interface GamesAchievementIncrement {
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#GamesAchievementIncrement`. */
   kind?: string | undefined;
-  /** The minimum number of steps for the achievement to be set to. */
+  /** The requestId associated with an increment to an achievement. */
+  requestId?: bigint | undefined;
+  /** The number of steps to be incremented. */
   steps?: number | undefined;
 }
 /** The payload to request to increment an achievement. */
-export interface GamesAchievementIncrement {
-  /** The number of steps to be incremented. */
+export interface GamesAchievementSetStepsAtLeast {
+  /** The minimum number of steps for the achievement to be set to. */
   steps?: number | undefined;
-  /** The requestId associated with an increment to an achievement. */
-  requestId?: bigint | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#GamesAchievementIncrement`. */
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#GamesAchievementSetStepsAtLeast`. */
   kind?: string | undefined;
 }
 export type AchievementUpdateRequestUpdateTypeEnum =
@@ -1419,10 +1419,10 @@ export type AchievementUpdateRequestUpdateTypeEnum =
   | "SET_STEPS_AT_LEAST";
 /** A request to update an achievement. */
 export interface AchievementUpdateRequest {
-  /** The payload if an update of type `SET_STEPS_AT_LEAST` was requested for the achievement. */
-  setStepsAtLeastPayload?: GamesAchievementSetStepsAtLeast | undefined;
   /** The payload if an update of type `INCREMENT` was requested for the achievement. */
   incrementPayload?: GamesAchievementIncrement | undefined;
+  /** The payload if an update of type `SET_STEPS_AT_LEAST` was requested for the achievement. */
+  setStepsAtLeastPayload?: GamesAchievementSetStepsAtLeast | undefined;
   /** The type of update being applied. */
   updateType?: AchievementUpdateRequestUpdateTypeEnum | (string & {}) | undefined;
   /** The achievement this update is being applied to. */
@@ -1433,10 +1433,10 @@ export interface AchievementUpdateRequest {
 export type AchievementUpdateRequestList = Array<AchievementUpdateRequest>;
 /** A list of achievement update requests. */
 export interface AchievementUpdateMultipleRequest {
-  /** The individual achievement update requests. */
-  updates?: AchievementUpdateRequestList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementUpdateMultipleRequest`. */
   kind?: string | undefined;
+  /** The individual achievement update requests. */
+  updates?: AchievementUpdateRequestList | undefined;
 }
 export interface UpdateMultipleAchievementsRequest extends AchievementUpdateMultipleRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1445,26 +1445,26 @@ export interface UpdateMultipleAchievementsRequest extends AchievementUpdateMult
 export type AchievementUpdateResponseCurrentStateEnum = "HIDDEN" | "REVEALED" | "UNLOCKED";
 /** An updated achievement. */
 export interface AchievementUpdateResponse {
-  /** Whether the requested updates actually affected the achievement. */
-  updateOccurred?: boolean | undefined;
-  /** Whether this achievement was newly unlocked (that is, whether the unlock request for the achievement was the first for the player). */
-  newlyUnlocked?: boolean | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementUpdateResponse`. */
   kind?: string | undefined;
-  /** The achievement this update is was applied to. */
-  achievementId?: string | undefined;
-  /** The current state of the achievement. */
-  currentState?: AchievementUpdateResponseCurrentStateEnum | undefined;
   /** The current steps recorded for this achievement if it is incremental. */
   currentSteps?: number | undefined;
+  /** The current state of the achievement. */
+  currentState?: AchievementUpdateResponseCurrentStateEnum | undefined;
+  /** Whether the requested updates actually affected the achievement. */
+  updateOccurred?: boolean | undefined;
+  /** The achievement this update is was applied to. */
+  achievementId?: string | undefined;
+  /** Whether this achievement was newly unlocked (that is, whether the unlock request for the achievement was the first for the player). */
+  newlyUnlocked?: boolean | undefined;
 }
 export type AchievementUpdateResponseList = Array<AchievementUpdateResponse>;
 /** Response message for UpdateMultipleAchievements rpc. */
 export interface AchievementUpdateMultipleResponse {
-  /** The updated state of the achievements. */
-  updatedAchievements?: AchievementUpdateResponseList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementUpdateMultipleResponse`. */
   kind?: string | undefined;
+  /** The updated state of the achievements. */
+  updatedAchievements?: AchievementUpdateResponseList | undefined;
 }
 export interface VerifyApplicationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1474,12 +1474,12 @@ export interface VerifyApplicationsRequest {
 }
 /** A third party application verification response resource. */
 export interface ApplicationVerifyResponse {
-  /** The ID of the player that was issued the auth token used in this request. */
-  player_id?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#applicationVerifyResponse`. */
-  kind?: string | undefined;
   /** An alternate ID that was once used for the player that was issued the auth token used in this request. (This field is not normally populated.) */
   alternate_player_id?: string | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `games#applicationVerifyResponse`. */
+  kind?: string | undefined;
+  /** The ID of the player that was issued the auth token used in this request. */
+  player_id?: string | undefined;
 }
 export type BatchRecordEventsGameStatsError =
   | NotFound
@@ -2305,12 +2305,12 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          order: S.optional(S.String),
           iconUrl: S.optional(S.String),
           name: S.optional(S.String),
           kind: S.optional(S.String),
-          order: S.optional(S.String),
           isIconUrlDefault: S.optional(S.Boolean),
-          id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Leaderboard" });
   }
@@ -2334,9 +2334,9 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          currentVersion: S.optional(S.Number),
           kind: S.optional(S.String),
           playerLevels: S.optional(__S(49, __c3, 1)),
-          currentVersion: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MetagameConfig" });
   }
@@ -2346,10 +2346,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          level: S.optional(S.Number),
-          maxExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
+          level: S.optional(S.Number),
           minExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PlayerLevel" });
   }
@@ -2392,9 +2392,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          playerIdConsistencyToken: S.optional(S.String.pipe(T.Query())),
           playerId: S.String.pipe(T.Label()),
           language: S.optional(S.String.pipe(T.Query())),
-          playerIdConsistencyToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2410,44 +2410,44 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
+          profileVisible: S.optional(S.Boolean),
+          friendsListVisibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProfileSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           familyName: S.optional(S.String),
           givenName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerName" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          friendsListVisibility: S.optional(S.String),
-          profileVisible: S.optional(S.Boolean),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ProfileSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          currentExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
-          currentLevel: S.optional(__S(64, __c4, 0)),
-          kind: S.optional(S.String),
-          lastLevelUpTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           nextLevel: S.optional(__S(64, __c4, 0)),
+          kind: S.optional(S.String),
+          currentExperiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastLevelUpTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          currentLevel: S.optional(__S(64, __c4, 0)),
         }),
       ).annotate({ identifier: "PlayerExperienceInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bannerUrlPortrait: S.optional(S.String),
-          originalPlayerId: S.optional(S.String),
-          kind: S.optional(S.String),
-          name: S.optional(__S(112, __c7, 0)),
-          displayName: S.optional(S.String),
-          bannerUrlLandscape: S.optional(S.String),
-          playerId: S.optional(S.String),
-          avatarImageUrl: S.optional(S.String),
-          profileSettings: S.optional(__S(113, __c7, 1)),
-          title: S.optional(S.String),
-          experienceInfo: S.optional(__S(114, __c7, 2)),
-          friendStatus: S.optional(S.String),
+          profileSettings: S.optional(__S(112, __c7, 0)),
           gamePlayerId: S.optional(S.String),
+          friendStatus: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(__S(113, __c7, 1)),
+          bannerUrlLandscape: S.optional(S.String),
+          title: S.optional(S.String),
+          originalPlayerId: S.optional(S.String),
+          avatarImageUrl: S.optional(S.String),
+          experienceInfo: S.optional(__S(114, __c7, 2)),
+          playerId: S.optional(S.String),
+          kind: S.optional(S.String),
+          bannerUrlPortrait: S.optional(S.String),
         }),
       ).annotate({ identifier: "Player" });
   }
@@ -2481,13 +2481,13 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          timeSpan: S.String.pipe(T.Label()),
           language: S.optional(S.String.pipe(T.Query())),
-          leaderboardId: S.String.pipe(T.Label()),
-          playerId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          includeRankType: S.optional(S.String.pipe(T.Query())),
+          leaderboardId: S.String.pipe(T.Label()),
+          timeSpan: S.String.pipe(T.Label()),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          includeRankType: S.optional(S.String.pipe(T.Query())),
+          playerId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2499,26 +2499,26 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rank: S.optional(S.BigInt.pipe(T.BigIntString())),
           numScores: S.optional(S.BigInt.pipe(T.BigIntString())),
-          formattedNumScores: S.optional(S.String),
           formattedRank: S.optional(S.String),
           kind: S.optional(S.String),
+          formattedNumScores: S.optional(S.String),
+          rank: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LeaderboardScoreRank" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scoreTag: S.optional(S.String),
+          kind: S.optional(S.String),
+          timeSpan: S.optional(S.String),
+          scoreString: S.optional(S.String),
           leaderboard_id: S.optional(S.String),
           friendsRank: S.optional(__S(145, __c9, 1)),
-          writeTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
-          socialRank: S.optional(__S(145, __c9, 1)),
-          scoreValue: S.optional(S.BigInt.pipe(T.BigIntString())),
-          scoreString: S.optional(S.String),
-          kind: S.optional(S.String),
           publicRank: S.optional(__S(145, __c9, 1)),
-          timeSpan: S.optional(S.String),
+          socialRank: S.optional(__S(145, __c9, 1)),
+          writeTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          scoreTag: S.optional(S.String),
+          scoreValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PlayerLeaderboardScore" });
     case 3:
@@ -2526,10 +2526,10 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(147, __c9, 3),
           player: S.optional(__S(115, __c7, 3)),
+          kind: S.optional(S.String),
+          items: __S(147, __c9, 3),
         }),
       ).annotate({ identifier: "PlayerLeaderboardScoreListResponse" });
   }
@@ -2559,25 +2559,25 @@ function __c11(j: number): any {
         S.Struct({
           url: S.optional(S.String),
           mime_type: S.optional(S.String),
-          kind: S.optional(S.String),
-          width: S.optional(S.Number),
           height: S.optional(S.Number),
+          width: S.optional(S.Number),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SnapshotImage" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          kind: S.optional(S.String),
-          coverImage: S.optional(__S(176, __c11, 0)),
-          progressValue: S.optional(S.BigInt.pipe(T.BigIntString())),
-          id: S.optional(S.String),
+          description: S.optional(S.String),
           driveId: S.optional(S.String),
           title: S.optional(S.String),
-          lastModifiedMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          progressValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          type: S.optional(S.String),
           durationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lastModifiedMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.String),
+          coverImage: S.optional(__S(176, __c11, 0)),
           uniqueName: S.optional(S.String),
-          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Snapshot" });
   }
@@ -2600,16 +2600,16 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           days_since_last_played: S.optional(S.Number),
-          avg_session_length_minutes: S.optional(S.Number),
-          num_sessions_percentile: S.optional(S.Number),
-          num_sessions: S.optional(S.Number),
-          kind: S.optional(S.String),
           spend_percentile: S.optional(S.Number),
+          avg_session_length_minutes: S.optional(S.Number),
+          num_sessions: S.optional(S.Number),
+          high_spender_probability: S.optional(S.Number),
+          num_sessions_percentile: S.optional(S.Number),
           spend_probability: S.optional(S.Number),
+          kind: S.optional(S.String),
+          total_spend_next_28_days: S.optional(S.Number),
           num_purchases: S.optional(S.Number),
           churn_probability: S.optional(S.Number),
-          high_spender_probability: S.optional(S.Number),
-          total_spend_next_28_days: S.optional(S.Number),
         }),
       ).annotate({ identifier: "StatsResponse" });
   }
@@ -2645,9 +2645,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          achievementId: S.String.pipe(T.Label()),
           requestId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           stepsToIncrement: S.Number.pipe(T.Query()),
-          achievementId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2659,9 +2659,9 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currentSteps: S.optional(S.Number),
           newlyUnlocked: S.optional(S.Boolean),
           kind: S.optional(S.String),
+          currentSteps: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AchievementIncrementResponse" });
   }
@@ -2694,13 +2694,13 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.optional(S.String),
           persona: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          cardinalityConstraint: S.optional(S.String),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ttl: S.optional(S.String),
+          cardinalityConstraint: S.optional(S.String),
           conflictingLinksResolutionPolicy: S.optional(S.String),
+          sessionId: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "LinkPersonaRequest" });
     case 1:
@@ -2732,9 +2732,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2746,20 +2746,20 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revealedIconUrl: S.optional(S.String),
-          experiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
-          description: S.optional(S.String),
-          unlockedIconUrl: S.optional(S.String),
-          kind: S.optional(S.String),
-          achievementType: S.optional(S.String),
-          name: S.optional(S.String),
-          formattedTotalSteps: S.optional(S.String),
-          isRevealedIconUrlDefault: S.optional(S.Boolean),
-          totalSteps: S.optional(S.Number),
-          achievementLifecycleState: S.optional(S.String),
-          initialState: S.optional(S.String),
-          isUnlockedIconUrlDefault: S.optional(S.Boolean),
           id: S.optional(S.String),
+          name: S.optional(S.String),
+          experiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
+          initialState: S.optional(S.String),
+          totalSteps: S.optional(S.Number),
+          unlockedIconUrl: S.optional(S.String),
+          isUnlockedIconUrlDefault: S.optional(S.Boolean),
+          isRevealedIconUrlDefault: S.optional(S.Boolean),
+          achievementType: S.optional(S.String),
+          achievementLifecycleState: S.optional(S.String),
+          kind: S.optional(S.String),
+          description: S.optional(S.String),
+          formattedTotalSteps: S.optional(S.String),
+          revealedIconUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "AchievementDefinition" });
     case 2:
@@ -2767,9 +2767,9 @@ function __c17(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(274, __c17, 2),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          items: __S(274, __c17, 2),
         }),
       ).annotate({ identifier: "AchievementDefinitionsListResponse" });
   }
@@ -2780,11 +2780,11 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           playerId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2796,13 +2796,13 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           experiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
-          currentSteps: S.optional(S.Number),
-          id: S.optional(S.String),
-          achievementState: S.optional(S.String),
-          formattedCurrentStepsString: S.optional(S.String),
           lastUpdatedTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          id: S.optional(S.String),
+          formattedCurrentStepsString: S.optional(S.String),
+          kind: S.optional(S.String),
+          achievementState: S.optional(S.String),
+          currentSteps: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PlayerAchievement" });
     case 2:
@@ -2810,8 +2810,8 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
           items: __S(290, __c18, 2),
         }),
       ).annotate({ identifier: "PlayerAchievementListResponse" });
@@ -2823,8 +2823,8 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          language: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          language: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2838,8 +2838,8 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           items: __S(321, __c20, 1),
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerEventListResponse" });
   }
@@ -2849,11 +2849,11 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          formattedNumEvents: S.optional(S.String),
-          kind: S.optional(S.String),
           numEvents: S.optional(S.BigInt.pipe(T.BigIntString())),
-          playerId: S.optional(S.String),
+          formattedNumEvents: S.optional(S.String),
           definitionId: S.optional(S.String),
+          playerId: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerEvent" });
     case 1:
@@ -2882,9 +2882,9 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          experiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
           category: S.optional(S.String),
+          experiencePoints: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Category" });
     case 2:
@@ -2892,9 +2892,9 @@ function __c21(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           items: __S(338, __c21, 2),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "CategoryListResponse" });
   }
@@ -2905,9 +2905,9 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2928,14 +2928,14 @@ function __c22(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          isDefaultImageUrl: S.optional(S.Boolean),
-          imageUrl: S.optional(S.String),
-          displayName: S.optional(S.String),
-          childEvents: S.optional(__S(354, __c22, 2)),
-          description: S.optional(S.String),
           id: S.optional(S.String),
+          kind: S.optional(S.String),
+          description: S.optional(S.String),
+          isDefaultImageUrl: S.optional(S.Boolean),
+          childEvents: S.optional(__S(354, __c22, 2)),
+          imageUrl: S.optional(S.String),
           visibility: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventDefinition" });
     case 4:
@@ -2943,9 +2943,9 @@ function __c22(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           items: __S(356, __c22, 4),
           kind: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventDefinitionListResponse" });
   }
@@ -2957,8 +2957,8 @@ function __c23(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2972,9 +2972,9 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           items: __S(369, __c23, 1),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeaderboardListResponse" });
   }
@@ -2985,10 +2985,10 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          collection: S.String.pipe(T.Label()),
-          language: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          collection: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
+          language: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3015,12 +3015,12 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          language: S.optional(S.String.pipe(T.Query())),
           timeSpan: S.String.pipe(T.Query()),
-          collection: S.String.pipe(T.Label()),
+          language: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          leaderboardId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          leaderboardId: S.String.pipe(T.Label()),
+          collection: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3036,15 +3036,15 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          formattedScore: S.optional(S.String),
           formattedScoreRank: S.optional(S.String),
-          player: S.optional(__S(115, __c7, 3)),
-          scoreTag: S.optional(S.String),
           kind: S.optional(S.String),
-          timeSpan: S.optional(S.String),
-          scoreRank: S.optional(S.BigInt.pipe(T.BigIntString())),
+          scoreTag: S.optional(S.String),
           writeTimestampMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          scoreRank: S.optional(S.BigInt.pipe(T.BigIntString())),
+          player: S.optional(__S(115, __c7, 3)),
+          timeSpan: S.optional(S.String),
           scoreValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          formattedScore: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeaderboardEntry" });
     case 1:
@@ -3052,11 +3052,11 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          prevPageToken: S.optional(S.String),
-          items: __S(417, __c26, 1),
-          nextPageToken: S.optional(S.String),
           playerScore: S.optional(__S(416, __c26, 0)),
+          prevPageToken: S.optional(S.String),
           numScores: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nextPageToken: S.optional(S.String),
+          items: __S(417, __c26, 1),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeaderboardScores" });
@@ -3069,8 +3069,8 @@ function __c27(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
           playerId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
           language: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3085,9 +3085,9 @@ function __c27(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
           items: __S(433, __c27, 1),
+          nextPageToken: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "SnapshotListResponse" });
   }
@@ -3098,14 +3098,14 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resultsAbove: S.optional(S.Number.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          returnTopIfAbsent: S.optional(S.Boolean.pipe(T.Query())),
-          collection: S.String.pipe(T.Label()),
-          leaderboardId: S.String.pipe(T.Label()),
-          language: S.optional(S.String.pipe(T.Query())),
           timeSpan: S.String.pipe(T.Query()),
+          returnTopIfAbsent: S.optional(S.Boolean.pipe(T.Query())),
+          resultsAbove: S.optional(S.Number.pipe(T.Query())),
+          language: S.optional(S.String.pipe(T.Query())),
+          collection: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          leaderboardId: S.String.pipe(T.Label()),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3139,8 +3139,8 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           updateCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
           definitionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventUpdateRequest" });
@@ -3149,8 +3149,8 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           periodEndMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
           periodStartMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "EventPeriodRange" });
@@ -3169,8 +3169,8 @@ function __c30(j: number): any {
         S.Struct({
           requestId: S.optional(S.BigInt.pipe(T.BigIntString())),
           currentTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
-          kind: S.optional(S.String),
           timePeriods: S.optional(__S(484, __c30, 4)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventRecordRequest" });
     case 6:
@@ -3192,30 +3192,30 @@ function __c30(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          eventId: S.optional(S.String),
           failureCause: S.optional(S.String),
           kind: S.optional(S.String),
-          range: S.optional(__S(482, __c30, 2)),
         }),
-      ).annotate({ identifier: "EventBatchRecordFailure" });
+      ).annotate({ identifier: "EventRecordFailure" });
     case 8:
       return S.Array(__S(487, __c30, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
+          range: S.optional(__S(482, __c30, 2)),
           kind: S.optional(S.String),
           failureCause: S.optional(S.String),
-          eventId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EventRecordFailure" });
+      ).annotate({ identifier: "EventBatchRecordFailure" });
     case 10:
       return S.Array(__S(489, __c30, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          batchFailures: S.optional(__S(488, __c30, 8)),
-          kind: S.optional(S.String),
-          eventFailures: S.optional(__S(490, __c30, 10)),
+          eventFailures: S.optional(__S(488, __c30, 8)),
+          batchFailures: S.optional(__S(490, __c30, 10)),
           playerEvents: S.optional(__S(321, __c20, 1)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventUpdateResponse" });
   }
@@ -3273,8 +3273,8 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currentState: S.optional(S.String),
           kind: S.optional(S.String),
+          currentState: S.optional(S.String),
         }),
       ).annotate({ identifier: "AchievementRevealResponse" });
   }
@@ -3285,8 +3285,8 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          steps: S.Number.pipe(T.Query()),
           achievementId: S.String.pipe(T.Label()),
+          steps: S.Number.pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3298,9 +3298,9 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          newlyUnlocked: S.optional(S.Boolean),
           currentSteps: S.optional(S.Number),
           kind: S.optional(S.String),
+          newlyUnlocked: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AchievementSetStepsAtLeastResponse" });
   }
@@ -3310,10 +3310,10 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           scoreTag: S.optional(S.String),
-          signature: S.optional(S.String),
+          kind: S.optional(S.String),
           score: S.optional(S.BigInt.pipe(T.BigIntString())),
+          signature: S.optional(S.String),
           leaderboardId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScoreSubmission" });
@@ -3322,8 +3322,8 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scores: S.optional(__S(561, __c35, 1)),
           kind: S.optional(S.String),
+          scores: S.optional(__S(561, __c35, 1)),
         }),
       ).annotate({ identifier: "PlayerScoreSubmissionList" });
     case 3:
@@ -3358,11 +3358,11 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeSpan: S.optional(S.String),
           formattedScore: S.optional(S.String),
+          kind: S.optional(S.String),
           scoreTag: S.optional(S.String),
           score: S.optional(S.BigInt.pipe(T.BigIntString())),
-          kind: S.optional(S.String),
+          timeSpan: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerScore" });
     case 1:
@@ -3370,12 +3370,12 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          formattedScore: S.optional(S.String),
           kind: S.optional(S.String),
-          scoreTag: S.optional(S.String),
           leaderboardId: S.optional(S.String),
           unbeatenScores: S.optional(__S(577, __c36, 1)),
+          formattedScore: S.optional(S.String),
           beatenScoreTimeSpans: S.optional(__S(832, __c52, 0)),
+          scoreTag: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerScoreResponse" });
   }
@@ -3386,10 +3386,10 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          language: S.optional(S.String.pipe(T.Query())),
           score: S.BigInt.pipe(T.BigIntString()).pipe(T.Query()),
-          leaderboardId: S.String.pipe(T.Label()),
           scoreTag: S.optional(S.String.pipe(T.Query())),
+          leaderboardId: S.String.pipe(T.Label()),
+          language: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3405,45 +3405,45 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          category: S.optional(S.String),
-          source: S.optional(S.String),
+          boolValue: S.optional(S.Boolean),
+          doubleValue: S.optional(S.Number),
+          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
+          stringValue: S.optional(S.String),
+          durationValue: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DeveloperIntegrityVerdict" });
+      ).annotate({ identifier: "PropertyValue" });
     case 1:
-      return S.Array(__S(608, __c38, 0));
+      return S.Record(S.String, __S(608, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          doubleValue: S.optional(S.Number),
-          durationValue: S.optional(S.String),
-          intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
-          stringValue: S.optional(S.String),
-          boolValue: S.optional(S.Boolean),
+          eventProperties: S.optional(__S(609, __c38, 1)),
+          eventName: S.optional(S.String),
+          eventId: S.optional(S.String),
+          eventTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PropertyValue" });
+      ).annotate({ identifier: "PlayerGameEvent" });
     case 3:
-      return S.Record(S.String, __S(610, __c38, 2));
+      return S.Array(__S(610, __c38, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          eventTime: S.optional(S.String),
-          eventProperties: S.optional(__S(611, __c38, 3)),
-          eventName: S.optional(S.String),
-          eventId: S.optional(S.String),
+          description: S.optional(S.String),
+          source: S.optional(S.String),
+          category: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PlayerGameEvent" });
+      ).annotate({ identifier: "DeveloperIntegrityVerdict" });
     case 5:
       return S.Array(__S(612, __c38, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
+          events: S.optional(__S(611, __c38, 3)),
           requestTime: S.optional(S.String),
-          integrityVerdicts: S.optional(__S(609, __c38, 1)),
           salt: S.optional(S.String),
-          packageName: S.optional(S.String),
           droidGuardBlob: S.optional(S.String),
-          events: S.optional(__S(613, __c38, 5)),
+          integrityVerdicts: S.optional(__S(613, __c38, 5)),
+          packageName: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchRecordEventsRequest" });
     case 7:
@@ -3469,9 +3469,9 @@ function __c38(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(617, __c38, 9)),
           code: S.optional(S.Number),
           message: S.optional(S.String),
+          details: S.optional(__S(617, __c38, 9)),
         }),
       ).annotate({ identifier: "Status" });
     case 11:
@@ -3490,8 +3490,8 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sessionId: S.optional(S.String),
           persona: S.optional(S.String),
+          sessionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UnlinkPersonaRequest" });
     case 1:
@@ -3541,22 +3541,22 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
+          requestId: S.optional(S.BigInt.pipe(T.BigIntString())),
           steps: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GamesAchievementSetStepsAtLeast" });
+      ).annotate({ identifier: "GamesAchievementIncrement" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           steps: S.optional(S.Number),
-          requestId: S.optional(S.BigInt.pipe(T.BigIntString())),
           kind: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GamesAchievementIncrement" });
+      ).annotate({ identifier: "GamesAchievementSetStepsAtLeast" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          setStepsAtLeastPayload: S.optional(__S(656, __c41, 0)),
-          incrementPayload: S.optional(__S(657, __c41, 1)),
+          incrementPayload: S.optional(__S(656, __c41, 0)),
+          setStepsAtLeastPayload: S.optional(__S(657, __c41, 1)),
           updateType: S.optional(S.String),
           achievementId: S.optional(S.String),
           kind: S.optional(S.String),
@@ -3567,8 +3567,8 @@ function __c41(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          updates: S.optional(__S(659, __c41, 3)),
           kind: S.optional(S.String),
+          updates: S.optional(__S(659, __c41, 3)),
         }),
       ).annotate({ identifier: "AchievementUpdateMultipleRequest" });
     case 5:
@@ -3589,12 +3589,12 @@ function __c41(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          updateOccurred: S.optional(S.Boolean),
-          newlyUnlocked: S.optional(S.Boolean),
           kind: S.optional(S.String),
-          achievementId: S.optional(S.String),
-          currentState: S.optional(S.String),
           currentSteps: S.optional(S.Number),
+          currentState: S.optional(S.String),
+          updateOccurred: S.optional(S.Boolean),
+          achievementId: S.optional(S.String),
+          newlyUnlocked: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AchievementUpdateResponse" });
     case 7:
@@ -3602,8 +3602,8 @@ function __c41(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          updatedAchievements: S.optional(__S(663, __c41, 7)),
           kind: S.optional(S.String),
+          updatedAchievements: S.optional(__S(663, __c41, 7)),
         }),
       ).annotate({ identifier: "AchievementUpdateMultipleResponse" });
   }
@@ -3626,9 +3626,9 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          player_id: S.optional(S.String),
-          kind: S.optional(S.String),
           alternate_player_id: S.optional(S.String),
+          kind: S.optional(S.String),
+          player_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplicationVerifyResponse" });
   }
@@ -3651,8 +3651,8 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apiVersion: S.optional(S.String),
           revisionStatus: S.optional(S.String),
+          apiVersion: S.optional(S.String),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "RevisionCheckResponse" });
@@ -3664,8 +3664,8 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          sessionId: S.String.pipe(T.Label()),
           applicationIds: S.optional(__S(720, __c45, 0).pipe(T.Query())),
+          sessionId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3695,9 +3695,9 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          multiPlayerPersona: S.optional(S.Boolean),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expireTime: S.optional(S.String),
+          multiPlayerPersona: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RecallToken" });
   }
@@ -3719,8 +3719,8 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          packageName: S.optional(S.String.pipe(T.Query())),
           persona: S.optional(S.String.pipe(T.Query())),
+          packageName: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3753,9 +3753,9 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          recallSessionId: S.optional(S.String.pipe(T.Query())),
-          packageName: S.optional(S.String.pipe(T.Query())),
           persona: S.optional(S.String.pipe(T.Query())),
+          packageName: S.optional(S.String.pipe(T.Query())),
+          recallSessionId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3772,8 +3772,8 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          language: S.optional(S.String.pipe(T.Query())),
           platformType: S.optional(S.String.pipe(T.Query())),
+          language: S.optional(S.String.pipe(T.Query())),
           applicationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3786,84 +3786,84 @@ function __c51(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          url: S.optional(S.String),
-          height: S.optional(S.Number),
-          width: S.optional(S.Number),
-          kind: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ImageAsset" });
-    case 2:
-      return S.Array(__S(817, __c51, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
+          primary: S.optional(S.String),
           kind: S.optional(S.String),
           secondary: S.optional(S.String),
-          primary: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplicationCategory" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.String),
-          itunesAppId: S.optional(S.String),
-          preferredForIphone: S.optional(S.Boolean),
-          supportIpad: S.optional(S.Boolean),
-          preferredForIpad: S.optional(S.Boolean),
-          supportIphone: S.optional(S.Boolean),
-          bundleIdentifier: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstanceIosDetails" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          packageName: S.optional(S.String),
-          kind: S.optional(S.String),
-          enablePiracyCheck: S.optional(S.Boolean),
-          preferred: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "InstanceAndroidDetails" });
-    case 6:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           launchUrl: S.optional(S.String),
-          preferred: S.optional(S.Boolean),
           kind: S.optional(S.String),
+          preferred: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "InstanceWebDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          supportIphone: S.optional(S.Boolean),
+          preferredForIpad: S.optional(S.Boolean),
+          itunesAppId: S.optional(S.String),
+          supportIpad: S.optional(S.Boolean),
+          bundleIdentifier: S.optional(S.String),
+          preferredForIphone: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InstanceIosDetails" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          preferred: S.optional(S.Boolean),
+          enablePiracyCheck: S.optional(S.Boolean),
+          kind: S.optional(S.String),
+          packageName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InstanceAndroidDetails" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          webInstance: S.optional(__S(818, __c51, 2)),
+          turnBasedPlay: S.optional(S.Boolean),
+          iosInstance: S.optional(__S(819, __c51, 3)),
+          acquisitionUri: S.optional(S.String),
+          kind: S.optional(S.String),
+          name: S.optional(S.String),
+          platformType: S.optional(S.String),
+          realtimePlay: S.optional(S.Boolean),
+          androidInstance: S.optional(__S(820, __c51, 4)),
+        }),
+      ).annotate({ identifier: "Instance" });
+    case 6:
+      return S.Array(__S(821, __c51, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          acquisitionUri: S.optional(S.String),
           kind: S.optional(S.String),
-          realtimePlay: S.optional(S.Boolean),
+          url: S.optional(S.String),
           name: S.optional(S.String),
-          turnBasedPlay: S.optional(S.Boolean),
-          iosInstance: S.optional(__S(820, __c51, 4)),
-          androidInstance: S.optional(__S(821, __c51, 5)),
-          webInstance: S.optional(__S(822, __c51, 6)),
-          platformType: S.optional(S.String),
+          width: S.optional(S.Number),
+          height: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Instance" });
+      ).annotate({ identifier: "ImageAsset" });
     case 8:
       return S.Array(__S(823, __c51, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          assets: S.optional(__S(818, __c51, 2)),
-          author: S.optional(S.String),
-          kind: S.optional(S.String),
+          name: S.optional(S.String),
           leaderboard_count: S.optional(S.Number),
           enabledFeatures: S.optional(__S(832, __c52, 0)),
-          name: S.optional(S.String),
-          category: S.optional(__S(819, __c51, 3)),
           themeColor: S.optional(S.String),
+          category: S.optional(__S(817, __c51, 1)),
           achievement_count: S.optional(S.Number),
-          instances: S.optional(__S(824, __c51, 8)),
           id: S.optional(S.String),
           lastUpdatedTimestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          kind: S.optional(S.String),
+          description: S.optional(S.String),
+          instances: S.optional(__S(822, __c51, 6)),
+          assets: S.optional(__S(824, __c51, 8)),
+          author: S.optional(S.String),
         }),
       ).annotate({ identifier: "Application" });
   }

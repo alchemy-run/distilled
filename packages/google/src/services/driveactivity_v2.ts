@@ -129,25 +129,28 @@ export interface ConsolidationStrategy {
 export interface QueryDriveActivityRequest {
   /** The minimum number of activities desired in the response; the server attempts to return at least this quantity. The server may also return fewer activities if it has a partial response ready before the request times out. If not set, a default value is used. */
   pageSize?: number | undefined;
-  /** The token identifies which page of results to return. Set this to the next_page_token value returned from a previous query to obtain the following page of results. If not set, the first page of results is returned. */
-  pageToken?: string | undefined;
-  /** Details on how to consolidate related actions that make up the activity. If not set, then related actions aren't consolidated. */
-  consolidationStrategy?: ConsolidationStrategy | undefined;
-  /** Return activities for this Drive item. The format is `items/ITEM_ID`. */
-  itemName?: string | undefined;
   /** The filtering for items returned from this query request. The format of the filter string is a sequence of expressions, joined by an optional "AND", where each expression is of the form "field operator value". Supported fields: - `time`: Uses numerical operators on date values either in terms of milliseconds since Jan 1, 1970 or in RFC 3339 format. Examples: - `time > 1452409200000 AND time <= 1492812924310` - `time >= "2016-01-10T01:02:03-05:00"` - `detail.action_detail_case`: Uses the "has" operator (:) and either a singular value or a list of allowed action types enclosed in parentheses, separated by a space. To exclude a result from the response, prepend a hyphen (`-`) to the beginning of the filter string. Examples: - `detail.action_detail_case:RENAME` - `detail.action_detail_case:(CREATE RESTORE)` - `-detail.action_detail_case:MOVE` */
   filter?: string | undefined;
+  /** Return activities for this Drive item. The format is `items/ITEM_ID`. */
+  itemName?: string | undefined;
+  /** The token identifies which page of results to return. Set this to the next_page_token value returned from a previous query to obtain the following page of results. If not set, the first page of results is returned. */
+  pageToken?: string | undefined;
   /** Return activities for this Drive folder, plus all children and descendants. The format is `items/ITEM_ID`. */
   ancestorName?: string | undefined;
+  /** Details on how to consolidate related actions that make up the activity. If not set, then related actions aren't consolidated. */
+  consolidationStrategy?: ConsolidationStrategy | undefined;
 }
 export interface QueryActivityRequest extends QueryDriveActivityRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
-/** A Drive item which is a file. */
-export type DriveFile = Legacy;
-/** This item is deprecated; please see `DriveFile` instead. */
-export type File = Legacy;
+/** Information about time ranges. */
+export interface TimeRange {
+  /** The start of the time range. */
+  startTime?: string | undefined;
+  /** The end of the time range. */
+  endTime?: string | undefined;
+}
 export type DriveFolderTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "MY_DRIVE_ROOT"
@@ -158,6 +161,8 @@ export interface DriveFolder {
   /** The type of Drive folder. */
   type?: DriveFolderTypeEnum | undefined;
 }
+/** A Drive item which is a file. */
+export type DriveFile = Legacy;
 export type FolderTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "MY_DRIVE_ROOT"
@@ -170,10 +175,30 @@ export interface Folder {
 }
 /** This item is deprecated; please see `DriveReference` instead. */
 export interface TeamDriveReference {
-  /** This field is deprecated; please see `DriveReference.title` instead. */
-  title?: string | undefined;
   /** This field is deprecated; please see `DriveReference.name` instead. */
   name?: string | undefined;
+  /** This field is deprecated; please see `DriveReference.title` instead. */
+  title?: string | undefined;
+}
+/** A known user. */
+export interface KnownUser {
+  /** True if this is the user making the request. */
+  isCurrentUser?: boolean | undefined;
+  /** The identifier for this user that can be used with the People API to get more information. The format is `people/ACCOUNT_ID`. See https://developers.google.com/people/. */
+  personName?: string | undefined;
+}
+/** A user whose account has since been deleted. */
+export type DeletedUser = Legacy;
+/** A user about whom nothing is currently known. */
+export type UnknownUser = Legacy;
+/** Information about an end user. */
+export interface User {
+  /** A known user. */
+  knownUser?: KnownUser | undefined;
+  /** A user whose account has since been deleted. */
+  deletedUser?: Legacy | undefined;
+  /** A user about whom nothing is currently known. */
+  unknownUser?: Legacy | undefined;
 }
 /** Information about a domain. */
 export interface Domain {
@@ -184,80 +209,62 @@ export interface Domain {
 }
 /** A lightweight reference to a shared drive. */
 export interface DriveReference {
-  /** The title of the shared drive. */
-  title?: string | undefined;
   /** The resource name of the shared drive. The format is `COLLECTION_ID/DRIVE_ID`. Clients should not assume a specific collection ID for this resource name. */
   name?: string | undefined;
-}
-/** A user about whom nothing is currently known. */
-export type UnknownUser = Legacy;
-/** A known user. */
-export interface KnownUser {
-  /** True if this is the user making the request. */
-  isCurrentUser?: boolean | undefined;
-  /** The identifier for this user that can be used with the People API to get more information. The format is `people/ACCOUNT_ID`. See https://developers.google.com/people/. */
-  personName?: string | undefined;
-}
-/** A user whose account has since been deleted. */
-export type DeletedUser = Legacy;
-/** Information about an end user. */
-export interface User {
-  /** A user about whom nothing is currently known. */
-  unknownUser?: Legacy | undefined;
-  /** A known user. */
-  knownUser?: KnownUser | undefined;
-  /** A user whose account has since been deleted. */
-  deletedUser?: Legacy | undefined;
+  /** The title of the shared drive. */
+  title?: string | undefined;
 }
 /** Information about the owner of a Drive item. */
 export interface Owner {
   /** This field is deprecated; please use the `drive` field instead. */
   teamDrive?: TeamDriveReference | undefined;
+  /** The user that owns the Drive item. */
+  user?: User | undefined;
   /** The domain of the Drive item owner. */
   domain?: Domain | undefined;
   /** The drive that owns the item. */
   drive?: DriveReference | undefined;
-  /** The user that owns the Drive item. */
-  user?: User | undefined;
 }
+/** This item is deprecated; please see `DriveFile` instead. */
+export type File = Legacy;
 /** A Drive item, such as a file or folder. */
 export interface DriveItem {
-  /** The Drive item is a file. */
-  driveFile?: Legacy | undefined;
-  /** This field is deprecated; please use the `driveFile` field instead. */
-  file?: Legacy | undefined;
-  /** The title of the Drive item. */
-  title?: string | undefined;
   /** The Drive item is a folder. Includes information about the type of folder. */
   driveFolder?: DriveFolder | undefined;
+  /** The Drive item is a file. */
+  driveFile?: Legacy | undefined;
   /** This field is deprecated; please use the `driveFolder` field instead. */
   folder?: Folder | undefined;
   /** The target Drive item. The format is `items/ITEM_ID`. */
   name?: string | undefined;
+  /** The title of the Drive item. */
+  title?: string | undefined;
   /** Information about the owner of this Drive item. */
   owner?: Owner | undefined;
+  /** This field is deprecated; please use the `driveFile` field instead. */
+  file?: Legacy | undefined;
   /** The MIME type of the Drive item. See https://developers.google.com/workspace/drive/v3/web/mime-types. */
   mimeType?: string | undefined;
+}
+/** A comment on a file. */
+export interface FileComment {
+  /** The comment in the discussion thread. This identifier is an opaque string compatible with the Drive API; see https://developers.google.com/workspace/drive/v3/reference/comments/get */
+  legacyCommentId?: string | undefined;
+  /** The link to the discussion thread containing this comment, for example, `https://docs.google.com/DOCUMENT_ID/edit?disco=THREAD_ID`. */
+  linkToDiscussion?: string | undefined;
+  /** The Drive item containing this comment. */
+  parent?: DriveItem | undefined;
+  /** The discussion thread to which the comment was added. This identifier is an opaque string compatible with the Drive API and references the first comment in a discussion; see https://developers.google.com/workspace/drive/v3/reference/comments/get */
+  legacyDiscussionId?: string | undefined;
 }
 /** This item is deprecated; please see `Drive` instead. */
 export interface TeamDrive {
   /** This field is deprecated; please see `Drive.name` instead. */
   name?: string | undefined;
-  /** This field is deprecated; please see `Drive.title` instead. */
-  title?: string | undefined;
   /** This field is deprecated; please see `Drive.root` instead. */
   root?: DriveItem | undefined;
-}
-/** A comment on a file. */
-export interface FileComment {
-  /** The link to the discussion thread containing this comment, for example, `https://docs.google.com/DOCUMENT_ID/edit?disco=THREAD_ID`. */
-  linkToDiscussion?: string | undefined;
-  /** The comment in the discussion thread. This identifier is an opaque string compatible with the Drive API; see https://developers.google.com/workspace/drive/v3/reference/comments/get */
-  legacyCommentId?: string | undefined;
-  /** The discussion thread to which the comment was added. This identifier is an opaque string compatible with the Drive API and references the first comment in a discussion; see https://developers.google.com/workspace/drive/v3/reference/comments/get */
-  legacyDiscussionId?: string | undefined;
-  /** The Drive item containing this comment. */
-  parent?: DriveItem | undefined;
+  /** This field is deprecated; please see `Drive.title` instead. */
+  title?: string | undefined;
 }
 /** Information about a shared drive. */
 export interface Drive {
@@ -270,30 +277,22 @@ export interface Drive {
 }
 /** Information about the target of activity. For more information on how activity history is shared with users, see [Activity history visibility](https://developers.google.com/workspace/drive/activity/v2#activityhistory). */
 export interface Target {
-  /** This field is deprecated; please use the `drive` field instead. */
-  teamDrive?: TeamDrive | undefined;
-  /** The target is a Drive item. */
-  driveItem?: DriveItem | undefined;
   /** The target is a comment on a Drive file. */
   fileComment?: FileComment | undefined;
+  /** This field is deprecated; please use the `drive` field instead. */
+  teamDrive?: TeamDrive | undefined;
   /** The target is a shared drive. */
   drive?: Drive | undefined;
+  /** The target is a Drive item. */
+  driveItem?: DriveItem | undefined;
 }
-export type TargetList = Array<Target>;
-/** Information about time ranges. */
-export interface TimeRange {
-  /** The start of the time range. */
-  startTime?: string | undefined;
-  /** The end of the time range. */
-  endTime?: string | undefined;
-}
+/** Empty message representing an administrator. */
+export type Administrator = Legacy;
 /** Information about an impersonation, where an admin acts on behalf of an end user. Information about the acting admin is not currently available. */
 export interface Impersonation {
   /** The impersonated user. */
   impersonatedUser?: User | undefined;
 }
-/** Empty message representing an administrator. */
-export type Administrator = Legacy;
 /** Empty message representing an anonymous user or indicating the authenticated user should be anonymized. */
 export type AnonymousUser = Legacy;
 export type SystemEventTypeEnum = "TYPE_UNSPECIFIED" | "USER_DELETION" | "TRASH_AUTO_PURGE";
@@ -304,38 +303,16 @@ export interface SystemEvent {
 }
 /** The actor of a Drive activity. */
 export interface Actor {
-  /** An account acting on behalf of another. */
-  impersonation?: Impersonation | undefined;
+  /** An end user. */
+  user?: User | undefined;
   /** An administrator. */
   administrator?: Legacy | undefined;
+  /** An account acting on behalf of another. */
+  impersonation?: Impersonation | undefined;
   /** An anonymous user. */
   anonymous?: Legacy | undefined;
   /** A non-user actor (i.e. system triggered). */
   system?: SystemEvent | undefined;
-  /** An end user. */
-  user?: User | undefined;
-}
-export type ApplicationReferenceTypeEnum = "UNSPECIFIED_REFERENCE_TYPE" | "LINK" | "DISCUSS";
-/** Activity in applications other than Drive. */
-export interface ApplicationReference {
-  /** The reference type corresponding to this event. */
-  type?: ApplicationReferenceTypeEnum | undefined;
-}
-export type AssignmentSubtypeEnum =
-  | "SUBTYPE_UNSPECIFIED"
-  | "ADDED"
-  | "DELETED"
-  | "REPLY_ADDED"
-  | "REPLY_DELETED"
-  | "RESOLVED"
-  | "REOPENED"
-  | "REASSIGNED";
-/** A comment with an assignment. */
-export interface Assignment {
-  /** The sub-type of this event. */
-  subtype?: AssignmentSubtypeEnum | undefined;
-  /** The user to whom the comment was assigned. */
-  assignedUser?: User | undefined;
 }
 export type SuggestionSubtypeEnum =
   | "SUBTYPE_UNSPECIFIED"
@@ -352,7 +329,22 @@ export interface Suggestion {
   /** The sub-type of this event. */
   subtype?: SuggestionSubtypeEnum | undefined;
 }
-export type UserList_ = Array<User>;
+export type AssignmentSubtypeEnum =
+  | "SUBTYPE_UNSPECIFIED"
+  | "ADDED"
+  | "DELETED"
+  | "REPLY_ADDED"
+  | "REPLY_DELETED"
+  | "RESOLVED"
+  | "REOPENED"
+  | "REASSIGNED";
+/** A comment with an assignment. */
+export interface Assignment {
+  /** The user to whom the comment was assigned. */
+  assignedUser?: User | undefined;
+  /** The sub-type of this event. */
+  subtype?: AssignmentSubtypeEnum | undefined;
+}
 export type PostSubtypeEnum =
   | "SUBTYPE_UNSPECIFIED"
   | "ADDED"
@@ -366,116 +358,77 @@ export interface Post {
   /** The sub-type of this event. */
   subtype?: PostSubtypeEnum | undefined;
 }
+export type UserList_ = Array<User>;
 /** A change about comments on an object. */
 export interface Comment {
-  /** A change on an assignment. */
-  assignment?: Assignment | undefined;
   /** A change on a suggestion. */
   suggestion?: Suggestion | undefined;
-  /** Users who are mentioned in this comment. */
-  mentionedUsers?: UserList_ | undefined;
+  /** A change on an assignment. */
+  assignment?: Assignment | undefined;
   /** A change on a regular posted comment. */
   post?: Post | undefined;
-}
-/** An empty message indicating an object was edited. */
-export type Edit = Legacy;
-export type RestoreTypeEnum = "TYPE_UNSPECIFIED" | "UNTRASH";
-/** A deleted object was restored. */
-export interface Restore {
-  /** The type of restore action taken. */
-  type?: RestoreTypeEnum | undefined;
+  /** Users who are mentioned in this comment. */
+  mentionedUsers?: UserList_ | undefined;
 }
 /** A lightweight reference to a Drive item, such as a file or folder. */
 export interface DriveItemReference {
-  /** This field is deprecated; please use the `driveFile` field instead. */
-  file?: Legacy | undefined;
-  /** The Drive item is a file. */
-  driveFile?: Legacy | undefined;
-  /** The Drive item is a folder. Includes information about the type of folder. */
-  driveFolder?: DriveFolder | undefined;
-  /** The target Drive item. The format is `items/ITEM_ID`. */
-  name?: string | undefined;
   /** This field is deprecated; please use the `driveFolder` field instead. */
   folder?: Folder | undefined;
   /** The title of the Drive item. */
   title?: string | undefined;
+  /** This field is deprecated; please use the `driveFile` field instead. */
+  file?: Legacy | undefined;
+  /** The Drive item is a file. */
+  driveFile?: Legacy | undefined;
+  /** The target Drive item. The format is `items/ITEM_ID`. */
+  name?: string | undefined;
+  /** The Drive item is a folder. Includes information about the type of folder. */
+  driveFolder?: DriveFolder | undefined;
 }
 /** A lightweight reference to the target of activity. */
 export interface TargetReference {
-  /** The target is a Drive item. */
-  driveItem?: DriveItemReference | undefined;
   /** The target is a shared drive. */
   drive?: DriveReference | undefined;
+  /** The target is a Drive item. */
+  driveItem?: DriveItemReference | undefined;
   /** This field is deprecated; please use the `drive` field instead. */
   teamDrive?: TeamDriveReference | undefined;
-}
-export type TargetReferenceList = Array<TargetReference>;
-/** An object was moved. */
-export interface Move {
-  /** The added parent object(s). */
-  addedParents?: TargetReferenceList | undefined;
-  /** The removed parent object(s). */
-  removedParents?: TargetReferenceList | undefined;
 }
 /** An object was created by copying an existing object. */
 export interface Copy {
   /** The original object. */
   originalObject?: TargetReference | undefined;
 }
-/** An object was created from scratch. */
-export type New = Legacy;
 /** An object was uploaded into Drive. */
 export type Upload = Legacy;
+/** An object was created from scratch. */
+export type New = Legacy;
 /** An object was created. */
 export interface Create {
   /** If present, indicates the object was created by copying an existing Drive object. */
   copy?: Copy | undefined;
-  /** If present, indicates the object was newly created (e.g. as a blank document), not derived from a Drive object or external object. */
-  new?: Legacy | undefined;
   /** If present, indicates the object originated externally and was uploaded to Drive. */
   upload?: Legacy | undefined;
-}
-export type DataLeakPreventionChangeTypeEnum = "TYPE_UNSPECIFIED" | "FLAGGED" | "CLEARED";
-/** A change in the object's data leak prevention status. */
-export interface DataLeakPreventionChange {
-  /** The type of Data Leak Prevention (DLP) change. */
-  type?: DataLeakPreventionChangeTypeEnum | undefined;
-}
-export type DeleteTypeEnum = "TYPE_UNSPECIFIED" | "TRASH" | "PERMANENT_DELETE";
-/** An object was deleted. */
-export interface Delete {
-  /** The type of delete action taken. */
-  type?: DeleteTypeEnum | undefined;
-}
-/** An object was renamed. */
-export interface Rename {
-  /** The new title of the drive object. */
-  newTitle?: string | undefined;
-  /** The previous title of the drive object. */
-  oldTitle?: string | undefined;
-}
-/** Wrapper for User Field value. */
-export interface SingleUser {
-  /** User value as email. */
-  value?: string | undefined;
-}
-export type SingleUserList = Array<SingleUser>;
-/** Wrapper for UserList Field value. */
-export interface UserList {
-  /** User values. */
-  values?: SingleUserList | undefined;
-}
-/** Wrapper for Selection Field value as combined value/display_name pair for selected choice. */
-export interface Selection {
-  /** Selection value as Field Choice ID. */
-  value?: string | undefined;
-  /** Selection value as human-readable display string. */
-  displayName?: string | undefined;
+  /** If present, indicates the object was newly created (e.g. as a blank document), not derived from a Drive object or external object. */
+  new?: Legacy | undefined;
 }
 /** Wrapper for Date Field value. */
 export interface Driveactivity_Date {
   /** Date value. */
   value?: string | undefined;
+}
+/** Wrapper for Selection Field value as combined value/display_name pair for selected choice. */
+export interface Selection {
+  /** Selection value as human-readable display string. */
+  displayName?: string | undefined;
+  /** Selection value as Field Choice ID. */
+  value?: string | undefined;
+}
+export type SelectionList_ = Array<Selection>;
+/** Wrapper for SelectionList Field value. */
+export interface SelectionList {
+  /** Selection values. */
+  values?: SelectionList_ | undefined;
 }
 /** Wrapper for Text Field value. */
 export interface Text {
@@ -493,39 +446,44 @@ export interface Integer {
   /** Integer value. */
   value?: bigint | undefined;
 }
-export type SelectionList_ = Array<Selection>;
-/** Wrapper for SelectionList Field value. */
-export interface SelectionList {
-  /** Selection values. */
-  values?: SelectionList_ | undefined;
+/** Wrapper for User Field value. */
+export interface SingleUser {
+  /** User value as email. */
+  value?: string | undefined;
+}
+export type SingleUserList = Array<SingleUser>;
+/** Wrapper for UserList Field value. */
+export interface UserList {
+  /** User values. */
+  values?: SingleUserList | undefined;
 }
 /** Contains a value of a Field. */
 export interface FieldValue {
-  /** User List Field value. */
-  userList?: UserList | undefined;
-  /** Selection Field value. */
-  selection?: Selection | undefined;
   /** Date Field value. */
   date?: Driveactivity_Date | undefined;
-  /** User Field value. */
-  user?: SingleUser | undefined;
+  /** Selection List Field value. */
+  selectionList?: SelectionList | undefined;
   /** Text List Field value. */
   textList?: TextList | undefined;
   /** Integer Field value. */
   integer?: Integer | undefined;
-  /** Selection List Field value. */
-  selectionList?: SelectionList | undefined;
   /** Text Field value. */
   text?: Text | undefined;
+  /** User List Field value. */
+  userList?: UserList | undefined;
+  /** User Field value. */
+  user?: SingleUser | undefined;
+  /** Selection Field value. */
+  selection?: Selection | undefined;
 }
 /** Change to a Field value. */
 export interface FieldValueChange {
-  /** The human-readable display name for this field. */
-  displayName?: string | undefined;
   /** The value that was previously set on the field. If not present, the field was newly set. At least one of {old_value|new_value} is always set. */
   oldValue?: FieldValue | undefined;
   /** The value that is now set on the field. If not present, the field was cleared. At least one of {old_value|new_value} is always set. */
   newValue?: FieldValue | undefined;
+  /** The human-readable display name for this field. */
+  displayName?: string | undefined;
   /** The ID of this field. Field IDs are unique within a Label. */
   fieldId?: string | undefined;
 }
@@ -540,61 +498,20 @@ export type AppliedLabelChangeDetailTypesItemEnumList =
   Array<AppliedLabelChangeDetailTypesItemEnum>;
 /** A change made to a Label on the Target. */
 export interface AppliedLabelChangeDetail {
-  /** The human-readable title of the label that changed. */
-  title?: string | undefined;
-  /** The Label name representing the Label that changed. This name always contains the revision of the Label that was used when this Action occurred. The format is `labels/id@revision`. */
-  label?: string | undefined;
   /** Field Changes. Only present if `types` contains `LABEL_FIELD_VALUE_CHANGED`. */
   fieldChanges?: FieldValueChangeList | undefined;
+  /** The Label name representing the Label that changed. This name always contains the revision of the Label that was used when this Action occurred. The format is `labels/id@revision`. */
+  label?: string | undefined;
   /** The types of changes made to the Label on the Target. */
   types?: AppliedLabelChangeDetailTypesItemEnumList | undefined;
+  /** The human-readable title of the label that changed. */
+  title?: string | undefined;
 }
 export type AppliedLabelChangeDetailList = Array<AppliedLabelChangeDetail>;
 /** Label changes that were made on the Target. */
 export interface AppliedLabelChange {
   /** Changes that were made to the Label on the Target. */
   changes?: AppliedLabelChangeDetailList | undefined;
-}
-/** Information about a group. */
-export interface Group {
-  /** The title of the group. */
-  title?: string | undefined;
-  /** The email address of the group. */
-  email?: string | undefined;
-}
-export type PermissionRoleEnum =
-  | "ROLE_UNSPECIFIED"
-  | "OWNER"
-  | "ORGANIZER"
-  | "FILE_ORGANIZER"
-  | "EDITOR"
-  | "COMMENTER"
-  | "VIEWER"
-  | "PUBLISHED_VIEWER";
-/** Represents any user (including a logged out user). */
-export type Anyone = Legacy;
-/** The permission setting of an object. */
-export interface Permission {
-  /** The group to whom this permission applies. */
-  group?: Group | undefined;
-  /** Indicates the [Google Drive permissions role](https://developers.google.com/workspace/drive/web/manage-sharing#roles). The role determines a user's ability to read, write, and comment on items. */
-  role?: PermissionRoleEnum | undefined;
-  /** The domain to whom this permission applies. */
-  domain?: Domain | undefined;
-  /** If true, the item can be discovered (e.g. in the user's "Shared with me" collection) without needing a link to the item. */
-  allowDiscovery?: boolean | undefined;
-  /** The user to whom this permission applies. */
-  user?: User | undefined;
-  /** If set, this permission applies to anyone, even logged out users. */
-  anyone?: Legacy | undefined;
-}
-export type PermissionList = Array<Permission>;
-/** A change of the permission setting on an item. */
-export interface PermissionChange {
-  /** The set of permissions added by this change. */
-  addedPermissions?: PermissionList | undefined;
-  /** The set of permissions removed by this change. */
-  removedPermissions?: PermissionList | undefined;
 }
 export type RestrictionChangeFeatureEnum =
   | "FEATURE_UNSPECIFIED"
@@ -622,62 +539,145 @@ export interface SettingsChange {
   /** The set of changes made to restrictions. */
   restrictionChanges?: RestrictionChangeList | undefined;
 }
+/** An object was renamed. */
+export interface Rename {
+  /** The new title of the drive object. */
+  newTitle?: string | undefined;
+  /** The previous title of the drive object. */
+  oldTitle?: string | undefined;
+}
+export type DeleteTypeEnum = "TYPE_UNSPECIFIED" | "TRASH" | "PERMANENT_DELETE";
+/** An object was deleted. */
+export interface Delete {
+  /** The type of delete action taken. */
+  type?: DeleteTypeEnum | undefined;
+}
+export type ApplicationReferenceTypeEnum = "UNSPECIFIED_REFERENCE_TYPE" | "LINK" | "DISCUSS";
+/** Activity in applications other than Drive. */
+export interface ApplicationReference {
+  /** The reference type corresponding to this event. */
+  type?: ApplicationReferenceTypeEnum | undefined;
+}
+export type DataLeakPreventionChangeTypeEnum = "TYPE_UNSPECIFIED" | "FLAGGED" | "CLEARED";
+/** A change in the object's data leak prevention status. */
+export interface DataLeakPreventionChange {
+  /** The type of Data Leak Prevention (DLP) change. */
+  type?: DataLeakPreventionChangeTypeEnum | undefined;
+}
+export type RestoreTypeEnum = "TYPE_UNSPECIFIED" | "UNTRASH";
+/** A deleted object was restored. */
+export interface Restore {
+  /** The type of restore action taken. */
+  type?: RestoreTypeEnum | undefined;
+}
+/** Represents any user (including a logged out user). */
+export type Anyone = Legacy;
+export type PermissionRoleEnum =
+  | "ROLE_UNSPECIFIED"
+  | "OWNER"
+  | "ORGANIZER"
+  | "FILE_ORGANIZER"
+  | "EDITOR"
+  | "COMMENTER"
+  | "VIEWER"
+  | "PUBLISHED_VIEWER";
+/** Information about a group. */
+export interface Group {
+  /** The title of the group. */
+  title?: string | undefined;
+  /** The email address of the group. */
+  email?: string | undefined;
+}
+/** The permission setting of an object. */
+export interface Permission {
+  /** The user to whom this permission applies. */
+  user?: User | undefined;
+  /** If true, the item can be discovered (e.g. in the user's "Shared with me" collection) without needing a link to the item. */
+  allowDiscovery?: boolean | undefined;
+  /** If set, this permission applies to anyone, even logged out users. */
+  anyone?: Legacy | undefined;
+  /** The domain to whom this permission applies. */
+  domain?: Domain | undefined;
+  /** Indicates the [Google Drive permissions role](https://developers.google.com/workspace/drive/web/manage-sharing#roles). The role determines a user's ability to read, write, and comment on items. */
+  role?: PermissionRoleEnum | undefined;
+  /** The group to whom this permission applies. */
+  group?: Group | undefined;
+}
+export type PermissionList = Array<Permission>;
+/** A change of the permission setting on an item. */
+export interface PermissionChange {
+  /** The set of permissions added by this change. */
+  addedPermissions?: PermissionList | undefined;
+  /** The set of permissions removed by this change. */
+  removedPermissions?: PermissionList | undefined;
+}
+export type TargetReferenceList = Array<TargetReference>;
+/** An object was moved. */
+export interface Move {
+  /** The added parent object(s). */
+  addedParents?: TargetReferenceList | undefined;
+  /** The removed parent object(s). */
+  removedParents?: TargetReferenceList | undefined;
+}
+/** An empty message indicating an object was edited. */
+export type Edit = Legacy;
 /** Data describing the type and additional information of an action. */
 export interface ActionDetail {
-  /** An object was referenced in an application outside of Drive/Docs. */
-  reference?: ApplicationReference | undefined;
   /** A change about comments was made. */
   comment?: Comment | undefined;
-  /** An object was edited. */
-  edit?: Legacy | undefined;
-  /** A deleted object was restored. */
-  restore?: Restore | undefined;
-  /** An object was moved. */
-  move?: Move | undefined;
   /** An object was created. */
   create?: Create | undefined;
-  /** A change happened in data leak prevention status. */
-  dlpChange?: DataLeakPreventionChange | undefined;
-  /** An object was deleted. */
-  delete?: Delete | undefined;
-  /** An object was renamed. */
-  rename?: Rename | undefined;
   /** Label was changed. */
   appliedLabelChange?: AppliedLabelChange | undefined;
-  /** The permission on an object was changed. */
-  permissionChange?: PermissionChange | undefined;
   /** Settings were changed. */
   settingsChange?: SettingsChange | undefined;
+  /** An object was renamed. */
+  rename?: Rename | undefined;
+  /** An object was deleted. */
+  delete?: Delete | undefined;
+  /** An object was referenced in an application outside of Drive/Docs. */
+  reference?: ApplicationReference | undefined;
+  /** A change happened in data leak prevention status. */
+  dlpChange?: DataLeakPreventionChange | undefined;
+  /** A deleted object was restored. */
+  restore?: Restore | undefined;
+  /** The permission on an object was changed. */
+  permissionChange?: PermissionChange | undefined;
+  /** An object was moved. */
+  move?: Move | undefined;
+  /** An object was edited. */
+  edit?: Legacy | undefined;
 }
 /** Information about the action. */
 export interface Action {
   /** The action occurred at this specific time. */
   timestamp?: string | undefined;
+  /** The action occurred over this time range. */
+  timeRange?: TimeRange | undefined;
+  /** The target this action affects (or empty if affecting all targets). This represents the state of the target immediately after this action occurred. */
+  target?: Target | undefined;
   /** The actor responsible for this action (or empty if all actors are responsible). */
   actor?: Actor | undefined;
   /** The type and detailed information about the action. */
   detail?: ActionDetail | undefined;
-  /** The target this action affects (or empty if affecting all targets). This represents the state of the target immediately after this action occurred. */
-  target?: Target | undefined;
-  /** The action occurred over this time range. */
-  timeRange?: TimeRange | undefined;
 }
 export type ActionList = Array<Action>;
+export type TargetList = Array<Target>;
 export type ActorList = Array<Actor>;
 /** A single Drive activity comprising one or more Actions by one or more Actors on one or more Targets. Some Action groupings occur spontaneously, such as moving an item into a shared folder triggering a permission change. Other groupings of related Actions, such as multiple Actors editing one item or moving multiple files into a new folder, are controlled by the selection of a ConsolidationStrategy in the QueryDriveActivityRequest. */
 export interface DriveActivity {
-  /** All Google Drive objects this activity is about (e.g. file, folder, drive). This represents the state of the target immediately after the actions occurred. */
-  targets?: TargetList | undefined;
-  /** The activity occurred over this time range. */
-  timeRange?: TimeRange | undefined;
   /** Details on all actions in this activity. */
   actions?: ActionList | undefined;
-  /** The activity occurred at this specific time. */
-  timestamp?: string | undefined;
   /** Key information about the primary action for this activity. This is either representative, or the most important, of all actions in the activity, according to the ConsolidationStrategy in the request. */
   primaryActionDetail?: ActionDetail | undefined;
+  /** All Google Drive objects this activity is about (e.g. file, folder, drive). This represents the state of the target immediately after the actions occurred. */
+  targets?: TargetList | undefined;
   /** All actor(s) responsible for the activity. */
   actors?: ActorList | undefined;
+  /** The activity occurred at this specific time. */
+  timestamp?: string | undefined;
+  /** The activity occurred over this time range. */
+  timeRange?: TimeRange | undefined;
 }
 export type DriveActivityList = Array<DriveActivity>;
 /** Response message for querying Drive activity. */
@@ -721,11 +721,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number),
-          pageToken: S.optional(S.String),
-          consolidationStrategy: S.optional(__S(1, __c0, 1)),
-          itemName: S.optional(S.String),
           filter: S.optional(S.String),
+          itemName: S.optional(S.String),
+          pageToken: S.optional(S.String),
           ancestorName: S.optional(S.String),
+          consolidationStrategy: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "QueryDriveActivityRequest" });
     case 3:
@@ -746,23 +746,23 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DriveFolder" });
+      ).annotate({ identifier: "TimeRange" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          name: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TeamDriveReference" });
+      ).annotate({ identifier: "DriveFolder" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          legacyId: S.optional(S.String),
+          title: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Domain" });
+      ).annotate({ identifier: "TeamDriveReference" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -773,173 +773,176 @@ function __c0(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          unknownUser: S.optional(__S(0, __c0, 0)),
           knownUser: S.optional(__S(7, __c0, 7)),
           deletedUser: S.optional(__S(0, __c0, 0)),
+          unknownUser: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "User" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          teamDrive: S.optional(__S(5, __c0, 5)),
-          domain: S.optional(__S(6, __c0, 6)),
-          drive: S.optional(__S(5, __c0, 5)),
-          user: S.optional(__S(8, __c0, 8)),
+          name: S.optional(S.String),
+          legacyId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Owner" });
+      ).annotate({ identifier: "Domain" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          driveFile: S.optional(__S(0, __c0, 0)),
-          file: S.optional(__S(0, __c0, 0)),
-          title: S.optional(S.String),
-          driveFolder: S.optional(__S(4, __c0, 4)),
-          folder: S.optional(__S(4, __c0, 4)),
-          name: S.optional(S.String),
-          owner: S.optional(__S(9, __c0, 9)),
-          mimeType: S.optional(S.String),
+          teamDrive: S.optional(__S(6, __c0, 6)),
+          user: S.optional(__S(8, __c0, 8)),
+          domain: S.optional(__S(9, __c0, 9)),
+          drive: S.optional(__S(6, __c0, 6)),
         }),
-      ).annotate({ identifier: "DriveItem" });
+      ).annotate({ identifier: "Owner" });
     case 11:
       return S.suspend(() =>
         S.Struct({
+          driveFolder: S.optional(__S(5, __c0, 5)),
+          driveFile: S.optional(__S(0, __c0, 0)),
+          folder: S.optional(__S(5, __c0, 5)),
           name: S.optional(S.String),
           title: S.optional(S.String),
-          root: S.optional(__S(10, __c0, 10)),
+          owner: S.optional(__S(10, __c0, 10)),
+          file: S.optional(__S(0, __c0, 0)),
+          mimeType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TeamDrive" });
+      ).annotate({ identifier: "DriveItem" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          linkToDiscussion: S.optional(S.String),
           legacyCommentId: S.optional(S.String),
+          linkToDiscussion: S.optional(S.String),
+          parent: S.optional(__S(11, __c0, 11)),
           legacyDiscussionId: S.optional(S.String),
-          parent: S.optional(__S(10, __c0, 10)),
         }),
       ).annotate({ identifier: "FileComment" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
           name: S.optional(S.String),
-          root: S.optional(__S(10, __c0, 10)),
+          root: S.optional(__S(11, __c0, 11)),
+          title: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Drive" });
+      ).annotate({ identifier: "TeamDrive" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          teamDrive: S.optional(__S(11, __c0, 11)),
-          driveItem: S.optional(__S(10, __c0, 10)),
-          fileComment: S.optional(__S(12, __c0, 12)),
-          drive: S.optional(__S(13, __c0, 13)),
+          title: S.optional(S.String),
+          name: S.optional(S.String),
+          root: S.optional(__S(11, __c0, 11)),
         }),
-      ).annotate({ identifier: "Target" });
+      ).annotate({ identifier: "Drive" });
     case 15:
-      return S.Array(__S(14, __c0, 14));
-    case 16:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
+          fileComment: S.optional(__S(12, __c0, 12)),
+          teamDrive: S.optional(__S(13, __c0, 13)),
+          drive: S.optional(__S(14, __c0, 14)),
+          driveItem: S.optional(__S(11, __c0, 11)),
         }),
-      ).annotate({ identifier: "TimeRange" });
-    case 17:
+      ).annotate({ identifier: "Target" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           impersonatedUser: S.optional(__S(8, __c0, 8)),
         }),
       ).annotate({ identifier: "Impersonation" });
-    case 18:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          impersonation: S.optional(__S(17, __c0, 17)),
-          administrator: S.optional(__S(0, __c0, 0)),
-          anonymous: S.optional(__S(0, __c0, 0)),
-          system: S.optional(__S(4, __c0, 4)),
           user: S.optional(__S(8, __c0, 8)),
+          administrator: S.optional(__S(0, __c0, 0)),
+          impersonation: S.optional(__S(16, __c0, 16)),
+          anonymous: S.optional(__S(0, __c0, 0)),
+          system: S.optional(__S(5, __c0, 5)),
         }),
       ).annotate({ identifier: "Actor" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          subtype: S.optional(S.String),
-          assignedUser: S.optional(__S(8, __c0, 8)),
-        }),
-      ).annotate({ identifier: "Assignment" });
-    case 20:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           subtype: S.optional(S.String),
         }),
       ).annotate({ identifier: "Suggestion" });
-    case 21:
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          assignedUser: S.optional(__S(8, __c0, 8)),
+          subtype: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Assignment" });
+    case 20:
       return S.Array(__S(8, __c0, 8));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          suggestion: S.optional(__S(18, __c0, 18)),
+          assignment: S.optional(__S(19, __c0, 19)),
+          post: S.optional(__S(18, __c0, 18)),
+          mentionedUsers: S.optional(__S(20, __c0, 20)),
+        }),
+      ).annotate({ identifier: "Comment" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          assignment: S.optional(__S(19, __c0, 19)),
-          suggestion: S.optional(__S(20, __c0, 20)),
-          mentionedUsers: S.optional(__S(21, __c0, 21)),
-          post: S.optional(__S(20, __c0, 20)),
+          folder: S.optional(__S(5, __c0, 5)),
+          title: S.optional(S.String),
+          file: S.optional(__S(0, __c0, 0)),
+          driveFile: S.optional(__S(0, __c0, 0)),
+          name: S.optional(S.String),
+          driveFolder: S.optional(__S(5, __c0, 5)),
         }),
-      ).annotate({ identifier: "Comment" });
+      ).annotate({ identifier: "DriveItemReference" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          file: S.optional(__S(0, __c0, 0)),
-          driveFile: S.optional(__S(0, __c0, 0)),
-          driveFolder: S.optional(__S(4, __c0, 4)),
-          name: S.optional(S.String),
-          folder: S.optional(__S(4, __c0, 4)),
-          title: S.optional(S.String),
+          drive: S.optional(__S(6, __c0, 6)),
+          driveItem: S.optional(__S(22, __c0, 22)),
+          teamDrive: S.optional(__S(6, __c0, 6)),
         }),
-      ).annotate({ identifier: "DriveItemReference" });
+      ).annotate({ identifier: "TargetReference" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          driveItem: S.optional(__S(23, __c0, 23)),
-          drive: S.optional(__S(5, __c0, 5)),
-          teamDrive: S.optional(__S(5, __c0, 5)),
-        }),
-      ).annotate({ identifier: "TargetReference" });
-    case 25:
-      return S.Array(__S(24, __c0, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          addedParents: S.optional(__S(25, __c0, 25)),
-          removedParents: S.optional(__S(25, __c0, 25)),
-        }),
-      ).annotate({ identifier: "Move" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          originalObject: S.optional(__S(24, __c0, 24)),
+          originalObject: S.optional(__S(23, __c0, 23)),
         }),
       ).annotate({ identifier: "Copy" });
-    case 28:
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          copy: S.optional(__S(27, __c0, 27)),
-          new: S.optional(__S(0, __c0, 0)),
+          copy: S.optional(__S(24, __c0, 24)),
           upload: S.optional(__S(0, __c0, 0)),
+          new: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "Create" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          newTitle: S.optional(S.String),
-          oldTitle: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Rename" });
-    case 30:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SingleUser" });
+      ).annotate({ identifier: "Driveactivity_Date" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Selection" });
+    case 28:
+      return S.Array(__S(27, __c0, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(28, __c0, 28)),
+        }),
+      ).annotate({ identifier: "SelectionList" });
+    case 30:
+      return S.Array(__S(26, __c0, 26));
     case 31:
-      return S.Array(__S(30, __c0, 30));
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(__S(30, __c0, 30)),
+        }),
+      ).annotate({ identifier: "TextList" });
   }
 }
 function __c1(j: number): any {
@@ -947,73 +950,74 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(31, __c0, 31)),
-        }),
-      ).annotate({ identifier: "UserList" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Selection" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Integer" });
-    case 3:
-      return S.Array(__S(33, __c1, 1));
-    case 4:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(35, __c1, 3)),
-        }),
-      ).annotate({ identifier: "SelectionList" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          userList: S.optional(__S(32, __c1, 0)),
-          selection: S.optional(__S(33, __c1, 1)),
-          date: S.optional(__S(30, __c0, 30)),
-          user: S.optional(__S(30, __c0, 30)),
-          textList: S.optional(__S(32, __c1, 0)),
-          integer: S.optional(__S(34, __c1, 2)),
-          selectionList: S.optional(__S(36, __c1, 4)),
-          text: S.optional(__S(30, __c0, 30)),
+          date: S.optional(__S(26, __c0, 26)),
+          selectionList: S.optional(__S(29, __c0, 29)),
+          textList: S.optional(__S(31, __c0, 31)),
+          integer: S.optional(__S(32, __c1, 0)),
+          text: S.optional(__S(26, __c0, 26)),
+          userList: S.optional(__S(31, __c0, 31)),
+          user: S.optional(__S(26, __c0, 26)),
+          selection: S.optional(__S(27, __c0, 27)),
         }),
       ).annotate({ identifier: "FieldValue" });
-    case 6:
+    case 2:
       return S.suspend(() =>
         S.Struct({
+          oldValue: S.optional(__S(33, __c1, 1)),
+          newValue: S.optional(__S(33, __c1, 1)),
           displayName: S.optional(S.String),
-          oldValue: S.optional(__S(37, __c1, 5)),
-          newValue: S.optional(__S(37, __c1, 5)),
           fieldId: S.optional(S.String),
         }),
       ).annotate({ identifier: "FieldValueChange" });
-    case 7:
-      return S.Array(__S(38, __c1, 6));
-    case 8:
+    case 3:
+      return S.Array(__S(34, __c1, 2));
+    case 4:
       return S.Array(S.String);
-    case 9:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
+          fieldChanges: S.optional(__S(35, __c1, 3)),
           label: S.optional(S.String),
-          fieldChanges: S.optional(__S(39, __c1, 7)),
-          types: S.optional(__S(40, __c1, 8)),
+          types: S.optional(__S(36, __c1, 4)),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "AppliedLabelChangeDetail" });
+    case 6:
+      return S.Array(__S(37, __c1, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          changes: S.optional(__S(38, __c1, 6)),
+        }),
+      ).annotate({ identifier: "AppliedLabelChange" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          feature: S.optional(S.String),
+          newRestriction: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RestrictionChange" });
+    case 9:
+      return S.Array(__S(40, __c1, 8));
     case 10:
-      return S.Array(__S(41, __c1, 9));
+      return S.suspend(() =>
+        S.Struct({
+          restrictionChanges: S.optional(__S(41, __c1, 9)),
+        }),
+      ).annotate({ identifier: "SettingsChange" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          changes: S.optional(__S(42, __c1, 10)),
+          newTitle: S.optional(S.String),
+          oldTitle: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AppliedLabelChange" });
+      ).annotate({ identifier: "Rename" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -1024,12 +1028,12 @@ function __c1(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          group: S.optional(__S(44, __c1, 12)),
-          role: S.optional(S.String),
-          domain: S.optional(__S(6, __c0, 6)),
-          allowDiscovery: S.optional(S.Boolean),
           user: S.optional(__S(8, __c0, 8)),
+          allowDiscovery: S.optional(S.Boolean),
           anyone: S.optional(__S(0, __c0, 0)),
+          domain: S.optional(__S(9, __c0, 9)),
+          role: S.optional(S.String),
+          group: S.optional(__S(44, __c1, 12)),
         }),
       ).annotate({ identifier: "Permission" });
     case 14:
@@ -1042,60 +1046,56 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "PermissionChange" });
     case 16:
+      return S.Array(__S(23, __c0, 23));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          feature: S.optional(S.String),
-          newRestriction: S.optional(S.String),
+          addedParents: S.optional(__S(48, __c1, 16)),
+          removedParents: S.optional(__S(48, __c1, 16)),
         }),
-      ).annotate({ identifier: "RestrictionChange" });
-    case 17:
-      return S.Array(__S(48, __c1, 16));
+      ).annotate({ identifier: "Move" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          restrictionChanges: S.optional(__S(49, __c1, 17)),
+          comment: S.optional(__S(21, __c0, 21)),
+          create: S.optional(__S(25, __c0, 25)),
+          appliedLabelChange: S.optional(__S(39, __c1, 7)),
+          settingsChange: S.optional(__S(42, __c1, 10)),
+          rename: S.optional(__S(43, __c1, 11)),
+          delete: S.optional(__S(5, __c0, 5)),
+          reference: S.optional(__S(5, __c0, 5)),
+          dlpChange: S.optional(__S(5, __c0, 5)),
+          restore: S.optional(__S(5, __c0, 5)),
+          permissionChange: S.optional(__S(47, __c1, 15)),
+          move: S.optional(__S(49, __c1, 17)),
+          edit: S.optional(__S(0, __c0, 0)),
         }),
-      ).annotate({ identifier: "SettingsChange" });
+      ).annotate({ identifier: "ActionDetail" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          reference: S.optional(__S(4, __c0, 4)),
-          comment: S.optional(__S(22, __c0, 22)),
-          edit: S.optional(__S(0, __c0, 0)),
-          restore: S.optional(__S(4, __c0, 4)),
-          move: S.optional(__S(26, __c0, 26)),
-          create: S.optional(__S(28, __c0, 28)),
-          dlpChange: S.optional(__S(4, __c0, 4)),
-          delete: S.optional(__S(4, __c0, 4)),
-          rename: S.optional(__S(29, __c0, 29)),
-          appliedLabelChange: S.optional(__S(43, __c1, 11)),
-          permissionChange: S.optional(__S(47, __c1, 15)),
-          settingsChange: S.optional(__S(50, __c1, 18)),
-        }),
-      ).annotate({ identifier: "ActionDetail" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
           timestamp: S.optional(S.String),
-          actor: S.optional(__S(18, __c0, 18)),
-          detail: S.optional(__S(51, __c1, 19)),
-          target: S.optional(__S(14, __c0, 14)),
-          timeRange: S.optional(__S(16, __c0, 16)),
+          timeRange: S.optional(__S(4, __c0, 4)),
+          target: S.optional(__S(15, __c0, 15)),
+          actor: S.optional(__S(17, __c0, 17)),
+          detail: S.optional(__S(50, __c1, 18)),
         }),
       ).annotate({ identifier: "Action" });
+    case 20:
+      return S.Array(__S(51, __c1, 19));
     case 21:
-      return S.Array(__S(52, __c1, 20));
+      return S.Array(__S(15, __c0, 15));
     case 22:
-      return S.Array(__S(18, __c0, 18));
+      return S.Array(__S(17, __c0, 17));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          targets: S.optional(__S(15, __c0, 15)),
-          timeRange: S.optional(__S(16, __c0, 16)),
-          actions: S.optional(__S(53, __c1, 21)),
-          timestamp: S.optional(S.String),
-          primaryActionDetail: S.optional(__S(51, __c1, 19)),
+          actions: S.optional(__S(52, __c1, 20)),
+          primaryActionDetail: S.optional(__S(50, __c1, 18)),
+          targets: S.optional(__S(53, __c1, 21)),
           actors: S.optional(__S(54, __c1, 22)),
+          timestamp: S.optional(S.String),
+          timeRange: S.optional(__S(4, __c0, 4)),
         }),
       ).annotate({ identifier: "DriveActivity" });
     case 24:

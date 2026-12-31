@@ -119,14 +119,14 @@ export class NotFound
 export interface Tag {
   /** A time value of the tag. */
   timeValue?: string | undefined;
-  /** A boolean value of the tag. */
-  booleanValue?: boolean | undefined;
-  /** A string value of the tag. */
-  stringValue?: string | undefined;
-  /** Required. Key for the tag. */
-  key?: string | undefined;
   /** A signed 64-bit integer value of the tag. */
   int64Value?: bigint | undefined;
+  /** A string value of the tag. */
+  stringValue?: string | undefined;
+  /** A boolean value of the tag. */
+  booleanValue?: boolean | undefined;
+  /** Required. Key for the tag. */
+  key?: string | undefined;
 }
 export type TagList = Array<Tag>;
 /** Request message for CreateOrUpdateTags. VerifyToken. */
@@ -137,10 +137,10 @@ export interface CreateOrUpdateTagsRequest {
 export interface CreateOrUpdateAppsTokensTagsRequest extends CreateOrUpdateTagsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. App whose tags are being manipulated. Format: apps/{package_name} */
-  appPackage: string;
   /** Required. Token for which the tags are being inserted or updated. Format: tokens/{token} */
   token: string;
+  /** Required. App whose tags are being manipulated. Format: apps/{package_name} */
+  appPackage: string;
 }
 /** Response message for CreateOrUpdateTags. */
 export interface CreateOrUpdateTagsResponse {
@@ -210,10 +210,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timeValue: S.optional(S.String),
-          booleanValue: S.optional(S.Boolean),
-          stringValue: S.optional(S.String),
-          key: S.optional(S.String),
           int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
+          stringValue: S.optional(S.String),
+          booleanValue: S.optional(S.Boolean),
+          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tag" });
     case 1:
@@ -230,8 +230,8 @@ function __c0(j: number): any {
           __S(2, __c0, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            appPackage: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
+            appPackage: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

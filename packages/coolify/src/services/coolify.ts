@@ -492,6 +492,10 @@ export interface DatabaseImportRequestCase0 {
   restore_mysql_users?: boolean | undefined;
   /** SQLite: the database file to restore into. Must be one of the database files. Defaults to the file named in the backup file name, else the first file. */
   sqlite_database?: string | undefined;
+  /** PostgreSQL backups containing one database: the database to restore into. Letters, numbers, dots, dashes, and underscores, at most 63 characters. Defaults to POSTGRES_DB of the container. The import fails when the database does not exist, unless create_database is true. */
+  postgres_database?: string | undefined;
+  /** PostgreSQL: create postgres_database when it does not exist. Needs postgres_database. */
+  create_database?: boolean | undefined;
 }
 export type DatabaseImportRequestCase1Source = "s3";
 export interface DatabaseImportRequestCase1 {
@@ -507,6 +511,10 @@ export interface DatabaseImportRequestCase1 {
   restore_mysql_users?: boolean | undefined;
   /** SQLite: the database file to restore into. Must be one of the database files. Defaults to the file named in the backup file name, else the first file. */
   sqlite_database?: string | undefined;
+  /** PostgreSQL backups containing one database: the database to restore into. Letters, numbers, dots, dashes, and underscores, at most 63 characters. Defaults to POSTGRES_DB of the container. The import fails when the database does not exist, unless create_database is true. */
+  postgres_database?: string | undefined;
+  /** PostgreSQL: create postgres_database when it does not exist. Needs postgres_database. */
+  create_database?: boolean | undefined;
 }
 export type DatabaseImportRequestCase2Source = "server";
 export interface DatabaseImportRequestCase2 {
@@ -521,6 +529,10 @@ export interface DatabaseImportRequestCase2 {
   restore_mysql_users?: boolean | undefined;
   /** SQLite: the database file to restore into. Must be one of the database files. Defaults to the file named in the backup file name, else the first file. */
   sqlite_database?: string | undefined;
+  /** PostgreSQL backups containing one database: the database to restore into. Letters, numbers, dots, dashes, and underscores, at most 63 characters. Defaults to POSTGRES_DB of the container. The import fails when the database does not exist, unless create_database is true. */
+  postgres_database?: string | undefined;
+  /** PostgreSQL: create postgres_database when it does not exist. Needs postgres_database. */
+  create_database?: boolean | undefined;
 }
 export type DatabaseImportRequest =
   | DatabaseImportRequestCase0

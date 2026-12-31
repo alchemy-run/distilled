@@ -1212,7 +1212,7 @@ export interface UsageByKeyDay {
   search: number;
   /** Fetched pages. */
   fetch: number;
-  /** SELECT calls and WebQL-mode searches. The rows a query puts through a semantic extract are not counted. */
+  /** Successful SELECT calls. Searches in WebQL mode, inside a SELECT call or made directly, are counted only when your organization is charged for them. The rows a query puts through a semantic extract are not counted. */
   select: number;
   /** Billed monitor deliveries, counted on the UTC day their charge was posted, on the entry with key_id null: monitors are billed to the organization, not to a key. Deliveries that are not billed (Monitors v1) are not counted. */
   monitors: number;
@@ -2752,7 +2752,7 @@ export const getMonitor: API.OperationMethod<
 }));
 
 export type GetUsageError = BadRequest | Forbidden | Conflict | KeenableOpError;
-/** Get usage by API key Requests and their cost in US dollars for each API key of your organization, per UTC day, so you can reconcile what each key (for example production and staging) used against your own records. Answers for the whole organization of the key or signed-in session, all of its keys included. Pick the window with `from` and `to` (a calendar month, for example), or with `days` for the last days up to today; without either you get the last 30 days. The cost is what each call is priced at before the free monthly allowance is applied, since that allowance belongs to the organization as a whole, not to a key. The same amounts are also given in credits; 1 credit is $0.004. An operation your organization is measured on but not charged for shows its requests with a cost of 0. Calls made from the console without a key, and monitor deliveries (billed to the organization, not to a key), are listed under `key_id: null` (label "Console"). Read-only and free: this call is not billed and does not appear in the usage it reports. */
+/** Get usage by API key Requests and their cost in US dollars for each API key of your organization, per UTC day, so you can reconcile what each key (for example production and staging) used against your own records. Answers for the whole organization of the key or signed-in session, all of its keys included. Pick the window with `from` and `to` (a calendar month, for example), or with `days` for the last days up to today; without either you get the last 30 days. The cost is what each call is priced at before the free monthly allowance is applied, since that allowance belongs to the organization as a whole, not to a key. The same amounts are also given in credits; 1 credit is $0.004. Apart from searches in WebQL mode, an operation your organization is measured on but not charged for shows its requests with a cost of 0. A successful SELECT counts once; searches in WebQL mode, inside a SELECT call or made directly, are not counted unless your organization is charged for them. Calls made from the console without a key, and monitor deliveries (billed to the organization, not to a key), are listed under `key_id: null` (label "Console"). Read-only and free: this call is not billed and does not appear in the usage it reports. */
 export const getUsage: API.OperationMethod<
   GetUsageRequest,
   UsageByKey,

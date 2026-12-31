@@ -2096,7 +2096,7 @@ export interface OpenResponsesResult {
   status: OpenAIResponsesResponseStatus;
   store?: boolean | undefined;
   temperature: number | null;
-  text?: TextConfig | null | undefined;
+  text?: TextConfig | undefined;
   tool_choice: OpenAIResponsesToolChoice;
   tools: OpenResponsesResultToolsList;
   top_logprobs?: number | null | undefined;
@@ -14489,11 +14489,17 @@ export interface CreatePrivateEndpointRequest {
   /** Model or deployment identifier sent to the upstream provider. */
   upstream_model_id: string;
 }
+/** Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field. */
+export type CreatePrivateProviderRequestExtraUpstreamHeadersMap = {
+  [key: string]: string | undefined;
+};
 export interface CreatePrivateProviderRequest {
   /** HTTPS base URL of an OpenAI-compatible API, used by private endpoints under this provider that set no URL of their own. Without it, each endpoint must set its own. Private, internal, metadata and OpenRouter hosts are rejected. */
   base_url?: string | undefined;
   /** Defaults to `name`. */
   display_name?: string | undefined;
+  /** Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field. */
+  extra_upstream_headers?: CreatePrivateProviderRequestExtraUpstreamHeadersMap | undefined;
   /** Provider name, shown in your activity, logs and Broadcast output. 2-64 letters, numbers, spaces, dots, underscores or hyphens. Cannot be changed later. Neither the name nor its slug may match a public provider name or slug (case-insensitive); other customers may use the same name. */
   name: string;
   /** 2-64 lowercase letters and numbers, separated by single hyphens. Cannot be changed later. Defaults to the name lowercased, with every run of other characters replaced by a hyphen (`Acme Inference` becomes `acme-inference`). */
@@ -15353,7 +15359,7 @@ export interface CreateResponseResponse {
   status: OpenAIResponsesResponseStatus;
   store?: boolean | undefined;
   temperature: number | null;
-  text?: TextConfig | null | undefined;
+  text?: TextConfig | undefined;
   tool_choice: OpenAIResponsesToolChoice;
   tools: CreateResponseResponseToolsList;
   top_logprobs?: number | null | undefined;
@@ -28321,11 +28327,17 @@ export interface UpdatePrivateEndpointRequest {
   /** Model or deployment identifier sent to the upstream provider. */
   upstream_model_id?: string | undefined;
 }
+/** Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field. */
+export type UpdatePrivateProviderRequestExtraUpstreamHeadersMap = {
+  [key: string]: string | undefined;
+};
 export interface UpdatePrivateProviderRequest {
   slug: string;
   /** HTTPS base URL of an OpenAI-compatible API, used by private endpoints under this provider that set no URL of their own. Without it, each endpoint must set its own. Private, internal, metadata and OpenRouter hosts are rejected. */
   base_url?: string | undefined;
   display_name?: string | undefined;
+  /** Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field. */
+  extra_upstream_headers?: UpdatePrivateProviderRequestExtraUpstreamHeadersMap | undefined;
 }
 export interface UpdatePrivateProviderResponse {
   data: PrivateProvider;
@@ -32998,7 +33010,7 @@ function __c8(j: number): any {
           id: S.String,
           is_byok: S.Boolean,
           latency: S.NullOr(S.Number),
-          metadata: S.optional(__S(9696, __c303, 0)),
+          metadata: S.optional(__S(9664, __c302, 0)),
           model: S.String,
           moderation_latency: S.NullOr(S.Number),
           native_finish_reason: S.NullOr(S.String),
@@ -37411,7 +37423,7 @@ function __c137(j: number): any {
           input_modalities: S.optional(__S(2033, __c63, 17)),
           name: S.String,
           output_modalities: S.optional(__S(2039, __c63, 23)),
-          pricing_skus: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          pricing_skus: S.optional(S.NullOr(__S(9664, __c302, 0))),
           required_input_modalities: __S(9248, __c289, 0),
           seed: S.NullOr(S.Boolean),
           supported_aspect_ratios: S.NullOr(__S(9248, __c289, 0)),
@@ -37812,7 +37824,7 @@ function __c152(j: number): any {
           max_completion_tokens: S.optional(S.NullOr(S.Number)),
           max_tokens: S.optional(S.NullOr(S.Number)),
           messages: __S(5175, __c161, 23),
-          metadata: S.optional(__S(9696, __c303, 0)),
+          metadata: S.optional(__S(9664, __c302, 0)),
           min_p: S.optional(S.NullOr(S.Number)),
           modalities: S.optional(__S(9248, __c289, 0)),
           model: S.optional(S.String),
@@ -38670,14 +38682,14 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reasoning: __S(9666, __c302, 2),
+          reasoning: __S(9698, __c303, 2),
         }),
       ).annotate({ identifier: "ConfigurationUpdate" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           cache_control: S.optional(__S(5056, __c158, 0)),
-          prompt_cache_breakpoint: S.optional(S.NullOr(__S(9665, __c302, 1))),
+          prompt_cache_breakpoint: S.optional(S.NullOr(__S(9697, __c303, 1))),
           text: S.String,
           type: S.String,
         }),
@@ -38822,7 +38834,7 @@ function __c161(j: number): any {
     case 23:
       return S.Array(__S(5174, __c161, 22));
     case 24:
-      return S.Union([S.String, __S(9664, __c302, 0)]);
+      return S.Union([S.String, __S(9696, __c303, 0)]);
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -39446,6 +39458,7 @@ function __c184(j: number): any {
           slug: S.String.pipe(T.Label()),
           base_url: S.optional(S.String),
           display_name: S.optional(S.String),
+          extra_upstream_headers: S.optional(__S(9664, __c302, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/private-providers/{slug}", code: 200 })),
       ).annotate({ identifier: "UpdatePrivateProviderRequest" });
   }
@@ -41620,7 +41633,7 @@ function __c218(j: number): any {
           max_completion_tokens: S.optional(S.NullOr(S.Number)),
           max_tokens: S.optional(S.NullOr(S.Number)),
           messages: __S(5175, __c161, 23),
-          metadata: S.optional(__S(9696, __c303, 0)),
+          metadata: S.optional(__S(9664, __c302, 0)),
           min_p: S.optional(S.NullOr(S.Number)),
           modalities: S.optional(__S(9248, __c289, 0)),
           model: S.optional(S.String),
@@ -41763,7 +41776,7 @@ function __c222(j: number): any {
           instructions: S.optional(S.NullOr(S.String)),
           max_output_tokens: S.optional(S.NullOr(S.Number)),
           max_tool_calls: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          metadata: S.optional(S.NullOr(__S(9664, __c302, 0))),
           modalities: S.optional(__S(9248, __c289, 0)),
           model: S.optional(S.String),
           models: S.optional(__S(128, __c4, 0)),
@@ -41821,11 +41834,11 @@ function __c223(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(9664, __c302, 0)),
+          content: S.optional(__S(9696, __c303, 0)),
           encrypted_content: S.optional(S.NullOr(S.String)),
           id: S.String,
           status: S.optional(__S(10349, __c323, 13)),
-          summary: __S(9664, __c302, 0),
+          summary: __S(9696, __c303, 0),
           type: S.String,
           format: S.optional(S.NullOr(S.String)),
           signature: S.optional(S.NullOr(S.String)),
@@ -41846,7 +41859,7 @@ function __c223(j: number): any {
       return S.suspend(() =>
         S.Struct({
           execution: S.String,
-          prompt_cache_breakpoint: S.optional(S.NullOr(__S(9665, __c302, 1))),
+          prompt_cache_breakpoint: S.optional(S.NullOr(__S(9697, __c303, 1))),
           type: S.String,
           video_id: S.String,
         }),
@@ -41900,11 +41913,11 @@ function __c223(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(9664, __c302, 0)),
+          content: S.optional(__S(9696, __c303, 0)),
           encrypted_content: S.optional(S.NullOr(S.String)),
           id: S.String,
           status: S.optional(__S(10349, __c323, 13)),
-          summary: __S(9664, __c302, 0),
+          summary: __S(9696, __c303, 0),
           type: S.String,
           signature: S.optional(S.NullOr(S.String)),
           format: S.optional(S.NullOr(S.String)),
@@ -42333,7 +42346,7 @@ function __c224(j: number): any {
       return S.suspend(() =>
         S.Struct({
           command: __S(128, __c4, 0),
-          env: __S(9696, __c303, 0),
+          env: __S(9664, __c302, 0),
           timeout_ms: S.optional(S.NullOr(S.Number)),
           type: S.String,
           user: S.optional(S.NullOr(S.String)),
@@ -42701,7 +42714,7 @@ function __c226(j: number): any {
           S.Struct({
             audio: S.optional(S.NullOr(__S(7231, __c225, 31))),
             frames: S.optional(S.NullOr(__S(7233, __c226, 1))),
-            prompt_cache_breakpoint: S.optional(S.NullOr(__S(9665, __c302, 1))),
+            prompt_cache_breakpoint: S.optional(S.NullOr(__S(9697, __c303, 1))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -42947,6 +42960,7 @@ function __c230(j: number): any {
         S.Struct({
           base_url: S.optional(S.String),
           display_name: S.optional(S.String),
+          extra_upstream_headers: S.optional(__S(9664, __c302, 0)),
           name: S.String,
           slug: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/private-providers", code: 200 })),
@@ -43052,7 +43066,7 @@ function __c234(j: number): any {
           instructions: S.optional(S.NullOr(S.String)),
           max_output_tokens: S.optional(S.NullOr(S.Number)),
           max_tool_calls: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          metadata: S.optional(S.NullOr(__S(9664, __c302, 0))),
           modalities: S.optional(__S(9248, __c289, 0)),
           model: S.optional(S.String),
           models: S.optional(__S(128, __c4, 0)),
@@ -44691,6 +44705,12 @@ function __c301(j: number): any {
 function __c302(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c303(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(__S(9440, __c295, 0));
     case 1:
       return S.suspend(() =>
@@ -44705,12 +44725,6 @@ function __c302(j: number): any {
           effort: S.String,
         }),
       ).annotate({ identifier: "ConfigurationUpdateReasoning" });
-  }
-}
-function __c303(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
   }
 }
 function __c304(j: number): any {
@@ -45969,7 +45983,7 @@ function __c324(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          prompt_cache_breakpoint: S.optional(S.NullOr(__S(9665, __c302, 1))),
+          prompt_cache_breakpoint: S.optional(S.NullOr(__S(9697, __c303, 1))),
           text: S.String,
           type: S.String,
         }),
@@ -45980,7 +45994,7 @@ function __c324(j: number): any {
           detail: S.String,
           file_id: S.optional(S.NullOr(S.String)),
           image_url: S.optional(S.NullOr(S.String)),
-          prompt_cache_breakpoint: S.optional(S.NullOr(__S(9665, __c302, 1))),
+          prompt_cache_breakpoint: S.optional(S.NullOr(__S(9697, __c303, 1))),
           type: S.String,
         }),
       ).annotate({ identifier: "InputImage" });
@@ -46069,7 +46083,7 @@ function __c324(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          reasoning: __S(9666, __c302, 2),
+          reasoning: __S(9698, __c303, 2),
           type: S.String,
         }),
       ).annotate({ identifier: "ConfigurationUpdateItem" });
@@ -46432,11 +46446,11 @@ function __c327(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(9664, __c302, 0)),
+          content: S.optional(__S(9696, __c303, 0)),
           encrypted_content: S.optional(S.NullOr(S.String)),
           id: S.String,
           status: S.optional(__S(10349, __c323, 13)),
-          summary: __S(9664, __c302, 0),
+          summary: __S(9696, __c303, 0),
           type: S.String,
         }),
       ).annotate({ identifier: "OutputItemReasoning" });
@@ -46756,7 +46770,7 @@ function __c328(j: number): any {
           instructions: S.NullOr(__S(10492, __c327, 28)),
           max_output_tokens: S.optional(S.NullOr(S.Number)),
           max_tool_calls: S.optional(S.NullOr(S.Number)),
-          metadata: S.NullOr(__S(9696, __c303, 0)),
+          metadata: S.NullOr(__S(9664, __c302, 0)),
           model: S.String,
           object: S.String,
           output: __S(10477, __c327, 13),
@@ -46766,14 +46780,14 @@ function __c328(j: number): any {
           previous_response_id: S.optional(S.NullOr(S.String)),
           prompt: S.optional(S.NullOr(__S(10398, __c324, 30))),
           prompt_cache_key: S.optional(S.NullOr(S.String)),
-          prompt_cache_options: S.optional(S.NullOr(__S(9665, __c302, 1))),
+          prompt_cache_options: S.optional(S.NullOr(__S(9697, __c303, 1))),
           reasoning: S.optional(S.NullOr(__S(10493, __c327, 29))),
           safety_identifier: S.optional(S.NullOr(S.String)),
           service_tier: S.optional(S.NullOr(S.String)),
           status: S.String,
           store: S.optional(S.Boolean),
           temperature: S.NullOr(S.Number),
-          text: S.optional(S.NullOr(__S(10403, __c325, 3))),
+          text: S.optional(__S(10403, __c325, 3)),
           tool_choice: __S(10408, __c325, 8),
           tools: __S(10495, __c327, 31),
           top_logprobs: S.optional(S.NullOr(S.Number)),

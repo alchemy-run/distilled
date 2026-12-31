@@ -15554,20 +15554,24 @@ export interface ClusterAutoscalingRecommendationsResponse {
 }
 /** Cloud provider for commitment programs. */
 export type CommitmentsProvider = "aws" | "azure" | "gcp";
-/** Type of commitment. ri for Reserved Instances, sp for Savings Plans. */
-export type CommitmentsCommitmentType = "ri" | "sp";
+/** Whether an Azure request covers a single product or all products. */
+export type CommitmentsProductScope = "single" | "all";
+/** Type of commitment: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase plans, or `flex-cud` for GCP Flex committed use discounts. */
+export type CommitmentsCommitmentType = "ri" | "sp" | "ppp" | "flex-cud";
 export interface GetCommitmentsCommitmentListRequest {
   /** Cloud provider for commitment programs (aws, azure, or gcp). */
   provider: CommitmentsProvider | (string & {});
-  /** Cloud product identifier (for example, ec2, rds, virtualmachines). */
-  product: string;
+  /** Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`. */
+  product?: string | undefined;
+  /** Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`. */
+  productScope?: CommitmentsProductScope | (string & {}) | undefined;
   /** Start of the query time range in Unix milliseconds. */
   start: number;
   /** End of the query time range in Unix milliseconds. */
   end: number;
   /** Optional filter expression to narrow down results. */
   filterBy?: string | undefined;
-  /** Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri. */
+  /** Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise. */
   commitmentType?: CommitmentsCommitmentType | (string & {}) | undefined;
 }
 /** AWS EC2 Reserved Instance commitment details. */
@@ -15700,6 +15704,8 @@ export interface CommitmentsAzureVMRICommitment {
   /** The utilization percentage of the commitment, from 0 to 100. */
   utilization?: number | undefined;
 }
+/** Status of an Azure Savings Plan. */
+export type CommitmentsAzureSPStatus = "active" | "expired";
 /** Azure Compute Savings Plan commitment details. */
 export interface CommitmentsAzureComputeSPCommitment {
   /** The display name of the Azure Savings Plan. */
@@ -15714,6 +15720,62 @@ export interface CommitmentsAzureComputeSPCommitment {
   savings_plan_type?: string | undefined;
   /** The start date of the commitment. */
   start_date?: string | undefined;
+  status: CommitmentsAzureSPStatus;
+  /** The commitment term in whole months. Omitted when the term is unknown. */
+  term_length_months?: number | undefined;
+  /** The utilization percentage of the commitment, from 0 to 100. */
+  utilization?: number | undefined;
+}
+/** Status of an Azure pre-purchase plan. `null` when the expiration date is unknown. */
+export type CommitmentsAzurePrePurchasePlanStatus = "active" | "expired";
+/** Azure pre-purchase plan details. Costs are in the unit given by `meta.cost_unit`. */
+export interface CommitmentsAzurePrePurchasePlanCommitment {
+  /** The product order ID of the plan. */
+  commitment_id: string;
+  /** The purchase cost of the plan. `null` when unknown. */
+  cost: number | null;
+  /** The discount on the list value of the purchased units, from 0 to 100. `null` when it cannot be derived. */
+  discount: number | null;
+  /** The last day of the plan. Omitted when unknown. */
+  expiration_date?: string | undefined;
+  /** The display name of the plan. */
+  name: string;
+  /** The number of units purchased. `null` when unknown. */
+  purchased_units: number | null;
+  /** The savings realized during the requested time range. `null` when unknown. */
+  realized_savings_in_period: number | null;
+  /** The cost left to use at the end of the requested time range. `null` when unknown. */
+  remaining: number | null;
+  /** The percentage of the cost left to use, from 0 to 100. `null` when unknown. */
+  remaining_percent: number | null;
+  /** The start date of the plan. Omitted when unknown. */
+  start_date?: string | undefined;
+  status: CommitmentsAzurePrePurchasePlanStatus | null;
+  /** The plan term in whole months. Omitted when the term is unknown. */
+  term_length_months?: number | undefined;
+  /** The Azure meter category of the plan. */
+  type: string;
+  /** The label of the purchased units. `null` when unknown. */
+  unit_label: string | null;
+  /** The cost used from the purchase to the end of the requested time range. `null` when unknown. */
+  used: number | null;
+  /** The cost used during the requested time range. `null` when unknown. */
+  used_in_period: number | null;
+  /** The cost an expired plan left unused. `0` for an active plan, and `null` when unknown. */
+  wasted: number | null;
+}
+/** GCP Flex committed use discount details. */
+export interface CommitmentsGcpFlexCUDCommitment {
+  /** The unique identifier of the commitment. */
+  commitment_id: string;
+  /** The hourly committed spend for the commitment. Omitted when the metadata export is unavailable. */
+  committed_spend_per_hour?: number | undefined;
+  /** The SKU description of the commitment. Omitted when the metadata export is unavailable. */
+  description?: string | undefined;
+  /** The expiration date of the commitment. Omitted when unknown. */
+  expiration_date?: string | undefined;
+  /** The start date of the commitment. Omitted when unknown. */
+  start_date?: string | undefined;
   /** The commitment term in whole months. Omitted when the term is unknown. */
   term_length_months?: number | undefined;
   /** The utilization percentage of the commitment, from 0 to 100. */
@@ -15726,7 +15788,9 @@ export type CommitmentsListItem =
   | CommitmentsAwsElasticacheRICommitment
   | CommitmentsAwsSPCommitment
   | CommitmentsAzureVMRICommitment
-  | CommitmentsAzureComputeSPCommitment;
+  | CommitmentsAzureComputeSPCommitment
+  | CommitmentsAzurePrePurchasePlanCommitment
+  | CommitmentsGcpFlexCUDCommitment;
 /** Array of commitment items. */
 export type CommitmentsListItems = Array<CommitmentsListItem>;
 /** Unit metadata for a numeric metric. Unset fields are omitted, and the unit is `null` when it is unknown. */
@@ -15744,9 +15808,29 @@ export interface CommitmentsUnit {
   /** The abbreviated unit name (for example, % or $). */
   short_name?: string | undefined;
 }
+/** Error codes reported for the metadata export. Omitted when there are none. */
+export type CommitmentsGcpMetadataExportErrorCodes = Array<number>;
+/** State of the committed use discount metadata export of a GCP billing account. */
+export type CommitmentsGcpMetadataExportState =
+  | "missing"
+  | "opted_out"
+  | "pending"
+  | "ok"
+  | "error";
+/** Health of the committed use discount metadata export of a GCP billing account. */
+export interface CommitmentsGcpMetadataExportStatus {
+  /** The GCP billing account ID. */
+  billing_account_id: string;
+  error_codes?: CommitmentsGcpMetadataExportErrorCodes | undefined;
+  status: CommitmentsGcpMetadataExportState;
+}
+/** Metadata export health of each GCP billing account tied to the returned commitments. */
+export type CommitmentsGcpMetadataExports = Array<CommitmentsGcpMetadataExportStatus>;
 /** Metadata for a commitments list response. */
 export interface CommitmentsListMeta {
   committed_spend_unit?: CommitmentsUnit | null | undefined;
+  cost_unit?: CommitmentsUnit | null | undefined;
+  metadata_exports?: CommitmentsGcpMetadataExports | undefined;
   /** Whether Azure cost data lacks the unused cost of some commitments, for example when an export is scoped below the billing profile. When `true`, utilization is overstated. */
   unused_cost_unavailable?: boolean | undefined;
 }
@@ -15801,8 +15885,10 @@ export interface CommitmentsListResponse {
 export interface GetCommitmentsCoverageScalarRequest {
   /** Cloud provider for commitment programs (aws, azure, or gcp). */
   provider: CommitmentsProvider | (string & {});
-  /** Cloud product identifier (for example, ec2, rds, virtualmachines). */
-  product: string;
+  /** Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`. */
+  product?: string | undefined;
+  /** Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`. */
+  productScope?: CommitmentsProductScope | (string & {}) | undefined;
   /** Start of the query time range in Unix milliseconds. */
   start: number;
   /** End of the query time range in Unix milliseconds. */
@@ -15849,8 +15935,10 @@ export interface CommitmentsCoverageScalarResponse {
 export interface GetCommitmentsCoverageTimeseriesRequest {
   /** Cloud provider for commitment programs (aws, azure, or gcp). */
   provider: CommitmentsProvider | (string & {});
-  /** Cloud product identifier (for example, ec2, rds, virtualmachines). */
-  product: string;
+  /** Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`. */
+  product?: string | undefined;
+  /** Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`. */
+  productScope?: CommitmentsProductScope | (string & {}) | undefined;
   /** Start of the query time range in Unix milliseconds. */
   start: number;
   /** End of the query time range in Unix milliseconds. */
@@ -15895,8 +15983,10 @@ export interface CommitmentsCoverageTimeseriesResponse {
 export interface GetCommitmentsOnDemandHotspotsScalarRequest {
   /** Cloud provider for commitment programs (aws, azure, or gcp). */
   provider: CommitmentsProvider | (string & {});
-  /** Cloud product identifier (for example, ec2, rds, virtualmachines). */
-  product: string;
+  /** Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`. */
+  product?: string | undefined;
+  /** Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`. */
+  productScope?: CommitmentsProductScope | (string & {}) | undefined;
   /** Start of the query time range in Unix milliseconds. */
   start: number;
   /** End of the query time range in Unix milliseconds. */
@@ -15924,8 +16014,10 @@ export interface CommitmentsOnDemandHotspotsScalarResponse {
 export interface GetCommitmentsSavingsScalarRequest {
   /** Cloud provider for commitment programs (aws, azure, or gcp). */
   provider: CommitmentsProvider | (string & {});
-  /** Cloud product identifier (for example, ec2, rds, virtualmachines). */
-  product: string;
+  /** Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`. */
+  product?: string | undefined;
+  /** Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`. */
+  productScope?: CommitmentsProductScope | (string & {}) | undefined;
   /** Start of the query time range in Unix milliseconds. */
   start: number;
   /** End of the query time range in Unix milliseconds. */
@@ -15958,8 +16050,10 @@ export interface CommitmentsSavingsScalarResponse {
 export interface GetCommitmentsSavingsTimeseriesRequest {
   /** Cloud provider for commitment programs (aws, azure, or gcp). */
   provider: CommitmentsProvider | (string & {});
-  /** Cloud product identifier (for example, ec2, rds, virtualmachines). */
-  product: string;
+  /** Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`. */
+  product?: string | undefined;
+  /** Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`. */
+  productScope?: CommitmentsProductScope | (string & {}) | undefined;
   /** Start of the query time range in Unix milliseconds. */
   start: number;
   /** End of the query time range in Unix milliseconds. */
@@ -15998,15 +16092,17 @@ export interface CommitmentsSavingsTimeseriesResponse {
 export interface GetCommitmentsUtilizationScalarRequest {
   /** Cloud provider for commitment programs (aws, azure, or gcp). */
   provider: CommitmentsProvider | (string & {});
-  /** Cloud product identifier (for example, ec2, rds, virtualmachines). */
-  product: string;
+  /** Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`. */
+  product?: string | undefined;
+  /** Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`. */
+  productScope?: CommitmentsProductScope | (string & {}) | undefined;
   /** Start of the query time range in Unix milliseconds. */
   start: number;
   /** End of the query time range in Unix milliseconds. */
   end: number;
   /** Optional filter expression to narrow down results. */
   filterBy?: string | undefined;
-  /** Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri. */
+  /** Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise. */
   commitmentType?: CommitmentsCommitmentType | (string & {}) | undefined;
 }
 /** Per-product utilization data in a scalar utilization response. */
@@ -16040,15 +16136,17 @@ export interface CommitmentsUtilizationScalarResponse {
 export interface GetCommitmentsUtilizationTimeseriesRequest {
   /** Cloud provider for commitment programs (aws, azure, or gcp). */
   provider: CommitmentsProvider | (string & {});
-  /** Cloud product identifier (for example, ec2, rds, virtualmachines). */
-  product: string;
+  /** Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure` when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`. */
+  product?: string | undefined;
+  /** Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored. Defaults to `single`. */
+  productScope?: CommitmentsProductScope | (string & {}) | undefined;
   /** Start of the query time range in Unix milliseconds. */
   start: number;
   /** End of the query time range in Unix milliseconds. */
   end: number;
   /** Optional filter expression to narrow down results. */
   filterBy?: string | undefined;
-  /** Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri. */
+  /** Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise. */
   commitmentType?: CommitmentsCommitmentType | (string & {}) | undefined;
 }
 /** Attributes of a timeseries utilization response. */
@@ -37358,7 +37456,7 @@ export const getClusterAutoscalingPeriodicRecommendations: API.OperationMethod<
 }));
 
 export type GetCommitmentsCommitmentListError = BadRequest | DatadogOpError;
-/** Get commitments list Get a list of individual cloud commitments (Reserved Instances or Savings Plans) with their utilization details. The response schema varies based on the provider, product, and commitment type. */
+/** Get commitments list Get a list of individual cloud commitments (Reserved Instances, Savings Plans, Azure pre-purchase plans, or GCP Flex committed use discounts) with their utilization details. The response schema varies based on the provider, product, and commitment type. */
 export const getCommitmentsCommitmentList: API.OperationMethod<
   GetCommitmentsCommitmentListRequest,
   CommitmentsListResponse,
@@ -37366,7 +37464,7 @@ export const getCommitmentsCommitmentList: API.OperationMethod<
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12160, __c380, 0) as any as S.Schema<GetCommitmentsCommitmentListRequest>,
-  output: __S(12165, __c380, 5) as any as S.Schema<CommitmentsListResponse>,
+  output: __S(12167, __c380, 7) as any as S.Schema<CommitmentsListResponse>,
   errors: [BadRequest],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -55902,7 +56000,8 @@ function __c380(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.String.pipe(T.Query()),
-          product: S.String.pipe(T.Query()),
+          product: S.optional(S.String.pipe(T.Query())),
+          productScope: S.optional(S.String.pipe(T.Query())),
           start: S.Number.pipe(T.Query()),
           end: S.Number.pipe(T.Query()),
           filterBy: S.optional(S.String.pipe(T.Query())),
@@ -55916,30 +56015,42 @@ function __c380(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          committed_spend_unit: S.optional(S.NullOr(__S(12224, __c382, 0))),
-          unused_cost_unavailable: S.optional(S.Boolean),
+          billing_account_id: S.String,
+          error_codes: S.optional(__S(17504, __c547, 0)),
+          status: S.String,
         }),
-      ).annotate({ identifier: "CommitmentsListMeta" });
+      ).annotate({ identifier: "CommitmentsGcpMetadataExportStatus" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          commitments: __S(12161, __c380, 1),
-          meta: S.optional(__S(12162, __c380, 2)),
-          query_definition: S.optional(__S(12196, __c381, 4)),
-        }),
-      ).annotate({ identifier: "CommitmentsListResponseAttributes" });
+      return S.Array(__S(12162, __c380, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(12163, __c380, 3),
+          committed_spend_unit: S.optional(S.NullOr(__S(12224, __c382, 0))),
+          cost_unit: S.optional(S.NullOr(__S(12224, __c382, 0))),
+          metadata_exports: S.optional(__S(12163, __c380, 3)),
+          unused_cost_unavailable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CommitmentsListMeta" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          commitments: __S(12161, __c380, 1),
+          meta: S.optional(__S(12164, __c380, 4)),
+          query_definition: S.optional(__S(12196, __c381, 4)),
+        }),
+      ).annotate({ identifier: "CommitmentsListResponseAttributes" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: __S(12165, __c380, 5),
           id: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "CommitmentsListResponseData" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12164, __c380, 4),
+          data: __S(12166, __c380, 6),
         }),
       ).annotate({ identifier: "CommitmentsListResponse" });
   }
@@ -55996,7 +56107,8 @@ function __c383(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.String.pipe(T.Query()),
-          product: S.String.pipe(T.Query()),
+          product: S.optional(S.String.pipe(T.Query())),
+          productScope: S.optional(S.String.pipe(T.Query())),
           start: S.Number.pipe(T.Query()),
           end: S.Number.pipe(T.Query()),
           filterBy: S.optional(S.String.pipe(T.Query())),
@@ -56060,7 +56172,8 @@ function __c386(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.String.pipe(T.Query()),
-          product: S.String.pipe(T.Query()),
+          product: S.optional(S.String.pipe(T.Query())),
+          productScope: S.optional(S.String.pipe(T.Query())),
           start: S.Number.pipe(T.Query()),
           end: S.Number.pipe(T.Query()),
           filterBy: S.optional(S.String.pipe(T.Query())),
@@ -56113,7 +56226,8 @@ function __c388(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.String.pipe(T.Query()),
-          product: S.String.pipe(T.Query()),
+          product: S.optional(S.String.pipe(T.Query())),
+          productScope: S.optional(S.String.pipe(T.Query())),
           start: S.Number.pipe(T.Query()),
           end: S.Number.pipe(T.Query()),
           filterBy: S.optional(S.String.pipe(T.Query())),
@@ -56155,7 +56269,8 @@ function __c389(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.String.pipe(T.Query()),
-          product: S.String.pipe(T.Query()),
+          product: S.optional(S.String.pipe(T.Query())),
+          productScope: S.optional(S.String.pipe(T.Query())),
           start: S.Number.pipe(T.Query()),
           end: S.Number.pipe(T.Query()),
           filterBy: S.optional(S.String.pipe(T.Query())),
@@ -56203,7 +56318,8 @@ function __c391(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.String.pipe(T.Query()),
-          product: S.String.pipe(T.Query()),
+          product: S.optional(S.String.pipe(T.Query())),
+          productScope: S.optional(S.String.pipe(T.Query())),
           start: S.Number.pipe(T.Query()),
           end: S.Number.pipe(T.Query()),
           filterBy: S.optional(S.String.pipe(T.Query())),
@@ -56252,7 +56368,8 @@ function __c392(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.String.pipe(T.Query()),
-          product: S.String.pipe(T.Query()),
+          product: S.optional(S.String.pipe(T.Query())),
+          productScope: S.optional(S.String.pipe(T.Query())),
           start: S.Number.pipe(T.Query()),
           end: S.Number.pipe(T.Query()),
           filterBy: S.optional(S.String.pipe(T.Query())),
@@ -56333,7 +56450,8 @@ function __c394(j: number): any {
       return S.suspend(() =>
         S.Struct({
           provider: S.String.pipe(T.Query()),
-          product: S.String.pipe(T.Query()),
+          product: S.optional(S.String.pipe(T.Query())),
+          productScope: S.optional(S.String.pipe(T.Query())),
           start: S.Number.pipe(T.Query()),
           end: S.Number.pipe(T.Query()),
           filterBy: S.optional(S.String.pipe(T.Query())),
