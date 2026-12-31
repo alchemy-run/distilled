@@ -1144,14 +1144,14 @@ export interface FunctionMapRequest {
 export interface FunctionPutInputsResponseItem {
   idx: number;
   inputId: string;
-  inputJwt: string;
+  inputJwt: Redacted.Redacted<string>;
 }
 export type FunctionPutInputsResponseItemList = Array<FunctionPutInputsResponseItem>;
 export interface FunctionMapResponse {
   functionCallId: string;
   pipelinedInputs: FunctionPutInputsResponseItemList;
   retryPolicy?: FunctionRetryPolicy | undefined;
-  functionCallJwt: string;
+  functionCallJwt: Redacted.Redacted<string>;
   syncClientRetriesEnabled: boolean;
   maxInputsOutstanding: number;
 }
@@ -1223,13 +1223,13 @@ export interface FunctionPutOutputsRequest {
 }
 export interface FunctionPutOutputsResponse {}
 export interface FunctionRetryInputsItem {
-  inputJwt?: string | undefined;
+  inputJwt?: Redacted.Redacted<string> | undefined;
   input?: FunctionInput | undefined;
   retryCount?: number | undefined;
 }
 export type FunctionRetryInputsItemList = Array<FunctionRetryInputsItem>;
 export interface FunctionRetryInputsRequest {
-  functionCallJwt?: string | undefined;
+  functionCallJwt?: Redacted.Redacted<string> | undefined;
   inputs?: FunctionRetryInputsItemList | undefined;
 }
 export interface FunctionRetryInputsResponse {
@@ -2460,7 +2460,7 @@ function __c17(j: number): any {
           functionCallId: S.String,
           pipelinedInputs: __S(581, __c18, 5),
           retryPolicy: S.optional(__S(1024, __c32, 0)),
-          functionCallJwt: S.String,
+          functionCallJwt: S.String.pipe(T.SensitiveValue({})),
           syncClientRetriesEnabled: S.Boolean,
           maxInputsOutstanding: S.Number,
         }),
@@ -2496,7 +2496,7 @@ function __c18(j: number): any {
         S.Struct({
           idx: S.Number,
           inputId: S.String,
-          inputJwt: S.String,
+          inputJwt: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "FunctionPutInputsResponseItem" });
     case 5:
@@ -2620,7 +2620,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inputJwt: S.optional(S.String),
+          inputJwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           input: S.optional(__S(608, __c19, 0)),
           retryCount: S.optional(S.Number),
         }),
@@ -2630,7 +2630,7 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          functionCallJwt: S.optional(S.String),
+          functionCallJwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           inputs: S.optional(__S(769, __c24, 1)),
         }).pipe(
           T.Http({

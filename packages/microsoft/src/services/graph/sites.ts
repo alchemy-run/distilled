@@ -25674,7 +25674,7 @@ export interface ListItemsDeltaRequest {
   /** The unique identifier of list */
   listId: string;
   /** Usage: token='{token}' */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** Show only the first n items */
   top?: number | undefined;
   /** Skip the first n items */
@@ -50098,7 +50098,7 @@ export const listItemsDelta: API.PaginatedOperationMethod<
     protocol: MicrosoftGraphProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListItemsDelta",
+    span: { op: "ListItemsDelta", input: { token: [] } },
     pagination: {
       mode: "cursor",
       inputToken: "nextLink",
@@ -73534,7 +73534,7 @@ function __c803(j: number): any {
         S.Struct({
           siteId: S.String.pipe(T.Label()),
           listId: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           top: S.optional(S.Number.pipe(T.Query("$top"))),
           skip: S.optional(S.Number.pipe(T.Query("$skip"))),
           search: S.optional(S.String.pipe(T.Query("$search"))),

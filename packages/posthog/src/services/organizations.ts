@@ -3300,7 +3300,7 @@ export interface ServiceAccountAPIKeyCreated {
   /** When the key expires. Null means it never expires. */
   expires_at: string | null;
   /** Secret key value, returned only when the key is created or rolled. */
-  value: string;
+  value: Redacted.Redacted<string>;
 }
 export interface CrossProjectDashboardsDestroyRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
@@ -12853,7 +12853,7 @@ function __c86(j: number): any {
           created_at: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          value: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ServiceAccountAPIKeyCreated" });
   }

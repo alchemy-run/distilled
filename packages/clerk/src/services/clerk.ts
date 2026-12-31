@@ -638,7 +638,7 @@ export type UserEmailAddressesList = Array<EmailAddress>;
 export type PhoneNumberObject = "phone_number";
 export type PhoneNumberVerification = VerificationOtp | VerificationAdmin;
 export type PhoneNumberLinkedToList = Array<IdentificationLink>;
-export type PhoneNumberBackupCodesList = Array<string>;
+export type PhoneNumberBackupCodesList = Array<Redacted.Redacted<string>>;
 export interface PhoneNumber {
   id?: string | undefined;
   /** String representing the object's type. Objects of the same type share the same value. */
@@ -3014,7 +3014,7 @@ export interface CreateSessionTokenRequest {
 export type CreateSessionTokenResponseObject = "token";
 export interface CreateSessionTokenResponse {
   object?: CreateSessionTokenResponseObject | undefined;
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateSessionTokenFromTemplateRequest {
   /** The ID of the session */
@@ -3027,7 +3027,7 @@ export interface CreateSessionTokenFromTemplateRequest {
 export type CreateSessionTokenFromTemplateResponseObject = "token";
 export interface CreateSessionTokenFromTemplateResponse {
   object?: CreateSessionTokenFromTemplateResponseObject | undefined;
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
 }
 /** Optional parameter that lets a user with a second factor enabled complete the sign in without being prompted for it. When omitted, redeeming the token completes only the first factor, and the user must still complete their second factor. `fresh`: the second factor is treated as verified at sign in. The session token's `fva` claim reports a second factor age of 0. `stale`: the second factor is treated as unverified. The session token's `fva` claim reports the maximum second factor age of 99999, so any reverification that requires a second factor prompts the user to complete one. Has no effect for users without a second factor enabled. A token created with this parameter signs in a user with a second factor enabled without prompting for it, so `expires_in_seconds` defaults to 10 minutes. We recommend keeping it short. */
 export type CreateSignInTokenRequestSecondFactorVerification = "fresh" | "stale";
@@ -3118,7 +3118,7 @@ export type CreateUserRequestPhoneNumberIdentificationStatusList = Array<
 /** Web3 wallets to add to the user. Must be unique across your instance. The first wallet will be set as the user's primary wallet. */
 export type CreateUserRequestWeb3WalletList = Array<string>;
 /** If Backup Codes are configured on the instance, you can provide them to enable it on the newly created user without the need to reset them. You must provide the backup codes in plain format or the corresponding bcrypt digest. */
-export type CreateUserRequestBackupCodesList = Array<string>;
+export type CreateUserRequestBackupCodesList = Array<Redacted.Redacted<string>>;
 /** Metadata saved on the user, that is visible to both your Frontend and Backend APIs */
 export type CreateUserRequestPublicMetadataMap = { [key: string]: unknown | undefined };
 /** Metadata saved on the user, that is only visible to your Backend API */
@@ -5718,7 +5718,7 @@ export interface Token {
   /** String representing the object's type. Objects of the same type share the same value. */
   object: TokenObject;
   /** String representing the encoded JSON Web Token (JWT) value. */
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
 }
 /** String representing the object's type. Objects of the same type share the same value. */
 export type CookiesObject = "cookies";
@@ -6711,7 +6711,7 @@ export interface UpdateSignUpRequest {
   custom_action?: boolean | null | undefined;
 }
 /** If Backup Codes are configured on the instance, you can provide them to enable it on the specific user without the need to reset them. */
-export type UpdateUserRequestBackupCodesList = Array<string>;
+export type UpdateUserRequestBackupCodesList = Array<Redacted.Redacted<string>>;
 export interface UpdateUserRequest {
   /** The ID of the user to update */
   user_id: string;
@@ -7852,7 +7852,7 @@ export const createPhoneNumber: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8512, __c266, 0) as any as S.Schema<CreatePhoneNumberRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<PhoneNumber>,
+  output: __S(2337, __c73, 1) as any as S.Schema<PhoneNumber>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -9441,7 +9441,7 @@ export const getPhoneNumber: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<GetPhoneNumberRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<PhoneNumber>,
+  output: __S(2337, __c73, 1) as any as S.Schema<PhoneNumber>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10699,7 +10699,7 @@ export const replaceUserPhoneNumber: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4928, __c154, 0) as any as S.Schema<ReplaceUserPhoneNumberRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<PhoneNumber>,
+  output: __S(2337, __c73, 1) as any as S.Schema<PhoneNumber>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11605,7 +11605,7 @@ export const updatePhoneNumber: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6688, __c209, 0) as any as S.Schema<UpdatePhoneNumberRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<PhoneNumber>,
+  output: __S(2337, __c73, 1) as any as S.Schema<PhoneNumber>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -13268,6 +13268,8 @@ function __c72(j: number): any {
 function __c73(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -13278,7 +13280,7 @@ function __c73(j: number): any {
           reserved: S.Boolean,
           verification: S.NullOr(S.Unknown),
           linked_to: __S(2209, __c69, 1),
-          backup_codes: S.optional(S.NullOr(__S(9792, __c306, 0))),
+          backup_codes: S.optional(S.NullOr(__S(2336, __c73, 0))),
           created_at: S.Number,
           updated_at: S.Number,
         }),
@@ -13296,7 +13298,7 @@ function __c75(j: number): any {
     case 0:
       return S.Array(__S(2240, __c70, 0));
     case 1:
-      return S.Array(__S(2336, __c73, 0));
+      return S.Array(__S(2337, __c73, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16298,7 +16300,7 @@ function __c214(j: number): any {
           reset_device_trust: S.optional(S.NullOr(S.Boolean)),
           reset_client_trust: S.optional(S.NullOr(S.Boolean)),
           totp_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          backup_codes: S.optional(__S(9792, __c306, 0)),
+          backup_codes: S.optional(__S(2336, __c73, 0)),
           delete_self_enabled: S.optional(S.NullOr(S.Boolean)),
           create_organization_enabled: S.optional(S.NullOr(S.Boolean)),
           legal_accepted_at: S.optional(S.NullOr(S.String)),
@@ -17583,7 +17585,7 @@ function __c277(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CreateSessionTokenResponse" });
   }
@@ -17730,7 +17732,7 @@ function __c286(j: number): any {
           skip_password_requirement: S.optional(S.NullOr(S.Boolean)),
           skip_restriction_checks: S.optional(S.NullOr(S.Boolean)),
           totp_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          backup_codes: S.optional(__S(9792, __c306, 0)),
+          backup_codes: S.optional(__S(2336, __c73, 0)),
           public_metadata: S.optional(__S(0, __c0, 0)),
           private_metadata: S.optional(__S(0, __c0, 0)),
           unsafe_metadata: S.optional(__S(0, __c0, 0)),

@@ -3067,14 +3067,14 @@ export interface ServiceAccountTokensDeleteRequest {
   /** Slug of the service account */
   service_account: string;
   /** Slug of the API token */
-  api_token: string;
+  api_token: Redacted.Redacted<string>;
 }
 export interface ServiceAccountTokensDeleteResponse {}
 export interface ServiceAccountTokensGetRequest {
   /** Slug of the service account */
   service_account: string;
   /** Slug of the API token */
-  api_token: string;
+  api_token: Redacted.Redacted<string>;
 }
 export type ServiceAccountTokensGetResponseApiToken = ServiceAccountTokensCreateResponseApiToken;
 export interface ServiceAccountTokensGetResponse {
@@ -6001,7 +6001,7 @@ export const serviceAccountTokensDelete: API.OperationMethod<
   protocol: DopplerProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ServiceAccountTokensDelete",
+  span: { op: "ServiceAccountTokensDelete", input: { api_token: [] } },
 }));
 
 export type ServiceAccountTokensGetError = NotFound | DopplerOpError;
@@ -6019,7 +6019,7 @@ export const serviceAccountTokensGet: API.OperationMethod<
   protocol: DopplerProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ServiceAccountTokensGet",
+  span: { op: "ServiceAccountTokensGet", input: { api_token: [] } },
 }));
 
 export type ServiceAccountTokensListError = DopplerOpError;
@@ -7126,7 +7126,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           service_account: S.String.pipe(T.Label()),
-          api_token: S.String.pipe(T.Label()),
+          api_token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -7143,7 +7143,7 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           service_account: S.String.pipe(T.Label()),
-          api_token: S.String.pipe(T.Label()),
+          api_token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",

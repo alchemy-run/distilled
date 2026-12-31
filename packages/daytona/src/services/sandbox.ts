@@ -676,7 +676,7 @@ export interface ExpireSignedPortPreviewUrlRequest {
   /** Port number to expire signed preview URL for */
   port: number;
   /** Token to expire signed preview URL for */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
 }
@@ -1629,7 +1629,7 @@ export const expireSignedPortPreviewUrl: API.OperationMethod<
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ExpireSignedPortPreviewUrl",
+  span: { op: "ExpireSignedPortPreviewUrl", input: { token: [] } },
 }));
 
 export type ForkSandboxError = SandboxNotFound | ForkNotSupported | DaytonaOpError;
@@ -2709,7 +2709,7 @@ function __c12(j: number): any {
         S.Struct({
           sandboxIdOrName: S.String.pipe(T.Label()),
           port: S.Number.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           xDaytonaOrganizationID: S.optional(S.String.pipe(T.Header("X-Daytona-Organization-ID"))),
         }).pipe(
           T.Http({

@@ -46,7 +46,7 @@ export class RepoNotInRegion
 
 export interface DeleteRepoSecretRequest {
   repo_id: string;
-  secretKey: string;
+  secretKey: Redacted.Redacted<string>;
 }
 export interface DeleteRepoSecretResponse {}
 export interface ListRepoSecretsRequest {
@@ -85,7 +85,7 @@ export interface DreamingSettingsOutputBody {
 }
 export interface SetRepoSecretRequest {
   repo_id: string;
-  secretKey: string;
+  secretKey: Redacted.Redacted<string>;
   /** The secret value to store (e.g. an Anthropic or OpenAI API key). Stored encrypted; never returned by any endpoint. */
   value: Redacted.Redacted<string>;
 }
@@ -171,7 +171,7 @@ export const deleteRepoSecret: API.OperationMethod<
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteRepoSecret",
+  span: { op: "DeleteRepoSecret", input: { secretKey: [] } },
 }));
 
 export type ListRepoSecretsError = RepoNotInRegion | EntireOpError;
@@ -235,7 +235,7 @@ export const setRepoSecret: API.OperationMethod<
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "SetRepoSecret",
+  span: { op: "SetRepoSecret", input: { secretKey: [] } },
 }));
 
 export type UpdateRepoPRReviewSettingsError = EntireOpError;
@@ -336,7 +336,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
-          secretKey: S.String.pipe(T.Label()),
+          secretKey: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -414,7 +414,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repo_id: S.String.pipe(T.Label()),
-          secretKey: S.String.pipe(T.Label()),
+          secretKey: S.String.pipe(T.Label(), T.SensitiveValue({})),
           value: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v1/repos/{repo_id}/secrets/{secretKey}", code: 200 }),
