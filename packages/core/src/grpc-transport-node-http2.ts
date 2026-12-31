@@ -41,6 +41,7 @@ import * as Queue from "effect/Queue";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import {
+  checkHeaders,
   isResponseStatus,
   hasNoBody,
   fullDuplex,
@@ -163,6 +164,8 @@ const LOW_WATER = HIGH_WATER / 4;
 const make = (socketPath: string | undefined): HttpClient.HttpClient =>
   HttpClient.make((request, url, signal) =>
     Effect.gen(function* () {
+      const metadata = metadataOf(request.body);
+      yield* checkHeaders(request, metadata);
       const http2 = http2Module();
       if (http2 === undefined) {
         return yield* Effect.fail(
@@ -189,7 +192,7 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
           }
           // Metadata the request carries apart: an array value goes out as one
           // header field per entry.
-          for (const [key, value] of metadataOf(request.body) ?? []) {
+          for (const [key, value] of metadata ?? []) {
             const before = headers[key];
             if (before === undefined) headers[key] = [value];
             else headers[key] = typeof before === "string" ? [before, value] : [...before, value];

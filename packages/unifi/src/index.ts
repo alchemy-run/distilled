@@ -11,7 +11,8 @@
  * connector, and take an {@link ApiKey} and a {@link Console}:
  *
  *   - Network (the package root, `Unifi.getSiteOverviewPage`)
- *   - `@distilled.cloud/unifi/protect`
+ *   - `@distilled.cloud/unifi/protect`, and its WebSocket subscriptions in
+ *     `@distilled.cloud/unifi/ProtectSubscriptions`
  *   - `@distilled.cloud/unifi/innerspace`
  *
  * Cloud-only APIs are served by `api.ui.com` and take an {@link ApiKey} only:

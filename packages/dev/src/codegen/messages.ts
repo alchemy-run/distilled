@@ -20,7 +20,11 @@
 import { errorUnionAlias, operationConst } from "./emit.ts";
 import type { OperationEmit, SdkSpec } from "./generator.ts";
 import { MESSAGE_TRAIT } from "./message-trait.ts";
-import { convertOpenApiToSmithy, type OpenApiConvertOptions } from "./openapi.ts";
+import {
+  convertOpenApiToSmithy,
+  RAW_RESPONSE_TRAIT,
+  type OpenApiConvertOptions,
+} from "./openapi.ts";
 
 export { MESSAGE_TRAIT };
 
@@ -115,11 +119,16 @@ export const convertMessagesToSmithy = (
     }
     const { "smithy.api#http": _http, ...traits } = operation.traits ?? {};
     // The converter wraps a union or a scalar in a structure, for an HTTP body.
-    const members = Object.values(
-      (model.shapes[operation.input?.target] as any)?.members ?? {},
-    ) as any[];
-    if (members.length === 1 && members[0].traits?.["smithy.api#httpPayload"] !== undefined) {
-      operation.input = { target: members[0].target };
+    for (const [side, trait] of [
+      ["input", "smithy.api#httpPayload"],
+      ["output", RAW_RESPONSE_TRAIT],
+    ] as const) {
+      const members = Object.values(
+        (model.shapes[operation[side]?.target] as any)?.members ?? {},
+      ) as any[];
+      if (members.length === 1 && members[0].traits?.[trait] !== undefined) {
+        operation[side] = { target: members[0].target };
+      }
     }
     operation.traits = {
       ...traits,
@@ -144,7 +153,14 @@ export interface MessageEmissionOptions {
   readonly connection: string;
   /** What every operation fails with besides its own errors: a type `from` exports. */
   readonly commonErrorType: string;
-  /** The hand-written module with the three above, relative to `src/services/`. */
+  /** Narrower types for an event stream, which `from` exports. @default `commonErrorType` for both */
+  readonly eventErrorTypes?: {
+    /** An event that does not match its schema. */
+    readonly invalid: string;
+    /** What ends the stream. */
+    readonly connection: string;
+  };
+  /** The hand-written module with the types above, relative to `src/services/`. */
   readonly from: string;
   readonly sourceNote?: string;
 }
@@ -159,6 +175,10 @@ const messageOf = (ctx: OperationEmit): MessageTrait => {
 export const messageEmission = (
   o: MessageEmissionOptions,
 ): Pick<Required<SdkSpec>, "operation" | "header" | "footer" | "postProcess"> => {
+  const { invalid, connection } = o.eventErrorTypes ?? {
+    invalid: o.commonErrorType,
+    connection: o.commonErrorType,
+  };
   const events: string[] = [];
   const asks: Array<{ readonly entry: string; readonly handler: string }> = [];
 
@@ -191,7 +211,7 @@ export const messageEmission = (
         events.push(`{ type: ${type}, input: ${ctx.inputName} }`);
         return make(
           "Duplex.events",
-          `() => Stream.Stream<${ctx.inputName}, ${o.commonErrorType}, ${o.connection}>`,
+          `() => Stream.Stream<Result.Result<${ctx.inputName}, ${invalid}>, ${connection}, ${o.connection}>`,
           `{ ${common} }`,
         );
       case "ask": {
@@ -216,9 +236,10 @@ export const messageEmission = (
       `import * as Duplex from "@distilled.cloud/core/duplex";`,
       `import * as S from "@distilled.cloud/core/schema-lite";`,
       `import type * as Effect from "effect/Effect";`,
+      `import type * as Result from "effect/Result";`,
       `import type * as Stream from "effect/Stream";`,
       `import * as T from "../traits.ts";`,
-      `import { ${o.protocol}, type ${o.commonErrorType}, type ${o.connection} } from ${JSON.stringify(o.from)};`,
+      `import { ${[o.protocol, ...[...new Set([o.commonErrorType, invalid, connection, o.connection])].map((name) => `type ${name}`)].join(", ")} } from ${JSON.stringify(o.from)};`,
       "",
       `export type { ${o.commonErrorType}, ${o.connection} };`,
       "",
@@ -244,7 +265,7 @@ export const messageEmission = (
 
   /** Drop the header's imports that this module has no use for. */
   const postProcess = (code: string): string =>
-    ["T", "Effect", "Stream"].reduce((text, name) => {
+    ["T", "Effect", "Result", "Stream"].reduce((text, name) => {
       const line = new RegExp(`^import (?:type )?\\* as ${name} from [^\\n]*\\n`, "m");
       return new RegExp(`\\b${name}\\.`).test(text.replace(line, ""))
         ? text

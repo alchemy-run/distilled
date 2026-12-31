@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -172,7 +174,7 @@ export interface ApiGatewayProxyInput {
   EndpointType?: string | undefined;
   StageName?: string | undefined;
 }
-export type TagMap = { [key: string]: string | undefined };
+export type TagMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type ClientToken = string;
 export interface CreateApplicationRequest {
   Name: string;
@@ -180,7 +182,7 @@ export interface CreateApplicationRequest {
   VpcId: string;
   ProxyType: string;
   ApiGatewayProxy?: ApiGatewayProxyInput | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ClientToken?: string | undefined;
 }
 export type ResourceArn = string;
@@ -198,7 +200,7 @@ export interface CreateApplicationResponse {
   ProxyType?: string | undefined;
   ApiGatewayProxy?: ApiGatewayProxyInput | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
 }
@@ -209,7 +211,7 @@ export interface CreateEnvironmentRequest {
   Name: string;
   Description?: string | undefined;
   NetworkFabricType: string;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ClientToken?: string | undefined;
 }
 export type EnvironmentState = string;
@@ -221,7 +223,7 @@ export interface CreateEnvironmentResponse {
   NetworkFabricType?: string | undefined;
   OwnerAccountId?: string | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
 }
@@ -248,7 +250,7 @@ export interface CreateRouteRequest {
   RouteType: string;
   DefaultRoute?: DefaultRouteInput | undefined;
   UriPathRoute?: UriPathRouteInput | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ClientToken?: string | undefined;
 }
 export type RouteId = string;
@@ -263,7 +265,7 @@ export interface CreateRouteResponse {
   ApplicationId?: string | undefined;
   UriPathRoute?: UriPathRouteInput | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
 }
@@ -287,7 +289,7 @@ export interface CreateServiceRequest {
   EndpointType: string;
   UrlEndpoint?: UrlEndpointInput | undefined;
   LambdaEndpoint?: LambdaEndpointInput | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ClientToken?: string | undefined;
 }
 export type ServiceState = string;
@@ -305,7 +307,7 @@ export interface CreateServiceResponse {
   UrlEndpoint?: UrlEndpointInput | undefined;
   LambdaEndpoint?: LambdaEndpointInput | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
 }
@@ -406,7 +408,7 @@ export interface GetApplicationResponse {
   ProxyType?: string | undefined;
   ApiGatewayProxy?: ApiGatewayProxyConfig | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Error?: ErrorResponse | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
@@ -424,7 +426,7 @@ export interface GetEnvironmentResponse {
   OwnerAccountId?: string | undefined;
   TransitGatewayId?: string | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Error?: ErrorResponse | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
@@ -458,7 +460,7 @@ export interface GetRouteResponse {
   IncludeChildPaths?: boolean | undefined;
   PathResourceToId?: { [key: string]: string | undefined } | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Error?: ErrorResponse | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
@@ -490,7 +492,7 @@ export interface GetServiceResponse {
   UrlEndpoint?: UrlEndpointConfig | undefined;
   LambdaEndpoint?: LambdaEndpointConfig | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Error?: ErrorResponse | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
@@ -522,7 +524,7 @@ export interface ApplicationSummary {
   ProxyType?: string | undefined;
   ApiGatewayProxy?: ApiGatewayProxySummary | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Error?: ErrorResponse | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
@@ -545,7 +547,7 @@ export interface EnvironmentSummary {
   OwnerAccountId?: string | undefined;
   TransitGatewayId?: string | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Error?: ErrorResponse | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
@@ -597,7 +599,7 @@ export interface RouteSummary {
   IncludeChildPaths?: boolean | undefined;
   PathResourceToId?: { [key: string]: string | undefined } | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Error?: ErrorResponse | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
@@ -635,7 +637,7 @@ export interface ServiceSummary {
   UrlEndpoint?: UrlEndpointSummary | undefined;
   LambdaEndpoint?: LambdaEndpointSummary | undefined;
   State?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Error?: ErrorResponse | undefined;
   LastUpdatedTime?: Date | undefined;
   CreatedTime?: Date | undefined;
@@ -649,7 +651,7 @@ export interface ListTagsForResourceRequest {
   ResourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface PutResourcePolicyRequest {
   ResourceArn: string;
@@ -658,13 +660,13 @@ export interface PutResourcePolicyRequest {
 export interface PutResourcePolicyResponse {}
 export interface TagResourceRequest {
   ResourceArn: string;
-  Tags: { [key: string]: string | undefined };
+  Tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
-export type TagKeys = string[];
+export type TagKeys = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceArn: string;
-  TagKeys: string[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateRouteRequest {
@@ -1588,7 +1590,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<UntagResourceRequest>,
+  input: __S(113, __c28, 1) as any as S.Schema<UntagResourceRequest>,
   output: __S(24, __c6, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: AwsServiceErrors,
@@ -1946,6 +1948,8 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           Code: S.optional(S.String),
@@ -1953,7 +1957,7 @@ function __c11(j: number): any {
           AccountId: S.optional(S.String),
           ResourceIdentifier: S.optional(S.String),
           ResourceType: S.optional(S.String),
-          AdditionalDetails: S.optional(__S(124, __c31, 0)),
+          AdditionalDetails: S.optional(__S(44, __c11, 0)),
         }),
       ).annotate({ identifier: "ErrorResponse" });
   }
@@ -1986,7 +1990,7 @@ function __c12(j: number): any {
           ApiGatewayProxy: S.optional(__S(48, __c12, 0)),
           State: S.optional(S.String),
           Tags: S.optional(__S(124, __c31, 0)),
-          Error: S.optional(__S(44, __c11, 0)),
+          Error: S.optional(__S(45, __c11, 1)),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
@@ -2026,7 +2030,7 @@ function __c14(j: number): any {
           TransitGatewayId: S.optional(S.String),
           State: S.optional(S.String),
           Tags: S.optional(__S(124, __c31, 0)),
-          Error: S.optional(__S(44, __c11, 0)),
+          Error: S.optional(__S(45, __c11, 1)),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
@@ -2094,10 +2098,10 @@ function __c17(j: number): any {
           SourcePath: S.optional(S.String),
           Methods: S.optional(__S(4, __c1, 0)),
           IncludeChildPaths: S.optional(S.Boolean),
-          PathResourceToId: S.optional(__S(124, __c31, 0)),
+          PathResourceToId: S.optional(__S(44, __c11, 0)),
           State: S.optional(S.String),
           Tags: S.optional(__S(124, __c31, 0)),
-          Error: S.optional(__S(44, __c11, 0)),
+          Error: S.optional(__S(45, __c11, 1)),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           AppendSourcePath: S.optional(S.Boolean),
@@ -2156,7 +2160,7 @@ function __c19(j: number): any {
           LambdaEndpoint: S.optional(__S(77, __c19, 1)),
           State: S.optional(S.String),
           Tags: S.optional(__S(124, __c31, 0)),
-          Error: S.optional(__S(44, __c11, 0)),
+          Error: S.optional(__S(45, __c11, 1)),
           LastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
@@ -2379,10 +2383,12 @@ function __c27(j: number): any {
 function __c28(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String.pipe(T.HttpLabel("ResourceArn")),
-          TagKeys: __S(4, __c1, 0).pipe(T.HttpQuery("tagKeys")),
+          TagKeys: __S(112, __c28, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{ResourceArn}" }),
@@ -2471,7 +2477,7 @@ function __c30(j: number): any {
 function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c32(j: number): any {

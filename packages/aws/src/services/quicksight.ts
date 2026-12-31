@@ -1185,7 +1185,7 @@ export type AgentName = string;
 export type AgentDescription = string;
 export type IconId = string;
 export type StarterPrompt = string;
-export type StarterPromptList = string[];
+export type StarterPromptList = redacted.Redacted<string>[];
 export type WelcomeMessage = redacted.Redacted<string>;
 export type AgentLifecycle = "PREVIEW" | "PUBLISHED" | (string & {});
 export type ModelProfileId = string;
@@ -1215,7 +1215,7 @@ export interface CreateAgentRequest {
   Name: string;
   Description?: string | undefined;
   IconId?: string | undefined;
-  StarterPrompts?: string[] | undefined;
+  StarterPrompts?: redacted.Redacted<string>[] | undefined;
   WelcomeMessage?: redacted.Redacted<string> | undefined;
   AgentLifecycle?: AgentLifecycle | undefined;
   CustomPromptInput?: CustomPromptInput | undefined;
@@ -8532,8 +8532,8 @@ export interface OneDriveClientCredentials {
 }
 export interface DataSourceCredentials {
   CredentialPair?: CredentialPair | undefined;
-  CopySourceArn?: string | undefined;
-  SecretArn?: string | undefined;
+  CopySourceArn?: redacted.Redacted<string> | undefined;
+  SecretArn?: redacted.Redacted<string> | undefined;
   KeyPairCredentials?: KeyPairCredentials | undefined;
   WebProxyCredentials?: WebProxyCredentials | undefined;
   OAuthClientCredentials?: OAuthClientCredentials | undefined;
@@ -10375,7 +10375,7 @@ export interface Agent {
   Description?: string | undefined;
   IconId?: string | undefined;
   Name: string;
-  StarterPrompts?: string[] | undefined;
+  StarterPrompts?: redacted.Redacted<string>[] | undefined;
   WelcomeMessage?: redacted.Redacted<string> | undefined;
   Arn: string;
   AgentId: string;
@@ -10735,7 +10735,7 @@ export interface AssetBundleImportJobRefreshScheduleOverrideParameters {
 export type AssetBundleImportJobRefreshScheduleOverrideParametersList =
   AssetBundleImportJobRefreshScheduleOverrideParameters[];
 export interface AssetBundleImportJobDataSourceCredentialPair {
-  Username: string;
+  Username: redacted.Redacted<string>;
   Password: redacted.Redacted<string>;
 }
 export interface AssetBundleImportJobDataSourceCredentials {
@@ -14190,7 +14190,7 @@ export interface UpdateAgentRequest {
   Name: string;
   Description?: string | undefined;
   IconId?: string | undefined;
-  StarterPrompts?: string[] | undefined;
+  StarterPrompts?: redacted.Redacted<string>[] | undefined;
   WelcomeMessage?: redacted.Redacted<string> | undefined;
   CustomPromptInput?: CustomPromptInput | undefined;
   SpacesToAdd?: string[] | undefined;
@@ -15600,8 +15600,8 @@ export const createAnalysis: API.OperationMethod<
   CreateAnalysisError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10976, __c343, 0) as any as S.Schema<CreateAnalysisRequest>,
-  output: __S(10977, __c343, 1) as any as S.Schema<CreateAnalysisResponse>,
+  input: __S(11008, __c344, 0) as any as S.Schema<CreateAnalysisRequest>,
+  output: __S(11009, __c344, 1) as any as S.Schema<CreateAnalysisResponse>,
   errors: [
     ConflictException,
     InternalFailureException,
@@ -28816,7 +28816,7 @@ function __c28(j: number): any {
           Description: S.optional(S.String),
           IconId: S.optional(S.String),
           Name: S.String,
-          StarterPrompts: S.optional(__S(7104, __c222, 0)),
+          StarterPrompts: S.optional(__S(10976, __c343, 0)),
           WelcomeMessage: S.optional(SensitiveString),
           Arn: S.String,
           AgentId: S.String,
@@ -28971,7 +28971,7 @@ function __c33(j: number): any {
           Errors: S.optional(__S(995, __c31, 3)),
           ResourceStatus: S.optional(S.String),
           ThemeArn: S.optional(S.String),
-          Definition: S.optional(__S(11008, __c344, 0)),
+          Definition: S.optional(__S(11040, __c345, 0)),
           Status: S.optional(S.Number).pipe(T.HttpResponseCode()),
           RequestId: S.optional(S.String),
         }),
@@ -29309,9 +29309,9 @@ function __c45(j: number): any {
     case 4:
       return S.Array(__S(1443, __c45, 3));
     case 5:
-      return S.suspend(() => S.Struct({ Username: S.String, Password: SensitiveString })).annotate({
-        identifier: "AssetBundleImportJobDataSourceCredentialPair",
-      });
+      return S.suspend(() =>
+        S.Struct({ Username: SensitiveString, Password: SensitiveString }),
+      ).annotate({ identifier: "AssetBundleImportJobDataSourceCredentialPair" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -29913,7 +29913,7 @@ function __c59(j: number): any {
         S.Struct({
           FileGroups: __S(1889, __c59, 1),
           DestinationConfiguration: S.optional(__S(1891, __c59, 3)),
-          Parameters: S.optional(__S(11078, __c346, 6)),
+          Parameters: S.optional(__S(11110, __c347, 6)),
         }),
       ).annotate({ identifier: "SnapshotConfiguration" });
   }
@@ -36086,7 +36086,7 @@ function __c259(j: number): any {
           Name: S.String,
           Description: S.optional(S.String),
           IconId: S.optional(S.String),
-          StarterPrompts: S.optional(__S(7104, __c222, 0)),
+          StarterPrompts: S.optional(__S(10976, __c343, 0)),
           WelcomeMessage: S.optional(SensitiveString),
           CustomPromptInput: S.optional(__S(10946, __c342, 2)),
           SpacesToAdd: S.optional(__S(7104, __c222, 0)),
@@ -36239,10 +36239,10 @@ function __c263(j: number): any {
           AwsAccountId: S.String.pipe(T.HttpLabel("AwsAccountId")),
           AnalysisId: S.String.pipe(T.HttpLabel("AnalysisId")),
           Name: S.String,
-          Parameters: S.optional(__S(11078, __c346, 6)),
-          SourceEntity: S.optional(__S(11105, __c347, 1)),
+          Parameters: S.optional(__S(11110, __c347, 6)),
+          SourceEntity: S.optional(__S(11137, __c348, 1)),
           ThemeArn: S.optional(S.String),
-          Definition: S.optional(__S(11008, __c344, 0)),
+          Definition: S.optional(__S(11040, __c345, 0)),
           ValidationStrategy: S.optional(__S(11844, __c370, 4)),
         }).pipe(
           T.all(
@@ -36492,8 +36492,8 @@ function __c272(j: number): any {
           AwsAccountId: S.String.pipe(T.HttpLabel("AwsAccountId")),
           DashboardId: S.String.pipe(T.HttpLabel("DashboardId")),
           Name: S.String,
-          SourceEntity: S.optional(__S(11105, __c347, 1)),
-          Parameters: S.optional(__S(11078, __c346, 6)),
+          SourceEntity: S.optional(__S(11137, __c348, 1)),
+          Parameters: S.optional(__S(11110, __c347, 6)),
           VersionDescription: S.optional(S.String),
           DashboardPublishOptions: S.optional(__S(12258, __c383, 2)),
           ThemeArn: S.optional(S.String),
@@ -38526,7 +38526,7 @@ function __c341(j: number): any {
           Name: S.String,
           Description: S.optional(S.String),
           IconId: S.optional(S.String),
-          StarterPrompts: S.optional(__S(7104, __c222, 0)),
+          StarterPrompts: S.optional(__S(10976, __c343, 0)),
           WelcomeMessage: S.optional(SensitiveString),
           AgentLifecycle: S.optional(S.String),
           CustomPromptInput: S.optional(__S(10946, __c342, 2)),
@@ -38579,17 +38579,23 @@ function __c342(j: number): any {
 function __c343(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+  }
+}
+function __c344(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           AwsAccountId: S.String.pipe(T.HttpLabel("AwsAccountId")),
           AnalysisId: S.String.pipe(T.HttpLabel("AnalysisId")),
           Name: S.String,
-          Parameters: S.optional(__S(11078, __c346, 6)),
+          Parameters: S.optional(__S(11110, __c347, 6)),
           Permissions: S.optional(__S(10881, __c340, 1)),
-          SourceEntity: S.optional(__S(11105, __c347, 1)),
+          SourceEntity: S.optional(__S(11137, __c348, 1)),
           ThemeArn: S.optional(S.String),
           Tags: S.optional(__S(9601, __c300, 1)),
-          Definition: S.optional(__S(11008, __c344, 0)),
+          Definition: S.optional(__S(11040, __c345, 0)),
           ValidationStrategy: S.optional(__S(11844, __c370, 4)),
           FolderArns: S.optional(__S(7104, __c222, 0)),
         }).pipe(
@@ -38615,13 +38621,13 @@ function __c343(j: number): any {
       ).annotate({ identifier: "CreateAnalysisResponse" });
   }
 }
-function __c344(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DataSetIdentifierDeclarations: __S(11041, __c345, 1),
-          TopicIdentifierDeclarations: S.optional(__S(11043, __c345, 3)),
+          DataSetIdentifierDeclarations: __S(11073, __c346, 1),
+          TopicIdentifierDeclarations: S.optional(__S(11075, __c346, 3)),
           Sheets: S.optional(__S(11744, __c367, 0)),
           TooltipSheets: S.optional(__S(11746, __c367, 2)),
           CalculatedFields: S.optional(__S(11748, __c367, 4)),
@@ -38636,54 +38642,54 @@ function __c344(j: number): any {
       ).annotate({ identifier: "AnalysisDefinition" });
   }
 }
-function __c345(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Identifier: S.String, DataSetArn: S.String })).annotate({
         identifier: "DataSetIdentifierDeclaration",
       });
     case 1:
-      return S.Array(__S(11040, __c345, 0));
+      return S.Array(__S(11072, __c346, 0));
     case 2:
       return S.suspend(() => S.Struct({ Identifier: S.String, TopicArn: S.String })).annotate({
         identifier: "TopicIdentifierDeclaration",
       });
     case 3:
-      return S.Array(__S(11042, __c345, 2));
+      return S.Array(__S(11074, __c346, 2));
   }
 }
-function __c346(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Name: S.String, Values: __S(11168, __c349, 0) })).annotate({
+      return S.suspend(() => S.Struct({ Name: S.String, Values: __S(10976, __c343, 0) })).annotate({
         identifier: "StringParameter",
       });
     case 1:
-      return S.Array(__S(11072, __c346, 0));
+      return S.Array(__S(11104, __c347, 0));
     case 2:
-      return S.suspend(() => S.Struct({ Name: S.String, Values: __S(11136, __c348, 0) })).annotate({
+      return S.suspend(() => S.Struct({ Name: S.String, Values: __S(11168, __c349, 0) })).annotate({
         identifier: "IntegerParameter",
       });
     case 3:
-      return S.Array(__S(11074, __c346, 2));
+      return S.Array(__S(11106, __c347, 2));
     case 4:
-      return S.suspend(() => S.Struct({ Name: S.String, Values: __S(11137, __c348, 1) })).annotate({
+      return S.suspend(() => S.Struct({ Name: S.String, Values: __S(11169, __c349, 1) })).annotate({
         identifier: "DateTimeParameter",
       });
     case 5:
-      return S.Array(__S(11076, __c346, 4));
+      return S.Array(__S(11108, __c347, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          StringParameters: S.optional(__S(11073, __c346, 1)),
-          IntegerParameters: S.optional(__S(11075, __c346, 3)),
-          DecimalParameters: S.optional(__S(11075, __c346, 3)),
-          DateTimeParameters: S.optional(__S(11077, __c346, 5)),
+          StringParameters: S.optional(__S(11105, __c347, 1)),
+          IntegerParameters: S.optional(__S(11107, __c347, 3)),
+          DecimalParameters: S.optional(__S(11107, __c347, 3)),
+          DateTimeParameters: S.optional(__S(11109, __c347, 5)),
         }),
       ).annotate({ identifier: "Parameters" });
   }
 }
-function __c347(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38695,22 +38701,16 @@ function __c347(j: number): any {
       ).annotate({ identifier: "AnalysisSourceTemplate" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ SourceTemplate: S.optional(__S(11104, __c347, 0)) }),
+        S.Struct({ SourceTemplate: S.optional(__S(11136, __c348, 0)) }),
       ).annotate({ identifier: "AnalysisSourceEntity" });
-  }
-}
-function __c348(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-    case 1:
-      return S.Array(/*@__PURE__*/ S.Date.pipe(/*@__PURE__*/ T.TimestampFormat("epoch-seconds")));
   }
 }
 function __c349(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(SensitiveString);
+      return S.Array(S.Number);
+    case 1:
+      return S.Array(/*@__PURE__*/ S.Date.pipe(/*@__PURE__*/ T.TimestampFormat("epoch-seconds")));
   }
 }
 function __c350(j: number): any {
@@ -38742,10 +38742,10 @@ function __c350(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          StringValues: S.optional(__S(11168, __c349, 0)),
-          IntegerValues: S.optional(__S(11136, __c348, 0)),
-          DecimalValues: S.optional(__S(11136, __c348, 0)),
-          DateTimeValues: S.optional(__S(11137, __c348, 1)),
+          StringValues: S.optional(__S(10976, __c343, 0)),
+          IntegerValues: S.optional(__S(11168, __c349, 0)),
+          DecimalValues: S.optional(__S(11168, __c349, 0)),
+          DateTimeValues: S.optional(__S(11169, __c349, 1)),
         }),
       ).annotate({ identifier: "CustomParameterValues" });
     case 6:
@@ -42523,7 +42523,7 @@ function __c367(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DynamicValue: S.optional(__S(11749, __c367, 5)),
-          StaticValues: S.optional(__S(11168, __c349, 0)),
+          StaticValues: S.optional(__S(10976, __c343, 0)),
         }),
       ).annotate({ identifier: "StringDefaultValues" });
     case 7:
@@ -42553,7 +42553,7 @@ function __c367(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DynamicValue: S.optional(__S(11749, __c367, 5)),
-          StaticValues: S.optional(__S(11136, __c348, 0)),
+          StaticValues: S.optional(__S(11168, __c349, 0)),
         }),
       ).annotate({ identifier: "DecimalDefaultValues" });
     case 12:
@@ -42578,7 +42578,7 @@ function __c367(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DynamicValue: S.optional(__S(11749, __c367, 5)),
-          StaticValues: S.optional(__S(11137, __c348, 1)),
+          StaticValues: S.optional(__S(11169, __c349, 1)),
           RollingDate: S.optional(__S(11758, __c367, 14)),
         }),
       ).annotate({ identifier: "DateTimeDefaultValues" });
@@ -42900,7 +42900,7 @@ function __c368(j: number): any {
         S.Struct({
           Column: __S(11200, __c350, 0),
           ParentValue: S.optional(SensitiveString),
-          HierarchyValues: S.optional(__S(11168, __c349, 0)),
+          HierarchyValues: S.optional(__S(10976, __c343, 0)),
           Children: S.optional(
             S.suspend(() => __S(11796, __c368, 20)).annotate({
               identifier: "HierarchyFilterNodeList",
@@ -44075,9 +44075,9 @@ function __c382(j: number): any {
           AwsAccountId: S.String.pipe(T.HttpLabel("AwsAccountId")),
           DashboardId: S.String.pipe(T.HttpLabel("DashboardId")),
           Name: S.String,
-          Parameters: S.optional(__S(11078, __c346, 6)),
+          Parameters: S.optional(__S(11110, __c347, 6)),
           Permissions: S.optional(__S(10881, __c340, 1)),
-          SourceEntity: S.optional(__S(11105, __c347, 1)),
+          SourceEntity: S.optional(__S(11137, __c348, 1)),
           Tags: S.optional(__S(9601, __c300, 1)),
           VersionDescription: S.optional(S.String),
           DashboardPublishOptions: S.optional(__S(12258, __c383, 2)),
@@ -44144,8 +44144,8 @@ function __c383(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DataSetIdentifierDeclarations: __S(11041, __c345, 1),
-          TopicIdentifierDeclarations: S.optional(__S(11043, __c345, 3)),
+          DataSetIdentifierDeclarations: __S(11073, __c346, 1),
+          TopicIdentifierDeclarations: S.optional(__S(11075, __c346, 3)),
           Sheets: S.optional(__S(11744, __c367, 0)),
           TooltipSheets: S.optional(__S(11746, __c367, 2)),
           CalculatedFields: S.optional(__S(11748, __c367, 4)),
@@ -44335,7 +44335,7 @@ function __c387(j: number): any {
       ).annotate({ identifier: "DataSetStringComparisonFilterCondition" });
     case 18:
       return S.suspend(() =>
-        S.Struct({ StaticValues: S.optional(__S(11168, __c349, 0)) }),
+        S.Struct({ StaticValues: S.optional(__S(10976, __c343, 0)) }),
       ).annotate({ identifier: "DataSetStringListFilterValue" });
     case 19:
       return S.suspend(() =>
@@ -44464,9 +44464,9 @@ function __c388(j: number): any {
       return S.suspend(() =>
         S.Struct({
           StringStaticValues: S.optional(__S(7104, __c222, 0)),
-          DecimalStaticValues: S.optional(__S(11136, __c348, 0)),
-          DateTimeStaticValues: S.optional(__S(11137, __c348, 1)),
-          IntegerStaticValues: S.optional(__S(11136, __c348, 0)),
+          DecimalStaticValues: S.optional(__S(11168, __c349, 0)),
+          DateTimeStaticValues: S.optional(__S(11169, __c349, 1)),
+          IntegerStaticValues: S.optional(__S(11168, __c349, 0)),
         }),
       ).annotate({ identifier: "NewDefaultValues" });
     case 9:
@@ -44595,7 +44595,7 @@ function __c388(j: number): any {
       ).annotate({ identifier: "StringDatasetParameter" });
     case 31:
       return S.suspend(() =>
-        S.Struct({ StaticValues: S.optional(__S(11136, __c348, 0)) }),
+        S.Struct({ StaticValues: S.optional(__S(11168, __c349, 0)) }),
       ).annotate({ identifier: "DecimalDatasetParameterDefaultValues" });
   }
 }
@@ -44612,7 +44612,7 @@ function __c389(j: number): any {
       ).annotate({ identifier: "DecimalDatasetParameter" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ StaticValues: S.optional(__S(11137, __c348, 1)) }),
+        S.Struct({ StaticValues: S.optional(__S(11169, __c349, 1)) }),
       ).annotate({ identifier: "DateTimeDatasetParameterDefaultValues" });
     case 2:
       return S.suspend(() =>
@@ -45315,8 +45315,8 @@ function __c397(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CredentialPair: S.optional(__S(12704, __c397, 0)),
-          CopySourceArn: S.optional(S.String),
-          SecretArn: S.optional(S.String),
+          CopySourceArn: S.optional(SensitiveString),
+          SecretArn: S.optional(SensitiveString),
           KeyPairCredentials: S.optional(__S(12705, __c397, 1)),
           WebProxyCredentials: S.optional(__S(12706, __c397, 2)),
           OAuthClientCredentials: S.optional(__S(12707, __c397, 3)),
@@ -46616,7 +46616,7 @@ function __c449(j: number): any {
           FilterDescription: S.optional(SensitiveString),
           FilterClass: S.optional(S.String),
           FilterName: S.String,
-          FilterSynonyms: S.optional(__S(11168, __c349, 0)),
+          FilterSynonyms: S.optional(__S(10976, __c343, 0)),
           OperandFieldName: S.String,
           FilterType: S.optional(S.String),
           CategoryFilter: S.optional(__S(14371, __c449, 3)),
@@ -46644,9 +46644,9 @@ function __c449(j: number): any {
           SubTypeName: S.optional(S.String),
           TypeParameters: S.optional(__S(6656, __c208, 0)),
           TruthyCellValue: S.optional(SensitiveString),
-          TruthyCellValueSynonyms: S.optional(__S(11168, __c349, 0)),
+          TruthyCellValueSynonyms: S.optional(__S(10976, __c343, 0)),
           FalseyCellValue: S.optional(SensitiveString),
-          FalseyCellValueSynonyms: S.optional(__S(11168, __c349, 0)),
+          FalseyCellValueSynonyms: S.optional(__S(10976, __c343, 0)),
         }),
       ).annotate({ identifier: "SemanticType" });
     case 16:
@@ -46660,7 +46660,7 @@ function __c449(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CellValue: S.optional(SensitiveString),
-          Synonyms: S.optional(__S(11168, __c349, 0)),
+          Synonyms: S.optional(__S(10976, __c343, 0)),
         }),
       ).annotate({ identifier: "CellValueSynonym" });
     case 18:
@@ -46671,7 +46671,7 @@ function __c449(j: number): any {
           ColumnName: S.String,
           ColumnFriendlyName: S.optional(SensitiveString),
           ColumnDescription: S.optional(SensitiveString),
-          ColumnSynonyms: S.optional(__S(11168, __c349, 0)),
+          ColumnSynonyms: S.optional(__S(10976, __c343, 0)),
           ColumnDataRole: S.optional(S.String),
           Aggregation: S.optional(S.String),
           IsIncludedInTopic: S.optional(S.Boolean),
@@ -46695,7 +46695,7 @@ function __c449(j: number): any {
           CalculatedFieldName: SensitiveString,
           CalculatedFieldDescription: S.optional(SensitiveString),
           Expression: SensitiveString,
-          CalculatedFieldSynonyms: S.optional(__S(11168, __c349, 0)),
+          CalculatedFieldSynonyms: S.optional(__S(10976, __c343, 0)),
           IsIncludedInTopic: S.optional(S.Boolean),
           DisableIndexing: S.optional(S.Boolean),
           ColumnDataRole: S.optional(S.String),
@@ -46754,7 +46754,7 @@ function __c449(j: number): any {
         S.Struct({
           EntityName: S.String,
           EntityDescription: S.optional(SensitiveString),
-          EntitySynonyms: S.optional(__S(11168, __c349, 0)),
+          EntitySynonyms: S.optional(__S(10976, __c343, 0)),
           SemanticEntityType: S.optional(__S(14391, __c449, 23)),
           Definition: S.optional(__S(14394, __c449, 26)),
           Sort: S.optional(__S(14396, __c449, 28)),

@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -239,7 +241,7 @@ export interface Cluster {
   Hsms?: Hsm[] | undefined;
   HsmType?: string | undefined;
   HsmTypeRollbackExpiration?: Date | undefined;
-  PreCoPassword?: string | undefined;
+  PreCoPassword?: redacted.Redacted<string> | undefined;
   SecurityGroup?: string | undefined;
   SourceBackupId?: string | undefined;
   State?: ClusterState | undefined;
@@ -1443,7 +1445,7 @@ function __c23(j: number): any {
           Hsms: S.optional(__S(185, __c23, 1)),
           HsmType: S.optional(S.String),
           HsmTypeRollbackExpiration: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          PreCoPassword: S.optional(S.String),
+          PreCoPassword: S.optional(SensitiveString),
           SecurityGroup: S.optional(S.String),
           SourceBackupId: S.optional(S.String),
           State: S.optional(S.String),

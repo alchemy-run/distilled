@@ -1063,6 +1063,10 @@ export const originFromConfig = (
  * Fails with {@link SdkError} when the input schema is missing the `Http()`
  * trait (a codegen bug the generator refuses).
  */
+/** The operation's `T.Http` uri, with its `{label}` names: the `template` of `Send.send`. */
+export const uriTemplate = (inputAst: AST.AST): string | undefined =>
+  (getAnn(inputAst, httpSymbol) as HttpTrait | undefined)?.uri;
+
 export const buildRequest = (
   options: BuildRequestOptions,
 ): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> =>

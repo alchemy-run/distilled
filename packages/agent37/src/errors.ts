@@ -192,15 +192,15 @@ export class InsufficientBalance
   ) {}
 
 /**
- * A create, start or resize would take the workspace past its memory limit
- * (409 `instance_limit_reached`).
+ * A create, start, resize or wake would take the workspace past its memory
+ * limit (409 `instance_limit_reached`).
  */
 export class InstanceLimitReached
   extends /*@__PURE__*/ applyErrorMatchers(
     /*@__PURE__*/ Schema.TaggedError<InstanceLimitReached>()("InstanceLimitReached", {
       message: Schema.String,
     }).pipe(Category.withQuotaError),
-    code("instance_limit_reached", 409),
+    [...code("instance_limit_reached", 409), flat("instance_limit_reached", 409)],
   ) {}
 
 /** A custom domain before top-ups total $50 (403 `tier_limit`). */
@@ -620,6 +620,7 @@ export const Agent37AgentServiceErrors = [
   InstanceSuspended,
   ResourceNotFound,
   AutoWakeDisabled,
+  InstanceLimitReached,
   ContainerUnavailable,
   ContainerUnreachable,
   UpstreamUnreachable,

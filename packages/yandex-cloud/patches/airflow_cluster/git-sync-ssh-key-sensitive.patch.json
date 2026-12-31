@@ -1,0 +1,10 @@
+{
+  "description": "`GitSyncConfig.ssh_key` is a private key: the spec describes it as \"SSH private key for repository authentication.\" (yandex/cloud/airflow/v1/cluster.proto). The spec has no sensitive mark on it, and the shared name rule skips `sshKey`, which is a public key or a key name in most APIs.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/cloud.yandex.airflow.cluster#GitSyncConfig/members/sshKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

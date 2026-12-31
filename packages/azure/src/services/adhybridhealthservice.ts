@@ -955,7 +955,7 @@ export interface ListAddsServiceMemberCredentialsRequest {
   _filter?: string | undefined;
 }
 /** The credential data. */
-export type CredentialCredentialDataList = Array<string>;
+export type CredentialCredentialDataList = Array<Redacted.Redacted<string>>;
 /** The credential for a given server. */
 export interface Credential {
   /** The credential identifier. */
@@ -2775,7 +2775,7 @@ export const ListAddsServiceMemberCredentials: API.PaginatedOperationMethod<
   Credential
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<ListAddsServiceMemberCredentialsRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<Credentials>,
+  output: __S(627, __c39, 3) as any as S.Schema<Credentials>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -3268,7 +3268,7 @@ export const ListServiceMemberCredentials: API.PaginatedOperationMethod<
   Credential
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c70, 0) as any as S.Schema<ListServiceMemberCredentialsRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<Credentials>,
+  output: __S(627, __c39, 3) as any as S.Schema<Credentials>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -4627,19 +4627,21 @@ function __c38(j: number): any {
 function __c39(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           identifier: S.optional(S.String),
           type: S.optional(S.String),
-          credentialData: S.optional(__S(16, __c1, 0)),
+          credentialData: S.optional(__S(624, __c39, 0)),
         }),
       ).annotate({ identifier: "Credential" });
-    case 1:
-      return S.Array(__S(624, __c39, 0));
     case 2:
+      return S.Array(__S(625, __c39, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          value: __S(625, __c39, 1),
+          value: __S(626, __c39, 2),
         }),
       ).annotate({ identifier: "Credentials" });
   }

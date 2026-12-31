@@ -481,7 +481,7 @@ export type RevisionId = string;
 export type StateName = string;
 export type VariableName = redacted.Redacted<string>;
 export type VariableNameList = redacted.Redacted<string>[];
-export type VariableReferences = { [key: string]: redacted.Redacted<string>[] | undefined };
+export type VariableReferences = { [key: string]: Array<redacted.Redacted<string>> | undefined };
 export interface DescribeStateMachineOutput {
   stateMachineArn: string;
   name: string;
@@ -496,7 +496,7 @@ export interface DescribeStateMachineOutput {
   revisionId?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
-  variableReferences?: { [key: string]: redacted.Redacted<string>[] | undefined } | undefined;
+  variableReferences?: { [key: string]: Array<redacted.Redacted<string>> | undefined } | undefined;
 }
 export interface DescribeStateMachineAliasInput {
   stateMachineAliasArn: string;
@@ -525,7 +525,7 @@ export interface DescribeStateMachineForExecutionOutput {
   label?: string | undefined;
   revisionId?: string | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
-  variableReferences?: { [key: string]: redacted.Redacted<string>[] | undefined } | undefined;
+  variableReferences?: { [key: string]: Array<redacted.Redacted<string>> | undefined } | undefined;
 }
 export interface GetActivityTaskInput {
   activityArn: string;
@@ -3145,7 +3145,7 @@ function __c16(j: number): any {
           revisionId: S.optional(S.String),
           description: S.optional(SensitiveString),
           encryptionConfiguration: S.optional(__S(32, __c1, 0)),
-          variableReferences: S.optional(__S(545, __c17, 1)),
+          variableReferences: S.optional(__S(544, __c17, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeStateMachineOutput" });
   }
@@ -3153,9 +3153,7 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(SensitiveString);
-    case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(544, __c17, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ S.Array(SensitiveString).pipe(S.optional));
   }
 }
 function __c18(j: number): any {
@@ -3201,7 +3199,7 @@ function __c19(j: number): any {
           label: S.optional(S.String),
           revisionId: S.optional(S.String),
           encryptionConfiguration: S.optional(__S(32, __c1, 0)),
-          variableReferences: S.optional(__S(545, __c17, 1)),
+          variableReferences: S.optional(__S(544, __c17, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeStateMachineForExecutionOutput" });
   }

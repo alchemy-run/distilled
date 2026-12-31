@@ -111,6 +111,14 @@ export const withMetadata = <B extends object>(body: B, metadata: Metadata): B =
  */
 export const metadataOf = (body: object): Metadata | undefined => metadataByBody.get(body);
 
+/** Custom gRPC metadata: lowercase names and printable ASCII values; exclude transport-owned fields. */
+export const isMetadataField = ([name, value]: readonly [string, string]): boolean =>
+  /^[0-9a-z_.-]+$/.test(name) &&
+  /^[\x20-\x7e]*$/.test(value) &&
+  !/^(?:grpc-|(?:connection|content-length|content-type|host|keep-alive|proxy-connection|te|transfer-encoding|upgrade|user-agent)$)/.test(
+    name,
+  );
+
 /** Whether `client` was marked with {@link fullDuplex}. */
 export const isFullDuplex = (client: HttpClient.HttpClient | undefined): boolean =>
   client !== undefined && fullDuplexClients.has(client);
@@ -190,6 +198,37 @@ export const resetReply = (code: number): Reply => ({
   body: Stream.empty,
   trailers: Effect.succeed(resetTrailers(code)),
 });
+
+const unsendableHeader = (headers: Headers.Headers): string | undefined => {
+  for (const [name, value] of Object.entries(headers)) {
+    if (!/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(name)) {
+      return `the header name ${JSON.stringify(String(name))} is not an HTTP token`;
+    }
+    if (/[\0\r\n]/.test(value)) return `the ${name} header has a line break or a null character`;
+  }
+  return undefined;
+};
+
+/** Fails with an `EncodeError` when a header is unsendable, including detached gRPC metadata when supplied. */
+export const checkHeaders = (
+  request: HttpClientRequest.HttpClientRequest,
+  metadata?: Metadata,
+): Effect.Effect<void, HttpClientError.HttpClientError> =>
+  Effect.suspend(() => {
+    const refused = metadata?.find((field) => !isMetadataField(field));
+    const description =
+      unsendableHeader(request.headers) ??
+      (refused === undefined
+        ? undefined
+        : `the metadata field ${JSON.stringify(String(refused[0]))} is not valid`);
+    return description === undefined
+      ? Effect.void
+      : Effect.fail(
+          new HttpClientError.HttpClientError({
+            reason: new HttpClientError.EncodeError({ request, description }),
+          }),
+        );
+  });
 
 /**
  * Build a transport's response from its {@link Reply}. Fails with the

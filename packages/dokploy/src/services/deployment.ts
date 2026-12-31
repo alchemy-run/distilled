@@ -116,7 +116,9 @@ export interface ListDeploymentsByTypeRequest {
   type: ListDeploymentsByTypeRequestType | (string & {});
 }
 export type ListDeploymentsByTypeResponse = unknown;
-export interface ListDeploymentsCentralizedRequest {}
+export interface ListDeploymentsCentralizedRequest {
+  limit?: number | undefined;
+}
 export type ListDeploymentsCentralizedResponse = unknown;
 export interface ReadDeploymentLogsRequest {
   deploymentId: string;
@@ -364,7 +366,9 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/deployment.allCentralized", code: 200 })),
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/deployment.allCentralized", code: 200 })),
       ).annotate({ identifier: "ListDeploymentsCentralizedRequest" });
   }
 }

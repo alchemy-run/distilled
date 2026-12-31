@@ -1,0 +1,20 @@
+{
+  "description": "The AWS API reference documents ContextAssertion, TokenCode as a credential, a key or a one-time code, and the model does not mark them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.sts#AssumeRoleRequest/members/TokenCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.sts#GetSessionTokenRequest/members/TokenCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.sts#ProvidedContext/members/ContextAssertion/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

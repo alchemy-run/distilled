@@ -3249,7 +3249,7 @@ export interface AllDomains {
 export interface ApiToken {
   readonly createdAt: string;
   readonly creator: UserSummary;
-  readonly displayToken: string;
+  readonly displayToken: Redacted.Redacted<string>;
   readonly expiresAt: string | null;
   readonly id: string;
   readonly name: string;
@@ -3333,7 +3333,7 @@ export interface BucketInstanceDetails {
 }
 
 export interface BucketS3CompatibleCredentials {
-  readonly accessKeyId: string;
+  readonly accessKeyId: Redacted.Redacted<string>;
   readonly bucketName: string;
   readonly createdAt: string;
   readonly endpoint: string;
@@ -5479,7 +5479,7 @@ export interface ProjectServicesConnectionEdge {
 
 export interface ProjectToken {
   readonly createdAt: string;
-  readonly displayToken: string;
+  readonly displayToken: Redacted.Redacted<string>;
   readonly environment: Environment;
   readonly environmentId: string;
   readonly id: string;
@@ -9977,7 +9977,7 @@ const AllDomainsFields: TypeMeta["fields"] = {
 const ApiTokenFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
   creator: objectField("creator", UserSummary, undefined, "UserSummary!"),
-  displayToken: scalarField("displayToken", { type: "String!" }),
+  displayToken: scalarField("displayToken", { sensitive: true, type: "String!" }),
   expiresAt: scalarField("expiresAt", { type: "DateTime", check: "string" }),
   id: scalarField("id", { type: "ID!" }),
   name: scalarField("name", { type: "String!" }),
@@ -10059,7 +10059,7 @@ const BucketInstanceDetailsFields: TypeMeta["fields"] = {
 };
 
 const BucketS3CompatibleCredentialsFields: TypeMeta["fields"] = {
-  accessKeyId: scalarField("accessKeyId", { type: "String!" }),
+  accessKeyId: scalarField("accessKeyId", { sensitive: true, type: "String!" }),
   bucketName: scalarField("bucketName", { type: "String!" }),
   createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
   endpoint: scalarField("endpoint", { type: "String!" }),
@@ -12180,7 +12180,7 @@ const ProjectServicesConnectionEdgeFields: TypeMeta["fields"] = {
 
 const ProjectTokenFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
-  displayToken: scalarField("displayToken", { type: "String!" }),
+  displayToken: scalarField("displayToken", { sensitive: true, type: "String!" }),
   environment: objectField("environment", Environment, undefined, "Environment!"),
   environmentId: scalarField("environmentId", { type: "String!" }),
   id: scalarField("id", { type: "ID!" }),

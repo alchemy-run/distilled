@@ -87,6 +87,11 @@ readme.md                            # per repo
 plus `.meta/pnpm-lock.yaml`, which the mirror's own workflow commits and the
 stack never touches.
 
+A mirror's run holds the key that files issues in `alchemy-run/distilled`, so
+nothing it names floats: `.meta/package.json` names every dependency by exact
+version, and `update-specs.yml` names every action by commit. `pnpm specs:check`
+refuses a range, a tag or a branch in either.
+
 Shared files live in [`scaffold/`](./scaffold); per-repository files live in
 [`spec-repos/<package>/`](./spec-repos). **There is no generic fetch script** —
 no two upstreams publish their specs the same way. The existing ones are a

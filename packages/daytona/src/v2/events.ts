@@ -27,6 +27,7 @@
  * import * as Events from "@distilled.cloud/daytona/v2/Events";
  *
  * const program = Events.sandboxEvents().pipe(
+ *   Stream.mapEffect(Effect.fromResult), // or handle a malformed frame and go on
  *   Stream.takeUntil((f) => f.type === "event" && f.status === "running"),
  *   Stream.runDrain,
  *   Effect.provide(Events.connect({ initialSubscriptions: [{ id: sandbox.id }] })),

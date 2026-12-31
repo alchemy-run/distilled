@@ -88,6 +88,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "clickhouse-cloud" },
   { package: "cloudflare" },
   { package: "clowder" },
+  { package: "codex" },
   { package: "coinbase" },
   { package: "coinflow" },
   { package: "confluence" },
@@ -153,6 +154,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "meta", mirror: "whatsapp", source: "whatsapp" },
   { package: "metabase" },
   { package: "microsoft", mirror: "microsoft-graph" },
+  // OpenAPI-generated v13 REST client from BingAds/BingAds-Python-SDK.
+  { package: "microsoft-ads" },
   { package: "mongodb-atlas" },
   { package: "modal" },
   { package: "modrinth" },
@@ -200,7 +203,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "revenuecat" },
   { package: "rivet" },
   // RunReveal serves its OpenAPI document only to signed-in callers; the
-  // mirror saves what its official CLI's `runreveal openapi` writes.
+  // mirror reads the copy embedded in its official CLI.
   { package: "runreveal" },
   { package: "s2" },
   { package: "scaleway" },

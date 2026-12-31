@@ -197,15 +197,15 @@ export interface BatchGetInvoiceProfileRequest {
 export type BasicStringWithoutSpace = string;
 export type BasicString = string;
 export interface ReceiverAddress {
-  AddressLine1?: string | undefined;
-  AddressLine2?: string | undefined;
-  AddressLine3?: string | undefined;
-  DistrictOrCounty?: string | undefined;
-  City?: string | undefined;
-  StateOrRegion?: string | undefined;
-  CountryCode?: string | undefined;
-  CompanyName?: string | undefined;
-  PostalCode?: string | undefined;
+  AddressLine1?: redacted.Redacted<string> | undefined;
+  AddressLine2?: redacted.Redacted<string> | undefined;
+  AddressLine3?: redacted.Redacted<string> | undefined;
+  DistrictOrCounty?: redacted.Redacted<string> | undefined;
+  City?: redacted.Redacted<string> | undefined;
+  StateOrRegion?: redacted.Redacted<string> | undefined;
+  CountryCode?: redacted.Redacted<string> | undefined;
+  CompanyName?: redacted.Redacted<string> | undefined;
+  PostalCode?: redacted.Redacted<string> | undefined;
 }
 export type SensitiveBasicStringWithoutSpace = redacted.Redacted<string>;
 export interface InvoiceProfile {
@@ -269,7 +269,7 @@ export interface TestEnvPreferenceInput {
   BuyerIdentifier: string;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
-  ProcurementPortalSharedSecret?: string | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
 }
@@ -309,7 +309,7 @@ export interface MarketplacePunchOutPreference {
   ApprovalRequestRedirectUrl?: string | undefined;
 }
 export interface Contact {
-  Name?: string | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Email?: redacted.Redacted<string> | undefined;
 }
 export type Contacts = Contact[];
@@ -412,7 +412,7 @@ export interface TestEnvPreference {
   BuyerIdentifier: string;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
-  ProcurementPortalSharedSecret?: string | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   PurchaseOrderRetrievalEndpoint?: string | undefined;
   EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
@@ -436,7 +436,7 @@ export interface ProcurementPortalPreference {
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
-  ProcurementPortalSharedSecret?: string | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   PurchaseOrderRetrievalEndpoint?: string | undefined;
   TestEnvPreference?: TestEnvPreference | undefined;
@@ -1684,7 +1684,7 @@ function __c6(j: number): any {
           BuyerIdentifier: S.String,
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
-          ProcurementPortalSharedSecret: S.optional(S.String),
+          ProcurementPortalSharedSecret: S.optional(SensitiveString),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
           PurchaseOrderRetrievalEndpoint: S.optional(S.String),
           EinvoiceDeliveryEmail: S.optional(SensitiveString),
@@ -1702,7 +1702,7 @@ function __c6(j: number): any {
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
           Selector: S.optional(__S(480, __c30, 0)),
-          ProcurementPortalSharedSecret: S.optional(S.String),
+          ProcurementPortalSharedSecret: S.optional(SensitiveString),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
           PurchaseOrderRetrievalEndpoint: S.optional(S.String),
           TestEnvPreference: S.optional(__S(97, __c6, 1)),
@@ -2110,15 +2110,15 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          AddressLine1: S.optional(S.String),
-          AddressLine2: S.optional(S.String),
-          AddressLine3: S.optional(S.String),
-          DistrictOrCounty: S.optional(S.String),
-          City: S.optional(S.String),
-          StateOrRegion: S.optional(S.String),
-          CountryCode: S.optional(S.String),
-          CompanyName: S.optional(S.String),
-          PostalCode: S.optional(S.String),
+          AddressLine1: S.optional(SensitiveString),
+          AddressLine2: S.optional(SensitiveString),
+          AddressLine3: S.optional(SensitiveString),
+          DistrictOrCounty: S.optional(SensitiveString),
+          City: S.optional(SensitiveString),
+          StateOrRegion: S.optional(SensitiveString),
+          CountryCode: S.optional(SensitiveString),
+          CompanyName: S.optional(SensitiveString),
+          PostalCode: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "ReceiverAddress" });
     case 2:
@@ -2271,7 +2271,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "MarketplacePunchOutPreference" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ Name: S.optional(S.String), Email: S.optional(SensitiveString) }),
+        S.Struct({ Name: S.optional(SensitiveString), Email: S.optional(SensitiveString) }),
       ).annotate({ identifier: "Contact" });
     case 5:
       return S.Array(__S(516, __c32, 4));
@@ -2286,7 +2286,7 @@ function __c33(j: number): any {
           BuyerIdentifier: S.String,
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
-          ProcurementPortalSharedSecret: S.optional(S.String),
+          ProcurementPortalSharedSecret: S.optional(SensitiveString),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
           EinvoiceDeliveryEmail: S.optional(SensitiveString),
         }),

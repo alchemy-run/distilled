@@ -2358,7 +2358,7 @@ export interface EnableCustomerKeyResponseOwnerRotation {
   started?: number | undefined;
 }
 /** The AI keys and logins boat deleted for this account. Enter them again on your side. */
-export type EnableCustomerKeyResponseRemovedAiCredentialsList = Array<string>;
+export type EnableCustomerKeyResponseRemovedAiCredentialsList = Array<Redacted.Redacted<string>>;
 export interface EnableCustomerKeyResponseRemovedSetupScriptsItemWrap {
   id: string;
   wrapped: string;
@@ -6626,7 +6626,7 @@ export const enableCustomerKey: API.OperationMethod<
   BoatOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5760, __c180, 0) as any as S.Schema<EnableCustomerKeyRequest>,
-  output: __S(5765, __c180, 5) as any as S.Schema<EnableCustomerKeyResponse>,
+  output: __S(5766, __c180, 6) as any as S.Schema<EnableCustomerKeyResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: BoatServiceErrors,
   protocol: BoatProtocol,
@@ -12976,13 +12976,15 @@ function __c180(j: number): any {
         }),
       ).annotate({ identifier: "EnableCustomerKeyResponseOwnerRotation" });
     case 2:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           wrapped: S.String,
         }),
       ).annotate({ identifier: "EnableCustomerKeyResponseRemovedSetupScriptsItemWrap" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           environment: S.String,
@@ -12992,12 +12994,12 @@ function __c180(j: number): any {
           script: S.optional(S.String),
           sealedScript: S.optional(S.String),
           sealedEnvelope: S.optional(S.String),
-          wrap: S.optional(S.NullOr(__S(5762, __c180, 2))),
+          wrap: S.optional(S.NullOr(__S(5763, __c180, 3))),
         }),
       ).annotate({ identifier: "EnableCustomerKeyResponseRemovedSetupScriptsItem" });
-    case 4:
-      return S.Array(__S(5763, __c180, 3));
     case 5:
+      return S.Array(__S(5764, __c180, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -13010,8 +13012,8 @@ function __c180(j: number): any {
           keys: __S(5606, __c175, 6),
           passkeys: __S(5608, __c175, 8),
           ownerRotation: S.optional(S.NullOr(__S(5761, __c180, 1))),
-          removedAiCredentials: S.optional(__S(3904, __c122, 0)),
-          removedSetupScripts: S.optional(__S(5764, __c180, 4)),
+          removedAiCredentials: S.optional(__S(5762, __c180, 2)),
+          removedSetupScripts: S.optional(__S(5765, __c180, 5)),
         }),
       ).annotate({ identifier: "EnableCustomerKeyResponse" });
   }

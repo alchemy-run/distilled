@@ -1,0 +1,17 @@
+{
+  "description": "POST /v1/messages with `stream: true` answers a server-sent event stream (`text/event-stream`), one MessageStreamEvent per event's `data`, and one JSON Message without it; the spec lists only the JSON response and never references MessageStreamEvent, so the converter drops it. The docs show the stream (https://platform.claude.com/docs/en/build-with-claude/streaming: `message_start`, `content_block_*`, `message_delta`, `message_stop`, plus `ping` and `error` events), and the official client reads it as `Stream<RawMessageStreamEvent>` (`messages.create` with `stream: true` in src/resources/messages/messages.ts of anthropics/anthropic-sdk-typescript, parsed by `Stream.fromSSEResponse`). `schemas` brings in MessageStreamEvent; the trait makes the plain call keep its JSON output and `.stream(input)` send `stream: true` and emit each event.",
+  "schemas": ["MessageStreamEvent"],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.messages#MessagesPost/traits/com.distilled.openapi#streamWhen",
+      "value": {
+        "input": {
+          "stream": true
+        },
+        "items": "com.anthropic.messages#MessageStreamEvent",
+        "mediaType": "text/event-stream"
+      }
+    }
+  ]
+}

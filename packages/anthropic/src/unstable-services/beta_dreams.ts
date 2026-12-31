@@ -96,17 +96,20 @@ export interface ArchiveDreamRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaDreamType = "dream";
+export type BetaDreamMemoryStoreInputType = "memory_store";
 /** The memory store that a dream reads, given as an entry in `inputs`. With `output_behavior` set to `update_existing`, the dream writes its result into this memory store. Otherwise the dream doesn't change it. */
 export interface BetaDreamMemoryStoreInput {
-  type: string;
+  type: BetaDreamMemoryStoreInputType;
   /** The ID of the memory store for the dream to read (`memstore_...`). The memory store must be in the same workspace as the dream and must not be archived. */
   memory_store_id: string;
 }
+export type BetaDreamSessionsInputType = "sessions";
 /** The IDs of the sessions whose transcripts the dream reads (`sesn_...`). Give 1 to 100 IDs, with no duplicates. Each session must be in the same workspace as the dream. Responses list the IDs in sorted order. */
 export type BetaDreamSessionsInputSessionIdsList = Array<string>;
 /** The sessions that a dream reads, given as an entry in `inputs`. */
 export interface BetaDreamSessionsInput {
-  type: string;
+  type: BetaDreamSessionsInputType;
   /** The IDs of the sessions whose transcripts the dream reads (`sesn_...`). Give 1 to 100 IDs, with no duplicates. Each session must be in the same workspace as the dream. Responses list the IDs in sorted order. */
   session_ids: BetaDreamSessionsInputSessionIdsList;
 }
@@ -114,9 +117,10 @@ export interface BetaDreamSessionsInput {
 export type BetaDreamInput = BetaDreamMemoryStoreInput | BetaDreamSessionsInput;
 /** The sources that the dream reads, from the request that created it. */
 export type BetaDreamInputsList = Array<BetaDreamInput>;
+export type BetaDreamMemoryStoreOutputType = "memory_store";
 /** The memory store that holds a dream's result, as an entry in `outputs`. */
 export interface BetaDreamMemoryStoreOutput {
-  type: string;
+  type: BetaDreamMemoryStoreOutputType;
   /** The ID of the memory store that the dream writes its result to (`memstore_...`). With `output_behavior` set to `create_new`, this is a new memory store. With `update_existing`, it is the input memory store. */
   memory_store_id: string;
 }
@@ -150,13 +154,15 @@ export interface BetaDreamUsage {
   /** The dream's input tokens that were written to the prompt cache, for both the 5-minute and 1-hour cache durations. */
   cache_creation_input_tokens: number;
 }
+export type BetaOutputBehaviorCreateNewType = "create_new";
 /** Write the result to a new memory store that starts as a copy of the input memory store. This is the default. The new memory store is in the same workspace as the dream. The dream doesn't change the input memory store. */
 export interface BetaOutputBehaviorCreateNew {
-  type: string;
+  type: BetaOutputBehaviorCreateNewType;
 }
+export type BetaOutputBehaviorUpdateExistingType = "update_existing";
 /** Write the result into the input memory store instead of a new memory store. The credential must be allowed to write memory stores, or the request returns a 403 error. While another `update_existing` dream on the same memory store hasn't fully stopped, the request returns a 409 error. */
 export interface BetaOutputBehaviorUpdateExisting {
-  type: string;
+  type: BetaOutputBehaviorUpdateExistingType;
   /** The ID of the memory store for the dream to write its result to (`memstore_...`). It must be the memory store in the `memory_store` entry of `inputs`. */
   memory_store_id: string;
 }
@@ -164,7 +170,7 @@ export interface BetaOutputBehaviorUpdateExisting {
 export type BetaOutputBehavior = BetaOutputBehaviorCreateNew | BetaOutputBehaviorUpdateExisting;
 /** An asynchronous job that reads a memory store and past sessions, then writes a reorganized version of that memory store. By default the dream writes its result to a new memory store and doesn't change the input memory store. With `output_behavior` set to `update_existing`, it writes its result into the input memory store instead. The Dreams API is in research preview: the request and response shapes are volatile and may change without the deprecation period that applies to stable endpoints. See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams#how-it-works) for what a dream reads and produces. */
 export interface BetaDream {
-  type: string;
+  type: BetaDreamType;
   /** The unique ID of the dream (`drm_...`). */
   id: string;
   /** The sources that the dream reads, from the request that created it. */

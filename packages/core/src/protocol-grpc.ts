@@ -67,6 +67,7 @@ import {
   GrpcTransport,
   hasTrailers,
   isFullDuplex,
+  isMetadataField,
   type Metadata,
   trailersOf,
   withMetadata,
@@ -129,14 +130,6 @@ export const CallMetadata = /*@__PURE__*/ Context.Reference<Metadata>(
   "@distilled.cloud/core/protocol-grpc/CallMetadata",
   { defaultValue: () => [] },
 );
-
-/** Custom gRPC metadata: lowercase names and printable ASCII values; exclude transport-owned fields. */
-const isField = ([name, value]: readonly [string, string]): boolean =>
-  /^[0-9a-z_.-]+$/.test(name) &&
-  /^[\x20-\x7e]*$/.test(value) &&
-  !/^(?:grpc-|(?:connection|content-length|content-type|host|keep-alive|proxy-connection|te|transfer-encoding|upgrade|user-agent)$)/.test(
-    name,
-  );
 
 /**
  * What this module's own code fails with, whatever the options: the errors
@@ -566,7 +559,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
             : HttpClientRequest.setHeader(encoded, "grpc-timeout", grpcTimeout(ms));
         const client =
           Context.get(context, GrpcTransport) ?? Context.get(context, HttpClient.HttpClient);
-        return Send.send(context, client, request);
+        return Send.send(context, client, request, undefined, methodPath(request.url));
       },
     );
 
@@ -676,7 +669,8 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
           (opening): Effect.Effect<Stream.Stream<unknown, Failure, Requirements>, SdkError> => {
             const path = methodPath(opening.url);
             const method = methodOf(opening.url);
-            if (method === undefined) return sdkFailure(`no gRPC descriptor for ${opening.url}`);
+            if (method === undefined)
+              return sdkFailure("no gRPC descriptor for the streaming operation");
             if (method[3] !== 1) return sdkFailure(`${path} doesn't stream its request`);
             // A client stream answers once; only a bidirectional call is read as a stream.
             if (method[2] !== 1) {
@@ -692,7 +686,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
             }
             const metadata = Context.get(context, CallMetadata);
             const refused = metadata.find(
-              (field) => !isField(field) || opening.headers[field[0]] !== undefined,
+              (field) => !isMetadataField(field) || opening.headers[field[0]] !== undefined,
             );
             if (refused !== undefined) {
               return sdkFailure(
@@ -738,7 +732,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
             return Effect.succeed(
               Stream.unwrap(
                 Effect.flatMap(limitOf(context, undefined), (limit) =>
-                  Effect.map(Send.send(context, checked, request), (response) =>
+                  Effect.map(Send.send(context, checked, request, undefined, path), (response) =>
                     streamReply(args, response, limit),
                   ),
                 ),

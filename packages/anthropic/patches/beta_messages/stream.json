@@ -1,0 +1,17 @@
+{
+  "description": "POST /v1/messages?beta=true with `stream: true` answers a server-sent event stream (`text/event-stream`), one BetaMessageStreamEvent per event's `data`, and one JSON BetaMessage without it; the spec lists only the JSON response and never references BetaMessageStreamEvent, so the converter drops it. The docs show the stream (https://platform.claude.com/docs/en/build-with-claude/streaming: `message_start`, `content_block_*`, `message_delta`, `message_stop`, plus `ping` and `error` events), and the official client reads it as `Stream<BetaRawMessageStreamEvent>` (`messages.create` with `stream: true` in src/resources/beta/messages/messages.ts of anthropics/anthropic-sdk-typescript, parsed by `Stream.fromSSEResponse`). `schemas` brings in BetaMessageStreamEvent; the trait makes the plain call keep its JSON output and `.stream(input)` send `stream: true` and emit each event.",
+  "schemas": ["BetaMessageStreamEvent"],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.beta_messages#BetaMessagesPost/traits/com.distilled.openapi#streamWhen",
+      "value": {
+        "input": {
+          "stream": true
+        },
+        "items": "com.anthropic.beta_messages#BetaMessageStreamEvent",
+        "mediaType": "text/event-stream"
+      }
+    }
+  ]
+}

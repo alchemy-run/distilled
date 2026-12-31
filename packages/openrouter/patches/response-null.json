@@ -1,0 +1,19 @@
+{
+  "description": "`top_logprobs` of a response can be `null`: OpenRouter's official client `@openrouter/sdk` 1.5.292 parses it with `z.nullable(z.int()).optional()` (`models/openresponsesresult.js`), and the request accepts `null` for it. The spec marked it nullable until 2026-12-30.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#OpenResponsesResult/members/top_logprobs/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#CreateResponsesResponse/members/top_logprobs/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    }
+  ]
+}

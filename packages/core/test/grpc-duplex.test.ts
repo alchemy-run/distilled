@@ -1361,7 +1361,7 @@ describe("bidirectional gRPC over node:http2: failure and cancellation", () => {
               : Effect.sync(() => received.push(m)),
           ),
         );
-        return received.length;
+        return received;
       }),
     );
     const call = await nextCall("Flood", before);
@@ -1369,7 +1369,12 @@ describe("bidirectional gRPC over node:http2: failure and cancellation", () => {
     // About the 1 MiB the client buffers, plus its windows; the server has 4 MiB to send.
     expect(call.bytesOut).toBeLessThan(2 * 1024 * 1024);
     const exit = await Effect.runPromise(Fiber.await(fiber));
-    expect(Exit.isSuccess(exit) && exit.value).toBe(64);
+    assert(Exit.isSuccess(exit));
+    expect(exit.value).toHaveLength(64);
+    for (const [i, item] of exit.value.entries()) {
+      expect(item.text).toBe(`f${i}`);
+      expect(Buffer.from(item.data ?? "", "base64").equals(Buffer.alloc(64 * 1024, i))).toBe(true);
+    }
   });
 
   test("a deadline fails the call with DEADLINE_EXCEEDED and resets the stream", async () => {
@@ -1484,13 +1489,90 @@ describe("bidirectional gRPC over node:http2: opening metadata", () => {
     [[["x-protocol", "override"]]],
   ] as const)("invalid metadata %j fails the call before anything is sent", async (metadata) => {
     const before = calls.length;
+    const connected = connections;
+    const { counts, track } = producers();
     const exit = await run(
-      Stream.runCollect(bidi("Metadata")(Stream.make({ text: "m" }))).pipe(
+      Stream.runCollect(bidi("Metadata")(track(Stream.make({ text: "m" })))).pipe(
         Effect.provideService(CallMetadata, metadata),
       ),
     );
     expect(failureOf(exit)).toMatchObject({ _tag: "SdkError" });
+    expect(counts).toEqual({ started: 0, pulled: 0, finished: 0 });
     expect(calls.length).toBe(before);
+    expect(connections).toBe(connected);
+  });
+
+  test.each([
+    ["X-Upper", "fixture"],
+    ["x bad", "fixture"],
+    ["x-line", "fixture\r\n"],
+    ["x-null", "fixture\0"],
+    ["x-control", "fixture\u0001"],
+    ["x-del", "fixture\u007f"],
+    ["x-nonascii", "fixture-é"],
+    ["grpc-status", "fixture"],
+    ["te", "fixture"],
+    ["connection", "fixture"],
+    ["content-length", "fixture"],
+  ] as const)(
+    "direct invalid metadata %s fails before connecting or pulling",
+    async (name, value) => {
+      const before = calls.length;
+      const connected = connections;
+      const { counts, track } = producers();
+      const body = GrpcTransport.withMetadata(
+        HttpBody.stream(
+          track(Stream.make(new Uint8Array(message({ text: "m" })))),
+          "application/grpc",
+        ),
+        [[name, value]],
+      );
+      const request = HttpClientRequest.setBody(
+        HttpClientRequest.post("http://localhost/t.Bidi/Metadata"),
+        body,
+      );
+      const error = failureOf(await run(NodeHttp2.unixSocket(SOCKET).execute(request)));
+      expect(error).toMatchObject({
+        _tag: "HttpClientError",
+        reason: {
+          _tag: "EncodeError",
+          description: `the metadata field ${JSON.stringify(name)} is not valid`,
+        },
+      });
+      expect(counts).toEqual({ started: 0, pulled: 0, finished: 0 });
+      expect(calls.length).toBe(before);
+      expect(connections).toBe(connected);
+    },
+  );
+
+  test("direct metadata appends repeated fields after an existing header", async () => {
+    const before = calls.length;
+    const body = GrpcTransport.withMetadata(
+      HttpBody.stream(Stream.make(new Uint8Array(message({ text: "m" }))), "application/grpc"),
+      [
+        ["x-method", "one"],
+        ["x-method", "two"],
+        ["__proto__", "own"],
+      ],
+    );
+    const request = HttpClientRequest.post("http://localhost/t.Bidi/Metadata").pipe(
+      HttpClientRequest.setHeader("x-method", "original"),
+      HttpClientRequest.setBody(body),
+    );
+    const exit = await run(
+      Effect.flatMap(NodeHttp2.unixSocket(SOCKET).execute(request), (response) =>
+        Stream.runDrain(response.stream),
+      ),
+    );
+    expect(Exit.isSuccess(exit)).toBe(true);
+    const call = await nextCall("Metadata", before);
+    expect(call.headers.filter(([k]) => k === "x-method" || k === "__proto__")).toEqual([
+      ["x-method", "original"],
+      ["x-method", "one"],
+      ["x-method", "two"],
+      ["__proto__", "own"],
+    ]);
+    halfClosed(call, ["m"]);
   });
 });
 
@@ -1518,7 +1600,9 @@ describe("bidirectional gRPC: HTTP opening responses and native header refusal",
   );
 
   test("a native singleton header rejection leaves the same pool usable", async () => {
+    expect(Exit.isSuccess(await run(say({ text: "warm" })))).toBe(true);
     const before = calls.length;
+    const connected = connections;
     const { counts, track } = producers();
     const exit = await run(
       Stream.runCollect(bidi("Metadata")(track(Stream.make({ text: "not sent" })))).pipe(
@@ -1529,10 +1613,11 @@ describe("bidirectional gRPC: HTTP opening responses and native header refusal",
       ),
     );
     expect(failureOf(exit)).toMatchObject({ _tag: "HttpClientError" });
-    expect(counts.pulled).toBe(0);
+    expect(counts).toEqual({ started: 0, pulled: 0, finished: 0 });
     expect(calls.length).toBe(before);
     const retained = await run(say({ text: "ordinary" }));
     expect(Exit.isSuccess(retained) && retained.value.text).toBe("ordinary");
+    expect(connections).toBe(connected);
   });
 });
 
@@ -1581,6 +1666,46 @@ describe("bidirectional gRPC: calls that can't be made fail before sending", () 
       "takes a stream of requests",
     );
   });
+
+  test("an unknown descriptor does not disclose the concrete request URL", async () => {
+    const error = await refused(Stream.runCollect(bidi("Unknown?key=fixture-query")(Stream.empty)));
+    expect(error).toContain("no gRPC descriptor");
+    expect(error).not.toContain("fixture-query");
+  });
+});
+
+test("bidirectional transport failures show the descriptor path without query or credentials", async () => {
+  const marker = "fixture-credential";
+  const query = "fixture-query";
+  const protocol = grpcProtocol({
+    ...options,
+    headers: () => ({ "x-api-key": marker }),
+  });
+  const client = GrpcTransport.fullDuplex(
+    HttpClient.make((request, url) =>
+      Effect.fail(
+        new HttpClientError.HttpClientError({
+          reason: new HttpClientError.TransportError({ request, cause: new Error(url.href) }),
+        }),
+      ),
+    ),
+  );
+  const layer = Layer.mergeAll(GrpcTransport.layer(client), FetchHttpClient.layer);
+  const { counts, track } = producers();
+  const exit = await run(
+    Stream.runCollect(bidi(`Echo?key=${query}`, protocol)(track(Stream.make({ text: "fixture" })))),
+    layer,
+  );
+  const error = failureOf(exit);
+  expect(error).toMatchObject({
+    _tag: "HttpClientError",
+    reason: { _tag: "TransportError", request: { url: "http://localhost/t.Bidi/Echo" } },
+  });
+  const rendered = JSON.stringify(error);
+  expect(rendered).not.toContain(marker);
+  expect(rendered).not.toContain(query);
+  expect(Exit.isFailure(exit) && Cause.pretty(exit.cause)).not.toContain(query);
+  expect(counts).toEqual({ started: 0, pulled: 0, finished: 0 });
 });
 
 describe("bidirectional gRPC: an operation described by data", () => {

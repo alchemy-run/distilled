@@ -6,6 +6,7 @@ import * as Fiber from "effect/Fiber";
 import * as Logger from "effect/Logger";
 import * as Queue from "effect/Queue";
 import * as Redacted from "effect/Redacted";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
@@ -211,7 +212,10 @@ describe("messages", () => {
         yield* say({ method: "session/update", params: { text: "two" } });
         yield* hangUp;
         yield* Effect.sleep(20);
-        expect(yield* on(Stream.runCollect(updates()))).toEqual([{ text: "one" }, { text: "two" }]);
+        expect(yield* on(Stream.runCollect(updates()))).toEqual([
+          Result.succeed({ text: "one" }),
+          Result.succeed({ text: "two" }),
+        ]);
       }),
     ));
 });
@@ -235,6 +239,23 @@ describe("asks", () => {
           jsonrpc: "2.0",
           id: "b",
           error: { code: -32001, message: "denied" },
+        });
+      }),
+    ));
+
+  test("a refusal without a code keeps its message", () =>
+    scoped(
+      Effect.gen(function* () {
+        const { next, say } = yield* connectPeer({
+          handlers: {
+            onRequestPermission: () => Effect.fail(new Duplex.AskRefused({ message: "not now" })),
+          },
+        });
+        yield* say({ id: 1, method: "session/request_permission", params: { tool: "ls" } });
+        expect(yield* next).toEqual({
+          jsonrpc: "2.0",
+          id: 1,
+          error: { code: -32603, message: "not now" },
         });
       }),
     ));
@@ -332,15 +353,19 @@ describe("failures are typed", () => {
       }),
     ));
 
-  test("an event that does not match its schema fails its stream only", () =>
+  test("an event that does not match its schema is a failed item, and its stream goes on", () =>
     strict(
       Effect.gen(function* () {
-        const { on, next, say } = yield* connectPeer();
+        const { on, say, hangUp } = yield* connectPeer();
+        yield* say({ method: "session/update", params: { text: "one" } });
         yield* say({ method: "session/update", params: { text: 1 } });
-        const error = yield* Effect.flip(on(Stream.runDrain(updates())));
-        expect(error).toEqual(new PeerError({ reason: "invalid session/update" }));
-        yield* on(cancel({ sessionId: "still open" }));
-        expect((yield* next).method).toBe("session/cancel");
+        yield* say({ method: "session/update", params: { text: "two" } });
+        yield* hangUp;
+        expect(yield* on(Stream.runCollect(updates()))).toEqual([
+          Result.succeed({ text: "one" }),
+          Result.fail(new PeerError({ reason: "invalid session/update" })),
+          Result.succeed({ text: "two" }),
+        ]);
       }),
     ));
 

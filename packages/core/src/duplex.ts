@@ -6,7 +6,7 @@
  *
  *   {@link request}  we ask, the peer answers    an `Effect` of the reply
  *   {@link notify}   we send, no answer          an `Effect<void>`
- *   {@link events}   the peer sends, no answer   a `Stream`
+ *   {@link events}   the peer sends, no answer   a `Stream` of `Result`s
  *   {@link Ask}      the peer asks, we answer    a handler given to {@link open}
  *
  * A {@link Wire} turns messages into frames and back: {@link jsonRpc} for
@@ -22,6 +22,7 @@ import type * as Context from "effect/Context";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
+import * as Result from "effect/Result";
 import * as Rpc from "effect/rpc/Rpc";
 import * as RpcClient from "effect/rpc/RpcClient";
 import { RpcClientDefect, RpcClientError } from "effect/rpc/RpcClientError";
@@ -62,6 +63,7 @@ export interface Ask extends Event {
 export class AskRefused
   extends /*@__PURE__*/ Lite.TaggedError<AskRefused>()("AskRefused", {
     message: Lite.String,
+    /** Without one, JSON-RPC sends -32603: what -32000 to -32099 mean differs by protocol. */
     code: /*@__PURE__*/ Lite.optional(Lite.Number),
   }) {}
 
@@ -79,7 +81,7 @@ export type MessageId = string | number;
 /** Our answer to an ask. The last three say why no handler answered it. */
 export type Answer =
   | { readonly _tag: "Success"; readonly value: unknown }
-  | { readonly _tag: "Failure"; readonly code: number | undefined; readonly message: string }
+  | { readonly _tag: "Failure"; readonly code?: number; readonly message: string }
   | { readonly _tag: "MethodNotFound" }
   | { readonly _tag: "InvalidPayload"; readonly message: string }
   | { readonly _tag: "HandlerCrashed" };
@@ -187,9 +189,10 @@ export interface Connection<E> {
   readonly notify: (type: string, payload: unknown) => Effect.Effect<void, E>;
   /**
    * The peer's messages of one type, from the start of the connection, until
-   * it ends. Each message goes to one reader, so read a type once.
+   * it ends. Each message goes to one reader, so read a type once. A message
+   * that does not match its schema is a failed `Result`, and the stream goes on.
    */
-  readonly events: (type: string) => Stream.Stream<unknown, E>;
+  readonly events: (type: string) => Stream.Stream<Result.Result<unknown, E>, E>;
   /** The failure for a value that does not match its schema. */
   readonly invalid: (invalid: InvalidMessage) => E;
 }
@@ -282,12 +285,15 @@ export const open = <E, R = never>(
     const eventBuffer = options.eventBuffer ?? 1024;
     const events = new Map<
       string,
-      { readonly input: SchemaLike; readonly queue: Queue.Queue<unknown, E | Cause.Done> }
+      {
+        readonly input: SchemaLike;
+        readonly queue: Queue.Queue<Result.Result<unknown, E>, E | Cause.Done>;
+      }
     >();
     for (const event of options.events ?? []) {
       events.set(event.type, {
         input: event.input,
-        queue: yield* Queue.bounded<unknown, E | Cause.Done>(eventBuffer),
+        queue: yield* Queue.bounded<Result.Result<unknown, E>, E | Cause.Done>(eventBuffer),
       });
     }
 
@@ -405,7 +411,7 @@ export const open = <E, R = never>(
                     error instanceof AskRefused
                       ? Effect.succeed<Answer>({
                           _tag: "Failure",
-                          code: error.code,
+                          ...(error.code === undefined ? {} : { code: error.code }),
                           message: error.message,
                         })
                       : crashed(ask, "returned a value that can't be sent")(error),
@@ -432,16 +438,16 @@ export const open = <E, R = never>(
     const onEvent = (method: string, payload: unknown): Effect.Effect<void, E> => {
       const event = events.get(method);
       if (event === undefined) return Effect.void;
-      return Effect.matchEffect(decode(event.input, method, payload, onInvalid), {
-        onFailure: (error) => Queue.fail(event.queue, error),
-        onSuccess: (value) => {
-          if (!Queue.isFullUnsafe(event.queue)) return Queue.offer(event.queue, value);
+      return Effect.result(decode(event.input, method, payload, onInvalid)).pipe(
+        Effect.flatMap((item): Effect.Effect<unknown, E> => {
+          if (!Queue.isFullUnsafe(event.queue)) return Queue.offer(event.queue, item);
           const error = options.onOverflow(method);
           return options.closeOnOverflow === true
             ? Effect.fail(error)
             : Queue.fail(event.queue, error);
-        },
-      }).pipe(Effect.asVoid);
+        }),
+        Effect.asVoid,
+      );
     };
 
     const dispatch = (message: IncomingMessage<E>): Effect.Effect<void, E> => {
@@ -638,7 +644,7 @@ const jsonRpcAnswer = (answer: Answer) => {
     case "Success":
       return { result: answer.value };
     case "Failure":
-      return { error: { code: answer.code ?? -32000, message: answer.message } };
+      return { error: { code: answer.code ?? -32603, message: answer.message } };
     case "MethodNotFound":
       return { error: { code: -32601, message: "Method not found" } };
     case "InvalidPayload":

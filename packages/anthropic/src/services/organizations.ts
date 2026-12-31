@@ -57,6 +57,7 @@ export interface AddFederationRuleWorkspaceRequest {
   /** Tagged ID of the workspace to enable this rule for. */
   workspace_id: string;
 }
+export type FederationRuleWorkspaceType = "federation_rule_workspace";
 export interface FederationRuleWorkspace {
   /** When this workspace was enabled for the rule. */
   created_at: string;
@@ -64,7 +65,7 @@ export interface FederationRuleWorkspace {
   created_by_actor_id: string | null;
   /** Tagged ID of the federation rule. */
   federation_rule_id: string;
-  type: string;
+  type: FederationRuleWorkspaceType;
   /** Tagged ID of the workspace this rule is enabled for. */
   workspace_id: string;
   /** Workspace display name. Populated when listing; null in the enable response. */
@@ -78,6 +79,8 @@ export interface AddRbacGroupMemberRequest {
   /** ID of the User. */
   user_id: string;
 }
+/** Object type. For RBAC Group Members, this is always `"rbac_group_member"`. */
+export type RbacGroupMemberType = "rbac_group_member";
 export interface RbacGroupMember {
   /** RFC 3339 timestamp of when the User was added to the RBAC Group. */
   created_at: string;
@@ -86,7 +89,7 @@ export interface RbacGroupMember {
   /** ID of the RBAC Group. */
   rbac_group_id: string;
   /** Object type. For RBAC Group Members, this is always `"rbac_group_member"`. */
-  type: string;
+  type: RbacGroupMemberType;
   /** ID of the User. */
   user_id: string;
 }
@@ -98,9 +101,10 @@ export interface AddTelemetryDestinationWorkspaceRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type TelemetryDestinationWorkspaceType = "telemetry_destination_workspace";
 /** A workspace on a telemetry destination's workspace list. Under `include`, the destination covers the workspace. Under `exclude`, the destination covers every workspace except this one. The entry doesn't have an `id`. Its `telemetry_destination_id` and `workspace_id` together identify it. */
 export interface TelemetryDestinationWorkspace {
-  type: string;
+  type: TelemetryDestinationWorkspaceType;
   /** ID of the telemetry destination (`tdst_...`). */
   telemetry_destination_id: string;
   /** ID of the workspace (`wrkspc_...`). */
@@ -123,6 +127,7 @@ export interface AddWorkspaceToServiceAccountRequest {
   /** Role to assign to the service account in this workspace. */
   workspace_role: NoBillingWorkspaceRoleSchema | (string & {});
 }
+export type ServiceAccountWorkspaceMemberType = "service_account_workspace_member";
 export type WorkspaceRoleSchema =
   | "workspace_admin"
   | "workspace_billing"
@@ -136,7 +141,7 @@ export interface ServiceAccountWorkspaceMember {
   implicit: boolean | null;
   /** Tagged service account ID (`svac_...`). */
   service_account_id: string;
-  type: string;
+  type: ServiceAccountWorkspaceMemberType;
   /** Tagged workspace ID (`wrkspc_...`). */
   workspace_id: string;
   /** Role of the service account in this workspace. Service accounts cannot hold the `workspace_billing` role. */
@@ -153,6 +158,8 @@ export interface ApproveSpendLimitIncreaseRequestRequest {
   period?: SpendLimitPeriod | (string & {}) | null | undefined;
   suppress_notification?: boolean | undefined;
 }
+/** Actor type. Always `user_actor`. */
+export type UserActorSchemaType = "user_actor";
 /** A user within the organization. `name` and `email_address` are null when the underlying account is unavailable or has been deleted; `deleted` is true only for deleted accounts. */
 export interface UserActorSchema {
   /** True only when the underlying account has been deleted. */
@@ -162,22 +169,27 @@ export interface UserActorSchema {
   /** The user's current display name. Null when the account is unavailable, has been deleted, or has no name set. */
   name: string | null;
   /** Actor type. Always `user_actor`. */
-  type: string;
+  type: UserActorSchemaType;
   /** Tagged ID of the user. */
   user_id: string;
 }
+export type ScopedApiKeyActorSchemaType = "scoped_api_key_actor";
 /** A scoped Admin API key acting on behalf of the organization. */
 export interface ScopedApiKeyActorSchema {
   scoped_api_key_id: string;
-  type: string;
+  type: ScopedApiKeyActorSchemaType;
 }
 /** Who submitted the increase request. */
 export type SpendLimitIncreaseRequestActor = UserActorSchema | ScopedApiKeyActorSchema;
+/** Always `decision` for this variant. */
+export type SpendLimitIncreaseRequestDecisionResolutionType = "decision";
 /** The request was resolved in some way other than automatic approval: an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic. */
 export interface SpendLimitIncreaseRequestDecisionResolution {
   /** Always `decision` for this variant. */
-  type: string;
+  type: SpendLimitIncreaseRequestDecisionResolutionType;
 }
+/** Always `auto_approval` for this variant. */
+export type SpendLimitIncreaseRequestAutoApprovalResolutionType = "auto_approval";
 /** The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's `period` was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's `auto_raise` field says when it expires. */
 export interface SpendLimitIncreaseRequestAutoApprovalResolution {
   /** The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`. */
@@ -187,7 +199,7 @@ export interface SpendLimitIncreaseRequestAutoApprovalResolution {
   /** What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`. */
   increase_amount: string;
   /** Always `auto_approval` for this variant. */
-  type: string;
+  type: SpendLimitIncreaseRequestAutoApprovalResolutionType;
 }
 /** How the request was resolved: `auto_approval` when it was approved automatically under the organization's auto-approval setting, and `decision` for every other resolution (an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic). */
 export type SpendLimitIncreaseRequestResolution =
@@ -195,17 +207,21 @@ export type SpendLimitIncreaseRequestResolution =
   | SpendLimitIncreaseRequestAutoApprovalResolution;
 /** Who approved or denied the increase request. */
 export type SpendLimitIncreaseRequestResolvedBy = UserActorSchema | ScopedApiKeyActorSchema;
+/** Always `amount` for this variant. */
+export type SpendLimitAutoRaiseRevertsToAmountType = "amount";
 /** The member had a per-user limit before the raise. The revert restores this amount. */
 export interface SpendLimitAutoRaiseRevertsToAmount {
   /** The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`. */
   amount: string;
   /** Always `amount` for this variant. */
-  type: string;
+  type: SpendLimitAutoRaiseRevertsToAmountType;
 }
+/** Always `inherited` for this variant. */
+export type SpendLimitAutoRaiseRevertsToInheritedType = "inherited";
 /** The member had no per-user limit for this period before the raise. The revert removes this limit, and any inherited limit applies again. */
 export interface SpendLimitAutoRaiseRevertsToInherited {
   /** Always `inherited` for this variant. */
-  type: string;
+  type: SpendLimitAutoRaiseRevertsToInheritedType;
 }
 /** What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again. */
 export type SpendLimitAutoRaiseRevertsTo =
@@ -219,39 +235,49 @@ export interface SpendLimitAutoRaise {
   /** Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit. */
   spend_limit_increase_request_id: string;
 }
+/** Scope type. Always `user` for this scope. */
+export type UserScopeType = "user";
 /** Scope selecting a single member of the organization. */
 export interface UserScope {
   /** Scope type. Always `user` for this scope. */
-  type: string;
+  type: UserScopeType;
   /** Tagged ID of the member the spend limit applies to. */
   user_id: string;
 }
+export type SeatTierScopeType = "seat_tier";
 export interface SeatTierScope {
   seat_tier: string;
-  type: string;
+  type: SeatTierScopeType;
 }
+export type RbacGroupScopeType = "rbac_group";
 export interface RbacGroupScope {
   rbac_group_id: string;
-  type: string;
+  type: RbacGroupScopeType;
 }
+export type OrgServiceScopeType = "organization_service";
 export interface OrgServiceScope {
   service: string;
-  type: string;
+  type: OrgServiceScopeType;
 }
+export type OrganizationScopeType = "organization";
 export interface OrganizationScope {
-  type: string;
+  type: OrganizationScopeType;
 }
+/** Scope type. Always `workspace` for this scope. */
+export type WorkspaceScopeType = "workspace";
 /** Scope selecting one workspace of a Claude Console organization. */
 export interface WorkspaceScope {
   /** Scope type. Always `workspace` for this scope. */
-  type: string;
+  type: WorkspaceScopeType;
   /** Tagged ID of the workspace the spend limit applies to. */
   workspace_id: string;
 }
+/** Scope type. Always `usage_tier` for this scope. */
+export type UsageTierScopeType = "usage_tier";
 /** Scope of the monthly spend cap Anthropic sets for a Claude Console organization from its usage tier, or a higher cap Anthropic granted the organization. Read-only; its `created_at` and `updated_at` are the organization's creation time, so `amount` can change while `updated_at` stays the same. */
 export interface UsageTierScope {
   /** Scope type. Always `usage_tier` for this scope. */
-  type: string;
+  type: UsageTierScopeType;
 }
 /** What the limit applies to. A tagged union on `type`; each variant carries the identifier for its scope. */
 export type SpendLimitScope =
@@ -262,6 +288,8 @@ export type SpendLimitScope =
   | OrganizationScope
   | WorkspaceScope
   | UsageTierScope;
+/** Object type. Always `spend_limit`. */
+export type SpendLimitType = "spend_limit";
 /** A configured spend limit: a cap on metered spend for one scope and period. */
 export interface SpendLimit {
   /** Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope -- see the effective report for whether a limit applies. */
@@ -281,7 +309,7 @@ export interface SpendLimit {
   /** What the limit applies to. A tagged union on `type`; each variant carries the identifier for its scope. */
   scope: SpendLimitScope;
   /** Object type. Always `spend_limit`. */
-  type: string;
+  type: SpendLimitType;
   /** RFC 3339 datetime at which the spend limit was last modified. */
   updated_at: string;
 }
@@ -320,6 +348,7 @@ export interface SpendSummary {
   spend_limit_id: string;
 }
 export type SpendLimitIncreaseRequestStatus = "approved" | "denied" | "pending";
+export type ApproveSpendLimitIncreaseRequestResponseType = "spend_limit_increase_request";
 export interface ApproveSpendLimitIncreaseRequestResponse {
   actor: SpendLimitIncreaseRequestActor;
   created_at: string;
@@ -332,7 +361,7 @@ export interface ApproveSpendLimitIncreaseRequestResponse {
   spend_limit: SpendLimit | null;
   spend_summary: SpendSummary | null;
   status: SpendLimitIncreaseRequestStatus;
-  type: string;
+  type: ApproveSpendLimitIncreaseRequestResponseType;
 }
 export interface ArchiveFederationIssuerRequest {
   /** ID of the federation issuer to archive. */
@@ -340,30 +369,33 @@ export interface ArchiveFederationIssuerRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type JwksDiscoveryType = "discovery";
 /** JWKS via the issuer's OIDC discovery document. */
 export interface JwksDiscovery {
   /** Optional custom CA (PEM) for TLS verification of the JWKS fetch. */
   ca_cert_pem?: string | null | undefined;
   /** Set when the discovery URL differs from `issuer_url`. */
   discovery_base?: string | null | undefined;
-  type: string;
+  type: JwksDiscoveryType;
 }
+export type JwksExplicitUrlType = "explicit_url";
 /** JWKS fetched from a fixed endpoint. */
 export interface JwksExplicitUrl {
   /** Optional custom CA (PEM) for TLS verification of the JWKS fetch. */
   ca_cert_pem?: string | null | undefined;
-  type: string;
+  type: JwksExplicitUrlType;
   /** JWKS endpoint. */
   url: string;
 }
 export type JwksInlineKeysItemMap = { [key: string]: unknown | undefined };
 /** Inline JWK objects. */
 export type JwksInlineKeysList = Array<JwksInlineKeysItemMap>;
+export type JwksInlineType = "inline";
 /** JWKS supplied directly; no network fetch. */
 export interface JwksInline {
   /** Inline JWK objects. */
   keys: JwksInlineKeysList;
-  type: string;
+  type: JwksInlineType;
 }
 /** How signing keys are obtained for signature verification. */
 export type FederationIssuerJwks = JwksDiscovery | JwksExplicitUrl | JwksInline;
@@ -376,6 +408,7 @@ export interface IssuerPollStatus {
   /** When the next fetch is scheduled. Null if paused. */
   next_poll_at: string | null;
 }
+export type FederationIssuerType = "federation_issuer";
 /** Registered external OIDC identity provider. Records an external IdP the organization trusts for the RFC 7523 jwt-bearer grant. The `issuer_url` must match the JWT `iss` claim exactly. */
 export interface FederationIssuer {
   /** If set, all rules referencing this issuer reject token exchange. */
@@ -402,7 +435,7 @@ export interface FederationIssuer {
   name: string;
   /** Live state of Anthropic's JWKS polling for this issuer. Populated on both single-issuer retrieval and list responses, including archived issuers. Typically null for inline-key issuers (no polling), or when poll status is temporarily unavailable or polling has not started yet. */
   poll_status: IssuerPollStatus | null;
-  type: string;
+  type: FederationIssuerType;
   /** When this issuer was last updated. */
   updated_at: string;
   /** Tagged ID (`user_`/`svac_`) of the actor that last updated this issuer. */
@@ -427,14 +460,16 @@ export interface RuleMatch {
   /** Match the verified JWT `sub` claim. Exact match unless the value ends with `*`, in which case it is a prefix match. Example: `repo:my-org/my-repo:ref:refs/heads/main`. */
   subject_prefix?: string | null | undefined;
 }
+export type ServiceAccountTargetType = "service_account";
 /** Bind to a fixed service account by ID. */
 export interface ServiceAccountTarget {
   /** Tagged ID of the service account to mint tokens for. */
   service_account_id: string;
   /** Service account's display name at read time. Ignored on writes. */
   service_account_name?: string | null | undefined;
-  type: string;
+  type: ServiceAccountTargetType | (string & {});
 }
+export type FederationRuleType = "federation_rule";
 /** Tagged IDs of the workspaces this rule is enabled for. May be empty for older rules that only carry the legacy `workspace_id` binding. Ignored at exchange time when `applies_to_all_workspaces` is true (the list may still be non-empty). */
 export type FederationRuleWorkspaceIdsList = Array<string>;
 /** Authorization rule binding an external OIDC identity to Anthropic. Evaluates the match conditions and mints an OAuth access token for the resolved target, scoped to a single workspace where the rule is enabled (chosen by the caller at exchange time when the rule is enabled for more than one). For rules enabled via `workspace_ids` or `applies_to_all_workspaces`, the target service account must be a member of that workspace (it is implicitly a member of the default workspace); rules carrying only the legacy `workspace_id` binding do not enforce this. */
@@ -469,7 +504,7 @@ export interface FederationRule {
   target: ServiceAccountTarget;
   /** Lifetime in seconds of access tokens minted via this rule. Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds. */
   token_lifetime_seconds: number;
-  type: string;
+  type: FederationRuleType;
   /** When this rule was last updated. */
   updated_at: string;
   /** Tagged ID (`user_`/`svac_`) of the actor that last updated this rule. */
@@ -487,6 +522,7 @@ export interface ArchiveServiceAccountRequest {
 }
 /** Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console. */
 export type ServiceAccountOrganizationRole = "admin" | "developer";
+export type ServiceAccountType = "service_account";
 /** Named non-human identity within the caller's organization. A service account is a pure identity: name + org. Authorization lives on whatever references it (federation rules). */
 export interface ServiceAccount {
   /** If set, this service account is archived. */
@@ -505,7 +541,7 @@ export interface ServiceAccount {
   name: string;
   /** Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console. */
   organization_role: ServiceAccountOrganizationRole;
-  type: string;
+  type: ServiceAccountType;
   /** When this service account was last updated. */
   updated_at: string;
   /** Tagged ID (`user_`/`svac_`) of the actor that last updated this service account. */
@@ -518,8 +554,11 @@ export interface ArchiveWorkspaceRequest {
 }
 export type AllowedInferenceGeo = "global" | "us";
 export type DataResidencyAllowedInferenceGeosCase0List = Array<AllowedInferenceGeo>;
+export type DataResidencyAllowedInferenceGeosCase1 = "unrestricted";
 /** Permitted inference geo values. 'unrestricted' means all geos are allowed. */
-export type DataResidencyAllowedInferenceGeos = DataResidencyAllowedInferenceGeosCase0List | string;
+export type DataResidencyAllowedInferenceGeos =
+  | DataResidencyAllowedInferenceGeosCase0List
+  | DataResidencyAllowedInferenceGeosCase1;
 export type InferenceGeo = "global" | "us";
 export type WorkspaceGeo = "us";
 export interface DataResidency {
@@ -532,6 +571,8 @@ export interface DataResidency {
 }
 /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
 export type WorkspaceTagsMap = { [key: string]: string | undefined };
+/** Object type. For Workspaces, this is always `"workspace"`. */
+export type WorkspaceType = "workspace";
 export interface Workspace {
   /** RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not archived. */
   archived_at: string | null;
@@ -552,10 +593,13 @@ export interface Workspace {
   /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
   tags: WorkspaceTagsMap;
   /** Object type. For Workspaces, this is always `"workspace"`. */
-  type: string;
+  type: WorkspaceType;
   /** ID of the user profile attached to the Workspace, or null if it has none. Every inference request through a Workspace that has a user profile must name that profile. */
   user_profile_id: string | null;
 }
+/** Data residency geo. Only `us` is supported. */
+export type CreateExternalKeyRequestGeo = "us";
+export type AwsExternalKeyConfigType = "aws";
 export interface AwsExternalKeyConfig {
   /** Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key. */
   kms_arn: string;
@@ -563,13 +607,15 @@ export interface AwsExternalKeyConfig {
   region?: string | null | undefined;
   /** IAM role ARN. This field is ignored. */
   role_arn?: string | null | undefined;
-  type: string;
+  type: AwsExternalKeyConfigType;
 }
+export type GcpExternalKeyConfigType = "gcp";
 export interface GcpExternalKeyConfig {
   /** Full resource name of the Cloud KMS key. */
   key_name: string;
-  type: string;
+  type: GcpExternalKeyConfigType;
 }
+export type AzureExternalKeyConfigParamsType = "azure";
 /** Azure Key Vault provider configuration. */
 export interface AzureExternalKeyConfigParams {
   /** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory. */
@@ -578,7 +624,7 @@ export interface AzureExternalKeyConfigParams {
   key_name: string;
   /** Azure AD tenant ID. */
   tenant_id: string;
-  type: string;
+  type: AzureExternalKeyConfigParamsType;
   /** Key Vault data-plane URI -- `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`. */
   vault_uri: string;
 }
@@ -593,22 +639,40 @@ export interface CreateExternalKeyRequest {
   /** Human-friendly display name. */
   display_name?: string | null | undefined;
   /** Data residency geo. Only `us` is supported. */
-  geo?: string | undefined;
+  geo?: CreateExternalKeyRequestGeo | (string & {}) | undefined;
   /** KMS provider identity and auth coordinates. */
   provider_config: CreateExternalKeyRequestProviderConfig;
   /** ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later. */
   user_profile_id?: string | null | undefined;
 }
-export type AttachedAttachment = OrganizationScope;
-export type UnattachedAttachment = OrganizationScope;
+export type AttachedAttachmentType = "attached";
+export interface AttachedAttachment {
+  type: AttachedAttachmentType;
+}
+export type UnattachedAttachmentType = "unattached";
+export interface UnattachedAttachment {
+  type: UnattachedAttachmentType;
+}
 /** Whether any workspace uses this config to encrypt its data -- counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted. */
-export type ExternalKeyAttachment = OrganizationScope | OrganizationScope;
-export type AzureExternalKeyConfig = AzureExternalKeyConfigParams;
+export type ExternalKeyAttachment = AttachedAttachment | UnattachedAttachment;
+export type AzureExternalKeyConfigType = "azure";
+export interface AzureExternalKeyConfig {
+  /** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory. */
+  client_id?: string | null | undefined;
+  /** Name of the key within the vault. */
+  key_name: string;
+  /** Azure AD tenant ID. */
+  tenant_id: string;
+  type: AzureExternalKeyConfigType;
+  /** Key Vault data-plane URI -- `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`. */
+  vault_uri: string;
+}
 /** KMS provider identity and auth coordinates. */
 export type ExternalKeyProviderConfig =
   | AwsExternalKeyConfig
   | GcpExternalKeyConfig
-  | AzureExternalKeyConfigParams;
+  | AzureExternalKeyConfig;
+export type ExternalKeyType = "external_key";
 /** CMEK external key config belonging to the caller's organization. Configs are organization-scoped. Workspaces attach to a config; once any workspace references it, the provider fields become effectively immutable (existing encrypted data needs the config for decrypt). */
 export interface ExternalKey {
   /** Whether any workspace uses this config to encrypt its data -- counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted. */
@@ -622,7 +686,7 @@ export interface ExternalKey {
   id: string;
   /** KMS provider identity and auth coordinates. */
   provider_config: ExternalKeyProviderConfig;
-  type: string;
+  type: ExternalKeyType;
   updated_at: string;
   /** ID of the user profile the key is bound to, or null if the key is not bound to one. A key bound to a user profile can only be attached to a Workspace that has the same user profile. A key that isn't bound can only be attached to a Workspace that has no user profile. */
   user_profile_id: string | null;
@@ -700,6 +764,8 @@ export type OrganizationRoleSchema =
   | "primary_owner"
   | "user";
 export type InviteStatusSchema = "accepted" | "deleted" | "expired" | "pending";
+/** Object type. For Invites, this is always `"invite"`. */
+export type InviteSchemaType = "invite";
 export interface InviteSchema {
   /** RFC 3339 datetime string indicating when the Invite was accepted, or null. */
   accepted_at: string | null;
@@ -718,7 +784,7 @@ export interface InviteSchema {
   /** Status of the Invite. */
   status: InviteStatusSchema;
   /** Object type. For Invites, this is always `"invite"`. */
-  type: string;
+  type: InviteSchemaType;
 }
 /** The version's files: one part per file, the part's filename being the file's path within the Plugin (for example `skills/review-pr/SKILL.md`), or a single `.zip` or `.plugin` archive holding them all. On the wire each part is named `files[]`, and a part named plain `files` is not read; with cURL, `-F 'files[]=@SKILL.md;filename=skills/review-pr/SKILL.md'`. The files must include the manifest, `.claude-plugin/plugin.json`. */
 export type CreatePluginRequestFilesList = Array<Blob | Uint8Array | ArrayBuffer>;
@@ -772,19 +838,23 @@ export interface PluginContentScan {
   /** `processing` while a scan runs, `completed` when it ran to completion, `errored` when it could not run. Once a scan of the version has completed, `content_scan` describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, `status` is `errored` instead. */
   status: PluginContentScanStatus;
 }
+/** A member of the organization. */
+export type PluginUserActorType = "user_actor";
 export interface PluginUserActor {
   /** The member's email address; may be null, for example when they are no longer a member of the organization. */
   email_address: string | null;
   /** A member of the organization. */
-  type: string;
+  type: PluginUserActorType;
   /** The member's User ID. */
   user_id: string;
 }
+/** An Admin API key, in the same form the Compliance API activity feed uses for it. */
+export type PluginApiActorType = "api_actor";
 export interface PluginApiActor {
   /** The key's ID. */
   api_key_id: string;
   /** An Admin API key, in the same form the Compliance API activity feed uses for it. */
-  type: string;
+  type: PluginApiActorType;
 }
 export type PluginActor = PluginUserActor | PluginApiActor;
 export type PluginInstallationPreference =
@@ -792,18 +862,24 @@ export type PluginInstallationPreference =
   | "available"
   | "not_available"
   | "required";
+/** The Plugin lives in a plugin marketplace the organization owns. */
+export type PluginOwnerOrganizationType = "organization";
 export interface PluginOwnerOrganization {
   /** The Plugin lives in a plugin marketplace the organization owns. */
-  type: string;
+  type: PluginOwnerOrganizationType;
 }
+/** The Plugin lives in one member's personal plugin marketplace. */
+export type PluginOwnerUserType = "user";
 export interface PluginOwnerUser {
   /** The Plugin lives in one member's personal plugin marketplace. */
-  type: string;
+  type: PluginOwnerUserType;
   /** The member's User ID. */
   user_id: string;
 }
 export type PluginOwner = PluginOwnerOrganization | PluginOwnerUser;
 export type PluginReach = "contained" | "privileged" | "remote";
+/** Always `plugin`. */
+export type PluginType = "plugin";
 export interface Plugin {
   /** What the served version contains; null when not enumerated. */
   components: PluginComponentsList | null;
@@ -840,7 +916,7 @@ export interface Plugin {
   /** True once the served version has been pinned, through Update Plugin or in claude.ai. While false, a new version normally becomes the served version when it is stored. While the newest version is not the served version, as when a version saved in claude.ai is waiting for its content scan, `served_version_id` differs from `latest_version_id`. */
   served_version_pinned: boolean;
   /** Always `plugin`. */
-  type: string;
+  type: PluginType;
   /** RFC 3339. Moves on a served-version change (including pinning an unpinned Plugin to the version it already serves) and, normally, on a new version. A version saved in claude.ai that waits for its content scan moves it when it becomes the served version, and not necessarily when it is stored. A change to the Plugin's installation settings or shares does not move it. */
   updated_at: string;
 }
@@ -857,6 +933,8 @@ export interface CreatePluginVersionRequest {
   release_notes?: string | undefined;
 }
 export type PluginVersionComponentsList = Array<PluginComponent>;
+/** Always `plugin_version`. */
+export type PluginVersionType = "plugin_version";
 export interface PluginVersion {
   /** What the version contains; null when not enumerated. */
   components: PluginVersionComponentsList | null;
@@ -881,7 +959,7 @@ export interface PluginVersion {
   /** As supplied with the upload; null when none were supplied. */
   release_notes: string | null;
   /** Always `plugin_version`. */
-  type: string;
+  type: PluginVersionType;
 }
 export interface CreateRbacGroupRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
@@ -892,6 +970,8 @@ export interface CreateRbacGroupRequest {
 export type RbacGroupRoleIdsList = Array<string>;
 /** How the RBAC Group was created: `"direct"` for groups created directly (for example, in the organization's admin settings), `"scim"` for groups provisioned by the identity provider. */
 export type RbacGroupSourceType = "direct" | "scim";
+/** Object type. For RBAC Groups, this is always `"rbac_group"`. */
+export type RbacGroupType = "rbac_group";
 export interface RbacGroup {
   /** RFC 3339 timestamp of when the RBAC Group was created. */
   created_at: string;
@@ -904,7 +984,7 @@ export interface RbacGroup {
   /** How the RBAC Group was created: `"direct"` for groups created directly (for example, in the organization's admin settings), `"scim"` for groups provisioned by the identity provider. */
   source_type: RbacGroupSourceType;
   /** Object type. For RBAC Groups, this is always `"rbac_group"`. */
-  type: string;
+  type: RbacGroupType;
   /** RFC 3339 timestamp of when the RBAC Group was last updated. */
   updated_at: string;
 }
@@ -945,27 +1025,32 @@ export interface TelemetryDestinationTracesParams {
   /** The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies. On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum. */
   max_content_bytes?: number | null | undefined;
 }
+export type TelemetryDestinationWorkspacesAllParamsType = "all";
 /** Cover every workspace of the organization. Doesn't take `workspace_ids`. An update that sets `all` empties the destination's workspace list. */
-export type TelemetryDestinationWorkspacesAllParams = OrganizationScope;
+export interface TelemetryDestinationWorkspacesAllParams {
+  type: TelemetryDestinationWorkspacesAllParamsType;
+}
+export type TelemetryDestinationWorkspacesIncludeParamsType = "include";
 /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
 export type TelemetryDestinationWorkspacesIncludeParamsWorkspaceIdsList = Array<string>;
 /** Cover only the workspaces on the list. */
 export interface TelemetryDestinationWorkspacesIncludeParams {
-  type: string;
+  type: TelemetryDestinationWorkspacesIncludeParamsType;
   /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
   workspace_ids?: TelemetryDestinationWorkspacesIncludeParamsWorkspaceIdsList | undefined;
 }
+export type TelemetryDestinationWorkspacesExcludeParamsType = "exclude";
 /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
 export type TelemetryDestinationWorkspacesExcludeParamsWorkspaceIdsList = Array<string>;
 /** Cover every workspace of the organization except the workspaces on the list. */
 export interface TelemetryDestinationWorkspacesExcludeParams {
-  type: string;
+  type: TelemetryDestinationWorkspacesExcludeParamsType;
   /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
   workspace_ids?: TelemetryDestinationWorkspacesExcludeParamsWorkspaceIdsList | undefined;
 }
 /** Which of the organization's workspaces a telemetry destination covers, as a create or update request sets it. */
 export type TelemetryDestinationWorkspacesParams =
-  | OrganizationScope
+  | TelemetryDestinationWorkspacesAllParams
   | TelemetryDestinationWorkspacesIncludeParams
   | TelemetryDestinationWorkspacesExcludeParams;
 export interface CreateTelemetryDestinationRequest {
@@ -982,6 +1067,7 @@ export interface CreateTelemetryDestinationRequest {
   /** Which of the organization's workspaces the destination covers. */
   workspaces: TelemetryDestinationWorkspacesParams;
 }
+export type TelemetryDestinationType = "telemetry_destination";
 /** Names of the registered request headers. Header values are write-only and are never returned. */
 export type TelemetryDestinationHeaderNamesList = Array<string>;
 /** A telemetry destination's settings for the traces it receives. */
@@ -995,30 +1081,48 @@ export interface TelemetryDestinationTraces {
   /** The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies. Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `content_mode` is `metadata_only` keeps this value. It applies once `content_mode` is `content`. */
   max_content_bytes: number | null;
 }
+export type TelemetryDestinationStateEnabledType = "enabled";
 /** The telemetry destination receives the spans of the workspaces that it covers. */
-export type TelemetryDestinationStateEnabled = OrganizationScope;
+export interface TelemetryDestinationStateEnabled {
+  type: TelemetryDestinationStateEnabledType;
+}
+export type TelemetryDestinationStateDisabledType = "disabled";
+export type TelemetryDestinationDisabledReasonCallerType = "caller";
 /** A caller disabled the destination with an update that set `state` to `disabled`. */
-export type TelemetryDestinationDisabledReasonCaller = OrganizationScope;
+export interface TelemetryDestinationDisabledReasonCaller {
+  type: TelemetryDestinationDisabledReasonCallerType;
+}
+export type TelemetryDestinationDisabledReasonSustainedFailureType = "sustained_failure";
 /** The API disabled the destination because deliveries to it failed, with no successful delivery in between, for longer than a threshold that Anthropic configures and that is not part of this contract. The reason is `invalid_address` instead when the most recent failed delivery failed with an invalid address. */
-export type TelemetryDestinationDisabledReasonSustainedFailure = OrganizationScope;
+export interface TelemetryDestinationDisabledReasonSustainedFailure {
+  type: TelemetryDestinationDisabledReasonSustainedFailureType;
+}
+export type TelemetryDestinationDisabledReasonInvalidAddressType = "invalid_address";
 /** The API disabled the destination because deliveries to it failed for longer than the same threshold as for `sustained_failure`, and the most recent failed delivery failed with an invalid address: the DNS answer says that the endpoint's hostname doesn't exist or doesn't have an address, or the address that the API would connect to isn't publicly routable or is reserved, for example a loopback, link-local, private-network, or cloud-metadata address. The API doesn't connect to such an address, and retries the delivery a bounded number of times as it does after a timeout. A timeout or a server failure of the DNS lookup is a temporary DNS failure instead, not an invalid address. */
-export type TelemetryDestinationDisabledReasonInvalidAddress = OrganizationScope;
+export interface TelemetryDestinationDisabledReasonInvalidAddress {
+  type: TelemetryDestinationDisabledReasonInvalidAddressType;
+}
+export type TelemetryDestinationDisabledReasonRedirectType = "redirect";
 /** The API disabled the destination because the endpoint answered a delivery with a 3xx status. Redirects are never followed, and one such answer disables the destination at once. */
-export type TelemetryDestinationDisabledReasonRedirect = OrganizationScope;
+export interface TelemetryDestinationDisabledReasonRedirect {
+  type: TelemetryDestinationDisabledReasonRedirectType;
+}
 /** Why the destination is disabled: `caller` when a caller disabled it, or the reason the API disabled it automatically (`sustained_failure`, `invalid_address`, or `redirect`). Every automatic disable is reversible with an update that sets `state` to `enabled`. An update that sets `disabled` on a destination that is already disabled keeps its reason. */
 export type TelemetryDestinationDisabledReason =
-  | OrganizationScope
-  | OrganizationScope
-  | OrganizationScope
-  | OrganizationScope;
+  | TelemetryDestinationDisabledReasonCaller
+  | TelemetryDestinationDisabledReasonSustainedFailure
+  | TelemetryDestinationDisabledReasonInvalidAddress
+  | TelemetryDestinationDisabledReasonRedirect;
 /** The API doesn't deliver anything to the telemetry destination. Spans produced while it is disabled aren't delivered later. */
 export interface TelemetryDestinationStateDisabled {
-  type: string;
+  type: TelemetryDestinationStateDisabledType;
   /** Whether a caller or the API disabled the destination and, when the API did, why. Read-only. */
   reason: TelemetryDestinationDisabledReason;
 }
 /** Whether a telemetry destination receives deliveries. A caller can set either state. The API also disables an enabled destination on its own in some cases. The `reason` of the disabled state says whether a caller or the API disabled the destination and, when the API did, why. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn when the API disables a destination. */
-export type TelemetryDestinationState = OrganizationScope | TelemetryDestinationStateDisabled;
+export type TelemetryDestinationState =
+  | TelemetryDestinationStateEnabled
+  | TelemetryDestinationStateDisabled;
 /** The most recent delivery results that the API records for one signal of a telemetry destination. Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change `updated_at`. The values can lag behind the latest deliveries. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn how the API delivers data and when it disables a destination. */
 export interface TelemetryDestinationSignalDeliveryHealth {
   /** Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet. */
@@ -1033,20 +1137,29 @@ export interface TelemetryDestinationDeliveryHealth {
   /** The most recent results of the deliveries of spans to this destination. */
   traces: TelemetryDestinationSignalDeliveryHealth;
 }
+export type TelemetryDestinationWorkspacesAllType = "all";
 /** The destination covers every workspace of the organization, including the default workspace, archived workspaces, and workspaces created later. It doesn't have a list. */
-export type TelemetryDestinationWorkspacesAll = OrganizationScope;
+export interface TelemetryDestinationWorkspacesAll {
+  type: TelemetryDestinationWorkspacesAllType;
+}
+export type TelemetryDestinationWorkspacesIncludeType = "include";
 /** The destination covers the workspaces on its list, and no others. */
-export type TelemetryDestinationWorkspacesInclude = OrganizationScope;
+export interface TelemetryDestinationWorkspacesInclude {
+  type: TelemetryDestinationWorkspacesIncludeType;
+}
+export type TelemetryDestinationWorkspacesExcludeType = "exclude";
 /** The destination covers every workspace of the organization except the workspaces on its list. A workspace created later is covered until it is added to the list. */
-export type TelemetryDestinationWorkspacesExclude = OrganizationScope;
+export interface TelemetryDestinationWorkspacesExclude {
+  type: TelemetryDestinationWorkspacesExcludeType;
+}
 /** Which of the organization's workspaces a telemetry destination covers. Several destinations can cover the same workspace. Each of them receives the workspace's spans while it is enabled. The workspace list of an `include` or `exclude` destination isn't part of the destination object. List the destination's workspaces to read it. Add or remove one workspace at a time, or replace the whole list with an update. A list holds at most 1,000 workspaces. */
 export type TelemetryDestinationWorkspaces =
-  | OrganizationScope
-  | OrganizationScope
-  | OrganizationScope;
+  | TelemetryDestinationWorkspacesAll
+  | TelemetryDestinationWorkspacesInclude
+  | TelemetryDestinationWorkspacesExclude;
 /** An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace's spans go to every enabled destination that covers it. */
 export interface TelemetryDestination {
-  type: string;
+  type: TelemetryDestinationType;
   /** The unique ID of the destination (`tdst_...`). */
   id: string;
   /** Human-readable name for the destination. Null when none was set. */
@@ -1071,10 +1184,11 @@ export interface TelemetryDestination {
 export type DataResidencyCreateParamsAllowedInferenceGeosCase0List = Array<
   AllowedInferenceGeo | (string & {})
 >;
+export type DataResidencyCreateParamsAllowedInferenceGeosCase1 = "unrestricted";
 /** Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos. */
 export type DataResidencyCreateParamsAllowedInferenceGeos =
   | DataResidencyCreateParamsAllowedInferenceGeosCase0List
-  | string;
+  | DataResidencyCreateParamsAllowedInferenceGeosCase1;
 export interface DataResidencyCreateParams {
   /** Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos. */
   allowed_inference_geos?: DataResidencyCreateParamsAllowedInferenceGeos | null | undefined;
@@ -1110,9 +1224,11 @@ export interface CreateWorkspaceMemberRequest {
   /** Role of the new Workspace Member. Cannot be `workspace_billing`. */
   workspace_role: NoBillingWorkspaceRoleSchema | (string & {});
 }
+/** Object type. For Workspace Members, this is always `"workspace_member"`. */
+export type WorkspaceMemberSchemaType = "workspace_member";
 export interface WorkspaceMemberSchema {
   /** Object type. For Workspace Members, this is always `"workspace_member"`. */
-  type: string;
+  type: WorkspaceMemberSchemaType;
   /** ID of the User. */
   user_id: string;
   /** ID of the Workspace. */
@@ -1126,12 +1242,13 @@ export interface DeleteExternalKeyRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type DeleteExternalKeyResponseType = "external_key_deleted";
 export interface DeleteExternalKeyResponse {
   /** ID of the deleted External Key. */
   external_key_id: string;
   /** ID of the deleted External Key. */
   id: string;
-  type: string;
+  type: DeleteExternalKeyResponseType;
 }
 export interface DeleteInviteRequest {
   /** ID of the Invite. */
@@ -1139,13 +1256,15 @@ export interface DeleteInviteRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For Invites, this is always `"invite_deleted"`. */
+export type DeleteInviteResponseType = "invite_deleted";
 export interface DeleteInviteResponse {
   /** ID of the Invite. */
   id: string;
   /** ID of the Invite. */
   invite_id: string;
   /** Deleted object type. For Invites, this is always `"invite_deleted"`. */
-  type: string;
+  type: DeleteInviteResponseType;
 }
 export interface DeletePluginRequest {
   /** ID of the Plugin (prefixed `plugin_`). */
@@ -1153,13 +1272,15 @@ export interface DeletePluginRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Always `plugin_deleted`. */
+export type PluginDeletedType = "plugin_deleted";
 export interface PluginDeleted {
   /** The deleted Plugin's ID. */
   id: string;
   /** The deleted Plugin's ID. */
   plugin_id: string;
   /** Always `plugin_deleted`. */
-  type: string;
+  type: PluginDeletedType;
 }
 export interface DeleteRbacGroupRequest {
   /** ID of the RBAC Group. */
@@ -1167,13 +1288,15 @@ export interface DeleteRbacGroupRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`. */
+export type DeleteRbacGroupResponseType = "rbac_group_deleted";
 export interface DeleteRbacGroupResponse {
   /** ID of the RBAC Group. */
   id: string;
   /** ID of the RBAC Group. */
   rbac_group_id: string;
   /** Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`. */
-  type: string;
+  type: DeleteRbacGroupResponseType;
 }
 export interface DeleteServiceAccountWorkspaceMemberRequest {
   /** ID of the workspace. */
@@ -1183,10 +1306,12 @@ export interface DeleteServiceAccountWorkspaceMemberRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type ServiceAccountWorkspaceMemberDeleteResponseType =
+  "service_account_workspace_member_deleted";
 export interface ServiceAccountWorkspaceMemberDeleteResponse {
   /** Tagged service account ID (`svac_...`) named in the delete request. Removal is idempotent; see the endpoint description for the implicit-membership no-op. */
   service_account_id: string;
-  type: string;
+  type: ServiceAccountWorkspaceMemberDeleteResponseType;
   /** Tagged workspace ID (`wrkspc_...`) named in the delete request. */
   workspace_id: string;
 }
@@ -1196,9 +1321,10 @@ export interface DeleteTelemetryDestinationRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type DeletedTelemetryDestinationType = "telemetry_destination_deleted";
 /** Confirmation that a destination was deleted. */
 export interface DeletedTelemetryDestination {
-  type: string;
+  type: DeletedTelemetryDestinationType;
   /** ID of the deleted destination (`tdst_...`). */
   telemetry_destination_id: string;
 }
@@ -1210,9 +1336,11 @@ export interface DeleteWorkspaceMemberRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`. */
+export type DeleteWorkspaceMemberResponseType = "workspace_member_deleted";
 export interface DeleteWorkspaceMemberResponse {
   /** Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`. */
-  type: string;
+  type: DeleteWorkspaceMemberResponseType;
   /** ID of the User. */
   user_id: string;
   /** ID of the Workspace. */
@@ -1225,6 +1353,7 @@ export interface DenySpendLimitIncreaseRequestRequest {
   anthropicVersion?: string | undefined;
   suppress_notification?: boolean | undefined;
 }
+export type SpendLimitIncreaseRequestSchemaType = "spend_limit_increase_request";
 export interface SpendLimitIncreaseRequestSchema {
   actor: SpendLimitIncreaseRequestActor;
   created_at: string;
@@ -1236,7 +1365,7 @@ export interface SpendLimitIncreaseRequestSchema {
   resolved_by: SpendLimitIncreaseRequestResolvedBy | null;
   spend_summary: SpendSummary | null;
   status: SpendLimitIncreaseRequestStatus;
-  type: string;
+  type: SpendLimitIncreaseRequestSchemaType;
 }
 export type ExchangeFederationTokenRequestAnthropicBetaList = Array<string>;
 export interface ExchangeFederationTokenRequest {
@@ -1343,6 +1472,8 @@ export interface GetAnalyticsChatProjectsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Object type. Always `user`. */
+export type AnalyticsUserType = "user";
 /** A user in the organization, identified by tagged id and email address. */
 export interface AnalyticsUser {
   /** Email address of the user */
@@ -1350,7 +1481,7 @@ export interface AnalyticsUser {
   /** Tagged user identifier (e.g. `user_...`) */
   id: string;
   /** Object type. Always `user`. */
-  type: string;
+  type: AnalyticsUserType;
 }
 /** Per-project activity data for a given day. */
 export interface AnalyticsProjectActivity {
@@ -2083,26 +2214,34 @@ export interface CreatedBy {
 }
 /** Type of an API key. */
 export type ApiKeyType = "legacy_admin" | "legacy_workspace" | "service_account" | "user";
+/** Principal type. Always `"user_actor"` for a User. */
+export type ApiKeyUserActorType = "user_actor";
 export interface ApiKeyUserActor {
   /** Principal type. Always `"user_actor"` for a User. */
-  type: string;
+  type: ApiKeyUserActorType;
   /** ID of the User the API key acts as. */
   user_id: string;
 }
+/** Principal type. Always `"service_account_actor"` for a Service Account. */
+export type ApiKeyServiceAccountActorType = "service_account_actor";
 export interface ApiKeyServiceAccountActor {
   /** ID of the Service Account the API key acts as. */
   service_account_id: string;
   /** Principal type. Always `"service_account_actor"` for a Service Account. */
-  type: string;
+  type: ApiKeyServiceAccountActorType;
 }
 export type ApiKeyPrincipal = ApiKeyUserActor | ApiKeyServiceAccountActor;
+/** Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope. */
+export type ApiKeyOrganizationScopeType = "organization";
 export interface ApiKeyOrganizationScope {
   /** Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope. */
-  type: string;
+  type: ApiKeyOrganizationScopeType;
 }
+/** Scope type. Always `"workspace"`: the API key belongs to one Workspace. */
+export type ApiKeyWorkspaceScopeType = "workspace";
 export interface ApiKeyWorkspaceScope {
   /** Scope type. Always `"workspace"`: the API key belongs to one Workspace. */
-  type: string;
+  type: ApiKeyWorkspaceScopeType;
   /** ID of the Workspace the API key belongs to, including when it is the organization's default Workspace. */
   workspace_id: string;
 }
@@ -2110,6 +2249,8 @@ export interface ApiKeyWorkspaceScope {
 export type ApiKeyScope = ApiKeyOrganizationScope | ApiKeyWorkspaceScope;
 /** Status of the API key. */
 export type ApiKeyStatus = "active" | "archived" | "expired" | "inactive";
+/** Object type. For API Keys, this is always `"api_key"`. */
+export type ApiKeyType2 = "api_key";
 export interface ApiKey {
   /** RFC 3339 datetime string indicating when the API Key was created. */
   created_at: string;
@@ -2132,31 +2273,42 @@ export interface ApiKey {
   /** Status of the API key. */
   status: ApiKeyStatus;
   /** Object type. For API Keys, this is always `"api_key"`. */
-  type: string;
+  type: ApiKeyType2;
 }
 export interface GetComplianceSettingsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
-export type ComplianceSettingsStateEnabled = OrganizationScope;
-export type ComplianceSettingsStateDisabled = OrganizationScope;
-export type ComplianceSettingsState = OrganizationScope | OrganizationScope;
+export type ComplianceSettingsStateEnabledType = "enabled";
+export interface ComplianceSettingsStateEnabled {
+  type: ComplianceSettingsStateEnabledType;
+}
+export type ComplianceSettingsStateDisabledType = "disabled";
+export interface ComplianceSettingsStateDisabled {
+  type: ComplianceSettingsStateDisabledType;
+}
+export type ComplianceSettingsState =
+  | ComplianceSettingsStateEnabled
+  | ComplianceSettingsStateDisabled;
+export type ComplianceSettingsType = "compliance_settings";
 export interface ComplianceSettings {
   /** Whether the Compliance API is enabled for this organization. */
   state: ComplianceSettingsState;
-  type: string;
+  type: ComplianceSettingsType;
 }
 export interface GetCurrentOrganizationRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Object type. For Organizations, this is always `"organization"`. */
+export type OrganizationSchemaType = "organization";
 export interface OrganizationSchema {
   /** ID of the Organization. */
   id: string;
   /** Name of the Organization. */
   name: string;
   /** Object type. For Organizations, this is always `"organization"`. */
-  type: string;
+  type: OrganizationSchemaType;
 }
 export interface GetExternalKeyRequest {
   /** ID of the External Key. */
@@ -2201,43 +2353,55 @@ export interface GetOrganizationRateLimitsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Always `model_group`: a family of models. */
+export type RateLimitModelGroupType = "model_group";
 export interface RateLimitModelGroup {
   /** Human-readable name of the model group (for example, `Claude Sonnet 4.x`). For display only; it may change. */
   display_name: string;
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `model_group`: a family of models. */
-  type: string;
+  type: RateLimitModelGroupType;
 }
+/** Always `batch`: the Message Batches API. */
+export type RateLimitBatchGroupType = "batch";
 export interface RateLimitBatchGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `batch`: the Message Batches API. */
-  type: string;
+  type: RateLimitBatchGroupType;
 }
+/** Always `token_count`: the Token Count API. */
+export type RateLimitTokenCountGroupType = "token_count";
 export interface RateLimitTokenCountGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `token_count`: the Token Count API. */
-  type: string;
+  type: RateLimitTokenCountGroupType;
 }
+/** Always `files`: the Files API. */
+export type RateLimitFilesGroupType = "files";
 export interface RateLimitFilesGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `files`: the Files API. */
-  type: string;
+  type: RateLimitFilesGroupType;
 }
+/** Always `skills`: the Skills API. */
+export type RateLimitSkillsGroupType = "skills";
 export interface RateLimitSkillsGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `skills`: the Skills API. */
-  type: string;
+  type: RateLimitSkillsGroupType;
 }
+/** Always `web_search`: the Messages API web search tool. */
+export type RateLimitWebSearchGroupType = "web_search";
 export interface RateLimitWebSearchGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `web_search`: the Messages API web search tool. */
-  type: string;
+  type: RateLimitWebSearchGroupType;
 }
 /** The rate-limit group this entry's limits apply to. */
 export type RateLimitGroup =
@@ -2256,6 +2420,8 @@ export interface RateLimitValue {
 /** The limiter values that apply to this group. */
 export type RateLimitLimitsList = Array<RateLimitValue>;
 export type RateLimitModelsList = Array<string>;
+/** Object type. Always `rate_limit` for organization rate-limit entries. */
+export type RateLimitType = "rate_limit";
 export interface RateLimit {
   /** The rate-limit group this entry's limits apply to. */
   group: RateLimitGroup;
@@ -2266,7 +2432,7 @@ export interface RateLimit {
   /** Model names this entry's limits apply to, including aliases. `null` when `group.type` is not `"model_group"`. The list covers the models your organization has access to, so it can differ between organizations. */
   models: RateLimitModelsList | null;
   /** Object type. Always `rate_limit` for organization rate-limit entries. */
-  type: string;
+  type: RateLimitType;
 }
 /** Rate-limit entries for the organization, one per group. */
 export type RateLimitListResponseDataList = Array<RateLimit>;
@@ -2300,6 +2466,8 @@ export type PluginMarketplaceSyncStatus =
   | "failed_transient"
   | "in_progress"
   | "success";
+/** Always `plugin_marketplace`. */
+export type PluginMarketplaceType = "plugin_marketplace";
 export interface PluginMarketplace {
   /** RFC 3339. */
   created_at: string;
@@ -2320,7 +2488,7 @@ export interface PluginMarketplace {
   /** Outcome of the plugin marketplace's most recent synchronization: one of `success`, `in_progress`, `failed_content`, `failed_transient`, `failed_auth`, `failed_limits`; a value this API does not yet name is returned as stored. Null until a synchronization is first attempted -- so always for a `manual` plugin marketplace. */
   sync_status: PluginMarketplaceSyncStatus | null;
   /** Always `plugin_marketplace`. */
-  type: string;
+  type: PluginMarketplaceType;
 }
 export interface GetPluginVersionRequest {
   /** ID of the Plugin (prefixed `plugin_`). */
@@ -2359,15 +2527,21 @@ export interface GetRbacRoleRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it. */
+export type RbacRoleSourceBuiltInType = "built_in";
 export interface RbacRoleSourceBuiltIn {
   /** Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it. */
-  type: string;
+  type: RbacRoleSourceBuiltInType;
 }
+/** The organization's administrators can change and delete the RBAC Role. */
+export type RbacRoleSourceCustomType = "custom";
 export interface RbacRoleSourceCustom {
   /** The organization's administrators can change and delete the RBAC Role. */
-  type: string;
+  type: RbacRoleSourceCustomType;
 }
 export type RbacRoleSource = RbacRoleSourceBuiltIn | RbacRoleSourceCustom;
+/** Object type. For RBAC Roles, this is always `"rbac_role"`. */
+export type RbacRoleType = "rbac_role";
 export interface RbacRole {
   /** RFC 3339 datetime string indicating when the RBAC Role was created. */
   created_at: string;
@@ -2378,7 +2552,7 @@ export interface RbacRole {
   /** Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `built_in` as `custom`. */
   source: RbacRoleSource;
   /** Object type. For RBAC Roles, this is always `"rbac_role"`. */
-  type: string;
+  type: RbacRoleType;
   /** RFC 3339 datetime string indicating when the RBAC Role was last updated. */
   updated_at: string;
 }
@@ -2414,6 +2588,8 @@ export interface GetUserRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Object type. For Users, this is always `"user"`. */
+export type UserType = "user";
 export interface User {
   /** RFC 3339 datetime string indicating when the User joined the Organization. */
   added_at: string;
@@ -2426,7 +2602,7 @@ export interface User {
   /** Organization role of the User. */
   role: OrganizationRoleSchema;
   /** Object type. For Users, this is always `"user"`. */
-  type: string;
+  type: UserType;
 }
 export interface GetWorkspaceRequest {
   /** ID of the Workspace. */
@@ -2471,13 +2647,17 @@ export type WorkspaceRateLimitGroup =
   | RateLimitFilesGroup
   | RateLimitSkillsGroup
   | RateLimitWebSearchGroup;
+/** Always `workspace`: a workspace-level override is stored. */
+export type WorkspaceRateLimitWorkspaceSourceType = "workspace";
 export interface WorkspaceRateLimitWorkspaceSource {
   /** Always `workspace`: a workspace-level override is stored. */
-  type: string;
+  type: WorkspaceRateLimitWorkspaceSourceType;
 }
+/** Always `organization`: no workspace-level override is stored, so the organization's value applies. */
+export type WorkspaceRateLimitOrganizationSourceType = "organization";
 export interface WorkspaceRateLimitOrganizationSource {
   /** Always `organization`: no workspace-level override is stored, so the organization's value applies. */
-  type: string;
+  type: WorkspaceRateLimitOrganizationSourceType;
 }
 /** Where `value` comes from. `organization` values are listed only when `include_inherited` is `true`, and then `value` equals `org_limit`. */
 export type WorkspaceRateLimitValueSource =
@@ -2496,6 +2676,8 @@ export interface WorkspaceRateLimitValue {
 /** The workspace's limiter values for this group. By default only the limiter types with a workspace-level override are listed. With `include_inherited` set to `true`, the limiter types the workspace inherits from the organization are listed too, each marked by `source`. */
 export type WorkspaceRateLimitLimitsList = Array<WorkspaceRateLimitValue>;
 export type WorkspaceRateLimitModelsList = Array<string>;
+/** Object type. Always `workspace_rate_limit` for workspace rate-limit entries. */
+export type WorkspaceRateLimitType = "workspace_rate_limit";
 export interface WorkspaceRateLimit {
   /** The rate-limit group this entry's limits apply to. */
   group: WorkspaceRateLimitGroup;
@@ -2506,7 +2688,7 @@ export interface WorkspaceRateLimit {
   /** The `id` of the organization's RateLimit entry this entry applies to. */
   rate_limit_id: string;
   /** Object type. Always `workspace_rate_limit` for workspace rate-limit entries. */
-  type: string;
+  type: WorkspaceRateLimitType;
   /** ID of the Workspace this entry applies to. */
   workspace_id: string;
 }
@@ -2540,31 +2722,43 @@ export interface ListAcademyEnrollmentsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type AcademyEnrollmentUserActorType = "user_actor";
 /** The member whose enrollment this is. */
 export interface AcademyEnrollmentUserActor {
   /** The member's email address; null if they have no verified one. */
   email_address: string | null;
-  type: string;
+  type: AcademyEnrollmentUserActorType;
   /** Tagged ID of the user (`user_` prefix). */
   user_id: string;
 }
+export type AcademyEnrollmentEnrolledStatusType = "enrolled";
 /** The member has enrolled. */
-export type AcademyEnrollmentEnrolledStatus = OrganizationScope;
+export interface AcademyEnrollmentEnrolledStatus {
+  type: AcademyEnrollmentEnrolledStatusType;
+}
+export type AcademyEnrollmentInProgressStatusType = "in_progress";
 /** The member has started a lesson. */
-export type AcademyEnrollmentInProgressStatus = OrganizationScope;
+export interface AcademyEnrollmentInProgressStatus {
+  type: AcademyEnrollmentInProgressStatusType;
+}
+export type AcademyEnrollmentCompletedStatusType = "completed";
 /** The member has completed the course. */
 export interface AcademyEnrollmentCompletedStatus {
   /** RFC 3339 timestamp of when the member completed the course; null when the date is not known. */
   completed_at: string | null;
-  type: string;
+  type: AcademyEnrollmentCompletedStatusType;
 }
+export type AcademyEnrollmentWithdrawnStatusType = "withdrawn";
 /** The member has withdrawn from the course. */
-export type AcademyEnrollmentWithdrawnStatus = OrganizationScope;
+export interface AcademyEnrollmentWithdrawnStatus {
+  type: AcademyEnrollmentWithdrawnStatusType;
+}
 export type AcademyEnrollmentStatus =
-  | OrganizationScope
-  | OrganizationScope
+  | AcademyEnrollmentEnrolledStatus
+  | AcademyEnrollmentInProgressStatus
   | AcademyEnrollmentCompletedStatus
-  | OrganizationScope;
+  | AcademyEnrollmentWithdrawnStatus;
+export type AcademyEnrollmentType = "academy_enrollment";
 /** One member's record in one Claude Academy course. */
 export interface AcademyEnrollment {
   /** The member whose enrollment this is. Check `type` before reading the other fields, because other types can be added. */
@@ -2581,7 +2775,7 @@ export interface AcademyEnrollment {
   id: string;
   /** How far the member got. Treat a `type` that you do not recognize as not completed. */
   status: AcademyEnrollmentStatus;
-  type: string;
+  type: AcademyEnrollmentType;
   /** RFC 3339 timestamp of the latest of: when Claude Academy recorded the enrollment, the last change to `status` or `badge_issued_at`, and when the member moved the enrollment to this organization. */
   updated_at: string;
 }
@@ -2752,17 +2946,23 @@ export interface ListPluginInstallationSettingsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Every member of the organization. */
+export type PluginTargetOrganizationType = "organization";
 export interface PluginTargetOrganization {
   /** Every member of the organization. */
-  type: string;
+  type: PluginTargetOrganizationType;
 }
+/** An RBAC Group. */
+export type PluginTargetRbacGroupType = "rbac_group";
 export interface PluginTargetRbacGroup {
   /** The RBAC Group's ID. */
   rbac_group_id: string;
   /** An RBAC Group. */
-  type: string;
+  type: PluginTargetRbacGroupType;
 }
 export type PluginInstallationTarget = PluginTargetOrganization | PluginTargetRbacGroup;
+/** Always `plugin_installation_setting`. */
+export type PluginInstallationSettingType = "plugin_installation_setting";
 /** The installation setting an organization-owned Plugin holds for one target. It has no ID of its own: it is addressed by the Plugin's ID and the target. */
 export interface PluginInstallationSetting {
   /** When the target was first given a setting for this Plugin. */
@@ -2774,7 +2974,7 @@ export interface PluginInstallationSetting {
   /** Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting). */
   target: PluginInstallationTarget;
   /** Always `plugin_installation_setting`. */
-  type: string;
+  type: PluginInstallationSettingType;
   /** When its setting last changed. */
   updated_at: string;
 }
@@ -2853,9 +3053,11 @@ export interface ListPluginSharesRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** One member of the organization. */
+export type PluginTargetOrganizationMemberType = "organization_member";
 export interface PluginTargetOrganizationMember {
   /** One member of the organization. */
-  type: string;
+  type: PluginTargetOrganizationMemberType;
   /** The member's User ID. */
   user_id: string;
 }
@@ -2863,6 +3065,8 @@ export type PluginShareTarget =
   | PluginTargetOrganization
   | PluginTargetRbacGroup
   | PluginTargetOrganizationMember;
+/** Always `plugin_share`. */
+export type PluginShareType = "plugin_share";
 /** One share the owner of a member-owned Plugin has given. Shares are read-only in this API and have no ID of their own. The Plugin's `owner` is the member who gave the share. */
 export interface PluginShare {
   /** When the share was given; a share whose role is later changed in claude.ai is re-granted and carries the time of that change. */
@@ -2872,7 +3076,7 @@ export interface PluginShare {
   /** Who the Plugin is shared with: `organization` (every member), `rbac_group` (one RBAC Group), or `organization_member` (one member). */
   target: PluginShareTarget;
   /** Always `plugin_share`. */
-  type: string;
+  type: PluginShareType;
 }
 export type PluginShareListDataList = Array<PluginShare>;
 export interface PluginShareList {
@@ -2942,37 +3146,47 @@ export interface ListRbacRolePermissionsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Kind of resource the permission applies to. */
+export type OrganizationPermissionResourceType = "organization";
 export interface OrganizationPermissionResource {
   /** UUID of the organization the permission applies to. */
   organization_id: string;
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: OrganizationPermissionResourceType;
 }
+/** Kind of resource the permission applies to. */
+export type ConnectorToolPermissionResourceType = "connector_tool";
 export interface ConnectorToolPermissionResource {
   /** ID of the connector the permission applies to. */
   connector_id: string;
   /** Published name of the connector tool the permission applies to. When the published name contains characters outside `[a-zA-Z0-9_-]` (or collides with a reserved form), it is server-encoded into a stable `{prefix}_{32-hex}` form -- a shortened readable prefix of the name plus a hash -- from which the published name is not recoverable. */
   tool_name: string;
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: ConnectorToolPermissionResourceType;
 }
+/** Kind of resource the permission applies to. */
+export type ConnectorScopePermissionResourceType = "connector_scope";
 export interface ConnectorScopePermissionResource {
   /** ID of the connector the permission applies to. */
   connector_id: string;
   /** OAuth scope the permission names -- the role may receive this scope when tokens are minted for the connector. Subject to the same encoding rule as `tool_name`: a scope containing characters outside `[a-zA-Z0-9_-]` (or colliding with a reserved form) appears server-encoded in a stable `{prefix}_{32-hex}` form. OAuth scopes routinely contain `:` and `/`, so most appear encoded. */
   scope: string;
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: ConnectorScopePermissionResourceType;
 }
+/** Kind of resource the permission applies to. */
+export type ConnectorPermissionResourceType = "connector";
 export interface ConnectorPermissionResource {
   /** ID of the connector the permission applies to. */
   connector_id: string;
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: ConnectorPermissionResourceType;
 }
+/** Kind of resource the permission applies to. */
+export type AllConnectorsPermissionResourceType = "all_connectors";
 export interface AllConnectorsPermissionResource {
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: AllConnectorsPermissionResourceType;
 }
 /** What the permission applies to. A tagged union: `type` names the kind of resource and determines which identifier fields are present. */
 export type RbacRolePermissionResource =
@@ -2981,13 +3195,15 @@ export type RbacRolePermissionResource =
   | ConnectorScopePermissionResource
   | ConnectorPermissionResource
   | AllConnectorsPermissionResource;
+/** Object type. For RBAC Role Permissions, this is always `"rbac_role_permission"`. */
+export type RbacRolePermissionType = "rbac_role_permission";
 export interface RbacRolePermission {
   /** Action the permission grants on the resource. The vocabulary follows the resource: an `organization` grant carries a product-feature entitlement (for example `chat`), an admin-panel permission entitlement (`permission_*`), or a blanket capability-access mode -- `capability_access_all` grants every product-feature entitlement except `inference_hooks_inspection`, which a role holds only through its own row, and `capability_access_all_ga` grants the subset of those for stable features as it stands at permission-check time; neither mode grants model-access entitlements. A consumer enumerating a role's per-feature grants should treat a blanket row as granting every product-feature entitlement it covers, or it will under-report the role's effective access. A `connector_tool` grant carries a tool-access action (`use` or `always_allow`); a `connector_scope` grant carries the scope action `grant` (the role may receive the named OAuth scope when tokens are minted for the connector); `connector` and `all_connectors` grants carry a tool-access action, the scope action, or an authentication-method action (`interactive` or `managed`). */
   action: string;
   /** What the permission applies to. A tagged union: `type` names the kind of resource and determines which identifier fields are present. */
   resource: RbacRolePermissionResource;
   /** Object type. For RBAC Role Permissions, this is always `"rbac_role_permission"`. */
-  type: string;
+  type: RbacRolePermissionType;
 }
 export type RbacRolePermissionListDataList = Array<RbacRolePermission>;
 export interface RbacRolePermissionList {
@@ -3201,10 +3417,11 @@ export interface RemoveFederationRuleWorkspaceRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type RemoveFederationRuleWorkspaceResponseType = "federation_rule_workspace_deleted";
 export interface RemoveFederationRuleWorkspaceResponse {
   /** Tagged ID of the federation rule. */
   federation_rule_id: string;
-  type: string;
+  type: RemoveFederationRuleWorkspaceResponseType;
   /** Tagged ID of the workspace named in the delete request. Removal is idempotent. */
   workspace_id: string;
 }
@@ -3216,6 +3433,8 @@ export interface RemovePluginInstallationSettingRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Always `plugin_installation_setting_deleted`. */
+export type PluginInstallationSettingDeletedType = "plugin_installation_setting_deleted";
 /** Confirmation that one target's installation setting was removed, naming the Plugin and the target in place of an ID. */
 export interface PluginInstallationSettingDeleted {
   /** The Plugin's ID. */
@@ -3223,7 +3442,7 @@ export interface PluginInstallationSettingDeleted {
   /** Whose setting was removed. */
   target: PluginInstallationTarget;
   /** Always `plugin_installation_setting_deleted`. */
-  type: string;
+  type: PluginInstallationSettingDeletedType;
 }
 export interface RemoveRbacGroupMemberRequest {
   /** ID of the RBAC Group. */
@@ -3233,11 +3452,13 @@ export interface RemoveRbacGroupMemberRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`. */
+export type DeleteRbacGroupMemberResponseType = "rbac_group_member_deleted";
 export interface DeleteRbacGroupMemberResponse {
   /** ID of the RBAC Group. */
   rbac_group_id: string;
   /** Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`. */
-  type: string;
+  type: DeleteRbacGroupMemberResponseType;
   /** ID of the User. */
   user_id: string;
 }
@@ -3249,9 +3470,10 @@ export interface RemoveTelemetryDestinationWorkspaceRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type DeletedTelemetryDestinationWorkspaceType = "telemetry_destination_workspace_deleted";
 /** Confirmation that a workspace was removed from a destination's list. */
 export interface DeletedTelemetryDestinationWorkspace {
-  type: string;
+  type: DeletedTelemetryDestinationWorkspaceType;
   /** ID of the telemetry destination (`tdst_...`). */
   telemetry_destination_id: string;
   /** ID of the workspace that was removed (`wrkspc_...`). */
@@ -3263,11 +3485,13 @@ export interface RemoveUserRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For Users, this is always `"user_deleted"`. */
+export type DeleteUserResponseType = "user_deleted";
 export interface DeleteUserResponse {
   /** ID of the User. */
   id: string;
   /** Deleted object type. For Users, this is always `"user_deleted"`. */
-  type: string;
+  type: DeleteUserResponseType;
   /** ID of the User. */
   user_id: string;
 }
@@ -3295,19 +3519,26 @@ export interface TestTelemetryDestinationRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type TelemetryDestinationTestType = "telemetry_destination_test";
+export type TelemetryDestinationTestSuccessType = "success";
 /** The destination answered the test span with a 2xx status. */
-export type TelemetryDestinationTestSuccess = OrganizationScope;
+export interface TelemetryDestinationTestSuccess {
+  type: TelemetryDestinationTestSuccessType;
+}
+export type TelemetryDestinationTestFailureType = "failure";
 /** The test span was not delivered. */
 export interface TelemetryDestinationTestFailure {
-  type: string;
+  type: TelemetryDestinationTestFailureType;
   /** A message that describes why the test span was not delivered, including the HTTP status code when the destination returned one. Examples: `HTTP error (status 403)`, `timeout`, `TLS failure`. It has the same form as the destination's `delivery_health.last_error` and never contains the destination's response body, any header value, a network address, or TLS details. */
   error: string;
 }
 /** The outcome of a test: `success`, or `failure` with the reason. */
-export type TelemetryDestinationTestResult = OrganizationScope | TelemetryDestinationTestFailure;
+export type TelemetryDestinationTestResult =
+  | TelemetryDestinationTestSuccess
+  | TelemetryDestinationTestFailure;
 /** The result of one test span sent to a destination. */
 export interface TelemetryDestinationTest {
-  type: string;
+  type: TelemetryDestinationTestType;
   /** How the test went: `success` when the destination answered with a 2xx status, else `failure` with the reason. */
   result: TelemetryDestinationTestResult;
 }
@@ -3322,15 +3553,24 @@ export interface UpdateApiKeyRequest {
   /** Status of the API key. */
   status?: UpdateApiKeyRequestStatus | (string & {}) | null | undefined;
 }
-export type ComplianceSettingsStateEnabledParams = OrganizationScope;
-export type ComplianceSettingsStateDisabledParams = OrganizationScope;
-export type ComplianceSettingsStateParams = OrganizationScope | OrganizationScope;
+export type ComplianceSettingsStateEnabledParamsType = "enabled";
+export interface ComplianceSettingsStateEnabledParams {
+  type: ComplianceSettingsStateEnabledParamsType;
+}
+export type ComplianceSettingsStateDisabledParamsType = "disabled";
+export interface ComplianceSettingsStateDisabledParams {
+  type: ComplianceSettingsStateDisabledParamsType;
+}
+export type ComplianceSettingsStateParams =
+  | ComplianceSettingsStateEnabledParams
+  | ComplianceSettingsStateDisabledParams;
 export interface UpdateComplianceSettingsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
   /** Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form. */
   state: ComplianceSettingsStateParams;
 }
+export type UpdateExternalKeyRequestGeo = "us";
 export type UpdateExternalKeyRequestProviderConfig =
   | AwsExternalKeyConfig
   | GcpExternalKeyConfig
@@ -3343,7 +3583,7 @@ export interface UpdateExternalKeyRequest {
   /** Human-friendly display name. */
   display_name?: string | null | undefined;
   /** Data residency geo. Only `us` is supported. */
-  geo?: string | null | undefined;
+  geo?: UpdateExternalKeyRequestGeo | (string & {}) | null | undefined;
   /** KMS provider identity and auth coordinates. */
   provider_config?: UpdateExternalKeyRequestProviderConfig | null | undefined;
 }
@@ -3443,12 +3683,20 @@ export interface UpdateServiceAccountWorkspaceMemberRequest {
 export type UpdateTelemetryDestinationRequestHeadersMap = {
   [key: string]: string | null | undefined;
 };
+export type TelemetryDestinationStateEnabledParamsType = "enabled";
 /** Start deliveries to the telemetry destination again. This doesn't reset `delivery_health`. */
-export type TelemetryDestinationStateEnabledParams = OrganizationScope;
+export interface TelemetryDestinationStateEnabledParams {
+  type: TelemetryDestinationStateEnabledParamsType;
+}
+export type TelemetryDestinationStateDisabledParamsType = "disabled";
 /** Stop deliveries to the telemetry destination. Spans produced while it is disabled aren't delivered later. A destination that is already disabled keeps its `reason`. */
-export type TelemetryDestinationStateDisabledParams = OrganizationScope;
+export interface TelemetryDestinationStateDisabledParams {
+  type: TelemetryDestinationStateDisabledParamsType;
+}
 /** The state to set on a telemetry destination, by `type` alone. A caller can't set the `reason` of a disabled state. Only the API sets it. */
-export type TelemetryDestinationStateParams = OrganizationScope | OrganizationScope;
+export type TelemetryDestinationStateParams =
+  | TelemetryDestinationStateEnabledParams
+  | TelemetryDestinationStateDisabledParams;
 export interface UpdateTelemetryDestinationRequest {
   /** ID of the destination (`tdst_...`). */
   destination_id: string;
@@ -3485,10 +3733,11 @@ export interface UpdateUserRequest {
 export type DataResidencyUpdateParamsAllowedInferenceGeosCase0List = Array<
   AllowedInferenceGeo | (string & {})
 >;
+export type DataResidencyUpdateParamsAllowedInferenceGeosCase1 = "unrestricted";
 /** Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos. */
 export type DataResidencyUpdateParamsAllowedInferenceGeos =
   | DataResidencyUpdateParamsAllowedInferenceGeosCase0List
-  | string;
+  | DataResidencyUpdateParamsAllowedInferenceGeosCase1;
 export interface DataResidencyUpdateParams {
   /** Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos. */
   allowed_inference_geos?: DataResidencyUpdateParamsAllowedInferenceGeos | null | undefined;
@@ -3560,13 +3809,14 @@ export interface ValidateExternalKeyRequest {
 }
 /** `success` -- encrypt/decrypt roundtrip succeeded. `failure` -- the roundtrip failed or timed out; see `error`. */
 export type ValidateExternalKeyResponseStatus = "failure" | "success";
+export type ValidateExternalKeyResponseType = "external_key_validation";
 /** Result of a validation roundtrip against the customer's KMS. HTTP 200 for both outcomes -- the operation completed; `status` says whether the key works. */
 export interface ValidateExternalKeyResponse {
   /** Error message when status is `failure`. Null otherwise. */
   error: string | null;
   /** `success` -- encrypt/decrypt roundtrip succeeded. `failure` -- the roundtrip failed or timed out; see `error`. */
   status: ValidateExternalKeyResponseStatus;
-  type: string;
+  type: ValidateExternalKeyResponseType;
 }
 export interface ValidatePluginMarketplaceArchiveRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
@@ -3603,6 +3853,8 @@ export interface PluginMarketplaceValidationPluginWarnings {
 /** One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json. */
 export type PluginMarketplaceValidationReportPluginWarningsList =
   Array<PluginMarketplaceValidationPluginWarnings>;
+/** Always `plugin_marketplace_validation_report`. */
+export type PluginMarketplaceValidationReportType = "plugin_marketplace_validation_report";
 /** The outcome of validating plugin marketplace content: a report, not a stored object, so nothing in it can be retrieved afterwards. */
 export interface PluginMarketplaceValidationReport {
   /** The full SHA of the commit that was validated: for a repository, the commit that was read; for an uploaded archive, the commit recorded in the archive's comment (as a Git host's download writes it; not verified), else null. */
@@ -3620,7 +3872,7 @@ export interface PluginMarketplaceValidationReport {
   /** How many plugins marketplace.json declares; 0 when it could not be read. */
   total_plugin_count: number;
   /** Always `plugin_marketplace_validation_report`. */
-  type: string;
+  type: PluginMarketplaceValidationReportType;
   /** True when marketplace.json is well-formed and no plugin would be skipped; warnings never make it false. */
   valid: boolean;
 }
@@ -3632,51 +3884,114 @@ export interface ValidatePluginMarketplaceRepositoryRequest {
   /** The `https://` URL of a public repository on github.com that holds the marketplace. A URL longer than 2,048 characters, on any other host or scheme, with a port other than 443 or 80, with credentials in it, or that does not name exactly `owner/repo` (a trailing `.git` or `/` is accepted) is a 400. A private or missing repository is reported in the response, not refused. */
   repository_url: string;
 }
+/** The broad category of the error. */
+export type InvalidRequestErrorType = "invalid_request_error";
 export interface InvalidRequestError {
   /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
   message: string;
   /** The broad category of the error. */
-  type: string;
+  type: InvalidRequestErrorType;
 }
-export type AuthenticationError = InvalidRequestError;
-export type BillingError = InvalidRequestError;
-export type PermissionError = InvalidRequestError;
-export type NotFoundError = InvalidRequestError;
-export type RateLimitError = InvalidRequestError;
-export type GatewayTimeoutError = InvalidRequestError;
-export type APIError = InvalidRequestError;
-export type OverloadedError = InvalidRequestError;
+/** The broad category of the error. */
+export type AuthenticationErrorType = "authentication_error";
+export interface AuthenticationError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: AuthenticationErrorType;
+}
+/** The broad category of the error. */
+export type BillingErrorType = "billing_error";
+export interface BillingError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BillingErrorType;
+}
+/** The broad category of the error. */
+export type PermissionErrorType = "permission_error";
+export interface PermissionError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: PermissionErrorType;
+}
+/** The broad category of the error. */
+export type NotFoundErrorType = "not_found_error";
+export interface NotFoundError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: NotFoundErrorType;
+}
+/** The broad category of the error. */
+export type RateLimitErrorType = "rate_limit_error";
+export interface RateLimitError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: RateLimitErrorType;
+}
+/** The broad category of the error. */
+export type GatewayTimeoutErrorType = "timeout_error";
+export interface GatewayTimeoutError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: GatewayTimeoutErrorType;
+}
+/** The broad category of the error. */
+export type APIErrorType = "api_error";
+export interface APIError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: APIErrorType;
+}
+/** The broad category of the error. */
+export type OverloadedErrorType = "overloaded_error";
+export interface OverloadedError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: OverloadedErrorType;
+}
 export type ErrorResponseError =
   | InvalidRequestError
-  | InvalidRequestError
-  | InvalidRequestError
-  | InvalidRequestError
-  | InvalidRequestError
-  | InvalidRequestError
-  | InvalidRequestError
-  | InvalidRequestError
-  | InvalidRequestError;
+  | AuthenticationError
+  | BillingError
+  | PermissionError
+  | NotFoundError
+  | RateLimitError
+  | GatewayTimeoutError
+  | APIError
+  | OverloadedError;
+export type ErrorResponseType = "error";
 export interface ErrorResponse {
   error: ErrorResponseError;
   request_id: string | null;
-  type: string;
+  type: ErrorResponseType;
 }
+export type WorkspaceMemberLimitExceededErrorDetailsErrorCode = "workspace_member_limit_exceeded";
 /** The workspace has reached the member limit that Anthropic set for it. */
 export interface WorkspaceMemberLimitExceededErrorDetails {
-  error_code: string;
+  error_code: WorkspaceMemberLimitExceededErrorDetailsErrorCode;
 }
+/** The broad category of the error. */
+export type Error400BodyErrorType5 = "invalid_request_error";
 export interface Error400BodyError5 {
   /** Machine-readable detail about the cause of the error. `error_code` names the cause; branch on it rather than on `message`. Absent when the error has no code. Treat an unrecognized `error_code` as the bare `type`. */
   details?: WorkspaceMemberLimitExceededErrorDetails | null | undefined;
   /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
   message: string;
   /** The broad category of the error. */
-  type: string;
+  type: Error400BodyErrorType5;
 }
+export type Error400BodyType5 = "error";
 export interface Error400Body5 {
   error: Error400BodyError5;
   request_id: string | null;
-  type: string;
+  type: Error400BodyType5;
 }
 export type AddFederationRuleWorkspaceError = AnthropicOpError;
 /** Add Federation Rule Workspace **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](/docs/en/manage-claude/wif-admin-api). Enable a federation rule for a workspace. Idempotent; re-enabling returns the existing enablement. The rule and workspace must both belong to your organization. Membership of the rule's target service account in this workspace is not checked at enablement: token exchange into this workspace is rejected unless the target is a member (it is implicitly a member of the default workspace). Archived rules are rejected with 400. OAuth callers may only manage rules whose `oauth_scope` is `workspace:developer` or `workspace:inference`; other scopes require a Console session. */

@@ -205,6 +205,36 @@ describe.each(clients)("%s client", (_, layer) => {
     const exit = await run(layer, request(`${origin}/ok`, `${token}\nx`), (r) => r.text);
     expect(failureOf(exit)).toMatchObject({ reason: { _tag: "EncodeError" } });
   });
+
+  test.each([
+    ["a refused connection", () => refusedOrigin, "TransportError"],
+    ["a dropped body", () => origin, "DecodeError"],
+  ])("%s fails without the URL's path, query and hash", async (_name, target, tag) => {
+    const sent = HttpClientRequest.get(`${target()}/bot${token}/dropped`).pipe(
+      HttpClientRequest.setUrlParam("api_key", organization),
+      HttpClientRequest.setHash(content),
+    );
+    const exit = await run(layer, sent, (response) => response.text);
+    expect(failureOf(exit)).toMatchObject({
+      reason: { _tag: tag, request: { url: `${target()}/<redacted>` } },
+    });
+  });
+
+  test("a refused connection fails with the operation's path template", async () => {
+    const exit = await Effect.runPromiseExit(
+      Effect.gen(function* () {
+        const client = yield* HttpClient.HttpClient;
+        const context = (yield* Effect.context<never>()) as Context.Context<any>;
+        const sent = HttpClientRequest.get(`${refusedOrigin}/bot${token}/thing`).pipe(
+          HttpClientRequest.setUrlParam("api_key", organization),
+        );
+        return yield* Send.send(context, client, sent, undefined, "/bot{token}/thing");
+      }).pipe(Effect.provide(layer)),
+    );
+    expect(failureOf(exit)).toMatchObject({
+      message: `Transport error (GET ${refusedOrigin}/bot{token}/thing)`,
+    });
+  });
 });
 
 test("fetch still sends a token that ends with a line break", async () => {

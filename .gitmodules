@@ -883,3 +883,13 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-openrouter.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/microsoft-ads/specs/spec-mirror-microsoft-ads"]
+	path = packages/microsoft-ads/specs/spec-mirror-microsoft-ads
+	url = https://github.com/distilled-mirror/spec-mirror-microsoft-ads.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/codex/specs/spec-mirror-codex"]
+	path = packages/codex/specs/spec-mirror-codex
+	url = https://github.com/distilled-mirror/spec-mirror-codex.git
+	ignore = dirty
+	shallow = true

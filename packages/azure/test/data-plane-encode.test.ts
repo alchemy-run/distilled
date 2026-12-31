@@ -16,6 +16,7 @@ import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
+import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { ARM_SCOPE, check, Credentials } from "../src/credentials.ts";
 import { AzureDataPlaneProtocol } from "../src/data-plane-protocol.ts";
@@ -505,6 +506,49 @@ describe("data-plane protocol details", () => {
     expect(calls[2]!.headers.authorization).toBe("Bearer acr-access");
   });
 
+  test("Container Registry lists follow the Link response header to the last page", async () => {
+    const calls: string[] = [];
+    const pages = [
+      { body: { repositories: ["a", "b"] }, link: '</acr/v1/_catalog?last=b&n=2>; rel="next"' },
+      { body: { repositories: ["c", "d"] }, link: '</acr/v1/_catalog?last=d&n=2>; rel="next"' },
+      { body: { repositories: ["e"] }, link: undefined },
+    ];
+    let page = 0;
+    const registry = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.sync(() => {
+          const token = url.pathname.startsWith("/oauth2/");
+          if (!token) calls.push(`${request.method} ${url.pathname}${url.search}`);
+          const reply = token
+            ? { body: { refresh_token: "acr-refresh", access_token: "acr-access" } }
+            : pages[page++]!;
+          return HttpClientResponse.fromWeb(
+            request,
+            new Response(JSON.stringify(reply.body), {
+              status: 200,
+              headers: {
+                "Content-Type": "application/json",
+                ...("link" in reply && reply.link ? { Link: reply.link } : {}),
+              },
+            }),
+          );
+        }),
+      ),
+    );
+    const items = await Effect.runPromise(
+      Stream.runCollect(
+        acr.GetContainerRegistryRepositories.items({ endpoint: "https://myreg.azurecr.io", n: 2 }),
+      ).pipe(Retry.none, Effect.provide(credentials()), Effect.provide(registry)),
+    );
+    expect(Array.from(items)).toEqual(["a", "b", "c", "d", "e"]);
+    expect(calls).toEqual([
+      "GET /acr/v1/_catalog?n=2&api-version=2021-07-01",
+      "GET /acr/v1/_catalog?last=b&n=2&api-version=2021-07-01",
+      "GET /acr/v1/_catalog?last=d&n=2&api-version=2021-07-01",
+    ]);
+  });
+
   test("Storage pins x-ms-version as a header, never api-version", async () => {
     const req = await send(blob.GetBlobTags({ url: BLOB, containerName: "c", blob: "b" }));
     expect(req.headers["x-ms-version"]).toBe("2027-03-07");
@@ -676,6 +720,46 @@ describe("data-plane protocol details", () => {
     );
     expect(calls).toHaveLength(0);
     expect(error).toMatchObject({ _tag: "InvalidInput", member: "vaultBaseUrl" });
+  });
+
+  test("a token only goes to an https endpoint without a user name, or to this machine", async () => {
+    const get = (vaultBaseUrl: string) => secrets.GetSecret({ vaultBaseUrl, secretName: "s" });
+    for (const refused of [
+      "http://attacker.example",
+      "https://my-vault.vault.azure.net@attacker.example",
+      "https://user:pass@my-vault.vault.azure.net",
+      "ftp://my-vault.vault.azure.net",
+      "my-vault.vault.azure.net",
+    ]) {
+      const { calls, layer } = capture();
+      const error = await Effect.runPromise(
+        get(refused).pipe(
+          Retry.none,
+          Effect.provide(credentials()),
+          Effect.provide(layer),
+          Effect.flip,
+        ),
+      );
+      expect(calls, refused).toHaveLength(0);
+      expect(error, refused).toMatchObject({ _tag: "InvalidInput", member: "vaultBaseUrl" });
+    }
+    for (const allowed of ["http://127.0.0.1:8443", "http://localhost:8443", "http://[::1]:8443"]) {
+      const req = await send(get(allowed));
+      expect(req.url).toBe(`${allowed}/secrets/s/?api-version=2026-04-01`);
+      expect(req.headers.authorization).toBe(vault);
+    }
+  });
+
+  test("a SAS-signed Storage URL may use plain http: it carries no token", async () => {
+    const req = await send(
+      blob.GetBlobTags({
+        url: "http://azurite:10000/devstoreaccount1?sv=2024-11-04&sig=abc",
+        containerName: "c",
+        blob: "b",
+      }),
+    );
+    expect(req.url).toContain("http://azurite:10000/devstoreaccount1/c/b");
+    expect(req.headers.authorization).toBeUndefined();
   });
 });
 

@@ -512,7 +512,88 @@ export interface BatchCreateDmpSegmentUsersResponse {
   /** The id of the created entity. */
   xRestliId?: string | undefined;
 }
-export interface BatchCreateProfileComponentsRequest {}
+export type ProfileComponentLocalizedStringMap = { [key: string]: string | undefined };
+export interface ProfileComponentLocale {
+  country?: string | undefined;
+  language: string;
+}
+export interface ProfileComponentMultiLocaleString {
+  /** Keyed by locale, for example `en_US`. */
+  localized: ProfileComponentLocalizedStringMap;
+  preferredLocale?: ProfileComponentLocale | undefined;
+}
+export interface ProfileComponentRichText {
+  rawText?: string | undefined;
+}
+export type ProfileComponentLocalizedRichTextMap = {
+  [key: string]: ProfileComponentRichText | undefined;
+};
+export interface ProfileComponentMultiLocaleRichText {
+  /** Keyed by locale, for example `en_US`. */
+  localized: ProfileComponentLocalizedRichTextMap;
+  preferredLocale?: ProfileComponentLocale | undefined;
+}
+export interface ProfileComponentDate {
+  day?: number | undefined;
+  month?: number | undefined;
+  year?: number | undefined;
+}
+export interface ProfileComponentMediaContent {
+  image?: string | undefined;
+  document?: string | undefined;
+  url?: string | undefined;
+}
+export interface ProfileComponentMedia {
+  /** Set one of `image`, `document` and `url`. */
+  content: ProfileComponentMediaContent;
+  title?: ProfileComponentMultiLocaleString | undefined;
+  description?: ProfileComponentMultiLocaleString | undefined;
+  /** Supported only when `content` is a `url`. */
+  previewImage?: string | undefined;
+}
+export type ProfileComponentMediaList = Array<ProfileComponentMedia>;
+export interface ProfileComponentConnectedApplicationAttributes {
+  profileCredibilitySignalUrn: string;
+}
+export interface CredibilitySignalV2ActivityMetric {
+  activityLabelKey: string;
+  displayValue: string;
+}
+export type CredibilitySignalV2ActivityMetricsList = Array<CredibilitySignalV2ActivityMetric>;
+export interface ProfileComponentProject {
+  title: ProfileComponentMultiLocaleString;
+  description?: ProfileComponentMultiLocaleRichText | undefined;
+  startMonthYear?: ProfileComponentDate | undefined;
+  endMonthYear?: ProfileComponentDate | undefined;
+  media?: ProfileComponentMediaList | undefined;
+  connectedApplicationAttributes?: ProfileComponentConnectedApplicationAttributes | undefined;
+  /** At most two metrics. */
+  activityMetrics?: CredibilitySignalV2ActivityMetricsList | undefined;
+}
+export interface ProfileComponentPosition {
+  title: ProfileComponentMultiLocaleString;
+  companyName: ProfileComponentMultiLocaleString;
+  companyNameMemberInput?: boolean | undefined;
+  companyUrn?: string | undefined;
+  description?: ProfileComponentMultiLocaleRichText | undefined;
+  startMonthYear?: ProfileComponentDate | undefined;
+  endMonthYear?: ProfileComponentDate | undefined;
+  location?: ProfileComponentMultiLocaleString | undefined;
+  employmentStatusUrn?: string | undefined;
+  promotionIndicated?: boolean | undefined;
+}
+export interface ProfileComponentEntity {
+  project?: ProfileComponentProject | undefined;
+  /** Needs `LinkedIn-Version` 202609 or later. */
+  position?: ProfileComponentPosition | undefined;
+}
+export interface ProfileComponent {
+  entity: ProfileComponentEntity;
+}
+export type ProfileComponentsList = Array<ProfileComponent>;
+export interface BatchCreateProfileComponentsRequest {
+  elements?: ProfileComponentsList | undefined;
+}
 export interface BatchCreateProfileComponentsResponseElementsItem {
   status?: number | undefined;
   id?: string | undefined;
@@ -1765,13 +1846,10 @@ export type BatchGetProfileComponentsResponseResultsValueEntityProjectTitleLocal
   BatchGetLeadFormsResponseResultsValueContentQuestionsItemQuestionLocalized;
 export type BatchGetProfileComponentsResponseResultsValueEntityProjectTitle =
   BatchGetLeadFormsResponseResultsValueContentQuestionsItemQuestion;
-export interface BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalizedEnUS {
-  rawText?: string | undefined;
-}
+export type BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalizedEnUS =
+  ProfileComponentRichText;
 export interface BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalized {
-  en_US?:
-    | BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalizedEnUS
-    | undefined;
+  en_US?: ProfileComponentRichText | undefined;
 }
 export interface BatchGetProfileComponentsResponseResultsValueEntityProjectDescription {
   localized?:
@@ -1992,21 +2070,29 @@ export type BatchUpdateAdAccountAdCampaignGroupsResponseBodyMap = {
 export type BatchUpdateAdAccountAdCampaignGroupsResponse =
   BatchUpdateAdAccountAdCampaignGroupsResponseBodyMap;
 export type BatchUpdateAdAccountCreativesRequestIdsList = Array<string>;
+export interface UpdateAdAccountCreativeRequestPatchSet {
+  intendedStatus?: string | undefined;
+}
+export interface UpdateAdAccountCreativeRequestPatch {
+  _set?: UpdateAdAccountCreativeRequestPatchSet | undefined;
+}
+export interface AdAccountCreativeUpdate {
+  patch?: UpdateAdAccountCreativeRequestPatch | undefined;
+}
+export type AdAccountCreativeUpdatesMap = { [key: string]: AdAccountCreativeUpdate | undefined };
 export interface BatchUpdateAdAccountCreativesRequest {
   adAccountId: string;
   ids?: BatchUpdateAdAccountCreativesRequestIdsList | undefined;
+  /** Keyed by creative URN, one entry for each of `ids`. */
+  entities?: AdAccountCreativeUpdatesMap | undefined;
 }
-export interface BatchUpdateAdAccountCreativesResponseEntitiesValuePatchSet {
-  intendedStatus?: string | undefined;
-}
-export interface BatchUpdateAdAccountCreativesResponseEntitiesValuePatch {
-  _set?: BatchUpdateAdAccountCreativesResponseEntitiesValuePatchSet | undefined;
-}
-export interface BatchUpdateAdAccountCreativesResponseEntitiesValue {
-  patch?: BatchUpdateAdAccountCreativesResponseEntitiesValuePatch | undefined;
-}
+export type BatchUpdateAdAccountCreativesResponseEntitiesValuePatchSet =
+  UpdateAdAccountCreativeRequestPatchSet;
+export type BatchUpdateAdAccountCreativesResponseEntitiesValuePatch =
+  UpdateAdAccountCreativeRequestPatch;
+export type BatchUpdateAdAccountCreativesResponseEntitiesValue = AdAccountCreativeUpdate;
 export type BatchUpdateAdAccountCreativesResponseEntitiesMap = {
-  [key: string]: BatchUpdateAdAccountCreativesResponseEntitiesValue | undefined;
+  [key: string]: AdAccountCreativeUpdate | undefined;
 };
 export interface BatchUpdateAdAccountCreativesResponse {
   entities?: BatchUpdateAdAccountCreativesResponseEntitiesMap | undefined;
@@ -2264,13 +2350,11 @@ export interface CreateAdAccountAdCampaignGroupResponse {
 }
 export type CreateAdAccountCreativeRequestIdsList = Array<string>;
 export type CreateAdAccountCreativeRequestEntitiesValuePatchSet =
-  BatchUpdateAdAccountCreativesResponseEntitiesValuePatchSet;
-export type CreateAdAccountCreativeRequestEntitiesValuePatch =
-  BatchUpdateAdAccountCreativesResponseEntitiesValuePatch;
-export type CreateAdAccountCreativeRequestEntitiesValue =
-  BatchUpdateAdAccountCreativesResponseEntitiesValue;
+  UpdateAdAccountCreativeRequestPatchSet;
+export type CreateAdAccountCreativeRequestEntitiesValuePatch = UpdateAdAccountCreativeRequestPatch;
+export type CreateAdAccountCreativeRequestEntitiesValue = AdAccountCreativeUpdate;
 export type CreateAdAccountCreativeRequestEntitiesMap = {
-  [key: string]: BatchUpdateAdAccountCreativesResponseEntitiesValue | undefined;
+  [key: string]: AdAccountCreativeUpdate | undefined;
 };
 export type CreateAdAccountCreativeRequestContent =
   BatchCreateAdAccountCreativesRequestElementsItemContent;
@@ -2726,7 +2810,20 @@ export interface CreateCreativeResponse {
   /** The id of the created entity. */
   xRestliId?: string | undefined;
 }
-export interface CreateCredibilitySignalV2Request {}
+export interface CreateCredibilitySignalV2Request {
+  /** The profile entity type. LinkedIn supports only `APP`. */
+  entityType?: string | undefined;
+  /** The issuer value LinkedIn gave the partner. */
+  issuer?: string | undefined;
+  /** A JSON-encoded string: `externalId` and `productVanityName`, and optionally `capabilityTemplateId`, `isTopUser` and `topUserPercentile`. */
+  metadata?: string | undefined;
+  /** At most two metrics. On an update, the list replaces the stored one and an empty list clears it. */
+  activityMetrics?: CredibilitySignalV2ActivityMetricsList | undefined;
+  /** The member's username on the partner's platform. Needs `LinkedIn-Version` 202609 or later. */
+  username?: string | undefined;
+  /** The URL of the member's account on the partner's platform. Needs `LinkedIn-Version` 202609 or later. */
+  userAccountUrl?: string | undefined;
+}
 export interface CreateCredibilitySignalV2Response {
   /** The id of the created entity. */
   xRestliId?: string | undefined;
@@ -2959,8 +3056,109 @@ export interface CreateGlobalPublisherListResponse {
   /** The id of the created entity. */
   xRestliId?: string | undefined;
 }
+export interface InlineCreativeAdContext {
+  isDsc?: boolean | undefined;
+  dscAdAccount?: string | undefined;
+  dscStatus?: string | undefined;
+  dscName?: string | undefined;
+}
+export interface CreatePostRequestContentMedia {
+  title?: string | undefined;
+  id?: string | undefined;
+  altText?: string | undefined;
+}
+export interface CreatePostRequestContentMultiImageImagesItem {
+  id?: string | undefined;
+  altText?: string | undefined;
+}
+export type CreatePostRequestContentMultiImageImagesList =
+  Array<CreatePostRequestContentMultiImageImagesItem>;
+export interface CreatePostRequestContentMultiImage {
+  images?: CreatePostRequestContentMultiImageImagesList | undefined;
+}
+export interface CreatePostRequestContentPollOptionsItem {
+  text?: string | undefined;
+}
+export type CreatePostRequestContentPollOptionsList =
+  Array<CreatePostRequestContentPollOptionsItem>;
+export interface CreatePostRequestContentPollSettings {
+  duration?: string | undefined;
+}
+export interface CreatePostRequestContentPoll {
+  question?: string | undefined;
+  options?: CreatePostRequestContentPollOptionsList | undefined;
+  settings?: CreatePostRequestContentPollSettings | undefined;
+}
+export interface CreatePostRequestContentArticle {
+  source?: string | undefined;
+  thumbnail?: string | undefined;
+  title?: string | undefined;
+  description?: string | undefined;
+}
+export type CreatePostRequestContentReference = BatchGetPeopleRequestIdsItem;
+export interface CreatePostRequestContentCarouselCardsItemMedia {
+  id?: string | undefined;
+  title?: string | undefined;
+}
+export interface CreatePostRequestContentCarouselCardsItem {
+  media?: CreatePostRequestContentCarouselCardsItemMedia | undefined;
+  landingPage?: string | undefined;
+}
+export type CreatePostRequestContentCarouselCardsList =
+  Array<CreatePostRequestContentCarouselCardsItem>;
+export interface CreatePostRequestContentCarousel {
+  cards?: CreatePostRequestContentCarouselCardsList | undefined;
+}
+export interface CreatePostRequestContent {
+  media?: CreatePostRequestContentMedia | undefined;
+  multiImage?: CreatePostRequestContentMultiImage | undefined;
+  poll?: CreatePostRequestContentPoll | undefined;
+  article?: CreatePostRequestContentArticle | undefined;
+  reference?: BatchGetPeopleRequestIdsItem | undefined;
+  carousel?: CreatePostRequestContentCarousel | undefined;
+}
+export interface InlineCreativePost {
+  adContext?: InlineCreativeAdContext | undefined;
+  author?: string | undefined;
+  commentary?: string | undefined;
+  visibility?: string | undefined;
+  lifecycleState?: string | undefined;
+  isReshareDisabledByAuthor?: boolean | undefined;
+  content?: CreatePostRequestContent | undefined;
+  contentCallToActionLabel?: string | undefined;
+  contentLandingPage?: string | undefined;
+}
+export interface InlineCreativeContent {
+  post?: InlineCreativePost | undefined;
+}
+export type InlineCreativeText = CreatePostRequestContentPollOptionsItem;
+export interface InlineCreativeCallToAction {
+  type?: string | undefined;
+}
+export interface InlineCreativeSponsoredImageVariables {
+  clickUri?: string | undefined;
+  headline?: CreatePostRequestContentPollOptionsItem | undefined;
+  description?: CreatePostRequestContentPollOptionsItem | undefined;
+  callToAction?: InlineCreativeCallToAction | undefined;
+}
+export interface InlineCreativeVariablesData {
+  "com.linkedin.ads.SponsoredImageCreativeVariables"?:
+    | InlineCreativeSponsoredImageVariables
+    | undefined;
+}
+export interface InlineCreativeVariables {
+  data?: InlineCreativeVariablesData | undefined;
+}
+export interface InlineCreative {
+  inlineContent?: InlineCreativeContent | undefined;
+  campaign?: string | undefined;
+  intendedStatus?: string | undefined;
+  name?: string | undefined;
+  variables?: InlineCreativeVariables | undefined;
+}
 export interface CreateInlineAdAccountCreativeRequest {
   adAccountId: string;
+  creative?: InlineCreative | undefined;
 }
 export interface CreateInlineAdAccountCreativeResponseCreativeInlineContentPostAdContext {
   dscAdAccount?: string | undefined;
@@ -2997,7 +3195,9 @@ export interface CreateInlineAdAccountCreativeResponseCreative {
 export interface CreateInlineAdAccountCreativeResponse {
   creative?: CreateInlineAdAccountCreativeResponseCreative | undefined;
 }
-export interface CreateInlineCreativeRequest {}
+export interface CreateInlineCreativeRequest {
+  creative?: InlineCreative | undefined;
+}
 export type CreateInlineCreativeResponseBodyMap = { [key: string]: unknown | undefined };
 export type CreateInlineCreativeResponse = CreateInlineCreativeResponseBodyMap;
 export interface CreateInMailContentRequestSubContentRegular {
@@ -3160,15 +3360,30 @@ export interface CreateLeadNotificationResponse {
   /** The id of the created entity. */
   xRestliId?: string | undefined;
 }
-export interface CreateLiveVideoRequest {}
-export interface CreateLiveVideoResponseAnnouncementImageTitle {
+export interface CreateLiveVideoRequestAuthor {
+  member?: string | undefined;
+  organization?: string | undefined;
+}
+export interface CreateLiveVideoRequestAnnouncementImageTitle {
   text?: string | undefined;
   inferredLocale?: string | undefined;
 }
-export interface CreateLiveVideoResponseAnnouncementImage {
+export interface CreateLiveVideoRequestAnnouncementImage {
   media?: string | undefined;
-  title?: CreateLiveVideoResponseAnnouncementImageTitle | undefined;
+  title?: CreateLiveVideoRequestAnnouncementImageTitle | undefined;
 }
+export interface CreateLiveVideoRequest {
+  /** Set one of `member` and `organization`. */
+  author?: CreateLiveVideoRequestAuthor | undefined;
+  /** The start time in epoch milliseconds. */
+  scheduledAt?: number | undefined;
+  announcementImage?: CreateLiveVideoRequestAnnouncementImage | undefined;
+  /** At most 75 characters. */
+  name?: string | undefined;
+}
+export type CreateLiveVideoResponseAnnouncementImageTitle =
+  CreateLiveVideoRequestAnnouncementImageTitle;
+export type CreateLiveVideoResponseAnnouncementImage = CreateLiveVideoRequestAnnouncementImage;
 export type CreateLiveVideoResponseCreated =
   BatchGetAdAccountAdCampaignGroupsResponseResultsValueChangeAuditStampsCreated;
 export type CreateLiveVideoResponseLastModified =
@@ -3176,7 +3391,7 @@ export type CreateLiveVideoResponseLastModified =
 export interface CreateLiveVideoResponse {
   id?: number | undefined;
   scheduledAt?: number | undefined;
-  announcementImage?: CreateLiveVideoResponseAnnouncementImage | undefined;
+  announcementImage?: CreateLiveVideoRequestAnnouncementImage | undefined;
   liveVideoAsset?: unknown | undefined;
   state?: string | undefined;
   ugcPost?: unknown | undefined;
@@ -3206,12 +3421,8 @@ export interface CreateMediaPlanRequestTargetingCriteriaInclude {
 export interface CreateMediaPlanRequestTargetingCriteria {
   include?: CreateMediaPlanRequestTargetingCriteriaInclude | undefined;
 }
-export interface CreateMediaPlanRequestStartDateOn {
-  day?: number | undefined;
-  month?: number | undefined;
-  year?: number | undefined;
-}
-export type CreateMediaPlanRequestEndDateOn = CreateMediaPlanRequestStartDateOn;
+export type CreateMediaPlanRequestStartDateOn = ProfileComponentDate;
+export type CreateMediaPlanRequestEndDateOn = ProfileComponentDate;
 export interface CreateMediaPlanRequest {
   forecastMetricType?: string | undefined;
   name?: string | undefined;
@@ -3220,8 +3431,8 @@ export interface CreateMediaPlanRequest {
   currencyCode?: string | undefined;
   objectiveType?: string | undefined;
   optimizationType?: string | undefined;
-  startDateOn?: CreateMediaPlanRequestStartDateOn | undefined;
-  endDateOn?: CreateMediaPlanRequestStartDateOn | undefined;
+  startDateOn?: ProfileComponentDate | undefined;
+  endDateOn?: ProfileComponentDate | undefined;
   targetBudgetMicros?: number | undefined;
   enableAudienceNetwork?: boolean | undefined;
   enableAudienceExpansion?: boolean | undefined;
@@ -3239,61 +3450,6 @@ export interface CreatePostRequestDistribution {
   thirdPartyDistributionChannels?:
     | CreatePostRequestDistributionThirdPartyDistributionChannelsList
     | undefined;
-}
-export interface CreatePostRequestContentMedia {
-  title?: string | undefined;
-  id?: string | undefined;
-  altText?: string | undefined;
-}
-export interface CreatePostRequestContentMultiImageImagesItem {
-  id?: string | undefined;
-  altText?: string | undefined;
-}
-export type CreatePostRequestContentMultiImageImagesList =
-  Array<CreatePostRequestContentMultiImageImagesItem>;
-export interface CreatePostRequestContentMultiImage {
-  images?: CreatePostRequestContentMultiImageImagesList | undefined;
-}
-export interface CreatePostRequestContentPollOptionsItem {
-  text?: string | undefined;
-}
-export type CreatePostRequestContentPollOptionsList =
-  Array<CreatePostRequestContentPollOptionsItem>;
-export interface CreatePostRequestContentPollSettings {
-  duration?: string | undefined;
-}
-export interface CreatePostRequestContentPoll {
-  question?: string | undefined;
-  options?: CreatePostRequestContentPollOptionsList | undefined;
-  settings?: CreatePostRequestContentPollSettings | undefined;
-}
-export interface CreatePostRequestContentArticle {
-  source?: string | undefined;
-  thumbnail?: string | undefined;
-  title?: string | undefined;
-  description?: string | undefined;
-}
-export type CreatePostRequestContentReference = BatchGetPeopleRequestIdsItem;
-export interface CreatePostRequestContentCarouselCardsItemMedia {
-  id?: string | undefined;
-  title?: string | undefined;
-}
-export interface CreatePostRequestContentCarouselCardsItem {
-  media?: CreatePostRequestContentCarouselCardsItemMedia | undefined;
-  landingPage?: string | undefined;
-}
-export type CreatePostRequestContentCarouselCardsList =
-  Array<CreatePostRequestContentCarouselCardsItem>;
-export interface CreatePostRequestContentCarousel {
-  cards?: CreatePostRequestContentCarouselCardsList | undefined;
-}
-export interface CreatePostRequestContent {
-  media?: CreatePostRequestContentMedia | undefined;
-  multiImage?: CreatePostRequestContentMultiImage | undefined;
-  poll?: CreatePostRequestContentPoll | undefined;
-  article?: CreatePostRequestContentArticle | undefined;
-  reference?: BatchGetPeopleRequestIdsItem | undefined;
-  carousel?: CreatePostRequestContentCarousel | undefined;
 }
 export interface CreatePostRequestReshareContext {
   parent?: string | undefined;
@@ -3338,7 +3494,9 @@ export interface CreatePostResponse {
   /** The id of the created entity. */
   xRestliId?: string | undefined;
 }
-export interface CreateProfileComponentRequest {}
+export interface CreateProfileComponentRequest {
+  elements?: ProfileComponentsList | undefined;
+}
 export type CreateProfileComponentResponseElementsItem =
   BatchCreateProfileComponentsResponseElementsItem;
 export type CreateProfileComponentResponseElementsList =
@@ -3863,7 +4021,10 @@ export interface DeleteThirdPartyTrackingTagRequest {
 }
 export type DeleteThirdPartyTrackingTagResponseBodyMap = { [key: string]: unknown | undefined };
 export type DeleteThirdPartyTrackingTagResponse = DeleteThirdPartyTrackingTagResponseBodyMap;
-export interface EndLiveAssetActionRequest {}
+export interface EndLiveAssetActionRequest {
+  /** The URN of the live event asset. */
+  asset?: string | undefined;
+}
 export type EndLiveAssetActionResponseValueUploadMechanismValueHeadersMap = {
   [key: string]: string | undefined;
 };
@@ -4338,13 +4499,11 @@ export interface FindAdAnalyticsByAnalyticsRequest {
   pivot?: string | undefined;
   timeGranularity?: string | undefined;
 }
-export type FindAdAnalyticsByAnalyticsResponseElementsItemDateRangeEnd =
-  CreateMediaPlanRequestStartDateOn;
-export type FindAdAnalyticsByAnalyticsResponseElementsItemDateRangeStart =
-  CreateMediaPlanRequestStartDateOn;
+export type FindAdAnalyticsByAnalyticsResponseElementsItemDateRangeEnd = ProfileComponentDate;
+export type FindAdAnalyticsByAnalyticsResponseElementsItemDateRangeStart = ProfileComponentDate;
 export interface FindAdAnalyticsByAnalyticsResponseElementsItemDateRange {
-  end?: CreateMediaPlanRequestStartDateOn | undefined;
-  start?: CreateMediaPlanRequestStartDateOn | undefined;
+  end?: ProfileComponentDate | undefined;
+  start?: ProfileComponentDate | undefined;
 }
 export type FindAdAnalyticsByAnalyticsResponseElementsItemPivotValuesList = Array<string>;
 export type FindAdAnalyticsByAnalyticsResponseElementsItemSpend =
@@ -4405,9 +4564,9 @@ export interface FindAdAnalyticsByAttributedRevenueMetricsResponseElementsItemRe
   averageDealSizeInUsd?: string | undefined;
 }
 export type FindAdAnalyticsByAttributedRevenueMetricsResponseElementsItemDateRangeEnd =
-  CreateMediaPlanRequestStartDateOn;
+  ProfileComponentDate;
 export type FindAdAnalyticsByAttributedRevenueMetricsResponseElementsItemDateRangeStart =
-  CreateMediaPlanRequestStartDateOn;
+  ProfileComponentDate;
 export type FindAdAnalyticsByAttributedRevenueMetricsResponseElementsItemDateRange =
   FindAdAnalyticsByAnalyticsResponseElementsItemDateRange;
 export type FindAdAnalyticsByAttributedRevenueMetricsResponseElementsItemPivotValuesList =
@@ -4446,10 +4605,8 @@ export interface FindAdAnalyticsByStatisticsRequest {
   pivots?: FindAdAnalyticsByStatisticsRequestPivotsList | undefined;
   timeGranularity?: string | undefined;
 }
-export type FindAdAnalyticsByStatisticsResponseElementsItemDateRangeEnd =
-  CreateMediaPlanRequestStartDateOn;
-export type FindAdAnalyticsByStatisticsResponseElementsItemDateRangeStart =
-  CreateMediaPlanRequestStartDateOn;
+export type FindAdAnalyticsByStatisticsResponseElementsItemDateRangeEnd = ProfileComponentDate;
+export type FindAdAnalyticsByStatisticsResponseElementsItemDateRangeStart = ProfileComponentDate;
 export type FindAdAnalyticsByStatisticsResponseElementsItemDateRange =
   FindAdAnalyticsByAnalyticsResponseElementsItemDateRange;
 export type FindAdAnalyticsByStatisticsResponseElementsItemPivotValuesList = Array<string>;
@@ -6072,13 +6229,11 @@ export interface FindMemberBoostStatusByBoostStatusResponse {
   elements?: FindMemberBoostStatusByBoostStatusResponseElementsList | undefined;
   paging?: FindMemberBoostStatusByBoostStatusResponsePaging | undefined;
 }
-export type FindMemberCreatorPostAnalyticsByEntityRequestDateRangeStart =
-  CreateMediaPlanRequestStartDateOn;
-export type FindMemberCreatorPostAnalyticsByEntityRequestDateRangeEnd =
-  CreateMediaPlanRequestStartDateOn;
+export type FindMemberCreatorPostAnalyticsByEntityRequestDateRangeStart = ProfileComponentDate;
+export type FindMemberCreatorPostAnalyticsByEntityRequestDateRangeEnd = ProfileComponentDate;
 export interface FindMemberCreatorPostAnalyticsByEntityRequestDateRange {
-  start?: CreateMediaPlanRequestStartDateOn | undefined;
-  end?: CreateMediaPlanRequestStartDateOn | undefined;
+  start?: ProfileComponentDate | undefined;
+  end?: ProfileComponentDate | undefined;
 }
 export interface FindMemberCreatorPostAnalyticsByEntityRequestEntity {
   share?: string | undefined;
@@ -6123,10 +6278,8 @@ export interface FindMemberCreatorPostAnalyticsByEntityResponse {
   elements?: FindMemberCreatorPostAnalyticsByEntityResponseElementsList | undefined;
   paging?: FindMemberCreatorPostAnalyticsByEntityResponsePaging | undefined;
 }
-export type FindMemberCreatorPostAnalyticsByMeRequestDateRangeStart =
-  CreateMediaPlanRequestStartDateOn;
-export type FindMemberCreatorPostAnalyticsByMeRequestDateRangeEnd =
-  CreateMediaPlanRequestStartDateOn;
+export type FindMemberCreatorPostAnalyticsByMeRequestDateRangeStart = ProfileComponentDate;
+export type FindMemberCreatorPostAnalyticsByMeRequestDateRangeEnd = ProfileComponentDate;
 export type FindMemberCreatorPostAnalyticsByMeRequestDateRange =
   FindMemberCreatorPostAnalyticsByEntityRequestDateRange;
 export interface FindMemberCreatorPostAnalyticsByMeRequest {
@@ -6160,10 +6313,8 @@ export interface FindMemberCreatorPostAnalyticsByMeResponse {
   elements?: FindMemberCreatorPostAnalyticsByMeResponseElementsList | undefined;
   paging?: FindMemberCreatorPostAnalyticsByMeResponsePaging | undefined;
 }
-export type FindMemberCreatorVideoAnalyticsByEntityRequestDateRangeStart =
-  CreateMediaPlanRequestStartDateOn;
-export type FindMemberCreatorVideoAnalyticsByEntityRequestDateRangeEnd =
-  CreateMediaPlanRequestStartDateOn;
+export type FindMemberCreatorVideoAnalyticsByEntityRequestDateRangeStart = ProfileComponentDate;
+export type FindMemberCreatorVideoAnalyticsByEntityRequestDateRangeEnd = ProfileComponentDate;
 export type FindMemberCreatorVideoAnalyticsByEntityRequestDateRange =
   FindMemberCreatorPostAnalyticsByEntityRequestDateRange;
 export type FindMemberCreatorVideoAnalyticsByEntityRequestEntity =
@@ -7273,17 +7424,16 @@ export interface ForecastReachesMediaPlanningRequestRequestTargetingCriteriaIncl
 export interface ForecastReachesMediaPlanningRequestRequestTargetingCriteria {
   include?: ForecastReachesMediaPlanningRequestRequestTargetingCriteriaInclude | undefined;
 }
-export type ForecastReachesMediaPlanningRequestRequestStartDateOn =
-  CreateMediaPlanRequestStartDateOn;
-export type ForecastReachesMediaPlanningRequestRequestEndDateOn = CreateMediaPlanRequestStartDateOn;
+export type ForecastReachesMediaPlanningRequestRequestStartDateOn = ProfileComponentDate;
+export type ForecastReachesMediaPlanningRequestRequestEndDateOn = ProfileComponentDate;
 export interface ForecastReachesMediaPlanningRequestRequest {
   sponsoredAccountUrn?: string | undefined;
   targetingCriteria?: ForecastReachesMediaPlanningRequestRequestTargetingCriteria | undefined;
   targetBudgetMicros?: number | undefined;
   optimizationType?: string | undefined;
   objectiveType?: string | undefined;
-  startDateOn?: CreateMediaPlanRequestStartDateOn | undefined;
-  endDateOn?: CreateMediaPlanRequestStartDateOn | undefined;
+  startDateOn?: ProfileComponentDate | undefined;
+  endDateOn?: ProfileComponentDate | undefined;
   enableAudienceNetwork?: boolean | undefined;
   enableAudienceExpansion?: boolean | undefined;
 }
@@ -7292,7 +7442,9 @@ export interface ForecastReachesMediaPlanningRequest {
 }
 export type ForecastReachesMediaPlanningResponseBodyMap = { [key: string]: unknown | undefined };
 export type ForecastReachesMediaPlanningResponse = ForecastReachesMediaPlanningResponseBodyMap;
-export interface GenerateRestrictionsDownloadUrlAdPublisherRestrictionRequest {}
+export interface GenerateRestrictionsDownloadUrlAdPublisherRestrictionRequest {
+  publisherRestrictionId?: number | undefined;
+}
 export type GenerateRestrictionsDownloadUrlAdPublisherRestrictionResponseValue =
   CreateGlobalPublisherListResponseValue;
 export interface GenerateRestrictionsDownloadUrlAdPublisherRestrictionResponse {
@@ -7626,7 +7778,7 @@ export interface GetAdExperimentResponse {
 export interface GetAdExperimentResultRequest {
   adExperimentResultId: string;
 }
-export type GetAdExperimentResultResponseGeneratedOn = CreateMediaPlanRequestStartDateOn;
+export type GetAdExperimentResultResponseGeneratedOn = ProfileComponentDate;
 export type GetAdExperimentResultResponseCellResultsItemConfidenceInterval =
   FindAdLiftTestResultsByAdLiftTestsResponseElementsItemAdLiftResultStatisticalMetricsAbsoluteLiftConfidenceInterval;
 export interface GetAdExperimentResultResponseCellResultsItem {
@@ -7639,7 +7791,7 @@ export type GetAdExperimentResultResponseCellResultsList =
   Array<GetAdExperimentResultResponseCellResultsItem>;
 export interface GetAdExperimentResultResponse {
   experimentId?: number | undefined;
-  generatedOn?: CreateMediaPlanRequestStartDateOn | undefined;
+  generatedOn?: ProfileComponentDate | undefined;
   pValue?: number | undefined;
   minimumDetectableEffect?: number | undefined;
   winner?: string | undefined;
@@ -8208,8 +8360,7 @@ export interface GetEventResponseSettings {
 export interface GetEventResponseTimeRangeV2 {
   startsAt?: number | undefined;
 }
-export type GetEventResponseLocalizedDescription =
-  BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalizedEnUS;
+export type GetEventResponseLocalizedDescription = ProfileComponentRichText;
 export interface GetEventResponse {
   vanityName?: string | undefined;
   discoveryMode?: string | undefined;
@@ -8228,9 +8379,7 @@ export interface GetEventResponse {
   settings?: GetEventResponseSettings | undefined;
   timeRangeV2?: GetEventResponseTimeRangeV2 | undefined;
   localizedName?: string | undefined;
-  localizedDescription?:
-    | BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalizedEnUS
-    | undefined;
+  localizedDescription?: ProfileComponentRichText | undefined;
   leadGenForm?: string | undefined;
 }
 export interface GetEventSubscriptionRequest {
@@ -8811,7 +8960,7 @@ export type GetProfileComponentResponseEntityProjectTitleLocalized =
 export type GetProfileComponentResponseEntityProjectTitle =
   BatchGetLeadFormsResponseResultsValueContentQuestionsItemQuestion;
 export type GetProfileComponentResponseEntityProjectDescriptionLocalizedEnUS =
-  BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalizedEnUS;
+  ProfileComponentRichText;
 export type GetProfileComponentResponseEntityProjectDescriptionLocalized =
   BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalized;
 export type GetProfileComponentResponseEntityProjectDescription =
@@ -9980,7 +10129,20 @@ export interface PostOrganizationBoostPostResponse {
   campaign?: string | undefined;
   creative?: string | undefined;
 }
-export interface RegisterLiveAssetActionRequest {}
+export type RegisterLiveEventRecipesList = Array<string>;
+export interface RegisterLiveEventRequest {
+  /** The person or organization URN. */
+  owner?: string | undefined;
+  /** Always `urn:li:digitalmediaRecipe:feedshare-live-video`. */
+  recipes?: RegisterLiveEventRecipesList | undefined;
+  /** The closest region, for example `WEST_US`. */
+  region?: string | undefined;
+  /** The language of the auto captions, for example `en-US`. Leave it out for no captions. */
+  autoCaptionLanguageTag?: string | undefined;
+}
+export interface RegisterLiveAssetActionRequest {
+  registerLiveEventRequest?: RegisterLiveEventRequest | undefined;
+}
 export interface RegisterLiveAssetActionResponseValueIngestUrlsItem {
   ingestProtocol?: string | undefined;
   url?: string | undefined;
@@ -10086,20 +10248,60 @@ export interface ReplaceAdAccountTrustPreferenceRequest {
 export type ReplaceAdAccountTrustPreferenceResponseBodyMap = { [key: string]: unknown | undefined };
 export type ReplaceAdAccountTrustPreferenceResponse =
   ReplaceAdAccountTrustPreferenceResponseBodyMap;
+export interface AdAccountUserBody {
+  /** The same URN as in the path. */
+  account?: string | undefined;
+  /** The same URN as in the path. */
+  user?: string | undefined;
+  /** `VIEWER`, `CREATIVE_MANAGER`, `CAMPAIGN_MANAGER`, `ACCOUNT_MANAGER` or `ACCOUNT_BILLING_ADMIN`. */
+  role?: string | undefined;
+}
 export interface ReplaceAdAccountUserRequest {
   account: string;
   user: string;
+  /** The user record. LinkedIn takes `account` and `user` here and in the path. */
+  body?: AdAccountUserBody | undefined;
 }
 export type ReplaceAdAccountUserResponseBodyMap = { [key: string]: unknown | undefined };
 export type ReplaceAdAccountUserResponse = ReplaceAdAccountUserResponseBodyMap;
+export interface CampaignConversionBody {
+  /** The same URN as in the path. */
+  campaign?: string | undefined;
+  /** The same URN as in the path. */
+  conversion?: string | undefined;
+}
 export interface ReplaceCampaignConversionRequest {
   campaign: string;
   conversion: string;
+  /** The association. LinkedIn takes `campaign` and `conversion` here and in the path. */
+  body?: CampaignConversionBody | undefined;
 }
 export type ReplaceCampaignConversionResponseBodyMap = { [key: string]: unknown | undefined };
 export type ReplaceCampaignConversionResponse = ReplaceCampaignConversionResponseBodyMap;
+export interface CredibilitySignalV2Article {
+  articleUrl: string;
+}
+export interface CredibilitySignalV2OffLinkedInDeliverable {
+  article?: CredibilitySignalV2Article | undefined;
+}
+export type CredibilitySignalV2OffLinkedInDeliverablesList =
+  Array<CredibilitySignalV2OffLinkedInDeliverable>;
 export interface ReplaceCredibilitySignalV2Request {
   credibilitySignalV2Id: string;
+  /** The profile entity type. LinkedIn supports only `APP`. */
+  entityType?: string | undefined;
+  /** The issuer value LinkedIn gave the partner. */
+  issuer?: string | undefined;
+  /** A JSON-encoded string: `externalId` and `productVanityName`, and optionally `capabilityTemplateId`, `isTopUser` and `topUserPercentile`. */
+  metadata?: string | undefined;
+  /** At most two metrics. On an update, the list replaces the stored one and an empty list clears it. */
+  activityMetrics?: CredibilitySignalV2ActivityMetricsList | undefined;
+  /** The member's username on the partner's platform. Needs `LinkedIn-Version` 202609 or later. */
+  username?: string | undefined;
+  /** The URL of the member's account on the partner's platform. Needs `LinkedIn-Version` 202609 or later. */
+  userAccountUrl?: string | undefined;
+  /** At most two articles, for approved partners. The list replaces the stored one and an empty list clears it. Needs `entityType` `APP` and `LinkedIn-Version` 202610 or 202611. */
+  offLinkedInDeliverables?: CredibilitySignalV2OffLinkedInDeliverablesList | undefined;
 }
 export type ReplaceCredibilitySignalV2ResponseBodyMap = { [key: string]: unknown | undefined };
 export type ReplaceCredibilitySignalV2Response = ReplaceCredibilitySignalV2ResponseBodyMap;
@@ -10147,7 +10349,15 @@ export interface RequiredLiftTestBudgetForKeyMetricsAdLiftTestResponseValue {
 export interface RequiredLiftTestBudgetForKeyMetricsAdLiftTestResponse {
   value?: RequiredLiftTestBudgetForKeyMetricsAdLiftTestResponseValue | undefined;
 }
-export interface RetrieveValidationStatuRequest {}
+export interface ValidationQuery {
+  /** The member's `id` from `getIdentityMe` or a verification report. */
+  id?: string | undefined;
+}
+export type ValidationQueriesList = Array<ValidationQuery>;
+export interface RetrieveValidationStatuRequest {
+  /** At most 500 queries. */
+  validationQueries?: ValidationQueriesList | undefined;
+}
 export type RetrieveValidationStatuResponseBodyMap = { [key: string]: unknown | undefined };
 export type RetrieveValidationStatuResponse = RetrieveValidationStatuResponseBodyMap;
 export interface RevokeAccessInsightTagsPermissionRequest {
@@ -10307,14 +10517,10 @@ export interface UpdateAdAccountAdCampaignGroupRequest {
 }
 export type UpdateAdAccountAdCampaignGroupResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdateAdAccountAdCampaignGroupResponse = UpdateAdAccountAdCampaignGroupResponseBodyMap;
-export type UpdateAdAccountCreativeRequestPatchSet =
-  BatchUpdateAdAccountCreativesResponseEntitiesValuePatchSet;
-export type UpdateAdAccountCreativeRequestPatch =
-  BatchUpdateAdAccountCreativesResponseEntitiesValuePatch;
 export interface UpdateAdAccountCreativeRequest {
   adAccountId: string;
   creativeId: string;
-  patch?: BatchUpdateAdAccountCreativesResponseEntitiesValuePatch | undefined;
+  patch?: UpdateAdAccountCreativeRequestPatch | undefined;
 }
 export type UpdateAdAccountCreativeResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdateAdAccountCreativeResponse = UpdateAdAccountCreativeResponseBodyMap;
@@ -10554,8 +10760,7 @@ export type UpdateEventRequestPatchSetNameLocalized =
   BatchGetLeadFormsResponseResultsValueContentQuestionsItemQuestionLocalized;
 export type UpdateEventRequestPatchSetName =
   BatchGetLeadFormsResponseResultsValueContentQuestionsItemQuestion;
-export type UpdateEventRequestPatchSetDescriptionLocalizedEnUS =
-  BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalizedEnUS;
+export type UpdateEventRequestPatchSetDescriptionLocalizedEnUS = ProfileComponentRichText;
 export type UpdateEventRequestPatchSetDescriptionLocalized =
   BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalized;
 export type UpdateEventRequestPatchSetDescription =
@@ -10568,7 +10773,7 @@ export interface UpdateEventRequestPatchSetTypeInPersonAddress {
   country?: string | undefined;
 }
 export type UpdateEventRequestPatchSetTypeInPersonVenueDetailsLocalizedEnUS =
-  BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalizedEnUS;
+  ProfileComponentRichText;
 export type UpdateEventRequestPatchSetTypeInPersonVenueDetailsLocalized =
   BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalized;
 export type UpdateEventRequestPatchSetTypeInPersonVenueDetails =
@@ -10669,8 +10874,16 @@ export interface UpdateLeadFormRequest {
 }
 export type UpdateLeadFormResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdateLeadFormResponse = UpdateLeadFormResponseBodyMap;
+export type LiveVideoAsset = EndLiveAssetActionResponseElementsItemLiveVideoAsset;
+export interface LiveVideoPatchSet {
+  liveVideoAsset?: EndLiveAssetActionResponseElementsItemLiveVideoAsset | undefined;
+}
+export interface LiveVideoPatch {
+  _set?: LiveVideoPatchSet | undefined;
+}
 export interface UpdateLiveVideoRequest {
   liveVideoId: string;
+  patch?: LiveVideoPatch | undefined;
 }
 export type UpdateLiveVideoResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdateLiveVideoResponse = UpdateLiveVideoResponseBodyMap;
@@ -10725,8 +10938,49 @@ export interface UpdatePostRequest {
 }
 export type UpdatePostResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdatePostResponse = UpdatePostResponseBodyMap;
+export interface ProfileComponentProjectPatchSet {
+  title?: ProfileComponentMultiLocaleString | undefined;
+  description?: ProfileComponentMultiLocaleRichText | undefined;
+  startMonthYear?: ProfileComponentDate | undefined;
+  endMonthYear?: ProfileComponentDate | undefined;
+  media?: ProfileComponentMediaList | undefined;
+  connectedApplicationAttributes?: ProfileComponentConnectedApplicationAttributes | undefined;
+  /** At most two metrics. */
+  activityMetrics?: CredibilitySignalV2ActivityMetricsList | undefined;
+}
+export type ProfileComponentFieldNamesList = Array<string>;
+export interface ProfileComponentProjectPatch {
+  _set?: ProfileComponentProjectPatchSet | undefined;
+  /** The names of the fields to remove. */
+  _delete?: ProfileComponentFieldNamesList | undefined;
+}
+export interface ProfileComponentPositionPatchSet {
+  title?: ProfileComponentMultiLocaleString | undefined;
+  companyName?: ProfileComponentMultiLocaleString | undefined;
+  companyNameMemberInput?: boolean | undefined;
+  companyUrn?: string | undefined;
+  description?: ProfileComponentMultiLocaleRichText | undefined;
+  startMonthYear?: ProfileComponentDate | undefined;
+  endMonthYear?: ProfileComponentDate | undefined;
+  location?: ProfileComponentMultiLocaleString | undefined;
+  employmentStatusUrn?: string | undefined;
+  promotionIndicated?: boolean | undefined;
+}
+export interface ProfileComponentPositionPatch {
+  _set?: ProfileComponentPositionPatchSet | undefined;
+  /** The names of the fields to remove. */
+  _delete?: ProfileComponentFieldNamesList | undefined;
+}
+export interface ProfileComponentEntityPatch {
+  project?: ProfileComponentProjectPatch | undefined;
+  position?: ProfileComponentPositionPatch | undefined;
+}
+export interface ProfileComponentPatch {
+  entity?: ProfileComponentEntityPatch | undefined;
+}
 export interface UpdateProfileComponentRequest {
   profileComponentId: string;
+  patch?: ProfileComponentPatch | undefined;
 }
 export type UpdateProfileComponentResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdateProfileComponentResponse = UpdateProfileComponentResponseBodyMap;
@@ -10767,15 +11021,26 @@ export interface UpdateSharesUrlRequest {
 }
 export type UpdateSharesUrlResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdateSharesUrlResponse = UpdateSharesUrlResponseBodyMap;
+export type UpdateSocialActionCommentResponseMessageAttributesList = Array<unknown>;
+export interface SocialActionCommentMessagePatchSet {
+  text?: string | undefined;
+  attributes?: UpdateSocialActionCommentResponseMessageAttributesList | undefined;
+}
+export interface SocialActionCommentMessagePatch {
+  _set?: SocialActionCommentMessagePatchSet | undefined;
+}
+export interface SocialActionCommentPatch {
+  message?: SocialActionCommentMessagePatch | undefined;
+}
 export interface UpdateSocialActionCommentRequest {
   socialActionId: string;
   commentId: string;
   actor?: string | undefined;
+  patch?: SocialActionCommentPatch | undefined;
 }
 export type UpdateSocialActionCommentResponseCreated = CreateSocialActionCommentResponseCreated;
 export type UpdateSocialActionCommentResponseLastModified =
   CreateSocialActionCommentResponseCreated;
-export type UpdateSocialActionCommentResponseMessageAttributesList = Array<unknown>;
 export interface UpdateSocialActionCommentResponseMessage {
   attributes?: UpdateSocialActionCommentResponseMessageAttributesList | undefined;
   text?: string | undefined;
@@ -10935,7 +11200,7 @@ export const batchCreateAdAccountAdCampaigns: API.OperationMethod<
   BatchCreateAdAccountAdCampaignsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5122, __c160, 2) as any as S.Schema<BatchCreateAdAccountAdCampaignsRequest>,
+  input: __S(5346, __c167, 2) as any as S.Schema<BatchCreateAdAccountAdCampaignsRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<BatchCreateAdAccountAdCampaignsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -10953,8 +11218,8 @@ export const batchCreateAdAccountCreatives: API.OperationMethod<
   BatchCreateAdAccountCreativesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9665, __c302, 1) as any as S.Schema<BatchCreateAdAccountCreativesRequest>,
-  output: __S(9762, __c305, 2) as any as S.Schema<BatchCreateAdAccountCreativesResponse>,
+  input: __S(9889, __c309, 1) as any as S.Schema<BatchCreateAdAccountCreativesRequest>,
+  output: __S(9986, __c312, 2) as any as S.Schema<BatchCreateAdAccountCreativesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -10971,8 +11236,8 @@ export const batchCreateAdAccounts: API.OperationMethod<
   BatchCreateAdAccountsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11778, __c368, 2) as any as S.Schema<BatchCreateAdAccountsRequest>,
-  output: __S(9762, __c305, 2) as any as S.Schema<BatchCreateAdAccountsResponse>,
+  input: __S(12002, __c375, 2) as any as S.Schema<BatchCreateAdAccountsRequest>,
+  output: __S(9986, __c312, 2) as any as S.Schema<BatchCreateAdAccountsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -10990,8 +11255,8 @@ export const batchCreateConversationAdSponsoredMessageContents: API.OperationMet
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12482,
-    __c390,
+    12706,
+    __c397,
     2,
   ) as any as S.Schema<BatchCreateConversationAdSponsoredMessageContentsRequest>,
   output: __S(
@@ -11015,7 +11280,7 @@ export const batchCreateConversionEvents: API.OperationMethod<
   BatchCreateConversionEventsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13027, __c407, 3) as any as S.Schema<BatchCreateConversionEventsRequest>,
+  input: __S(13251, __c414, 3) as any as S.Schema<BatchCreateConversionEventsRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<BatchCreateConversionEventsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -11033,8 +11298,8 @@ export const batchCreateConversions: API.OperationMethod<
   BatchCreateConversionsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13666, __c427, 2) as any as S.Schema<BatchCreateConversionsRequest>,
-  output: __S(13670, __c427, 6) as any as S.Schema<BatchCreateConversionsResponse>,
+  input: __S(13890, __c434, 2) as any as S.Schema<BatchCreateConversionsRequest>,
+  output: __S(13894, __c434, 6) as any as S.Schema<BatchCreateConversionsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11051,8 +11316,8 @@ export const batchCreateCreatives: API.OperationMethod<
   BatchCreateCreativesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14117, __c441, 5) as any as S.Schema<BatchCreateCreativesRequest>,
-  output: __S(9762, __c305, 2) as any as S.Schema<BatchCreateCreativesResponse>,
+  input: __S(14341, __c448, 5) as any as S.Schema<BatchCreateCreativesRequest>,
+  output: __S(9986, __c312, 2) as any as S.Schema<BatchCreateCreativesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11069,7 +11334,7 @@ export const batchCreateDmpSegmentCompanies: API.OperationMethod<
   BatchCreateDmpSegmentCompaniesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14786, __c462, 2) as any as S.Schema<BatchCreateDmpSegmentCompaniesRequest>,
+  input: __S(15138, __c473, 2) as any as S.Schema<BatchCreateDmpSegmentCompaniesRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<BatchCreateDmpSegmentCompaniesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -11124,7 +11389,7 @@ export const batchCreateProfileComponents: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<BatchCreateProfileComponentsRequest>,
-  output: __S(1058, __c33, 2) as any as S.Schema<BatchCreateProfileComponentsResponse>,
+  output: __S(1159, __c36, 7) as any as S.Schema<BatchCreateProfileComponentsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11141,8 +11406,8 @@ export const batchDeleteAdAccountAdCampaignGroups: API.OperationMethod<
   BatchDeleteAdAccountAdCampaignGroupsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<BatchDeleteAdAccountAdCampaignGroupsRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<BatchDeleteAdAccountAdCampaignGroupsResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<BatchDeleteAdAccountAdCampaignGroupsRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<BatchDeleteAdAccountAdCampaignGroupsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11159,8 +11424,8 @@ export const batchDeleteAdAccountCreatives: API.OperationMethod<
   BatchDeleteAdAccountCreativesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<BatchDeleteAdAccountCreativesRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<BatchDeleteAdAccountCreativesResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<BatchDeleteAdAccountCreativesRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<BatchDeleteAdAccountCreativesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11177,8 +11442,8 @@ export const batchDeleteAdLiftTestAdLiftTestSurveys: API.OperationMethod<
   BatchDeleteAdLiftTestAdLiftTestSurveysError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<BatchDeleteAdLiftTestAdLiftTestSurveysRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<BatchDeleteAdLiftTestAdLiftTestSurveysResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<BatchDeleteAdLiftTestAdLiftTestSurveysRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<BatchDeleteAdLiftTestAdLiftTestSurveysResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11195,8 +11460,8 @@ export const batchDeleteAdTargetTemplates: API.OperationMethod<
   BatchDeleteAdTargetTemplatesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<BatchDeleteAdTargetTemplatesRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<BatchDeleteAdTargetTemplatesResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<BatchDeleteAdTargetTemplatesRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<BatchDeleteAdTargetTemplatesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11213,8 +11478,8 @@ export const batchDeleteCampaignConversions: API.OperationMethod<
   BatchDeleteCampaignConversionsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<BatchDeleteCampaignConversionsRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<BatchDeleteCampaignConversionsResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<BatchDeleteCampaignConversionsRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<BatchDeleteCampaignConversionsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11232,13 +11497,13 @@ export const batchDeleteConversationAdSponsoredMessageContents: API.OperationMet
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4320,
-    __c135,
+    4544,
+    __c142,
     0,
   ) as any as S.Schema<BatchDeleteConversationAdSponsoredMessageContentsRequest>,
   output: __S(
-    1632,
-    __c51,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<BatchDeleteConversationAdSponsoredMessageContentsResponse>,
   errors: [],
@@ -11257,8 +11522,8 @@ export const batchDeleteCreatives: API.OperationMethod<
   BatchDeleteCreativesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<BatchDeleteCreativesRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<BatchDeleteCreativesResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<BatchDeleteCreativesRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<BatchDeleteCreativesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11275,8 +11540,8 @@ export const batchDeleteDmpSegmentEngagementRules: API.OperationMethod<
   BatchDeleteDmpSegmentEngagementRulesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<BatchDeleteDmpSegmentEngagementRulesRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<BatchDeleteDmpSegmentEngagementRulesResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<BatchDeleteDmpSegmentEngagementRulesRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<BatchDeleteDmpSegmentEngagementRulesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11293,8 +11558,8 @@ export const batchDeleteDmpSegments: API.OperationMethod<
   BatchDeleteDmpSegmentsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<BatchDeleteDmpSegmentsRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<BatchDeleteDmpSegmentsResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<BatchDeleteDmpSegmentsRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<BatchDeleteDmpSegmentsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11311,8 +11576,8 @@ export const batchDeleteProfileComponents: API.OperationMethod<
   BatchDeleteProfileComponentsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<BatchDeleteProfileComponentsRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<BatchDeleteProfileComponentsResponse>,
+  input: __S(6336, __c198, 0) as any as S.Schema<BatchDeleteProfileComponentsRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<BatchDeleteProfileComponentsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11329,8 +11594,8 @@ export const batchGetAdAccountAdCampaignGroups: API.OperationMethod<
   BatchGetAdAccountAdCampaignGroupsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<BatchGetAdAccountAdCampaignGroupsRequest>,
-  output: __S(6499, __c203, 3) as any as S.Schema<BatchGetAdAccountAdCampaignGroupsResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<BatchGetAdAccountAdCampaignGroupsRequest>,
+  output: __S(6723, __c210, 3) as any as S.Schema<BatchGetAdAccountAdCampaignGroupsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11347,8 +11612,8 @@ export const batchGetAdAccountAdCampaigns: API.OperationMethod<
   BatchGetAdAccountAdCampaignsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<BatchGetAdAccountAdCampaignsRequest>,
-  output: __S(6982, __c218, 6) as any as S.Schema<BatchGetAdAccountAdCampaignsResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<BatchGetAdAccountAdCampaignsRequest>,
+  output: __S(7206, __c225, 6) as any as S.Schema<BatchGetAdAccountAdCampaignsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11365,8 +11630,8 @@ export const batchGetAdAccountCreatives: API.OperationMethod<
   BatchGetAdAccountCreativesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<BatchGetAdAccountCreativesRequest>,
-  output: __S(7555, __c236, 3) as any as S.Schema<BatchGetAdAccountCreativesResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<BatchGetAdAccountCreativesRequest>,
+  output: __S(7779, __c243, 3) as any as S.Schema<BatchGetAdAccountCreativesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11383,8 +11648,8 @@ export const batchGetAdExperiments: API.OperationMethod<
   BatchGetAdExperimentsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<BatchGetAdExperimentsRequest>,
-  output: __S(7975, __c249, 7) as any as S.Schema<BatchGetAdExperimentsResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<BatchGetAdExperimentsRequest>,
+  output: __S(8199, __c256, 7) as any as S.Schema<BatchGetAdExperimentsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11401,8 +11666,8 @@ export const batchGetCampaignConversions: API.OperationMethod<
   BatchGetCampaignConversionsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8512, __c266, 0) as any as S.Schema<BatchGetCampaignConversionsRequest>,
-  output: __S(8514, __c266, 2) as any as S.Schema<BatchGetCampaignConversionsResponse>,
+  input: __S(8736, __c273, 0) as any as S.Schema<BatchGetCampaignConversionsRequest>,
+  output: __S(8738, __c273, 2) as any as S.Schema<BatchGetCampaignConversionsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11419,8 +11684,8 @@ export const batchGetConversationAds: API.OperationMethod<
   BatchGetConversationAdsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<BatchGetConversationAdsRequest>,
-  output: __S(8899, __c278, 3) as any as S.Schema<BatchGetConversationAdsResponse>,
+  input: __S(9120, __c285, 0) as any as S.Schema<BatchGetConversationAdsRequest>,
+  output: __S(9123, __c285, 3) as any as S.Schema<BatchGetConversationAdsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11437,8 +11702,8 @@ export const batchGetConversions: API.OperationMethod<
   BatchGetConversionsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<BatchGetConversionsRequest>,
-  output: __S(9317, __c291, 5) as any as S.Schema<BatchGetConversionsResponse>,
+  input: __S(9536, __c298, 0) as any as S.Schema<BatchGetConversionsRequest>,
+  output: __S(9541, __c298, 5) as any as S.Schema<BatchGetConversionsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11455,8 +11720,8 @@ export const batchGetCreatives: API.OperationMethod<
   BatchGetCreativesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9792, __c306, 0) as any as S.Schema<BatchGetCreativesRequest>,
-  output: __S(9799, __c306, 7) as any as S.Schema<BatchGetCreativesResponse>,
+  input: __S(10016, __c313, 0) as any as S.Schema<BatchGetCreativesRequest>,
+  output: __S(10023, __c313, 7) as any as S.Schema<BatchGetCreativesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11473,8 +11738,8 @@ export const batchGetDmpSegments: API.OperationMethod<
   BatchGetDmpSegmentsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10240, __c320, 0) as any as S.Schema<BatchGetDmpSegmentsRequest>,
-  output: __S(10245, __c320, 5) as any as S.Schema<BatchGetDmpSegmentsResponse>,
+  input: __S(10464, __c327, 0) as any as S.Schema<BatchGetDmpSegmentsRequest>,
+  output: __S(10469, __c327, 5) as any as S.Schema<BatchGetDmpSegmentsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11491,8 +11756,8 @@ export const batchGetDocuments: API.OperationMethod<
   BatchGetDocumentsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10624, __c332, 0) as any as S.Schema<BatchGetDocumentsRequest>,
-  output: __S(10657, __c333, 1) as any as S.Schema<BatchGetDocumentsResponse>,
+  input: __S(10848, __c339, 0) as any as S.Schema<BatchGetDocumentsRequest>,
+  output: __S(10881, __c340, 1) as any as S.Schema<BatchGetDocumentsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11509,8 +11774,8 @@ export const batchGetImages: API.OperationMethod<
   BatchGetImagesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11040, __c345, 0) as any as S.Schema<BatchGetImagesRequest>,
-  output: __S(10657, __c333, 1) as any as S.Schema<BatchGetImagesResponse>,
+  input: __S(11264, __c352, 0) as any as S.Schema<BatchGetImagesRequest>,
+  output: __S(10881, __c340, 1) as any as S.Schema<BatchGetImagesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11527,8 +11792,8 @@ export const batchGetInMailContents: API.OperationMethod<
   BatchGetInMailContentsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11168, __c349, 0) as any as S.Schema<BatchGetInMailContentsRequest>,
-  output: __S(11170, __c349, 2) as any as S.Schema<BatchGetInMailContentsResponse>,
+  input: __S(11392, __c356, 0) as any as S.Schema<BatchGetInMailContentsRequest>,
+  output: __S(11394, __c356, 2) as any as S.Schema<BatchGetInMailContentsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11545,8 +11810,8 @@ export const batchGetInsightTagDomains: API.OperationMethod<
   BatchGetInsightTagDomainsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11232, __c351, 0) as any as S.Schema<BatchGetInsightTagDomainsRequest>,
-  output: __S(11234, __c351, 2) as any as S.Schema<BatchGetInsightTagDomainsResponse>,
+  input: __S(11456, __c358, 0) as any as S.Schema<BatchGetInsightTagDomainsRequest>,
+  output: __S(11458, __c358, 2) as any as S.Schema<BatchGetInsightTagDomainsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11563,8 +11828,8 @@ export const batchGetLeadFormResponses: API.OperationMethod<
   BatchGetLeadFormResponsesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11328, __c354, 0) as any as S.Schema<BatchGetLeadFormResponsesRequest>,
-  output: __S(11330, __c354, 2) as any as S.Schema<BatchGetLeadFormResponsesResponse>,
+  input: __S(11552, __c361, 0) as any as S.Schema<BatchGetLeadFormResponsesRequest>,
+  output: __S(11554, __c361, 2) as any as S.Schema<BatchGetLeadFormResponsesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11581,8 +11846,8 @@ export const batchGetLeadForms: API.OperationMethod<
   BatchGetLeadFormsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<BatchGetLeadFormsRequest>,
-  output: __S(11469, __c358, 13) as any as S.Schema<BatchGetLeadFormsResponse>,
+  input: __S(11680, __c365, 0) as any as S.Schema<BatchGetLeadFormsRequest>,
+  output: __S(11693, __c365, 13) as any as S.Schema<BatchGetLeadFormsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11599,8 +11864,8 @@ export const batchGetOrganizationAuthorizations: API.OperationMethod<
   BatchGetOrganizationAuthorizationsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11619, __c363, 3) as any as S.Schema<BatchGetOrganizationAuthorizationsRequest>,
-  output: __S(11625, __c363, 9) as any as S.Schema<BatchGetOrganizationAuthorizationsResponse>,
+  input: __S(11843, __c370, 3) as any as S.Schema<BatchGetOrganizationAuthorizationsRequest>,
+  output: __S(11849, __c370, 9) as any as S.Schema<BatchGetOrganizationAuthorizationsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11617,8 +11882,8 @@ export const batchGetOrganizations: API.OperationMethod<
   BatchGetOrganizationsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11680, __c365, 0) as any as S.Schema<BatchGetOrganizationsRequest>,
-  output: __S(11683, __c365, 3) as any as S.Schema<BatchGetOrganizationsResponse>,
+  input: __S(11904, __c372, 0) as any as S.Schema<BatchGetOrganizationsRequest>,
+  output: __S(11907, __c372, 3) as any as S.Schema<BatchGetOrganizationsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11635,8 +11900,8 @@ export const batchGetOrganizationsLookup: API.OperationMethod<
   BatchGetOrganizationsLookupError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11808, __c369, 0) as any as S.Schema<BatchGetOrganizationsLookupRequest>,
-  output: __S(11811, __c369, 3) as any as S.Schema<BatchGetOrganizationsLookupResponse>,
+  input: __S(12032, __c376, 0) as any as S.Schema<BatchGetOrganizationsLookupRequest>,
+  output: __S(12035, __c376, 3) as any as S.Schema<BatchGetOrganizationsLookupResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11653,8 +11918,8 @@ export const batchGetPeople: API.OperationMethod<
   BatchGetPeopleError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11841, __c370, 1) as any as S.Schema<BatchGetPeopleRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<BatchGetPeopleResponse>,
+  input: __S(12064, __c377, 0) as any as S.Schema<BatchGetPeopleRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<BatchGetPeopleResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11671,8 +11936,8 @@ export const batchGetPosts: API.OperationMethod<
   BatchGetPostsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11904, __c372, 0) as any as S.Schema<BatchGetPostsRequest>,
-  output: __S(11922, __c372, 18) as any as S.Schema<BatchGetPostsResponse>,
+  input: __S(12160, __c380, 0) as any as S.Schema<BatchGetPostsRequest>,
+  output: __S(12178, __c380, 18) as any as S.Schema<BatchGetPostsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11689,8 +11954,8 @@ export const batchGetProfileComponents: API.OperationMethod<
   BatchGetProfileComponentsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12000, __c375, 0) as any as S.Schema<BatchGetProfileComponentsRequest>,
-  output: __S(12005, __c375, 5) as any as S.Schema<BatchGetProfileComponentsResponse>,
+  input: __S(12256, __c383, 0) as any as S.Schema<BatchGetProfileComponentsRequest>,
+  output: __S(12261, __c383, 5) as any as S.Schema<BatchGetProfileComponentsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11707,8 +11972,8 @@ export const batchGetReactions: API.OperationMethod<
   BatchGetReactionsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12130, __c379, 2) as any as S.Schema<BatchGetReactionsRequest>,
-  output: __S(12132, __c379, 4) as any as S.Schema<BatchGetReactionsResponse>,
+  input: __S(12354, __c386, 2) as any as S.Schema<BatchGetReactionsRequest>,
+  output: __S(12356, __c386, 4) as any as S.Schema<BatchGetReactionsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11725,8 +11990,8 @@ export const batchGetSocialActions: API.OperationMethod<
   BatchGetSocialActionsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12192, __c381, 0) as any as S.Schema<BatchGetSocialActionsRequest>,
-  output: __S(12194, __c381, 2) as any as S.Schema<BatchGetSocialActionsResponse>,
+  input: __S(12416, __c388, 0) as any as S.Schema<BatchGetSocialActionsRequest>,
+  output: __S(12418, __c388, 2) as any as S.Schema<BatchGetSocialActionsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11743,8 +12008,8 @@ export const batchGetSocialMetadata: API.OperationMethod<
   BatchGetSocialMetadataError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12288, __c384, 0) as any as S.Schema<BatchGetSocialMetadataRequest>,
-  output: __S(12292, __c384, 4) as any as S.Schema<BatchGetSocialMetadataResponse>,
+  input: __S(12512, __c391, 0) as any as S.Schema<BatchGetSocialMetadataRequest>,
+  output: __S(12516, __c391, 4) as any as S.Schema<BatchGetSocialMetadataResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11761,8 +12026,8 @@ export const batchGetVideos: API.OperationMethod<
   BatchGetVideosError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12352, __c386, 0) as any as S.Schema<BatchGetVideosRequest>,
-  output: __S(12357, __c386, 5) as any as S.Schema<BatchGetVideosResponse>,
+  input: __S(12576, __c393, 0) as any as S.Schema<BatchGetVideosRequest>,
+  output: __S(12581, __c393, 5) as any as S.Schema<BatchGetVideosResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11779,8 +12044,8 @@ export const batchReplaceCampaignConversions: API.OperationMethod<
   BatchReplaceCampaignConversionsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12385, __c387, 1) as any as S.Schema<BatchReplaceCampaignConversionsRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<BatchReplaceCampaignConversionsResponse>,
+  input: __S(12609, __c394, 1) as any as S.Schema<BatchReplaceCampaignConversionsRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<BatchReplaceCampaignConversionsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11797,8 +12062,8 @@ export const batchUpdateAdAccountAdCampaignGroups: API.OperationMethod<
   BatchUpdateAdAccountAdCampaignGroupsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12418, __c388, 2) as any as S.Schema<BatchUpdateAdAccountAdCampaignGroupsRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<BatchUpdateAdAccountAdCampaignGroupsResponse>,
+  input: __S(12642, __c395, 2) as any as S.Schema<BatchUpdateAdAccountAdCampaignGroupsRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<BatchUpdateAdAccountAdCampaignGroupsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11815,8 +12080,8 @@ export const batchUpdateAdAccountCreatives: API.OperationMethod<
   BatchUpdateAdAccountCreativesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12576, __c393, 0) as any as S.Schema<BatchUpdateAdAccountCreativesRequest>,
-  output: __S(12577, __c393, 1) as any as S.Schema<BatchUpdateAdAccountCreativesResponse>,
+  input: __S(12800, __c400, 0) as any as S.Schema<BatchUpdateAdAccountCreativesRequest>,
+  output: __S(12801, __c400, 1) as any as S.Schema<BatchUpdateAdAccountCreativesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11833,8 +12098,8 @@ export const batchUpdateConversions: API.OperationMethod<
   BatchUpdateConversionsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12676, __c396, 4) as any as S.Schema<BatchUpdateConversionsRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<BatchUpdateConversionsResponse>,
+  input: __S(12900, __c403, 4) as any as S.Schema<BatchUpdateConversionsRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<BatchUpdateConversionsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11851,8 +12116,8 @@ export const batchUpdateCreatives: API.OperationMethod<
   BatchUpdateCreativesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12704, __c397, 0) as any as S.Schema<BatchUpdateCreativesRequest>,
-  output: __S(3264, __c102, 0) as any as S.Schema<BatchUpdateCreativesResponse>,
+  input: __S(12928, __c404, 0) as any as S.Schema<BatchUpdateCreativesRequest>,
+  output: __S(3456, __c108, 0) as any as S.Schema<BatchUpdateCreativesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11869,8 +12134,8 @@ export const completeMultiPartUploadAsset: API.OperationMethod<
   CompleteMultiPartUploadAssetError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12740, __c398, 4) as any as S.Schema<CompleteMultiPartUploadAssetRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<CompleteMultiPartUploadAssetResponse>,
+  input: __S(12964, __c405, 4) as any as S.Schema<CompleteMultiPartUploadAssetRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<CompleteMultiPartUploadAssetResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11887,8 +12152,8 @@ export const createAccessToken: API.OperationMethod<
   CreateAccessTokenError,
   LinkedInPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12768, __c399, 0) as any as S.Schema<CreateAccessTokenRequest>,
-  output: __S(12769, __c399, 1) as any as S.Schema<CreateAccessTokenResponse>,
+  input: __S(12992, __c406, 0) as any as S.Schema<CreateAccessTokenRequest>,
+  output: __S(12993, __c406, 1) as any as S.Schema<CreateAccessTokenResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInPublicProtocol,
@@ -11905,7 +12170,7 @@ export const createAdAccount: API.OperationMethod<
   CreateAdAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12800, __c400, 0) as any as S.Schema<CreateAdAccountRequest>,
+  input: __S(13024, __c407, 0) as any as S.Schema<CreateAdAccountRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateAdAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -11923,8 +12188,8 @@ export const createAdAccountAdCampaign: API.OperationMethod<
   CreateAdAccountAdCampaignError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12834, __c401, 2) as any as S.Schema<CreateAdAccountAdCampaignRequest>,
-  output: __S(12835, __c401, 3) as any as S.Schema<CreateAdAccountAdCampaignResponse>,
+  input: __S(13058, __c408, 2) as any as S.Schema<CreateAdAccountAdCampaignRequest>,
+  output: __S(13059, __c408, 3) as any as S.Schema<CreateAdAccountAdCampaignResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11941,8 +12206,8 @@ export const createAdAccountAdCampaignGroup: API.OperationMethod<
   CreateAdAccountAdCampaignGroupError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12896, __c403, 0) as any as S.Schema<CreateAdAccountAdCampaignGroupRequest>,
-  output: __S(12897, __c403, 1) as any as S.Schema<CreateAdAccountAdCampaignGroupResponse>,
+  input: __S(13120, __c410, 0) as any as S.Schema<CreateAdAccountAdCampaignGroupRequest>,
+  output: __S(13121, __c410, 1) as any as S.Schema<CreateAdAccountAdCampaignGroupResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11959,8 +12224,8 @@ export const createAdAccountCreative: API.OperationMethod<
   CreateAdAccountCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12928, __c404, 0) as any as S.Schema<CreateAdAccountCreativeRequest>,
-  output: __S(12937, __c404, 9) as any as S.Schema<CreateAdAccountCreativeResponse>,
+  input: __S(13152, __c411, 0) as any as S.Schema<CreateAdAccountCreativeRequest>,
+  output: __S(13161, __c411, 9) as any as S.Schema<CreateAdAccountCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -11977,7 +12242,7 @@ export const createAdcampaign: API.OperationMethod<
   CreateAdcampaignError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12992, __c406, 0) as any as S.Schema<CreateAdcampaignRequest>,
+  input: __S(13216, __c413, 0) as any as S.Schema<CreateAdcampaignRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateAdcampaignResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -11995,8 +12260,8 @@ export const createAdExperiment: API.OperationMethod<
   CreateAdExperimentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13152, __c411, 0) as any as S.Schema<CreateAdExperimentRequest>,
-  output: __S(13162, __c411, 10) as any as S.Schema<CreateAdExperimentResponse>,
+  input: __S(13376, __c418, 0) as any as S.Schema<CreateAdExperimentRequest>,
+  output: __S(13386, __c418, 10) as any as S.Schema<CreateAdExperimentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12013,8 +12278,8 @@ export const createAdLiftTest: API.OperationMethod<
   CreateAdLiftTestError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13216, __c413, 0) as any as S.Schema<CreateAdLiftTestRequest>,
-  output: __S(13217, __c413, 1) as any as S.Schema<CreateAdLiftTestResponse>,
+  input: __S(13440, __c420, 0) as any as S.Schema<CreateAdLiftTestRequest>,
+  output: __S(13441, __c420, 1) as any as S.Schema<CreateAdLiftTestResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12031,8 +12296,8 @@ export const createAdLiftTestAdLiftTestSurvey: API.OperationMethod<
   CreateAdLiftTestAdLiftTestSurveyError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13344, __c417, 0) as any as S.Schema<CreateAdLiftTestAdLiftTestSurveyRequest>,
-  output: __S(13347, __c417, 3) as any as S.Schema<CreateAdLiftTestAdLiftTestSurveyResponse>,
+  input: __S(13568, __c424, 0) as any as S.Schema<CreateAdLiftTestAdLiftTestSurveyRequest>,
+  output: __S(13571, __c424, 3) as any as S.Schema<CreateAdLiftTestAdLiftTestSurveyResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12049,7 +12314,7 @@ export const createAdPageSet: API.OperationMethod<
   CreateAdPageSetError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13376, __c418, 0) as any as S.Schema<CreateAdPageSetRequest>,
+  input: __S(13600, __c425, 0) as any as S.Schema<CreateAdPageSetRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateAdPageSetResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12067,7 +12332,7 @@ export const createAdPublisherRestriction: API.OperationMethod<
   CreateAdPublisherRestrictionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13408, __c419, 0) as any as S.Schema<CreateAdPublisherRestrictionRequest>,
+  input: __S(13632, __c426, 0) as any as S.Schema<CreateAdPublisherRestrictionRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateAdPublisherRestrictionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12085,7 +12350,7 @@ export const createAdTargetTemplate: API.OperationMethod<
   CreateAdTargetTemplateError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13440, __c420, 0) as any as S.Schema<CreateAdTargetTemplateRequest>,
+  input: __S(13664, __c427, 0) as any as S.Schema<CreateAdTargetTemplateRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateAdTargetTemplateResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12103,7 +12368,7 @@ export const createBoostTargetingCriteria: API.OperationMethod<
   CreateBoostTargetingCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13472, __c421, 0) as any as S.Schema<CreateBoostTargetingCriteriaRequest>,
+  input: __S(13696, __c428, 0) as any as S.Schema<CreateBoostTargetingCriteriaRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateBoostTargetingCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12121,7 +12386,7 @@ export const createConversationAd: API.OperationMethod<
   CreateConversationAdError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13536, __c423, 0) as any as S.Schema<CreateConversationAdRequest>,
+  input: __S(13760, __c430, 0) as any as S.Schema<CreateConversationAdRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateConversationAdResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12140,8 +12405,8 @@ export const createConversationAdSponsoredMessageContent: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13570,
-    __c424,
+    13794,
+    __c431,
     2,
   ) as any as S.Schema<CreateConversationAdSponsoredMessageContentRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateConversationAdSponsoredMessageContentResponse>,
@@ -12161,8 +12426,8 @@ export const createConversion: API.OperationMethod<
   CreateConversionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13600, __c425, 0) as any as S.Schema<CreateConversionRequest>,
-  output: __S(13601, __c425, 1) as any as S.Schema<CreateConversionResponse>,
+  input: __S(13824, __c432, 0) as any as S.Schema<CreateConversionRequest>,
+  output: __S(13825, __c432, 1) as any as S.Schema<CreateConversionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12179,7 +12444,7 @@ export const createConversionEvent: API.OperationMethod<
   CreateConversionEventError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13793, __c431, 1) as any as S.Schema<CreateConversionEventRequest>,
+  input: __S(14017, __c438, 1) as any as S.Schema<CreateConversionEventRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateConversionEventResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12197,7 +12462,7 @@ export const createCreative: API.OperationMethod<
   CreateCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13828, __c432, 4) as any as S.Schema<CreateCreativeRequest>,
+  input: __S(14052, __c439, 4) as any as S.Schema<CreateCreativeRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12215,7 +12480,7 @@ export const createCredibilitySignalV2: API.OperationMethod<
   CreateCredibilitySignalV2Error,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13856, __c433, 0) as any as S.Schema<CreateCredibilitySignalV2Request>,
+  input: __S(14080, __c440, 0) as any as S.Schema<CreateCredibilitySignalV2Request>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateCredibilitySignalV2Response>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12233,7 +12498,7 @@ export const createDmpSegment: API.OperationMethod<
   CreateDmpSegmentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13890, __c434, 2) as any as S.Schema<CreateDmpSegmentRequest>,
+  input: __S(14114, __c441, 2) as any as S.Schema<CreateDmpSegmentRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12252,8 +12517,8 @@ export const createDmpSegmentBusinessObjectiveBasedAudience: API.OperationMethod
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    13920,
-    __c435,
+    14144,
+    __c442,
     0,
   ) as any as S.Schema<CreateDmpSegmentBusinessObjectiveBasedAudienceRequest>,
   output: __S(
@@ -12277,7 +12542,7 @@ export const createDmpSegmentCompany: API.OperationMethod<
   CreateDmpSegmentCompanyError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13952, __c436, 0) as any as S.Schema<CreateDmpSegmentCompanyRequest>,
+  input: __S(14176, __c443, 0) as any as S.Schema<CreateDmpSegmentCompanyRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentCompanyResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12295,7 +12560,7 @@ export const createDmpSegmentDestination: API.OperationMethod<
   CreateDmpSegmentDestinationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13984, __c437, 0) as any as S.Schema<CreateDmpSegmentDestinationRequest>,
+  input: __S(14208, __c444, 0) as any as S.Schema<CreateDmpSegmentDestinationRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentDestinationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12313,7 +12578,7 @@ export const createDmpSegmentEngagementRule: API.OperationMethod<
   CreateDmpSegmentEngagementRuleError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14016, __c438, 0) as any as S.Schema<CreateDmpSegmentEngagementRuleRequest>,
+  input: __S(14240, __c445, 0) as any as S.Schema<CreateDmpSegmentEngagementRuleRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentEngagementRuleResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12331,7 +12596,7 @@ export const createDmpSegmentListUpload: API.OperationMethod<
   CreateDmpSegmentListUploadError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14048, __c439, 0) as any as S.Schema<CreateDmpSegmentListUploadRequest>,
+  input: __S(14272, __c446, 0) as any as S.Schema<CreateDmpSegmentListUploadRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentListUploadResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12349,7 +12614,7 @@ export const createDmpSegmentUser: API.OperationMethod<
   CreateDmpSegmentUserError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14080, __c440, 0) as any as S.Schema<CreateDmpSegmentUserRequest>,
+  input: __S(14304, __c447, 0) as any as S.Schema<CreateDmpSegmentUserRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateDmpSegmentUserResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12367,8 +12632,8 @@ export const createEvent: API.OperationMethod<
   CreateEventError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14277, __c446, 5) as any as S.Schema<CreateEventRequest>,
-  output: __S(14283, __c446, 11) as any as S.Schema<CreateEventResponse>,
+  input: __S(14501, __c453, 5) as any as S.Schema<CreateEventRequest>,
+  output: __S(14507, __c453, 11) as any as S.Schema<CreateEventResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12385,8 +12650,8 @@ export const createGlobalPublisherList: API.OperationMethod<
   CreateGlobalPublisherListError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14368, __c449, 0) as any as S.Schema<CreateGlobalPublisherListRequest>,
-  output: __S(14369, __c449, 1) as any as S.Schema<CreateGlobalPublisherListResponse>,
+  input: __S(14592, __c456, 0) as any as S.Schema<CreateGlobalPublisherListRequest>,
+  output: __S(14593, __c456, 1) as any as S.Schema<CreateGlobalPublisherListResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12403,8 +12668,8 @@ export const createInlineAdAccountCreative: API.OperationMethod<
   CreateInlineAdAccountCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14432, __c451, 0) as any as S.Schema<CreateInlineAdAccountCreativeRequest>,
-  output: __S(14439, __c451, 7) as any as S.Schema<CreateInlineAdAccountCreativeResponse>,
+  input: __S(14656, __c458, 0) as any as S.Schema<CreateInlineAdAccountCreativeRequest>,
+  output: __S(14663, __c458, 7) as any as S.Schema<CreateInlineAdAccountCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12421,8 +12686,8 @@ export const createInlineCreative: API.OperationMethod<
   CreateInlineCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14464, __c452, 0) as any as S.Schema<CreateInlineCreativeRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<CreateInlineCreativeResponse>,
+  input: __S(14816, __c463, 0) as any as S.Schema<CreateInlineCreativeRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<CreateInlineCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12439,7 +12704,7 @@ export const createInMailContent: API.OperationMethod<
   CreateInMailContentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14500, __c453, 4) as any as S.Schema<CreateInMailContentRequest>,
+  input: __S(14852, __c464, 4) as any as S.Schema<CreateInMailContentRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateInMailContentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12457,7 +12722,7 @@ export const createInsightTag: API.OperationMethod<
   CreateInsightTagError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14528, __c454, 0) as any as S.Schema<CreateInsightTagRequest>,
+  input: __S(14880, __c465, 0) as any as S.Schema<CreateInsightTagRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateInsightTagResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12475,7 +12740,7 @@ export const createInsightTagDomain: API.OperationMethod<
   CreateInsightTagDomainError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14562, __c455, 2) as any as S.Schema<CreateInsightTagDomainRequest>,
+  input: __S(14914, __c466, 2) as any as S.Schema<CreateInsightTagDomainRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateInsightTagDomainResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12493,7 +12758,7 @@ export const createLeadForm: API.OperationMethod<
   CreateLeadFormError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14629, __c457, 5) as any as S.Schema<CreateLeadFormRequest>,
+  input: __S(14981, __c468, 5) as any as S.Schema<CreateLeadFormRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateLeadFormResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12511,7 +12776,7 @@ export const createLeadNotification: API.OperationMethod<
   CreateLeadNotificationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14689, __c459, 1) as any as S.Schema<CreateLeadNotificationRequest>,
+  input: __S(15041, __c470, 1) as any as S.Schema<CreateLeadNotificationRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateLeadNotificationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12529,8 +12794,8 @@ export const createLiveVideo: API.OperationMethod<
   CreateLiveVideoError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14752, __c461, 0) as any as S.Schema<CreateLiveVideoRequest>,
-  output: __S(14755, __c461, 3) as any as S.Schema<CreateLiveVideoResponse>,
+  input: __S(15107, __c472, 3) as any as S.Schema<CreateLiveVideoRequest>,
+  output: __S(15108, __c472, 4) as any as S.Schema<CreateLiveVideoResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12547,7 +12812,7 @@ export const createMediaPlan: API.OperationMethod<
   CreateMediaPlanError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14816, __c463, 0) as any as S.Schema<CreateMediaPlanRequest>,
+  input: __S(15168, __c474, 0) as any as S.Schema<CreateMediaPlanRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateMediaPlanResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12565,8 +12830,8 @@ export const createPost: API.OperationMethod<
   CreatePostError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14894, __c465, 14) as any as S.Schema<CreatePostRequest>,
-  output: __S(14896, __c465, 16) as any as S.Schema<CreatePostResponse>,
+  input: __S(15202, __c475, 2) as any as S.Schema<CreatePostRequest>,
+  output: __S(15204, __c475, 4) as any as S.Schema<CreatePostResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12583,8 +12848,8 @@ export const createProfileComponent: API.OperationMethod<
   CreateProfileComponentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14976, __c468, 0) as any as S.Schema<CreateProfileComponentRequest>,
-  output: __S(1058, __c33, 2) as any as S.Schema<CreateProfileComponentResponse>,
+  input: __S(15264, __c477, 0) as any as S.Schema<CreateProfileComponentRequest>,
+  output: __S(1159, __c36, 7) as any as S.Schema<CreateProfileComponentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12601,8 +12866,8 @@ export const createReaction: API.OperationMethod<
   CreateReactionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15008, __c469, 0) as any as S.Schema<CreateReactionRequest>,
-  output: __S(15009, __c469, 1) as any as S.Schema<CreateReactionResponse>,
+  input: __S(15296, __c478, 0) as any as S.Schema<CreateReactionRequest>,
+  output: __S(15297, __c478, 1) as any as S.Schema<CreateReactionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12619,7 +12884,7 @@ export const createShare: API.OperationMethod<
   CreateShareError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15047, __c470, 7) as any as S.Schema<CreateShareRequest>,
+  input: __S(15335, __c479, 7) as any as S.Schema<CreateShareRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateShareResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12637,8 +12902,8 @@ export const createSocialActionComment: API.OperationMethod<
   CreateSocialActionCommentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15074, __c471, 2) as any as S.Schema<CreateSocialActionCommentRequest>,
-  output: __S(15089, __c471, 17) as any as S.Schema<CreateSocialActionCommentResponse>,
+  input: __S(15362, __c480, 2) as any as S.Schema<CreateSocialActionCommentRequest>,
+  output: __S(15377, __c480, 17) as any as S.Schema<CreateSocialActionCommentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12655,8 +12920,8 @@ export const createSocialActionLike: API.OperationMethod<
   CreateSocialActionLikeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15328, __c479, 0) as any as S.Schema<CreateSocialActionLikeRequest>,
-  output: __S(15329, __c479, 1) as any as S.Schema<CreateSocialActionLikeResponse>,
+  input: __S(15616, __c488, 0) as any as S.Schema<CreateSocialActionLikeRequest>,
+  output: __S(15617, __c488, 1) as any as S.Schema<CreateSocialActionLikeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12673,7 +12938,7 @@ export const createThirdPartyTrackingTag: API.OperationMethod<
   CreateThirdPartyTrackingTagError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15360, __c480, 0) as any as S.Schema<CreateThirdPartyTrackingTagRequest>,
+  input: __S(15648, __c489, 0) as any as S.Schema<CreateThirdPartyTrackingTagRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateThirdPartyTrackingTagResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12691,7 +12956,7 @@ export const createUgcPost: API.OperationMethod<
   CreateUgcPostError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15399, __c481, 7) as any as S.Schema<CreateUgcPostRequest>,
+  input: __S(15687, __c490, 7) as any as S.Schema<CreateUgcPostRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<CreateUgcPostResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
@@ -12709,8 +12974,8 @@ export const deleteAdAccountAdCampaign: API.OperationMethod<
   DeleteAdAccountAdCampaignError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15456, __c483, 0) as any as S.Schema<DeleteAdAccountAdCampaignRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteAdAccountAdCampaignResponse>,
+  input: __S(15712, __c491, 0) as any as S.Schema<DeleteAdAccountAdCampaignRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteAdAccountAdCampaignResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12728,7 +12993,7 @@ export const deleteAdAccountAdCampaignGroup: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<DeleteAdAccountAdCampaignGroupRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteAdAccountAdCampaignGroupResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteAdAccountAdCampaignGroupResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12746,7 +13011,7 @@ export const deleteAdAccountCreative: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<DeleteAdAccountCreativeRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteAdAccountCreativeResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteAdAccountCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12764,7 +13029,7 @@ export const deleteAdExperiment: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeleteAdExperimentRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteAdExperimentResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteAdExperimentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12782,7 +13047,7 @@ export const deleteAdLiftTest: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteAdLiftTestRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteAdLiftTestResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteAdLiftTestResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12800,7 +13065,7 @@ export const deleteAdTargetTemplate: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeleteAdTargetTemplateRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteAdTargetTemplateResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteAdTargetTemplateResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12818,7 +13083,7 @@ export const deleteBoostTargetingCriteria: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteBoostTargetingCriteriaRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteBoostTargetingCriteriaResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteBoostTargetingCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12836,7 +13101,7 @@ export const deleteCampaignConversion: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<DeleteCampaignConversionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteCampaignConversionResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteCampaignConversionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12854,7 +13119,7 @@ export const deleteCreative: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<DeleteCreativeRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteCreativeResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12872,7 +13137,7 @@ export const deleteCredibilitySignalV2: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<DeleteCredibilitySignalV2Request>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteCredibilitySignalV2Response>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteCredibilitySignalV2Response>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12890,7 +13155,7 @@ export const deleteDmpSegment: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<DeleteDmpSegmentRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteDmpSegmentResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteDmpSegmentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12913,8 +13178,8 @@ export const deleteDmpSegmentBusinessObjectiveBasedAudience: API.OperationMethod
     0,
   ) as any as S.Schema<DeleteDmpSegmentBusinessObjectiveBasedAudienceRequest>,
   output: __S(
-    1632,
-    __c51,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<DeleteDmpSegmentBusinessObjectiveBasedAudienceResponse>,
   errors: [],
@@ -12934,7 +13199,7 @@ export const deleteDmpSegmentEngagementRule: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<DeleteDmpSegmentEngagementRuleRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteDmpSegmentEngagementRuleResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteDmpSegmentEngagementRuleResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12952,7 +13217,7 @@ export const deleteDmpSegmentListUpload: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<DeleteDmpSegmentListUploadRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteDmpSegmentListUploadResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteDmpSegmentListUploadResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12970,7 +13235,7 @@ export const deleteEventSubscription: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<DeleteEventSubscriptionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteEventSubscriptionResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteEventSubscriptionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -12988,7 +13253,7 @@ export const deleteLeadNotification: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<DeleteLeadNotificationRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteLeadNotificationResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteLeadNotificationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13006,7 +13271,7 @@ export const deleteMemberBoostCampaign: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<DeleteMemberBoostCampaignRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteMemberBoostCampaignResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteMemberBoostCampaignResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13024,7 +13289,7 @@ export const deleteOrganizationBoostCampaign: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<DeleteOrganizationBoostCampaignRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteOrganizationBoostCampaignResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteOrganizationBoostCampaignResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13042,7 +13307,7 @@ export const deleteOrganizationBoostManage: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<DeleteOrganizationBoostManageRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteOrganizationBoostManageResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteOrganizationBoostManageResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13060,7 +13325,7 @@ export const deletePost: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<DeletePostRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeletePostResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeletePostResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13078,7 +13343,7 @@ export const deleteReaction: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<DeleteReactionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteReactionResponse>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteReactionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13095,8 +13360,8 @@ export const deleteSocialActionComment: API.OperationMethod<
   DeleteSocialActionCommentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteSocialActionCommentRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteSocialActionCommentResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteSocialActionCommentRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteSocialActionCommentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13113,8 +13378,8 @@ export const deleteSocialActionLike: API.OperationMethod<
   DeleteSocialActionLikeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteSocialActionLikeRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteSocialActionLikeResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteSocialActionLikeRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteSocialActionLikeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13131,8 +13396,8 @@ export const deleteThirdPartyTrackingTag: API.OperationMethod<
   DeleteThirdPartyTrackingTagError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DeleteThirdPartyTrackingTagRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<DeleteThirdPartyTrackingTagResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DeleteThirdPartyTrackingTagRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<DeleteThirdPartyTrackingTagResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13149,8 +13414,8 @@ export const endLiveAssetAction: API.OperationMethod<
   EndLiveAssetActionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<EndLiveAssetActionRequest>,
-  output: __S(1191, __c37, 7) as any as S.Schema<EndLiveAssetActionResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<EndLiveAssetActionRequest>,
+  output: __S(1350, __c42, 6) as any as S.Schema<EndLiveAssetActionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13167,8 +13432,8 @@ export const finalizeUploadVideo: API.OperationMethod<
   FinalizeUploadVideoError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1249, __c39, 1) as any as S.Schema<FinalizeUploadVideoRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FinalizeUploadVideoResponse>,
+  input: __S(1441, __c45, 1) as any as S.Schema<FinalizeUploadVideoRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FinalizeUploadVideoResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13185,8 +13450,8 @@ export const findAccountIntelligenceByAccount: API.OperationMethod<
   FindAccountIntelligenceByAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1281, __c40, 1) as any as S.Schema<FindAccountIntelligenceByAccountRequest>,
-  output: __S(1284, __c40, 4) as any as S.Schema<FindAccountIntelligenceByAccountResponse>,
+  input: __S(1473, __c46, 1) as any as S.Schema<FindAccountIntelligenceByAccountRequest>,
+  output: __S(1476, __c46, 4) as any as S.Schema<FindAccountIntelligenceByAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13203,8 +13468,8 @@ export const findAdAccountAdCampaignGroupsBySearch: API.OperationMethod<
   FindAdAccountAdCampaignGroupsBySearchError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1377, __c43, 1) as any as S.Schema<FindAdAccountAdCampaignGroupsBySearchRequest>,
-  output: __S(1380, __c43, 4) as any as S.Schema<FindAdAccountAdCampaignGroupsBySearchResponse>,
+  input: __S(1569, __c49, 1) as any as S.Schema<FindAdAccountAdCampaignGroupsBySearchRequest>,
+  output: __S(1572, __c49, 4) as any as S.Schema<FindAdAccountAdCampaignGroupsBySearchResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13221,8 +13486,8 @@ export const findAdAccountAdCampaignsBySearch: API.OperationMethod<
   FindAdAccountAdCampaignsBySearchError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1473, __c46, 1) as any as S.Schema<FindAdAccountAdCampaignsBySearchRequest>,
-  output: __S(1478, __c46, 6) as any as S.Schema<FindAdAccountAdCampaignsBySearchResponse>,
+  input: __S(1665, __c52, 1) as any as S.Schema<FindAdAccountAdCampaignsBySearchRequest>,
+  output: __S(1670, __c52, 6) as any as S.Schema<FindAdAccountAdCampaignsBySearchResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13239,8 +13504,8 @@ export const findAdAccountAdCreativesBySearch: API.OperationMethod<
   FindAdAccountAdCreativesBySearchError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<FindAdAccountAdCreativesBySearchRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindAdAccountAdCreativesBySearchResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<FindAdAccountAdCreativesBySearchRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindAdAccountAdCreativesBySearchResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13257,8 +13522,8 @@ export const findAdAccountCreativesByCriteria: API.OperationMethod<
   FindAdAccountCreativesByCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<FindAdAccountCreativesByCriteriaRequest>,
-  output: __S(1539, __c48, 3) as any as S.Schema<FindAdAccountCreativesByCriteriaResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<FindAdAccountCreativesByCriteriaRequest>,
+  output: __S(1731, __c54, 3) as any as S.Schema<FindAdAccountCreativesByCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13275,8 +13540,8 @@ export const findAdAccountsBySearch: API.OperationMethod<
   FindAdAccountsBySearchError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1665, __c52, 1) as any as S.Schema<FindAdAccountsBySearchRequest>,
-  output: __S(1668, __c52, 4) as any as S.Schema<FindAdAccountsBySearchResponse>,
+  input: __S(1857, __c58, 1) as any as S.Schema<FindAdAccountsBySearchRequest>,
+  output: __S(1860, __c58, 4) as any as S.Schema<FindAdAccountsBySearchResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13293,8 +13558,8 @@ export const findAdAccountUsersByAccounts: API.OperationMethod<
   FindAdAccountUsersByAccountsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<FindAdAccountUsersByAccountsRequest>,
-  output: __S(1699, __c53, 3) as any as S.Schema<FindAdAccountUsersByAccountsResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<FindAdAccountUsersByAccountsRequest>,
+  output: __S(1891, __c59, 3) as any as S.Schema<FindAdAccountUsersByAccountsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13311,8 +13576,8 @@ export const findAdAccountUsersByAuthenticatedUser: API.OperationMethod<
   FindAdAccountUsersByAuthenticatedUserError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<FindAdAccountUsersByAuthenticatedUserRequest>,
-  output: __S(1731, __c54, 3) as any as S.Schema<FindAdAccountUsersByAuthenticatedUserResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<FindAdAccountUsersByAuthenticatedUserRequest>,
+  output: __S(1923, __c60, 3) as any as S.Schema<FindAdAccountUsersByAuthenticatedUserResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13329,8 +13594,8 @@ export const findAdAnalyticsByAnalytics: API.OperationMethod<
   FindAdAnalyticsByAnalyticsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<FindAdAnalyticsByAnalyticsRequest>,
-  output: __S(1795, __c56, 3) as any as S.Schema<FindAdAnalyticsByAnalyticsResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<FindAdAnalyticsByAnalyticsRequest>,
+  output: __S(1987, __c62, 3) as any as S.Schema<FindAdAnalyticsByAnalyticsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13347,8 +13612,8 @@ export const findAdAnalyticsByAttributedRevenueMetrics: API.OperationMethod<
   FindAdAnalyticsByAttributedRevenueMetricsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<FindAdAnalyticsByAttributedRevenueMetricsRequest>,
-  output: __S(1892, __c59, 4) as any as S.Schema<FindAdAnalyticsByAttributedRevenueMetricsResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<FindAdAnalyticsByAttributedRevenueMetricsRequest>,
+  output: __S(2084, __c65, 4) as any as S.Schema<FindAdAnalyticsByAttributedRevenueMetricsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13365,8 +13630,8 @@ export const findAdAnalyticsByStatistics: API.OperationMethod<
   FindAdAnalyticsByStatisticsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1985, __c62, 1) as any as S.Schema<FindAdAnalyticsByStatisticsRequest>,
-  output: __S(1988, __c62, 4) as any as S.Schema<FindAdAnalyticsByStatisticsResponse>,
+  input: __S(2177, __c68, 1) as any as S.Schema<FindAdAnalyticsByStatisticsRequest>,
+  output: __S(2180, __c68, 4) as any as S.Schema<FindAdAnalyticsByStatisticsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13383,8 +13648,8 @@ export const findAdBudgetPricingByCriteria: API.OperationMethod<
   FindAdBudgetPricingByCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<FindAdBudgetPricingByCriteriaRequest>,
-  output: __S(2022, __c63, 6) as any as S.Schema<FindAdBudgetPricingByCriteriaResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<FindAdBudgetPricingByCriteriaRequest>,
+  output: __S(2214, __c69, 6) as any as S.Schema<FindAdBudgetPricingByCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13401,8 +13666,8 @@ export const findAdBudgetPricingByCriteriaV2: API.OperationMethod<
   FindAdBudgetPricingByCriteriaV2Error,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<FindAdBudgetPricingByCriteriaV2Request>,
-  output: __S(2053, __c64, 5) as any as S.Schema<FindAdBudgetPricingByCriteriaV2Response>,
+  input: __S(2240, __c70, 0) as any as S.Schema<FindAdBudgetPricingByCriteriaV2Request>,
+  output: __S(2245, __c70, 5) as any as S.Schema<FindAdBudgetPricingByCriteriaV2Response>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13419,8 +13684,8 @@ export const findAdExperimentResultsBySearch: API.OperationMethod<
   FindAdExperimentResultsBySearchError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2113, __c66, 1) as any as S.Schema<FindAdExperimentResultsBySearchRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindAdExperimentResultsBySearchResponse>,
+  input: __S(2305, __c72, 1) as any as S.Schema<FindAdExperimentResultsBySearchRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindAdExperimentResultsBySearchResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13437,8 +13702,8 @@ export const findAdExperimentResultsBySearchByCriteria: API.OperationMethod<
   FindAdExperimentResultsBySearchByCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2145, __c67, 1) as any as S.Schema<FindAdExperimentResultsBySearchByCriteriaRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindAdExperimentResultsBySearchByCriteriaResponse>,
+  input: __S(2337, __c73, 1) as any as S.Schema<FindAdExperimentResultsBySearchByCriteriaRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindAdExperimentResultsBySearchByCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13455,8 +13720,8 @@ export const findAdExperimentsBySearch: API.OperationMethod<
   FindAdExperimentsBySearchError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2211, __c69, 3) as any as S.Schema<FindAdExperimentsBySearchRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindAdExperimentsBySearchResponse>,
+  input: __S(2403, __c75, 3) as any as S.Schema<FindAdExperimentsBySearchRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindAdExperimentsBySearchResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13473,8 +13738,8 @@ export const findAdLiftTestBenchmarkByAdLiftTest: API.OperationMethod<
   FindAdLiftTestBenchmarkByAdLiftTestError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<FindAdLiftTestBenchmarkByAdLiftTestRequest>,
-  output: __S(2245, __c70, 5) as any as S.Schema<FindAdLiftTestBenchmarkByAdLiftTestResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<FindAdLiftTestBenchmarkByAdLiftTestRequest>,
+  output: __S(2437, __c76, 5) as any as S.Schema<FindAdLiftTestBenchmarkByAdLiftTestResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13491,8 +13756,8 @@ export const findAdLiftTestResultsByAdLiftTests: API.OperationMethod<
   FindAdLiftTestResultsByAdLiftTestsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<FindAdLiftTestResultsByAdLiftTestsRequest>,
-  output: __S(2313, __c72, 9) as any as S.Schema<FindAdLiftTestResultsByAdLiftTestsResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<FindAdLiftTestResultsByAdLiftTestsRequest>,
+  output: __S(2505, __c78, 9) as any as S.Schema<FindAdLiftTestResultsByAdLiftTestsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13509,8 +13774,8 @@ export const findAdLiftTestsByCriteria: API.OperationMethod<
   FindAdLiftTestsByCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<FindAdLiftTestsByCriteriaRequest>,
-  output: __S(2371, __c74, 3) as any as S.Schema<FindAdLiftTestsByCriteriaResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<FindAdLiftTestsByCriteriaRequest>,
+  output: __S(2563, __c80, 3) as any as S.Schema<FindAdLiftTestsByCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13527,8 +13792,8 @@ export const findAdPreviewsByCreative: API.OperationMethod<
   FindAdPreviewsByCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<FindAdPreviewsByCreativeRequest>,
-  output: __S(2435, __c76, 3) as any as S.Schema<FindAdPreviewsByCreativeResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<FindAdPreviewsByCreativeRequest>,
+  output: __S(2627, __c82, 3) as any as S.Schema<FindAdPreviewsByCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13545,8 +13810,8 @@ export const findAdPublisherRestrictionsByEntity: API.OperationMethod<
   FindAdPublisherRestrictionsByEntityError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<FindAdPublisherRestrictionsByEntityRequest>,
-  output: __S(2499, __c78, 3) as any as S.Schema<FindAdPublisherRestrictionsByEntityResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<FindAdPublisherRestrictionsByEntityRequest>,
+  output: __S(2691, __c84, 3) as any as S.Schema<FindAdPublisherRestrictionsByEntityResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13563,8 +13828,8 @@ export const findAdSegmentsByAccounts: API.OperationMethod<
   FindAdSegmentsByAccountsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<FindAdSegmentsByAccountsRequest>,
-  output: __S(2561, __c80, 1) as any as S.Schema<FindAdSegmentsByAccountsResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<FindAdSegmentsByAccountsRequest>,
+  output: __S(2753, __c86, 1) as any as S.Schema<FindAdSegmentsByAccountsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13581,8 +13846,8 @@ export const findAdSupplyForecastsByCriteria: API.OperationMethod<
   FindAdSupplyForecastsByCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<FindAdSupplyForecastsByCriteriaRequest>,
-  output: __S(2597, __c81, 5) as any as S.Schema<FindAdSupplyForecastsByCriteriaResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<FindAdSupplyForecastsByCriteriaRequest>,
+  output: __S(2789, __c87, 5) as any as S.Schema<FindAdSupplyForecastsByCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13599,8 +13864,8 @@ export const findAdSupplyForecastsByCriteriaV2: API.OperationMethod<
   FindAdSupplyForecastsByCriteriaV2Error,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2626, __c82, 2) as any as S.Schema<FindAdSupplyForecastsByCriteriaV2Request>,
-  output: __S(2629, __c82, 5) as any as S.Schema<FindAdSupplyForecastsByCriteriaV2Response>,
+  input: __S(2818, __c88, 2) as any as S.Schema<FindAdSupplyForecastsByCriteriaV2Request>,
+  output: __S(2821, __c88, 5) as any as S.Schema<FindAdSupplyForecastsByCriteriaV2Response>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13617,8 +13882,8 @@ export const findAdTargetingEntitiesByAdTargetingFacet: API.OperationMethod<
   FindAdTargetingEntitiesByAdTargetingFacetError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<FindAdTargetingEntitiesByAdTargetingFacetRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindAdTargetingEntitiesByAdTargetingFacetResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<FindAdTargetingEntitiesByAdTargetingFacetRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindAdTargetingEntitiesByAdTargetingFacetResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13635,8 +13900,8 @@ export const findAdTargetingEntitiesBySimilarEntities: API.OperationMethod<
   FindAdTargetingEntitiesBySimilarEntitiesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<FindAdTargetingEntitiesBySimilarEntitiesRequest>,
-  output: __S(2721, __c85, 1) as any as S.Schema<FindAdTargetingEntitiesBySimilarEntitiesResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<FindAdTargetingEntitiesBySimilarEntitiesRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<FindAdTargetingEntitiesBySimilarEntitiesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13653,8 +13918,8 @@ export const findAdTargetingEntitiesByTypeahead: API.OperationMethod<
   FindAdTargetingEntitiesByTypeaheadError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<FindAdTargetingEntitiesByTypeaheadRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<FindAdTargetingEntitiesByTypeaheadResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<FindAdTargetingEntitiesByTypeaheadRequest>,
+  output: __S(3008, __c94, 0) as any as S.Schema<FindAdTargetingEntitiesByTypeaheadResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13671,8 +13936,8 @@ export const findAdTargetingEntitiesByTYPEAHEAD: API.OperationMethod<
   FindAdTargetingEntitiesByTYPEAHEADError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<FindAdTargetingEntitiesByTYPEAHEADRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<FindAdTargetingEntitiesByTYPEAHEADResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<FindAdTargetingEntitiesByTYPEAHEADRequest>,
+  output: __S(3008, __c94, 0) as any as S.Schema<FindAdTargetingEntitiesByTYPEAHEADResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13689,8 +13954,8 @@ export const findAdTargetingEntitiesByUrns: API.OperationMethod<
   FindAdTargetingEntitiesByUrnsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<FindAdTargetingEntitiesByUrnsRequest>,
-  output: __S(2883, __c90, 3) as any as S.Schema<FindAdTargetingEntitiesByUrnsResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<FindAdTargetingEntitiesByUrnsRequest>,
+  output: __S(3075, __c96, 3) as any as S.Schema<FindAdTargetingEntitiesByUrnsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13707,8 +13972,8 @@ export const findAdTargetTemplatesByAccount: API.OperationMethod<
   FindAdTargetTemplatesByAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<FindAdTargetTemplatesByAccountRequest>,
-  output: __S(2914, __c91, 2) as any as S.Schema<FindAdTargetTemplatesByAccountResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<FindAdTargetTemplatesByAccountRequest>,
+  output: __S(3106, __c97, 2) as any as S.Schema<FindAdTargetTemplatesByAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13725,8 +13990,8 @@ export const findAudienceCountsByTargetingCriteria: API.OperationMethod<
   FindAudienceCountsByTargetingCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<FindAudienceCountsByTargetingCriteriaRequest>,
-  output: __S(3010, __c94, 2) as any as S.Schema<FindAudienceCountsByTargetingCriteriaResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<FindAudienceCountsByTargetingCriteriaRequest>,
+  output: __S(3202, __c100, 2) as any as S.Schema<FindAudienceCountsByTargetingCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13743,8 +14008,8 @@ export const findAudienceCountsByTargetingCriteriaV2: API.OperationMethod<
   FindAudienceCountsByTargetingCriteriaV2Error,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<FindAudienceCountsByTargetingCriteriaV2Request>,
-  output: __S(3010, __c94, 2) as any as S.Schema<FindAudienceCountsByTargetingCriteriaV2Response>,
+  input: __S(3232, __c101, 0) as any as S.Schema<FindAudienceCountsByTargetingCriteriaV2Request>,
+  output: __S(3202, __c100, 2) as any as S.Schema<FindAudienceCountsByTargetingCriteriaV2Response>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13761,8 +14026,12 @@ export const findAudienceCountsV2ByTargetingCriteriaV2: API.OperationMethod<
   FindAudienceCountsV2ByTargetingCriteriaV2Error,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3077, __c96, 5) as any as S.Schema<FindAudienceCountsV2ByTargetingCriteriaV2Request>,
-  output: __S(3080, __c96, 8) as any as S.Schema<FindAudienceCountsV2ByTargetingCriteriaV2Response>,
+  input: __S(3269, __c102, 5) as any as S.Schema<FindAudienceCountsV2ByTargetingCriteriaV2Request>,
+  output: __S(
+    3272,
+    __c102,
+    8,
+  ) as any as S.Schema<FindAudienceCountsV2ByTargetingCriteriaV2Response>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13779,8 +14048,8 @@ export const findBoostAnalyticsByBoostAnalytics: API.OperationMethod<
   FindBoostAnalyticsByBoostAnalyticsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<FindBoostAnalyticsByBoostAnalyticsRequest>,
-  output: __S(3110, __c97, 6) as any as S.Schema<FindBoostAnalyticsByBoostAnalyticsResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<FindBoostAnalyticsByBoostAnalyticsRequest>,
+  output: __S(3302, __c103, 6) as any as S.Schema<FindBoostAnalyticsByBoostAnalyticsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13797,8 +14066,8 @@ export const findBoostTargetingCriteriaByAccount: API.OperationMethod<
   FindBoostTargetingCriteriaByAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<FindBoostTargetingCriteriaByAccountRequest>,
-  output: __S(3139, __c98, 3) as any as S.Schema<FindBoostTargetingCriteriaByAccountResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<FindBoostTargetingCriteriaByAccountRequest>,
+  output: __S(3331, __c104, 3) as any as S.Schema<FindBoostTargetingCriteriaByAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13815,8 +14084,8 @@ export const findBrandPageStatisticsByBrand: API.OperationMethod<
   FindBrandPageStatisticsByBrandError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<FindBrandPageStatisticsByBrandRequest>,
-  output: __S(3301, __c103, 5) as any as S.Schema<FindBrandPageStatisticsByBrandResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<FindBrandPageStatisticsByBrandRequest>,
+  output: __S(3493, __c109, 5) as any as S.Schema<FindBrandPageStatisticsByBrandResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13833,8 +14102,8 @@ export const findCampaignConversionsByCampaigns: API.OperationMethod<
   FindCampaignConversionsByCampaignsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<FindCampaignConversionsByCampaignsRequest>,
-  output: __S(3394, __c106, 2) as any as S.Schema<FindCampaignConversionsByCampaignsResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<FindCampaignConversionsByCampaignsRequest>,
+  output: __S(3586, __c112, 2) as any as S.Schema<FindCampaignConversionsByCampaignsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13851,8 +14120,8 @@ export const findConversionsByAccount: API.OperationMethod<
   FindConversionsByAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<FindConversionsByAccountRequest>,
-  output: __S(3427, __c107, 3) as any as S.Schema<FindConversionsByAccountResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<FindConversionsByAccountRequest>,
+  output: __S(3619, __c113, 3) as any as S.Schema<FindConversionsByAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13869,8 +14138,8 @@ export const findCreativesByCriteria: API.OperationMethod<
   FindCreativesByCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<FindCreativesByCriteriaRequest>,
-  output: __S(3462, __c108, 6) as any as S.Schema<FindCreativesByCriteriaResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<FindCreativesByCriteriaRequest>,
+  output: __S(3654, __c114, 6) as any as S.Schema<FindCreativesByCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13887,8 +14156,8 @@ export const findDmpSegmentsByAccount: API.OperationMethod<
   FindDmpSegmentsByAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<FindDmpSegmentsByAccountRequest>,
-  output: __S(3525, __c110, 5) as any as S.Schema<FindDmpSegmentsByAccountResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<FindDmpSegmentsByAccountRequest>,
+  output: __S(3717, __c116, 5) as any as S.Schema<FindDmpSegmentsByAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13905,8 +14174,8 @@ export const findEmailAddressByMembers: API.OperationMethod<
   FindEmailAddressByMembersError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<FindEmailAddressByMembersRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindEmailAddressByMembersResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<FindEmailAddressByMembersRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindEmailAddressByMembersResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13923,8 +14192,8 @@ export const findEventsByEventsByOrganizer: API.OperationMethod<
   FindEventsByEventsByOrganizerError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3585, __c112, 1) as any as S.Schema<FindEventsByEventsByOrganizerRequest>,
-  output: __S(3591, __c112, 7) as any as S.Schema<FindEventsByEventsByOrganizerResponse>,
+  input: __S(3777, __c118, 1) as any as S.Schema<FindEventsByEventsByOrganizerRequest>,
+  output: __S(3783, __c118, 7) as any as S.Schema<FindEventsByEventsByOrganizerResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -13942,13 +14211,13 @@ export const findEventsByOrganizerLeadGenFormEnabledEvents: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3616,
-    __c113,
+    3808,
+    __c119,
     0,
   ) as any as S.Schema<FindEventsByOrganizerLeadGenFormEnabledEventsRequest>,
   output: __S(
-    3620,
-    __c113,
+    3812,
+    __c119,
     4,
   ) as any as S.Schema<FindEventsByOrganizerLeadGenFormEnabledEventsResponse>,
   errors: [],
@@ -13968,13 +14237,13 @@ export const findEventSubscriptionsBySubscriberAndEventType: API.OperationMethod
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3680,
-    __c115,
+    3872,
+    __c121,
     0,
   ) as any as S.Schema<FindEventSubscriptionsBySubscriberAndEventTypeRequest>,
   output: __S(
-    1632,
-    __c51,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<FindEventSubscriptionsBySubscriberAndEventTypeResponse>,
   errors: [],
@@ -13993,8 +14262,8 @@ export const findGeoTypeaheadBySearch: API.OperationMethod<
   FindGeoTypeaheadBySearchError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<FindGeoTypeaheadBySearchRequest>,
-  output: __S(3718, __c116, 6) as any as S.Schema<FindGeoTypeaheadBySearchResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<FindGeoTypeaheadBySearchRequest>,
+  output: __S(3910, __c122, 6) as any as S.Schema<FindGeoTypeaheadBySearchResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14011,8 +14280,8 @@ export const findImagesByAssociatedAccount: API.OperationMethod<
   FindImagesByAssociatedAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<FindImagesByAssociatedAccountRequest>,
-  output: __S(3813, __c119, 5) as any as S.Schema<FindImagesByAssociatedAccountResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<FindImagesByAssociatedAccountRequest>,
+  output: __S(4037, __c126, 5) as any as S.Schema<FindImagesByAssociatedAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14029,8 +14298,8 @@ export const findInsightTagDomainsByAccount: API.OperationMethod<
   FindInsightTagDomainsByAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<FindInsightTagDomainsByAccountRequest>,
-  output: __S(3874, __c121, 2) as any as S.Schema<FindInsightTagDomainsByAccountResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<FindInsightTagDomainsByAccountRequest>,
+  output: __S(4098, __c128, 2) as any as S.Schema<FindInsightTagDomainsByAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14047,8 +14316,8 @@ export const findInsightTagsByAccount: API.OperationMethod<
   FindInsightTagsByAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<FindInsightTagsByAccountRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindInsightTagsByAccountResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<FindInsightTagsByAccountRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindInsightTagsByAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14065,8 +14334,8 @@ export const findInsightTagsPermissionByAccount: API.OperationMethod<
   FindInsightTagsPermissionByAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<FindInsightTagsPermissionByAccountRequest>,
-  output: __S(3939, __c123, 3) as any as S.Schema<FindInsightTagsPermissionByAccountResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<FindInsightTagsPermissionByAccountRequest>,
+  output: __S(4163, __c130, 3) as any as S.Schema<FindInsightTagsPermissionByAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14083,8 +14352,8 @@ export const findLeadFormResponsesByOwner: API.OperationMethod<
   FindLeadFormResponsesByOwnerError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<FindLeadFormResponsesByOwnerRequest>,
-  output: __S(3970, __c124, 2) as any as S.Schema<FindLeadFormResponsesByOwnerResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<FindLeadFormResponsesByOwnerRequest>,
+  output: __S(4194, __c131, 2) as any as S.Schema<FindLeadFormResponsesByOwnerResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14101,8 +14370,8 @@ export const findLeadFormsByOwner: API.OperationMethod<
   FindLeadFormsByOwnerError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<FindLeadFormsByOwnerRequest>,
-  output: __S(4002, __c125, 2) as any as S.Schema<FindLeadFormsByOwnerResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<FindLeadFormsByOwnerRequest>,
+  output: __S(4226, __c132, 2) as any as S.Schema<FindLeadFormsByOwnerResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14119,8 +14388,8 @@ export const findLeadNotificationsByCriteria: API.OperationMethod<
   FindLeadNotificationsByCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4097, __c128, 1) as any as S.Schema<FindLeadNotificationsByCriteriaRequest>,
-  output: __S(4099, __c128, 3) as any as S.Schema<FindLeadNotificationsByCriteriaResponse>,
+  input: __S(4321, __c135, 1) as any as S.Schema<FindLeadNotificationsByCriteriaRequest>,
+  output: __S(4323, __c135, 3) as any as S.Schema<FindLeadNotificationsByCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14137,8 +14406,8 @@ export const findMediaPlansByGetAllMediaPlans: API.OperationMethod<
   FindMediaPlansByGetAllMediaPlansError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<FindMediaPlansByGetAllMediaPlansRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindMediaPlansByGetAllMediaPlansResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<FindMediaPlansByGetAllMediaPlansRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindMediaPlansByGetAllMediaPlansResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14155,8 +14424,8 @@ export const findMemberBoostStatusByBoostStatus: API.OperationMethod<
   FindMemberBoostStatusByBoostStatusError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<FindMemberBoostStatusByBoostStatusRequest>,
-  output: __S(4194, __c131, 2) as any as S.Schema<FindMemberBoostStatusByBoostStatusResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<FindMemberBoostStatusByBoostStatusRequest>,
+  output: __S(4418, __c138, 2) as any as S.Schema<FindMemberBoostStatusByBoostStatusResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14173,8 +14442,8 @@ export const findMemberCreatorPostAnalyticsByEntity: API.OperationMethod<
   FindMemberCreatorPostAnalyticsByEntityError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<FindMemberCreatorPostAnalyticsByEntityRequest>,
-  output: __S(4227, __c132, 3) as any as S.Schema<FindMemberCreatorPostAnalyticsByEntityResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<FindMemberCreatorPostAnalyticsByEntityRequest>,
+  output: __S(4451, __c139, 3) as any as S.Schema<FindMemberCreatorPostAnalyticsByEntityResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14191,8 +14460,8 @@ export const findMemberCreatorPostAnalyticsByMe: API.OperationMethod<
   FindMemberCreatorPostAnalyticsByMeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<FindMemberCreatorPostAnalyticsByMeRequest>,
-  output: __S(4355, __c136, 3) as any as S.Schema<FindMemberCreatorPostAnalyticsByMeResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<FindMemberCreatorPostAnalyticsByMeRequest>,
+  output: __S(4579, __c143, 3) as any as S.Schema<FindMemberCreatorPostAnalyticsByMeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14209,8 +14478,8 @@ export const findMemberCreatorVideoAnalyticsByEntity: API.OperationMethod<
   FindMemberCreatorVideoAnalyticsByEntityError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<FindMemberCreatorVideoAnalyticsByEntityRequest>,
-  output: __S(4387, __c137, 3) as any as S.Schema<FindMemberCreatorVideoAnalyticsByEntityResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<FindMemberCreatorVideoAnalyticsByEntityRequest>,
+  output: __S(4611, __c144, 3) as any as S.Schema<FindMemberCreatorVideoAnalyticsByEntityResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14227,8 +14496,8 @@ export const findMemberFollowersCountByDateRange: API.OperationMethod<
   FindMemberFollowersCountByDateRangeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<FindMemberFollowersCountByDateRangeRequest>,
-  output: __S(4421, __c138, 5) as any as S.Schema<FindMemberFollowersCountByDateRangeResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<FindMemberFollowersCountByDateRangeRequest>,
+  output: __S(4645, __c145, 5) as any as S.Schema<FindMemberFollowersCountByDateRangeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14245,8 +14514,8 @@ export const findMemberFollowersCountByMe: API.OperationMethod<
   FindMemberFollowersCountByMeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<FindMemberFollowersCountByMeRequest>,
-  output: __S(4451, __c139, 3) as any as S.Schema<FindMemberFollowersCountByMeResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<FindMemberFollowersCountByMeRequest>,
+  output: __S(4675, __c146, 3) as any as S.Schema<FindMemberFollowersCountByMeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14263,8 +14532,8 @@ export const findOrganizationAclsByOrganization: API.OperationMethod<
   FindOrganizationAclsByOrganizationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<FindOrganizationAclsByOrganizationRequest>,
-  output: __S(4514, __c141, 2) as any as S.Schema<FindOrganizationAclsByOrganizationResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<FindOrganizationAclsByOrganizationRequest>,
+  output: __S(4738, __c148, 2) as any as S.Schema<FindOrganizationAclsByOrganizationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14281,8 +14550,8 @@ export const findOrganizationAclsByRoleAssignee: API.OperationMethod<
   FindOrganizationAclsByRoleAssigneeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<FindOrganizationAclsByRoleAssigneeRequest>,
-  output: __S(4514, __c141, 2) as any as S.Schema<FindOrganizationAclsByRoleAssigneeResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<FindOrganizationAclsByRoleAssigneeRequest>,
+  output: __S(4738, __c148, 2) as any as S.Schema<FindOrganizationAclsByRoleAssigneeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14300,13 +14569,13 @@ export const findOrganizationalEntityFollowerStatisticsByOrganizationalEntity: A
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4576,
-    __c143,
+    4800,
+    __c150,
     0,
   ) as any as S.Schema<FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityRequest>,
   output: __S(
-    4594,
-    __c143,
+    4818,
+    __c150,
     18,
   ) as any as S.Schema<FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityResponse>,
   errors: [],
@@ -14326,13 +14595,13 @@ export const findOrganizationalEntityNotificationsByCriteria: API.OperationMetho
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4608,
-    __c144,
+    4832,
+    __c151,
     0,
   ) as any as S.Schema<FindOrganizationalEntityNotificationsByCriteriaRequest>,
   output: __S(
-    4614,
-    __c144,
+    4838,
+    __c151,
     6,
   ) as any as S.Schema<FindOrganizationalEntityNotificationsByCriteriaResponse>,
   errors: [],
@@ -14352,13 +14621,13 @@ export const findOrganizationalEntityShareStatisticsByOrganizationalEntity: API.
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4640,
-    __c145,
+    4864,
+    __c152,
     0,
   ) as any as S.Schema<FindOrganizationalEntityShareStatisticsByOrganizationalEntityRequest>,
   output: __S(
-    4644,
-    __c145,
+    4868,
+    __c152,
     4,
   ) as any as S.Schema<FindOrganizationalEntityShareStatisticsByOrganizationalEntityResponse>,
   errors: [],
@@ -14377,8 +14646,8 @@ export const findOrganizationBoostStatusByBoostStatus: API.OperationMethod<
   FindOrganizationBoostStatusByBoostStatusError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<FindOrganizationBoostStatusByBoostStatusRequest>,
-  output: __S(4194, __c131, 2) as any as S.Schema<FindOrganizationBoostStatusByBoostStatusResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<FindOrganizationBoostStatusByBoostStatusRequest>,
+  output: __S(4418, __c138, 2) as any as S.Schema<FindOrganizationBoostStatusByBoostStatusResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14395,8 +14664,8 @@ export const findOrganizationByVanityName: API.OperationMethod<
   FindOrganizationByVanityNameError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<FindOrganizationByVanityNameRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindOrganizationByVanityNameResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<FindOrganizationByVanityNameRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindOrganizationByVanityNameResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14414,13 +14683,13 @@ export const findOrganizationPageStatisticsByOrganization: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4768,
-    __c149,
+    4992,
+    __c156,
     0,
   ) as any as S.Schema<FindOrganizationPageStatisticsByOrganizationRequest>,
   output: __S(
-    4789,
-    __c149,
+    5013,
+    __c156,
     21,
   ) as any as S.Schema<FindOrganizationPageStatisticsByOrganizationResponse>,
   errors: [],
@@ -14439,8 +14708,8 @@ export const findOrganizationsByParentOrganization: API.OperationMethod<
   FindOrganizationsByParentOrganizationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<FindOrganizationsByParentOrganizationRequest>,
-  output: __S(4803, __c150, 3) as any as S.Schema<FindOrganizationsByParentOrganizationResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<FindOrganizationsByParentOrganizationRequest>,
+  output: __S(5027, __c157, 3) as any as S.Schema<FindOrganizationsByParentOrganizationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14457,8 +14726,8 @@ export const findOrganizationsByVanityName: API.OperationMethod<
   FindOrganizationsByVanityNameError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<FindOrganizationsByVanityNameRequest>,
-  output: __S(4840, __c151, 8) as any as S.Schema<FindOrganizationsByVanityNameResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<FindOrganizationsByVanityNameRequest>,
+  output: __S(5064, __c158, 8) as any as S.Schema<FindOrganizationsByVanityNameResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14475,10 +14744,10 @@ export const findPeopleTypeaheadByOrganizationFollowers: API.OperationMethod<
   FindPeopleTypeaheadByOrganizationFollowersError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<FindPeopleTypeaheadByOrganizationFollowersRequest>,
+  input: __S(5088, __c159, 0) as any as S.Schema<FindPeopleTypeaheadByOrganizationFollowersRequest>,
   output: __S(
-    4867,
-    __c152,
+    5091,
+    __c159,
     3,
   ) as any as S.Schema<FindPeopleTypeaheadByOrganizationFollowersResponse>,
   errors: [],
@@ -14497,8 +14766,8 @@ export const findPostsByAuthor: API.OperationMethod<
   FindPostsByAuthorError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<FindPostsByAuthorRequest>,
-  output: __S(4930, __c154, 2) as any as S.Schema<FindPostsByAuthorResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<FindPostsByAuthorRequest>,
+  output: __S(5154, __c161, 2) as any as S.Schema<FindPostsByAuthorResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14515,8 +14784,8 @@ export const findPostsByDscAdAccount: API.OperationMethod<
   FindPostsByDscAdAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<FindPostsByDscAdAccountRequest>,
-  output: __S(4930, __c154, 2) as any as S.Schema<FindPostsByDscAdAccountResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<FindPostsByDscAdAccountRequest>,
+  output: __S(5154, __c161, 2) as any as S.Schema<FindPostsByDscAdAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14533,8 +14802,8 @@ export const findThirdPartyTrackingTagsByCreative: API.OperationMethod<
   FindThirdPartyTrackingTagsByCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<FindThirdPartyTrackingTagsByCreativeRequest>,
-  output: __S(4994, __c156, 2) as any as S.Schema<FindThirdPartyTrackingTagsByCreativeResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<FindThirdPartyTrackingTagsByCreativeRequest>,
+  output: __S(5218, __c163, 2) as any as S.Schema<FindThirdPartyTrackingTagsByCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14551,8 +14820,8 @@ export const findVanityUrlByVanityUrlAsOrganization: API.OperationMethod<
   FindVanityUrlByVanityUrlAsOrganizationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<FindVanityUrlByVanityUrlAsOrganizationRequest>,
-  output: __S(5059, __c158, 3) as any as S.Schema<FindVanityUrlByVanityUrlAsOrganizationResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<FindVanityUrlByVanityUrlAsOrganizationRequest>,
+  output: __S(5283, __c165, 3) as any as S.Schema<FindVanityUrlByVanityUrlAsOrganizationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14569,8 +14838,8 @@ export const findVideoAnalyticsByEntity: API.OperationMethod<
   FindVideoAnalyticsByEntityError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<FindVideoAnalyticsByEntityRequest>,
-  output: __S(5091, __c159, 3) as any as S.Schema<FindVideoAnalyticsByEntityResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<FindVideoAnalyticsByEntityRequest>,
+  output: __S(5315, __c166, 3) as any as S.Schema<FindVideoAnalyticsByEntityResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14587,8 +14856,8 @@ export const findVideosByAssociatedAccount: API.OperationMethod<
   FindVideosByAssociatedAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<FindVideosByAssociatedAccountRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<FindVideosByAssociatedAccountResponse>,
+  input: __S(5536, __c173, 0) as any as S.Schema<FindVideosByAssociatedAccountRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<FindVideosByAssociatedAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14605,8 +14874,8 @@ export const forecastReachesMediaPlanning: API.OperationMethod<
   ForecastReachesMediaPlanningError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5345, __c167, 1) as any as S.Schema<ForecastReachesMediaPlanningRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<ForecastReachesMediaPlanningResponse>,
+  input: __S(5569, __c174, 1) as any as S.Schema<ForecastReachesMediaPlanningRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ForecastReachesMediaPlanningResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14624,13 +14893,13 @@ export const generateRestrictionsDownloadUrlAdPublisherRestriction: API.Operatio
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5376,
-    __c168,
+    5600,
+    __c175,
     0,
   ) as any as S.Schema<GenerateRestrictionsDownloadUrlAdPublisherRestrictionRequest>,
   output: __S(
-    5377,
-    __c168,
+    5601,
+    __c175,
     1,
   ) as any as S.Schema<GenerateRestrictionsDownloadUrlAdPublisherRestrictionResponse>,
   errors: [],
@@ -14650,13 +14919,13 @@ export const generateRestrictionsUploadUrlAdPublisherRestriction: API.OperationM
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5408,
-    __c169,
+    5632,
+    __c176,
     0,
   ) as any as S.Schema<GenerateRestrictionsUploadUrlAdPublisherRestrictionRequest>,
   output: __S(
-    5410,
-    __c169,
+    5634,
+    __c176,
     2,
   ) as any as S.Schema<GenerateRestrictionsUploadUrlAdPublisherRestrictionResponse>,
   errors: [],
@@ -14675,8 +14944,8 @@ export const generateUploadUrlDmpSegment: API.OperationMethod<
   GenerateUploadUrlDmpSegmentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<GenerateUploadUrlDmpSegmentRequest>,
-  output: __S(3840, __c120, 0) as any as S.Schema<GenerateUploadUrlDmpSegmentResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<GenerateUploadUrlDmpSegmentRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GenerateUploadUrlDmpSegmentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14693,8 +14962,8 @@ export const getAdAccount: API.OperationMethod<
   GetAdAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<GetAdAccountRequest>,
-  output: __S(5475, __c171, 3) as any as S.Schema<GetAdAccountResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<GetAdAccountRequest>,
+  output: __S(5699, __c178, 3) as any as S.Schema<GetAdAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14711,8 +14980,8 @@ export const getAdAccountAdCampaign: API.OperationMethod<
   GetAdAccountAdCampaignError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<GetAdAccountAdCampaignRequest>,
-  output: __S(5512, __c172, 8) as any as S.Schema<GetAdAccountAdCampaignResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<GetAdAccountAdCampaignRequest>,
+  output: __S(5736, __c179, 8) as any as S.Schema<GetAdAccountAdCampaignResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14729,8 +14998,8 @@ export const getAdAccountAdCampaignGroup: API.OperationMethod<
   GetAdAccountAdCampaignGroupError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<GetAdAccountAdCampaignGroupRequest>,
-  output: __S(5569, __c174, 1) as any as S.Schema<GetAdAccountAdCampaignGroupResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<GetAdAccountAdCampaignGroupRequest>,
+  output: __S(5793, __c181, 1) as any as S.Schema<GetAdAccountAdCampaignGroupResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14747,8 +15016,8 @@ export const getAdAccountCreative: API.OperationMethod<
   GetAdAccountCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<GetAdAccountCreativeRequest>,
-  output: __S(5604, __c175, 4) as any as S.Schema<GetAdAccountCreativeResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<GetAdAccountCreativeRequest>,
+  output: __S(5828, __c182, 4) as any as S.Schema<GetAdAccountCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14765,8 +15034,8 @@ export const getAdAccountTrustPreference: API.OperationMethod<
   GetAdAccountTrustPreferenceError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<GetAdAccountTrustPreferenceRequest>,
-  output: __S(5633, __c176, 1) as any as S.Schema<GetAdAccountTrustPreferenceResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<GetAdAccountTrustPreferenceRequest>,
+  output: __S(5857, __c183, 1) as any as S.Schema<GetAdAccountTrustPreferenceResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14783,8 +15052,8 @@ export const getAdExperiment: API.OperationMethod<
   GetAdExperimentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<GetAdExperimentRequest>,
-  output: __S(5729, __c179, 1) as any as S.Schema<GetAdExperimentResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<GetAdExperimentRequest>,
+  output: __S(5953, __c186, 1) as any as S.Schema<GetAdExperimentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14801,8 +15070,8 @@ export const getAdExperimentResult: API.OperationMethod<
   GetAdExperimentResultError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<GetAdExperimentResultRequest>,
-  output: __S(5795, __c181, 3) as any as S.Schema<GetAdExperimentResultResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<GetAdExperimentResultRequest>,
+  output: __S(6019, __c188, 3) as any as S.Schema<GetAdExperimentResultResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14819,8 +15088,8 @@ export const getAdLiftTest: API.OperationMethod<
   GetAdLiftTestError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<GetAdLiftTestRequest>,
-  output: __S(5825, __c182, 1) as any as S.Schema<GetAdLiftTestResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<GetAdLiftTestRequest>,
+  output: __S(6049, __c189, 1) as any as S.Schema<GetAdLiftTestResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14837,8 +15106,8 @@ export const getAdPublisherRestriction: API.OperationMethod<
   GetAdPublisherRestrictionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<GetAdPublisherRestrictionRequest>,
-  output: __S(5536, __c173, 0) as any as S.Schema<GetAdPublisherRestrictionResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<GetAdPublisherRestrictionRequest>,
+  output: __S(5760, __c180, 0) as any as S.Schema<GetAdPublisherRestrictionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14855,8 +15124,8 @@ export const getAdSegment: API.OperationMethod<
   GetAdSegmentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<GetAdSegmentRequest>,
-  output: __S(5889, __c184, 1) as any as S.Schema<GetAdSegmentResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<GetAdSegmentRequest>,
+  output: __S(6113, __c191, 1) as any as S.Schema<GetAdSegmentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14873,8 +15142,8 @@ export const getAdTargetTemplate: API.OperationMethod<
   GetAdTargetTemplateError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetAdTargetTemplateRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<GetAdTargetTemplateResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<GetAdTargetTemplateRequest>,
+  output: __S(3136, __c98, 0) as any as S.Schema<GetAdTargetTemplateResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14891,8 +15160,8 @@ export const getAsset: API.OperationMethod<
   GetAssetError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<GetAssetRequest>,
-  output: __S(5966, __c186, 14) as any as S.Schema<GetAssetResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<GetAssetRequest>,
+  output: __S(6190, __c193, 14) as any as S.Schema<GetAssetResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14909,8 +15178,8 @@ export const getCampaignConversion: API.OperationMethod<
   GetCampaignConversionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<GetCampaignConversionRequest>,
-  output: __S(8544, __c267, 0) as any as S.Schema<GetCampaignConversionResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<GetCampaignConversionRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<GetCampaignConversionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14927,8 +15196,8 @@ export const getContentAccess: API.OperationMethod<
   GetContentAccessError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<GetContentAccessRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetContentAccessResponse>,
+  input: __S(6272, __c196, 0) as any as S.Schema<GetContentAccessRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<GetContentAccessResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14945,8 +15214,8 @@ export const getConversationAd: API.OperationMethod<
   GetConversationAdError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<GetConversationAdRequest>,
-  output: __S(6081, __c190, 1) as any as S.Schema<GetConversationAdResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<GetConversationAdRequest>,
+  output: __S(6305, __c197, 1) as any as S.Schema<GetConversationAdResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14963,8 +15232,8 @@ export const getConversationAdSponsoredMessageContent: API.OperationMethod<
   GetConversationAdSponsoredMessageContentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetConversationAdSponsoredMessageContentRequest>,
-  output: __S(6146, __c192, 2) as any as S.Schema<GetConversationAdSponsoredMessageContentResponse>,
+  input: __S(6368, __c199, 0) as any as S.Schema<GetConversationAdSponsoredMessageContentRequest>,
+  output: __S(6370, __c199, 2) as any as S.Schema<GetConversationAdSponsoredMessageContentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14981,8 +15250,8 @@ export const getConversion: API.OperationMethod<
   GetConversionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<GetConversionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetConversionResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetConversionRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<GetConversionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -14999,8 +15268,8 @@ export const getCreative: API.OperationMethod<
   GetCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<GetCreativeRequest>,
-  output: __S(6213, __c194, 5) as any as S.Schema<GetCreativeResponse>,
+  input: __S(6432, __c201, 0) as any as S.Schema<GetCreativeRequest>,
+  output: __S(6437, __c201, 5) as any as S.Schema<GetCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15017,8 +15286,8 @@ export const getCredibilitySignalV2: API.OperationMethod<
   GetCredibilitySignalV2Error,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<GetCredibilitySignalV2Request>,
-  output: __S(6241, __c195, 1) as any as S.Schema<GetCredibilitySignalV2Response>,
+  input: __S(6464, __c202, 0) as any as S.Schema<GetCredibilitySignalV2Request>,
+  output: __S(6465, __c202, 1) as any as S.Schema<GetCredibilitySignalV2Response>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15035,8 +15304,8 @@ export const getDmpEngagementSourceType: API.OperationMethod<
   GetDmpEngagementSourceTypeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetDmpEngagementSourceTypeRequest>,
-  output: __S(6275, __c196, 3) as any as S.Schema<GetDmpEngagementSourceTypeResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetDmpEngagementSourceTypeRequest>,
+  output: __S(6499, __c203, 3) as any as S.Schema<GetDmpEngagementSourceTypeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15054,13 +15323,13 @@ export const getDmpEngagementSourceTypeDmpEngagementTrigger: API.OperationMethod
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6304,
-    __c197,
+    6528,
+    __c204,
     0,
   ) as any as S.Schema<GetDmpEngagementSourceTypeDmpEngagementTriggerRequest>,
   output: __S(
-    6338,
-    __c198,
+    6562,
+    __c205,
     2,
   ) as any as S.Schema<GetDmpEngagementSourceTypeDmpEngagementTriggerResponse>,
   errors: [],
@@ -15079,8 +15348,8 @@ export const getDmpSegment: API.OperationMethod<
   GetDmpSegmentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetDmpSegmentRequest>,
-  output: __S(6371, __c199, 3) as any as S.Schema<GetDmpSegmentResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<GetDmpSegmentRequest>,
+  output: __S(6595, __c206, 3) as any as S.Schema<GetDmpSegmentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15098,13 +15367,13 @@ export const getDmpSegmentBusinessObjectiveBasedAudience: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6400,
-    __c200,
+    6624,
+    __c207,
     0,
   ) as any as S.Schema<GetDmpSegmentBusinessObjectiveBasedAudienceRequest>,
   output: __S(
-    1632,
-    __c51,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<GetDmpSegmentBusinessObjectiveBasedAudienceResponse>,
   errors: [],
@@ -15123,8 +15392,8 @@ export const getDmpSegmentDestination: API.OperationMethod<
   GetDmpSegmentDestinationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<GetDmpSegmentDestinationRequest>,
-  output: __S(6433, __c201, 1) as any as S.Schema<GetDmpSegmentDestinationResponse>,
+  input: __S(6656, __c208, 0) as any as S.Schema<GetDmpSegmentDestinationRequest>,
+  output: __S(6657, __c208, 1) as any as S.Schema<GetDmpSegmentDestinationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15141,8 +15410,8 @@ export const getDmpSegmentEngagementRule: API.OperationMethod<
   GetDmpSegmentEngagementRuleError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetDmpSegmentEngagementRuleRequest>,
-  output: __S(6465, __c202, 1) as any as S.Schema<GetDmpSegmentEngagementRuleResponse>,
+  input: __S(6688, __c209, 0) as any as S.Schema<GetDmpSegmentEngagementRuleRequest>,
+  output: __S(6689, __c209, 1) as any as S.Schema<GetDmpSegmentEngagementRuleResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15159,8 +15428,8 @@ export const getDmpSegmentListUpload: API.OperationMethod<
   GetDmpSegmentListUploadError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<GetDmpSegmentListUploadRequest>,
-  output: __S(6624, __c207, 0) as any as S.Schema<GetDmpSegmentListUploadResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<GetDmpSegmentListUploadRequest>,
+  output: __S(6848, __c214, 0) as any as S.Schema<GetDmpSegmentListUploadResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15177,8 +15446,8 @@ export const getDocument: API.OperationMethod<
   GetDocumentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<GetDocumentRequest>,
-  output: __S(10688, __c334, 0) as any as S.Schema<GetDocumentResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetDocumentRequest>,
+  output: __S(10912, __c341, 0) as any as S.Schema<GetDocumentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15195,8 +15464,8 @@ export const getEvent: API.OperationMethod<
   GetEventError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<GetEventRequest>,
-  output: __S(6696, __c209, 8) as any as S.Schema<GetEventResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<GetEventRequest>,
+  output: __S(6920, __c216, 8) as any as S.Schema<GetEventResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15213,8 +15482,8 @@ export const getEventSubscription: API.OperationMethod<
   GetEventSubscriptionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<GetEventSubscriptionRequest>,
-  output: __S(6721, __c210, 1) as any as S.Schema<GetEventSubscriptionResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<GetEventSubscriptionRequest>,
+  output: __S(6945, __c217, 1) as any as S.Schema<GetEventSubscriptionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15231,8 +15500,8 @@ export const getGeo: API.OperationMethod<
   GetGeoError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<GetGeoRequest>,
-  output: __S(6753, __c211, 1) as any as S.Schema<GetGeoResponse>,
+  input: __S(6976, __c218, 0) as any as S.Schema<GetGeoRequest>,
+  output: __S(6977, __c218, 1) as any as S.Schema<GetGeoResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15249,8 +15518,8 @@ export const getIdentityMe: API.OperationMethod<
   GetIdentityMeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<GetIdentityMeRequest>,
-  output: __S(6820, __c213, 4) as any as S.Schema<GetIdentityMeResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<GetIdentityMeRequest>,
+  output: __S(7044, __c220, 4) as any as S.Schema<GetIdentityMeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15267,8 +15536,8 @@ export const getImage: API.OperationMethod<
   GetImageError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<GetImageRequest>,
-  output: __S(10688, __c334, 0) as any as S.Schema<GetImageResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<GetImageRequest>,
+  output: __S(10912, __c341, 0) as any as S.Schema<GetImageResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15285,8 +15554,8 @@ export const getInMailContent: API.OperationMethod<
   GetInMailContentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<GetInMailContentRequest>,
-  output: __S(11202, __c350, 2) as any as S.Schema<GetInMailContentResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<GetInMailContentRequest>,
+  output: __S(11426, __c357, 2) as any as S.Schema<GetInMailContentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15303,8 +15572,8 @@ export const getInsightTag: API.OperationMethod<
   GetInsightTagError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<GetInsightTagRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetInsightTagResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<GetInsightTagRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<GetInsightTagResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15321,8 +15590,8 @@ export const getInsightTagDomain: API.OperationMethod<
   GetInsightTagDomainError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<GetInsightTagDomainRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetInsightTagDomainResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<GetInsightTagDomainRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<GetInsightTagDomainResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15339,8 +15608,8 @@ export const getLeadForm: API.OperationMethod<
   GetLeadFormError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<GetLeadFormRequest>,
-  output: __S(4069, __c127, 5) as any as S.Schema<GetLeadFormResponse2>,
+  input: __S(7424, __c232, 0) as any as S.Schema<GetLeadFormRequest>,
+  output: __S(4293, __c134, 5) as any as S.Schema<GetLeadFormResponse2>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15357,8 +15626,8 @@ export const getLeadFormResponse: API.OperationMethod<
   GetLeadFormResponseError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<GetLeadFormResponseRequest>,
-  output: __S(11408, __c356, 16) as any as S.Schema<GetLeadFormResponseResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<GetLeadFormResponseRequest>,
+  output: __S(11632, __c363, 16) as any as S.Schema<GetLeadFormResponseResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15375,8 +15644,8 @@ export const getLeadNotification: API.OperationMethod<
   GetLeadNotificationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<GetLeadNotificationRequest>,
-  output: __S(7265, __c227, 1) as any as S.Schema<GetLeadNotificationResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<GetLeadNotificationRequest>,
+  output: __S(7489, __c234, 1) as any as S.Schema<GetLeadNotificationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15393,8 +15662,8 @@ export const getMe: API.OperationMethod<
   GetMeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<GetMeRequest>,
-  output: __S(7308, __c228, 12) as any as S.Schema<GetMeResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<GetMeRequest>,
+  output: __S(7532, __c235, 12) as any as S.Schema<GetMeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15411,8 +15680,8 @@ export const getMediaPlan: API.OperationMethod<
   GetMediaPlanError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<GetMediaPlanRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetMediaPlanResponse>,
+  input: __S(7552, __c236, 0) as any as S.Schema<GetMediaPlanRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<GetMediaPlanResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15429,8 +15698,8 @@ export const getMemberBoostManage: API.OperationMethod<
   GetMemberBoostManageError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<GetMemberBoostManageRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetMemberBoostManageResponse>,
+  input: __S(7584, __c237, 0) as any as S.Schema<GetMemberBoostManageRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<GetMemberBoostManageResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15447,8 +15716,8 @@ export const getNetworkSize: API.OperationMethod<
   GetNetworkSizeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<GetNetworkSizeRequest>,
-  output: __S(7393, __c231, 1) as any as S.Schema<GetNetworkSizeResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<GetNetworkSizeRequest>,
+  output: __S(7617, __c238, 1) as any as S.Schema<GetNetworkSizeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15465,8 +15734,8 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<GetOrganizationResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(7649, __c239, 1) as any as S.Schema<GetOrganizationResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15483,8 +15752,8 @@ export const getOrganizationBoostManage: API.OperationMethod<
   GetOrganizationBoostManageError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<GetOrganizationBoostManageRequest>,
-  output: __S(7457, __c233, 1) as any as S.Schema<GetOrganizationBoostManageResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<GetOrganizationBoostManageRequest>,
+  output: __S(7681, __c240, 1) as any as S.Schema<GetOrganizationBoostManageResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15501,8 +15770,8 @@ export const getPeople: API.OperationMethod<
   GetPeopleError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<GetPeopleRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetPeopleResponse>,
+  input: __S(7744, __c242, 0) as any as S.Schema<GetPeopleRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<GetPeopleResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15519,8 +15788,8 @@ export const getPost: API.OperationMethod<
   GetPostError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<GetPostRequest>,
-  output: __S(7624, __c238, 8) as any as S.Schema<GetPostResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<GetPostRequest>,
+  output: __S(7848, __c245, 8) as any as S.Schema<GetPostResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15537,8 +15806,8 @@ export const getProfileComponent: API.OperationMethod<
   GetProfileComponentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<GetProfileComponentRequest>,
-  output: __S(7654, __c239, 6) as any as S.Schema<GetProfileComponentResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<GetProfileComponentRequest>,
+  output: __S(7878, __c246, 6) as any as S.Schema<GetProfileComponentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15555,8 +15824,8 @@ export const getReaction: API.OperationMethod<
   GetReactionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<GetReactionRequest>,
-  output: __S(12160, __c380, 0) as any as S.Schema<GetReactionResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<GetReactionRequest>,
+  output: __S(12384, __c387, 0) as any as S.Schema<GetReactionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15573,8 +15842,8 @@ export const getShare: API.OperationMethod<
   GetShareError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<GetShareRequest>,
-  output: __S(7717, __c241, 5) as any as S.Schema<GetShareResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<GetShareRequest>,
+  output: __S(7941, __c248, 5) as any as S.Schema<GetShareResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15591,8 +15860,8 @@ export const getSocialAction: API.OperationMethod<
   GetSocialActionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<GetSocialActionRequest>,
-  output: __S(12225, __c382, 1) as any as S.Schema<GetSocialActionResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<GetSocialActionRequest>,
+  output: __S(12449, __c389, 1) as any as S.Schema<GetSocialActionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15609,8 +15878,8 @@ export const getSocialActionComment: API.OperationMethod<
   GetSocialActionCommentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<GetSocialActionCommentRequest>,
-  output: __S(7777, __c243, 1) as any as S.Schema<GetSocialActionCommentResponse>,
+  input: __S(8000, __c250, 0) as any as S.Schema<GetSocialActionCommentRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<GetSocialActionCommentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15627,8 +15896,8 @@ export const getSocialMetadata: API.OperationMethod<
   GetSocialMetadataError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<GetSocialMetadataRequest>,
-  output: __S(7842, __c245, 2) as any as S.Schema<GetSocialMetadataResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<GetSocialMetadataRequest>,
+  output: __S(8066, __c252, 2) as any as S.Schema<GetSocialMetadataResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15645,8 +15914,8 @@ export const getThirdPartyTrackingTag: API.OperationMethod<
   GetThirdPartyTrackingTagError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<GetThirdPartyTrackingTagRequest>,
-  output: __S(5025, __c157, 1) as any as S.Schema<GetThirdPartyTrackingTagResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<GetThirdPartyTrackingTagRequest>,
+  output: __S(5249, __c164, 1) as any as S.Schema<GetThirdPartyTrackingTagResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15663,8 +15932,8 @@ export const getUserinfo: API.OperationMethod<
   GetUserinfoError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<GetUserinfoRequest>,
-  output: __S(7905, __c247, 1) as any as S.Schema<GetUserinfoResponse>,
+  input: __S(8128, __c254, 0) as any as S.Schema<GetUserinfoRequest>,
+  output: __S(8129, __c254, 1) as any as S.Schema<GetUserinfoResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15681,8 +15950,8 @@ export const getVerificationReport: API.OperationMethod<
   GetVerificationReportError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<GetVerificationReportRequest>,
-  output: __S(7937, __c248, 1) as any as S.Schema<GetVerificationReportResponse>,
+  input: __S(8160, __c255, 0) as any as S.Schema<GetVerificationReportRequest>,
+  output: __S(8161, __c255, 1) as any as S.Schema<GetVerificationReportResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15699,8 +15968,8 @@ export const getVideo: API.OperationMethod<
   GetVideoError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<GetVideoRequest>,
-  output: __S(8033, __c251, 1) as any as S.Schema<GetVideoResponse>,
+  input: __S(8256, __c258, 0) as any as S.Schema<GetVideoRequest>,
+  output: __S(8257, __c258, 1) as any as S.Schema<GetVideoResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15717,8 +15986,8 @@ export const grantAccessInsightTagsPermission: API.OperationMethod<
   GrantAccessInsightTagsPermissionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<GrantAccessInsightTagsPermissionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GrantAccessInsightTagsPermissionResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<GrantAccessInsightTagsPermissionRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<GrantAccessInsightTagsPermissionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15735,8 +16004,8 @@ export const hydrateMemberBoostHydrate: API.OperationMethod<
   HydrateMemberBoostHydrateError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<HydrateMemberBoostHydrateRequest>,
-  output: __S(8098, __c253, 2) as any as S.Schema<HydrateMemberBoostHydrateResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<HydrateMemberBoostHydrateRequest>,
+  output: __S(8322, __c260, 2) as any as S.Schema<HydrateMemberBoostHydrateResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15753,8 +16022,8 @@ export const hydrateOrganizationBoostHydrate: API.OperationMethod<
   HydrateOrganizationBoostHydrateError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<HydrateOrganizationBoostHydrateRequest>,
-  output: __S(8194, __c256, 2) as any as S.Schema<HydrateOrganizationBoostHydrateResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<HydrateOrganizationBoostHydrateRequest>,
+  output: __S(8418, __c263, 2) as any as S.Schema<HydrateOrganizationBoostHydrateResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15771,8 +16040,8 @@ export const initializeUploadDocument: API.OperationMethod<
   InitializeUploadDocumentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8225, __c257, 1) as any as S.Schema<InitializeUploadDocumentRequest>,
-  output: __S(8257, __c258, 1) as any as S.Schema<InitializeUploadDocumentResponse>,
+  input: __S(8449, __c264, 1) as any as S.Schema<InitializeUploadDocumentRequest>,
+  output: __S(8481, __c265, 1) as any as S.Schema<InitializeUploadDocumentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15789,8 +16058,8 @@ export const initializeUploadImage: API.OperationMethod<
   InitializeUploadImageError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8289, __c259, 1) as any as S.Schema<InitializeUploadImageRequest>,
-  output: __S(8291, __c259, 3) as any as S.Schema<InitializeUploadImageResponse>,
+  input: __S(8513, __c266, 1) as any as S.Schema<InitializeUploadImageRequest>,
+  output: __S(8515, __c266, 3) as any as S.Schema<InitializeUploadImageResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15807,8 +16076,8 @@ export const initializeUploadProfileDocument: API.OperationMethod<
   InitializeUploadProfileDocumentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<InitializeUploadProfileDocumentRequest>,
-  output: __S(8257, __c258, 1) as any as S.Schema<InitializeUploadProfileDocumentResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<InitializeUploadProfileDocumentRequest>,
+  output: __S(8481, __c265, 1) as any as S.Schema<InitializeUploadProfileDocumentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15825,8 +16094,8 @@ export const initializeUploadProfileImage: API.OperationMethod<
   InitializeUploadProfileImageError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<InitializeUploadProfileImageRequest>,
-  output: __S(8385, __c262, 1) as any as S.Schema<InitializeUploadProfileImageResponse>,
+  input: __S(8608, __c269, 0) as any as S.Schema<InitializeUploadProfileImageRequest>,
+  output: __S(8609, __c269, 1) as any as S.Schema<InitializeUploadProfileImageResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15843,8 +16112,8 @@ export const initializeUploadVideo: API.OperationMethod<
   InitializeUploadVideoError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8417, __c263, 1) as any as S.Schema<InitializeUploadVideoRequest>,
-  output: __S(8421, __c263, 5) as any as S.Schema<InitializeUploadVideoResponse>,
+  input: __S(8641, __c270, 1) as any as S.Schema<InitializeUploadVideoRequest>,
+  output: __S(8645, __c270, 5) as any as S.Schema<InitializeUploadVideoResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15861,8 +16130,8 @@ export const initMemberBoostInit: API.OperationMethod<
   InitMemberBoostInitError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<InitMemberBoostInitRequest>,
-  output: __S(8481, __c265, 1) as any as S.Schema<InitMemberBoostInitResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<InitMemberBoostInitRequest>,
+  output: __S(8705, __c272, 1) as any as S.Schema<InitMemberBoostInitResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15879,8 +16148,8 @@ export const initOrganizationBoostInit: API.OperationMethod<
   InitOrganizationBoostInitError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<InitOrganizationBoostInitRequest>,
-  output: __S(8481, __c265, 1) as any as S.Schema<InitOrganizationBoostInitResponse>,
+  input: __S(8800, __c275, 0) as any as S.Schema<InitOrganizationBoostInitRequest>,
+  output: __S(8705, __c272, 1) as any as S.Schema<InitOrganizationBoostInitResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15897,8 +16166,8 @@ export const listAdLiftTestAdLiftTestSurveys: API.OperationMethod<
   ListAdLiftTestAdLiftTestSurveysError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<ListAdLiftTestAdLiftTestSurveysRequest>,
-  output: __S(8613, __c269, 5) as any as S.Schema<ListAdLiftTestAdLiftTestSurveysResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<ListAdLiftTestAdLiftTestSurveysRequest>,
+  output: __S(8837, __c276, 5) as any as S.Schema<ListAdLiftTestAdLiftTestSurveysResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15915,8 +16184,8 @@ export const listAdTargetingFacets: API.OperationMethod<
   ListAdTargetingFacetsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<ListAdTargetingFacetsRequest>,
-  output: __S(8643, __c270, 3) as any as S.Schema<ListAdTargetingFacetsResponse>,
+  input: __S(8864, __c277, 0) as any as S.Schema<ListAdTargetingFacetsRequest>,
+  output: __S(8867, __c277, 3) as any as S.Schema<ListAdTargetingFacetsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15933,10 +16202,10 @@ export const listConversationAdSponsoredMessageContents: API.OperationMethod<
   ListConversationAdSponsoredMessageContentsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<ListConversationAdSponsoredMessageContentsRequest>,
+  input: __S(8896, __c278, 0) as any as S.Schema<ListConversationAdSponsoredMessageContentsRequest>,
   output: __S(
-    8675,
-    __c271,
+    8899,
+    __c278,
     3,
   ) as any as S.Schema<ListConversationAdSponsoredMessageContentsResponse>,
   errors: [],
@@ -15955,8 +16224,8 @@ export const listCountryGroups: API.OperationMethod<
   ListCountryGroupsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<ListCountryGroupsRequest>,
-  output: __S(8707, __c272, 3) as any as S.Schema<ListCountryGroupsResponse>,
+  input: __S(8928, __c279, 0) as any as S.Schema<ListCountryGroupsRequest>,
+  output: __S(8931, __c279, 3) as any as S.Schema<ListCountryGroupsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -15974,13 +16243,13 @@ export const listDmpEngagementSourceTypeDmpEngagementTriggers: API.OperationMeth
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8736,
-    __c273,
+    8960,
+    __c280,
     0,
   ) as any as S.Schema<ListDmpEngagementSourceTypeDmpEngagementTriggersRequest>,
   output: __S(
-    8738,
-    __c273,
+    8962,
+    __c280,
     2,
   ) as any as S.Schema<ListDmpEngagementSourceTypeDmpEngagementTriggersResponse>,
   errors: [],
@@ -15999,8 +16268,8 @@ export const listDmpEngagementSourceTypes: API.OperationMethod<
   ListDmpEngagementSourceTypesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<ListDmpEngagementSourceTypesRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<ListDmpEngagementSourceTypesResponse>,
+  input: __S(8992, __c281, 0) as any as S.Schema<ListDmpEngagementSourceTypesRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ListDmpEngagementSourceTypesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16018,13 +16287,13 @@ export const listDmpSegmentBusinessObjectiveBasedAudiences: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8800,
-    __c275,
+    9024,
+    __c282,
     0,
   ) as any as S.Schema<ListDmpSegmentBusinessObjectiveBasedAudiencesRequest>,
   output: __S(
-    1632,
-    __c51,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<ListDmpSegmentBusinessObjectiveBasedAudiencesResponse>,
   errors: [],
@@ -16043,8 +16312,8 @@ export const listDmpSegmentDestinations: API.OperationMethod<
   ListDmpSegmentDestinationsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8832, __c276, 0) as any as S.Schema<ListDmpSegmentDestinationsRequest>,
-  output: __S(8835, __c276, 3) as any as S.Schema<ListDmpSegmentDestinationsResponse>,
+  input: __S(9056, __c283, 0) as any as S.Schema<ListDmpSegmentDestinationsRequest>,
+  output: __S(9059, __c283, 3) as any as S.Schema<ListDmpSegmentDestinationsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16061,8 +16330,8 @@ export const listDmpSegmentEngagementRules: API.OperationMethod<
   ListDmpSegmentEngagementRulesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<ListDmpSegmentEngagementRulesRequest>,
-  output: __S(8867, __c277, 3) as any as S.Schema<ListDmpSegmentEngagementRulesResponse>,
+  input: __S(9088, __c284, 0) as any as S.Schema<ListDmpSegmentEngagementRulesRequest>,
+  output: __S(9091, __c284, 3) as any as S.Schema<ListDmpSegmentEngagementRulesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16079,8 +16348,8 @@ export const listDmpSegmentListUploads: API.OperationMethod<
   ListDmpSegmentListUploadsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<ListDmpSegmentListUploadsRequest>,
-  output: __S(8930, __c279, 2) as any as S.Schema<ListDmpSegmentListUploadsResponse>,
+  input: __S(9152, __c286, 0) as any as S.Schema<ListDmpSegmentListUploadsRequest>,
+  output: __S(9154, __c286, 2) as any as S.Schema<ListDmpSegmentListUploadsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16097,8 +16366,8 @@ export const listJobs: API.OperationMethod<
   ListJobsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<ListJobsRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<ListJobsResponse>,
+  input: __S(9184, __c287, 0) as any as S.Schema<ListJobsRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ListJobsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16115,8 +16384,8 @@ export const listOrganizationAuthorizations: API.OperationMethod<
   ListOrganizationAuthorizationsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8995, __c281, 3) as any as S.Schema<ListOrganizationAuthorizationsRequest>,
-  output: __S(9001, __c281, 9) as any as S.Schema<ListOrganizationAuthorizationsResponse>,
+  input: __S(9219, __c288, 3) as any as S.Schema<ListOrganizationAuthorizationsRequest>,
+  output: __S(9225, __c288, 9) as any as S.Schema<ListOrganizationAuthorizationsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16133,8 +16402,8 @@ export const listSocialActionComments: API.OperationMethod<
   ListSocialActionCommentsError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<ListSocialActionCommentsRequest>,
-  output: __S(9029, __c282, 5) as any as S.Schema<ListSocialActionCommentsResponse>,
+  input: __S(9248, __c289, 0) as any as S.Schema<ListSocialActionCommentsRequest>,
+  output: __S(9253, __c289, 5) as any as S.Schema<ListSocialActionCommentsResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16151,8 +16420,8 @@ export const listSocialActionLikes: API.OperationMethod<
   ListSocialActionLikesError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<ListSocialActionLikesRequest>,
-  output: __S(9059, __c283, 3) as any as S.Schema<ListSocialActionLikesResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<ListSocialActionLikesRequest>,
+  output: __S(9283, __c290, 3) as any as S.Schema<ListSocialActionLikesResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16169,8 +16438,8 @@ export const livePreviewForCreativeAdPreview: API.OperationMethod<
   LivePreviewForCreativeAdPreviewError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9088, __c284, 0) as any as S.Schema<LivePreviewForCreativeAdPreviewRequest>,
-  output: __S(9122, __c285, 2) as any as S.Schema<LivePreviewForCreativeAdPreviewResponse>,
+  input: __S(9312, __c291, 0) as any as S.Schema<LivePreviewForCreativeAdPreviewRequest>,
+  output: __S(9346, __c292, 2) as any as S.Schema<LivePreviewForCreativeAdPreviewResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16187,8 +16456,8 @@ export const livePreviewForCreativeInlineAdPreview: API.OperationMethod<
   LivePreviewForCreativeInlineAdPreviewError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9156, __c286, 4) as any as S.Schema<LivePreviewForCreativeInlineAdPreviewRequest>,
-  output: __S(9122, __c285, 2) as any as S.Schema<LivePreviewForCreativeInlineAdPreviewResponse>,
+  input: __S(9380, __c293, 4) as any as S.Schema<LivePreviewForCreativeInlineAdPreviewRequest>,
+  output: __S(9346, __c292, 2) as any as S.Schema<LivePreviewForCreativeInlineAdPreviewResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16205,8 +16474,8 @@ export const postMemberBoostPost: API.OperationMethod<
   PostMemberBoostPostError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<PostMemberBoostPostRequest>,
-  output: __S(9217, __c288, 1) as any as S.Schema<PostMemberBoostPostResponse>,
+  input: __S(9408, __c294, 0) as any as S.Schema<PostMemberBoostPostRequest>,
+  output: __S(9441, __c295, 1) as any as S.Schema<PostMemberBoostPostResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16223,8 +16492,8 @@ export const postOrganizationBoostPost: API.OperationMethod<
   PostOrganizationBoostPostError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<PostOrganizationBoostPostRequest>,
-  output: __S(9217, __c288, 1) as any as S.Schema<PostOrganizationBoostPostResponse>,
+  input: __S(9472, __c296, 0) as any as S.Schema<PostOrganizationBoostPostRequest>,
+  output: __S(9441, __c295, 1) as any as S.Schema<PostOrganizationBoostPostResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16241,8 +16510,8 @@ export const registerLiveAssetAction: API.OperationMethod<
   RegisterLiveAssetActionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<RegisterLiveAssetActionRequest>,
-  output: __S(9284, __c290, 4) as any as S.Schema<RegisterLiveAssetActionResponse>,
+  input: __S(9505, __c297, 1) as any as S.Schema<RegisterLiveAssetActionRequest>,
+  output: __S(9509, __c297, 5) as any as S.Schema<RegisterLiveAssetActionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16259,8 +16528,8 @@ export const registerUploadAsset: API.OperationMethod<
   RegisterUploadAssetError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9345, __c292, 1) as any as S.Schema<RegisterUploadAssetRequest>,
-  output: __S(9352, __c292, 8) as any as S.Schema<RegisterUploadAssetResponse>,
+  input: __S(9569, __c299, 1) as any as S.Schema<RegisterUploadAssetRequest>,
+  output: __S(9576, __c299, 8) as any as S.Schema<RegisterUploadAssetResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16277,8 +16546,8 @@ export const replaceAdAccountTrustPreference: API.OperationMethod<
   ReplaceAdAccountTrustPreferenceError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<ReplaceAdAccountTrustPreferenceRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<ReplaceAdAccountTrustPreferenceResponse>,
+  input: __S(9600, __c300, 0) as any as S.Schema<ReplaceAdAccountTrustPreferenceRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ReplaceAdAccountTrustPreferenceResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16295,8 +16564,8 @@ export const replaceAdAccountUser: API.OperationMethod<
   ReplaceAdAccountUserError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9408, __c294, 0) as any as S.Schema<ReplaceAdAccountUserRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<ReplaceAdAccountUserResponse>,
+  input: __S(9633, __c301, 1) as any as S.Schema<ReplaceAdAccountUserRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ReplaceAdAccountUserResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16313,8 +16582,8 @@ export const replaceCampaignConversion: API.OperationMethod<
   ReplaceCampaignConversionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<ReplaceCampaignConversionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<ReplaceCampaignConversionResponse>,
+  input: __S(9664, __c302, 0) as any as S.Schema<ReplaceCampaignConversionRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ReplaceCampaignConversionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16331,8 +16600,8 @@ export const replaceCredibilitySignalV2: API.OperationMethod<
   ReplaceCredibilitySignalV2Error,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c296, 0) as any as S.Schema<ReplaceCredibilitySignalV2Request>,
-  output: __S(1632, __c51, 0) as any as S.Schema<ReplaceCredibilitySignalV2Response>,
+  input: __S(9699, __c303, 3) as any as S.Schema<ReplaceCredibilitySignalV2Request>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ReplaceCredibilitySignalV2Response>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16349,8 +16618,8 @@ export const replaceEventSubscription: API.OperationMethod<
   ReplaceEventSubscriptionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<ReplaceEventSubscriptionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<ReplaceEventSubscriptionResponse>,
+  input: __S(9728, __c304, 0) as any as S.Schema<ReplaceEventSubscriptionRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ReplaceEventSubscriptionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16367,8 +16636,8 @@ export const replaceOrganizationAcl: API.OperationMethod<
   ReplaceOrganizationAclError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c298, 0) as any as S.Schema<ReplaceOrganizationAclRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<ReplaceOrganizationAclResponse>,
+  input: __S(9760, __c305, 0) as any as S.Schema<ReplaceOrganizationAclRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<ReplaceOrganizationAclResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16386,13 +16655,13 @@ export const requiredLiftTestBudgetForKeyMetricsAdLiftTest: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9568,
-    __c299,
+    9792,
+    __c306,
     0,
   ) as any as S.Schema<RequiredLiftTestBudgetForKeyMetricsAdLiftTestRequest>,
   output: __S(
-    9572,
-    __c299,
+    9796,
+    __c306,
     4,
   ) as any as S.Schema<RequiredLiftTestBudgetForKeyMetricsAdLiftTestResponse>,
   errors: [],
@@ -16411,8 +16680,8 @@ export const retrieveValidationStatu: API.OperationMethod<
   RetrieveValidationStatuError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9600, __c300, 0) as any as S.Schema<RetrieveValidationStatuRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<RetrieveValidationStatuResponse>,
+  input: __S(9824, __c307, 0) as any as S.Schema<RetrieveValidationStatuRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<RetrieveValidationStatuResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16429,8 +16698,8 @@ export const revokeAccessInsightTagsPermission: API.OperationMethod<
   RevokeAccessInsightTagsPermissionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9632, __c301, 0) as any as S.Schema<RevokeAccessInsightTagsPermissionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<RevokeAccessInsightTagsPermissionResponse>,
+  input: __S(9856, __c308, 0) as any as S.Schema<RevokeAccessInsightTagsPermissionRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<RevokeAccessInsightTagsPermissionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16447,8 +16716,8 @@ export const sendTestInMailInMailContent: API.OperationMethod<
   SendTestInMailInMailContentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c309, 0) as any as S.Schema<SendTestInMailInMailContentRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<SendTestInMailInMailContentResponse>,
+  input: __S(10112, __c316, 0) as any as S.Schema<SendTestInMailInMailContentRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<SendTestInMailInMailContentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16465,8 +16734,8 @@ export const updateAdAccount: API.OperationMethod<
   UpdateAdAccountError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<UpdateAdAccountRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateAdAccountResponse>,
+  input: __S(10144, __c317, 0) as any as S.Schema<UpdateAdAccountRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateAdAccountResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16483,8 +16752,8 @@ export const updateAdAccountAdCampaign: API.OperationMethod<
   UpdateAdAccountAdCampaignError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9991, __c312, 7) as any as S.Schema<UpdateAdAccountAdCampaignRequest>,
-  output: __S(9994, __c312, 10) as any as S.Schema<UpdateAdAccountAdCampaignResponse>,
+  input: __S(10215, __c319, 7) as any as S.Schema<UpdateAdAccountAdCampaignRequest>,
+  output: __S(10218, __c319, 10) as any as S.Schema<UpdateAdAccountAdCampaignResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16501,8 +16770,8 @@ export const updateAdAccountAdCampaignGroup: API.OperationMethod<
   UpdateAdAccountAdCampaignGroupError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<UpdateAdAccountAdCampaignGroupRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateAdAccountAdCampaignGroupResponse>,
+  input: __S(10240, __c320, 0) as any as S.Schema<UpdateAdAccountAdCampaignGroupRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateAdAccountAdCampaignGroupResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16519,8 +16788,8 @@ export const updateAdAccountCreative: API.OperationMethod<
   UpdateAdAccountCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10048, __c314, 0) as any as S.Schema<UpdateAdAccountCreativeRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateAdAccountCreativeResponse>,
+  input: __S(10272, __c321, 0) as any as S.Schema<UpdateAdAccountCreativeRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateAdAccountCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16537,8 +16806,8 @@ export const updateAdExperiment: API.OperationMethod<
   UpdateAdExperimentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10082, __c315, 2) as any as S.Schema<UpdateAdExperimentRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateAdExperimentResponse>,
+  input: __S(10306, __c322, 2) as any as S.Schema<UpdateAdExperimentRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateAdExperimentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16555,8 +16824,8 @@ export const updateAdLiftTest: API.OperationMethod<
   UpdateAdLiftTestError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10114, __c316, 2) as any as S.Schema<UpdateAdLiftTestRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateAdLiftTestResponse>,
+  input: __S(10338, __c323, 2) as any as S.Schema<UpdateAdLiftTestRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateAdLiftTestResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16573,8 +16842,8 @@ export const updateAdPublisherRestriction: API.OperationMethod<
   UpdateAdPublisherRestrictionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10146, __c317, 2) as any as S.Schema<UpdateAdPublisherRestrictionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateAdPublisherRestrictionResponse>,
+  input: __S(10370, __c324, 2) as any as S.Schema<UpdateAdPublisherRestrictionRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateAdPublisherRestrictionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16591,8 +16860,8 @@ export const updateAdSegment: API.OperationMethod<
   UpdateAdSegmentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10178, __c318, 2) as any as S.Schema<UpdateAdSegmentRequest>,
-  output: __S(10181, __c318, 5) as any as S.Schema<UpdateAdSegmentResponse>,
+  input: __S(10402, __c325, 2) as any as S.Schema<UpdateAdSegmentRequest>,
+  output: __S(10405, __c325, 5) as any as S.Schema<UpdateAdSegmentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16609,8 +16878,8 @@ export const updateAdTargetTemplate: API.OperationMethod<
   UpdateAdTargetTemplateError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<UpdateAdTargetTemplateRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateAdTargetTemplateResponse>,
+  input: __S(10432, __c326, 0) as any as S.Schema<UpdateAdTargetTemplateRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateAdTargetTemplateResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16627,8 +16896,8 @@ export const updateBoostTargetingCriteria: API.OperationMethod<
   UpdateBoostTargetingCriteriaError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<UpdateBoostTargetingCriteriaRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateBoostTargetingCriteriaResponse>,
+  input: __S(10496, __c328, 0) as any as S.Schema<UpdateBoostTargetingCriteriaRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateBoostTargetingCriteriaResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16645,8 +16914,8 @@ export const updateConversationAd: API.OperationMethod<
   UpdateConversationAdError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10306, __c322, 2) as any as S.Schema<UpdateConversationAdRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateConversationAdResponse>,
+  input: __S(10530, __c329, 2) as any as S.Schema<UpdateConversationAdRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateConversationAdResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16664,13 +16933,13 @@ export const updateConversationAdSponsoredMessageContent: API.OperationMethod<
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10338,
-    __c323,
+    10562,
+    __c330,
     2,
   ) as any as S.Schema<UpdateConversationAdSponsoredMessageContentRequest>,
   output: __S(
-    1632,
-    __c51,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<UpdateConversationAdSponsoredMessageContentResponse>,
   errors: [],
@@ -16689,8 +16958,8 @@ export const updateConversion: API.OperationMethod<
   UpdateConversionError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10370, __c324, 2) as any as S.Schema<UpdateConversionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateConversionResponse>,
+  input: __S(10594, __c331, 2) as any as S.Schema<UpdateConversionRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateConversionResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16707,8 +16976,8 @@ export const updateCreative: API.OperationMethod<
   UpdateCreativeError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10407, __c325, 7) as any as S.Schema<UpdateCreativeRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateCreativeResponse>,
+  input: __S(10631, __c332, 7) as any as S.Schema<UpdateCreativeRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateCreativeResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16725,8 +16994,8 @@ export const updateDmpSegment: API.OperationMethod<
   UpdateDmpSegmentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10432, __c326, 0) as any as S.Schema<UpdateDmpSegmentRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateDmpSegmentResponse>,
+  input: __S(10656, __c333, 0) as any as S.Schema<UpdateDmpSegmentRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateDmpSegmentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16744,13 +17013,13 @@ export const updateDmpSegmentBusinessObjectiveBasedAudience: API.OperationMethod
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10466,
-    __c327,
+    10690,
+    __c334,
     2,
   ) as any as S.Schema<UpdateDmpSegmentBusinessObjectiveBasedAudienceRequest>,
   output: __S(
-    1632,
-    __c51,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<UpdateDmpSegmentBusinessObjectiveBasedAudienceResponse>,
   errors: [],
@@ -16769,8 +17038,8 @@ export const updateEvent: API.OperationMethod<
   UpdateEventError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10503, __c328, 7) as any as S.Schema<UpdateEventRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateEventResponse>,
+  input: __S(10727, __c335, 7) as any as S.Schema<UpdateEventRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateEventResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16787,8 +17056,8 @@ export const updateImage: API.OperationMethod<
   UpdateImageError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<UpdateImageRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateImageResponse>,
+  input: __S(10752, __c336, 0) as any as S.Schema<UpdateImageRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateImageResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16805,8 +17074,8 @@ export const updateInMailContent: API.OperationMethod<
   UpdateInMailContentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10592, __c331, 0) as any as S.Schema<UpdateInMailContentRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateInMailContentResponse>,
+  input: __S(10816, __c338, 0) as any as S.Schema<UpdateInMailContentRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateInMailContentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16823,8 +17092,8 @@ export const updateInsightTag: API.OperationMethod<
   UpdateInsightTagError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10722, __c335, 2) as any as S.Schema<UpdateInsightTagRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateInsightTagResponse>,
+  input: __S(10946, __c342, 2) as any as S.Schema<UpdateInsightTagRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateInsightTagResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16841,8 +17110,8 @@ export const updateInsightTagDomain: API.OperationMethod<
   UpdateInsightTagDomainError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10752, __c336, 0) as any as S.Schema<UpdateInsightTagDomainRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateInsightTagDomainResponse>,
+  input: __S(10976, __c343, 0) as any as S.Schema<UpdateInsightTagDomainRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateInsightTagDomainResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16859,8 +17128,8 @@ export const updateLeadForm: API.OperationMethod<
   UpdateLeadFormError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10786, __c337, 2) as any as S.Schema<UpdateLeadFormRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateLeadFormResponse>,
+  input: __S(11010, __c344, 2) as any as S.Schema<UpdateLeadFormRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateLeadFormResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16877,8 +17146,8 @@ export const updateLiveVideo: API.OperationMethod<
   UpdateLiveVideoError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c338, 0) as any as S.Schema<UpdateLiveVideoRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateLiveVideoResponse>,
+  input: __S(11042, __c345, 2) as any as S.Schema<UpdateLiveVideoRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateLiveVideoResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16895,8 +17164,8 @@ export const updateMemberBoostManage: API.OperationMethod<
   UpdateMemberBoostManageError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10851, __c339, 3) as any as S.Schema<UpdateMemberBoostManageRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateMemberBoostManageResponse>,
+  input: __S(11075, __c346, 3) as any as S.Schema<UpdateMemberBoostManageRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateMemberBoostManageResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16913,8 +17182,8 @@ export const updatePost: API.OperationMethod<
   UpdatePostError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10884, __c340, 4) as any as S.Schema<UpdatePostRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdatePostResponse>,
+  input: __S(11108, __c347, 4) as any as S.Schema<UpdatePostRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdatePostResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16931,8 +17200,8 @@ export const updateProfileComponent: API.OperationMethod<
   UpdateProfileComponentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10912, __c341, 0) as any as S.Schema<UpdateProfileComponentRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateProfileComponentResponse>,
+  input: __S(11142, __c348, 6) as any as S.Schema<UpdateProfileComponentRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateProfileComponentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16949,8 +17218,8 @@ export const updateSharesUrl: API.OperationMethod<
   UpdateSharesUrlError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10952, __c342, 8) as any as S.Schema<UpdateSharesUrlRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateSharesUrlResponse>,
+  input: __S(11176, __c349, 8) as any as S.Schema<UpdateSharesUrlRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateSharesUrlResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16967,8 +17236,8 @@ export const updateSocialActionComment: API.OperationMethod<
   UpdateSocialActionCommentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10976, __c343, 0) as any as S.Schema<UpdateSocialActionCommentRequest>,
-  output: __S(10977, __c343, 1) as any as S.Schema<UpdateSocialActionCommentResponse>,
+  input: __S(11203, __c350, 3) as any as S.Schema<UpdateSocialActionCommentRequest>,
+  output: __S(11204, __c350, 4) as any as S.Schema<UpdateSocialActionCommentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -16985,8 +17254,8 @@ export const updateSocialMetadata: API.OperationMethod<
   UpdateSocialMetadataError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11010, __c344, 2) as any as S.Schema<UpdateSocialMetadataRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateSocialMetadataResponse>,
+  input: __S(11234, __c351, 2) as any as S.Schema<UpdateSocialMetadataRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateSocialMetadataResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -17003,8 +17272,8 @@ export const updateVideo: API.OperationMethod<
   UpdateVideoError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11072, __c346, 0) as any as S.Schema<UpdateVideoRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<UpdateVideoResponse>,
+  input: __S(11296, __c353, 0) as any as S.Schema<UpdateVideoRequest>,
+  output: __S(1824, __c57, 0) as any as S.Schema<UpdateVideoResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -17021,8 +17290,8 @@ export const validateAdLiftTestAdLiftTest: API.OperationMethod<
   ValidateAdLiftTestAdLiftTestError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11104, __c347, 0) as any as S.Schema<ValidateAdLiftTestAdLiftTestRequest>,
-  output: __S(11108, __c347, 4) as any as S.Schema<ValidateAdLiftTestAdLiftTestResponse>,
+  input: __S(11328, __c354, 0) as any as S.Schema<ValidateAdLiftTestAdLiftTestRequest>,
+  output: __S(11332, __c354, 4) as any as S.Schema<ValidateAdLiftTestAdLiftTestResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -17039,8 +17308,8 @@ export const validateExperimentSetupAdExperiment: API.OperationMethod<
   ValidateExperimentSetupAdExperimentError,
   LinkedInOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11137, __c348, 1) as any as S.Schema<ValidateExperimentSetupAdExperimentRequest>,
-  output: __S(11142, __c348, 6) as any as S.Schema<ValidateExperimentSetupAdExperimentResponse>,
+  input: __S(11361, __c355, 1) as any as S.Schema<ValidateExperimentSetupAdExperimentRequest>,
+  output: __S(11366, __c355, 6) as any as S.Schema<ValidateExperimentSetupAdExperimentResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
   protocol: LinkedInProtocol,
@@ -17267,7 +17536,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeSpan: S.optional(__S(5152, __c161, 0)),
+          timeSpan: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({
         identifier: "BatchCreateDmpSegmentEngagementRulesRequestElementsItemTimeFrame",
@@ -17421,7 +17690,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          userIds: S.optional(__S(13057, __c408, 1)),
+          userIds: S.optional(__S(13281, __c415, 1)),
           firstname: S.optional(S.String),
           lastname: S.optional(S.String),
         }),
@@ -17618,7 +17887,9 @@ function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({})
+        S.Struct({
+          elements: S.optional(__S(1156, __c36, 4)),
+        })
           .pipe(T.Http({ method: "POST", uri: "/rest/profileComponents", code: 200 }))
           .pipe(T.RestliMethod("BATCH_CREATE")),
       ).annotate({ identifier: "BatchCreateProfileComponentsRequest" });
@@ -17629,22 +17900,157 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          rawText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProfileComponentRichText" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          activityLabelKey: S.String,
+          displayValue: S.String,
+        }),
+      ).annotate({ identifier: "CredibilitySignalV2ActivityMetric" });
+    case 1:
+      return S.Array(__S(1088, __c34, 0));
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          day: S.optional(S.Number),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ProfileComponentDate" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          title: __S(1185, __c37, 1),
+          description: S.optional(__S(1187, __c37, 3)),
+          startMonthYear: S.optional(__S(1120, __c35, 0)),
+          endMonthYear: S.optional(__S(1120, __c35, 0)),
+          media: S.optional(__S(1190, __c37, 6)),
+          connectedApplicationAttributes: S.optional(__S(1191, __c37, 7)),
+          activityMetrics: S.optional(__S(1089, __c34, 1)),
+        }),
+      ).annotate({ identifier: "ProfileComponentProject" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          title: __S(1185, __c37, 1),
+          companyName: __S(1185, __c37, 1),
+          companyNameMemberInput: S.optional(S.Boolean),
+          companyUrn: S.optional(S.String),
+          description: S.optional(__S(1187, __c37, 3)),
+          startMonthYear: S.optional(__S(1120, __c35, 0)),
+          endMonthYear: S.optional(__S(1120, __c35, 0)),
+          location: S.optional(__S(1185, __c37, 1)),
+          employmentStatusUrn: S.optional(S.String),
+          promotionIndicated: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ProfileComponentPosition" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          project: S.optional(__S(1152, __c36, 0)),
+          position: S.optional(__S(1153, __c36, 1)),
+        }),
+      ).annotate({ identifier: "ProfileComponentEntity" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          entity: __S(1154, __c36, 2),
+        }),
+      ).annotate({ identifier: "ProfileComponent" });
+    case 4:
+      return S.Array(__S(1155, __c36, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           status: S.optional(S.Number),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchCreateProfileComponentsResponseElementsItem" });
-    case 1:
-      return S.Array(__S(1056, __c33, 0));
-    case 2:
+    case 6:
+      return S.Array(__S(1157, __c36, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1057, __c33, 1)),
+          elements: S.optional(__S(1158, __c36, 6)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "BatchCreateProfileComponentsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          country: S.optional(S.String),
+          language: S.String,
+        }),
+      ).annotate({ identifier: "ProfileComponentLocale" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          localized: __S(1216, __c38, 0),
+          preferredLocale: S.optional(__S(1184, __c37, 0)),
+        }),
+      ).annotate({ identifier: "ProfileComponentMultiLocaleString" });
+    case 2:
+      return S.Record(S.String, __S(1056, __c33, 0));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          localized: __S(1186, __c37, 2),
+          preferredLocale: S.optional(__S(1184, __c37, 0)),
+        }),
+      ).annotate({ identifier: "ProfileComponentMultiLocaleRichText" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          image: S.optional(S.String),
+          document: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProfileComponentMediaContent" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(1188, __c37, 4),
+          title: S.optional(__S(1185, __c37, 1)),
+          description: S.optional(__S(1185, __c37, 1)),
+          previewImage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProfileComponentMedia" });
+    case 6:
+      return S.Array(__S(1189, __c37, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          profileCredibilitySignalUrn: S.String,
+        }),
+      ).annotate({ identifier: "ProfileComponentConnectedApplicationAttributes" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17662,7 +18068,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteSocialActionCommentRequest" });
   }
 }
-function __c35(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17680,7 +18086,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteSocialActionLikeRequest" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17696,27 +18102,27 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteThirdPartyTrackingTagRequest" });
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "POST", uri: "/v2/liveAssetActions?action=end", code: 200 }),
-        ),
+        S.Struct({
+          asset: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/liveAssetActions?action=end", code: 200 })),
       ).annotate({ identifier: "EndLiveAssetActionRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           uploadUrl: S.optional(S.String),
-          headers: S.optional(__S(15424, __c482, 0)),
+          headers: S.optional(__S(1216, __c38, 0)),
         }),
       ).annotate({ identifier: "EndLiveAssetActionResponseValueUploadMechanismValue" });
     case 2:
-      return S.Record(S.String, __S(1185, __c37, 1));
+      return S.Record(S.String, __S(1345, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          uploadMechanism: S.optional(__S(1186, __c37, 2)),
+          uploadMechanism: S.optional(__S(1346, __c42, 2)),
           asset: S.optional(S.String),
           mediaArtifact: S.optional(S.String),
         }),
@@ -17724,44 +18130,48 @@ function __c37(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EndLiveAssetActionResponseElementsItemLiveVideoAsset" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           scheduledAt: S.optional(S.Number),
           name: S.optional(S.String),
-          liveVideoAsset: S.optional(__S(1188, __c37, 4)),
+          liveVideoAsset: S.optional(__S(1408, __c44, 0)),
           id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EndLiveAssetActionResponseElementsItem" });
+    case 5:
+      return S.Array(__S(1348, __c42, 4));
     case 6:
-      return S.Array(__S(1189, __c37, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(1187, __c37, 3)),
-          paging: S.optional(__S(1216, __c38, 0)),
-          elements: S.optional(__S(1190, __c37, 6)),
+          value: S.optional(__S(1347, __c42, 3)),
+          paging: S.optional(__S(1376, __c43, 0)),
+          elements: S.optional(__S(1349, __c42, 5)),
         }),
       ).annotate({ identifier: "EndLiveAssetActionResponse" });
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           start: S.optional(S.Number),
           count: S.optional(S.Number),
-          links: S.optional(__S(13696, __c428, 0)),
+          links: S.optional(__S(13920, __c435, 0)),
           total: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EndLiveAssetActionResponsePaging" });
   }
 }
-function __c39(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          media: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EndLiveAssetActionResponseElementsItemLiveVideoAsset" });
+  }
+}
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17774,12 +18184,12 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          finalizeUploadRequest: S.optional(__S(1248, __c39, 0)),
+          finalizeUploadRequest: S.optional(__S(1440, __c45, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/videos?action=finalizeUpload", code: 200 })),
       ).annotate({ identifier: "FinalizeUploadVideoRequest" });
   }
 }
-function __c40(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17798,7 +18208,7 @@ function __c40(j: number): any {
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
-          filterCriteria: S.optional(__S(1280, __c40, 0).pipe(T.Query(), T.QueryParams())),
+          filterCriteria: S.optional(__S(1472, __c46, 0).pipe(T.Query(), T.QueryParams())),
           start: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/accountIntelligence?q=account", code: 200 })),
       ).annotate({ identifier: "FindAccountIntelligenceByAccountRequest" });
@@ -17820,17 +18230,17 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "FindAccountIntelligenceByAccountResponseElementsItem" });
     case 3:
-      return S.Array(__S(1282, __c40, 2));
+      return S.Array(__S(1474, __c46, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1283, __c40, 3)),
-          paging: S.optional(__S(1312, __c41, 0)),
+          elements: S.optional(__S(1475, __c46, 3)),
+          paging: S.optional(__S(1504, __c47, 0)),
         }),
       ).annotate({ identifier: "FindAccountIntelligenceByAccountResponse" });
   }
 }
-function __c41(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17838,12 +18248,12 @@ function __c41(j: number): any {
           count: S.optional(S.Number),
           start: S.optional(S.Number),
           total: S.optional(S.Number),
-          links: S.optional(__S(1345, __c42, 1)),
+          links: S.optional(__S(1537, __c48, 1)),
         }),
       ).annotate({ identifier: "FindAccountIntelligenceByAccountResponsePaging" });
   }
 }
-function __c42(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17854,16 +18264,16 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "FindAccountIntelligenceByAccountResponsePagingLinksItem" });
     case 1:
-      return S.Array(__S(1344, __c42, 0));
+      return S.Array(__S(1536, __c48, 0));
   }
 }
-function __c43(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          searchCriteria: S.optional(__S(1440, __c45, 0)),
-          status: S.optional(__S(1440, __c45, 0)),
+          searchCriteria: S.optional(__S(1632, __c51, 0)),
+          status: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountAdCampaignGroupsBySearchRequestSearch" });
     case 1:
@@ -17871,7 +18281,7 @@ function __c43(j: number): any {
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(__S(1376, __c43, 0).pipe(T.Query(), T.QueryParams())),
+          search: S.optional(__S(1568, __c49, 0).pipe(T.Query(), T.QueryParams())),
           search_test: S.optional(S.Boolean.pipe(T.Query("search.test"))),
           sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -17886,7 +18296,7 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           runSchedule: S.optional(__S(224, __c7, 0)),
-          changeAuditStamps: S.optional(__S(7009, __c219, 1)),
+          changeAuditStamps: S.optional(__S(7233, __c226, 1)),
           name: S.optional(S.String),
           test: S.optional(S.Boolean),
           servingStatuses: S.optional(__S(32, __c1, 0)),
@@ -17898,17 +18308,17 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "FindAdAccountAdCampaignGroupsBySearchResponseElementsItem" });
     case 3:
-      return S.Array(__S(1378, __c43, 2));
+      return S.Array(__S(1570, __c49, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1379, __c43, 3)),
-          metadata: S.optional(__S(1408, __c44, 0)),
+          elements: S.optional(__S(1571, __c49, 3)),
+          metadata: S.optional(__S(1600, __c50, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountAdCampaignGroupsBySearchResponse" });
   }
 }
-function __c44(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17918,7 +18328,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "FindAdAccountAdCampaignGroupsBySearchResponseMetadata" });
   }
 }
-function __c45(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17930,14 +18340,14 @@ function __c45(j: number): any {
       });
   }
 }
-function __c46(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          searchCriteria: S.optional(__S(1440, __c45, 0)),
-          type: S.optional(__S(1440, __c45, 0)),
-          status: S.optional(__S(1440, __c45, 0)),
+          searchCriteria: S.optional(__S(1632, __c51, 0)),
+          type: S.optional(__S(1632, __c51, 0)),
+          status: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountAdCampaignsBySearchRequestSearch" });
     case 1:
@@ -17946,7 +18356,7 @@ function __c46(j: number): any {
           adAccountId: S.String.pipe(T.Label()),
           count: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(__S(1472, __c46, 0).pipe(T.Query(), T.QueryParams())),
+          search: S.optional(__S(1664, __c52, 0).pipe(T.Query(), T.QueryParams())),
           search_test: S.optional(S.Boolean.pipe(T.Query("search.test"))),
           sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -17962,7 +18372,7 @@ function __c46(j: number): any {
         S.Struct({
           employers: S.optional(__S(32, __c1, 0)),
           locations: S.optional(__S(32, __c1, 0)),
-          interfaceLocales: S.optional(__S(7072, __c221, 0)),
+          interfaceLocales: S.optional(__S(7296, __c228, 0)),
         }),
       ).annotate({
         identifier:
@@ -17971,7 +18381,7 @@ function __c46(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          includedTargetingFacets: S.optional(__S(1474, __c46, 2)),
+          includedTargetingFacets: S.optional(__S(1666, __c52, 2)),
         }),
       ).annotate({ identifier: "FindAdAccountAdCampaignsBySearchResponseElementsItemTargeting" });
     case 4:
@@ -17980,15 +18390,15 @@ function __c46(j: number): any {
           targetingCriteria: S.optional(__S(96, __c3, 0)),
           servingStatuses: S.optional(__S(32, __c1, 0)),
           type: S.optional(S.String),
-          locale: S.optional(__S(5184, __c162, 0)),
-          version: S.optional(__S(7040, __c220, 0)),
+          locale: S.optional(__S(5408, __c169, 0)),
+          version: S.optional(__S(7264, __c227, 0)),
           associatedEntity: S.optional(S.String),
           test: S.optional(S.Boolean),
           runSchedule: S.optional(__S(224, __c7, 0)),
-          targeting: S.optional(__S(1475, __c46, 3)),
-          optimizationPreference: S.optional(__S(5217, __c163, 1)),
+          targeting: S.optional(__S(1667, __c52, 3)),
+          optimizationPreference: S.optional(__S(5441, __c170, 1)),
           optimizationTargetType: S.optional(S.String),
-          changeAuditStamps: S.optional(__S(7009, __c219, 1)),
+          changeAuditStamps: S.optional(__S(7233, __c226, 1)),
           campaignGroup: S.optional(S.String),
           dailyBudget: S.optional(__S(192, __c6, 0)),
           unitCost: S.optional(__S(192, __c6, 0)),
@@ -18003,17 +18413,17 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "FindAdAccountAdCampaignsBySearchResponseElementsItem" });
     case 5:
-      return S.Array(__S(1476, __c46, 4));
+      return S.Array(__S(1668, __c52, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1477, __c46, 5)),
-          metadata: S.optional(__S(1408, __c44, 0)),
+          elements: S.optional(__S(1669, __c52, 5)),
+          metadata: S.optional(__S(1600, __c50, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountAdCampaignsBySearchResponse" });
   }
 }
-function __c47(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18031,7 +18441,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "FindAdAccountAdCreativesBySearchRequest" });
   }
 }
-function __c48(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18068,21 +18478,21 @@ function __c48(j: number): any {
           id: S.optional(S.String),
           intendedStatus: S.optional(S.String),
           account: S.optional(S.String),
-          content: S.optional(__S(9696, __c303, 0)),
+          content: S.optional(__S(9920, __c310, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountCreativesByCriteriaResponseElementsItem" });
     case 2:
-      return S.Array(__S(1537, __c48, 1));
+      return S.Array(__S(1729, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1408, __c44, 0)),
-          elements: S.optional(__S(1538, __c48, 2)),
+          metadata: S.optional(__S(1600, __c50, 0)),
+          elements: S.optional(__S(1730, __c54, 2)),
         }),
       ).annotate({ identifier: "FindAdAccountCreativesByCriteriaResponse" });
   }
 }
-function __c49(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18101,34 +18511,34 @@ function __c49(j: number): any {
       ).annotate({ identifier: "BatchDeleteAdAccountAdCampaignGroupsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c51(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(1600, __c50, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1792, __c56, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "BatchDeleteAdAccountAdCampaignGroupsResponse",
       });
   }
 }
-function __c52(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(__S(1440, __c45, 0)),
-          type: S.optional(__S(1440, __c45, 0)),
-          status: S.optional(__S(1440, __c45, 0)),
+          field: S.optional(__S(1632, __c51, 0)),
+          type: S.optional(__S(1632, __c51, 0)),
+          status: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountsBySearchRequestSearch" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          search: S.optional(__S(1664, __c52, 0).pipe(T.Query(), T.QueryParams())),
+          search: S.optional(__S(1856, __c58, 0).pipe(T.Query(), T.QueryParams())),
           search_test: S.optional(S.Boolean.pipe(T.Query("search.test"))),
           sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adAccounts?q=search", code: 200 })),
@@ -18137,7 +18547,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           test: S.optional(S.Boolean),
-          changeAuditStamps: S.optional(__S(7009, __c219, 1)),
+          changeAuditStamps: S.optional(__S(7233, __c226, 1)),
           currency: S.optional(S.String),
           id: S.optional(S.Number),
           name: S.optional(S.String),
@@ -18149,21 +18559,21 @@ function __c52(j: number): any {
           servingStatuses: S.optional(__S(32, __c1, 0)),
           status: S.optional(S.String),
           type: S.optional(S.String),
-          version: S.optional(__S(7040, __c220, 0)),
+          version: S.optional(__S(7264, __c227, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountsBySearchResponseElementsItem" });
     case 3:
-      return S.Array(__S(1666, __c52, 2));
+      return S.Array(__S(1858, __c58, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1667, __c52, 3)),
-          metadata: S.optional(__S(1408, __c44, 0)),
+          elements: S.optional(__S(1859, __c58, 3)),
+          metadata: S.optional(__S(1600, __c50, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountsBySearchResponse" });
   }
 }
-function __c53(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18175,23 +18585,23 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           role: S.optional(S.String),
-          changeAuditStamps: S.optional(__S(7009, __c219, 1)),
+          changeAuditStamps: S.optional(__S(7233, __c226, 1)),
           user: S.optional(S.String),
           account: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindAdAccountUsersByAccountsResponseElementsItem" });
     case 2:
-      return S.Array(__S(1697, __c53, 1));
+      return S.Array(__S(1889, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(1216, __c38, 0)),
-          elements: S.optional(__S(1698, __c53, 2)),
+          paging: S.optional(__S(1376, __c43, 0)),
+          elements: S.optional(__S(1890, __c59, 2)),
         }),
       ).annotate({ identifier: "FindAdAccountUsersByAccountsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18203,37 +18613,37 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
-          changeAuditStamps: S.optional(__S(6528, __c204, 0)),
+          changeAuditStamps: S.optional(__S(6752, __c211, 0)),
           role: S.optional(S.String),
           user: S.optional(S.String),
-          version: S.optional(__S(7040, __c220, 0)),
+          version: S.optional(__S(7264, __c227, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountUsersByAuthenticatedUserResponseElementsItem" });
     case 2:
-      return S.Array(__S(1729, __c54, 1));
+      return S.Array(__S(1921, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1730, __c54, 2)),
-          paging: S.optional(__S(1760, __c55, 0)),
+          elements: S.optional(__S(1922, __c60, 2)),
+          paging: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "FindAdAccountUsersByAuthenticatedUserResponse" });
   }
 }
-function __c55(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          links: S.optional(__S(13696, __c428, 0)),
+          links: S.optional(__S(13920, __c435, 0)),
           start: S.optional(S.Number),
           total: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FindAdAccountUsersByAuthenticatedUserResponsePaging" });
   }
 }
-function __c56(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18254,7 +18664,7 @@ function __c56(j: number): any {
         S.Struct({
           clicks: S.optional(S.Number),
           impressions: S.optional(S.Number),
-          dateRange: S.optional(__S(1824, __c57, 0)),
+          dateRange: S.optional(__S(2016, __c63, 0)),
           pivotValues: S.optional(__S(32, __c1, 0)),
           landingPageClicks: S.optional(S.Number),
           costInLocalCurrency: S.optional(S.String),
@@ -18268,46 +18678,46 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "FindAdAnalyticsByAnalyticsResponseElementsItem" });
     case 2:
-      return S.Array(__S(1793, __c56, 1));
+      return S.Array(__S(1985, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1794, __c56, 2)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(1986, __c62, 2)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByAnalyticsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(__S(14848, __c464, 0)),
-          start: S.optional(__S(14848, __c464, 0)),
+          end: S.optional(__S(1120, __c35, 0)),
+          start: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByAnalyticsResponseElementsItemDateRange" });
   }
 }
-function __c58(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          links: S.optional(__S(13696, __c428, 0)),
+          links: S.optional(__S(13920, __c435, 0)),
           start: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByAnalyticsResponsePaging" });
   }
 }
-function __c59(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(1952, __c61, 0).pipe(T.Query(), T.QueryParams())),
+          dateRange: S.optional(__S(2144, __c67, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(S.String.pipe(T.Query())),
           pivots: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         }).pipe(
@@ -18333,23 +18743,23 @@ function __c59(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          revenueAttributionMetrics: S.optional(__S(1889, __c59, 1)),
-          dateRange: S.optional(__S(1824, __c57, 0)),
+          revenueAttributionMetrics: S.optional(__S(2081, __c65, 1)),
+          dateRange: S.optional(__S(2016, __c63, 0)),
           pivotValues: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByAttributedRevenueMetricsResponseElementsItem" });
     case 3:
-      return S.Array(__S(1890, __c59, 2));
+      return S.Array(__S(2082, __c65, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1891, __c59, 3)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(2083, __c65, 3)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByAttributedRevenueMetricsResponse" });
   }
 }
-function __c60(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18361,30 +18771,30 @@ function __c60(j: number): any {
       ).annotate({ identifier: "FindAdAnalyticsByAttributedRevenueMetricsRequestDateRangeStart" });
   }
 }
-function __c61(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(__S(1920, __c60, 0)),
-          end: S.optional(__S(1920, __c60, 0)),
+          start: S.optional(__S(2112, __c66, 0)),
+          end: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByAttributedRevenueMetricsRequestDateRange" });
   }
 }
-function __c62(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(__S(1920, __c60, 0)),
+          start: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByStatisticsRequestDateRange" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           campaigns: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(1984, __c62, 0).pipe(T.Query(), T.QueryParams())),
+          dateRange: S.optional(__S(2176, __c68, 0).pipe(T.Query(), T.QueryParams())),
           pivots: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           timeGranularity: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adAnalytics?q=statistics", code: 200 })),
@@ -18394,22 +18804,22 @@ function __c62(j: number): any {
         S.Struct({
           clicks: S.optional(S.Number),
           impressions: S.optional(S.Number),
-          dateRange: S.optional(__S(1824, __c57, 0)),
+          dateRange: S.optional(__S(2016, __c63, 0)),
           pivotValues: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByStatisticsResponseElementsItem" });
     case 3:
-      return S.Array(__S(1986, __c62, 2));
+      return S.Array(__S(2178, __c68, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(1987, __c62, 3)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(2179, __c68, 3)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindAdAnalyticsByStatisticsResponse" });
   }
 }
-function __c63(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18454,25 +18864,25 @@ function __c63(j: number): any {
         S.Struct({
           maxBid: S.optional(__S(192, __c6, 0)),
           minBid: S.optional(__S(192, __c6, 0)),
-          suggestedBid: S.optional(__S(2017, __c63, 1)),
+          suggestedBid: S.optional(__S(2209, __c69, 1)),
           suggestedBidRangeHighEnd: S.optional(__S(192, __c6, 0)),
           suggestedBidRangeLowEnd: S.optional(__S(192, __c6, 0)),
-          dailyBudgetLimits: S.optional(__S(2018, __c63, 2)),
-          bidLimits: S.optional(__S(2019, __c63, 3)),
+          dailyBudgetLimits: S.optional(__S(2210, __c69, 2)),
+          bidLimits: S.optional(__S(2211, __c69, 3)),
         }),
       ).annotate({ identifier: "FindAdBudgetPricingByCriteriaResponseElementsItem" });
     case 5:
-      return S.Array(__S(2020, __c63, 4));
+      return S.Array(__S(2212, __c69, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2021, __c63, 5)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(2213, __c69, 5)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindAdBudgetPricingByCriteriaResponse" });
   }
 }
-function __c64(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18480,7 +18890,7 @@ function __c64(j: number): any {
           account: S.optional(S.String.pipe(T.Query())),
           bidType: S.optional(S.String.pipe(T.Query())),
           campaignType: S.optional(S.String.pipe(T.Query())),
-          dailyBudget: S.optional(__S(2080, __c65, 0).pipe(T.Query(), T.QueryParams())),
+          dailyBudget: S.optional(__S(2272, __c71, 0).pipe(T.Query(), T.QueryParams())),
           matchType: S.optional(S.String.pipe(T.Query())),
           objectiveType: S.optional(S.String.pipe(T.Query())),
           optimizationTargetType: S.optional(S.String.pipe(T.Query())),
@@ -18507,23 +18917,23 @@ function __c64(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bidLimits: S.optional(__S(2049, __c64, 1)),
-          dailyBudgetLimits: S.optional(__S(2050, __c64, 2)),
-          suggestedBid: S.optional(__S(2050, __c64, 2)),
+          bidLimits: S.optional(__S(2241, __c70, 1)),
+          dailyBudgetLimits: S.optional(__S(2242, __c70, 2)),
+          suggestedBid: S.optional(__S(2242, __c70, 2)),
         }),
       ).annotate({ identifier: "FindAdBudgetPricingByCriteriaV2ResponseElementsItem" });
     case 4:
-      return S.Array(__S(2051, __c64, 3));
+      return S.Array(__S(2243, __c70, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2052, __c64, 4)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(2244, __c70, 4)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindAdBudgetPricingByCriteriaV2Response" });
   }
 }
-function __c65(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18534,41 +18944,41 @@ function __c65(j: number): any {
       ).annotate({ identifier: "FindAdBudgetPricingByCriteriaV2RequestDailyBudget" });
   }
 }
-function __c66(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _criteria_: S.optional(__S(1440, __c45, 0).pipe(T.Body("{criteria}"))),
+          _criteria_: S.optional(__S(1632, __c51, 0).pipe(T.Body("{criteria}"))),
         }),
       ).annotate({ identifier: "FindAdExperimentResultsBySearchRequestCriteria" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          criteria: S.optional(__S(2112, __c66, 0).pipe(T.Query(), T.QueryParams())),
+          criteria: S.optional(__S(2304, __c72, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adExperimentResults?q=search", code: 200 })),
       ).annotate({ identifier: "FindAdExperimentResultsBySearchRequest" });
   }
 }
-function __c67(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          experimentIds: S.optional(__S(5280, __c165, 0)),
+          experimentIds: S.optional(__S(5504, __c172, 0)),
         }),
       ).annotate({ identifier: "FindAdExperimentResultsBySearchByCriteriaRequestCriteria" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          criteria: S.optional(__S(2144, __c67, 0).pipe(T.Query(), T.QueryParams())),
+          criteria: S.optional(__S(2336, __c73, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/adExperimentResults?q=searchByCriteria", code: 200 }),
         ),
       ).annotate({ identifier: "FindAdExperimentResultsBySearchByCriteriaRequest" });
   }
 }
-function __c68(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18587,18 +18997,18 @@ function __c68(j: number): any {
       ).annotate({ identifier: "BatchDeleteAdAccountCreativesRequest" });
   }
 }
-function __c69(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _criteria_: S.optional(__S(1440, __c45, 0).pipe(T.Body("{criteria}"))),
-          campaignCriteria: S.optional(__S(1440, __c45, 0)),
-          accountCriteria: S.optional(__S(1440, __c45, 0)),
-          keyMetricCriteria: S.optional(__S(1440, __c45, 0)),
-          userIntendedStateCriteria: S.optional(__S(1440, __c45, 0)),
-          executionStateCriteria: S.optional(__S(1440, __c45, 0)),
-          campaignGroupCriteria: S.optional(__S(1440, __c45, 0)),
+          _criteria_: S.optional(__S(1632, __c51, 0).pipe(T.Body("{criteria}"))),
+          campaignCriteria: S.optional(__S(1632, __c51, 0)),
+          accountCriteria: S.optional(__S(1632, __c51, 0)),
+          keyMetricCriteria: S.optional(__S(1632, __c51, 0)),
+          userIntendedStateCriteria: S.optional(__S(1632, __c51, 0)),
+          executionStateCriteria: S.optional(__S(1632, __c51, 0)),
+          campaignGroupCriteria: S.optional(__S(1632, __c51, 0)),
         }),
       ).annotate({ identifier: "FindAdExperimentsBySearchRequestSearch" });
     case 1:
@@ -18609,17 +19019,17 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "FindAdExperimentsBySearchRequestSortItem" });
     case 2:
-      return S.Array(__S(2209, __c69, 1));
+      return S.Array(__S(2401, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          search: S.optional(__S(2208, __c69, 0).pipe(T.Query(), T.QueryParams())),
-          sort: S.optional(__S(2210, __c69, 2).pipe(T.Query())),
+          search: S.optional(__S(2400, __c75, 0).pipe(T.Query(), T.QueryParams())),
+          sort: S.optional(__S(2402, __c75, 2).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adExperiments?q=search", code: 200 })),
       ).annotate({ identifier: "FindAdExperimentsBySearchRequest" });
   }
 }
-function __c70(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18630,32 +19040,32 @@ function __c70(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          benchmarkMetrics: S.optional(__S(2272, __c71, 0)),
+          benchmarkMetrics: S.optional(__S(2464, __c77, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({
         identifier: "FindAdLiftTestBenchmarkByAdLiftTestResponseElementsItemBenchmarkMetricsItem",
       });
     case 2:
-      return S.Array(__S(2241, __c70, 1));
+      return S.Array(__S(2433, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          benchmarkMetrics: S.optional(__S(2242, __c70, 2)),
+          benchmarkMetrics: S.optional(__S(2434, __c76, 2)),
           peerGroupType: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindAdLiftTestBenchmarkByAdLiftTestResponseElementsItem" });
     case 4:
-      return S.Array(__S(2243, __c70, 3));
+      return S.Array(__S(2435, __c76, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2244, __c70, 4)),
+          elements: S.optional(__S(2436, __c76, 4)),
         }),
       ).annotate({ identifier: "FindAdLiftTestBenchmarkByAdLiftTestResponse" });
   }
 }
-function __c71(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18670,7 +19080,7 @@ function __c71(j: number): any {
       });
   }
 }
-function __c72(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18690,7 +19100,7 @@ function __c72(j: number): any {
           "FindAdLiftTestResultsByAdLiftTestsResponseElementsItemAdLiftSurveyResponseBreakdownsItem",
       });
     case 2:
-      return S.Array(__S(2305, __c72, 1));
+      return S.Array(__S(2497, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18714,7 +19124,7 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adLiftTestResultStrength: S.optional(S.String),
-          ConfidenceInterval: S.optional(__S(2308, __c72, 4)),
+          ConfidenceInterval: S.optional(__S(2500, __c78, 4)),
           pValue: S.optional(S.Number),
           power: S.optional(S.Number),
         }),
@@ -18726,9 +19136,9 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pValue: S.optional(S.Number),
-          absoluteLiftConfidenceInterval: S.optional(__S(2336, __c73, 0)),
+          absoluteLiftConfidenceInterval: S.optional(__S(2528, __c79, 0)),
           power: S.optional(S.Number),
-          relativeLiftStatisticalStrengthMetrics: S.optional(__S(2309, __c72, 5)),
+          relativeLiftStatisticalStrengthMetrics: S.optional(__S(2501, __c78, 5)),
           adLiftTestResultStrength: S.optional(S.String),
         }),
       ).annotate({
@@ -18738,24 +19148,24 @@ function __c72(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          adLiftSurveyResponseBreakdowns: S.optional(__S(2306, __c72, 2)),
-          adLiftTestResultKey: S.optional(__S(2307, __c72, 3)),
-          adLiftResultMetrics: S.optional(__S(2272, __c71, 0)),
-          adLiftResultStatisticalMetrics: S.optional(__S(2310, __c72, 6)),
+          adLiftSurveyResponseBreakdowns: S.optional(__S(2498, __c78, 2)),
+          adLiftTestResultKey: S.optional(__S(2499, __c78, 3)),
+          adLiftResultMetrics: S.optional(__S(2464, __c77, 0)),
+          adLiftResultStatisticalMetrics: S.optional(__S(2502, __c78, 6)),
         }),
       ).annotate({ identifier: "FindAdLiftTestResultsByAdLiftTestsResponseElementsItem" });
     case 8:
-      return S.Array(__S(2311, __c72, 7));
+      return S.Array(__S(2503, __c78, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2312, __c72, 8)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(2504, __c78, 8)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindAdLiftTestResultsByAdLiftTestsResponse" });
   }
 }
-function __c73(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18769,13 +19179,13 @@ function __c73(j: number): any {
       });
   }
 }
-function __c74(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
-          adLiftTestEntity: S.optional(__S(13280, __c415, 0).pipe(T.Query(), T.QueryParams())),
+          adLiftTestEntity: S.optional(__S(13504, __c422, 0).pipe(T.Query(), T.QueryParams())),
           executionState: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adLiftTests?q=criteria", code: 200 })),
       ).annotate({ identifier: "FindAdLiftTestsByCriteriaRequest" });
@@ -18785,28 +19195,28 @@ function __c74(j: number): any {
           brandName: S.optional(S.String),
           executionState: S.optional(S.String),
           description: S.optional(S.String),
-          schedule: S.optional(__S(13248, __c414, 0)),
-          liftEntity: S.optional(__S(13280, __c415, 0)),
+          schedule: S.optional(__S(13472, __c421, 0)),
+          liftEntity: S.optional(__S(13504, __c422, 0)),
           userState: S.optional(S.String),
           name: S.optional(S.String),
           id: S.optional(S.Number),
           _URN: S.optional(S.String.pipe(T.Body("$URN"))),
-          brandNameLocale: S.optional(__S(5184, __c162, 0)),
+          brandNameLocale: S.optional(__S(5408, __c169, 0)),
           account: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindAdLiftTestsByCriteriaResponseElementsItem" });
     case 2:
-      return S.Array(__S(2369, __c74, 1));
+      return S.Array(__S(2561, __c80, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2370, __c74, 2)),
-          paging: S.optional(__S(2400, __c75, 0)),
+          elements: S.optional(__S(2562, __c80, 2)),
+          paging: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "FindAdLiftTestsByCriteriaResponse" });
   }
 }
-function __c75(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18814,12 +19224,12 @@ function __c75(j: number): any {
           count: S.optional(S.Number),
           start: S.optional(S.Number),
           total: S.optional(S.Number),
-          links: S.optional(__S(13696, __c428, 0)),
+          links: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({ identifier: "FindAdLiftTestsByCriteriaResponsePaging" });
   }
 }
-function __c76(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18833,21 +19243,21 @@ function __c76(j: number): any {
         S.Struct({
           preview: S.optional(S.String),
           creative: S.optional(S.String),
-          placement: S.optional(__S(2465, __c77, 1)),
+          placement: S.optional(__S(2657, __c83, 1)),
         }),
       ).annotate({ identifier: "FindAdPreviewsByCreativeResponseElementsItem" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2625, __c82, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2434, __c76, 2)),
-          paging: S.optional(__S(2400, __c75, 0)),
+          elements: S.optional(__S(2626, __c82, 2)),
+          paging: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "FindAdPreviewsByCreativeResponse" });
   }
 }
-function __c77(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18859,12 +19269,12 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          linkedin: S.optional(__S(2464, __c77, 0)),
+          linkedin: S.optional(__S(2656, __c83, 0)),
         }),
       ).annotate({ identifier: "FindAdPreviewsByCreativeResponseElementsItemPlacement" });
   }
 }
-function __c78(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18879,7 +19289,7 @@ function __c78(j: number): any {
         S.Struct({
           fileName: S.optional(S.String),
           dataId: S.optional(S.String),
-          changeAuditStamps: S.optional(__S(6528, __c204, 0)),
+          changeAuditStamps: S.optional(__S(6752, __c211, 0)),
           compressionFormat: S.optional(S.String),
           id: S.optional(S.Number),
           entity: S.optional(S.String),
@@ -18889,17 +19299,17 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "FindAdPublisherRestrictionsByEntityResponseElementsItem" });
     case 2:
-      return S.Array(__S(2497, __c78, 1));
+      return S.Array(__S(2689, __c84, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2498, __c78, 2)),
-          paging: S.optional(__S(2528, __c79, 0)),
+          elements: S.optional(__S(2690, __c84, 2)),
+          paging: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "FindAdPublisherRestrictionsByEntityResponse" });
   }
 }
-function __c79(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18907,12 +19317,12 @@ function __c79(j: number): any {
           total: S.optional(S.Number),
           count: S.optional(S.Number),
           start: S.optional(S.Number),
-          links: S.optional(__S(13696, __c428, 0)),
+          links: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({ identifier: "FindAdPublisherRestrictionsByEntityResponsePaging" });
   }
 }
-function __c80(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18932,7 +19342,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "FindAdSegmentsByAccountsResponse" });
   }
 }
-function __c81(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18959,27 +19369,27 @@ function __c81(j: number): any {
         identifier: "FindAdSupplyForecastsByCriteriaResponseElementsItemTimeSeriesItem",
       });
     case 2:
-      return S.Array(__S(2593, __c81, 1));
+      return S.Array(__S(2785, __c87, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          timeSeries: S.optional(__S(2594, __c81, 2)),
+          timeSeries: S.optional(__S(2786, __c87, 2)),
           metricType: S.optional(S.String),
           granularity: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindAdSupplyForecastsByCriteriaResponseElementsItem" });
     case 4:
-      return S.Array(__S(2595, __c81, 3));
+      return S.Array(__S(2787, __c87, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2596, __c81, 4)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(2788, __c87, 4)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindAdSupplyForecastsByCriteriaResponse" });
   }
 }
-function __c82(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18992,7 +19402,7 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bidType: S.optional(S.String),
-          bidPrice: S.optional(__S(2624, __c82, 0)),
+          bidPrice: S.optional(__S(2816, __c88, 0)),
         }),
       ).annotate({ identifier: "FindAdSupplyForecastsByCriteriaV2RequestCompetingBid" });
     case 2:
@@ -19000,10 +19410,10 @@ function __c82(j: number): any {
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
           campaignType: S.optional(S.String.pipe(T.Query())),
-          competingBid: S.optional(__S(2625, __c82, 1).pipe(T.Query(), T.QueryParams())),
-          dailyBudget: S.optional(__S(2080, __c65, 0).pipe(T.Query(), T.QueryParams())),
+          competingBid: S.optional(__S(2817, __c88, 1).pipe(T.Query(), T.QueryParams())),
+          dailyBudget: S.optional(__S(2272, __c71, 0).pipe(T.Query(), T.QueryParams())),
           targetingCriteria: S.optional(S.Unknown.pipe(T.Query())),
-          timeRange: S.optional(__S(13248, __c414, 0).pipe(T.Query(), T.QueryParams())),
+          timeRange: S.optional(__S(13472, __c421, 0).pipe(T.Query(), T.QueryParams())),
           timeRange_end: S.optional(S.String.pipe(T.Query("timeRange.end"))),
           timeRange_start: S.optional(S.String.pipe(T.Query("timeRange.start"))),
           totalBudget: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.QueryParams())),
@@ -19013,28 +19423,28 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metricType: S.optional(S.String),
-          timeSeries: S.optional(__S(13696, __c428, 0)),
+          timeSeries: S.optional(__S(13920, __c435, 0)),
           granularity: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindAdSupplyForecastsByCriteriaV2ResponseElementsItem" });
     case 4:
-      return S.Array(__S(2627, __c82, 3));
+      return S.Array(__S(2819, __c88, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2628, __c82, 4)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(2820, __c88, 4)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindAdSupplyForecastsByCriteriaV2Response" });
   }
 }
-function __c83(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           facet: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
+          locale: S.optional(__S(13536, __c423, 0).pipe(T.Query(), T.QueryParams())),
           queryVersion: S.optional(S.String.pipe(T.Query())),
           totals: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -19043,7 +19453,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "FindAdTargetingEntitiesByAdTargetingFacetRequest" });
   }
 }
-function __c84(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19062,14 +19472,14 @@ function __c84(j: number): any {
       ).annotate({ identifier: "BatchDeleteAdLiftTestAdLiftTestSurveysRequest" });
   }
 }
-function __c85(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           entities: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           facet: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
+          locale: S.optional(__S(13536, __c423, 0).pipe(T.Query(), T.QueryParams())),
           queryVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/adTargetingEntities?q=similarEntities", code: 200 }),
@@ -19078,13 +19488,13 @@ function __c85(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2753, __c86, 1)),
-          paging: S.optional(__S(2528, __c79, 0)),
+          elements: S.optional(__S(2945, __c92, 1)),
+          paging: S.optional(__S(2720, __c85, 0)),
         }),
       ).annotate({ identifier: "FindAdTargetingEntitiesBySimilarEntitiesResponse" });
   }
 }
-function __c86(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19095,34 +19505,34 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "FindAdTargetingEntitiesBySimilarEntitiesResponseElementsItem" });
     case 1:
-      return S.Array(__S(2752, __c86, 0));
+      return S.Array(__S(2944, __c92, 0));
   }
 }
-function __c87(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           entityType: S.optional(S.String.pipe(T.Query())),
           facet: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
+          locale: S.optional(__S(13536, __c423, 0).pipe(T.Query(), T.QueryParams())),
           query: S.optional(S.String.pipe(T.Query())),
           queryVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adTargetingEntities?q=typeahead", code: 200 })),
       ).annotate({ identifier: "FindAdTargetingEntitiesByTypeaheadRequest" });
   }
 }
-function __c88(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2753, __c86, 1)),
+          elements: S.optional(__S(2945, __c92, 1)),
         }),
       ).annotate({ identifier: "FindAdTargetingEntitiesByTypeaheadResponse" });
   }
 }
-function __c89(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19133,12 +19543,12 @@ function __c89(j: number): any {
       ).annotate({ identifier: "FindAdTargetingEntitiesByTYPEAHEADRequest" });
   }
 }
-function __c90(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
+          locale: S.optional(__S(13536, __c423, 0).pipe(T.Query(), T.QueryParams())),
           queryVersion: S.optional(S.String.pipe(T.Query())),
           urns: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adTargetingEntities?q=urns", code: 200 })),
@@ -19152,17 +19562,17 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "FindAdTargetingEntitiesByUrnsResponseElementsItem" });
     case 2:
-      return S.Array(__S(2881, __c90, 1));
+      return S.Array(__S(3073, __c96, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2882, __c90, 2)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(3074, __c96, 2)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindAdTargetingEntitiesByUrnsResponse" });
   }
 }
-function __c91(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19173,33 +19583,33 @@ function __c91(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/rest/adTargetTemplates?q=account", code: 200 })),
       ).annotate({ identifier: "FindAdTargetTemplatesByAccountRequest" });
     case 1:
-      return S.Array(__S(2944, __c92, 0));
+      return S.Array(__S(3136, __c98, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(2913, __c91, 1)),
+          elements: S.optional(__S(3105, __c97, 1)),
         }),
       ).annotate({ identifier: "FindAdTargetTemplatesByAccountResponse" });
   }
 }
-function __c92(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           approximateMemberCount: S.optional(S.Number),
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           name: S.optional(S.String),
-          targetingCriteria: S.optional(__S(12864, __c402, 0)),
+          targetingCriteria: S.optional(__S(13088, __c409, 0)),
           description: S.optional(S.String),
           id: S.optional(S.Number),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
           account: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindAdTargetTemplatesByAccountResponseElementsItem" });
   }
 }
-function __c93(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19209,7 +19619,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "FindAudienceCountsByTargetingCriteriaRequest" });
   }
 }
-function __c94(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19219,17 +19629,17 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "FindAudienceCountsByTargetingCriteriaResponseElementsItem" });
     case 1:
-      return S.Array(__S(3008, __c94, 0));
+      return S.Array(__S(3200, __c100, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3009, __c94, 1)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(3201, __c100, 1)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindAudienceCountsByTargetingCriteriaResponse" });
   }
 }
-function __c95(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19241,7 +19651,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "FindAudienceCountsByTargetingCriteriaV2Request" });
   }
 }
-function __c96(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19263,18 +19673,18 @@ function __c96(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          or: S.optional(__S(3072, __c96, 0)),
+          or: S.optional(__S(3264, __c102, 0)),
         }),
       ).annotate({
         identifier:
           "FindAudienceCountsV2ByTargetingCriteriaV2RequestTargetingCriteriaIncludeAndItem",
       });
     case 2:
-      return S.Array(__S(3073, __c96, 1));
+      return S.Array(__S(3265, __c102, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          and: S.optional(__S(3074, __c96, 2)),
+          and: S.optional(__S(3266, __c102, 2)),
         }),
       ).annotate({
         identifier: "FindAudienceCountsV2ByTargetingCriteriaV2RequestTargetingCriteriaInclude",
@@ -19282,7 +19692,7 @@ function __c96(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          include: S.optional(__S(3075, __c96, 3)),
+          include: S.optional(__S(3267, __c102, 3)),
         }),
       ).annotate({
         identifier: "FindAudienceCountsV2ByTargetingCriteriaV2RequestTargetingCriteria",
@@ -19290,7 +19700,7 @@ function __c96(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          targetingCriteria: S.optional(__S(3076, __c96, 4).pipe(T.Query(), T.QueryParams())),
+          targetingCriteria: S.optional(__S(3268, __c102, 4).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v2/audienceCountsV2?q=targetingCriteriaV2", code: 200 }),
         ),
@@ -19303,17 +19713,17 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "FindAudienceCountsV2ByTargetingCriteriaV2ResponseElementsItem" });
     case 7:
-      return S.Array(__S(3078, __c96, 6));
+      return S.Array(__S(3270, __c102, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3079, __c96, 7)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(3271, __c102, 7)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindAudienceCountsV2ByTargetingCriteriaV2Response" });
   }
 }
-function __c97(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19342,13 +19752,13 @@ function __c97(j: number): any {
         S.Struct({
           campaign: S.optional(S.String),
           account: S.optional(S.String),
-          metrics: S.optional(__S(3105, __c97, 1)),
+          metrics: S.optional(__S(3297, __c103, 1)),
         }),
       ).annotate({
         identifier: "FindBoostAnalyticsByBoostAnalyticsResponseElementsItemCampaignsItem",
       });
     case 3:
-      return S.Array(__S(3106, __c97, 2));
+      return S.Array(__S(3298, __c103, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -19362,28 +19772,28 @@ function __c97(j: number): any {
           follows: S.optional(S.Number),
           spend: S.optional(__S(192, __c6, 0)),
           approximateMemberReach: S.optional(S.Number),
-          campaigns: S.optional(__S(3107, __c97, 3)),
+          campaigns: S.optional(__S(3299, __c103, 3)),
         }),
       ).annotate({ identifier: "FindBoostAnalyticsByBoostAnalyticsResponseElementsItem" });
     case 5:
-      return S.Array(__S(3108, __c97, 4));
+      return S.Array(__S(3300, __c103, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3109, __c97, 5)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(3301, __c103, 5)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindBoostAnalyticsByBoostAnalyticsResponse" });
   }
 }
-function __c98(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
+          locale: S.optional(__S(13536, __c423, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/boostTargetingCriteria?q=account", code: 200 }),
         ),
@@ -19395,33 +19805,33 @@ function __c98(j: number): any {
           account: S.optional(S.String),
           ownership: S.optional(S.String),
           name: S.optional(S.String),
-          includeAll: S.optional(__S(13507, __c422, 3)),
+          includeAll: S.optional(__S(13731, __c429, 3)),
         }),
       ).annotate({ identifier: "FindBoostTargetingCriteriaByAccountResponseElementsItem" });
     case 2:
-      return S.Array(__S(3137, __c98, 1));
+      return S.Array(__S(3329, __c104, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3138, __c98, 2)),
-          paging: S.optional(__S(3168, __c99, 0)),
+          elements: S.optional(__S(3330, __c104, 2)),
+          paging: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "FindBoostTargetingCriteriaByAccountResponse" });
   }
 }
-function __c99(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           start: S.optional(S.Number),
           count: S.optional(S.Number),
-          links: S.optional(__S(13696, __c428, 0)),
+          links: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({ identifier: "FindBoostTargetingCriteriaByAccountResponsePaging" });
   }
 }
-function __c100(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19433,7 +19843,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "BatchDeleteAdTargetTemplatesRequest" });
   }
 }
-function __c101(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19442,27 +19852,27 @@ function __c101(j: number): any {
         }),
       ).annotate({ identifier: "BatchDeleteAdTargetTemplatesResponseResultsValue" });
     case 1:
-      return S.Record(S.String, __S(3232, __c101, 0));
+      return S.Record(S.String, __S(3424, __c107, 0));
   }
 }
-function __c102(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(3233, __c101, 1)),
+          results: S.optional(__S(3425, __c107, 1)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchDeleteAdTargetTemplatesResponse" });
   }
 }
-function __c103(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           brand: S.optional(S.String.pipe(T.Query())),
-          timeIntervals: S.optional(__S(3328, __c104, 0).pipe(T.Query(), T.QueryParams())),
+          timeIntervals: S.optional(__S(3520, __c110, 0).pipe(T.Query(), T.QueryParams())),
           timeIntervals_timeGranularityType: S.optional(
             S.String.pipe(T.Query("timeIntervals.timeGranularityType")),
           ),
@@ -19477,12 +19887,12 @@ function __c103(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          allDesktopPageViews: S.optional(__S(3360, __c105, 0)),
-          allMobilePageViews: S.optional(__S(3360, __c105, 0)),
-          allPageViews: S.optional(__S(3360, __c105, 0)),
-          desktopOverviewPageViews: S.optional(__S(3360, __c105, 0)),
-          mobileOverviewPageViews: S.optional(__S(3360, __c105, 0)),
-          overviewPageViews: S.optional(__S(3360, __c105, 0)),
+          allDesktopPageViews: S.optional(__S(3552, __c111, 0)),
+          allMobilePageViews: S.optional(__S(3552, __c111, 0)),
+          allPageViews: S.optional(__S(3552, __c111, 0)),
+          desktopOverviewPageViews: S.optional(__S(3552, __c111, 0)),
+          mobileOverviewPageViews: S.optional(__S(3552, __c111, 0)),
+          overviewPageViews: S.optional(__S(3552, __c111, 0)),
         }),
       ).annotate({
         identifier: "FindBrandPageStatisticsByBrandResponseElementsItemTotalPageStatisticsViews",
@@ -19490,7 +19900,7 @@ function __c103(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          views: S.optional(__S(3297, __c103, 1)),
+          views: S.optional(__S(3489, __c109, 1)),
         }),
       ).annotate({
         identifier: "FindBrandPageStatisticsByBrandResponseElementsItemTotalPageStatistics",
@@ -19499,39 +19909,39 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brand: S.optional(S.String),
-          pageStatisticsByCountry: S.optional(__S(13696, __c428, 0)),
-          pageStatisticsByFunction: S.optional(__S(13696, __c428, 0)),
-          pageStatisticsByIndustry: S.optional(__S(13696, __c428, 0)),
-          pageStatisticsByRegion: S.optional(__S(13696, __c428, 0)),
-          pageStatisticsBySeniority: S.optional(__S(13696, __c428, 0)),
-          pageStatisticsByStaffCountRange: S.optional(__S(13696, __c428, 0)),
-          totalPageStatistics: S.optional(__S(3298, __c103, 2)),
-          timeRange: S.optional(__S(13248, __c414, 0)),
+          pageStatisticsByCountry: S.optional(__S(13920, __c435, 0)),
+          pageStatisticsByFunction: S.optional(__S(13920, __c435, 0)),
+          pageStatisticsByIndustry: S.optional(__S(13920, __c435, 0)),
+          pageStatisticsByRegion: S.optional(__S(13920, __c435, 0)),
+          pageStatisticsBySeniority: S.optional(__S(13920, __c435, 0)),
+          pageStatisticsByStaffCountRange: S.optional(__S(13920, __c435, 0)),
+          totalPageStatistics: S.optional(__S(3490, __c109, 2)),
+          timeRange: S.optional(__S(13472, __c421, 0)),
         }),
       ).annotate({ identifier: "FindBrandPageStatisticsByBrandResponseElementsItem" });
     case 4:
-      return S.Array(__S(3299, __c103, 3));
+      return S.Array(__S(3491, __c109, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3300, __c103, 4)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(3492, __c109, 4)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindBrandPageStatisticsByBrandResponse" });
   }
 }
-function __c104(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeRange: S.optional(__S(13248, __c414, 0)),
+          timeRange: S.optional(__S(13472, __c421, 0)),
           timeGranularityType: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindBrandPageStatisticsByBrandRequestTimeIntervals" });
   }
 }
-function __c105(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19544,7 +19954,7 @@ function __c105(j: number): any {
       });
   }
 }
-function __c106(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19553,17 +19963,17 @@ function __c106(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/rest/campaignConversions?q=campaigns", code: 200 })),
       ).annotate({ identifier: "FindCampaignConversionsByCampaignsRequest" });
     case 1:
-      return S.Array(__S(8544, __c267, 0));
+      return S.Array(__S(8768, __c274, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3393, __c106, 1)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(3585, __c112, 1)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindCampaignConversionsByCampaignsResponse" });
   }
 }
-function __c107(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19581,33 +19991,33 @@ function __c107(j: number): any {
           imagePixelTag: S.optional(S.String),
           type: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          associatedCampaigns: S.optional(__S(13696, __c428, 0)),
-          campaigns: S.optional(__S(13696, __c428, 0)),
+          associatedCampaigns: S.optional(__S(13920, __c435, 0)),
+          campaigns: S.optional(__S(13920, __c435, 0)),
           name: S.optional(S.String),
-          urlMatchRuleExpression: S.optional(__S(13760, __c430, 0)),
+          urlMatchRuleExpression: S.optional(__S(13984, __c437, 0)),
           lastModified: S.optional(S.Number),
           id: S.optional(S.Number),
           attributionType: S.optional(S.String),
-          urlRules: S.optional(__S(13696, __c428, 0)),
+          urlRules: S.optional(__S(13920, __c435, 0)),
           value: S.optional(__S(192, __c6, 0)),
           account: S.optional(S.String),
-          key: S.optional(__S(13632, __c426, 0)),
+          key: S.optional(__S(13856, __c433, 0)),
           conversionMethod: S.optional(S.String),
           ownershipType: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindConversionsByAccountResponseElementsItem" });
     case 2:
-      return S.Array(__S(3425, __c107, 1));
+      return S.Array(__S(3617, __c113, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3426, __c107, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(3618, __c113, 2)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindConversionsByAccountResponse" });
   }
 }
-function __c108(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19620,11 +20030,11 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(__S(3488, __c109, 0)),
+          description: S.optional(__S(3680, __c115, 0)),
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14400, __c450, 0)),
           callToAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindCreativesByCriteriaResponseElementsItemContentFollow" });
@@ -19634,16 +20044,16 @@ function __c108(j: number): any {
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14144, __c442, 0)),
-          buttonLabel: S.optional(__S(14144, __c442, 0)),
+          headline: S.optional(__S(14368, __c449, 0)),
+          buttonLabel: S.optional(__S(14368, __c449, 0)),
         }),
       ).annotate({ identifier: "FindCreativesByCriteriaResponseElementsItemContentJobs" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          follow: S.optional(__S(3457, __c108, 1)),
-          jobs: S.optional(__S(3458, __c108, 2)),
-          spotlight: S.optional(__S(9824, __c307, 0)),
+          follow: S.optional(__S(3649, __c114, 1)),
+          jobs: S.optional(__S(3650, __c114, 2)),
+          spotlight: S.optional(__S(10048, __c314, 0)),
         }),
       ).annotate({ identifier: "FindCreativesByCriteriaResponseElementsItemContent" });
     case 4:
@@ -19652,11 +20062,11 @@ function __c108(j: number): any {
           servingHoldReasons: S.optional(__S(32, __c1, 0)),
           lastModifiedAt: S.optional(S.Number),
           lastModifiedBy: S.optional(S.String),
-          content: S.optional(__S(3459, __c108, 3)),
+          content: S.optional(__S(3651, __c114, 3)),
           createdAt: S.optional(S.Number),
           isTest: S.optional(S.Boolean),
           createdBy: S.optional(S.String),
-          review: S.optional(__S(7584, __c237, 0)),
+          review: S.optional(__S(7808, __c244, 0)),
           isServing: S.optional(S.Boolean),
           campaign: S.optional(S.String),
           id: S.optional(S.String),
@@ -19665,17 +20075,17 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "FindCreativesByCriteriaResponseElementsItem" });
     case 5:
-      return S.Array(__S(3460, __c108, 4));
+      return S.Array(__S(3652, __c114, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(1216, __c38, 0)),
-          elements: S.optional(__S(3461, __c108, 5)),
+          paging: S.optional(__S(1376, __c43, 0)),
+          elements: S.optional(__S(3653, __c114, 5)),
         }),
       ).annotate({ identifier: "FindCreativesByCriteriaResponse" });
   }
 }
-function __c109(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19687,7 +20097,7 @@ function __c109(j: number): any {
       });
   }
 }
-function __c110(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19705,13 +20115,13 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "FindDmpSegmentsByAccountResponseElementsItemDestinationsItem" });
     case 2:
-      return S.Array(__S(3521, __c110, 1));
+      return S.Array(__S(3713, __c116, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
           created: S.optional(S.Number),
-          destinations: S.optional(__S(3522, __c110, 2)),
+          destinations: S.optional(__S(3714, __c116, 2)),
           id: S.optional(S.Number),
           lastModified: S.optional(S.Number),
           name: S.optional(S.String),
@@ -19720,17 +20130,17 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "FindDmpSegmentsByAccountResponseElementsItem" });
     case 4:
-      return S.Array(__S(3523, __c110, 3));
+      return S.Array(__S(3715, __c116, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3524, __c110, 4)),
-          paging: S.optional(__S(1760, __c55, 0)),
+          elements: S.optional(__S(3716, __c116, 4)),
+          paging: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "FindDmpSegmentsByAccountResponse" });
   }
 }
-function __c111(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19740,7 +20150,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "FindEmailAddressByMembersRequest" });
   }
 }
-function __c112(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19757,7 +20167,7 @@ function __c112(j: number): any {
           organizer: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           start: S.optional(S.Number.pipe(T.Query())),
-          timeBasedFilter: S.optional(__S(3584, __c112, 0).pipe(T.Query(), T.QueryParams())),
+          timeBasedFilter: S.optional(__S(3776, __c118, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/events?q=eventsByOrganizer", code: 200 })),
       ).annotate({ identifier: "FindEventsByEventsByOrganizerRequest" });
     case 2:
@@ -19771,13 +20181,13 @@ function __c112(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(__S(3586, __c112, 2)),
+          format: S.optional(__S(3778, __c118, 2)),
         }),
       ).annotate({ identifier: "FindEventsByEventsByOrganizerResponseElementsItemTypeOnline" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          online: S.optional(__S(3587, __c112, 3)),
+          online: S.optional(__S(3779, __c118, 3)),
         }),
       ).annotate({ identifier: "FindEventsByEventsByOrganizerResponseElementsItemType" });
     case 5:
@@ -19786,27 +20196,27 @@ function __c112(j: number): any {
           vanityName: S.optional(S.String),
           discoveryMode: S.optional(S.String),
           ugcPost: S.optional(S.String),
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           organizer: S.optional(S.String),
-          name: S.optional(__S(11744, __c367, 0)),
+          name: S.optional(__S(11968, __c374, 0)),
           startsAt: S.optional(S.Number),
           id: S.optional(S.Number),
-          lastModified: S.optional(__S(6560, __c205, 0)),
-          type: S.optional(__S(3588, __c112, 4)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
+          type: S.optional(__S(3780, __c118, 4)),
         }),
       ).annotate({ identifier: "FindEventsByEventsByOrganizerResponseElementsItem" });
     case 6:
-      return S.Array(__S(3589, __c112, 5));
+      return S.Array(__S(3781, __c118, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3590, __c112, 6)),
-          paging: S.optional(__S(1312, __c41, 0)),
+          elements: S.optional(__S(3782, __c118, 6)),
+          paging: S.optional(__S(1504, __c47, 0)),
         }),
       ).annotate({ identifier: "FindEventsByEventsByOrganizerResponse" });
   }
 }
-function __c113(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19825,7 +20235,7 @@ function __c113(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          online: S.optional(__S(3649, __c114, 1)),
+          online: S.optional(__S(3841, __c120, 1)),
         }),
       ).annotate({
         identifier: "FindEventsByOrganizerLeadGenFormEnabledEventsResponseElementsItemType",
@@ -19837,34 +20247,34 @@ function __c113(j: number): any {
           discoveryMode: S.optional(S.String),
           leadGenForm: S.optional(S.String),
           ugcPost: S.optional(S.String),
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           organizer: S.optional(S.String),
-          name: S.optional(__S(11552, __c361, 0)),
+          name: S.optional(__S(11776, __c368, 0)),
           startsAt: S.optional(S.Number),
           id: S.optional(S.Number),
-          lastModified: S.optional(__S(6560, __c205, 0)),
-          type: S.optional(__S(3617, __c113, 1)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
+          type: S.optional(__S(3809, __c119, 1)),
         }),
       ).annotate({
         identifier: "FindEventsByOrganizerLeadGenFormEnabledEventsResponseElementsItem",
       });
     case 3:
-      return S.Array(__S(3618, __c113, 2));
+      return S.Array(__S(3810, __c119, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3619, __c113, 3)),
-          paging: S.optional(__S(1312, __c41, 0)),
+          elements: S.optional(__S(3811, __c119, 3)),
+          paging: S.optional(__S(1504, __c47, 0)),
         }),
       ).annotate({ identifier: "FindEventsByOrganizerLeadGenFormEnabledEventsResponse" });
   }
 }
-function __c114(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          liveVideo: S.optional(__S(14304, __c447, 0)),
+          liveVideo: S.optional(__S(14528, __c454, 0)),
         }),
       ).annotate({
         identifier:
@@ -19873,14 +20283,14 @@ function __c114(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(__S(3648, __c114, 0)),
+          format: S.optional(__S(3840, __c120, 0)),
         }),
       ).annotate({
         identifier: "FindEventsByOrganizerLeadGenFormEnabledEventsResponseElementsItemTypeOnline",
       });
   }
 }
-function __c115(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19896,12 +20306,12 @@ function __c115(j: number): any {
       ).annotate({ identifier: "FindEventSubscriptionsBySubscriberAndEventTypeRequest" });
   }
 }
-function __c116(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
+          locale: S.optional(__S(13536, __c423, 0).pipe(T.Query(), T.QueryParams())),
           query: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/geoTypeahead?q=search", code: 200 })),
       ).annotate({ identifier: "FindGeoTypeaheadBySearchRequest" });
@@ -19914,13 +20324,13 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "FindGeoTypeaheadBySearchResponsePagingLinksItem" });
     case 2:
-      return S.Array(__S(3713, __c116, 1));
+      return S.Array(__S(3905, __c122, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           start: S.optional(S.Number),
           count: S.optional(S.Number),
-          links: S.optional(__S(3714, __c116, 2)),
+          links: S.optional(__S(3906, __c122, 2)),
           total: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FindGeoTypeaheadBySearchResponsePaging" });
@@ -19932,29 +20342,35 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "FindGeoTypeaheadBySearchResponseElementsItem" });
     case 5:
-      return S.Array(__S(3716, __c116, 4));
+      return S.Array(__S(3908, __c122, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(3715, __c116, 3)),
-          elements: S.optional(__S(3717, __c116, 5)),
+          paging: S.optional(__S(3907, __c122, 3)),
+          elements: S.optional(__S(3909, __c122, 5)),
         }),
       ).annotate({ identifier: "FindGeoTypeaheadBySearchResponse" });
   }
 }
-function __c117(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(3777, __c118, 1).pipe(T.Query())),
+          ids: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "DELETE", uri: "/rest/campaignConversions", code: 200 }))
           .pipe(T.RestliMethod("BATCH_DELETE")),
       ).annotate({ identifier: "BatchDeleteCampaignConversionsRequest" });
   }
 }
-function __c118(j: number): any {
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(4000, __c125, 0));
+  }
+}
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19963,18 +20379,16 @@ function __c118(j: number): any {
           conversion: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchDeleteCampaignConversionsRequestIdsItem" });
-    case 1:
-      return S.Array(__S(3776, __c118, 0));
   }
 }
-function __c119(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           associatedAccount: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
-          mediaLibraryStatus: S.optional(__S(3840, __c120, 0).pipe(T.Query(), T.QueryParams())),
+          mediaLibraryStatus: S.optional(__S(4064, __c127, 0).pipe(T.Query(), T.QueryParams())),
           start: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/images?q=associatedAccount", code: 200 })),
       ).annotate({ identifier: "FindImagesByAssociatedAccountRequest" });
@@ -19995,30 +20409,30 @@ function __c119(j: number): any {
           downloadUrlExpiresAt: S.optional(S.Number),
           downloadUrl: S.optional(S.String),
           id: S.optional(S.String),
-          mediaLibraryMetadata: S.optional(__S(3809, __c119, 1)),
+          mediaLibraryMetadata: S.optional(__S(4033, __c126, 1)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindImagesByAssociatedAccountResponseElementsItem" });
     case 3:
-      return S.Array(__S(3810, __c119, 2));
+      return S.Array(__S(4034, __c126, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           start: S.optional(S.Number),
-          links: S.optional(__S(1345, __c42, 1)),
+          links: S.optional(__S(1537, __c48, 1)),
         }),
       ).annotate({ identifier: "FindImagesByAssociatedAccountResponsePaging" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3811, __c119, 3)),
-          paging: S.optional(__S(3812, __c119, 4)),
+          elements: S.optional(__S(4035, __c126, 3)),
+          paging: S.optional(__S(4036, __c126, 4)),
         }),
       ).annotate({ identifier: "FindImagesByAssociatedAccountResponse" });
   }
 }
-function __c120(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20028,7 +20442,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "FindImagesByAssociatedAccountRequestMediaLibraryStatus" });
   }
 }
-function __c121(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20038,17 +20452,17 @@ function __c121(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/rest/insightTagDomains?q=account", code: 200 })),
       ).annotate({ identifier: "FindInsightTagDomainsByAccountRequest" });
     case 1:
-      return S.Array(__S(11264, __c352, 0));
+      return S.Array(__S(11488, __c359, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3873, __c121, 1)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(4097, __c128, 1)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindInsightTagDomainsByAccountResponse" });
   }
 }
-function __c122(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20058,7 +20472,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "FindInsightTagsByAccountRequest" });
   }
 }
-function __c123(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20075,60 +20489,60 @@ function __c123(j: number): any {
         }),
       ).annotate({ identifier: "FindInsightTagsPermissionByAccountResponseElementsItem" });
     case 2:
-      return S.Array(__S(3937, __c123, 1));
+      return S.Array(__S(4161, __c130, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3938, __c123, 2)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(4162, __c130, 2)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindInsightTagsPermissionByAccountResponse" });
   }
 }
-function __c124(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          leadType: S.optional(__S(11360, __c355, 0).pipe(T.Query(), T.QueryParams())),
+          leadType: S.optional(__S(11584, __c362, 0).pipe(T.Query(), T.QueryParams())),
           limitedToTestLeads: S.optional(S.Boolean.pipe(T.Query())),
           owner: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.QueryParams())),
           versionedLeadGenFormUrn: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/leadFormResponses?q=owner", code: 200 })),
       ).annotate({ identifier: "FindLeadFormResponsesByOwnerRequest" });
     case 1:
-      return S.Array(__S(11408, __c356, 16));
+      return S.Array(__S(11632, __c363, 16));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(3969, __c124, 1)),
-          paging: S.optional(__S(2400, __c75, 0)),
+          elements: S.optional(__S(4193, __c131, 1)),
+          paging: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "FindLeadFormResponsesByOwnerResponse" });
   }
 }
-function __c125(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number.pipe(T.Query())),
-          owner: S.optional(__S(4032, __c126, 0).pipe(T.Query(), T.QueryParams())),
+          owner: S.optional(__S(4256, __c133, 0).pipe(T.Query(), T.QueryParams())),
           start: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/leadForms?q=owner", code: 200 })),
       ).annotate({ identifier: "FindLeadFormsByOwnerRequest" });
     case 1:
-      return S.Array(__S(4069, __c127, 5));
+      return S.Array(__S(4293, __c134, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4001, __c125, 1)),
-          paging: S.optional(__S(3168, __c99, 0)),
+          elements: S.optional(__S(4225, __c132, 1)),
+          paging: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "FindLeadFormsByOwnerResponse" });
   }
 }
-function __c126(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20138,12 +20552,12 @@ function __c126(j: number): any {
       ).annotate({ identifier: "FindLeadFormsByOwnerRequestOwner" });
   }
 }
-function __c127(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          textQuestionDetails: S.optional(__S(11488, __c359, 0)),
+          textQuestionDetails: S.optional(__S(11712, __c366, 0)),
         }),
       ).annotate({
         identifier: "FindLeadFormsByOwnerResponseElementsItemContentQuestionsItemQuestionDetails",
@@ -20152,52 +20566,52 @@ function __c127(j: number): any {
       return S.suspend(() =>
         S.Struct({
           questionId: S.optional(S.Number),
-          question: S.optional(__S(11552, __c361, 0)),
+          question: S.optional(__S(11776, __c368, 0)),
           responseEditable: S.optional(S.Boolean),
           name: S.optional(S.String),
-          questionDetails: S.optional(__S(4064, __c127, 0)),
+          questionDetails: S.optional(__S(4288, __c134, 0)),
           predefinedField: S.optional(S.String),
           responseRequired: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FindLeadFormsByOwnerResponseElementsItemContentQuestionsItem" });
     case 2:
-      return S.Array(__S(4065, __c127, 1));
+      return S.Array(__S(4289, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          consents: S.optional(__S(14659, __c458, 3)),
+          consents: S.optional(__S(15011, __c469, 3)),
           legalInfoId: S.optional(S.Number),
           privacyPolicyUrl: S.optional(S.String),
-          legalDisclaimer: S.optional(__S(11552, __c361, 0)),
+          legalDisclaimer: S.optional(__S(11776, __c368, 0)),
         }),
       ).annotate({ identifier: "FindLeadFormsByOwnerResponseElementsItemContentLegalInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          questions: S.optional(__S(4066, __c127, 2)),
-          description: S.optional(__S(11552, __c361, 0)),
-          headline: S.optional(__S(11552, __c361, 0)),
-          legalInfo: S.optional(__S(4067, __c127, 3)),
+          questions: S.optional(__S(4290, __c134, 2)),
+          description: S.optional(__S(11776, __c368, 0)),
+          headline: S.optional(__S(11776, __c368, 0)),
+          legalInfo: S.optional(__S(4291, __c134, 3)),
         }),
       ).annotate({ identifier: "FindLeadFormsByOwnerResponseElementsItemContent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          owner: S.optional(__S(4032, __c126, 0)),
-          hiddenFields: S.optional(__S(14657, __c458, 1)),
+          owner: S.optional(__S(4256, __c133, 0)),
+          hiddenFields: S.optional(__S(15009, __c469, 1)),
           versionId: S.optional(S.Number),
-          creationLocale: S.optional(__S(5184, __c162, 0)),
+          creationLocale: S.optional(__S(5408, __c169, 0)),
           created: S.optional(S.Number),
           name: S.optional(S.String),
           id: S.optional(S.Number),
           lastModified: S.optional(S.Number),
           state: S.optional(S.String),
-          content: S.optional(__S(4068, __c127, 4)),
+          content: S.optional(__S(4292, __c134, 4)),
         }),
       ).annotate({ identifier: "FindLeadFormsByOwnerResponseElementsItem" });
   }
 }
-function __c128(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20208,29 +20622,29 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          leadType: S.optional(__S(11360, __c355, 0).pipe(T.Query(), T.QueryParams())),
-          owner: S.optional(__S(4096, __c128, 0).pipe(T.Query(), T.QueryParams())),
+          leadType: S.optional(__S(11584, __c362, 0).pipe(T.Query(), T.QueryParams())),
+          owner: S.optional(__S(4320, __c135, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/leadNotifications?q=criteria", code: 200 })),
       ).annotate({ identifier: "FindLeadNotificationsByCriteriaRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          owner: S.optional(__S(4032, __c126, 0)),
+          owner: S.optional(__S(4256, __c133, 0)),
           id: S.optional(S.Number),
           leadType: S.optional(S.String),
           versionedForm: S.optional(S.String),
-          associatedEntity: S.optional(__S(14720, __c460, 0)),
+          associatedEntity: S.optional(__S(15072, __c471, 0)),
         }),
       ).annotate({ identifier: "FindLeadNotificationsByCriteriaResponseResults" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(4098, __c128, 2)),
+          results: S.optional(__S(4322, __c135, 2)),
         }),
       ).annotate({ identifier: "FindLeadNotificationsByCriteriaResponse" });
   }
 }
-function __c129(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20240,7 +20654,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "FindMediaPlansByGetAllMediaPlansRequest" });
   }
 }
-function __c130(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20250,7 +20664,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "FindMemberBoostStatusByBoostStatusRequest" });
   }
 }
-function __c131(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20261,24 +20675,24 @@ function __c131(j: number): any {
         }),
       ).annotate({ identifier: "FindMemberBoostStatusByBoostStatusResponseElementsItem" });
     case 1:
-      return S.Array(__S(4192, __c131, 0));
+      return S.Array(__S(4416, __c138, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4193, __c131, 1)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(4417, __c138, 1)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindMemberBoostStatusByBoostStatusResponse" });
   }
 }
-function __c132(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggregation: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(4256, __c133, 0).pipe(T.Query(), T.QueryParams())),
-          entity: S.optional(__S(4288, __c134, 0).pipe(T.Query(), T.QueryParams())),
+          dateRange: S.optional(__S(4480, __c140, 0).pipe(T.Query(), T.QueryParams())),
+          entity: S.optional(__S(4512, __c141, 0).pipe(T.Query(), T.QueryParams())),
           queryType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/memberCreatorPostAnalytics?q=entity", code: 200 }),
@@ -20288,29 +20702,29 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          metricType: S.optional(__S(15424, __c482, 0)),
-          targetEntity: S.optional(__S(4288, __c134, 0)),
-          dateRange: S.optional(__S(4258, __c133, 2)),
+          metricType: S.optional(__S(1216, __c38, 0)),
+          targetEntity: S.optional(__S(4512, __c141, 0)),
+          dateRange: S.optional(__S(4482, __c140, 2)),
         }),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByEntityResponseElementsItem" });
     case 2:
-      return S.Array(__S(4225, __c132, 1));
+      return S.Array(__S(4449, __c139, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4226, __c132, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(4450, __c139, 2)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByEntityResponse" });
   }
 }
-function __c133(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(__S(14848, __c464, 0)),
-          end: S.optional(__S(14848, __c464, 0)),
+          start: S.optional(__S(1120, __c35, 0)),
+          end: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByEntityRequestDateRange" });
     case 1:
@@ -20326,15 +20740,15 @@ function __c133(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(__S(4257, __c133, 1)),
-          end: S.optional(__S(4257, __c133, 1)),
+          start: S.optional(__S(4481, __c140, 1)),
+          end: S.optional(__S(4481, __c140, 1)),
         }),
       ).annotate({
         identifier: "FindMemberCreatorPostAnalyticsByEntityResponseElementsItemDateRange",
       });
   }
 }
-function __c134(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20344,14 +20758,14 @@ function __c134(j: number): any {
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByEntityRequestEntity" });
   }
 }
-function __c135(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           conversationAdId: S.String.pipe(T.Label()),
           ids: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          results: S.optional(__S(3233, __c101, 1)),
+          results: S.optional(__S(3425, __c107, 1)),
           errors: S.optional(S.Unknown),
         })
           .pipe(
@@ -20365,13 +20779,13 @@ function __c135(j: number): any {
       ).annotate({ identifier: "BatchDeleteConversationAdSponsoredMessageContentsRequest" });
   }
 }
-function __c136(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggregation: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(4256, __c133, 0).pipe(T.Query(), T.QueryParams())),
+          dateRange: S.optional(__S(4480, __c140, 0).pipe(T.Query(), T.QueryParams())),
           queryType: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/memberCreatorPostAnalytics?q=me", code: 200 })),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByMeRequest" });
@@ -20379,29 +20793,29 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          metricType: S.optional(__S(15424, __c482, 0)),
-          dateRange: S.optional(__S(4258, __c133, 2)),
+          metricType: S.optional(__S(1216, __c38, 0)),
+          dateRange: S.optional(__S(4482, __c140, 2)),
         }),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByMeResponseElementsItem" });
     case 2:
-      return S.Array(__S(4353, __c136, 1));
+      return S.Array(__S(4577, __c143, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4354, __c136, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(4578, __c143, 2)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByMeResponse" });
   }
 }
-function __c137(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggregation: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(4256, __c133, 0).pipe(T.Query(), T.QueryParams())),
-          entity: S.optional(__S(4288, __c134, 0).pipe(T.Query(), T.QueryParams())),
+          dateRange: S.optional(__S(4480, __c140, 0).pipe(T.Query(), T.QueryParams())),
+          entity: S.optional(__S(4512, __c141, 0).pipe(T.Query(), T.QueryParams())),
           queryType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/memberCreatorVideoAnalytics?q=entity", code: 200 }),
@@ -20412,27 +20826,27 @@ function __c137(j: number): any {
         S.Struct({
           count: S.optional(S.Number),
           metricType: S.optional(S.String),
-          targetEntity: S.optional(__S(4288, __c134, 0)),
-          dateRange: S.optional(__S(4258, __c133, 2)),
+          targetEntity: S.optional(__S(4512, __c141, 0)),
+          dateRange: S.optional(__S(4482, __c140, 2)),
         }),
       ).annotate({ identifier: "FindMemberCreatorVideoAnalyticsByEntityResponseElementsItem" });
     case 2:
-      return S.Array(__S(4385, __c137, 1));
+      return S.Array(__S(4609, __c144, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4386, __c137, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(4610, __c144, 2)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindMemberCreatorVideoAnalyticsByEntityResponse" });
   }
 }
-function __c138(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dateRange: S.optional(__S(1952, __c61, 0).pipe(T.Query(), T.QueryParams())),
+          dateRange: S.optional(__S(2144, __c67, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/memberFollowersCount?q=dateRange", code: 200 }),
         ),
@@ -20450,8 +20864,8 @@ function __c138(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(__S(4417, __c138, 1)),
-          end: S.optional(__S(4417, __c138, 1)),
+          start: S.optional(__S(4641, __c145, 1)),
+          end: S.optional(__S(4641, __c145, 1)),
         }),
       ).annotate({
         identifier: "FindMemberFollowersCountByDateRangeResponseElementsItemDateRange",
@@ -20460,21 +20874,21 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           memberFollowersCount: S.optional(S.Number),
-          dateRange: S.optional(__S(4418, __c138, 2)),
+          dateRange: S.optional(__S(4642, __c145, 2)),
         }),
       ).annotate({ identifier: "FindMemberFollowersCountByDateRangeResponseElementsItem" });
     case 4:
-      return S.Array(__S(4419, __c138, 3));
+      return S.Array(__S(4643, __c145, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4420, __c138, 4)),
-          paging: S.optional(__S(1216, __c38, 0)),
+          elements: S.optional(__S(4644, __c145, 4)),
+          paging: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "FindMemberFollowersCountByDateRangeResponse" });
   }
 }
-function __c139(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20489,17 +20903,17 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "FindMemberFollowersCountByMeResponseElementsItem" });
     case 2:
-      return S.Array(__S(4449, __c139, 1));
+      return S.Array(__S(4673, __c146, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4450, __c139, 2)),
-          paging: S.optional(__S(2400, __c75, 0)),
+          elements: S.optional(__S(4674, __c146, 2)),
+          paging: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "FindMemberFollowersCountByMeResponse" });
   }
 }
-function __c140(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20511,7 +20925,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "FindOrganizationAclsByOrganizationRequest" });
   }
 }
-function __c141(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20524,17 +20938,17 @@ function __c141(j: number): any {
         }),
       ).annotate({ identifier: "FindOrganizationAclsByOrganizationResponseElementsItem" });
     case 1:
-      return S.Array(__S(4512, __c141, 0));
+      return S.Array(__S(4736, __c148, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4513, __c141, 1)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(4737, __c148, 1)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "FindOrganizationAclsByOrganizationResponse" });
   }
 }
-function __c142(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20547,13 +20961,13 @@ function __c142(j: number): any {
       ).annotate({ identifier: "FindOrganizationAclsByRoleAssigneeRequest" });
   }
 }
-function __c143(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationalEntity: S.optional(S.String.pipe(T.Query())),
-          timeIntervals: S.optional(__S(3328, __c104, 0).pipe(T.Query(), T.QueryParams())),
+          timeIntervals: S.optional(__S(3520, __c110, 0).pipe(T.Query(), T.QueryParams())),
           timeIntervals_timeGranularityType: S.optional(
             S.String.pipe(T.Query("timeIntervals.timeGranularityType")),
           ),
@@ -20596,7 +21010,7 @@ function __c143(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          followerCounts: S.optional(__S(4578, __c143, 2)),
+          followerCounts: S.optional(__S(4802, __c150, 2)),
           staffCountRange: S.optional(S.String),
         }),
       ).annotate({
@@ -20604,11 +21018,11 @@ function __c143(j: number): any {
           "FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityResponseElementsItemFollowerCountsByStaffCountRangeItem",
       });
     case 4:
-      return S.Array(__S(4579, __c143, 3));
+      return S.Array(__S(4803, __c150, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          followerCounts: S.optional(__S(4578, __c143, 2)),
+          followerCounts: S.optional(__S(4802, __c150, 2)),
           function: S.optional(S.String),
         }),
       ).annotate({
@@ -20616,11 +21030,11 @@ function __c143(j: number): any {
           "FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityResponseElementsItemFollowerCountsByFunctionItem",
       });
     case 6:
-      return S.Array(__S(4581, __c143, 5));
+      return S.Array(__S(4805, __c150, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          followerCounts: S.optional(__S(4578, __c143, 2)),
+          followerCounts: S.optional(__S(4802, __c150, 2)),
           associationType: S.optional(S.String),
         }),
       ).annotate({
@@ -20628,11 +21042,11 @@ function __c143(j: number): any {
           "FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityResponseElementsItemFollowerCountsByAssociationTypeItem",
       });
     case 8:
-      return S.Array(__S(4583, __c143, 7));
+      return S.Array(__S(4807, __c150, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          followerCounts: S.optional(__S(4578, __c143, 2)),
+          followerCounts: S.optional(__S(4802, __c150, 2)),
           seniority: S.optional(S.String),
         }),
       ).annotate({
@@ -20640,23 +21054,23 @@ function __c143(j: number): any {
           "FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityResponseElementsItemFollowerCountsBySeniorityItem",
       });
     case 10:
-      return S.Array(__S(4585, __c143, 9));
+      return S.Array(__S(4809, __c150, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           geo: S.optional(S.String),
-          followerCounts: S.optional(__S(4578, __c143, 2)),
+          followerCounts: S.optional(__S(4802, __c150, 2)),
         }),
       ).annotate({
         identifier:
           "FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityResponseElementsItemFollowerCountsByGeoCountryItem",
       });
     case 12:
-      return S.Array(__S(4587, __c143, 11));
+      return S.Array(__S(4811, __c150, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          followerCounts: S.optional(__S(4578, __c143, 2)),
+          followerCounts: S.optional(__S(4802, __c150, 2)),
           industry: S.optional(S.String),
         }),
       ).annotate({
@@ -20664,7 +21078,7 @@ function __c143(j: number): any {
           "FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityResponseElementsItemFollowerCountsByIndustryItem",
       });
     case 14:
-      return S.Array(__S(4589, __c143, 13));
+      return S.Array(__S(4813, __c150, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -20678,35 +21092,35 @@ function __c143(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          followerCountsByStaffCountRange: S.optional(__S(4580, __c143, 4)),
-          followerCountsByFunction: S.optional(__S(4582, __c143, 6)),
-          followerCountsByAssociationType: S.optional(__S(4584, __c143, 8)),
-          followerCountsBySeniority: S.optional(__S(4586, __c143, 10)),
-          followerCountsByGeoCountry: S.optional(__S(4588, __c143, 12)),
-          followerCountsByGeo: S.optional(__S(4588, __c143, 12)),
-          followerCountsByIndustry: S.optional(__S(4590, __c143, 14)),
+          followerCountsByStaffCountRange: S.optional(__S(4804, __c150, 4)),
+          followerCountsByFunction: S.optional(__S(4806, __c150, 6)),
+          followerCountsByAssociationType: S.optional(__S(4808, __c150, 8)),
+          followerCountsBySeniority: S.optional(__S(4810, __c150, 10)),
+          followerCountsByGeoCountry: S.optional(__S(4812, __c150, 12)),
+          followerCountsByGeo: S.optional(__S(4812, __c150, 12)),
+          followerCountsByIndustry: S.optional(__S(4814, __c150, 14)),
           organizationalEntity: S.optional(S.String),
-          timeRange: S.optional(__S(13248, __c414, 0)),
-          followerGains: S.optional(__S(4591, __c143, 15)),
+          timeRange: S.optional(__S(13472, __c421, 0)),
+          followerGains: S.optional(__S(4815, __c150, 15)),
         }),
       ).annotate({
         identifier:
           "FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityResponseElementsItem",
       });
     case 17:
-      return S.Array(__S(4592, __c143, 16));
+      return S.Array(__S(4816, __c150, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(4577, __c143, 1)),
-          elements: S.optional(__S(4593, __c143, 17)),
+          paging: S.optional(__S(4801, __c150, 1)),
+          elements: S.optional(__S(4817, __c150, 17)),
         }),
       ).annotate({
         identifier: "FindOrganizationalEntityFollowerStatisticsByOrganizationalEntityResponse",
       });
   }
 }
-function __c144(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20735,7 +21149,7 @@ function __c144(j: number): any {
         identifier: "FindOrganizationalEntityNotificationsByCriteriaResponseElementsItem",
       });
     case 2:
-      return S.Array(__S(4609, __c144, 1));
+      return S.Array(__S(4833, __c151, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20747,25 +21161,25 @@ function __c144(j: number): any {
         identifier: "FindOrganizationalEntityNotificationsByCriteriaResponsePagingLinksItem",
       });
     case 4:
-      return S.Array(__S(4611, __c144, 3));
+      return S.Array(__S(4835, __c151, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           start: S.optional(S.Number),
-          links: S.optional(__S(4612, __c144, 4)),
+          links: S.optional(__S(4836, __c151, 4)),
         }),
       ).annotate({ identifier: "FindOrganizationalEntityNotificationsByCriteriaResponsePaging" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4610, __c144, 2)),
-          paging: S.optional(__S(4613, __c144, 5)),
+          elements: S.optional(__S(4834, __c151, 2)),
+          paging: S.optional(__S(4837, __c151, 5)),
         }),
       ).annotate({ identifier: "FindOrganizationalEntityNotificationsByCriteriaResponse" });
   }
 }
-function __c145(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20812,9 +21226,9 @@ function __c145(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          totalShareStatistics: S.optional(__S(4641, __c145, 1)),
+          totalShareStatistics: S.optional(__S(4865, __c152, 1)),
           organizationalEntity: S.optional(S.String),
-          timeRange: S.optional(__S(13248, __c414, 0)),
+          timeRange: S.optional(__S(13472, __c421, 0)),
           share: S.optional(S.String),
           ugcPost: S.optional(S.String),
         }),
@@ -20823,19 +21237,19 @@ function __c145(j: number): any {
           "FindOrganizationalEntityShareStatisticsByOrganizationalEntityResponseElementsItem",
       });
     case 3:
-      return S.Array(__S(4642, __c145, 2));
+      return S.Array(__S(4866, __c152, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(15104, __c472, 0)),
-          elements: S.optional(__S(4643, __c145, 3)),
+          paging: S.optional(__S(15392, __c481, 0)),
+          elements: S.optional(__S(4867, __c152, 3)),
         }),
       ).annotate({
         identifier: "FindOrganizationalEntityShareStatisticsByOrganizationalEntityResponse",
       });
   }
 }
-function __c146(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20848,7 +21262,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "FindOrganizationBoostStatusByBoostStatusRequest" });
   }
 }
-function __c147(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20860,7 +21274,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "BatchDeleteCreativesRequest" });
   }
 }
-function __c148(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20870,13 +21284,13 @@ function __c148(j: number): any {
       ).annotate({ identifier: "FindOrganizationByVanityNameRequest" });
   }
 }
-function __c149(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization: S.optional(S.String.pipe(T.Query())),
-          timeIntervals: S.optional(__S(3328, __c104, 0).pipe(T.Query(), T.QueryParams())),
+          timeIntervals: S.optional(__S(3520, __c110, 0).pipe(T.Query(), T.QueryParams())),
           timeIntervals_timeGranularityType: S.optional(
             S.String.pipe(T.Query("timeIntervals.timeGranularityType")),
           ),
@@ -20897,21 +21311,21 @@ function __c149(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          allDesktopPageViews: S.optional(__S(3360, __c105, 0)),
-          allMobilePageViews: S.optional(__S(3360, __c105, 0)),
-          allPageViews: S.optional(__S(3360, __c105, 0)),
-          careersPageViews: S.optional(__S(3360, __c105, 0)),
-          desktopCareersPageViews: S.optional(__S(3360, __c105, 0)),
-          desktopJobsPageViews: S.optional(__S(3360, __c105, 0)),
-          desktopLifeAtPageViews: S.optional(__S(3360, __c105, 0)),
-          desktopOverviewPageViews: S.optional(__S(3360, __c105, 0)),
-          jobsPageViews: S.optional(__S(3360, __c105, 0)),
-          lifeAtPageViews: S.optional(__S(3360, __c105, 0)),
-          mobileCareersPageViews: S.optional(__S(3360, __c105, 0)),
-          mobileJobsPageViews: S.optional(__S(3360, __c105, 0)),
-          mobileLifeAtPageViews: S.optional(__S(3360, __c105, 0)),
-          mobileOverviewPageViews: S.optional(__S(3360, __c105, 0)),
-          overviewPageViews: S.optional(__S(3360, __c105, 0)),
+          allDesktopPageViews: S.optional(__S(3552, __c111, 0)),
+          allMobilePageViews: S.optional(__S(3552, __c111, 0)),
+          allPageViews: S.optional(__S(3552, __c111, 0)),
+          careersPageViews: S.optional(__S(3552, __c111, 0)),
+          desktopCareersPageViews: S.optional(__S(3552, __c111, 0)),
+          desktopJobsPageViews: S.optional(__S(3552, __c111, 0)),
+          desktopLifeAtPageViews: S.optional(__S(3552, __c111, 0)),
+          desktopOverviewPageViews: S.optional(__S(3552, __c111, 0)),
+          jobsPageViews: S.optional(__S(3552, __c111, 0)),
+          lifeAtPageViews: S.optional(__S(3552, __c111, 0)),
+          mobileCareersPageViews: S.optional(__S(3552, __c111, 0)),
+          mobileJobsPageViews: S.optional(__S(3552, __c111, 0)),
+          mobileLifeAtPageViews: S.optional(__S(3552, __c111, 0)),
+          mobileOverviewPageViews: S.optional(__S(3552, __c111, 0)),
+          overviewPageViews: S.optional(__S(3552, __c111, 0)),
         }),
       ).annotate({
         identifier:
@@ -20920,7 +21334,7 @@ function __c149(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          views: S.optional(__S(4769, __c149, 1)),
+          views: S.optional(__S(4993, __c156, 1)),
         }),
       ).annotate({
         identifier:
@@ -20930,30 +21344,30 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           geo: S.optional(S.String),
-          pageStatistics: S.optional(__S(4770, __c149, 2)),
+          pageStatistics: S.optional(__S(4994, __c156, 2)),
         }),
       ).annotate({
         identifier:
           "FindOrganizationPageStatisticsByOrganizationResponseElementsItemPageStatisticsByGeoCountryItem",
       });
     case 4:
-      return S.Array(__S(4771, __c149, 3));
+      return S.Array(__S(4995, __c156, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           function: S.optional(S.String),
-          pageStatistics: S.optional(__S(4770, __c149, 2)),
+          pageStatistics: S.optional(__S(4994, __c156, 2)),
         }),
       ).annotate({
         identifier:
           "FindOrganizationPageStatisticsByOrganizationResponseElementsItemPageStatisticsByFunctionItem",
       });
     case 6:
-      return S.Array(__S(4773, __c149, 5));
+      return S.Array(__S(4997, __c156, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          allPageViews: S.optional(__S(3360, __c105, 0)),
+          allPageViews: S.optional(__S(3552, __c111, 0)),
         }),
       ).annotate({
         identifier:
@@ -20962,7 +21376,7 @@ function __c149(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          views: S.optional(__S(4775, __c149, 7)),
+          views: S.optional(__S(4999, __c156, 7)),
         }),
       ).annotate({
         identifier:
@@ -20972,18 +21386,18 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           industryV2: S.optional(S.String),
-          pageStatistics: S.optional(__S(4776, __c149, 8)),
+          pageStatistics: S.optional(__S(5000, __c156, 8)),
         }),
       ).annotate({
         identifier:
           "FindOrganizationPageStatisticsByOrganizationResponseElementsItemPageStatisticsByIndustryV2Item",
       });
     case 10:
-      return S.Array(__S(4777, __c149, 9));
+      return S.Array(__S(5001, __c156, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          pageStatistics: S.optional(__S(4770, __c149, 2)),
+          pageStatistics: S.optional(__S(4994, __c156, 2)),
           seniority: S.optional(S.String),
         }),
       ).annotate({
@@ -20991,11 +21405,11 @@ function __c149(j: number): any {
           "FindOrganizationPageStatisticsByOrganizationResponseElementsItemPageStatisticsBySeniorityItem",
       });
     case 12:
-      return S.Array(__S(4779, __c149, 11));
+      return S.Array(__S(5003, __c156, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          pageStatistics: S.optional(__S(4770, __c149, 2)),
+          pageStatistics: S.optional(__S(4994, __c156, 2)),
           staffCountRange: S.optional(S.String),
         }),
       ).annotate({
@@ -21003,12 +21417,12 @@ function __c149(j: number): any {
           "FindOrganizationPageStatisticsByOrganizationResponseElementsItemPageStatisticsByStaffCountRangeItem",
       });
     case 14:
-      return S.Array(__S(4781, __c149, 13));
+      return S.Array(__S(5005, __c156, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          desktopCustomButtonClickCounts: S.optional(__S(13696, __c428, 0)),
-          mobileCustomButtonClickCounts: S.optional(__S(13696, __c428, 0)),
+          desktopCustomButtonClickCounts: S.optional(__S(13920, __c435, 0)),
+          mobileCustomButtonClickCounts: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({
         identifier:
@@ -21027,21 +21441,21 @@ function __c149(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          allDesktopPageViews: S.optional(__S(3360, __c105, 0)),
-          allMobilePageViews: S.optional(__S(3360, __c105, 0)),
-          allPageViews: S.optional(__S(4784, __c149, 16)),
-          careersPageViews: S.optional(__S(4784, __c149, 16)),
-          desktopCareersPageViews: S.optional(__S(3360, __c105, 0)),
-          desktopJobsPageViews: S.optional(__S(3360, __c105, 0)),
-          desktopLifeAtPageViews: S.optional(__S(3360, __c105, 0)),
-          desktopOverviewPageViews: S.optional(__S(3360, __c105, 0)),
-          jobsPageViews: S.optional(__S(3360, __c105, 0)),
-          lifeAtPageViews: S.optional(__S(3360, __c105, 0)),
-          mobileCareersPageViews: S.optional(__S(3360, __c105, 0)),
-          mobileJobsPageViews: S.optional(__S(3360, __c105, 0)),
-          mobileLifeAtPageViews: S.optional(__S(3360, __c105, 0)),
-          mobileOverviewPageViews: S.optional(__S(3360, __c105, 0)),
-          overviewPageViews: S.optional(__S(4784, __c149, 16)),
+          allDesktopPageViews: S.optional(__S(3552, __c111, 0)),
+          allMobilePageViews: S.optional(__S(3552, __c111, 0)),
+          allPageViews: S.optional(__S(5008, __c156, 16)),
+          careersPageViews: S.optional(__S(5008, __c156, 16)),
+          desktopCareersPageViews: S.optional(__S(3552, __c111, 0)),
+          desktopJobsPageViews: S.optional(__S(3552, __c111, 0)),
+          desktopLifeAtPageViews: S.optional(__S(3552, __c111, 0)),
+          desktopOverviewPageViews: S.optional(__S(3552, __c111, 0)),
+          jobsPageViews: S.optional(__S(3552, __c111, 0)),
+          lifeAtPageViews: S.optional(__S(3552, __c111, 0)),
+          mobileCareersPageViews: S.optional(__S(3552, __c111, 0)),
+          mobileJobsPageViews: S.optional(__S(3552, __c111, 0)),
+          mobileLifeAtPageViews: S.optional(__S(3552, __c111, 0)),
+          mobileOverviewPageViews: S.optional(__S(3552, __c111, 0)),
+          overviewPageViews: S.optional(__S(5008, __c156, 16)),
         }),
       ).annotate({
         identifier:
@@ -21050,8 +21464,8 @@ function __c149(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          clicks: S.optional(__S(4783, __c149, 15)),
-          views: S.optional(__S(4785, __c149, 17)),
+          clicks: S.optional(__S(5007, __c156, 15)),
+          views: S.optional(__S(5009, __c156, 17)),
         }),
       ).annotate({
         identifier:
@@ -21061,30 +21475,30 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization: S.optional(S.String),
-          pageStatisticsByGeoCountry: S.optional(__S(4772, __c149, 4)),
-          pageStatisticsByFunction: S.optional(__S(4774, __c149, 6)),
-          pageStatisticsByIndustryV2: S.optional(__S(4778, __c149, 10)),
-          pageStatisticsByGeo: S.optional(__S(4772, __c149, 4)),
-          pageStatisticsBySeniority: S.optional(__S(4780, __c149, 12)),
-          pageStatisticsByStaffCountRange: S.optional(__S(4782, __c149, 14)),
-          totalPageStatistics: S.optional(__S(4786, __c149, 18)),
-          timeRange: S.optional(__S(13248, __c414, 0)),
+          pageStatisticsByGeoCountry: S.optional(__S(4996, __c156, 4)),
+          pageStatisticsByFunction: S.optional(__S(4998, __c156, 6)),
+          pageStatisticsByIndustryV2: S.optional(__S(5002, __c156, 10)),
+          pageStatisticsByGeo: S.optional(__S(4996, __c156, 4)),
+          pageStatisticsBySeniority: S.optional(__S(5004, __c156, 12)),
+          pageStatisticsByStaffCountRange: S.optional(__S(5006, __c156, 14)),
+          totalPageStatistics: S.optional(__S(5010, __c156, 18)),
+          timeRange: S.optional(__S(13472, __c421, 0)),
         }),
       ).annotate({
         identifier: "FindOrganizationPageStatisticsByOrganizationResponseElementsItem",
       });
     case 20:
-      return S.Array(__S(4787, __c149, 19));
+      return S.Array(__S(5011, __c156, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4788, __c149, 20)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(5012, __c156, 20)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "FindOrganizationPageStatisticsByOrganizationResponse" });
   }
 }
-function __c150(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21097,26 +21511,26 @@ function __c150(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(11744, __c367, 0)),
+          name: S.optional(__S(11968, __c374, 0)),
           primaryOrganizationType: S.optional(S.String),
           vanityName: S.optional(S.String),
-          locations: S.optional(__S(13696, __c428, 0)),
+          locations: S.optional(__S(13920, __c435, 0)),
           localizedName: S.optional(S.String),
           id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "FindOrganizationsByParentOrganizationResponseElementsItem" });
     case 2:
-      return S.Array(__S(4801, __c150, 1));
+      return S.Array(__S(5025, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(1216, __c38, 0)),
-          elements: S.optional(__S(4802, __c150, 2)),
+          paging: S.optional(__S(1376, __c43, 0)),
+          elements: S.optional(__S(5026, __c157, 2)),
         }),
       ).annotate({ identifier: "FindOrganizationsByParentOrganizationResponse" });
   }
 }
-function __c151(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21159,44 +21573,44 @@ function __c151(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(__S(4834, __c151, 2)),
+          address: S.optional(__S(5058, __c158, 2)),
           staffCountRange: S.optional(S.String),
           geoLocation: S.optional(S.String),
-          phoneNumber1: S.optional(__S(4835, __c151, 3)),
+          phoneNumber1: S.optional(__S(5059, __c158, 3)),
           locationType: S.optional(S.String),
-          description: S.optional(__S(11744, __c367, 0)),
+          description: S.optional(__S(11968, __c374, 0)),
           localizedDescription: S.optional(S.String),
           streetAddressFieldState: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindOrganizationsByVanityNameResponseElementsItemLocationsItem" });
     case 5:
-      return S.Array(__S(4836, __c151, 4));
+      return S.Array(__S(5060, __c158, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           vanityName: S.optional(S.String),
           localizedName: S.optional(S.String),
-          schoolAttributes: S.optional(__S(4833, __c151, 1)),
-          name: S.optional(__S(11744, __c367, 0)),
+          schoolAttributes: S.optional(__S(5057, __c158, 1)),
+          name: S.optional(__S(11968, __c374, 0)),
           primaryOrganizationType: S.optional(S.String),
-          locations: S.optional(__S(4837, __c151, 5)),
+          locations: S.optional(__S(5061, __c158, 5)),
           id: S.optional(S.Number),
           localizedWebsite: S.optional(S.String),
-          logoV2: S.optional(__S(11713, __c366, 1)),
+          logoV2: S.optional(__S(11937, __c373, 1)),
         }),
       ).annotate({ identifier: "FindOrganizationsByVanityNameResponseElementsItem" });
     case 7:
-      return S.Array(__S(4838, __c151, 6));
+      return S.Array(__S(5062, __c158, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(1216, __c38, 0)),
-          elements: S.optional(__S(4839, __c151, 7)),
+          paging: S.optional(__S(1376, __c43, 0)),
+          elements: S.optional(__S(5063, __c158, 7)),
         }),
       ).annotate({ identifier: "FindOrganizationsByVanityNameResponse" });
   }
 }
-function __c152(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21222,17 +21636,17 @@ function __c152(j: number): any {
         }),
       ).annotate({ identifier: "FindPeopleTypeaheadByOrganizationFollowersResponseElementsItem" });
     case 2:
-      return S.Array(__S(4865, __c152, 1));
+      return S.Array(__S(5089, __c159, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4866, __c152, 2)),
-          paging: S.optional(__S(2400, __c75, 0)),
+          elements: S.optional(__S(5090, __c159, 2)),
+          paging: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "FindPeopleTypeaheadByOrganizationFollowersResponse" });
   }
 }
-function __c153(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21244,7 +21658,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "FindPostsByAuthorRequest" });
   }
 }
-function __c154(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21254,9 +21668,9 @@ function __c154(j: number): any {
           visibility: S.optional(S.String),
           publishedAt: S.optional(S.Number),
           author: S.optional(S.String),
-          distribution: S.optional(__S(11936, __c373, 0)),
+          distribution: S.optional(__S(12192, __c381, 0)),
           content: S.optional(S.Unknown),
-          lifecycleStateInfo: S.optional(__S(11937, __c373, 1)),
+          lifecycleStateInfo: S.optional(__S(12193, __c381, 1)),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
           createdAt: S.optional(S.Number),
           id: S.optional(S.String),
@@ -21264,17 +21678,17 @@ function __c154(j: number): any {
         }),
       ).annotate({ identifier: "FindPostsByAuthorResponseElementsItem" });
     case 1:
-      return S.Array(__S(4928, __c154, 0));
+      return S.Array(__S(5152, __c161, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(3168, __c99, 0)),
-          elements: S.optional(__S(4929, __c154, 1)),
+          paging: S.optional(__S(3360, __c105, 0)),
+          elements: S.optional(__S(5153, __c161, 1)),
         }),
       ).annotate({ identifier: "FindPostsByAuthorResponse" });
   }
 }
-function __c155(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21285,7 +21699,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "FindPostsByDscAdAccountRequest" });
   }
 }
-function __c156(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21298,17 +21712,17 @@ function __c156(j: number): any {
         ),
       ).annotate({ identifier: "FindThirdPartyTrackingTagsByCreativeRequest" });
     case 1:
-      return S.Array(__S(5025, __c157, 1));
+      return S.Array(__S(5249, __c164, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(4993, __c156, 1)),
-          paging: S.optional(__S(1760, __c55, 0)),
+          elements: S.optional(__S(5217, __c163, 1)),
+          paging: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "FindThirdPartyTrackingTagsByCreativeResponse" });
   }
 }
-function __c157(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21323,7 +21737,7 @@ function __c157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
-          changeTimeStamps: S.optional(__S(5024, __c157, 0)),
+          changeTimeStamps: S.optional(__S(5248, __c164, 0)),
           entity: S.optional(S.String),
           event: S.optional(S.String),
           id: S.optional(S.Number),
@@ -21333,7 +21747,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "FindThirdPartyTrackingTagsByCreativeResponseElementsItem" });
   }
 }
-function __c158(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21351,24 +21765,24 @@ function __c158(j: number): any {
         }),
       ).annotate({ identifier: "FindVanityUrlByVanityUrlAsOrganizationResponseElementsItem" });
     case 2:
-      return S.Array(__S(5057, __c158, 1));
+      return S.Array(__S(5281, __c165, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(1216, __c38, 0)),
-          elements: S.optional(__S(5058, __c158, 2)),
+          paging: S.optional(__S(1376, __c43, 0)),
+          elements: S.optional(__S(5282, __c165, 2)),
         }),
       ).annotate({ identifier: "FindVanityUrlByVanityUrlAsOrganizationResponse" });
   }
 }
-function __c159(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggregation: S.optional(S.String.pipe(T.Query())),
           entity: S.optional(S.String.pipe(T.Query())),
-          timeRange: S.optional(__S(13248, __c414, 0).pipe(T.Query(), T.QueryParams())),
+          timeRange: S.optional(__S(13472, __c421, 0).pipe(T.Query(), T.QueryParams())),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/videoAnalytics?q=entity", code: 200 })),
       ).annotate({ identifier: "FindVideoAnalyticsByEntityRequest" });
@@ -21382,17 +21796,17 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "FindVideoAnalyticsByEntityResponseElementsItem" });
     case 2:
-      return S.Array(__S(5089, __c159, 1));
+      return S.Array(__S(5313, __c166, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(5090, __c159, 2)),
-          paging: S.optional(__S(1760, __c55, 0)),
+          elements: S.optional(__S(5314, __c166, 2)),
+          paging: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "FindVideoAnalyticsByEntityResponse" });
   }
 }
-function __c160(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21405,10 +21819,10 @@ function __c160(j: number): any {
           connectedTelevisionOnly: S.optional(S.Boolean),
           creativeSelection: S.optional(S.String),
           dailyBudget: S.optional(__S(192, __c6, 0)),
-          locale: S.optional(__S(5184, __c162, 0)),
+          locale: S.optional(__S(5408, __c169, 0)),
           name: S.optional(S.String),
           offsiteDeliveryEnabled: S.optional(S.Boolean),
-          optimizationPreference: S.optional(__S(5217, __c163, 1)),
+          optimizationPreference: S.optional(__S(5441, __c170, 1)),
           runSchedule: S.optional(__S(224, __c7, 0)),
           targetingCriteria: S.optional(__S(96, __c3, 0)),
           type: S.optional(S.String),
@@ -21417,12 +21831,12 @@ function __c160(j: number): any {
         }),
       ).annotate({ identifier: "BatchCreateAdAccountAdCampaignsRequestElementsItem" });
     case 1:
-      return S.Array(__S(5120, __c160, 0));
+      return S.Array(__S(5344, __c167, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
-          elements: S.optional(__S(5121, __c160, 1)),
+          elements: S.optional(__S(5345, __c167, 1)),
         })
           .pipe(
             T.Http({
@@ -21435,7 +21849,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "BatchCreateAdAccountAdCampaignsRequest" });
   }
 }
-function __c161(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21449,7 +21863,7 @@ function __c161(j: number): any {
       });
   }
 }
-function __c162(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21460,12 +21874,12 @@ function __c162(j: number): any {
       ).annotate({ identifier: "BatchCreateAdAccountAdCampaignsRequestElementsItemLocale" });
   }
 }
-function __c163(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeSpan: S.optional(__S(5152, __c161, 0)),
+          timeSpan: S.optional(__S(5376, __c168, 0)),
           optimizationType: S.optional(S.String),
           frequency: S.optional(S.Number),
         }),
@@ -21476,21 +21890,21 @@ function __c163(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          frequencyOptimizationPreference: S.optional(__S(5216, __c163, 0)),
+          frequencyOptimizationPreference: S.optional(__S(5440, __c170, 0)),
         }),
       ).annotate({
         identifier: "BatchCreateAdAccountAdCampaignsRequestElementsItemOptimizationPreference",
       });
   }
 }
-function __c164(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dmpSegmentId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(5280, __c165, 0).pipe(T.Query())),
-          results: S.optional(__S(3233, __c101, 1)),
+          ids: S.optional(__S(5504, __c172, 0).pipe(T.Query())),
+          results: S.optional(__S(3425, __c107, 1)),
           errors: S.optional(S.Unknown),
         })
           .pipe(
@@ -21504,13 +21918,13 @@ function __c164(j: number): any {
       ).annotate({ identifier: "BatchDeleteDmpSegmentEngagementRulesRequest" });
   }
 }
-function __c165(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c166(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21523,7 +21937,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "FindVideosByAssociatedAccountRequest" });
   }
 }
-function __c167(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21533,8 +21947,8 @@ function __c167(j: number): any {
           targetBudgetMicros: S.optional(S.Number),
           optimizationType: S.optional(S.String),
           objectiveType: S.optional(S.String),
-          startDateOn: S.optional(__S(14848, __c464, 0)),
-          endDateOn: S.optional(__S(14848, __c464, 0)),
+          startDateOn: S.optional(__S(1120, __c35, 0)),
+          endDateOn: S.optional(__S(1120, __c35, 0)),
           enableAudienceNetwork: S.optional(S.Boolean),
           enableAudienceExpansion: S.optional(S.Boolean),
         }),
@@ -21542,18 +21956,20 @@ function __c167(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          request: S.optional(__S(5344, __c167, 0)),
+          request: S.optional(__S(5568, __c174, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/rest/mediaPlanning?action=forecastReaches", code: 200 }),
         ),
       ).annotate({ identifier: "ForecastReachesMediaPlanningRequest" });
   }
 }
-function __c168(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          publisherRestrictionId: S.optional(S.Number),
+        }).pipe(
           T.Http({
             method: "POST",
             uri: "/rest/adPublisherRestrictions?action=generateRestrictionsDownloadUrl",
@@ -21564,12 +21980,12 @@ function __c168(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(14400, __c450, 0)),
+          value: S.optional(__S(14624, __c457, 0)),
         }),
       ).annotate({ identifier: "GenerateRestrictionsDownloadUrlAdPublisherRestrictionResponse" });
   }
 }
-function __c169(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21592,12 +22008,12 @@ function __c169(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(5409, __c169, 1)),
+          value: S.optional(__S(5633, __c176, 1)),
         }),
       ).annotate({ identifier: "GenerateRestrictionsUploadUrlAdPublisherRestrictionResponse" });
   }
 }
-function __c170(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21609,7 +22025,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "GenerateUploadUrlDmpSegmentRequest" });
   }
 }
-function __c171(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21628,7 +22044,7 @@ function __c171(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          person: S.optional(__S(5473, __c171, 1)),
+          person: S.optional(__S(5697, __c178, 1)),
         }),
       ).annotate({ identifier: "GetAdAccountResponseReferenceInfo" });
     case 3:
@@ -21637,9 +22053,9 @@ function __c171(j: number): any {
           reference: S.optional(S.String),
           name: S.optional(S.String),
           id: S.optional(S.Number),
-          referenceInfo: S.optional(__S(5474, __c171, 2)),
+          referenceInfo: S.optional(__S(5698, __c178, 2)),
           test: S.optional(S.Boolean),
-          changeAuditStamps: S.optional(__S(6528, __c204, 0)),
+          changeAuditStamps: S.optional(__S(6752, __c211, 0)),
           currency: S.optional(S.String),
           notifiedOnCampaignOptimization: S.optional(S.Boolean),
           notifiedOnCreativeApproval: S.optional(S.Boolean),
@@ -21648,12 +22064,12 @@ function __c171(j: number): any {
           servingStatuses: S.optional(__S(32, __c1, 0)),
           status: S.optional(S.String),
           type: S.optional(S.String),
-          version: S.optional(__S(7040, __c220, 0)),
+          version: S.optional(__S(7264, __c227, 0)),
         }),
       ).annotate({ identifier: "GetAdAccountResponse" });
   }
 }
-function __c172(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21679,31 +22095,31 @@ function __c172(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(5505, __c172, 1)),
-          lastModified: S.optional(__S(5505, __c172, 1)),
+          created: S.optional(__S(5729, __c179, 1)),
+          lastModified: S.optional(__S(5729, __c179, 1)),
         }),
       ).annotate({ identifier: "GetAdAccountAdCampaignResponseChangeAuditStamps" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           employers: S.optional(__S(32, __c1, 0)),
-          interfaceLocales: S.optional(__S(7072, __c221, 0)),
+          interfaceLocales: S.optional(__S(7296, __c228, 0)),
           locations: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GetAdAccountAdCampaignResponseTargetingIncludedTargetingFacets" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          includedTargetingFacets: S.optional(__S(5507, __c172, 3)),
+          includedTargetingFacets: S.optional(__S(5731, __c179, 3)),
         }),
       ).annotate({ identifier: "GetAdAccountAdCampaignResponseTargeting" });
     case 5:
-      return S.Array(__S(5536, __c173, 0));
+      return S.Array(__S(5760, __c180, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
           exclude: S.optional(__S(32, __c1, 0)),
-          exclude_: S.optional(__S(5509, __c172, 5).pipe(T.Body("exclude~"))),
+          exclude_: S.optional(__S(5733, __c179, 5).pipe(T.Body("exclude~"))),
         }),
       ).annotate({
         identifier: "GetAdAccountAdCampaignResponseOffsitePreferencesPublisherRestrictionFiles",
@@ -21711,7 +22127,7 @@ function __c172(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          publisherRestrictionFiles: S.optional(__S(5510, __c172, 6)),
+          publisherRestrictionFiles: S.optional(__S(5734, __c179, 6)),
         }),
       ).annotate({ identifier: "GetAdAccountAdCampaignResponseOffsitePreferences" });
     case 8:
@@ -21721,27 +22137,27 @@ function __c172(j: number): any {
           associatedEntity: S.optional(S.String),
           audienceExpansionEnabled: S.optional(S.Boolean),
           campaignGroup: S.optional(S.String),
-          changeAuditStamps: S.optional(__S(5506, __c172, 2)),
+          changeAuditStamps: S.optional(__S(5730, __c179, 2)),
           costType: S.optional(S.String),
           connectedTelevisionOnly: S.optional(S.Boolean),
           creativeSelection: S.optional(S.String),
           dailyBudget: S.optional(__S(192, __c6, 0)),
           id: S.optional(S.Number),
-          locale: S.optional(__S(5184, __c162, 0)),
+          locale: S.optional(__S(5408, __c169, 0)),
           name: S.optional(S.String),
           offsiteDeliveryEnabled: S.optional(S.Boolean),
-          optimizationPreference: S.optional(__S(5217, __c163, 1)),
+          optimizationPreference: S.optional(__S(5441, __c170, 1)),
           optimizationTargetType: S.optional(S.String),
           test: S.optional(S.Boolean),
           runSchedule: S.optional(__S(224, __c7, 0)),
           servingStatuses: S.optional(__S(32, __c1, 0)),
           status: S.optional(S.String),
-          targeting: S.optional(__S(5508, __c172, 4)),
+          targeting: S.optional(__S(5732, __c179, 4)),
           targetingCriteria: S.optional(__S(96, __c3, 0)),
           type: S.optional(S.String),
           unitCost: S.optional(__S(192, __c6, 0)),
-          version: S.optional(__S(7040, __c220, 0)),
-          offsitePreferences: S.optional(__S(5511, __c172, 7)),
+          version: S.optional(__S(7264, __c227, 0)),
+          offsitePreferences: S.optional(__S(5735, __c179, 7)),
           storyDeliveryEnabled: S.optional(S.Boolean),
           format: S.optional(S.String),
           objectiveType: S.optional(S.String),
@@ -21750,13 +22166,13 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GetAdAccountAdCampaignResponse" });
   }
 }
-function __c173(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fileName: S.optional(S.String),
-          changeAuditStamps: S.optional(__S(6528, __c204, 0)),
+          changeAuditStamps: S.optional(__S(6752, __c211, 0)),
           dataId: S.optional(S.String),
           compressionFormat: S.optional(S.String),
           id: S.optional(S.Number),
@@ -21771,7 +22187,7 @@ function __c173(j: number): any {
       });
   }
 }
-function __c174(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21791,7 +22207,7 @@ function __c174(j: number): any {
         S.Struct({
           account: S.optional(S.String),
           backfilled: S.optional(S.Boolean),
-          changeAuditStamps: S.optional(__S(6528, __c204, 0)),
+          changeAuditStamps: S.optional(__S(6752, __c211, 0)),
           id: S.optional(S.Number),
           name: S.optional(S.String),
           runSchedule: S.optional(__S(224, __c7, 0)),
@@ -21803,7 +22219,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "GetAdAccountAdCampaignGroupResponse" });
   }
 }
-function __c175(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21832,7 +22248,7 @@ function __c175(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reference: S.optional(S.String),
-          eventAd: S.optional(__S(5601, __c175, 1)),
+          eventAd: S.optional(__S(5825, __c182, 1)),
         }),
       ).annotate({ identifier: "GetAdAccountCreativeResponseContent" });
     case 3:
@@ -21859,15 +22275,15 @@ function __c175(j: number): any {
           id: S.optional(S.String),
           intendedStatus: S.optional(S.String),
           account: S.optional(S.String),
-          content: S.optional(__S(5602, __c175, 2)),
-          metadata: S.optional(__S(5603, __c175, 3)),
-          leadgenCallToAction: S.optional(__S(12960, __c405, 0)),
-          review: S.optional(__S(7584, __c237, 0)),
+          content: S.optional(__S(5826, __c182, 2)),
+          metadata: S.optional(__S(5827, __c182, 3)),
+          leadgenCallToAction: S.optional(__S(13184, __c412, 0)),
+          review: S.optional(__S(7808, __c244, 0)),
         }),
       ).annotate({ identifier: "GetAdAccountCreativeResponse" });
   }
 }
-function __c176(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21884,13 +22300,13 @@ function __c176(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          offsiteAccountPreferences: S.optional(__S(5665, __c177, 1)),
-          changeAuditStamps: S.optional(__S(7009, __c219, 1)),
+          offsiteAccountPreferences: S.optional(__S(5889, __c184, 1)),
+          changeAuditStamps: S.optional(__S(7233, __c226, 1)),
         }),
       ).annotate({ identifier: "GetAdAccountTrustPreferenceResponse" });
   }
 }
-function __c177(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21905,24 +22321,24 @@ function __c177(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          publisherRestrictionFiles: S.optional(__S(5664, __c177, 0)),
+          publisherRestrictionFiles: S.optional(__S(5888, __c184, 0)),
         }),
       ).annotate({ identifier: "GetAdAccountTrustPreferenceResponseOffsiteAccountPreferences" });
   }
 }
-function __c178(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(5280, __c165, 0).pipe(T.Query())),
+          ids: S.optional(__S(5504, __c172, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "DELETE", uri: "/rest/dmpSegments", code: 200 }))
           .pipe(T.RestliMethod("BATCH_DELETE")),
       ).annotate({ identifier: "BatchDeleteDmpSegmentsRequest" });
   }
 }
-function __c179(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21940,7 +22356,7 @@ function __c179(j: number): any {
           scheduledStartAt: S.optional(S.Number),
           scheduledEndAt: S.optional(S.Number),
           endedAt: S.optional(S.Number),
-          cells: S.optional(__S(5761, __c180, 1)),
+          cells: S.optional(__S(5985, __c187, 1)),
           userIntendedState: S.optional(S.String),
           executionState: S.optional(S.String),
           autoStop: S.optional(S.String),
@@ -21950,7 +22366,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "GetAdExperimentResponse" });
   }
 }
-function __c180(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21958,14 +22374,14 @@ function __c180(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           trafficWeight: S.optional(S.Number),
-          reference: S.optional(__S(8000, __c250, 0)),
+          reference: S.optional(__S(8224, __c257, 0)),
         }),
       ).annotate({ identifier: "GetAdExperimentResponseCellsItem" });
     case 1:
-      return S.Array(__S(5760, __c180, 0));
+      return S.Array(__S(5984, __c187, 0));
   }
 }
-function __c181(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21983,25 +22399,25 @@ function __c181(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cell: S.optional(S.String),
-          confidenceInterval: S.optional(__S(2336, __c73, 0)),
+          confidenceInterval: S.optional(__S(2528, __c79, 0)),
         }),
       ).annotate({ identifier: "GetAdExperimentResultResponseCellResultsItem" });
     case 2:
-      return S.Array(__S(5793, __c181, 1));
+      return S.Array(__S(6017, __c188, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           experimentId: S.optional(S.Number),
-          generatedOn: S.optional(__S(14848, __c464, 0)),
+          generatedOn: S.optional(__S(1120, __c35, 0)),
           pValue: S.optional(S.Number),
           minimumDetectableEffect: S.optional(S.Number),
           winner: S.optional(S.String),
-          cellResults: S.optional(__S(5794, __c181, 2)),
+          cellResults: S.optional(__S(6018, __c188, 2)),
         }),
       ).annotate({ identifier: "GetAdExperimentResultResponse" });
   }
 }
-function __c182(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22015,20 +22431,20 @@ function __c182(j: number): any {
           brandName: S.optional(S.String),
           executionState: S.optional(S.String),
           description: S.optional(S.String),
-          schedule: S.optional(__S(13248, __c414, 0)),
-          liftEntity: S.optional(__S(13280, __c415, 0)),
+          schedule: S.optional(__S(13472, __c421, 0)),
+          liftEntity: S.optional(__S(13504, __c422, 0)),
           userState: S.optional(S.String),
           name: S.optional(S.String),
           id: S.optional(S.Number),
           _URN: S.optional(S.String.pipe(T.Body("$URN"))),
-          brandNameLocale: S.optional(__S(5184, __c162, 0)),
+          brandNameLocale: S.optional(__S(5408, __c169, 0)),
           account: S.optional(S.String),
           contentReviewVersion: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetAdLiftTestResponse" });
   }
 }
-function __c183(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22044,7 +22460,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "GetAdPublisherRestrictionRequest" });
   }
 }
-function __c184(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22055,11 +22471,11 @@ function __c184(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           versionTag: S.optional(S.String),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
           id: S.optional(S.Number),
           type: S.optional(S.String),
           account: S.optional(S.String),
@@ -22068,7 +22484,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GetAdSegmentResponse" });
   }
 }
-function __c185(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22080,7 +22496,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetAdTargetTemplateRequest" });
   }
 }
-function __c186(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22097,7 +22513,7 @@ function __c186(j: number): any {
         }),
       ).annotate({ identifier: "GetAssetResponseRecipesItem" });
     case 2:
-      return S.Array(__S(5953, __c186, 1));
+      return S.Array(__S(6177, __c193, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22121,12 +22537,12 @@ function __c186(j: number): any {
           "GetAssetResponseMediaArtifactsItemDataAdaptiveStreamVideoWithAudioMasterPlaylistRepresentationsItemCodecsItem",
       });
     case 5:
-      return S.Array(__S(5956, __c186, 4));
+      return S.Array(__S(6180, __c193, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          bitrate: S.optional(__S(5955, __c186, 3)),
-          codecs: S.optional(__S(5957, __c186, 5)),
+          bitrate: S.optional(__S(6179, __c193, 3)),
+          codecs: S.optional(__S(6181, __c193, 5)),
           artifactClass: S.optional(S.String),
         }),
       ).annotate({
@@ -22134,16 +22550,16 @@ function __c186(j: number): any {
           "GetAssetResponseMediaArtifactsItemDataAdaptiveStreamVideoWithAudioMasterPlaylistRepresentationsItem",
       });
     case 7:
-      return S.Array(__S(5958, __c186, 6));
+      return S.Array(__S(6182, __c193, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           protocol: S.optional(S.String),
           playlistFileIndex: S.optional(S.Number),
           playlistType: S.optional(S.String),
-          representations: S.optional(__S(5959, __c186, 7)),
+          representations: S.optional(__S(6183, __c193, 7)),
           durationInMicroseconds: S.optional(S.Number),
-          displayAspectRatio: S.optional(__S(15136, __c473, 0)),
+          displayAspectRatio: S.optional(__S(15424, __c482, 0)),
         }),
       ).annotate({
         identifier:
@@ -22152,7 +22568,7 @@ function __c186(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          adaptiveStreamVideoWithAudioMasterPlaylist: S.optional(__S(5960, __c186, 8)),
+          adaptiveStreamVideoWithAudioMasterPlaylist: S.optional(__S(6184, __c193, 8)),
         }),
       ).annotate({ identifier: "GetAssetResponseMediaArtifactsItemData" });
     case 10:
@@ -22165,16 +22581,16 @@ function __c186(j: number): any {
         }),
       ).annotate({ identifier: "GetAssetResponseMediaArtifactsItemIdentifiersItem" });
     case 11:
-      return S.Array(__S(5962, __c186, 10));
+      return S.Array(__S(6186, __c193, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5961, __c186, 9)),
-          identifiers: S.optional(__S(5963, __c186, 11)),
+          data: S.optional(__S(6185, __c193, 9)),
+          identifiers: S.optional(__S(6187, __c193, 11)),
         }),
       ).annotate({ identifier: "GetAssetResponseMediaArtifactsItem" });
     case 13:
-      return S.Array(__S(5964, __c186, 12));
+      return S.Array(__S(6188, __c193, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -22182,15 +22598,15 @@ function __c186(j: number): any {
           id: S.optional(S.String),
           lastModified: S.optional(S.Number),
           mediaTypeFamily: S.optional(S.String),
-          recipes: S.optional(__S(5954, __c186, 2)),
-          serviceRelationships: S.optional(__S(5985, __c187, 1)),
+          recipes: S.optional(__S(6178, __c193, 2)),
+          serviceRelationships: S.optional(__S(6209, __c194, 1)),
           status: S.optional(S.String),
-          mediaArtifacts: S.optional(__S(5965, __c186, 13)),
+          mediaArtifacts: S.optional(__S(6189, __c193, 13)),
         }),
       ).annotate({ identifier: "GetAssetResponse" });
   }
 }
-function __c187(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22200,10 +22616,10 @@ function __c187(j: number): any {
         }),
       ).annotate({ identifier: "GetAssetResponseServiceRelationshipsItem" });
     case 1:
-      return S.Array(__S(5984, __c187, 0));
+      return S.Array(__S(6208, __c194, 0));
   }
 }
-function __c188(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22220,7 +22636,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "GetCampaignConversionRequest" });
   }
 }
-function __c189(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22228,7 +22644,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "GetContentAccessRequest" });
   }
 }
-function __c190(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22248,7 +22664,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "GetConversationAdResponse" });
   }
 }
-function __c191(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22260,7 +22676,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "BatchDeleteProfileComponentsRequest" });
   }
 }
-function __c192(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22286,13 +22702,13 @@ function __c192(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           sponsoredConversation: S.optional(S.String),
-          bodySource: S.optional(__S(6145, __c192, 1)),
-          nextAction: S.optional(__S(12546, __c392, 2)),
+          bodySource: S.optional(__S(6369, __c199, 1)),
+          nextAction: S.optional(__S(12770, __c399, 2)),
         }),
       ).annotate({ identifier: "GetConversationAdSponsoredMessageContentResponse" });
   }
 }
-function __c193(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22303,7 +22719,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetConversionRequest" });
   }
 }
-function __c194(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22314,11 +22730,11 @@ function __c194(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(__S(14176, __c443, 0)),
+          description: S.optional(__S(14400, __c450, 0)),
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14400, __c450, 0)),
           callToAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetCreativeResponseContentFollow" });
@@ -22328,8 +22744,8 @@ function __c194(j: number): any {
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14400, __c450, 0)),
+          buttonLabel: S.optional(__S(14400, __c450, 0)),
         }),
       ).annotate({ identifier: "GetCreativeResponseContentJobs" });
     case 3:
@@ -22347,11 +22763,11 @@ function __c194(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          follow: S.optional(__S(6209, __c194, 1)),
-          jobs: S.optional(__S(6210, __c194, 2)),
-          spotlight: S.optional(__S(6211, __c194, 3)),
-          textAd: S.optional(__S(9856, __c308, 0)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          follow: S.optional(__S(6433, __c201, 1)),
+          jobs: S.optional(__S(6434, __c201, 2)),
+          spotlight: S.optional(__S(6435, __c201, 3)),
+          textAd: S.optional(__S(10080, __c315, 0)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14432, __c451, 0)),
         }),
       ).annotate({ identifier: "GetCreativeResponseContent" });
     case 5:
@@ -22368,13 +22784,13 @@ function __c194(j: number): any {
           id: S.optional(S.String),
           intendedStatus: S.optional(S.String),
           account: S.optional(S.String),
-          content: S.optional(__S(6212, __c194, 4)),
-          review: S.optional(__S(7584, __c237, 0)),
+          content: S.optional(__S(6436, __c201, 4)),
+          review: S.optional(__S(7808, __c244, 0)),
         }),
       ).annotate({ identifier: "GetCreativeResponse" });
   }
 }
-function __c195(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22399,7 +22815,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "GetCredibilitySignalV2Response" });
   }
 }
-function __c196(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22447,8 +22863,8 @@ function __c196(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          localized: S.optional(__S(6273, __c196, 1)),
-          preferredLocale: S.optional(__S(5184, __c162, 0)),
+          localized: S.optional(__S(6497, __c203, 1)),
+          preferredLocale: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({
         identifier: "GetDmpEngagementSourceTypeResponseEngagementSourceTypeDescription",
@@ -22456,18 +22872,18 @@ function __c196(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          maxLookBack: S.optional(__S(5152, __c161, 0)),
-          minLookBack: S.optional(__S(5152, __c161, 0)),
-          engagementSourceTypeDescription: S.optional(__S(6274, __c196, 2)),
+          maxLookBack: S.optional(__S(5376, __c168, 0)),
+          minLookBack: S.optional(__S(5376, __c168, 0)),
+          engagementSourceTypeDescription: S.optional(__S(6498, __c203, 2)),
           engagementSourceType: S.optional(S.String),
-          statusMessage: S.optional(__S(6274, __c196, 2)),
+          statusMessage: S.optional(__S(6498, __c203, 2)),
           engagementSourceTypeStatus: S.optional(S.String),
-          defaultLookBack: S.optional(__S(5152, __c161, 0)),
+          defaultLookBack: S.optional(__S(5376, __c168, 0)),
         }),
       ).annotate({ identifier: "GetDmpEngagementSourceTypeResponse" });
   }
 }
-function __c197(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22484,7 +22900,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "GetDmpEngagementSourceTypeDmpEngagementTriggerRequest" });
   }
 }
-function __c198(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22521,8 +22937,8 @@ function __c198(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          localized: S.optional(__S(6336, __c198, 0)),
-          preferredLocale: S.optional(__S(5184, __c162, 0)),
+          localized: S.optional(__S(6560, __c205, 0)),
+          preferredLocale: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({
         identifier:
@@ -22533,15 +22949,15 @@ function __c198(j: number): any {
         S.Struct({
           default: S.optional(S.Boolean),
           engagementTriggerStatus: S.optional(S.String),
-          engagementTriggerDescription: S.optional(__S(6337, __c198, 1)),
+          engagementTriggerDescription: S.optional(__S(6561, __c205, 1)),
           engagementSourceType: S.optional(S.String),
-          statusMessage: S.optional(__S(6337, __c198, 1)),
+          statusMessage: S.optional(__S(6561, __c205, 1)),
           engagementTrigger: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetDmpEngagementSourceTypeDmpEngagementTriggerResponse" });
   }
 }
-function __c199(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22562,13 +22978,13 @@ function __c199(j: number): any {
         }),
       ).annotate({ identifier: "GetDmpSegmentResponseDestinationsItem" });
     case 2:
-      return S.Array(__S(6369, __c199, 1));
+      return S.Array(__S(6593, __c206, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
           created: S.optional(S.Number),
-          destinations: S.optional(__S(6370, __c199, 2)),
+          destinations: S.optional(__S(6594, __c206, 2)),
           id: S.optional(S.Number),
           inputCount: S.optional(S.Number),
           lastModified: S.optional(S.Number),
@@ -22579,7 +22995,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetDmpSegmentResponse" });
   }
 }
-function __c200(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22596,7 +23012,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "GetDmpSegmentBusinessObjectiveBasedAudienceRequest" });
   }
 }
-function __c201(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22624,7 +23040,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "GetDmpSegmentDestinationResponse" });
   }
 }
-function __c202(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22653,13 +23069,13 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetDmpSegmentEngagementRuleResponse" });
   }
 }
-function __c203(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(13696, __c428, 0).pipe(T.Query())),
+          ids: S.optional(__S(13920, __c435, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -22675,7 +23091,7 @@ function __c203(j: number): any {
         S.Struct({
           account: S.optional(S.String),
           backfilled: S.optional(S.Boolean),
-          changeAuditStamps: S.optional(__S(6528, __c204, 0)),
+          changeAuditStamps: S.optional(__S(6752, __c211, 0)),
           id: S.optional(S.Number),
           name: S.optional(S.String),
           runSchedule: S.optional(__S(224, __c7, 0)),
@@ -22687,31 +23103,31 @@ function __c203(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetAdAccountAdCampaignGroupsResponseResultsValue" });
     case 2:
-      return S.Record(S.String, __S(6497, __c203, 1));
+      return S.Record(S.String, __S(6721, __c210, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           errors: S.optional(S.Unknown),
-          results: S.optional(__S(6498, __c203, 2)),
+          results: S.optional(__S(6722, __c210, 2)),
           statuses: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetAdAccountAdCampaignGroupsResponse" });
   }
 }
-function __c204(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(6560, __c205, 0)),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
         }),
       ).annotate({
         identifier: "BatchGetAdAccountAdCampaignGroupsResponseResultsValueChangeAuditStamps",
       });
   }
 }
-function __c205(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22724,7 +23140,7 @@ function __c205(j: number): any {
       });
   }
 }
-function __c206(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22741,7 +23157,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "GetDmpSegmentListUploadRequest" });
   }
 }
-function __c207(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22755,7 +23171,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "GetDmpSegmentListUploadResponse" });
   }
 }
-function __c208(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22765,7 +23181,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetDocumentRequest" });
   }
 }
-function __c209(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22785,22 +23201,22 @@ function __c209(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endsAt: S.optional(S.Number),
-          address: S.optional(__S(6689, __c209, 1)),
+          address: S.optional(__S(6913, __c216, 1)),
         }),
       ).annotate({ identifier: "GetEventResponseTypeInPerson" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          online: S.optional(__S(3649, __c114, 1)),
-          inPerson: S.optional(__S(6690, __c209, 2)),
+          online: S.optional(__S(3841, __c120, 1)),
+          inPerson: S.optional(__S(6914, __c216, 2)),
         }),
       ).annotate({ identifier: "GetEventResponseType" });
     case 4:
-      return S.Array(__S(15424, __c482, 0));
+      return S.Array(__S(1216, __c38, 0));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          invitationPrivilegePolicies: S.optional(__S(6692, __c209, 4)),
+          invitationPrivilegePolicies: S.optional(__S(6916, __c216, 4)),
         }),
       ).annotate({ identifier: "GetEventResponseSettingsInvitationSettings" });
     case 6:
@@ -22809,7 +23225,7 @@ function __c209(j: number): any {
           entryCriteria: S.optional(S.String),
           attendanceMode: S.optional(S.String),
           discoveryMode: S.optional(S.String),
-          invitationSettings: S.optional(__S(6693, __c209, 5)),
+          invitationSettings: S.optional(__S(6917, __c216, 5)),
           mapsToSingleUgcPost: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetEventResponseSettings" });
@@ -22825,23 +23241,23 @@ function __c209(j: number): any {
           vanityName: S.optional(S.String),
           discoveryMode: S.optional(S.String),
           ugcPost: S.optional(S.String),
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           organizer: S.optional(S.String),
-          name: S.optional(__S(11744, __c367, 0)),
+          name: S.optional(__S(11968, __c374, 0)),
           startsAt: S.optional(S.Number),
           id: S.optional(S.Number),
-          lastModified: S.optional(__S(6560, __c205, 0)),
-          type: S.optional(__S(6691, __c209, 3)),
-          settings: S.optional(__S(6694, __c209, 6)),
-          timeRangeV2: S.optional(__S(6695, __c209, 7)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
+          type: S.optional(__S(6915, __c216, 3)),
+          settings: S.optional(__S(6918, __c216, 6)),
+          timeRangeV2: S.optional(__S(6919, __c216, 7)),
           localizedName: S.optional(S.String),
-          localizedDescription: S.optional(__S(12032, __c376, 0)),
+          localizedDescription: S.optional(__S(1056, __c33, 0)),
           leadGenForm: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetEventResponse" });
   }
 }
-function __c210(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22870,36 +23286,36 @@ function __c210(j: number): any {
       ).annotate({ identifier: "GetEventSubscriptionResponse" });
   }
 }
-function __c211(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           geoId: S.String.pipe(T.Label()),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
+          locale: S.optional(__S(13536, __c423, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/geo/{geoId}", code: 200 })),
       ).annotate({ identifier: "GetGeoRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          defaultLocalizedName: S.optional(__S(6784, __c212, 0)),
+          defaultLocalizedName: S.optional(__S(7008, __c219, 0)),
           id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetGeoResponse" });
   }
 }
-function __c212(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(__S(5184, __c162, 0)),
+          locale: S.optional(__S(5408, __c169, 0)),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetGeoResponseDefaultLocalizedName" });
   }
 }
-function __c213(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22915,17 +23331,17 @@ function __c213(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          croppedImage: S.optional(__S(6817, __c213, 1)),
+          croppedImage: S.optional(__S(7041, __c220, 1)),
         }),
       ).annotate({ identifier: "GetIdentityMeResponseBasicInfoProfilePicture" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          firstName: S.optional(__S(11744, __c367, 0)),
-          lastName: S.optional(__S(11744, __c367, 0)),
+          firstName: S.optional(__S(11968, __c374, 0)),
+          lastName: S.optional(__S(11968, __c374, 0)),
           primaryEmailAddress: S.optional(S.String),
           profileUrl: S.optional(S.String),
-          profilePicture: S.optional(__S(6818, __c213, 2)),
+          profilePicture: S.optional(__S(7042, __c220, 2)),
         }),
       ).annotate({ identifier: "GetIdentityMeResponseBasicInfo" });
     case 4:
@@ -22933,12 +23349,12 @@ function __c213(j: number): any {
         S.Struct({
           lastRefreshedAt: S.optional(S.Number),
           id: S.optional(S.String),
-          basicInfo: S.optional(__S(6819, __c213, 3)),
+          basicInfo: S.optional(__S(7043, __c220, 3)),
         }),
       ).annotate({ identifier: "GetIdentityMeResponse" });
   }
 }
-function __c214(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22948,7 +23364,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "GetImageRequest" });
   }
 }
-function __c215(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22960,7 +23376,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "GetInMailContentRequest" });
   }
 }
-function __c216(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22970,7 +23386,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "GetInsightTagRequest" });
   }
 }
-function __c217(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22987,13 +23403,13 @@ function __c217(j: number): any {
       ).annotate({ identifier: "GetInsightTagDomainRequest" });
   }
 }
-function __c218(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(5280, __c165, 0).pipe(T.Query())),
+          ids: S.optional(__S(5504, __c172, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/rest/adAccounts/{adAccountId}/adCampaigns", code: 200 }),
@@ -23014,7 +23430,7 @@ function __c218(j: number): any {
       return S.suspend(() =>
         S.Struct({
           industries: S.optional(__S(32, __c1, 0)),
-          interfaceLocales: S.optional(__S(7072, __c221, 0)),
+          interfaceLocales: S.optional(__S(7296, __c228, 0)),
           locations: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({
@@ -23024,8 +23440,8 @@ function __c218(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          excludedTargetingFacets: S.optional(__S(6977, __c218, 1)),
-          includedTargetingFacets: S.optional(__S(6978, __c218, 2)),
+          excludedTargetingFacets: S.optional(__S(7201, __c225, 1)),
+          includedTargetingFacets: S.optional(__S(7202, __c225, 2)),
         }),
       ).annotate({ identifier: "BatchGetAdAccountAdCampaignsResponseResultsValueTargeting" });
     case 4:
@@ -23035,13 +23451,13 @@ function __c218(j: number): any {
           associatedEntity: S.optional(S.String),
           audienceExpansionEnabled: S.optional(S.Boolean),
           campaignGroup: S.optional(S.String),
-          changeAuditStamps: S.optional(__S(7009, __c219, 1)),
+          changeAuditStamps: S.optional(__S(7233, __c226, 1)),
           costType: S.optional(S.String),
           connectedTelevisionOnly: S.optional(S.Boolean),
           creativeSelection: S.optional(S.String),
           dailyBudget: S.optional(__S(192, __c6, 0)),
           id: S.optional(S.Number),
-          locale: S.optional(__S(5184, __c162, 0)),
+          locale: S.optional(__S(5408, __c169, 0)),
           name: S.optional(S.String),
           offsiteDeliveryEnabled: S.optional(S.Boolean),
           optimizationTargetType: S.optional(S.String),
@@ -23049,26 +23465,26 @@ function __c218(j: number): any {
           runSchedule: S.optional(__S(224, __c7, 0)),
           servingStatuses: S.optional(__S(32, __c1, 0)),
           status: S.optional(S.String),
-          targeting: S.optional(__S(6979, __c218, 3)),
-          targetingCriteria: S.optional(__S(7136, __c223, 0)),
+          targeting: S.optional(__S(7203, __c225, 3)),
+          targetingCriteria: S.optional(__S(7360, __c230, 0)),
           type: S.optional(S.String),
           unitCost: S.optional(__S(192, __c6, 0)),
-          version: S.optional(__S(7040, __c220, 0)),
+          version: S.optional(__S(7264, __c227, 0)),
         }),
       ).annotate({ identifier: "BatchGetAdAccountAdCampaignsResponseResultsValue" });
     case 5:
-      return S.Record(S.String, __S(6980, __c218, 4));
+      return S.Record(S.String, __S(7204, __c225, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(7169, __c224, 1)),
-          results: S.optional(__S(6981, __c218, 5)),
-          statuses: S.optional(__S(7104, __c222, 0)),
+          errors: S.optional(__S(7393, __c231, 1)),
+          results: S.optional(__S(7205, __c225, 5)),
+          statuses: S.optional(__S(7328, __c229, 0)),
         }),
       ).annotate({ identifier: "BatchGetAdAccountAdCampaignsResponse" });
   }
 }
-function __c219(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23081,15 +23497,15 @@ function __c219(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(7008, __c219, 0)),
-          lastModified: S.optional(__S(7008, __c219, 0)),
+          created: S.optional(__S(7232, __c226, 0)),
+          lastModified: S.optional(__S(7232, __c226, 0)),
         }),
       ).annotate({
         identifier: "BatchGetAdAccountAdCampaignsResponseResultsValueChangeAuditStamps",
       });
   }
 }
-function __c220(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23099,19 +23515,19 @@ function __c220(j: number): any {
       ).annotate({ identifier: "BatchGetAdAccountAdCampaignsResponseResultsValueVersion" });
   }
 }
-function __c221(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5184, __c162, 0));
+      return S.Array(__S(5408, __c169, 0));
   }
 }
-function __c222(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c223(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23124,7 +23540,7 @@ function __c223(j: number): any {
       });
   }
 }
-function __c224(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23134,10 +23550,10 @@ function __c224(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetAdAccountAdCampaignsResponseErrorsValue" });
     case 1:
-      return S.Record(S.String, __S(7168, __c224, 0));
+      return S.Record(S.String, __S(7392, __c231, 0));
   }
 }
-function __c225(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23147,7 +23563,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "GetLeadFormRequest" });
   }
 }
-function __c226(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23159,7 +23575,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "GetLeadFormResponseRequest" });
   }
 }
-function __c227(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23180,7 +23596,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "GetLeadNotificationResponse" });
   }
 }
-function __c228(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23201,16 +23617,16 @@ function __c228(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          storageSize: S.optional(__S(15169, __c474, 1)),
-          storageAspectRatio: S.optional(__S(15136, __c473, 0)),
+          storageSize: S.optional(__S(15457, __c483, 1)),
+          storageAspectRatio: S.optional(__S(15424, __c482, 0)),
           mediaType: S.optional(S.String),
-          rawCodecSpec: S.optional(__S(15168, __c474, 0)),
-          displaySize: S.optional(__S(7297, __c228, 1)),
-          displayAspectRatio: S.optional(__S(15136, __c473, 0)),
+          rawCodecSpec: S.optional(__S(15456, __c483, 0)),
+          displaySize: S.optional(__S(7521, __c235, 1)),
+          displayAspectRatio: S.optional(__S(15424, __c482, 0)),
         }),
       ).annotate({ identifier: "GetMeResponseProfilePictureDisplayImageElementsItemDataValue" });
     case 3:
-      return S.Record(S.String, __S(7298, __c228, 2));
+      return S.Record(S.String, __S(7522, __c235, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -23224,37 +23640,37 @@ function __c228(j: number): any {
         identifier: "GetMeResponseProfilePictureDisplayImageElementsItemIdentifiersItem",
       });
     case 5:
-      return S.Array(__S(7300, __c228, 4));
+      return S.Array(__S(7524, __c235, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           artifact: S.optional(S.String),
           authorizationMethod: S.optional(S.String),
-          data: S.optional(__S(7299, __c228, 3)),
-          identifiers: S.optional(__S(7301, __c228, 5)),
+          data: S.optional(__S(7523, __c235, 3)),
+          identifiers: S.optional(__S(7525, __c235, 5)),
         }),
       ).annotate({ identifier: "GetMeResponseProfilePictureDisplayImageElementsItem" });
     case 7:
-      return S.Array(__S(7302, __c228, 6));
+      return S.Array(__S(7526, __c235, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(7303, __c228, 7)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(7527, __c235, 7)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "GetMeResponseProfilePictureDisplayImage" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           displayImage: S.optional(S.String),
-          displayImage_: S.optional(__S(7304, __c228, 8).pipe(T.Body("displayImage~"))),
+          displayImage_: S.optional(__S(7528, __c235, 8).pipe(T.Body("displayImage~"))),
         }),
       ).annotate({ identifier: "GetMeResponseProfilePicture" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          defaultLocalizedName: S.optional(__S(6784, __c212, 0)),
+          defaultLocalizedName: S.optional(__S(7008, __c219, 0)),
         }),
       ).annotate({ identifier: "GetMeResponseGeoLocationGeo" });
     case 11:
@@ -23262,28 +23678,28 @@ function __c228(j: number): any {
         S.Struct({
           geo: S.optional(S.String),
           autoGenerated: S.optional(S.Boolean),
-          geo_: S.optional(__S(7306, __c228, 10).pipe(T.Body("geo~"))),
+          geo_: S.optional(__S(7530, __c235, 10).pipe(T.Body("geo~"))),
         }),
       ).annotate({ identifier: "GetMeResponseGeoLocation" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          firstName: S.optional(__S(11744, __c367, 0)),
+          firstName: S.optional(__S(11968, __c374, 0)),
           localizedFirstName: S.optional(S.String),
-          headline: S.optional(__S(11744, __c367, 0)),
+          headline: S.optional(__S(11968, __c374, 0)),
           localizedHeadline: S.optional(S.String),
           vanityName: S.optional(S.String),
           id: S.optional(S.String),
-          lastName: S.optional(__S(11744, __c367, 0)),
+          lastName: S.optional(__S(11968, __c374, 0)),
           localizedLastName: S.optional(S.String),
-          profilePicture: S.optional(__S(7305, __c228, 9)),
-          geoLocation: S.optional(__S(7307, __c228, 11)),
-          backgroundPicture: S.optional(__S(7305, __c228, 9)),
+          profilePicture: S.optional(__S(7529, __c235, 9)),
+          geoLocation: S.optional(__S(7531, __c235, 11)),
+          backgroundPicture: S.optional(__S(7529, __c235, 9)),
         }),
       ).annotate({ identifier: "GetMeResponse" });
   }
 }
-function __c229(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23294,7 +23710,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "GetMediaPlanRequest" });
   }
 }
-function __c230(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23312,7 +23728,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "GetMemberBoostManageRequest" });
   }
 }
-function __c231(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23329,7 +23745,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "GetNetworkSizeResponse" });
   }
 }
-function __c232(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23342,26 +23758,26 @@ function __c232(j: number): any {
         S.Struct({
           vanityName: S.optional(S.String),
           localizedName: S.optional(S.String),
-          groups: S.optional(__S(13696, __c428, 0)),
+          groups: S.optional(__S(13920, __c435, 0)),
           versionTag: S.optional(S.String),
-          coverPhotoV2: S.optional(__S(11713, __c366, 1)),
+          coverPhotoV2: S.optional(__S(11937, __c373, 1)),
           organizationType: S.optional(S.String),
-          defaultLocale: S.optional(__S(5184, __c162, 0)),
-          alternativeNames: S.optional(__S(13696, __c428, 0)),
-          specialties: S.optional(__S(13696, __c428, 0)),
+          defaultLocale: S.optional(__S(5408, __c169, 0)),
+          alternativeNames: S.optional(__S(13920, __c435, 0)),
+          specialties: S.optional(__S(13920, __c435, 0)),
           staffCountRange: S.optional(S.String),
-          localizedSpecialties: S.optional(__S(13696, __c428, 0)),
+          localizedSpecialties: S.optional(__S(13920, __c435, 0)),
           industries: S.optional(__S(32, __c1, 0)),
-          name: S.optional(__S(11744, __c367, 0)),
+          name: S.optional(__S(11968, __c374, 0)),
           primaryOrganizationType: S.optional(S.String),
-          locations: S.optional(__S(13696, __c428, 0)),
+          locations: S.optional(__S(13920, __c435, 0)),
           id: S.optional(S.Number),
           _URN: S.optional(S.String.pipe(T.Body("$URN"))),
         }),
       ).annotate({ identifier: "GetOrganizationResponse" });
   }
 }
-function __c233(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23386,23 +23802,23 @@ function __c233(j: number): any {
           targetPost: S.optional(S.String),
           status: S.optional(S.String),
           objectiveType: S.optional(S.String),
-          targetingCriteria: S.optional(__S(7488, __c234, 0)),
+          targetingCriteria: S.optional(__S(7712, __c241, 0)),
           politicalIntent: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetOrganizationBoostManageResponse" });
   }
 }
-function __c234(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          includeAll: S.optional(__S(13507, __c422, 3)),
+          includeAll: S.optional(__S(13731, __c429, 3)),
         }),
       ).annotate({ identifier: "GetOrganizationBoostManageResponseTargetingCriteria" });
   }
 }
-function __c235(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23413,7 +23829,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "GetPeopleRequest" });
   }
 }
-function __c236(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23432,11 +23848,11 @@ function __c236(j: number): any {
           servingHoldReasons: S.optional(__S(32, __c1, 0)),
           lastModifiedAt: S.optional(S.Number),
           lastModifiedBy: S.optional(S.String),
-          content: S.optional(__S(9696, __c303, 0)),
+          content: S.optional(__S(9920, __c310, 0)),
           createdAt: S.optional(S.Number),
           isTest: S.optional(S.Boolean),
           createdBy: S.optional(S.String),
-          review: S.optional(__S(7584, __c237, 0)),
+          review: S.optional(__S(7808, __c244, 0)),
           isServing: S.optional(S.Boolean),
           campaign: S.optional(S.String),
           id: S.optional(S.String),
@@ -23445,18 +23861,18 @@ function __c236(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetAdAccountCreativesResponseResultsValue" });
     case 2:
-      return S.Record(S.String, __S(7553, __c236, 1));
+      return S.Record(S.String, __S(7777, __c243, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(7554, __c236, 2)),
-          statuses: S.optional(__S(7104, __c222, 0)),
+          results: S.optional(__S(7778, __c243, 2)),
+          statuses: S.optional(__S(7328, __c229, 0)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetAdAccountCreativesResponse" });
   }
 }
-function __c237(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23466,7 +23882,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "BatchGetAdAccountCreativesResponseResultsValueReview" });
   }
 }
-function __c238(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23488,31 +23904,31 @@ function __c238(j: number): any {
         S.Struct({
           title: S.optional(S.String),
           id: S.optional(S.String),
-          taggedEntities: S.optional(__S(13696, __c428, 0)),
+          taggedEntities: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({ identifier: "GetPostResponseContentCarouselCardsItemMedia" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           landingPage: S.optional(S.String),
-          media: S.optional(__S(7618, __c238, 2)),
+          media: S.optional(__S(7842, __c245, 2)),
         }),
       ).annotate({ identifier: "GetPostResponseContentCarouselCardsItem" });
     case 4:
-      return S.Array(__S(7619, __c238, 3));
+      return S.Array(__S(7843, __c245, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cards: S.optional(__S(7620, __c238, 4)),
+          cards: S.optional(__S(7844, __c245, 4)),
         }),
       ).annotate({ identifier: "GetPostResponseContentCarousel" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(__S(11968, __c374, 0)),
-          article: S.optional(__S(7617, __c238, 1)),
-          carousel: S.optional(__S(7621, __c238, 5)),
-          reference: S.optional(__S(11872, __c371, 0)),
+          media: S.optional(__S(12224, __c382, 0)),
+          article: S.optional(__S(7841, __c245, 1)),
+          carousel: S.optional(__S(7845, __c245, 5)),
+          reference: S.optional(__S(12128, __c379, 0)),
         }),
       ).annotate({ identifier: "GetPostResponseContent" });
     case 7:
@@ -23535,22 +23951,22 @@ function __c238(j: number): any {
           publishedAt: S.optional(S.Number),
           author: S.optional(S.String),
           lastModifiedBy: S.optional(S.String),
-          distribution: S.optional(__S(11936, __c373, 0)),
-          content: S.optional(__S(7622, __c238, 6)),
-          lifecycleStateInfo: S.optional(__S(11937, __c373, 1)),
+          distribution: S.optional(__S(12192, __c381, 0)),
+          content: S.optional(__S(7846, __c245, 6)),
+          lifecycleStateInfo: S.optional(__S(12193, __c381, 1)),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
           createdAt: S.optional(S.Number),
           createdBy: S.optional(S.String),
           id: S.optional(S.String),
           commentary: S.optional(S.String),
-          adContext: S.optional(__S(7623, __c238, 7)),
+          adContext: S.optional(__S(7847, __c245, 7)),
           contentCallToActionLabel: S.optional(S.String),
           contentLandingPage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPostResponse" });
   }
 }
-function __c239(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23570,38 +23986,38 @@ function __c239(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(7649, __c239, 1)),
+          content: S.optional(__S(7873, __c246, 1)),
           previewImage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetProfileComponentResponseEntityProjectMediaItem" });
     case 3:
-      return S.Array(__S(7650, __c239, 2));
+      return S.Array(__S(7874, __c246, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(__S(11552, __c361, 0)),
-          description: S.optional(__S(12097, __c378, 1)),
-          startMonthYear: S.optional(__S(12064, __c377, 0)),
-          media: S.optional(__S(7651, __c239, 3)),
-          connectedApplicationAttributes: S.optional(__S(12065, __c377, 1)),
+          title: S.optional(__S(11776, __c368, 0)),
+          description: S.optional(__S(12321, __c385, 1)),
+          startMonthYear: S.optional(__S(12288, __c384, 0)),
+          media: S.optional(__S(7875, __c246, 3)),
+          connectedApplicationAttributes: S.optional(__S(12289, __c384, 1)),
         }),
       ).annotate({ identifier: "GetProfileComponentResponseEntityProject" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(__S(7652, __c239, 4)),
+          project: S.optional(__S(7876, __c246, 4)),
         }),
       ).annotate({ identifier: "GetProfileComponentResponseEntity" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           urn: S.optional(S.String),
-          entity: S.optional(__S(7653, __c239, 5)),
+          entity: S.optional(__S(7877, __c246, 5)),
         }),
       ).annotate({ identifier: "GetProfileComponentResponse" });
   }
 }
-function __c240(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23618,7 +24034,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "GetReactionRequest" });
   }
 }
-function __c241(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23634,11 +24050,11 @@ function __c241(j: number): any {
         }),
       ).annotate({ identifier: "GetShareResponseContentContentEntitiesItem" });
     case 2:
-      return S.Array(__S(7713, __c241, 1));
+      return S.Array(__S(7937, __c248, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          contentEntities: S.optional(__S(7714, __c241, 2)),
+          contentEntities: S.optional(__S(7938, __c248, 2)),
           description: S.optional(S.String),
           title: S.optional(S.String),
         }),
@@ -23653,19 +24069,19 @@ function __c241(j: number): any {
       return S.suspend(() =>
         S.Struct({
           activity: S.optional(S.String),
-          content: S.optional(__S(7715, __c241, 3)),
-          created: S.optional(__S(6560, __c205, 0)),
-          distribution: S.optional(__S(7716, __c241, 4)),
+          content: S.optional(__S(7939, __c248, 3)),
+          created: S.optional(__S(6784, __c212, 0)),
+          distribution: S.optional(__S(7940, __c248, 4)),
           edited: S.optional(S.Boolean),
           id: S.optional(S.String),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
           owner: S.optional(S.String),
-          text: S.optional(__S(14944, __c467, 0)),
+          text: S.optional(__S(14784, __c462, 0)),
         }),
       ).annotate({ identifier: "GetShareResponse" });
   }
 }
-function __c242(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23675,7 +24091,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "GetSocialActionRequest" });
   }
 }
-function __c243(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23695,21 +24111,21 @@ function __c243(j: number): any {
         S.Struct({
           actor: S.optional(S.String),
           commentUrn: S.optional(S.String),
-          created: S.optional(__S(7808, __c244, 0)),
+          created: S.optional(__S(8032, __c251, 0)),
           id: S.optional(S.String),
-          lastModified: S.optional(__S(7808, __c244, 0)),
-          likesSummary: S.optional(__S(7809, __c244, 1)),
+          lastModified: S.optional(__S(8032, __c251, 0)),
+          likesSummary: S.optional(__S(8033, __c251, 1)),
           parentComment: S.optional(S.String),
-          message: S.optional(__S(15296, __c478, 0)),
-          content: S.optional(__S(15201, __c475, 1)),
+          message: S.optional(__S(15584, __c487, 0)),
+          content: S.optional(__S(15489, __c484, 1)),
           object: S.optional(S.String),
-          commentsSummary: S.optional(__S(7810, __c244, 2)),
+          commentsSummary: S.optional(__S(8034, __c251, 2)),
           agent: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSocialActionCommentResponse" });
   }
 }
-function __c244(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23739,7 +24155,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "GetSocialActionCommentResponseCommentsSummary" });
   }
 }
-function __c245(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23752,27 +24168,27 @@ function __c245(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          EMPATHY: S.optional(__S(12320, __c385, 0)),
-          LIKE: S.optional(__S(12320, __c385, 0)),
-          PRAISE: S.optional(__S(12320, __c385, 0)),
-          INTEREST: S.optional(__S(12320, __c385, 0)),
-          APPRECIATION: S.optional(__S(12320, __c385, 0)),
-          ENTERTAINMENT: S.optional(__S(12320, __c385, 0)),
-          MAYBE: S.optional(__S(12320, __c385, 0)),
+          EMPATHY: S.optional(__S(12544, __c392, 0)),
+          LIKE: S.optional(__S(12544, __c392, 0)),
+          PRAISE: S.optional(__S(12544, __c392, 0)),
+          INTEREST: S.optional(__S(12544, __c392, 0)),
+          APPRECIATION: S.optional(__S(12544, __c392, 0)),
+          ENTERTAINMENT: S.optional(__S(12544, __c392, 0)),
+          MAYBE: S.optional(__S(12544, __c392, 0)),
         }),
       ).annotate({ identifier: "GetSocialMetadataResponseReactionSummaries" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reactionSummaries: S.optional(__S(7841, __c245, 1)),
+          reactionSummaries: S.optional(__S(8065, __c252, 1)),
           commentsState: S.optional(S.String),
-          commentSummary: S.optional(__S(12321, __c385, 1)),
+          commentSummary: S.optional(__S(12545, __c392, 1)),
           entity: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSocialMetadataResponse" });
   }
 }
-function __c246(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23788,7 +24204,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "GetThirdPartyTrackingTagRequest" });
   }
 }
-function __c247(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23809,7 +24225,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "GetUserinfoResponse" });
   }
 }
-function __c248(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23818,19 +24234,19 @@ function __c248(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          verifications: S.optional(__S(13696, __c428, 0)),
+          verifications: S.optional(__S(13920, __c435, 0)),
           id: S.optional(S.String),
           verificationUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetVerificationReportResponse" });
   }
 }
-function __c249(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(5280, __c165, 0).pipe(T.Query())),
+          ids: S.optional(__S(5504, __c172, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/adExperiments", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
@@ -23839,32 +24255,32 @@ function __c249(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          reference: S.optional(__S(8000, __c250, 0)),
+          reference: S.optional(__S(8224, __c257, 0)),
           trafficWeight: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BatchGetAdExperimentsResponseResultsValueCellsItem" });
     case 2:
-      return S.Array(__S(7969, __c249, 1));
+      return S.Array(__S(8193, __c256, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           keyMetric: S.optional(S.String),
           scheduledStartAt: S.optional(S.Number),
           scheduledEndAt: S.optional(S.Number),
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           confidence: S.optional(S.Number),
           executionState: S.optional(S.String),
           autoStop: S.optional(S.String),
           userIntendedState: S.optional(S.String),
-          cells: S.optional(__S(7970, __c249, 2)),
+          cells: S.optional(__S(8194, __c256, 2)),
           name: S.optional(S.String),
           id: S.optional(S.Number),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
           account: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetAdExperimentsResponseResultsValue" });
     case 4:
-      return S.Record(S.String, __S(7971, __c249, 3));
+      return S.Record(S.String, __S(8195, __c256, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -23875,17 +24291,17 @@ function __c249(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetAdExperimentsResponseErrorsValue" });
     case 6:
-      return S.Record(S.String, __S(7973, __c249, 5));
+      return S.Record(S.String, __S(8197, __c256, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(7972, __c249, 4)),
-          errors: S.optional(__S(7974, __c249, 6)),
+          results: S.optional(__S(8196, __c256, 4)),
+          errors: S.optional(__S(8198, __c256, 6)),
         }),
       ).annotate({ identifier: "BatchGetAdExperimentsResponse" });
   }
 }
-function __c250(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23895,7 +24311,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "BatchGetAdExperimentsResponseResultsValueCellsItemReference" });
   }
 }
-function __c251(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23920,7 +24336,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "GetVideoResponse" });
   }
 }
-function __c252(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23939,18 +24355,18 @@ function __c252(j: number): any {
       ).annotate({ identifier: "GrantAccessInsightTagsPermissionRequest" });
   }
 }
-function __c253(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
-          goal: S.optional(__S(3840, __c120, 0)),
+          goal: S.optional(__S(4064, __c127, 0)),
           totalBudget: S.optional(__S(192, __c6, 0)),
-          runSchedule: S.optional(__S(13248, __c414, 0)),
+          runSchedule: S.optional(__S(13472, __c421, 0)),
           productDescription: S.optional(S.String),
-          locale: S.optional(__S(13312, __c416, 0)),
-          targetingCriteria: S.optional(__S(7488, __c234, 0)),
+          locale: S.optional(__S(13536, __c423, 0)),
+          targetingCriteria: S.optional(__S(7712, __c241, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/rest/memberBoostHydrate?action=hydrate", code: 200 }),
         ),
@@ -23960,25 +24376,25 @@ function __c253(j: number): any {
         S.Struct({
           account: S.optional(S.String),
           totalBudget: S.optional(__S(192, __c6, 0)),
-          runSchedule: S.optional(__S(13248, __c414, 0)),
+          runSchedule: S.optional(__S(13472, __c421, 0)),
           productDescription: S.optional(S.String),
-          targetingCriteria: S.optional(__S(8128, __c254, 0)),
+          targetingCriteria: S.optional(__S(8352, __c261, 0)),
           audienceCount: S.optional(S.Number),
-          forecast: S.optional(__S(8130, __c254, 2)),
-          suggestedTotalBudgets: S.optional(__S(8132, __c254, 4)),
-          consumerPrice: S.optional(__S(8133, __c254, 5)),
+          forecast: S.optional(__S(8354, __c261, 2)),
+          suggestedTotalBudgets: S.optional(__S(8356, __c261, 4)),
+          consumerPrice: S.optional(__S(8357, __c261, 5)),
           maxTotalBudget: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "HydrateMemberBoostHydrateResponseValue" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(8097, __c253, 1)),
+          value: S.optional(__S(8321, __c260, 1)),
         }),
       ).annotate({ identifier: "HydrateMemberBoostHydrateResponse" });
   }
 }
-function __c254(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23986,7 +24402,7 @@ function __c254(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           audienceCount: S.optional(S.Number),
-          include: S.optional(__S(8166, __c255, 6)),
+          include: S.optional(__S(8390, __c262, 6)),
         }),
       ).annotate({ identifier: "HydrateMemberBoostHydrateResponseValueTargetingCriteria" });
     case 1:
@@ -23999,9 +24415,9 @@ function __c254(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          spend: S.optional(__S(8129, __c254, 1)),
-          impressions: S.optional(__S(8129, __c254, 1)),
-          clicks: S.optional(__S(8129, __c254, 1)),
+          spend: S.optional(__S(8353, __c261, 1)),
+          impressions: S.optional(__S(8353, __c261, 1)),
+          clicks: S.optional(__S(8353, __c261, 1)),
         }),
       ).annotate({ identifier: "HydrateMemberBoostHydrateResponseValueForecast" });
     case 3:
@@ -24012,7 +24428,7 @@ function __c254(j: number): any {
         }),
       ).annotate({ identifier: "HydrateMemberBoostHydrateResponseValueSuggestedTotalBudgetsItem" });
     case 4:
-      return S.Array(__S(8131, __c254, 3));
+      return S.Array(__S(8355, __c261, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -24022,7 +24438,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "HydrateMemberBoostHydrateResponseValueConsumerPrice" });
   }
 }
-function __c255(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24035,49 +24451,49 @@ function __c255(j: number): any {
           "HydrateMemberBoostHydrateResponseValueTargetingCriteriaIncludeAndItemOrItemFacet",
       });
     case 1:
-      return S.Array(__S(8160, __c255, 0));
+      return S.Array(__S(8384, __c262, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          facet: S.optional(__S(8160, __c255, 0)),
-          segments: S.optional(__S(8161, __c255, 1)),
+          facet: S.optional(__S(8384, __c262, 0)),
+          segments: S.optional(__S(8385, __c262, 1)),
         }),
       ).annotate({
         identifier: "HydrateMemberBoostHydrateResponseValueTargetingCriteriaIncludeAndItemOrItem",
       });
     case 3:
-      return S.Array(__S(8162, __c255, 2));
+      return S.Array(__S(8386, __c262, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          or: S.optional(__S(8163, __c255, 3)),
+          or: S.optional(__S(8387, __c262, 3)),
         }),
       ).annotate({
         identifier: "HydrateMemberBoostHydrateResponseValueTargetingCriteriaIncludeAndItem",
       });
     case 5:
-      return S.Array(__S(8164, __c255, 4));
+      return S.Array(__S(8388, __c262, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          and: S.optional(__S(8165, __c255, 5)),
+          and: S.optional(__S(8389, __c262, 5)),
         }),
       ).annotate({ identifier: "HydrateMemberBoostHydrateResponseValueTargetingCriteriaInclude" });
   }
 }
-function __c256(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
-          goal: S.optional(__S(3840, __c120, 0)),
+          goal: S.optional(__S(4064, __c127, 0)),
           totalBudget: S.optional(__S(192, __c6, 0)),
-          runSchedule: S.optional(__S(13248, __c414, 0)),
+          runSchedule: S.optional(__S(13472, __c421, 0)),
           productDescription: S.optional(S.String),
           organization: S.optional(S.String),
-          locale: S.optional(__S(13312, __c416, 0)),
-          targetingCriteria: S.optional(__S(7488, __c234, 0)),
+          locale: S.optional(__S(13536, __c423, 0)),
+          targetingCriteria: S.optional(__S(7712, __c241, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -24091,26 +24507,26 @@ function __c256(j: number): any {
         S.Struct({
           account: S.optional(S.String),
           totalBudget: S.optional(__S(192, __c6, 0)),
-          runSchedule: S.optional(__S(13248, __c414, 0)),
+          runSchedule: S.optional(__S(13472, __c421, 0)),
           productDescription: S.optional(S.String),
           organization: S.optional(S.String),
-          targetingCriteria: S.optional(__S(8128, __c254, 0)),
+          targetingCriteria: S.optional(__S(8352, __c261, 0)),
           audienceCount: S.optional(S.Number),
-          forecast: S.optional(__S(8130, __c254, 2)),
-          suggestedTotalBudgets: S.optional(__S(8132, __c254, 4)),
-          consumerPrice: S.optional(__S(8133, __c254, 5)),
+          forecast: S.optional(__S(8354, __c261, 2)),
+          suggestedTotalBudgets: S.optional(__S(8356, __c261, 4)),
+          consumerPrice: S.optional(__S(8357, __c261, 5)),
           maxTotalBudget: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "HydrateOrganizationBoostHydrateResponseValue" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(8193, __c256, 1)),
+          value: S.optional(__S(8417, __c263, 1)),
         }),
       ).annotate({ identifier: "HydrateOrganizationBoostHydrateResponse" });
   }
 }
-function __c257(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24121,14 +24537,14 @@ function __c257(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          initializeUploadRequest: S.optional(__S(8224, __c257, 0)),
+          initializeUploadRequest: S.optional(__S(8448, __c264, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/rest/documents?action=initializeUpload", code: 200 }),
         ),
       ).annotate({ identifier: "InitializeUploadDocumentRequest" });
   }
 }
-function __c258(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24141,24 +24557,24 @@ function __c258(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(8256, __c258, 0)),
+          value: S.optional(__S(8480, __c265, 0)),
         }),
       ).annotate({ identifier: "InitializeUploadDocumentResponse" });
   }
 }
-function __c259(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           owner: S.optional(S.String),
-          mediaLibraryMetadata: S.optional(__S(8320, __c260, 0)),
+          mediaLibraryMetadata: S.optional(__S(8544, __c267, 0)),
         }),
       ).annotate({ identifier: "InitializeUploadImageRequestInitializeUploadRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          initializeUploadRequest: S.optional(__S(8288, __c259, 0)),
+          initializeUploadRequest: S.optional(__S(8512, __c266, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/images?action=initializeUpload", code: 200 })),
       ).annotate({ identifier: "InitializeUploadImageRequest" });
     case 2:
@@ -24172,12 +24588,12 @@ function __c259(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(8290, __c259, 2)),
+          value: S.optional(__S(8514, __c266, 2)),
         }),
       ).annotate({ identifier: "InitializeUploadImageResponse" });
   }
 }
-function __c260(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24190,7 +24606,7 @@ function __c260(j: number): any {
       });
   }
 }
-function __c261(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24204,7 +24620,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "InitializeUploadProfileDocumentRequest" });
   }
 }
-function __c262(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24222,7 +24638,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "InitializeUploadProfileImageResponse" });
   }
 }
-function __c263(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24231,7 +24647,7 @@ function __c263(j: number): any {
           fileSizeBytes: S.optional(S.Number),
           uploadCaptions: S.optional(S.Boolean),
           uploadThumbnail: S.optional(S.Boolean),
-          mediaLibraryMetadata: S.optional(__S(8320, __c260, 0)),
+          mediaLibraryMetadata: S.optional(__S(8544, __c267, 0)),
           templateName: S.optional(S.String),
           linkbackContext: S.optional(S.String),
         }),
@@ -24239,7 +24655,7 @@ function __c263(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          initializeUploadRequest: S.optional(__S(8416, __c263, 0)),
+          initializeUploadRequest: S.optional(__S(8640, __c270, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/videos?action=initializeUpload", code: 200 })),
       ).annotate({ identifier: "InitializeUploadVideoRequest" });
     case 2:
@@ -24251,36 +24667,36 @@ function __c263(j: number): any {
         }),
       ).annotate({ identifier: "InitializeUploadVideoResponseValueUploadInstructionsItem" });
     case 3:
-      return S.Array(__S(8418, __c263, 2));
+      return S.Array(__S(8642, __c270, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           uploadUrlsExpireAt: S.optional(S.Number),
           video: S.optional(S.String),
-          uploadInstructions: S.optional(__S(8419, __c263, 3)),
+          uploadInstructions: S.optional(__S(8643, __c270, 3)),
           uploadToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "InitializeUploadVideoResponseValue" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(8420, __c263, 4)),
+          value: S.optional(__S(8644, __c270, 4)),
         }),
       ).annotate({ identifier: "InitializeUploadVideoResponse" });
   }
 }
-function __c264(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           targetPost: S.optional(S.String),
-          locale: S.optional(__S(13312, __c416, 0)),
+          locale: S.optional(__S(13536, __c423, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/memberBoostInit?action=init", code: 200 })),
       ).annotate({ identifier: "InitMemberBoostInitRequest" });
   }
 }
-function __c265(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24290,7 +24706,7 @@ function __c265(j: number): any {
           billingConfigured: S.optional(S.Boolean),
           currencyCode: S.optional(S.String),
           defaultObjectiveType: S.optional(S.String),
-          defaultRunSchedule: S.optional(__S(13248, __c414, 0)),
+          defaultRunSchedule: S.optional(__S(13472, __c421, 0)),
           availableObjectiveTypes: S.optional(__S(32, __c1, 0)),
           maxTotalBudget: S.optional(__S(192, __c6, 0)),
         }),
@@ -24298,34 +24714,34 @@ function __c265(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(8480, __c265, 0)),
+          value: S.optional(__S(8704, __c272, 0)),
         }),
       ).annotate({ identifier: "InitMemberBoostInitResponse" });
   }
 }
-function __c266(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(3777, __c118, 1).pipe(T.Query())),
+          ids: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/campaignConversions", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
       ).annotate({ identifier: "BatchGetCampaignConversionsRequest" });
     case 1:
-      return S.Record(S.String, __S(8544, __c267, 0));
+      return S.Record(S.String, __S(8768, __c274, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           statuses: S.optional(S.Unknown),
-          results: S.optional(__S(8513, __c266, 1)),
+          results: S.optional(__S(8737, __c273, 1)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetCampaignConversionsResponse" });
   }
 }
-function __c267(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24337,21 +24753,21 @@ function __c267(j: number): any {
       ).annotate({ identifier: "BatchGetCampaignConversionsResponseResultsValue" });
   }
 }
-function __c268(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           targetPost: S.optional(S.String),
           organization: S.optional(S.String),
-          locale: S.optional(__S(13312, __c416, 0)),
+          locale: S.optional(__S(13536, __c423, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/rest/organizationBoostInit?action=init", code: 200 }),
         ),
       ).annotate({ identifier: "InitOrganizationBoostInitRequest" });
   }
 }
-function __c269(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24374,29 +24790,29 @@ function __c269(j: number): any {
         }),
       ).annotate({ identifier: "ListAdLiftTestAdLiftTestSurveysResponseElementsItemAnswersItem" });
     case 2:
-      return S.Array(__S(8609, __c269, 1));
+      return S.Array(__S(8833, __c276, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           liftTestAccount: S.optional(S.String),
-          answers: S.optional(__S(8610, __c269, 2)),
+          answers: S.optional(__S(8834, __c276, 2)),
           localizedQuestionText: S.optional(S.String),
           id: S.optional(S.String),
           adLiftTest: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAdLiftTestAdLiftTestSurveysResponseElementsItem" });
     case 4:
-      return S.Array(__S(8611, __c269, 3));
+      return S.Array(__S(8835, __c276, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(8612, __c269, 4)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(8836, __c276, 4)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "ListAdLiftTestAdLiftTestSurveysResponse" });
   }
 }
-function __c270(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24412,16 +24828,16 @@ function __c270(j: number): any {
         }),
       ).annotate({ identifier: "ListAdTargetingFacetsResponseElementsItem" });
     case 2:
-      return S.Array(__S(8641, __c270, 1));
+      return S.Array(__S(8865, __c277, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(8642, __c270, 2)),
+          elements: S.optional(__S(8866, __c277, 2)),
         }),
       ).annotate({ identifier: "ListAdTargetingFacetsResponse" });
   }
 }
-function __c271(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24440,22 +24856,22 @@ function __c271(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           sponsoredConversation: S.optional(S.String),
-          bodySource: S.optional(__S(12512, __c391, 0)),
-          nextAction: S.optional(__S(12546, __c392, 2)),
+          bodySource: S.optional(__S(12736, __c398, 0)),
+          nextAction: S.optional(__S(12770, __c399, 2)),
         }),
       ).annotate({ identifier: "ListConversationAdSponsoredMessageContentsResponseElementsItem" });
     case 2:
-      return S.Array(__S(8673, __c271, 1));
+      return S.Array(__S(8897, __c278, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(3168, __c99, 0)),
-          elements: S.optional(__S(8674, __c271, 2)),
+          paging: S.optional(__S(3360, __c105, 0)),
+          elements: S.optional(__S(8898, __c278, 2)),
         }),
       ).annotate({ identifier: "ListConversationAdSponsoredMessageContentsResponse" });
   }
 }
-function __c272(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24464,23 +24880,23 @@ function __c272(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(6784, __c212, 0)),
+          name: S.optional(__S(7008, __c219, 0)),
           _URN: S.optional(S.String.pipe(T.Body("$URN"))),
           countryGroupCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCountryGroupsResponseElementsItem" });
     case 2:
-      return S.Array(__S(8705, __c272, 1));
+      return S.Array(__S(8929, __c279, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(8706, __c272, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(8930, __c279, 2)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "ListCountryGroupsResponse" });
   }
 }
-function __c273(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24495,17 +24911,17 @@ function __c273(j: number): any {
         ),
       ).annotate({ identifier: "ListDmpEngagementSourceTypeDmpEngagementTriggersRequest" });
     case 1:
-      return S.Array(__S(6338, __c198, 2));
+      return S.Array(__S(6562, __c205, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(8737, __c273, 1)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(8961, __c280, 1)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "ListDmpEngagementSourceTypeDmpEngagementTriggersResponse" });
   }
 }
-function __c274(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24515,7 +24931,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "ListDmpEngagementSourceTypesRequest" });
   }
 }
-function __c275(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24533,7 +24949,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "ListDmpSegmentBusinessObjectiveBasedAudiencesRequest" });
   }
 }
-function __c276(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24561,17 +24977,17 @@ function __c276(j: number): any {
         }),
       ).annotate({ identifier: "ListDmpSegmentDestinationsResponseElementsItem" });
     case 2:
-      return S.Array(__S(8833, __c276, 1));
+      return S.Array(__S(9057, __c283, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(8834, __c276, 2)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(9058, __c283, 2)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "ListDmpSegmentDestinationsResponse" });
   }
 }
-function __c277(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24598,17 +25014,17 @@ function __c277(j: number): any {
         }),
       ).annotate({ identifier: "ListDmpSegmentEngagementRulesResponseElementsItem" });
     case 2:
-      return S.Array(__S(8865, __c277, 1));
+      return S.Array(__S(9089, __c284, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(8866, __c277, 2)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(9090, __c284, 2)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "ListDmpSegmentEngagementRulesResponse" });
   }
 }
-function __c278(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24626,18 +25042,18 @@ function __c278(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetConversationAdsResponseResultsValue" });
     case 2:
-      return S.Record(S.String, __S(8897, __c278, 1));
+      return S.Record(S.String, __S(9121, __c285, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          statuses: S.optional(__S(7104, __c222, 0)),
-          results: S.optional(__S(8898, __c278, 2)),
+          statuses: S.optional(__S(7328, __c229, 0)),
+          results: S.optional(__S(9122, __c285, 2)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetConversationAdsResponse" });
   }
 }
-function __c279(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24648,17 +25064,17 @@ function __c279(j: number): any {
         ),
       ).annotate({ identifier: "ListDmpSegmentListUploadsRequest" });
     case 1:
-      return S.Array(__S(6624, __c207, 0));
+      return S.Array(__S(6848, __c214, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(8929, __c279, 1)),
-          paging: S.optional(__S(1856, __c58, 0)),
+          elements: S.optional(__S(9153, __c286, 1)),
+          paging: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "ListDmpSegmentListUploadsResponse" });
   }
 }
-function __c280(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24666,12 +25082,12 @@ function __c280(j: number): any {
       ).annotate({ identifier: "ListJobsRequest" });
   }
 }
-function __c281(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organizationAnalyticsAuthorizationAction: S.optional(__S(11648, __c364, 0)),
+          organizationAnalyticsAuthorizationAction: S.optional(__S(11872, __c371, 0)),
         }),
       ).annotate({
         identifier:
@@ -24680,22 +25096,22 @@ function __c281(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          authorizationAction: S.optional(__S(8992, __c281, 0)),
+          authorizationAction: S.optional(__S(9216, __c288, 0)),
         }),
       ).annotate({ identifier: "ListOrganizationAuthorizationsRequestAuthorizationActionsItem" });
     case 2:
-      return S.Array(__S(8993, __c281, 1));
+      return S.Array(__S(9217, __c288, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          authorizationActions: S.optional(__S(8994, __c281, 2).pipe(T.Query())),
+          authorizationActions: S.optional(__S(9218, __c288, 2).pipe(T.Query())),
           bq: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/organizationAuthorizations", code: 200 })),
       ).annotate({ identifier: "ListOrganizationAuthorizationsRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          OrganizationAnalyticsAuthorizationAction: S.optional(__S(11648, __c364, 0)),
+          OrganizationAnalyticsAuthorizationAction: S.optional(__S(11872, __c371, 0)),
         }),
       ).annotate({
         identifier: "ListOrganizationAuthorizationsResponseElementsItemElementsItemAction",
@@ -24704,31 +25120,31 @@ function __c281(j: number): any {
       return S.suspend(() =>
         S.Struct({
           impersonator: S.optional(S.String),
-          action: S.optional(__S(8996, __c281, 4)),
+          action: S.optional(__S(9220, __c288, 4)),
           organization: S.optional(S.String),
-          status: S.optional(__S(1600, __c50, 0)),
+          status: S.optional(__S(1792, __c56, 0)),
         }),
       ).annotate({ identifier: "ListOrganizationAuthorizationsResponseElementsItemElementsItem" });
     case 6:
-      return S.Array(__S(8997, __c281, 5));
+      return S.Array(__S(9221, __c288, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(8998, __c281, 6)),
-          paging: S.optional(__S(15104, __c472, 0)),
+          elements: S.optional(__S(9222, __c288, 6)),
+          paging: S.optional(__S(15392, __c481, 0)),
         }),
       ).annotate({ identifier: "ListOrganizationAuthorizationsResponseElementsItem" });
     case 8:
-      return S.Array(__S(8999, __c281, 7));
+      return S.Array(__S(9223, __c288, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(9000, __c281, 8)),
+          elements: S.optional(__S(9224, __c288, 8)),
         }),
       ).annotate({ identifier: "ListOrganizationAuthorizationsResponse" });
   }
 }
-function __c282(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24748,41 +25164,41 @@ function __c282(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          entity: S.optional(__S(15232, __c476, 0)),
+          entity: S.optional(__S(15520, __c485, 0)),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSocialActionCommentsResponseElementsItemContentItem" });
     case 2:
-      return S.Array(__S(9025, __c282, 1));
+      return S.Array(__S(9249, __c289, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           actor: S.optional(S.String),
           commentUrn: S.optional(S.String),
-          created: S.optional(__S(7808, __c244, 0)),
+          created: S.optional(__S(8032, __c251, 0)),
           id: S.optional(S.String),
-          lastModified: S.optional(__S(7808, __c244, 0)),
-          likesSummary: S.optional(__S(7809, __c244, 1)),
-          message: S.optional(__S(15296, __c478, 0)),
-          content: S.optional(__S(9026, __c282, 2)),
+          lastModified: S.optional(__S(8032, __c251, 0)),
+          likesSummary: S.optional(__S(8033, __c251, 1)),
+          message: S.optional(__S(15584, __c487, 0)),
+          content: S.optional(__S(9250, __c289, 2)),
           object: S.optional(S.String),
           parentComment: S.optional(S.String),
-          commentsSummary: S.optional(__S(7810, __c244, 2)),
+          commentsSummary: S.optional(__S(8034, __c251, 2)),
           agent: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSocialActionCommentsResponseElementsItem" });
     case 4:
-      return S.Array(__S(9027, __c282, 3));
+      return S.Array(__S(9251, __c289, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(9028, __c282, 4)),
-          paging: S.optional(__S(1216, __c38, 0)),
+          elements: S.optional(__S(9252, __c289, 4)),
+          paging: S.optional(__S(1376, __c43, 0)),
         }),
       ).annotate({ identifier: "ListSocialActionCommentsResponse" });
   }
 }
-function __c283(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24797,29 +25213,29 @@ function __c283(j: number): any {
         S.Struct({
           actor: S.optional(S.String),
           agent: S.optional(S.String),
-          lastModified: S.optional(__S(15264, __c477, 0)),
+          lastModified: S.optional(__S(15552, __c486, 0)),
           id: S.optional(S.String),
-          created: S.optional(__S(15264, __c477, 0)),
+          created: S.optional(__S(15552, __c486, 0)),
           object: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSocialActionLikesResponseElementsItem" });
     case 2:
-      return S.Array(__S(9057, __c283, 1));
+      return S.Array(__S(9281, __c290, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(1216, __c38, 0)),
-          elements: S.optional(__S(9058, __c283, 2)),
+          paging: S.optional(__S(1376, __c43, 0)),
+          elements: S.optional(__S(9282, __c290, 2)),
         }),
       ).annotate({ identifier: "ListSocialActionLikesResponse" });
   }
 }
-function __c284(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          creative: S.optional(__S(9728, __c304, 0)),
+          creative: S.optional(__S(9952, __c311, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -24830,31 +25246,31 @@ function __c284(j: number): any {
       ).annotate({ identifier: "LivePreviewForCreativeAdPreviewRequest" });
   }
 }
-function __c285(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           preview: S.optional(S.String),
-          placement: S.optional(__S(2465, __c77, 1)),
+          placement: S.optional(__S(2657, __c83, 1)),
         }),
       ).annotate({ identifier: "LivePreviewForCreativeAdPreviewResponseValueItem" });
     case 1:
-      return S.Array(__S(9120, __c285, 0));
+      return S.Array(__S(9344, __c292, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(9121, __c285, 1)),
+          value: S.optional(__S(9345, __c292, 1)),
         }),
       ).annotate({ identifier: "LivePreviewForCreativeAdPreviewResponse" });
   }
 }
-function __c286(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(__S(14912, __c466, 0)),
+          media: S.optional(__S(14752, __c461, 0)),
         }),
       ).annotate({
         identifier: "LivePreviewForCreativeInlineAdPreviewRequestCreativeInlineContentPostContent",
@@ -24862,13 +25278,13 @@ function __c286(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          adContext: S.optional(__S(14913, __c466, 1)),
+          adContext: S.optional(__S(15232, __c476, 0)),
           author: S.optional(S.String),
           commentary: S.optional(S.String),
           visibility: S.optional(S.String),
           lifecycleState: S.optional(S.String),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
-          content: S.optional(__S(9152, __c286, 0)),
+          content: S.optional(__S(9376, __c293, 0)),
         }),
       ).annotate({
         identifier: "LivePreviewForCreativeInlineAdPreviewRequestCreativeInlineContentPost",
@@ -24876,7 +25292,7 @@ function __c286(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          post: S.optional(__S(9153, __c286, 1)),
+          post: S.optional(__S(9377, __c293, 1)),
         }),
       ).annotate({
         identifier: "LivePreviewForCreativeInlineAdPreviewRequestCreativeInlineContent",
@@ -24884,7 +25300,7 @@ function __c286(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          inlineContent: S.optional(__S(9154, __c286, 2)),
+          inlineContent: S.optional(__S(9378, __c293, 2)),
           campaign: S.optional(S.String),
           intendedStatus: S.optional(S.String),
         }),
@@ -24892,7 +25308,7 @@ function __c286(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          creative: S.optional(__S(9155, __c286, 3)),
+          creative: S.optional(__S(9379, __c293, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -24903,23 +25319,23 @@ function __c286(j: number): any {
       ).annotate({ identifier: "LivePreviewForCreativeInlineAdPreviewRequest" });
   }
 }
-function __c287(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           targetPost: S.optional(S.String),
           account: S.optional(S.String),
-          goal: S.optional(__S(3840, __c120, 0)),
+          goal: S.optional(__S(4064, __c127, 0)),
           totalBudget: S.optional(__S(192, __c6, 0)),
-          runSchedule: S.optional(__S(13248, __c414, 0)),
-          targetingCriteria: S.optional(__S(9216, __c288, 0)),
-          politicalIntent: S.optional(__S(3840, __c120, 0)),
+          runSchedule: S.optional(__S(13472, __c421, 0)),
+          targetingCriteria: S.optional(__S(9440, __c295, 0)),
+          politicalIntent: S.optional(__S(4064, __c127, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/memberBoostPost?action=post", code: 200 })),
       ).annotate({ identifier: "PostMemberBoostPostRequest" });
   }
 }
-function __c288(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24927,8 +25343,8 @@ function __c288(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           audienceCount: S.optional(S.Number),
-          include: S.optional(__S(8166, __c255, 6)),
-          includeAll: S.optional(__S(13507, __c422, 3)),
+          include: S.optional(__S(8390, __c262, 6)),
+          includeAll: S.optional(__S(13731, __c429, 3)),
         }),
       ).annotate({ identifier: "PostMemberBoostPostRequestTargetingCriteria" });
     case 1:
@@ -24945,7 +25361,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "PostMemberBoostPostResponse" });
   }
 }
-function __c289(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24953,58 +25369,67 @@ function __c289(j: number): any {
           targetPost: S.optional(S.String),
           account: S.optional(S.String),
           organization: S.optional(S.String),
-          goal: S.optional(__S(3840, __c120, 0)),
+          goal: S.optional(__S(4064, __c127, 0)),
           totalBudget: S.optional(__S(192, __c6, 0)),
-          runSchedule: S.optional(__S(13248, __c414, 0)),
-          targetingCriteria: S.optional(__S(9216, __c288, 0)),
-          politicalIntent: S.optional(__S(3840, __c120, 0)),
+          runSchedule: S.optional(__S(13472, __c421, 0)),
+          targetingCriteria: S.optional(__S(9440, __c295, 0)),
+          politicalIntent: S.optional(__S(4064, __c127, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/rest/organizationBoostPost?action=post", code: 200 }),
         ),
       ).annotate({ identifier: "PostOrganizationBoostPostRequest" });
   }
 }
-function __c290(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "POST", uri: "/v2/liveAssetActions?action=register", code: 200 }),
-        ),
-      ).annotate({ identifier: "RegisterLiveAssetActionRequest" });
+        S.Struct({
+          owner: S.optional(S.String),
+          recipes: S.optional(__S(32, __c1, 0)),
+          region: S.optional(S.String),
+          autoCaptionLanguageTag: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RegisterLiveEventRequest" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          registerLiveEventRequest: S.optional(__S(9504, __c297, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/liveAssetActions?action=register", code: 200 })),
+      ).annotate({ identifier: "RegisterLiveAssetActionRequest" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           ingestProtocol: S.optional(S.String),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegisterLiveAssetActionResponseValueIngestUrlsItem" });
-    case 2:
-      return S.Array(__S(9281, __c290, 1));
     case 3:
+      return S.Array(__S(9506, __c297, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          ingestUrls: S.optional(__S(9282, __c290, 2)),
+          ingestUrls: S.optional(__S(9507, __c297, 3)),
           previewUrls: S.optional(__S(32, __c1, 0)),
           mediaArtifact: S.optional(S.String),
           asset: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegisterLiveAssetActionResponseValue" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(9283, __c290, 3)),
+          value: S.optional(__S(9508, __c297, 4)),
         }),
       ).annotate({ identifier: "RegisterLiveAssetActionResponse" });
   }
 }
-function __c291(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(5280, __c165, 0).pipe(T.Query())),
+          ids: S.optional(__S(5504, __c172, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/conversions", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
@@ -25018,7 +25443,7 @@ function __c291(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetConversionsResponseResultsValueAssociatedCampaignsItem" });
     case 2:
-      return S.Array(__S(9313, __c291, 1));
+      return S.Array(__S(9537, __c298, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -25028,38 +25453,38 @@ function __c291(j: number): any {
           imagePixelTag: S.optional(S.String),
           type: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          associatedCampaigns: S.optional(__S(9314, __c291, 2)),
+          associatedCampaigns: S.optional(__S(9538, __c298, 2)),
           campaigns: S.optional(__S(32, __c1, 0)),
           name: S.optional(S.String),
           lastModified: S.optional(S.Number),
           id: S.optional(S.Number),
           attributionType: S.optional(S.String),
-          urlRules: S.optional(__S(13696, __c428, 0)),
+          urlRules: S.optional(__S(13920, __c435, 0)),
           value: S.optional(__S(192, __c6, 0)),
           account: S.optional(S.String),
-          urlMatchRuleExpression: S.optional(__S(13760, __c430, 0)),
+          urlMatchRuleExpression: S.optional(__S(13984, __c437, 0)),
         }),
       ).annotate({ identifier: "BatchGetConversionsResponseResultsValue" });
     case 4:
-      return S.Record(S.String, __S(9315, __c291, 3));
+      return S.Record(S.String, __S(9539, __c298, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           statuses: S.optional(S.Unknown),
-          results: S.optional(__S(9316, __c291, 4)),
+          results: S.optional(__S(9540, __c298, 4)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetConversionsResponse" });
   }
 }
-function __c292(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           owner: S.optional(S.String),
           recipes: S.optional(__S(32, __c1, 0)),
-          serviceRelationships: S.optional(__S(5985, __c187, 1)),
+          serviceRelationships: S.optional(__S(6209, __c194, 1)),
           supportedUploadMechanism: S.optional(__S(32, __c1, 0)),
           fileSize: S.optional(S.Number),
         }),
@@ -25067,7 +25492,7 @@ function __c292(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          registerUploadRequest: S.optional(__S(9344, __c292, 0)),
+          registerUploadRequest: S.optional(__S(9568, __c299, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/assets?action=registerUpload", code: 200 })),
       ).annotate({ identifier: "RegisterUploadAssetRequest" });
     case 2:
@@ -25083,8 +25508,8 @@ function __c292(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(15424, __c482, 0)),
-          byteRange: S.optional(__S(9346, __c292, 2)),
+          headers: S.optional(__S(1216, __c38, 0)),
+          byteRange: S.optional(__S(9570, __c299, 2)),
           url: S.optional(S.String),
           urlExpiresAt: S.optional(S.Number),
         }),
@@ -25092,23 +25517,23 @@ function __c292(j: number): any {
         identifier: "RegisterUploadAssetResponseValueUploadMechanismValuePartUploadRequestsItem",
       });
     case 4:
-      return S.Array(__S(9347, __c292, 3));
+      return S.Array(__S(9571, __c299, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           uploadUrl: S.optional(S.String),
-          headers: S.optional(__S(15424, __c482, 0)),
-          partUploadRequests: S.optional(__S(9348, __c292, 4)),
+          headers: S.optional(__S(1216, __c38, 0)),
+          partUploadRequests: S.optional(__S(9572, __c299, 4)),
           metadata: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegisterUploadAssetResponseValueUploadMechanismValue" });
     case 6:
-      return S.Record(S.String, __S(9349, __c292, 5));
+      return S.Record(S.String, __S(9573, __c299, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           mediaArtifact: S.optional(S.String),
-          uploadMechanism: S.optional(__S(9350, __c292, 6)),
+          uploadMechanism: S.optional(__S(9574, __c299, 6)),
           asset: S.optional(S.String),
           assetRealTimeTopic: S.optional(S.String),
         }),
@@ -25116,18 +25541,18 @@ function __c292(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(9351, __c292, 7)),
+          value: S.optional(__S(9575, __c299, 7)),
         }),
       ).annotate({ identifier: "RegisterUploadAssetResponse" });
   }
 }
-function __c293(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adAccountTrustPreferenceId: S.String.pipe(T.Label()),
-          offsiteAccountPreferences: S.optional(__S(5665, __c177, 1)),
+          offsiteAccountPreferences: S.optional(__S(5889, __c184, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -25138,13 +25563,22 @@ function __c293(j: number): any {
       ).annotate({ identifier: "ReplaceAdAccountTrustPreferenceRequest" });
   }
 }
-function __c294(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          account: S.optional(S.String),
+          user: S.optional(S.String),
+          role: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AdAccountUserBody" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           account: S.String.pipe(T.Label()),
           user: S.String.pipe(T.Label()),
+          body: S.optional(__S(9632, __c301, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -25155,13 +25589,14 @@ function __c294(j: number): any {
       ).annotate({ identifier: "ReplaceAdAccountUserRequest" });
   }
 }
-function __c295(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           campaign: S.String.pipe(T.Label()),
           conversion: S.String.pipe(T.Label()),
+          body: S.optional(__S(4000, __c125, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -25172,12 +25607,33 @@ function __c295(j: number): any {
       ).annotate({ identifier: "ReplaceCampaignConversionRequest" });
   }
 }
-function __c296(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          articleUrl: S.String,
+        }),
+      ).annotate({ identifier: "CredibilitySignalV2Article" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          article: S.optional(__S(9696, __c303, 0)),
+        }),
+      ).annotate({ identifier: "CredibilitySignalV2OffLinkedInDeliverable" });
+    case 2:
+      return S.Array(__S(9697, __c303, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           credibilitySignalV2Id: S.String.pipe(T.Label()),
+          entityType: S.optional(S.String),
+          issuer: S.optional(S.String),
+          metadata: S.optional(S.String),
+          activityMetrics: S.optional(__S(1089, __c34, 1)),
+          username: S.optional(S.String),
+          userAccountUrl: S.optional(S.String),
+          offLinkedInDeliverables: S.optional(__S(9698, __c303, 2)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -25188,7 +25644,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "ReplaceCredibilitySignalV2Request" });
   }
 }
-function __c297(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25208,7 +25664,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "ReplaceEventSubscriptionRequest" });
   }
 }
-function __c298(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25227,13 +25683,13 @@ function __c298(j: number): any {
       ).annotate({ identifier: "ReplaceOrganizationAclRequest" });
   }
 }
-function __c299(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
-          schedule: S.optional(__S(13248, __c414, 0)),
+          schedule: S.optional(__S(13472, __c421, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -25245,7 +25701,7 @@ function __c299(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requiredLiftTestBudget: S.optional(__S(13088, __c409, 0)),
+          requiredLiftTestBudget: S.optional(__S(13312, __c416, 0)),
           numKeyMetrics: S.optional(S.Number),
         }),
       ).annotate({
@@ -25253,33 +25709,35 @@ function __c299(j: number): any {
           "RequiredLiftTestBudgetForKeyMetricsAdLiftTestResponseValueBudgetRequiredForKeyMetricsItem",
       });
     case 2:
-      return S.Array(__S(9569, __c299, 1));
+      return S.Array(__S(9793, __c306, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          liftTestBudget: S.optional(__S(13088, __c409, 0)),
-          budgetRequiredForKeyMetrics: S.optional(__S(9570, __c299, 2)),
+          liftTestBudget: S.optional(__S(13312, __c416, 0)),
+          budgetRequiredForKeyMetrics: S.optional(__S(9794, __c306, 2)),
         }),
       ).annotate({ identifier: "RequiredLiftTestBudgetForKeyMetricsAdLiftTestResponseValue" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(9571, __c299, 3)),
+          value: S.optional(__S(9795, __c306, 3)),
         }),
       ).annotate({ identifier: "RequiredLiftTestBudgetForKeyMetricsAdLiftTestResponse" });
   }
 }
-function __c300(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          validationQueries: S.optional(__S(12096, __c378, 0)),
+        }).pipe(
           T.Http({ method: "POST", uri: "/rest/validationStatus?action=retrieve", code: 200 }),
         ),
       ).annotate({ identifier: "RetrieveValidationStatuRequest" });
   }
 }
-function __c301(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25297,15 +25755,15 @@ function __c301(j: number): any {
       ).annotate({ identifier: "RevokeAccessInsightTagsPermissionRequest" });
   }
 }
-function __c302(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9728, __c304, 0));
+      return S.Array(__S(9952, __c311, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
-          elements: S.optional(__S(9664, __c302, 0)),
+          elements: S.optional(__S(9888, __c309, 0)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/rest/adAccounts/{adAccountId}/creatives", code: 200 }),
@@ -25314,7 +25772,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "BatchCreateAdAccountCreativesRequest" });
   }
 }
-function __c303(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25324,19 +25782,19 @@ function __c303(j: number): any {
       ).annotate({ identifier: "BatchCreateAdAccountCreativesRequestElementsItemContent" });
   }
 }
-function __c304(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(9696, __c303, 0)),
+          content: S.optional(__S(9920, __c310, 0)),
           campaign: S.optional(S.String),
           intendedStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchCreateAdAccountCreativesRequestElementsItem" });
   }
 }
-function __c305(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25347,17 +25805,17 @@ function __c305(j: number): any {
         }),
       ).annotate({ identifier: "BatchCreateAdAccountCreativesResponseElementsItem" });
     case 1:
-      return S.Array(__S(9760, __c305, 0));
+      return S.Array(__S(9984, __c312, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(9761, __c305, 1)),
+          elements: S.optional(__S(9985, __c312, 1)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "BatchCreateAdAccountCreativesResponse" });
   }
 }
-function __c306(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25377,11 +25835,11 @@ function __c306(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(__S(9793, __c306, 1)),
+          description: S.optional(__S(10017, __c313, 1)),
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14400, __c450, 0)),
           callToAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetCreativesResponseResultsValueContentFollow" });
@@ -25391,18 +25849,18 @@ function __c306(j: number): any {
           logo: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
-          headline: S.optional(__S(9793, __c306, 1)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(10017, __c313, 1)),
+          buttonLabel: S.optional(__S(14400, __c450, 0)),
         }),
       ).annotate({ identifier: "BatchGetCreativesResponseResultsValueContentJobs" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          follow: S.optional(__S(9794, __c306, 2)),
-          jobs: S.optional(__S(9795, __c306, 3)),
-          spotlight: S.optional(__S(9824, __c307, 0)),
-          textAd: S.optional(__S(9856, __c308, 0)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          follow: S.optional(__S(10018, __c313, 2)),
+          jobs: S.optional(__S(10019, __c313, 3)),
+          spotlight: S.optional(__S(10048, __c314, 0)),
+          textAd: S.optional(__S(10080, __c315, 0)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14432, __c451, 0)),
         }),
       ).annotate({ identifier: "BatchGetCreativesResponseResultsValueContent" });
     case 5:
@@ -25419,23 +25877,23 @@ function __c306(j: number): any {
           id: S.optional(S.String),
           intendedStatus: S.optional(S.String),
           account: S.optional(S.String),
-          content: S.optional(__S(9796, __c306, 4)),
-          review: S.optional(__S(7584, __c237, 0)),
+          content: S.optional(__S(10020, __c313, 4)),
+          review: S.optional(__S(7808, __c244, 0)),
         }),
       ).annotate({ identifier: "BatchGetCreativesResponseResultsValue" });
     case 6:
-      return S.Record(S.String, __S(9797, __c306, 5));
+      return S.Record(S.String, __S(10021, __c313, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(9798, __c306, 6)),
-          statuses: S.optional(__S(7104, __c222, 0)),
+          results: S.optional(__S(10022, __c313, 6)),
+          statuses: S.optional(__S(7328, __c229, 0)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetCreativesResponse" });
   }
 }
-function __c307(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25452,7 +25910,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "BatchGetCreativesResponseResultsValueContentSpotlight" });
   }
 }
-function __c308(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25465,7 +25923,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "BatchGetCreativesResponseResultsValueContentTextAd" });
   }
 }
-function __c309(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25480,30 +25938,30 @@ function __c309(j: number): any {
       ).annotate({ identifier: "SendTestInMailInMailContentRequest" });
   }
 }
-function __c310(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(9952, __c311, 0)),
+          patch: S.optional(__S(10176, __c318, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/adAccounts/{adAccountId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateAdAccountRequest" });
   }
 }
-function __c311(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(11424, __c357, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(11648, __c364, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateAdAccountRequestPatch" });
   }
 }
-function __c312(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25517,19 +25975,19 @@ function __c312(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          publisherRestrictionFiles: S.optional(__S(9984, __c312, 0)),
+          publisherRestrictionFiles: S.optional(__S(10208, __c319, 0)),
         }),
       ).annotate({ identifier: "UpdateAdAccountAdCampaignRequestPatchOffsitePreferencesSet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(9985, __c312, 1).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10209, __c319, 1).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateAdAccountAdCampaignRequestPatchOffsitePreferences" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          exclude: S.optional(__S(13696, __c428, 0)),
+          exclude: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({
         identifier: "UpdateAdAccountAdCampaignRequestPatchSetOffsitePreferencesIabCategories",
@@ -25537,26 +25995,26 @@ function __c312(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          iabCategories: S.optional(__S(9987, __c312, 3)),
+          iabCategories: S.optional(__S(10211, __c319, 3)),
         }),
       ).annotate({ identifier: "UpdateAdAccountAdCampaignRequestPatchSetOffsitePreferences" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          targetingCriteria: S.optional(__S(7136, __c223, 0)),
+          targetingCriteria: S.optional(__S(7360, __c230, 0)),
           dailyBudget: S.optional(__S(192, __c6, 0)),
           totalBudget: S.optional(__S(192, __c6, 0)),
           runSchedule: S.optional(__S(224, __c7, 0)),
           status: S.optional(S.String),
           offsiteDeliveryEnabled: S.optional(S.Boolean),
-          offsitePreferences: S.optional(__S(9988, __c312, 4)),
+          offsitePreferences: S.optional(__S(10212, __c319, 4)),
         }),
       ).annotate({ identifier: "UpdateAdAccountAdCampaignRequestPatchSet" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          offsitePreferences: S.optional(__S(9986, __c312, 2)),
-          _set: S.optional(__S(9989, __c312, 5).pipe(T.Body("$set"))),
+          offsitePreferences: S.optional(__S(10210, __c319, 2)),
+          _set: S.optional(__S(10213, __c319, 5).pipe(T.Body("$set"))),
           _delete: S.optional(__S(32, __c1, 0).pipe(T.Body("$delete"))),
         }),
       ).annotate({ identifier: "UpdateAdAccountAdCampaignRequestPatch" });
@@ -25565,7 +26023,7 @@ function __c312(j: number): any {
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
           adCampaignId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(9990, __c312, 6)),
+          patch: S.optional(__S(10214, __c319, 6)),
         })
           .pipe(
             T.Http({
@@ -25588,8 +26046,8 @@ function __c312(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          iabCategories: S.optional(__S(9987, __c312, 3)),
-          publisherRestrictionFiles: S.optional(__S(9992, __c312, 8)),
+          iabCategories: S.optional(__S(10211, __c319, 3)),
+          publisherRestrictionFiles: S.optional(__S(10216, __c319, 8)),
         }),
       ).annotate({ identifier: "UpdateAdAccountAdCampaignResponseOffsitePreferences" });
     case 10:
@@ -25599,20 +26057,20 @@ function __c312(j: number): any {
           code: S.optional(S.String),
           message: S.optional(S.String),
           offsiteDeliveryEnabled: S.optional(S.Boolean),
-          offsitePreferences: S.optional(__S(9993, __c312, 9)),
+          offsitePreferences: S.optional(__S(10217, __c319, 9)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAdAccountAdCampaignResponse" });
   }
 }
-function __c313(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
           adCampaignGroupId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(12449, __c389, 1)),
+          patch: S.optional(__S(12673, __c396, 1)),
         })
           .pipe(
             T.Http({
@@ -25625,14 +26083,14 @@ function __c313(j: number): any {
       ).annotate({ identifier: "UpdateAdAccountAdCampaignGroupRequest" });
   }
 }
-function __c314(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
           creativeId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(12641, __c395, 1)),
+          patch: S.optional(__S(12865, __c402, 1)),
         })
           .pipe(
             T.Http({
@@ -25645,33 +26103,33 @@ function __c314(j: number): any {
       ).annotate({ identifier: "UpdateAdAccountCreativeRequest" });
   }
 }
-function __c315(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           scheduledEndAt: S.optional(S.Number),
-          cells: S.optional(__S(5761, __c180, 1)),
+          cells: S.optional(__S(5985, __c187, 1)),
         }),
       ).annotate({ identifier: "UpdateAdExperimentRequestPatchSet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10080, __c315, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10304, __c322, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateAdExperimentRequestPatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           adExperimentId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10081, __c315, 1)),
+          patch: S.optional(__S(10305, __c322, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/adExperiments/{adExperimentId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateAdExperimentRequest" });
   }
 }
-function __c316(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25682,21 +26140,21 @@ function __c316(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10112, __c316, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10336, __c323, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateAdLiftTestRequestPatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           adLiftTestId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10113, __c316, 1)),
+          patch: S.optional(__S(10337, __c323, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/adLiftTests/{adLiftTestId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateAdLiftTestRequest" });
   }
 }
-function __c317(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25707,14 +26165,14 @@ function __c317(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10144, __c317, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10368, __c324, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateAdPublisherRestrictionRequestPatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           adPublisherRestrictionId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10145, __c317, 1)),
+          patch: S.optional(__S(10369, __c324, 1)),
         })
           .pipe(
             T.Http({
@@ -25727,7 +26185,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "UpdateAdPublisherRestrictionRequest" });
   }
 }
-function __c318(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25739,14 +26197,14 @@ function __c318(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10176, __c318, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10400, __c325, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateAdSegmentRequestPatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           adSegmentId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10177, __c318, 1)),
+          patch: S.optional(__S(10401, __c325, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/adSegments/{adSegmentId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
@@ -25755,11 +26213,11 @@ function __c318(j: number): any {
       return S.suspend(() =>
         S.Struct({
           approximateMemberCount: S.optional(S.Number),
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           name: S.optional(S.String),
           versionTag: S.optional(S.String),
           id: S.optional(S.Number),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
           type: S.optional(S.String),
           account: S.optional(S.String),
           status: S.optional(S.String),
@@ -25767,22 +26225,22 @@ function __c318(j: number): any {
         }),
       ).annotate({ identifier: "UpdateAdSegmentResponseElementsItem" });
     case 4:
-      return S.Array(__S(10179, __c318, 3));
+      return S.Array(__S(10403, __c325, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(10180, __c318, 4)),
+          elements: S.optional(__S(10404, __c325, 4)),
         }),
       ).annotate({ identifier: "UpdateAdSegmentResponse" });
   }
 }
-function __c319(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adTargetTemplateId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(9952, __c311, 0)),
+          patch: S.optional(__S(10176, __c318, 0)),
         })
           .pipe(
             T.Http({
@@ -25795,12 +26253,12 @@ function __c319(j: number): any {
       ).annotate({ identifier: "UpdateAdTargetTemplateRequest" });
   }
 }
-function __c320(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(5280, __c165, 0).pipe(T.Query())),
+          ids: S.optional(__S(5504, __c172, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/dmpSegments", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
@@ -25815,12 +26273,12 @@ function __c320(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetDmpSegmentsResponseResultsValueDestinationsItem" });
     case 2:
-      return S.Array(__S(10241, __c320, 1));
+      return S.Array(__S(10465, __c327, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           created: S.optional(S.Number),
-          destinations: S.optional(__S(10242, __c320, 2)),
+          destinations: S.optional(__S(10466, __c327, 2)),
           name: S.optional(S.String),
           sourcePlatform: S.optional(S.String),
           id: S.optional(S.Number),
@@ -25830,25 +26288,25 @@ function __c320(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetDmpSegmentsResponseResultsValue" });
     case 4:
-      return S.Record(S.String, __S(10243, __c320, 3));
+      return S.Record(S.String, __S(10467, __c327, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           statuses: S.optional(S.Unknown),
-          results: S.optional(__S(10244, __c320, 4)),
+          results: S.optional(__S(10468, __c327, 4)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetDmpSegmentsResponse" });
   }
 }
-function __c321(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           boostTargetingCriteriaId: S.String.pipe(T.Label()),
           account: S.optional(S.String.pipe(T.Query())),
-          patch: S.optional(__S(9952, __c311, 0)),
+          patch: S.optional(__S(10176, __c318, 0)),
         })
           .pipe(
             T.Http({
@@ -25861,7 +26319,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "UpdateBoostTargetingCriteriaRequest" });
   }
 }
-function __c322(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25872,14 +26330,14 @@ function __c322(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10304, __c322, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10528, __c329, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateConversationAdRequestPatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           conversationAdId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10305, __c322, 1)),
+          patch: S.optional(__S(10529, __c329, 1)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/rest/conversationAds/{conversationAdId}", code: 200 }),
@@ -25888,18 +26346,18 @@ function __c322(j: number): any {
       ).annotate({ identifier: "UpdateConversationAdRequest" });
   }
 }
-function __c323(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bodySource: S.optional(__S(14944, __c467, 0)),
+          bodySource: S.optional(__S(14784, __c462, 0)),
         }),
       ).annotate({ identifier: "UpdateConversationAdSponsoredMessageContentRequestPatchSet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10336, __c323, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10560, __c330, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateConversationAdSponsoredMessageContentRequestPatch" });
     case 2:
@@ -25907,7 +26365,7 @@ function __c323(j: number): any {
         S.Struct({
           conversationAdId: S.String.pipe(T.Label()),
           sponsoredMessageContentId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10337, __c323, 1)),
+          patch: S.optional(__S(10561, __c330, 1)),
         })
           .pipe(
             T.Http({
@@ -25920,7 +26378,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "UpdateConversationAdSponsoredMessageContentRequest" });
   }
 }
-function __c324(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25928,13 +26386,13 @@ function __c324(j: number): any {
           postClickAttributionWindowSize: S.optional(S.Number),
           viewThroughAttributionWindowSize: S.optional(S.Number),
           name: S.optional(S.String),
-          urlMatchRuleExpression: S.optional(__S(13760, __c430, 0)),
+          urlMatchRuleExpression: S.optional(__S(13984, __c437, 0)),
         }),
       ).annotate({ identifier: "UpdateConversionRequestPatchSet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10368, __c324, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10592, __c331, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateConversionRequestPatch" });
     case 2:
@@ -25942,22 +26400,22 @@ function __c324(j: number): any {
         S.Struct({
           conversionId: S.String.pipe(T.Label()),
           account: S.optional(S.String.pipe(T.Query())),
-          patch: S.optional(__S(10369, __c324, 1)),
+          patch: S.optional(__S(10593, __c331, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/conversions/{conversionId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateConversionRequest" });
   }
 }
-function __c325(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
-          description: S.optional(__S(3488, __c109, 0)),
+          headline: S.optional(__S(14400, __c450, 0)),
+          description: S.optional(__S(3680, __c115, 0)),
           callToAction: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
         }),
@@ -25965,8 +26423,8 @@ function __c325(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          headline: S.optional(__S(14176, __c443, 0)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14400, __c450, 0)),
+          buttonLabel: S.optional(__S(14400, __c450, 0)),
           showMemberProfilePhoto: S.optional(S.Boolean),
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
@@ -25995,50 +26453,50 @@ function __c325(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          follow: S.optional(__S(10400, __c325, 0)),
-          jobs: S.optional(__S(10401, __c325, 1)),
-          spotlight: S.optional(__S(10402, __c325, 2)),
-          textAd: S.optional(__S(10403, __c325, 3)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          follow: S.optional(__S(10624, __c332, 0)),
+          jobs: S.optional(__S(10625, __c332, 1)),
+          spotlight: S.optional(__S(10626, __c332, 2)),
+          textAd: S.optional(__S(10627, __c332, 3)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14432, __c451, 0)),
         }),
       ).annotate({ identifier: "UpdateCreativeRequestPatchSetContent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(10404, __c325, 4)),
+          content: S.optional(__S(10628, __c332, 4)),
         }),
       ).annotate({ identifier: "UpdateCreativeRequestPatchSet" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10405, __c325, 5).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10629, __c332, 5).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateCreativeRequestPatch" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           creativeId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10406, __c325, 6)),
+          patch: S.optional(__S(10630, __c332, 6)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/creatives/{creativeId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateCreativeRequest" });
   }
 }
-function __c326(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dmpSegmentId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(9952, __c311, 0)),
+          patch: S.optional(__S(10176, __c318, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/dmpSegments/{dmpSegmentId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateDmpSegmentRequest" });
   }
 }
-function __c327(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26049,7 +26507,7 @@ function __c327(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10464, __c327, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10688, __c334, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateDmpSegmentBusinessObjectiveBasedAudienceRequestPatch" });
     case 2:
@@ -26057,7 +26515,7 @@ function __c327(j: number): any {
         S.Struct({
           dmpSegmentId: S.String.pipe(T.Label()),
           businessObjectiveBasedAudienceId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10465, __c327, 1)),
+          patch: S.optional(__S(10689, __c334, 1)),
         })
           .pipe(
             T.Http({
@@ -26070,7 +26528,7 @@ function __c327(j: number): any {
       ).annotate({ identifier: "UpdateDmpSegmentBusinessObjectiveBasedAudienceRequest" });
   }
 }
-function __c328(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26087,73 +26545,73 @@ function __c328(j: number): any {
         S.Struct({
           endsAt: S.optional(S.Number),
           url: S.optional(S.String),
-          address: S.optional(__S(10496, __c328, 0)),
-          venueDetails: S.optional(__S(12097, __c378, 1)),
+          address: S.optional(__S(10720, __c335, 0)),
+          venueDetails: S.optional(__S(12321, __c385, 1)),
         }),
       ).annotate({ identifier: "UpdateEventRequestPatchSetTypeInPerson" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          external: S.optional(__S(14336, __c448, 0)),
+          external: S.optional(__S(14560, __c455, 0)),
         }),
       ).annotate({ identifier: "UpdateEventRequestPatchSetTypeOnlineFormat" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(__S(10498, __c328, 2)),
+          format: S.optional(__S(10722, __c335, 2)),
         }),
       ).annotate({ identifier: "UpdateEventRequestPatchSetTypeOnline" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          inPerson: S.optional(__S(10497, __c328, 1)),
-          online: S.optional(__S(10499, __c328, 3)),
+          inPerson: S.optional(__S(10721, __c335, 1)),
+          online: S.optional(__S(10723, __c335, 3)),
         }),
       ).annotate({ identifier: "UpdateEventRequestPatchSetType" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(11552, __c361, 0)),
-          description: S.optional(__S(12097, __c378, 1)),
+          name: S.optional(__S(11776, __c368, 0)),
+          description: S.optional(__S(12321, __c385, 1)),
           vanityName: S.optional(S.String),
           startsAt: S.optional(S.Number),
           backgroundImage: S.optional(S.String),
           discoveryMode: S.optional(S.String),
-          type: S.optional(__S(10500, __c328, 4)),
+          type: S.optional(__S(10724, __c335, 4)),
         }),
       ).annotate({ identifier: "UpdateEventRequestPatchSet" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10501, __c328, 5).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10725, __c335, 5).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateEventRequestPatch" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           eventId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10502, __c328, 6)),
+          patch: S.optional(__S(10726, __c335, 6)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/events/{eventId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateEventRequest" });
   }
 }
-function __c329(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           imageId: S.String.pipe(T.Label()),
           associatedAccount: S.optional(S.String.pipe(T.Query())),
-          patch: S.optional(__S(10562, __c330, 2)),
+          patch: S.optional(__S(10786, __c337, 2)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/images/{imageId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateImageRequest" });
   }
 }
-function __c330(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26165,24 +26623,24 @@ function __c330(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10560, __c330, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10784, __c337, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateImageRequestPatchMediaLibraryMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mediaLibraryMetadata: S.optional(__S(10561, __c330, 1)),
+          mediaLibraryMetadata: S.optional(__S(10785, __c337, 1)),
         }),
       ).annotate({ identifier: "UpdateImageRequestPatch" });
   }
 }
-function __c331(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           inMailContentId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(9952, __c311, 0)),
+          patch: S.optional(__S(10176, __c318, 0)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/rest/inMailContents/{inMailContentId}", code: 200 }),
@@ -26191,7 +26649,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "UpdateInMailContentRequest" });
   }
 }
-function __c332(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26203,21 +26661,21 @@ function __c332(j: number): any {
       ).annotate({ identifier: "BatchGetDocumentsRequest" });
   }
 }
-function __c333(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(10688, __c334, 0));
+      return S.Record(S.String, __S(10912, __c341, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(10656, __c333, 0)),
-          statuses: S.optional(__S(7104, __c222, 0)),
+          results: S.optional(__S(10880, __c340, 0)),
+          statuses: S.optional(__S(7328, __c229, 0)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetDocumentsResponse" });
   }
 }
-function __c334(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26231,7 +26689,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "BatchGetDocumentsResponseResultsValue" });
   }
 }
-function __c335(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26242,28 +26700,28 @@ function __c335(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10720, __c335, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(10944, __c342, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateInsightTagRequestPatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           insightTagId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10721, __c335, 1)),
+          patch: S.optional(__S(10945, __c342, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/insightTags/{insightTagId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateInsightTagRequest" });
   }
 }
-function __c336(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account: S.String.pipe(T.Label()),
           domainName: S.String.pipe(T.Label()),
-          patch: S.optional(__S(14593, __c456, 1)),
+          patch: S.optional(__S(14945, __c467, 1)),
         })
           .pipe(
             T.Http({
@@ -26276,7 +26734,7 @@ function __c336(j: number): any {
       ).annotate({ identifier: "UpdateInsightTagDomainRequest" });
   }
 }
-function __c337(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26287,53 +26745,66 @@ function __c337(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10784, __c337, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(11008, __c344, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateLeadFormRequestPatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           leadFormId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10785, __c337, 1)),
+          patch: S.optional(__S(11009, __c344, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/leadForms/{leadFormId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateLeadFormRequest" });
   }
 }
-function __c338(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          liveVideoAsset: S.optional(__S(1408, __c44, 0)),
+        }),
+      ).annotate({ identifier: "LiveVideoPatchSet" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          _set: S.optional(__S(11040, __c345, 0).pipe(T.Body("$set"))),
+        }),
+      ).annotate({ identifier: "LiveVideoPatch" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           liveVideoId: S.String.pipe(T.Label()),
+          patch: S.optional(__S(11041, __c345, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/v2/liveVideos/{liveVideoId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateLiveVideoRequest" });
   }
 }
-function __c339(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           id: S.optional(S.Number),
-          includeAll: S.optional(__S(13507, __c422, 3)),
+          includeAll: S.optional(__S(13731, __c429, 3)),
         }),
       ).annotate({ identifier: "UpdateMemberBoostManageRequestPatchSetTargetingCriteria" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          targetingCriteria: S.optional(__S(10848, __c339, 0)),
+          targetingCriteria: S.optional(__S(11072, __c346, 0)),
           politicalIntent: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateMemberBoostManageRequestPatchSet" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10849, __c339, 1).pipe(T.Body("$set"))),
+          _set: S.optional(__S(11073, __c346, 1).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateMemberBoostManageRequestPatch" });
     case 3:
@@ -26341,7 +26812,7 @@ function __c339(j: number): any {
         S.Struct({
           memberBoostManageId: S.String.pipe(T.Label()),
           account: S.optional(S.String.pipe(T.Query())),
-          patch: S.optional(__S(10850, __c339, 2)),
+          patch: S.optional(__S(11074, __c346, 2)),
         })
           .pipe(
             T.Http({
@@ -26354,7 +26825,7 @@ function __c339(j: number): any {
       ).annotate({ identifier: "UpdateMemberBoostManageRequest" });
   }
 }
-function __c340(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26372,33 +26843,88 @@ function __c340(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10881, __c340, 1).pipe(T.Body("$set"))),
+          _set: S.optional(__S(11105, __c347, 1).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdatePostRequestPatchAdContext" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10880, __c340, 0).pipe(T.Body("$set"))),
-          adContext: S.optional(__S(10882, __c340, 2)),
+          _set: S.optional(__S(11104, __c347, 0).pipe(T.Body("$set"))),
+          adContext: S.optional(__S(11106, __c347, 2)),
         }),
       ).annotate({ identifier: "UpdatePostRequestPatch" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           postId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10883, __c340, 3)),
+          patch: S.optional(__S(11107, __c347, 3)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/posts/{postId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdatePostRequest" });
   }
 }
-function __c341(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          title: S.optional(__S(1185, __c37, 1)),
+          description: S.optional(__S(1187, __c37, 3)),
+          startMonthYear: S.optional(__S(1120, __c35, 0)),
+          endMonthYear: S.optional(__S(1120, __c35, 0)),
+          media: S.optional(__S(1190, __c37, 6)),
+          connectedApplicationAttributes: S.optional(__S(1191, __c37, 7)),
+          activityMetrics: S.optional(__S(1089, __c34, 1)),
+        }),
+      ).annotate({ identifier: "ProfileComponentProjectPatchSet" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          _set: S.optional(__S(11136, __c348, 0).pipe(T.Body("$set"))),
+          _delete: S.optional(__S(32, __c1, 0).pipe(T.Body("$delete"))),
+        }),
+      ).annotate({ identifier: "ProfileComponentProjectPatch" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(__S(1185, __c37, 1)),
+          companyName: S.optional(__S(1185, __c37, 1)),
+          companyNameMemberInput: S.optional(S.Boolean),
+          companyUrn: S.optional(S.String),
+          description: S.optional(__S(1187, __c37, 3)),
+          startMonthYear: S.optional(__S(1120, __c35, 0)),
+          endMonthYear: S.optional(__S(1120, __c35, 0)),
+          location: S.optional(__S(1185, __c37, 1)),
+          employmentStatusUrn: S.optional(S.String),
+          promotionIndicated: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ProfileComponentPositionPatchSet" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          _set: S.optional(__S(11138, __c348, 2).pipe(T.Body("$set"))),
+          _delete: S.optional(__S(32, __c1, 0).pipe(T.Body("$delete"))),
+        }),
+      ).annotate({ identifier: "ProfileComponentPositionPatch" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          project: S.optional(__S(11137, __c348, 1)),
+          position: S.optional(__S(11139, __c348, 3)),
+        }),
+      ).annotate({ identifier: "ProfileComponentEntityPatch" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          entity: S.optional(__S(11140, __c348, 4)),
+        }),
+      ).annotate({ identifier: "ProfileComponentPatch" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           profileComponentId: S.String.pipe(T.Label()),
+          patch: S.optional(__S(11141, __c348, 5)),
         })
           .pipe(
             T.Http({
@@ -26411,7 +26937,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "UpdateProfileComponentRequest" });
   }
 }
-function __c342(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26427,63 +26953,83 @@ function __c342(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          imageSpecificContent: S.optional(__S(10944, __c342, 0)),
+          imageSpecificContent: S.optional(__S(11168, __c349, 0)),
           resolvedUrl: S.optional(S.String),
         }),
       ).annotate({
         identifier: "UpdateSharesUrlRequestPatchContentSetContentEntitiesItemThumbnailsItem",
       });
     case 2:
-      return S.Array(__S(10945, __c342, 1));
+      return S.Array(__S(11169, __c349, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           entity: S.optional(S.String),
           entityLocation: S.optional(S.String),
-          thumbnails: S.optional(__S(10946, __c342, 2)),
+          thumbnails: S.optional(__S(11170, __c349, 2)),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateSharesUrlRequestPatchContentSetContentEntitiesItem" });
     case 4:
-      return S.Array(__S(10947, __c342, 3));
+      return S.Array(__S(11171, __c349, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          contentEntities: S.optional(__S(10948, __c342, 4)),
+          contentEntities: S.optional(__S(11172, __c349, 4)),
         }),
       ).annotate({ identifier: "UpdateSharesUrlRequestPatchContentSet" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(10949, __c342, 5).pipe(T.Body("$set"))),
+          _set: S.optional(__S(11173, __c349, 5).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateSharesUrlRequestPatchContent" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(10950, __c342, 6)),
+          content: S.optional(__S(11174, __c349, 6)),
         }),
       ).annotate({ identifier: "UpdateSharesUrlRequestPatch" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           sharesUrlId: S.String.pipe(T.Label()),
-          patch: S.optional(__S(10951, __c342, 7)),
+          patch: S.optional(__S(11175, __c349, 7)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/sharesUrl/{sharesUrlId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateSharesUrlRequest" });
   }
 }
-function __c343(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          attributes: S.optional(__S(13920, __c435, 0)),
+        }),
+      ).annotate({ identifier: "SocialActionCommentMessagePatchSet" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          _set: S.optional(__S(11200, __c350, 0).pipe(T.Body("$set"))),
+        }),
+      ).annotate({ identifier: "SocialActionCommentMessagePatch" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(__S(11201, __c350, 1)),
+        }),
+      ).annotate({ identifier: "SocialActionCommentPatch" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           socialActionId: S.String.pipe(T.Label()),
           commentId: S.String.pipe(T.Label()),
           actor: S.optional(S.String.pipe(T.Query())),
+          patch: S.optional(__S(11202, __c350, 2)),
         })
           .pipe(
             T.Http({
@@ -26494,22 +27040,22 @@ function __c343(j: number): any {
           )
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateSocialActionCommentRequest" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           actor: S.optional(S.String),
           agent: S.optional(S.String),
-          created: S.optional(__S(15264, __c477, 0)),
-          lastModified: S.optional(__S(15264, __c477, 0)),
+          created: S.optional(__S(15552, __c486, 0)),
+          lastModified: S.optional(__S(15552, __c486, 0)),
           id: S.optional(S.String),
-          message: S.optional(__S(15296, __c478, 0)),
-          likesSummary: S.optional(__S(12256, __c383, 0)),
+          message: S.optional(__S(15584, __c487, 0)),
+          likesSummary: S.optional(__S(12480, __c390, 0)),
           object: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateSocialActionCommentResponse" });
   }
 }
-function __c344(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26520,7 +27066,7 @@ function __c344(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(11008, __c344, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(11232, __c351, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "UpdateSocialMetadataRequestPatch" });
     case 2:
@@ -26528,7 +27074,7 @@ function __c344(j: number): any {
         S.Struct({
           socialMetadataId: S.String.pipe(T.Label()),
           actor: S.optional(S.String.pipe(T.Query())),
-          patch: S.optional(__S(11009, __c344, 1)),
+          patch: S.optional(__S(11233, __c351, 1)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/rest/socialMetadata/{socialMetadataId}", code: 200 }),
@@ -26537,7 +27083,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "UpdateSocialMetadataRequest" });
   }
 }
-function __c345(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26549,32 +27095,32 @@ function __c345(j: number): any {
       ).annotate({ identifier: "BatchGetImagesRequest" });
   }
 }
-function __c346(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           videoId: S.String.pipe(T.Label()),
           associatedAccount: S.optional(S.String.pipe(T.Query())),
-          patch: S.optional(__S(10562, __c330, 2)),
+          patch: S.optional(__S(10786, __c337, 2)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/videos/{videoId}", code: 200 }))
           .pipe(T.RestliMethod("PARTIAL_UPDATE")),
       ).annotate({ identifier: "UpdateVideoRequest" });
   }
 }
-function __c347(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          liftEntity: S.optional(__S(13280, __c415, 0)),
+          liftEntity: S.optional(__S(13504, __c422, 0)),
           account: S.optional(S.String),
           name: S.optional(S.String),
           brandName: S.optional(S.String),
-          brandNameLocale: S.optional(__S(13312, __c416, 0)),
+          brandNameLocale: S.optional(__S(13536, __c423, 0)),
           description: S.optional(S.String),
-          schedule: S.optional(__S(13248, __c414, 0)),
+          schedule: S.optional(__S(13472, __c421, 0)),
           userState: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/rest/adLiftTests?action=validateAdLiftTest", code: 200 }),
@@ -26589,24 +27135,24 @@ function __c347(j: number): any {
         }),
       ).annotate({ identifier: "ValidateAdLiftTestAdLiftTestResponseValueItemsItem" });
     case 2:
-      return S.Array(__S(11105, __c347, 1));
+      return S.Array(__S(11329, __c354, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           adLiftTestId: S.optional(S.Number),
-          items: S.optional(__S(11106, __c347, 2)),
+          items: S.optional(__S(11330, __c354, 2)),
           validatedAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ValidateAdLiftTestAdLiftTestResponseValue" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(11107, __c347, 3)),
+          value: S.optional(__S(11331, __c354, 3)),
         }),
       ).annotate({ identifier: "ValidateAdLiftTestAdLiftTestResponse" });
   }
 }
-function __c348(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26619,13 +27165,13 @@ function __c348(j: number): any {
           scheduledStartAt: S.optional(S.Number),
           userIntendedState: S.optional(S.String),
           autoStop: S.optional(S.String),
-          cells: S.optional(__S(13185, __c412, 1)),
+          cells: S.optional(__S(13409, __c419, 1)),
         }),
       ).annotate({ identifier: "ValidateExperimentSetupAdExperimentRequestAdExperiment" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          adExperiment: S.optional(__S(11136, __c348, 0)),
+          adExperiment: S.optional(__S(11360, __c355, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -26637,7 +27183,7 @@ function __c348(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          associatedEntity: S.optional(__S(8000, __c250, 0)),
+          associatedEntity: S.optional(__S(8224, __c257, 0)),
         }),
       ).annotate({ identifier: "ValidateExperimentSetupAdExperimentResponseValueItemsItemDetail" });
     case 3:
@@ -26645,28 +27191,28 @@ function __c348(j: number): any {
         S.Struct({
           code: S.optional(S.String),
           level: S.optional(S.String),
-          detail: S.optional(__S(11138, __c348, 2)),
+          detail: S.optional(__S(11362, __c355, 2)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "ValidateExperimentSetupAdExperimentResponseValueItemsItem" });
     case 4:
-      return S.Array(__S(11139, __c348, 3));
+      return S.Array(__S(11363, __c355, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(11140, __c348, 4)),
+          items: S.optional(__S(11364, __c355, 4)),
           validatedAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ValidateExperimentSetupAdExperimentResponseValue" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(11141, __c348, 5)),
+          value: S.optional(__S(11365, __c355, 5)),
         }),
       ).annotate({ identifier: "ValidateExperimentSetupAdExperimentResponse" });
   }
 }
-function __c349(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26677,18 +27223,18 @@ function __c349(j: number): any {
           .pipe(T.RestliMethod("BATCH_GET")),
       ).annotate({ identifier: "BatchGetInMailContentsRequest" });
     case 1:
-      return S.Record(S.String, __S(11202, __c350, 2));
+      return S.Record(S.String, __S(11426, __c357, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(11169, __c349, 1)),
-          statuses: S.optional(__S(7104, __c222, 0)),
+          results: S.optional(__S(11393, __c356, 1)),
+          statuses: S.optional(__S(7328, __c229, 0)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetInMailContentsResponse" });
   }
 }
-function __c350(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26701,7 +27247,7 @@ function __c350(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          regular: S.optional(__S(11200, __c350, 0)),
+          regular: S.optional(__S(11424, __c357, 0)),
         }),
       ).annotate({ identifier: "BatchGetInMailContentsResponseResultsValueSubContent" });
     case 2:
@@ -26718,34 +27264,34 @@ function __c350(j: number): any {
           customFooter: S.optional(S.String),
           id: S.optional(S.String),
           account: S.optional(S.String),
-          subContent: S.optional(__S(11201, __c350, 1)),
+          subContent: S.optional(__S(11425, __c357, 1)),
         }),
       ).annotate({ identifier: "BatchGetInMailContentsResponseResultsValue" });
   }
 }
-function __c351(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(11297, __c353, 1).pipe(T.Query())),
+          ids: S.optional(__S(11521, __c360, 1).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/insightTagDomains", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
       ).annotate({ identifier: "BatchGetInsightTagDomainsRequest" });
     case 1:
-      return S.Record(S.String, __S(11264, __c352, 0));
+      return S.Record(S.String, __S(11488, __c359, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           errors: S.optional(S.Unknown),
-          results: S.optional(__S(11233, __c351, 1)),
+          results: S.optional(__S(11457, __c358, 1)),
           statuses: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetInsightTagDomainsResponse" });
   }
 }
-function __c352(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26758,7 +27304,7 @@ function __c352(j: number): any {
       ).annotate({ identifier: "BatchGetInsightTagDomainsResponseResultsValue" });
   }
 }
-function __c353(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26768,16 +27314,16 @@ function __c353(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetInsightTagDomainsRequestIdsItem" });
     case 1:
-      return S.Array(__S(11296, __c353, 0));
+      return S.Array(__S(11520, __c360, 0));
   }
 }
-function __c354(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ids: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          leadType: S.optional(__S(11360, __c355, 0).pipe(T.Query(), T.QueryParams())),
+          leadType: S.optional(__S(11584, __c362, 0).pipe(T.Query(), T.QueryParams())),
           owner: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.QueryParams())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/leadFormResponses", code: 200 }))
@@ -26787,7 +27333,7 @@ function __c354(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aaaabbbb_0000_cccc_1111_dddd2222eeee_5: S.optional(
-            __S(11408, __c356, 16).pipe(T.Body("aaaabbbb-0000-cccc-1111-dddd2222eeee-5")),
+            __S(11632, __c363, 16).pipe(T.Body("aaaabbbb-0000-cccc-1111-dddd2222eeee-5")),
           ),
           statuses: S.optional(S.Unknown),
           errors: S.optional(S.Unknown),
@@ -26796,12 +27342,12 @@ function __c354(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(11329, __c354, 1)),
+          results: S.optional(__S(11553, __c361, 1)),
         }),
       ).annotate({ identifier: "BatchGetLeadFormResponsesResponse" });
   }
 }
-function __c355(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26811,12 +27357,12 @@ function __c355(j: number): any {
       ).annotate({ identifier: "BatchGetLeadFormResponsesRequestLeadType" });
   }
 }
-function __c356(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sponsoredLeadMetadata: S.optional(__S(8000, __c250, 0)),
+          sponsoredLeadMetadata: S.optional(__S(8224, __c257, 0)),
         }),
       ).annotate({
         identifier:
@@ -26825,7 +27371,7 @@ function __c356(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sponsoredAccountInfo: S.optional(__S(11424, __c357, 0)),
+          sponsoredAccountInfo: S.optional(__S(11648, __c364, 0)),
         }),
       ).annotate({
         identifier:
@@ -26854,7 +27400,7 @@ function __c356(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          campaign: S.optional(__S(11395, __c356, 3)),
+          campaign: S.optional(__S(11619, __c363, 3)),
         }),
       ).annotate({
         identifier:
@@ -26863,7 +27409,7 @@ function __c356(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          sponsoredLeadMetadataInfo: S.optional(__S(11396, __c356, 4)),
+          sponsoredLeadMetadataInfo: S.optional(__S(11620, __c363, 4)),
         }),
       ).annotate({
         identifier:
@@ -26873,7 +27419,7 @@ function __c356(j: number): any {
       return S.suspend(() =>
         S.Struct({
           intendedStatus: S.optional(S.String),
-          content: S.optional(__S(9696, __c303, 0)),
+          content: S.optional(__S(9920, __c310, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({
@@ -26883,7 +27429,7 @@ function __c356(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          associatedCreative: S.optional(__S(11398, __c356, 6)),
+          associatedCreative: S.optional(__S(11622, __c363, 6)),
         }),
       ).annotate({
         identifier:
@@ -26901,7 +27447,7 @@ function __c356(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(5280, __c165, 0)),
+          options: S.optional(__S(5504, __c172, 0)),
         }),
       ).annotate({
         identifier:
@@ -26910,8 +27456,8 @@ function __c356(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          textQuestionAnswer: S.optional(__S(11400, __c356, 8)),
-          multipleChoiceAnswer: S.optional(__S(11401, __c356, 9)),
+          textQuestionAnswer: S.optional(__S(11624, __c363, 8)),
+          multipleChoiceAnswer: S.optional(__S(11625, __c363, 9)),
         }),
       ).annotate({
         identifier:
@@ -26920,7 +27466,7 @@ function __c356(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          answerDetails: S.optional(__S(11402, __c356, 10)),
+          answerDetails: S.optional(__S(11626, __c363, 10)),
           questionId: S.optional(S.Number),
         }),
       ).annotate({
@@ -26928,7 +27474,7 @@ function __c356(j: number): any {
           "BatchGetLeadFormResponsesResponseResultsAaaabbbb0000Cccc1111Dddd2222eeee5FormResponseAnswersItem",
       });
     case 12:
-      return S.Array(__S(11403, __c356, 11));
+      return S.Array(__S(11627, __c363, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -26940,12 +27486,12 @@ function __c356(j: number): any {
           "BatchGetLeadFormResponsesResponseResultsAaaabbbb0000Cccc1111Dddd2222eeee5FormResponseConsentResponsesItem",
       });
     case 14:
-      return S.Array(__S(11405, __c356, 13));
+      return S.Array(__S(11629, __c363, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          answers: S.optional(__S(11404, __c356, 12)),
-          consentResponses: S.optional(__S(11406, __c356, 14)),
+          answers: S.optional(__S(11628, __c363, 12)),
+          consentResponses: S.optional(__S(11630, __c363, 14)),
         }),
       ).annotate({
         identifier:
@@ -26957,23 +27503,23 @@ function __c356(j: number): any {
           owner: S.optional(__S(128, __c4, 0)),
           submitter: S.optional(S.String),
           versionedLeadGenFormUrn: S.optional(S.String),
-          leadMetadata: S.optional(__S(11392, __c356, 0)),
-          ownerInfo: S.optional(__S(11393, __c356, 1)),
+          leadMetadata: S.optional(__S(11616, __c363, 0)),
+          ownerInfo: S.optional(__S(11617, __c363, 1)),
           testLead: S.optional(S.Boolean),
-          associatedEntity: S.optional(__S(11394, __c356, 2)),
+          associatedEntity: S.optional(__S(11618, __c363, 2)),
           leadType: S.optional(S.String),
-          leadMetadataInfo: S.optional(__S(11397, __c356, 5)),
-          associatedEntityInfo: S.optional(__S(11399, __c356, 7)),
+          leadMetadataInfo: S.optional(__S(11621, __c363, 5)),
+          associatedEntityInfo: S.optional(__S(11623, __c363, 7)),
           id: S.optional(S.String),
           submittedAt: S.optional(S.Number),
-          formResponse: S.optional(__S(11407, __c356, 15)),
+          formResponse: S.optional(__S(11631, __c363, 15)),
         }),
       ).annotate({
         identifier: "BatchGetLeadFormResponsesResponseResultsAaaabbbb0000Cccc1111Dddd2222eeee5",
       });
   }
 }
-function __c357(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26986,12 +27532,12 @@ function __c357(j: number): any {
       });
   }
 }
-function __c358(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(5280, __c165, 0).pipe(T.Query())),
+          ids: S.optional(__S(5504, __c172, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/leadForms", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
@@ -27007,18 +27553,18 @@ function __c358(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          text: S.optional(__S(11552, __c361, 0)),
+          text: S.optional(__S(11776, __c368, 0)),
         }),
       ).annotate({
         identifier:
           "BatchGetLeadFormsResponseResultsValueContentQuestionsItemQuestionDetailsMultipleChoiceQuestionDetailsOptionsItem",
       });
     case 3:
-      return S.Array(__S(11458, __c358, 2));
+      return S.Array(__S(11682, __c365, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(11459, __c358, 3)),
+          options: S.optional(__S(11683, __c365, 3)),
         }),
       ).annotate({
         identifier:
@@ -27027,8 +27573,8 @@ function __c358(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          textQuestionDetails: S.optional(__S(11488, __c359, 0)),
-          multipleChoiceQuestionDetails: S.optional(__S(11460, __c358, 4)),
+          textQuestionDetails: S.optional(__S(11712, __c366, 0)),
+          multipleChoiceQuestionDetails: S.optional(__S(11684, __c365, 4)),
         }),
       ).annotate({
         identifier: "BatchGetLeadFormsResponseResultsValueContentQuestionsItemQuestionDetails",
@@ -27037,33 +27583,33 @@ function __c358(j: number): any {
       return S.suspend(() =>
         S.Struct({
           questionId: S.optional(S.Number),
-          question: S.optional(__S(11552, __c361, 0)),
+          question: S.optional(__S(11776, __c368, 0)),
           responseEditable: S.optional(S.Boolean),
           name: S.optional(S.String),
-          questionDetails: S.optional(__S(11461, __c358, 5)),
+          questionDetails: S.optional(__S(11685, __c365, 5)),
           predefinedField: S.optional(S.String),
           responseRequired: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BatchGetLeadFormsResponseResultsValueContentQuestionsItem" });
     case 7:
-      return S.Array(__S(11462, __c358, 6));
+      return S.Array(__S(11686, __c365, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          consents: S.optional(__S(13696, __c428, 0)),
+          consents: S.optional(__S(13920, __c435, 0)),
           legalInfoId: S.optional(S.Number),
           privacyPolicyUrl: S.optional(S.String),
-          legalDisclaimer: S.optional(__S(11552, __c361, 0)),
+          legalDisclaimer: S.optional(__S(11776, __c368, 0)),
         }),
       ).annotate({ identifier: "BatchGetLeadFormsResponseResultsValueContentLegalInfo" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          questions: S.optional(__S(11463, __c358, 7)),
-          description: S.optional(__S(11552, __c361, 0)),
-          headline: S.optional(__S(11552, __c361, 0)),
-          legalInfo: S.optional(__S(11464, __c358, 8)),
-          postSubmissionInfo: S.optional(__S(11586, __c362, 2)),
+          questions: S.optional(__S(11687, __c365, 7)),
+          description: S.optional(__S(11776, __c368, 0)),
+          headline: S.optional(__S(11776, __c368, 0)),
+          legalInfo: S.optional(__S(11688, __c365, 8)),
+          postSubmissionInfo: S.optional(__S(11810, __c369, 2)),
         }),
       ).annotate({ identifier: "BatchGetLeadFormsResponseResultsValueContent" });
     case 10:
@@ -27077,32 +27623,32 @@ function __c358(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          owner: S.optional(__S(11457, __c358, 1)),
-          hiddenFields: S.optional(__S(13696, __c428, 0)),
+          owner: S.optional(__S(11681, __c365, 1)),
+          hiddenFields: S.optional(__S(13920, __c435, 0)),
           versionId: S.optional(S.Number),
-          creationLocale: S.optional(__S(5184, __c162, 0)),
+          creationLocale: S.optional(__S(5408, __c169, 0)),
           created: S.optional(S.Number),
           name: S.optional(S.String),
           id: S.optional(S.Number),
           lastModified: S.optional(S.Number),
           state: S.optional(S.String),
-          content: S.optional(__S(11465, __c358, 9)),
-          reviewInfo: S.optional(__S(11466, __c358, 10)),
+          content: S.optional(__S(11689, __c365, 9)),
+          reviewInfo: S.optional(__S(11690, __c365, 10)),
         }),
       ).annotate({ identifier: "BatchGetLeadFormsResponseResultsValue" });
     case 12:
-      return S.Record(S.String, __S(11467, __c358, 11));
+      return S.Record(S.String, __S(11691, __c365, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          statuses: S.optional(__S(7104, __c222, 0)),
-          results: S.optional(__S(11468, __c358, 12)),
+          statuses: S.optional(__S(7328, __c229, 0)),
+          results: S.optional(__S(11692, __c365, 12)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetLeadFormsResponse" });
   }
 }
-function __c359(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27115,7 +27661,7 @@ function __c359(j: number): any {
       });
   }
 }
-function __c360(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27127,19 +27673,19 @@ function __c360(j: number): any {
       });
   }
 }
-function __c361(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          localized: S.optional(__S(11520, __c360, 0)),
+          localized: S.optional(__S(11744, __c367, 0)),
         }),
       ).annotate({
         identifier: "BatchGetLeadFormsResponseResultsValueContentQuestionsItemQuestion",
       });
   }
 }
-function __c362(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27153,7 +27699,7 @@ function __c362(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          callToActionTarget: S.optional(__S(11584, __c362, 0)),
+          callToActionTarget: S.optional(__S(11808, __c369, 0)),
           callToActionLabel: S.optional(S.String),
         }),
       ).annotate({
@@ -27162,18 +27708,18 @@ function __c362(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(__S(11552, __c361, 0)),
-          callToAction: S.optional(__S(11585, __c362, 1)),
+          message: S.optional(__S(11776, __c368, 0)),
+          callToAction: S.optional(__S(11809, __c369, 1)),
         }),
       ).annotate({ identifier: "BatchGetLeadFormsResponseResultsValueContentPostSubmissionInfo" });
   }
 }
-function __c363(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          organizationRoleAuthorizationAction: S.optional(__S(11648, __c364, 0)),
+          organizationRoleAuthorizationAction: S.optional(__S(11872, __c371, 0)),
         }),
       ).annotate({ identifier: "BatchGetOrganizationAuthorizationsRequestIdsItemAction" });
     case 1:
@@ -27181,15 +27727,15 @@ function __c363(j: number): any {
         S.Struct({
           impersonator: S.optional(S.String),
           organization: S.optional(S.String),
-          action: S.optional(__S(11616, __c363, 0)),
+          action: S.optional(__S(11840, __c370, 0)),
         }),
       ).annotate({ identifier: "BatchGetOrganizationAuthorizationsRequestIdsItem" });
     case 2:
-      return S.Array(__S(11617, __c363, 1));
+      return S.Array(__S(11841, __c370, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(11618, __c363, 2).pipe(T.Query())),
+          ids: S.optional(__S(11842, __c370, 2).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/organizationAuthorizations", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
@@ -27197,7 +27743,7 @@ function __c363(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          OrganizationRoleAuthorizationActionType: S.optional(__S(11648, __c364, 0)),
+          OrganizationRoleAuthorizationActionType: S.optional(__S(11872, __c371, 0)),
         }),
       ).annotate({ identifier: "BatchGetOrganizationAuthorizationsResponseResultsValueAction" });
     case 5:
@@ -27209,29 +27755,29 @@ function __c363(j: number): any {
         identifier: "BatchGetOrganizationAuthorizationsResponseResultsValueStatusValue",
       });
     case 6:
-      return S.Record(S.String, __S(11621, __c363, 5));
+      return S.Record(S.String, __S(11845, __c370, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           impersonator: S.optional(S.String),
-          action: S.optional(__S(11620, __c363, 4)),
+          action: S.optional(__S(11844, __c370, 4)),
           organization: S.optional(S.String),
-          status: S.optional(__S(11622, __c363, 6)),
+          status: S.optional(__S(11846, __c370, 6)),
         }),
       ).annotate({ identifier: "BatchGetOrganizationAuthorizationsResponseResultsValue" });
     case 8:
-      return S.Record(S.String, __S(11623, __c363, 7));
+      return S.Record(S.String, __S(11847, __c370, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           statuses: S.optional(S.Unknown),
-          results: S.optional(__S(11624, __c363, 8)),
+          results: S.optional(__S(11848, __c370, 8)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetOrganizationAuthorizationsResponse" });
   }
 }
-function __c364(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27244,12 +27790,12 @@ function __c364(j: number): any {
       });
   }
 }
-function __c365(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(13696, __c428, 0).pipe(T.Query())),
+          ids: S.optional(__S(13920, __c435, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/organizations", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
@@ -27259,34 +27805,34 @@ function __c365(j: number): any {
         S.Struct({
           vanityName: S.optional(S.String),
           localizedName: S.optional(S.String),
-          groups: S.optional(__S(13696, __c428, 0)),
+          groups: S.optional(__S(13920, __c435, 0)),
           versionTag: S.optional(S.String),
-          coverPhotoV2: S.optional(__S(11713, __c366, 1)),
+          coverPhotoV2: S.optional(__S(11937, __c373, 1)),
           organizationType: S.optional(S.String),
-          defaultLocale: S.optional(__S(5184, __c162, 0)),
-          alternativeNames: S.optional(__S(13696, __c428, 0)),
-          specialties: S.optional(__S(13696, __c428, 0)),
-          localizedSpecialties: S.optional(__S(13696, __c428, 0)),
+          defaultLocale: S.optional(__S(5408, __c169, 0)),
+          alternativeNames: S.optional(__S(13920, __c435, 0)),
+          specialties: S.optional(__S(13920, __c435, 0)),
+          localizedSpecialties: S.optional(__S(13920, __c435, 0)),
           industries: S.optional(__S(32, __c1, 0)),
-          name: S.optional(__S(11744, __c367, 0)),
+          name: S.optional(__S(11968, __c374, 0)),
           primaryOrganizationType: S.optional(S.String),
-          locations: S.optional(__S(13696, __c428, 0)),
+          locations: S.optional(__S(13920, __c435, 0)),
           id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BatchGetOrganizationsResponseResultsValue" });
     case 2:
-      return S.Record(S.String, __S(11681, __c365, 1));
+      return S.Record(S.String, __S(11905, __c372, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(11682, __c365, 2)),
-          statuses: S.optional(__S(7104, __c222, 0)),
-          errors: S.optional(__S(7169, __c224, 1)),
+          results: S.optional(__S(11906, __c372, 2)),
+          statuses: S.optional(__S(7328, __c229, 0)),
+          errors: S.optional(__S(7393, __c231, 1)),
         }),
       ).annotate({ identifier: "BatchGetOrganizationsResponse" });
   }
 }
-function __c366(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27302,23 +27848,23 @@ function __c366(j: number): any {
         S.Struct({
           cropped: S.optional(S.String),
           original: S.optional(S.String),
-          cropInfo: S.optional(__S(11712, __c366, 0)),
+          cropInfo: S.optional(__S(11936, __c373, 0)),
         }),
       ).annotate({ identifier: "BatchGetOrganizationsResponseResultsValueCoverPhotoV2" });
   }
 }
-function __c367(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          localized: S.optional(__S(11520, __c360, 0)),
-          preferredLocale: S.optional(__S(5184, __c162, 0)),
+          localized: S.optional(__S(11744, __c367, 0)),
+          preferredLocale: S.optional(__S(5408, __c169, 0)),
         }),
       ).annotate({ identifier: "BatchGetOrganizationsResponseResultsValueName" });
   }
 }
-function __c368(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27333,18 +27879,18 @@ function __c368(j: number): any {
         }),
       ).annotate({ identifier: "BatchCreateAdAccountsRequestElementsItem" });
     case 1:
-      return S.Array(__S(11776, __c368, 0));
+      return S.Array(__S(12000, __c375, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(11777, __c368, 1)),
+          elements: S.optional(__S(12001, __c375, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/adAccounts", code: 200 }))
           .pipe(T.RestliMethod("BATCH_CREATE")),
       ).annotate({ identifier: "BatchCreateAdAccountsRequest" });
   }
 }
-function __c369(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27357,42 +27903,46 @@ function __c369(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(11744, __c367, 0)),
+          name: S.optional(__S(11968, __c374, 0)),
           primaryOrganizationType: S.optional(S.String),
           vanityName: S.optional(S.String),
-          locations: S.optional(__S(13696, __c428, 0)),
+          locations: S.optional(__S(13920, __c435, 0)),
           localizedName: S.optional(S.String),
           id: S.optional(S.Number),
           localizedWebsite: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetOrganizationsLookupResponseResultsValue" });
     case 2:
-      return S.Record(S.String, __S(11809, __c369, 1));
+      return S.Record(S.String, __S(12033, __c376, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(11810, __c369, 2)),
-          statuses: S.optional(__S(7104, __c222, 0)),
+          results: S.optional(__S(12034, __c376, 2)),
+          statuses: S.optional(__S(7328, __c229, 0)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetOrganizationsLookupResponse" });
   }
 }
-function __c370(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(11872, __c371, 0));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(11840, __c370, 0).pipe(T.Query())),
+          ids: S.optional(__S(12096, __c378, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/v2/people", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
       ).annotate({ identifier: "BatchGetPeopleRequest" });
   }
 }
-function __c371(j: number): any {
+function __c378(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(12128, __c379, 0));
+  }
+}
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27402,7 +27952,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "BatchGetPeopleRequestIdsItem" });
   }
 }
-function __c372(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27423,7 +27973,7 @@ function __c372(j: number): any {
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
-          taggedEntities: S.optional(__S(13696, __c428, 0)),
+          taggedEntities: S.optional(__S(13920, __c435, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueContentCarouselCardsItemMedia" });
@@ -27431,30 +27981,30 @@ function __c372(j: number): any {
       return S.suspend(() =>
         S.Struct({
           landingPage: S.optional(S.String),
-          media: S.optional(__S(11906, __c372, 2)),
+          media: S.optional(__S(12162, __c380, 2)),
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueContentCarouselCardsItem" });
     case 4:
-      return S.Array(__S(11907, __c372, 3));
+      return S.Array(__S(12163, __c380, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cards: S.optional(__S(11908, __c372, 4)),
+          cards: S.optional(__S(12164, __c380, 4)),
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueContentCarousel" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          taggedEntities: S.optional(__S(13696, __c428, 0)),
+          taggedEntities: S.optional(__S(13920, __c435, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueContentMultiImageImagesItem" });
     case 7:
-      return S.Array(__S(11910, __c372, 6));
+      return S.Array(__S(12166, __c380, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          images: S.optional(__S(11911, __c372, 7)),
+          images: S.optional(__S(12167, __c380, 7)),
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueContentMultiImage" });
     case 9:
@@ -27466,7 +28016,7 @@ function __c372(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueContentPollOptionsItem" });
     case 10:
-      return S.Array(__S(11913, __c372, 9));
+      return S.Array(__S(12169, __c380, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -27478,8 +28028,8 @@ function __c372(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(11914, __c372, 10)),
-          settings: S.optional(__S(11915, __c372, 11)),
+          options: S.optional(__S(12170, __c380, 10)),
+          settings: S.optional(__S(12171, __c380, 11)),
           uniqueVotersCount: S.optional(S.Number),
           question: S.optional(S.String),
         }),
@@ -27495,12 +28045,12 @@ function __c372(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          celebration: S.optional(__S(11905, __c372, 1)),
-          carousel: S.optional(__S(11909, __c372, 5)),
-          media: S.optional(__S(11968, __c374, 0)),
-          multiImage: S.optional(__S(11912, __c372, 8)),
-          poll: S.optional(__S(11916, __c372, 12)),
-          article: S.optional(__S(11917, __c372, 13)),
+          celebration: S.optional(__S(12161, __c380, 1)),
+          carousel: S.optional(__S(12165, __c380, 5)),
+          media: S.optional(__S(12224, __c382, 0)),
+          multiImage: S.optional(__S(12168, __c380, 8)),
+          poll: S.optional(__S(12172, __c380, 12)),
+          article: S.optional(__S(12173, __c380, 13)),
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueContent" });
     case 15:
@@ -27520,36 +28070,36 @@ function __c372(j: number): any {
           visibility: S.optional(S.String),
           publishedAt: S.optional(S.Number),
           author: S.optional(S.String),
-          distribution: S.optional(__S(11936, __c373, 0)),
-          content: S.optional(__S(11918, __c372, 14)),
-          lifecycleStateInfo: S.optional(__S(11937, __c373, 1)),
+          distribution: S.optional(__S(12192, __c381, 0)),
+          content: S.optional(__S(12174, __c380, 14)),
+          lifecycleStateInfo: S.optional(__S(12193, __c381, 1)),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
           createdAt: S.optional(S.Number),
           id: S.optional(S.String),
           commentary: S.optional(S.String),
           contentLandingPage: S.optional(S.String),
-          adContext: S.optional(__S(11919, __c372, 15)),
+          adContext: S.optional(__S(12175, __c380, 15)),
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValue" });
     case 17:
-      return S.Record(S.String, __S(11920, __c372, 16));
+      return S.Record(S.String, __S(12176, __c380, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(11921, __c372, 17)),
-          statuses: S.optional(__S(1600, __c50, 0)),
+          results: S.optional(__S(12177, __c380, 17)),
+          statuses: S.optional(__S(1792, __c56, 0)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetPostsResponse" });
   }
 }
-function __c373(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           feedDistribution: S.optional(S.String),
-          thirdPartyDistributionChannels: S.optional(__S(13696, __c428, 0)),
+          thirdPartyDistributionChannels: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueDistribution" });
     case 1:
@@ -27560,19 +28110,19 @@ function __c373(j: number): any {
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueLifecycleStateInfo" });
   }
 }
-function __c374(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          taggedEntities: S.optional(__S(13696, __c428, 0)),
+          taggedEntities: S.optional(__S(13920, __c435, 0)),
           id: S.optional(S.String),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetPostsResponseResultsValueContentMedia" });
   }
 }
-function __c375(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27585,10 +28135,10 @@ function __c375(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(__S(11552, __c361, 0)),
-          description: S.optional(__S(12097, __c378, 1)),
-          startMonthYear: S.optional(__S(12064, __c377, 0)),
-          connectedApplicationAttributes: S.optional(__S(12065, __c377, 1)),
+          title: S.optional(__S(11776, __c368, 0)),
+          description: S.optional(__S(12321, __c385, 1)),
+          startMonthYear: S.optional(__S(12288, __c384, 0)),
+          connectedApplicationAttributes: S.optional(__S(12289, __c384, 1)),
           created: S.optional(S.Number),
           lastModified: S.optional(S.Number),
         }),
@@ -27596,42 +28146,29 @@ function __c375(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(__S(12001, __c375, 1)),
+          project: S.optional(__S(12257, __c383, 1)),
         }),
       ).annotate({ identifier: "BatchGetProfileComponentsResponseResultsValueEntity" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           urn: S.optional(S.String),
-          entity: S.optional(__S(12002, __c375, 2)),
+          entity: S.optional(__S(12258, __c383, 2)),
         }),
       ).annotate({ identifier: "BatchGetProfileComponentsResponseResultsValue" });
     case 4:
-      return S.Record(S.String, __S(12003, __c375, 3));
+      return S.Record(S.String, __S(12259, __c383, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          statuses: S.optional(__S(7104, __c222, 0)),
-          results: S.optional(__S(12004, __c375, 4)),
+          statuses: S.optional(__S(7328, __c229, 0)),
+          results: S.optional(__S(12260, __c383, 4)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetProfileComponentsResponse" });
   }
 }
-function __c376(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          rawText: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "BatchGetProfileComponentsResponseResultsValueEntityProjectDescriptionLocalizedEnUS",
-      });
-  }
-}
-function __c377(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27653,12 +28190,12 @@ function __c377(j: number): any {
       });
   }
 }
-function __c378(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          en_US: S.optional(__S(12032, __c376, 0)),
+          en_US: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({
         identifier:
@@ -27667,14 +28204,14 @@ function __c378(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          localized: S.optional(__S(12096, __c378, 0)),
+          localized: S.optional(__S(12320, __c385, 0)),
         }),
       ).annotate({
         identifier: "BatchGetProfileComponentsResponseResultsValueEntityProjectDescription",
       });
   }
 }
-function __c379(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27684,42 +28221,42 @@ function __c379(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetReactionsRequestIdsItem" });
     case 1:
-      return S.Array(__S(12128, __c379, 0));
+      return S.Array(__S(12352, __c386, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(12129, __c379, 1).pipe(T.Query())),
+          ids: S.optional(__S(12353, __c386, 1).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/reactions", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),
       ).annotate({ identifier: "BatchGetReactionsRequest" });
     case 3:
-      return S.Record(S.String, __S(12160, __c380, 0));
+      return S.Record(S.String, __S(12384, __c387, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          statuses: S.optional(__S(7104, __c222, 0)),
-          results: S.optional(__S(12131, __c379, 3)),
+          statuses: S.optional(__S(7328, __c229, 0)),
+          results: S.optional(__S(12355, __c386, 3)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetReactionsResponse" });
   }
 }
-function __c380(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
           reactionType: S.optional(S.String),
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           root: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetReactionsResponseResultsValue" });
   }
 }
-function __c381(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27730,23 +28267,23 @@ function __c381(j: number): any {
           .pipe(T.RestliMethod("BATCH_GET")),
       ).annotate({ identifier: "BatchGetSocialActionsRequest" });
     case 1:
-      return S.Record(S.String, __S(12225, __c382, 1));
+      return S.Record(S.String, __S(12449, __c389, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(12193, __c381, 1)),
+          results: S.optional(__S(12417, __c388, 1)),
           statuses: S.optional(S.Unknown),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetSocialActionsResponse" });
   }
 }
-function __c382(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          selectedComments: S.optional(__S(13696, __c428, 0)),
+          selectedComments: S.optional(__S(13920, __c435, 0)),
           totalFirstLevelComments: S.optional(S.Number),
           commentsState: S.optional(S.String),
           aggregatedTotalComments: S.optional(S.Number),
@@ -27755,19 +28292,19 @@ function __c382(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          likesSummary: S.optional(__S(12256, __c383, 0)),
-          commentsSummary: S.optional(__S(12224, __c382, 0)),
+          likesSummary: S.optional(__S(12480, __c390, 0)),
+          commentsSummary: S.optional(__S(12448, __c389, 0)),
           target: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetSocialActionsResponseResultsValue" });
   }
 }
-function __c383(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          selectedLikes: S.optional(__S(13696, __c428, 0)),
+          selectedLikes: S.optional(__S(13920, __c435, 0)),
           aggregatedTotalLikes: S.optional(S.Number),
           likedByCurrentUser: S.optional(S.Boolean),
           totalLikes: S.optional(S.Number),
@@ -27775,7 +28312,7 @@ function __c383(j: number): any {
       ).annotate({ identifier: "BatchGetSocialActionsResponseResultsValueLikesSummary" });
   }
 }
-function __c384(j: number): any {
+function __c391(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27788,14 +28325,14 @@ function __c384(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          PRAISE: S.optional(__S(12320, __c385, 0)),
-          CELEBRATION: S.optional(__S(12320, __c385, 0)),
-          LIKE: S.optional(__S(12320, __c385, 0)),
-          EMPATHY: S.optional(__S(12320, __c385, 0)),
-          INTEREST: S.optional(__S(12320, __c385, 0)),
-          APPRECIATION: S.optional(__S(12320, __c385, 0)),
-          ENTERTAINMENT: S.optional(__S(12320, __c385, 0)),
-          MAYBE: S.optional(__S(12320, __c385, 0)),
+          PRAISE: S.optional(__S(12544, __c392, 0)),
+          CELEBRATION: S.optional(__S(12544, __c392, 0)),
+          LIKE: S.optional(__S(12544, __c392, 0)),
+          EMPATHY: S.optional(__S(12544, __c392, 0)),
+          INTEREST: S.optional(__S(12544, __c392, 0)),
+          APPRECIATION: S.optional(__S(12544, __c392, 0)),
+          ENTERTAINMENT: S.optional(__S(12544, __c392, 0)),
+          MAYBE: S.optional(__S(12544, __c392, 0)),
         }),
       ).annotate({ identifier: "BatchGetSocialMetadataResponseResultsValueReactionSummaries" });
     case 2:
@@ -27803,23 +28340,23 @@ function __c384(j: number): any {
         S.Struct({
           commentsState: S.optional(S.String),
           entity: S.optional(S.String),
-          reactionSummaries: S.optional(__S(12289, __c384, 1)),
-          commentSummary: S.optional(__S(12321, __c385, 1)),
+          reactionSummaries: S.optional(__S(12513, __c391, 1)),
+          commentSummary: S.optional(__S(12545, __c392, 1)),
         }),
       ).annotate({ identifier: "BatchGetSocialMetadataResponseResultsValue" });
     case 3:
-      return S.Record(S.String, __S(12290, __c384, 2));
+      return S.Record(S.String, __S(12514, __c391, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           statuses: S.optional(S.Unknown),
-          results: S.optional(__S(12291, __c384, 3)),
+          results: S.optional(__S(12515, __c391, 3)),
           errors: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "BatchGetSocialMetadataResponse" });
   }
 }
-function __c385(j: number): any {
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27839,7 +28376,7 @@ function __c385(j: number): any {
       ).annotate({ identifier: "BatchGetSocialMetadataResponseResultsValueCommentSummary" });
   }
 }
-function __c386(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27858,7 +28395,7 @@ function __c386(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetVideosResponseResultsValue" });
     case 2:
-      return S.Record(S.String, __S(12353, __c386, 1));
+      return S.Record(S.String, __S(12577, __c393, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -27868,48 +28405,48 @@ function __c386(j: number): any {
         }),
       ).annotate({ identifier: "BatchGetVideosResponseErrorsValue" });
     case 4:
-      return S.Record(S.String, __S(12355, __c386, 3));
+      return S.Record(S.String, __S(12579, __c393, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(12354, __c386, 2)),
-          statuses: S.optional(__S(7104, __c222, 0)),
-          errors: S.optional(__S(12356, __c386, 4)),
+          results: S.optional(__S(12578, __c393, 2)),
+          statuses: S.optional(__S(7328, __c229, 0)),
+          errors: S.optional(__S(12580, __c393, 4)),
         }),
       ).annotate({ identifier: "BatchGetVideosResponse" });
   }
 }
-function __c387(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(3776, __c118, 0));
+      return S.Record(S.String, __S(4000, __c125, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(3777, __c118, 1).pipe(T.Query())),
-          entities: S.optional(__S(12384, __c387, 0)),
+          ids: S.optional(__S(3968, __c124, 0).pipe(T.Query())),
+          entities: S.optional(__S(12608, __c394, 0)),
         })
           .pipe(T.Http({ method: "PUT", uri: "/rest/campaignConversions", code: 200 }))
           .pipe(T.RestliMethod("BATCH_UPDATE")),
       ).annotate({ identifier: "BatchReplaceCampaignConversionsRequest" });
   }
 }
-function __c388(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          patch: S.optional(__S(12449, __c389, 1)),
+          patch: S.optional(__S(12673, __c396, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateAdAccountAdCampaignGroupsRequestEntitiesValue" });
     case 1:
-      return S.Record(S.String, __S(12416, __c388, 0));
+      return S.Record(S.String, __S(12640, __c395, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
-          ids: S.optional(__S(5280, __c165, 0).pipe(T.Query())),
-          entities: S.optional(__S(12417, __c388, 1)),
+          ids: S.optional(__S(5504, __c172, 0).pipe(T.Query())),
+          entities: S.optional(__S(12641, __c395, 1)),
         })
           .pipe(
             T.Http({
@@ -27922,7 +28459,7 @@ function __c388(j: number): any {
       ).annotate({ identifier: "BatchUpdateAdAccountAdCampaignGroupsRequest" });
   }
 }
-function __c389(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27936,29 +28473,29 @@ function __c389(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(12448, __c389, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(12672, __c396, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "BatchUpdateAdAccountAdCampaignGroupsRequestEntitiesValuePatch" });
   }
 }
-function __c390(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bodySource: S.optional(__S(12512, __c391, 0)),
-          nextAction: S.optional(__S(12546, __c392, 2)),
+          bodySource: S.optional(__S(12736, __c398, 0)),
+          nextAction: S.optional(__S(12770, __c399, 2)),
         }),
       ).annotate({
         identifier: "BatchCreateConversationAdSponsoredMessageContentsRequestElementsItem",
       });
     case 1:
-      return S.Array(__S(12480, __c390, 0));
+      return S.Array(__S(12704, __c397, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           conversationAdId: S.String.pipe(T.Label()),
-          elements: S.optional(__S(12481, __c390, 1)),
+          elements: S.optional(__S(12705, __c397, 1)),
         })
           .pipe(
             T.Http({
@@ -27971,7 +28508,7 @@ function __c390(j: number): any {
       ).annotate({ identifier: "BatchCreateConversationAdSponsoredMessageContentsRequest" });
   }
 }
-function __c391(j: number): any {
+function __c398(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27985,7 +28522,7 @@ function __c391(j: number): any {
       });
   }
 }
-function __c392(j: number): any {
+function __c399(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28000,11 +28537,11 @@ function __c392(j: number): any {
           "BatchCreateConversationAdSponsoredMessageContentsRequestElementsItemNextActionOptionsItem",
       });
     case 1:
-      return S.Array(__S(12544, __c392, 0));
+      return S.Array(__S(12768, __c399, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(12545, __c392, 1)),
+          options: S.optional(__S(12769, __c399, 1)),
         }),
       ).annotate({
         identifier:
@@ -28012,13 +28549,14 @@ function __c392(j: number): any {
       });
   }
 }
-function __c393(j: number): any {
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
           ids: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          entities: S.optional(__S(12833, __c401, 1)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/rest/adAccounts/{adAccountId}/creatives", code: 200 }),
@@ -28028,88 +28566,88 @@ function __c393(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          entities: S.optional(__S(12609, __c394, 1)),
+          entities: S.optional(__S(12833, __c401, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateAdAccountCreativesResponse" });
   }
 }
-function __c394(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          patch: S.optional(__S(12641, __c395, 1)),
+          patch: S.optional(__S(12865, __c402, 1)),
         }),
-      ).annotate({ identifier: "BatchUpdateAdAccountCreativesResponseEntitiesValue" });
+      ).annotate({ identifier: "AdAccountCreativeUpdate" });
     case 1:
-      return S.Record(S.String, __S(12608, __c394, 0));
+      return S.Record(S.String, __S(12832, __c401, 0));
   }
 }
-function __c395(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           intendedStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BatchUpdateAdAccountCreativesResponseEntitiesValuePatchSet" });
+      ).annotate({ identifier: "UpdateAdAccountCreativeRequestPatchSet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(12640, __c395, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(12864, __c402, 0).pipe(T.Body("$set"))),
         }),
-      ).annotate({ identifier: "BatchUpdateAdAccountCreativesResponseEntitiesValuePatch" });
+      ).annotate({ identifier: "UpdateAdAccountCreativeRequestPatch" });
   }
 }
-function __c396(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           postClickAttributionWindowSize: S.optional(S.Number),
-          urlMatchRuleExpression: S.optional(__S(13760, __c430, 0)),
+          urlMatchRuleExpression: S.optional(__S(13984, __c437, 0)),
         }),
       ).annotate({ identifier: "BatchUpdateConversionsRequestEntitiesValuePatchSet" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(12672, __c396, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(12896, __c403, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "BatchUpdateConversionsRequestEntitiesValuePatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          patch: S.optional(__S(12673, __c396, 1)),
+          patch: S.optional(__S(12897, __c403, 1)),
         }),
       ).annotate({ identifier: "BatchUpdateConversionsRequestEntitiesValue" });
     case 3:
-      return S.Record(S.String, __S(12674, __c396, 2));
+      return S.Record(S.String, __S(12898, __c403, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(__S(5280, __c165, 0).pipe(T.Query())),
-          entities: S.optional(__S(12675, __c396, 3)),
+          ids: S.optional(__S(5504, __c172, 0).pipe(T.Query())),
+          entities: S.optional(__S(12899, __c403, 3)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/conversions", code: 200 }))
           .pipe(T.RestliMethod("BATCH_PARTIAL_UPDATE")),
       ).annotate({ identifier: "BatchUpdateConversionsRequest" });
   }
 }
-function __c397(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ids: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          entities: S.optional(__S(1600, __c50, 0)),
+          entities: S.optional(__S(1792, __c56, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/creatives", code: 200 }))
           .pipe(T.RestliMethod("BATCH_PARTIAL_UPDATE")),
       ).annotate({ identifier: "BatchUpdateCreativesRequest" });
   }
 }
-function __c398(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28123,7 +28661,7 @@ function __c398(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(12736, __c398, 0)),
+          headers: S.optional(__S(12960, __c405, 0)),
           httpStatusCode: S.optional(S.Number),
         }),
       ).annotate({
@@ -28131,13 +28669,13 @@ function __c398(j: number): any {
           "CompleteMultiPartUploadAssetRequestCompleteMultipartUploadRequestPartUploadResponsesItem",
       });
     case 2:
-      return S.Array(__S(12737, __c398, 1));
+      return S.Array(__S(12961, __c405, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           mediaArtifact: S.optional(S.String),
           metadata: S.optional(S.String),
-          partUploadResponses: S.optional(__S(12738, __c398, 2)),
+          partUploadResponses: S.optional(__S(12962, __c405, 2)),
         }),
       ).annotate({
         identifier: "CompleteMultiPartUploadAssetRequestCompleteMultipartUploadRequest",
@@ -28145,14 +28683,14 @@ function __c398(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          completeMultipartUploadRequest: S.optional(__S(12739, __c398, 3)),
+          completeMultipartUploadRequest: S.optional(__S(12963, __c405, 3)),
         }).pipe(
           T.Http({ method: "POST", uri: "/rest/assets?action=completeMultiPartUpload", code: 200 }),
         ),
       ).annotate({ identifier: "CompleteMultiPartUploadAssetRequest" });
   }
 }
-function __c399(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28185,7 +28723,7 @@ function __c399(j: number): any {
       ).annotate({ identifier: "CreateAccessTokenResponse" });
   }
 }
-function __c400(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28203,7 +28741,7 @@ function __c400(j: number): any {
       ).annotate({ identifier: "CreateAdAccountRequest" });
   }
 }
-function __c401(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28214,7 +28752,7 @@ function __c401(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          iabCategories: S.optional(__S(12832, __c401, 0)),
+          iabCategories: S.optional(__S(13056, __c408, 0)),
         }),
       ).annotate({ identifier: "CreateAdAccountAdCampaignRequestOffsitePreferences" });
     case 2:
@@ -28228,10 +28766,10 @@ function __c401(j: number): any {
           connectedTelevisionOnly: S.optional(S.Boolean),
           creativeSelection: S.optional(S.String),
           dailyBudget: S.optional(__S(192, __c6, 0)),
-          locale: S.optional(__S(5184, __c162, 0)),
+          locale: S.optional(__S(5408, __c169, 0)),
           name: S.optional(S.String),
           offsiteDeliveryEnabled: S.optional(S.Boolean),
-          optimizationPreference: S.optional(__S(5217, __c163, 1)),
+          optimizationPreference: S.optional(__S(5441, __c170, 1)),
           runSchedule: S.optional(__S(224, __c7, 0)),
           targetingCriteria: S.optional(__S(96, __c3, 0)),
           type: S.optional(S.String),
@@ -28240,8 +28778,8 @@ function __c401(j: number): any {
           format: S.optional(S.String),
           objectiveType: S.optional(S.String),
           optimizationTargetType: S.optional(S.String),
-          totalBudget: S.optional(__S(13088, __c409, 0)),
-          offsitePreferences: S.optional(__S(12833, __c401, 1)),
+          totalBudget: S.optional(__S(13312, __c416, 0)),
+          offsitePreferences: S.optional(__S(13057, __c408, 1)),
           pacingStrategy: S.optional(S.String),
           politicalIntent: S.optional(S.String),
         }).pipe(
@@ -28256,11 +28794,11 @@ function __c401(j: number): any {
           costType: S.optional(S.String),
           creativeSelection: S.optional(S.String),
           dailyBudget: S.optional(__S(192, __c6, 0)),
-          locale: S.optional(__S(5184, __c162, 0)),
+          locale: S.optional(__S(5408, __c169, 0)),
           name: S.optional(S.String),
           offsiteDeliveryEnabled: S.optional(S.Boolean),
           runSchedule: S.optional(__S(224, __c7, 0)),
-          targetingCriteria: S.optional(__S(12864, __c402, 0)),
+          targetingCriteria: S.optional(__S(13088, __c409, 0)),
           type: S.optional(S.String),
           unitCost: S.optional(__S(192, __c6, 0)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
@@ -28268,7 +28806,7 @@ function __c401(j: number): any {
       ).annotate({ identifier: "CreateAdAccountAdCampaignResponse" });
   }
 }
-function __c402(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28279,7 +28817,7 @@ function __c402(j: number): any {
       ).annotate({ identifier: "CreateAdAccountAdCampaignResponseTargetingCriteria" });
   }
 }
-function __c403(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28311,18 +28849,18 @@ function __c403(j: number): any {
       ).annotate({ identifier: "CreateAdAccountAdCampaignGroupResponse" });
   }
 }
-function __c404(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
           ids: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          entities: S.optional(__S(12609, __c394, 1)),
-          content: S.optional(__S(9696, __c303, 0)),
+          entities: S.optional(__S(12833, __c401, 1)),
+          content: S.optional(__S(9920, __c310, 0)),
           campaign: S.optional(S.String),
           intendedStatus: S.optional(S.String),
-          leadgenCallToAction: S.optional(__S(12960, __c405, 0)),
+          leadgenCallToAction: S.optional(__S(13184, __c412, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/rest/adAccounts/{adAccountId}/creatives", code: 200 }),
         ),
@@ -28337,7 +28875,7 @@ function __c404(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          eventAd: S.optional(__S(12929, __c404, 1)),
+          eventAd: S.optional(__S(13153, __c411, 1)),
         }),
       ).annotate({ identifier: "CreateAdAccountCreativeResponseContent" });
     case 3:
@@ -28349,7 +28887,7 @@ function __c404(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          creative_id_1: S.optional(__S(12931, __c404, 3)),
+          creative_id_1: S.optional(__S(13155, __c411, 3)),
         }),
       ).annotate({ identifier: "CreateAdAccountCreativeResponseResults" });
     case 5:
@@ -28366,31 +28904,31 @@ function __c404(j: number): any {
         }),
       ).annotate({ identifier: "CreateAdAccountCreativeResponseVariablesDataValue" });
     case 7:
-      return S.Record(S.String, __S(12934, __c404, 6));
+      return S.Record(S.String, __S(13158, __c411, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           clickUri: S.optional(S.String),
-          data: S.optional(__S(12935, __c404, 7)),
+          data: S.optional(__S(13159, __c411, 7)),
         }),
       ).annotate({ identifier: "CreateAdAccountCreativeResponseVariables" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(12930, __c404, 2)),
+          content: S.optional(__S(13154, __c411, 2)),
           campaign: S.optional(S.String),
           intendedStatus: S.optional(S.String),
-          results: S.optional(__S(12932, __c404, 4)),
-          errors: S.optional(__S(12933, __c404, 5)),
+          results: S.optional(__S(13156, __c411, 4)),
+          errors: S.optional(__S(13157, __c411, 5)),
           status: S.optional(S.String),
           type: S.optional(S.String),
-          variables: S.optional(__S(12936, __c404, 8)),
+          variables: S.optional(__S(13160, __c411, 8)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateAdAccountCreativeResponse" });
   }
 }
-function __c405(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28401,7 +28939,7 @@ function __c405(j: number): any {
       ).annotate({ identifier: "CreateAdAccountCreativeRequestLeadgenCallToAction" });
   }
 }
-function __c406(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28411,7 +28949,7 @@ function __c406(j: number): any {
           costType: S.optional(S.String),
           creativeSelection: S.optional(S.String),
           dailyBudget: S.optional(__S(192, __c6, 0)),
-          locale: S.optional(__S(5184, __c162, 0)),
+          locale: S.optional(__S(5408, __c169, 0)),
           name: S.optional(S.String),
           offsiteDeliveryEnabled: S.optional(S.Boolean),
           runSchedule: S.optional(__S(224, __c7, 0)),
@@ -28423,13 +28961,13 @@ function __c406(j: number): any {
       ).annotate({ identifier: "CreateAdcampaignRequest" });
   }
 }
-function __c407(j: number): any {
+function __c414(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userIds: S.optional(__S(13057, __c408, 1)),
-          userInfo: S.optional(__S(13120, __c410, 0)),
+          userIds: S.optional(__S(13281, __c415, 1)),
+          userInfo: S.optional(__S(13344, __c417, 0)),
         }),
       ).annotate({ identifier: "BatchCreateConversionEventsRequestElementsItemUser" });
     case 1:
@@ -28437,24 +28975,24 @@ function __c407(j: number): any {
         S.Struct({
           conversion: S.optional(S.String),
           conversionHappenedAt: S.optional(S.Number),
-          conversionValue: S.optional(__S(13088, __c409, 0)),
-          user: S.optional(__S(13024, __c407, 0)),
+          conversionValue: S.optional(__S(13312, __c416, 0)),
+          user: S.optional(__S(13248, __c414, 0)),
           eventId: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchCreateConversionEventsRequestElementsItem" });
     case 2:
-      return S.Array(__S(13025, __c407, 1));
+      return S.Array(__S(13249, __c414, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(13026, __c407, 2)),
+          elements: S.optional(__S(13250, __c414, 2)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/conversionEvents", code: 200 }))
           .pipe(T.RestliMethod("BATCH_CREATE")),
       ).annotate({ identifier: "BatchCreateConversionEventsRequest" });
   }
 }
-function __c408(j: number): any {
+function __c415(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28464,10 +29002,10 @@ function __c408(j: number): any {
         }),
       ).annotate({ identifier: "BatchCreateConversionEventsRequestElementsItemUserUserIdsItem" });
     case 1:
-      return S.Array(__S(13056, __c408, 0));
+      return S.Array(__S(13280, __c415, 0));
   }
 }
-function __c409(j: number): any {
+function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28478,7 +29016,7 @@ function __c409(j: number): any {
       ).annotate({ identifier: "BatchCreateConversionEventsRequestElementsItemConversionValue" });
   }
 }
-function __c410(j: number): any {
+function __c417(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28492,7 +29030,7 @@ function __c410(j: number): any {
       ).annotate({ identifier: "BatchCreateConversionEventsRequestElementsItemUserUserInfo" });
   }
 }
-function __c411(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28505,7 +29043,7 @@ function __c411(j: number): any {
           scheduledStartAt: S.optional(S.Number),
           userIntendedState: S.optional(S.String),
           autoStop: S.optional(S.String),
-          cells: S.optional(__S(13185, __c412, 1)),
+          cells: S.optional(__S(13409, __c419, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/adExperiments", code: 200 })),
       ).annotate({ identifier: "CreateAdExperimentRequest" });
     case 1:
@@ -28529,8 +29067,8 @@ function __c411(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          inputPath: S.optional(__S(13153, __c411, 1)),
-          value: S.optional(__S(13154, __c411, 2)),
+          inputPath: S.optional(__S(13377, __c418, 1)),
+          value: S.optional(__S(13378, __c418, 2)),
         }),
       ).annotate({
         identifier: "CreateAdExperimentResponseErrorDetailsDetailsItemDetailPathErrorsItemInput",
@@ -28538,33 +29076,33 @@ function __c411(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          input: S.optional(__S(13155, __c411, 3)),
+          input: S.optional(__S(13379, __c418, 3)),
         }),
       ).annotate({
         identifier: "CreateAdExperimentResponseErrorDetailsDetailsItemDetailPathErrorsItem",
       });
     case 5:
-      return S.Array(__S(13156, __c411, 4));
+      return S.Array(__S(13380, __c418, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          pathErrors: S.optional(__S(13157, __c411, 5)),
+          pathErrors: S.optional(__S(13381, __c418, 5)),
         }),
       ).annotate({ identifier: "CreateAdExperimentResponseErrorDetailsDetailsItemDetail" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
-          detail: S.optional(__S(13158, __c411, 6)),
+          detail: S.optional(__S(13382, __c418, 6)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAdExperimentResponseErrorDetailsDetailsItem" });
     case 8:
-      return S.Array(__S(13159, __c411, 7));
+      return S.Array(__S(13383, __c418, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(13160, __c411, 8)),
+          details: S.optional(__S(13384, __c418, 8)),
         }),
       ).annotate({ identifier: "CreateAdExperimentResponseErrorDetails" });
     case 10:
@@ -28572,7 +29110,7 @@ function __c411(j: number): any {
         S.Struct({
           code: S.optional(S.String),
           errorDetailType: S.optional(S.String),
-          errorDetails: S.optional(__S(13161, __c411, 9)),
+          errorDetails: S.optional(__S(13385, __c418, 9)),
           exceptionClass: S.optional(S.String),
           status: S.optional(S.Number),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
@@ -28580,32 +29118,32 @@ function __c411(j: number): any {
       ).annotate({ identifier: "CreateAdExperimentResponse" });
   }
 }
-function __c412(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           trafficWeight: S.optional(S.Number),
-          reference: S.optional(__S(8000, __c250, 0)),
+          reference: S.optional(__S(8224, __c257, 0)),
         }),
       ).annotate({ identifier: "CreateAdExperimentRequestCellsItem" });
     case 1:
-      return S.Array(__S(13184, __c412, 0));
+      return S.Array(__S(13408, __c419, 0));
   }
 }
-function __c413(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          liftEntity: S.optional(__S(13280, __c415, 0)),
+          liftEntity: S.optional(__S(13504, __c422, 0)),
           account: S.optional(S.String),
           name: S.optional(S.String),
           brandName: S.optional(S.String),
-          brandNameLocale: S.optional(__S(13312, __c416, 0)),
+          brandNameLocale: S.optional(__S(13536, __c423, 0)),
           description: S.optional(S.String),
-          schedule: S.optional(__S(13248, __c414, 0)),
+          schedule: S.optional(__S(13472, __c421, 0)),
           userState: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/rest/adLiftTests", code: 200 })),
       ).annotate({ identifier: "CreateAdLiftTestRequest" });
@@ -28615,20 +29153,20 @@ function __c413(j: number): any {
           brandName: S.optional(S.String),
           executionState: S.optional(S.String),
           description: S.optional(S.String),
-          schedule: S.optional(__S(13248, __c414, 0)),
-          liftEntity: S.optional(__S(13280, __c415, 0)),
+          schedule: S.optional(__S(13472, __c421, 0)),
+          liftEntity: S.optional(__S(13504, __c422, 0)),
           userState: S.optional(S.String),
           name: S.optional(S.String),
           id: S.optional(S.Number),
           _URN: S.optional(S.String.pipe(T.Body("$URN"))),
-          brandNameLocale: S.optional(__S(5184, __c162, 0)),
+          brandNameLocale: S.optional(__S(5408, __c169, 0)),
           account: S.optional(S.String),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateAdLiftTestResponse" });
   }
 }
-function __c414(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28639,7 +29177,7 @@ function __c414(j: number): any {
       ).annotate({ identifier: "CreateAdLiftTestRequestSchedule" });
   }
 }
-function __c415(j: number): any {
+function __c422(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28649,7 +29187,7 @@ function __c415(j: number): any {
       ).annotate({ identifier: "CreateAdLiftTestRequestLiftEntity" });
   }
 }
-function __c416(j: number): any {
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28660,7 +29198,7 @@ function __c416(j: number): any {
       ).annotate({ identifier: "CreateAdLiftTestRequestBrandNameLocale" });
   }
 }
-function __c417(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28682,29 +29220,29 @@ function __c417(j: number): any {
         }),
       ).annotate({ identifier: "CreateAdLiftTestAdLiftTestSurveyResponseElementsItem" });
     case 2:
-      return S.Array(__S(13345, __c417, 1));
+      return S.Array(__S(13569, __c424, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(13346, __c417, 2)),
+          elements: S.optional(__S(13570, __c424, 2)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateAdLiftTestAdLiftTestSurveyResponse" });
   }
 }
-function __c418(j: number): any {
+function __c425(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
-          matchRules: S.optional(__S(13729, __c429, 1)),
+          matchRules: S.optional(__S(13953, __c436, 1)),
           name: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/rest/adPageSets", code: 200 })),
       ).annotate({ identifier: "CreateAdPageSetRequest" });
   }
 }
-function __c419(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28718,7 +29256,7 @@ function __c419(j: number): any {
       ).annotate({ identifier: "CreateAdPublisherRestrictionRequest" });
   }
 }
-function __c420(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28726,12 +29264,12 @@ function __c420(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           account: S.optional(S.String),
-          targetingCriteria: S.optional(__S(12864, __c402, 0)),
+          targetingCriteria: S.optional(__S(13088, __c409, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/adTargetTemplates", code: 200 })),
       ).annotate({ identifier: "CreateAdTargetTemplateRequest" });
   }
 }
-function __c421(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28739,12 +29277,12 @@ function __c421(j: number): any {
           account: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          includeAll: S.optional(__S(13507, __c422, 3)),
+          includeAll: S.optional(__S(13731, __c429, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/boostTargetingCriteria", code: 200 })),
       ).annotate({ identifier: "CreateBoostTargetingCriteriaRequest" });
   }
 }
-function __c422(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28753,19 +29291,19 @@ function __c422(j: number): any {
         }),
       ).annotate({ identifier: "CreateBoostTargetingCriteriaRequestIncludeAllItemAnyOfItem" });
     case 1:
-      return S.Array(__S(13504, __c422, 0));
+      return S.Array(__S(13728, __c429, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           facetUrn: S.optional(S.String),
-          anyOf: S.optional(__S(13505, __c422, 1)),
+          anyOf: S.optional(__S(13729, __c429, 1)),
         }),
       ).annotate({ identifier: "CreateBoostTargetingCriteriaRequestIncludeAllItem" });
     case 3:
-      return S.Array(__S(13506, __c422, 2));
+      return S.Array(__S(13730, __c429, 2));
   }
 }
-function __c423(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28775,7 +29313,7 @@ function __c423(j: number): any {
       ).annotate({ identifier: "CreateConversationAdRequest" });
   }
 }
-function __c424(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28790,7 +29328,7 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
-          mediaAttachment: S.optional(__S(13568, __c424, 0)),
+          mediaAttachment: S.optional(__S(13792, __c431, 0)),
           leadGenerationForm: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateConversationAdSponsoredMessageContentRequestBodySource" });
@@ -28798,8 +29336,8 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.Struct({
           conversationAdId: S.String.pipe(T.Label()),
-          bodySource: S.optional(__S(13569, __c424, 1)),
-          nextAction: S.optional(__S(12546, __c392, 2)),
+          bodySource: S.optional(__S(13793, __c431, 1)),
+          nextAction: S.optional(__S(12770, __c399, 2)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -28810,7 +29348,7 @@ function __c424(j: number): any {
       ).annotate({ identifier: "CreateConversationAdSponsoredMessageContentRequest" });
   }
 }
-function __c425(j: number): any {
+function __c432(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28822,7 +29360,7 @@ function __c425(j: number): any {
           name: S.optional(S.String),
           attributionType: S.optional(S.String),
           account: S.optional(S.String),
-          urlMatchRuleExpression: S.optional(__S(13760, __c430, 0)),
+          urlMatchRuleExpression: S.optional(__S(13984, __c437, 0)),
           conversionMethod: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/rest/conversions", code: 200 })),
       ).annotate({ identifier: "CreateConversionRequest" });
@@ -28835,22 +29373,22 @@ function __c425(j: number): any {
           imagePixelTag: S.optional(S.String),
           type: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          associatedCampaigns: S.optional(__S(13696, __c428, 0)),
-          campaigns: S.optional(__S(13696, __c428, 0)),
+          associatedCampaigns: S.optional(__S(13920, __c435, 0)),
+          campaigns: S.optional(__S(13920, __c435, 0)),
           name: S.optional(S.String),
-          urlMatchRuleExpression: S.optional(__S(13760, __c430, 0)),
+          urlMatchRuleExpression: S.optional(__S(13984, __c437, 0)),
           lastModified: S.optional(S.Number),
           id: S.optional(S.Number),
           attributionType: S.optional(S.String),
-          urlRules: S.optional(__S(13696, __c428, 0)),
-          key: S.optional(__S(13632, __c426, 0)),
+          urlRules: S.optional(__S(13920, __c435, 0)),
+          key: S.optional(__S(13856, __c433, 0)),
           account: S.optional(S.String),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateConversionResponse" });
   }
 }
-function __c426(j: number): any {
+function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28861,7 +29399,7 @@ function __c426(j: number): any {
       ).annotate({ identifier: "CreateConversionResponseKey" });
   }
 }
-function __c427(j: number): any {
+function __c434(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28872,16 +29410,16 @@ function __c427(j: number): any {
           name: S.optional(S.String),
           attributionType: S.optional(S.String),
           account: S.optional(S.String),
-          urlMatchRuleExpression: S.optional(__S(13760, __c430, 0)),
+          urlMatchRuleExpression: S.optional(__S(13984, __c437, 0)),
         }),
       ).annotate({ identifier: "BatchCreateConversionsRequestElementsItem" });
     case 1:
-      return S.Array(__S(13664, __c427, 0));
+      return S.Array(__S(13888, __c434, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           autoAssociationType: S.optional(S.String.pipe(T.Query())),
-          elements: S.optional(__S(13665, __c427, 1)),
+          elements: S.optional(__S(13889, __c434, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/conversions", code: 200 }))
           .pipe(T.RestliMethod("BATCH_CREATE")),
@@ -28895,15 +29433,15 @@ function __c427(j: number): any {
           imagePixelTag: S.optional(S.String),
           type: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          associatedCampaigns: S.optional(__S(13696, __c428, 0)),
-          campaigns: S.optional(__S(13696, __c428, 0)),
+          associatedCampaigns: S.optional(__S(13920, __c435, 0)),
+          campaigns: S.optional(__S(13920, __c435, 0)),
           name: S.optional(S.String),
           lastModified: S.optional(S.Number),
           id: S.optional(S.Number),
           attributionType: S.optional(S.String),
-          urlRules: S.optional(__S(13696, __c428, 0)),
+          urlRules: S.optional(__S(13920, __c435, 0)),
           account: S.optional(S.String),
-          urlMatchRuleExpression: S.optional(__S(13760, __c430, 0)),
+          urlMatchRuleExpression: S.optional(__S(13984, __c437, 0)),
         }),
       ).annotate({ identifier: "BatchCreateConversionsResponseElementsItemEntity" });
     case 4:
@@ -28911,28 +29449,28 @@ function __c427(j: number): any {
         S.Struct({
           location: S.optional(S.String),
           id: S.optional(S.String),
-          entity: S.optional(__S(13667, __c427, 3)),
+          entity: S.optional(__S(13891, __c434, 3)),
           status: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BatchCreateConversionsResponseElementsItem" });
     case 5:
-      return S.Array(__S(13668, __c427, 4));
+      return S.Array(__S(13892, __c434, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(13669, __c427, 5)),
+          elements: S.optional(__S(13893, __c434, 5)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "BatchCreateConversionsResponse" });
   }
 }
-function __c428(j: number): any {
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c429(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28944,22 +29482,22 @@ function __c429(j: number): any {
         identifier: "BatchCreateConversionsRequestElementsItemUrlMatchRuleExpressionItemItem",
       });
     case 1:
-      return S.Array(__S(13728, __c429, 0));
+      return S.Array(__S(13952, __c436, 0));
   }
 }
-function __c430(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(13729, __c429, 1));
+      return S.Array(__S(13953, __c436, 1));
   }
 }
-function __c431(j: number): any {
+function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userIds: S.optional(__S(13057, __c408, 1)),
-          userInfo: S.optional(__S(13120, __c410, 0)),
+          userIds: S.optional(__S(13281, __c415, 1)),
+          userInfo: S.optional(__S(13344, __c417, 0)),
           externalIds: S.optional(__S(32, __c1, 0)),
           lead: S.optional(S.String),
         }),
@@ -28969,22 +29507,22 @@ function __c431(j: number): any {
         S.Struct({
           conversion: S.optional(S.String),
           conversionHappenedAt: S.optional(S.Number),
-          conversionValue: S.optional(__S(13088, __c409, 0)),
-          user: S.optional(__S(13792, __c431, 0)),
+          conversionValue: S.optional(__S(13312, __c416, 0)),
+          user: S.optional(__S(14016, __c438, 0)),
           eventId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/rest/conversionEvents", code: 200 })),
       ).annotate({ identifier: "CreateConversionEventRequest" });
   }
 }
-function __c432(j: number): any {
+function __c439(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
-          description: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14400, __c450, 0)),
+          description: S.optional(__S(14400, __c450, 0)),
           callToAction: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
         }),
@@ -28994,8 +29532,8 @@ function __c432(j: number): any {
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14400, __c450, 0)),
+          buttonLabel: S.optional(__S(14400, __c450, 0)),
           showMemberProfilePhoto: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateCreativeRequestContentJobs" });
@@ -29014,32 +29552,39 @@ function __c432(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          follow: S.optional(__S(13824, __c432, 0)),
-          jobs: S.optional(__S(13825, __c432, 1)),
-          spotlight: S.optional(__S(13826, __c432, 2)),
-          textAd: S.optional(__S(14240, __c445, 0)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          follow: S.optional(__S(14048, __c439, 0)),
+          jobs: S.optional(__S(14049, __c439, 1)),
+          spotlight: S.optional(__S(14050, __c439, 2)),
+          textAd: S.optional(__S(14464, __c452, 0)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14432, __c451, 0)),
         }),
       ).annotate({ identifier: "CreateCreativeRequestContent" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(13827, __c432, 3)),
+          content: S.optional(__S(14051, __c439, 3)),
           campaign: S.optional(S.String),
           intendedStatus: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/rest/creatives", code: 200 })),
       ).annotate({ identifier: "CreateCreativeRequest" });
   }
 }
-function __c433(j: number): any {
+function __c440(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/rest/credibilitySignalV2", code: 200 })),
+        S.Struct({
+          entityType: S.optional(S.String),
+          issuer: S.optional(S.String),
+          metadata: S.optional(S.String),
+          activityMetrics: S.optional(__S(1089, __c34, 1)),
+          username: S.optional(S.String),
+          userAccountUrl: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/rest/credibilitySignalV2", code: 200 })),
       ).annotate({ identifier: "CreateCredibilitySignalV2Request" });
   }
 }
-function __c434(j: number): any {
+function __c441(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29048,7 +29593,7 @@ function __c434(j: number): any {
         }),
       ).annotate({ identifier: "CreateDmpSegmentRequestDestinationsItem" });
     case 1:
-      return S.Array(__S(13888, __c434, 0));
+      return S.Array(__S(14112, __c441, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29056,18 +29601,18 @@ function __c434(j: number): any {
           sourcePlatform: S.optional(S.String),
           account: S.optional(S.String),
           type: S.optional(S.String),
-          destinations: S.optional(__S(13889, __c434, 1)),
+          destinations: S.optional(__S(14113, __c441, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/dmpSegments", code: 200 })),
       ).annotate({ identifier: "CreateDmpSegmentRequest" });
   }
 }
-function __c435(j: number): any {
+function __c442(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dmpSegmentId: S.String.pipe(T.Label()),
-          targetingFilter: S.optional(__S(12864, __c402, 0)),
+          targetingFilter: S.optional(__S(13088, __c409, 0)),
           desiredAudienceCount: S.optional(S.Number),
           seeds: S.optional(__S(32, __c1, 0)),
         }).pipe(
@@ -29080,7 +29625,7 @@ function __c435(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentBusinessObjectiveBasedAudienceRequest" });
   }
 }
-function __c436(j: number): any {
+function __c443(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29101,7 +29646,7 @@ function __c436(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentCompanyRequest" });
   }
 }
-function __c437(j: number): any {
+function __c444(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29118,7 +29663,7 @@ function __c437(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentDestinationRequest" });
   }
 }
-function __c438(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29137,7 +29682,7 @@ function __c438(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentEngagementRuleRequest" });
   }
 }
-function __c439(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29154,14 +29699,14 @@ function __c439(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentListUploadRequest" });
   }
 }
-function __c440(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dmpSegmentId: S.String.pipe(T.Label()),
           action: S.optional(S.String),
-          userIds: S.optional(__S(13057, __c408, 1)),
+          userIds: S.optional(__S(13281, __c415, 1)),
           firstName: S.optional(S.String),
           lastName: S.optional(S.String),
           title: S.optional(S.String),
@@ -29173,15 +29718,15 @@ function __c440(j: number): any {
       ).annotate({ identifier: "CreateDmpSegmentUserRequest" });
   }
 }
-function __c441(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14176, __c443, 0)),
-          description: S.optional(__S(14144, __c442, 0)),
+          headline: S.optional(__S(14400, __c450, 0)),
+          description: S.optional(__S(14368, __c449, 0)),
           callToAction: S.optional(S.String),
           showMemberProfilePhoto: S.optional(S.Boolean),
         }),
@@ -29191,41 +29736,41 @@ function __c441(j: number): any {
         S.Struct({
           organizationName: S.optional(S.String),
           logo: S.optional(S.String),
-          headline: S.optional(__S(14144, __c442, 0)),
-          buttonLabel: S.optional(__S(14176, __c443, 0)),
+          headline: S.optional(__S(14368, __c449, 0)),
+          buttonLabel: S.optional(__S(14400, __c450, 0)),
           showMemberProfilePhoto: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContentJobs" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          follow: S.optional(__S(14112, __c441, 0)),
-          jobs: S.optional(__S(14113, __c441, 1)),
-          textAd: S.optional(__S(14240, __c445, 0)),
-          thirdPartyVastTagVideoAd: S.optional(__S(14208, __c444, 0)),
+          follow: S.optional(__S(14336, __c448, 0)),
+          jobs: S.optional(__S(14337, __c448, 1)),
+          textAd: S.optional(__S(14464, __c452, 0)),
+          thirdPartyVastTagVideoAd: S.optional(__S(14432, __c451, 0)),
         }),
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContent" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(14114, __c441, 2)),
+          content: S.optional(__S(14338, __c448, 2)),
           campaign: S.optional(S.String),
           intendedStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItem" });
     case 4:
-      return S.Array(__S(14115, __c441, 3));
+      return S.Array(__S(14339, __c448, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          elements: S.optional(__S(14116, __c441, 4)),
+          elements: S.optional(__S(14340, __c448, 4)),
         })
           .pipe(T.Http({ method: "POST", uri: "/rest/creatives", code: 200 }))
           .pipe(T.RestliMethod("BATCH_CREATE")),
       ).annotate({ identifier: "BatchCreateCreativesRequest" });
   }
 }
-function __c442(j: number): any {
+function __c449(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29236,7 +29781,7 @@ function __c442(j: number): any {
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContentFollowDescription" });
   }
 }
-function __c443(j: number): any {
+function __c450(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29246,7 +29791,7 @@ function __c443(j: number): any {
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContentFollowHeadline" });
   }
 }
-function __c444(j: number): any {
+function __c451(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29258,7 +29803,7 @@ function __c444(j: number): any {
       });
   }
 }
-function __c445(j: number): any {
+function __c452(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29271,19 +29816,19 @@ function __c445(j: number): any {
       ).annotate({ identifier: "BatchCreateCreativesRequestElementsItemContentTextAd" });
   }
 }
-function __c446(j: number): any {
+function __c453(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          liveVideo: S.optional(__S(14304, __c447, 0)),
-          external: S.optional(__S(14336, __c448, 0)),
+          liveVideo: S.optional(__S(14528, __c454, 0)),
+          external: S.optional(__S(14560, __c455, 0)),
         }),
       ).annotate({ identifier: "CreateEventRequestTypeOnlineFormat" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(__S(14272, __c446, 0)),
+          format: S.optional(__S(14496, __c453, 0)),
         }),
       ).annotate({ identifier: "CreateEventRequestTypeOnline" });
     case 2:
@@ -29297,8 +29842,8 @@ function __c446(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          online: S.optional(__S(14273, __c446, 1)),
-          inPerson: S.optional(__S(14274, __c446, 2)),
+          online: S.optional(__S(14497, __c453, 1)),
+          inPerson: S.optional(__S(14498, __c453, 2)),
         }),
       ).annotate({ identifier: "CreateEventRequestType" });
     case 4:
@@ -29310,10 +29855,10 @@ function __c446(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(__S(11552, __c361, 0)),
-          type: S.optional(__S(14275, __c446, 3)),
+          name: S.optional(__S(11776, __c368, 0)),
+          type: S.optional(__S(14499, __c453, 3)),
           organizer: S.optional(S.String),
-          leadGenFormSpec: S.optional(__S(14276, __c446, 4)),
+          leadGenFormSpec: S.optional(__S(14500, __c453, 4)),
           startsAt: S.optional(S.Number),
           backgroundImage: S.optional(S.String),
           hasDarkUgc: S.optional(S.Boolean),
@@ -29329,14 +29874,14 @@ function __c446(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          liveVideo: S.optional(__S(14278, __c446, 6)),
-          external: S.optional(__S(14336, __c448, 0)),
+          liveVideo: S.optional(__S(14502, __c453, 6)),
+          external: S.optional(__S(14560, __c455, 0)),
         }),
       ).annotate({ identifier: "CreateEventResponseTypeOnlineFormat" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          format: S.optional(__S(14279, __c446, 7)),
+          format: S.optional(__S(14503, __c453, 7)),
         }),
       ).annotate({ identifier: "CreateEventResponseTypeOnline" });
     case 9:
@@ -29350,8 +29895,8 @@ function __c446(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          online: S.optional(__S(14280, __c446, 8)),
-          inPerson: S.optional(__S(14281, __c446, 9)),
+          online: S.optional(__S(14504, __c453, 8)),
+          inPerson: S.optional(__S(14505, __c453, 9)),
         }),
       ).annotate({ identifier: "CreateEventResponseType" });
     case 11:
@@ -29360,13 +29905,13 @@ function __c446(j: number): any {
           vanityName: S.optional(S.String),
           discoveryMode: S.optional(S.String),
           leadGenForm: S.optional(S.String),
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           organizer: S.optional(S.String),
-          name: S.optional(__S(11552, __c361, 0)),
+          name: S.optional(__S(11776, __c368, 0)),
           startsAt: S.optional(S.Number),
           id: S.optional(S.Number),
-          lastModified: S.optional(__S(6560, __c205, 0)),
-          type: S.optional(__S(14282, __c446, 10)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
+          type: S.optional(__S(14506, __c453, 10)),
           backgroundImage: S.optional(S.String),
           hasDarkUgc: S.optional(S.Boolean),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
@@ -29374,7 +29919,7 @@ function __c446(j: number): any {
       ).annotate({ identifier: "CreateEventResponse" });
   }
 }
-function __c447(j: number): any {
+function __c454(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29384,7 +29929,7 @@ function __c447(j: number): any {
       ).annotate({ identifier: "CreateEventRequestTypeOnlineFormatLiveVideo" });
   }
 }
-function __c448(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29395,7 +29940,7 @@ function __c448(j: number): any {
       ).annotate({ identifier: "CreateEventRequestTypeOnlineFormatExternal" });
   }
 }
-function __c449(j: number): any {
+function __c456(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29406,13 +29951,13 @@ function __c449(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(14400, __c450, 0)),
+          value: S.optional(__S(14624, __c457, 0)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateGlobalPublisherListResponse" });
   }
 }
-function __c450(j: number): any {
+function __c457(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29422,12 +29967,13 @@ function __c450(j: number): any {
       ).annotate({ identifier: "CreateGlobalPublisherListResponseValue" });
   }
 }
-function __c451(j: number): any {
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
+          creative: S.optional(__S(14695, __c459, 7)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -29458,7 +30004,7 @@ function __c451(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(__S(14434, __c451, 2)),
+          media: S.optional(__S(14658, __c458, 2)),
         }),
       ).annotate({
         identifier: "CreateInlineAdAccountCreativeResponseCreativeInlineContentPostContent",
@@ -29466,13 +30012,13 @@ function __c451(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          adContext: S.optional(__S(14433, __c451, 1)),
+          adContext: S.optional(__S(14657, __c458, 1)),
           author: S.optional(S.String),
           commentary: S.optional(S.String),
           visibility: S.optional(S.String),
           lifecycleState: S.optional(S.String),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
-          content: S.optional(__S(14435, __c451, 3)),
+          content: S.optional(__S(14659, __c458, 3)),
           contentCallToActionLabel: S.optional(S.String),
           contentLandingPage: S.optional(S.String),
         }),
@@ -29480,13 +30026,13 @@ function __c451(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          post: S.optional(__S(14436, __c451, 4)),
+          post: S.optional(__S(14660, __c458, 4)),
         }),
       ).annotate({ identifier: "CreateInlineAdAccountCreativeResponseCreativeInlineContent" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          inlineContent: S.optional(__S(14437, __c451, 5)),
+          inlineContent: S.optional(__S(14661, __c458, 5)),
           campaign: S.optional(S.String),
           intendedStatus: S.optional(S.String),
           name: S.optional(S.String),
@@ -29495,22 +30041,191 @@ function __c451(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          creative: S.optional(__S(14438, __c451, 6)),
+          creative: S.optional(__S(14662, __c458, 6)),
         }),
       ).annotate({ identifier: "CreateInlineAdAccountCreativeResponse" });
   }
 }
-function __c452(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "POST", uri: "/rest/creatives?action=createInline", code: 200 }),
-        ),
+        S.Struct({
+          isDsc: S.optional(S.Boolean),
+          dscAdAccount: S.optional(S.String),
+          dscStatus: S.optional(S.String),
+          dscName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InlineCreativeAdContext" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          adContext: S.optional(__S(14688, __c459, 0)),
+          author: S.optional(S.String),
+          commentary: S.optional(S.String),
+          visibility: S.optional(S.String),
+          lifecycleState: S.optional(S.String),
+          isReshareDisabledByAuthor: S.optional(S.Boolean),
+          content: S.optional(__S(14731, __c460, 11)),
+          contentCallToActionLabel: S.optional(S.String),
+          contentLandingPage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InlineCreativePost" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          post: S.optional(__S(14689, __c459, 1)),
+        }),
+      ).annotate({ identifier: "InlineCreativeContent" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InlineCreativeCallToAction" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          clickUri: S.optional(S.String),
+          headline: S.optional(__S(14784, __c462, 0)),
+          description: S.optional(__S(14784, __c462, 0)),
+          callToAction: S.optional(__S(14691, __c459, 3)),
+        }),
+      ).annotate({ identifier: "InlineCreativeSponsoredImageVariables" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          "com.linkedin.ads.SponsoredImageCreativeVariables": S.optional(__S(14692, __c459, 4)),
+        }),
+      ).annotate({ identifier: "InlineCreativeVariablesData" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(14693, __c459, 5)),
+        }),
+      ).annotate({ identifier: "InlineCreativeVariables" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          inlineContent: S.optional(__S(14690, __c459, 2)),
+          campaign: S.optional(S.String),
+          intendedStatus: S.optional(S.String),
+          name: S.optional(S.String),
+          variables: S.optional(__S(14694, __c459, 6)),
+        }),
+      ).annotate({ identifier: "InlineCreative" });
+  }
+}
+function __c460(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          id: S.optional(S.String),
+          altText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentMedia" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          altText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentMultiImageImagesItem" });
+    case 2:
+      return S.Array(__S(14721, __c460, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          images: S.optional(__S(14722, __c460, 2)),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentMultiImage" });
+    case 4:
+      return S.Array(__S(14784, __c462, 0));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          duration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentPollSettings" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          question: S.optional(S.String),
+          options: S.optional(__S(14724, __c460, 4)),
+          settings: S.optional(__S(14725, __c460, 5)),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentPoll" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.optional(S.String),
+          thumbnail: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentArticle" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          media: S.optional(__S(14752, __c461, 0)),
+          landingPage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentCarouselCardsItem" });
+    case 9:
+      return S.Array(__S(14728, __c460, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          cards: S.optional(__S(14729, __c460, 9)),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentCarousel" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          media: S.optional(__S(14720, __c460, 0)),
+          multiImage: S.optional(__S(14723, __c460, 3)),
+          poll: S.optional(__S(14726, __c460, 6)),
+          article: S.optional(__S(14727, __c460, 7)),
+          reference: S.optional(__S(12128, __c379, 0)),
+          carousel: S.optional(__S(14730, __c460, 10)),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContent" });
+  }
+}
+function __c461(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          title: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentCarouselCardsItemMedia" });
+  }
+}
+function __c462(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePostRequestContentPollOptionsItem" });
+  }
+}
+function __c463(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          creative: S.optional(__S(14695, __c459, 7)),
+        }).pipe(T.Http({ method: "POST", uri: "/rest/creatives?action=createInline", code: 200 })),
       ).annotate({ identifier: "CreateInlineCreativeRequest" });
   }
 }
-function __c453(j: number): any {
+function __c464(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29537,9 +30252,9 @@ function __c453(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          regular: S.optional(__S(14496, __c453, 0)),
-          guidedReplies: S.optional(__S(14497, __c453, 1)),
-          form: S.optional(__S(14498, __c453, 2)),
+          regular: S.optional(__S(14848, __c464, 0)),
+          guidedReplies: S.optional(__S(14849, __c464, 1)),
+          form: S.optional(__S(14850, __c464, 2)),
         }),
       ).annotate({ identifier: "CreateInMailContentRequestSubContent" });
     case 4:
@@ -29551,12 +30266,12 @@ function __c453(j: number): any {
           sender: S.optional(S.String),
           customFooter: S.optional(S.String),
           htmlBody: S.optional(S.String),
-          subContent: S.optional(__S(14499, __c453, 3)),
+          subContent: S.optional(__S(14851, __c464, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/inMailContents", code: 200 })),
       ).annotate({ identifier: "CreateInMailContentRequest" });
   }
 }
-function __c454(j: number): any {
+function __c465(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29566,26 +30281,26 @@ function __c454(j: number): any {
       ).annotate({ identifier: "CreateInsightTagRequest" });
   }
 }
-function __c455(j: number): any {
+function __c466(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          patch: S.optional(__S(14593, __c456, 1)),
+          patch: S.optional(__S(14945, __c467, 1)),
         }),
       ).annotate({ identifier: "CreateInsightTagDomainRequestEntitiesValue" });
     case 1:
-      return S.Record(S.String, __S(14560, __c455, 0));
+      return S.Record(S.String, __S(14912, __c466, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ids: S.optional(__S(11297, __c353, 1).pipe(T.Query())),
-          entities: S.optional(__S(14561, __c455, 1)),
+          ids: S.optional(__S(11521, __c360, 1).pipe(T.Query())),
+          entities: S.optional(__S(14913, __c466, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/insightTagDomains", code: 200 })),
       ).annotate({ identifier: "CreateInsightTagDomainRequest" });
   }
 }
-function __c456(j: number): any {
+function __c467(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29596,12 +30311,12 @@ function __c456(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _set: S.optional(__S(14592, __c456, 0).pipe(T.Body("$set"))),
+          _set: S.optional(__S(14944, __c467, 0).pipe(T.Body("$set"))),
         }),
       ).annotate({ identifier: "CreateInsightTagDomainRequestEntitiesValuePatch" });
   }
 }
-function __c457(j: number): any {
+function __c468(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29612,46 +30327,46 @@ function __c457(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          question: S.optional(__S(11552, __c361, 0)),
+          question: S.optional(__S(11776, __c368, 0)),
           name: S.optional(S.String),
-          questionDetails: S.optional(__S(14624, __c457, 0)),
+          questionDetails: S.optional(__S(14976, __c468, 0)),
           predefinedField: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateLeadFormRequestContentQuestionsItem" });
     case 2:
-      return S.Array(__S(14625, __c457, 1));
+      return S.Array(__S(14977, __c468, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          consents: S.optional(__S(14659, __c458, 3)),
+          consents: S.optional(__S(15011, __c469, 3)),
           privacyPolicyUrl: S.optional(S.String),
-          legalDisclaimer: S.optional(__S(11552, __c361, 0)),
+          legalDisclaimer: S.optional(__S(11776, __c368, 0)),
         }),
       ).annotate({ identifier: "CreateLeadFormRequestContentLegalInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          questions: S.optional(__S(14626, __c457, 2)),
-          description: S.optional(__S(11552, __c361, 0)),
-          headline: S.optional(__S(11552, __c361, 0)),
-          postSubmissionInfo: S.optional(__S(11586, __c362, 2)),
-          legalInfo: S.optional(__S(14627, __c457, 3)),
+          questions: S.optional(__S(14978, __c468, 2)),
+          description: S.optional(__S(11776, __c368, 0)),
+          headline: S.optional(__S(11776, __c368, 0)),
+          postSubmissionInfo: S.optional(__S(11810, __c369, 2)),
+          legalInfo: S.optional(__S(14979, __c468, 3)),
         }),
       ).annotate({ identifier: "CreateLeadFormRequestContent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           owner: S.optional(__S(128, __c4, 0)),
-          hiddenFields: S.optional(__S(14657, __c458, 1)),
-          creationLocale: S.optional(__S(5184, __c162, 0)),
+          hiddenFields: S.optional(__S(15009, __c469, 1)),
+          creationLocale: S.optional(__S(5408, __c169, 0)),
           name: S.optional(S.String),
           state: S.optional(S.String),
-          content: S.optional(__S(14628, __c457, 4)),
+          content: S.optional(__S(14980, __c468, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/leadForms", code: 200 })),
       ).annotate({ identifier: "CreateLeadFormRequest" });
   }
 }
-function __c458(j: number): any {
+function __c469(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29661,20 +30376,20 @@ function __c458(j: number): any {
         }),
       ).annotate({ identifier: "CreateLeadFormRequestHiddenFieldsItem" });
     case 1:
-      return S.Array(__S(14656, __c458, 0));
+      return S.Array(__S(15008, __c469, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           checkRequired: S.optional(S.Boolean),
           id: S.optional(S.Number),
-          consent: S.optional(__S(11552, __c361, 0)),
+          consent: S.optional(__S(11776, __c368, 0)),
         }),
       ).annotate({ identifier: "CreateLeadFormRequestContentLegalInfoConsentsItem" });
     case 3:
-      return S.Array(__S(14658, __c458, 2));
+      return S.Array(__S(15010, __c469, 2));
   }
 }
-function __c459(j: number): any {
+function __c470(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29687,15 +30402,15 @@ function __c459(j: number): any {
       return S.suspend(() =>
         S.Struct({
           webhook: S.optional(S.String),
-          owner: S.optional(__S(14688, __c459, 0)),
+          owner: S.optional(__S(15040, __c470, 0)),
           leadType: S.optional(S.String),
-          associatedEntity: S.optional(__S(14720, __c460, 0)),
+          associatedEntity: S.optional(__S(15072, __c471, 0)),
           versionedForm: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/rest/leadNotifications", code: 200 })),
       ).annotate({ identifier: "CreateLeadNotificationRequest" });
   }
 }
-function __c460(j: number): any {
+function __c471(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29705,45 +30420,57 @@ function __c460(j: number): any {
       ).annotate({ identifier: "CreateLeadNotificationRequestAssociatedEntity" });
   }
 }
-function __c461(j: number): any {
+function __c472(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/v2/liveVideos", code: 200 })),
-      ).annotate({ identifier: "CreateLiveVideoRequest" });
+        S.Struct({
+          member: S.optional(S.String),
+          organization: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateLiveVideoRequestAuthor" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
           inferredLocale: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateLiveVideoResponseAnnouncementImageTitle" });
+      ).annotate({ identifier: "CreateLiveVideoRequestAnnouncementImageTitle" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           media: S.optional(S.String),
-          title: S.optional(__S(14753, __c461, 1)),
+          title: S.optional(__S(15105, __c472, 1)),
         }),
-      ).annotate({ identifier: "CreateLiveVideoResponseAnnouncementImage" });
+      ).annotate({ identifier: "CreateLiveVideoRequestAnnouncementImage" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.optional(__S(15104, __c472, 0)),
+          scheduledAt: S.optional(S.Number),
+          announcementImage: S.optional(__S(15106, __c472, 2)),
+          name: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/liveVideos", code: 200 })),
+      ).annotate({ identifier: "CreateLiveVideoRequest" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           scheduledAt: S.optional(S.Number),
-          announcementImage: S.optional(__S(14754, __c461, 2)),
+          announcementImage: S.optional(__S(15106, __c472, 2)),
           liveVideoAsset: S.optional(S.Unknown),
           state: S.optional(S.String),
           ugcPost: S.optional(S.Unknown),
           name: S.optional(S.String),
           isSpontaneous: S.optional(S.Boolean),
-          created: S.optional(__S(6560, __c205, 0)),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateLiveVideoResponse" });
   }
 }
-function __c462(j: number): any {
+function __c473(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29753,12 +30480,12 @@ function __c462(j: number): any {
         }),
       ).annotate({ identifier: "BatchCreateDmpSegmentCompaniesRequestElementsItem" });
     case 1:
-      return S.Array(__S(14784, __c462, 0));
+      return S.Array(__S(15136, __c473, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           dmpSegmentId: S.String.pipe(T.Label()),
-          elements: S.optional(__S(14785, __c462, 1)),
+          elements: S.optional(__S(15137, __c473, 1)),
         })
           .pipe(
             T.Http({
@@ -29771,7 +30498,7 @@ function __c462(j: number): any {
       ).annotate({ identifier: "BatchCreateDmpSegmentCompaniesRequest" });
   }
 }
-function __c463(j: number): any {
+function __c474(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29783,8 +30510,8 @@ function __c463(j: number): any {
           currencyCode: S.optional(S.String),
           objectiveType: S.optional(S.String),
           optimizationType: S.optional(S.String),
-          startDateOn: S.optional(__S(14848, __c464, 0)),
-          endDateOn: S.optional(__S(14848, __c464, 0)),
+          startDateOn: S.optional(__S(1120, __c35, 0)),
+          endDateOn: S.optional(__S(1120, __c35, 0)),
           targetBudgetMicros: S.optional(S.Number),
           enableAudienceNetwork: S.optional(S.Boolean),
           enableAudienceExpansion: S.optional(S.Boolean),
@@ -29793,155 +30520,62 @@ function __c463(j: number): any {
       ).annotate({ identifier: "CreateMediaPlanRequest" });
   }
 }
-function __c464(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          day: S.optional(S.Number),
-          month: S.optional(S.Number),
-          year: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateMediaPlanRequestStartDateOn" });
-  }
-}
-function __c465(j: number): any {
+function __c475(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           feedDistribution: S.optional(S.String),
-          targetEntities: S.optional(__S(13696, __c428, 0)),
-          thirdPartyDistributionChannels: S.optional(__S(13696, __c428, 0)),
+          targetEntities: S.optional(__S(13920, __c435, 0)),
+          thirdPartyDistributionChannels: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({ identifier: "CreatePostRequestDistribution" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          id: S.optional(S.String),
-          altText: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentMedia" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          altText: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentMultiImageImagesItem" });
-    case 3:
-      return S.Array(__S(14882, __c465, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          images: S.optional(__S(14883, __c465, 3)),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentMultiImage" });
-    case 5:
-      return S.Array(__S(14944, __c467, 0));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          duration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentPollSettings" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          question: S.optional(S.String),
-          options: S.optional(__S(14885, __c465, 5)),
-          settings: S.optional(__S(14886, __c465, 6)),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentPoll" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(S.String),
-          thumbnail: S.optional(S.String),
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentArticle" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          media: S.optional(__S(14912, __c466, 0)),
-          landingPage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentCarouselCardsItem" });
-    case 10:
-      return S.Array(__S(14889, __c465, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          cards: S.optional(__S(14890, __c465, 10)),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentCarousel" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          media: S.optional(__S(14881, __c465, 1)),
-          multiImage: S.optional(__S(14884, __c465, 4)),
-          poll: S.optional(__S(14887, __c465, 7)),
-          article: S.optional(__S(14888, __c465, 8)),
-          reference: S.optional(__S(11872, __c371, 0)),
-          carousel: S.optional(__S(14891, __c465, 11)),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContent" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
           parent: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreatePostRequestReshareContext" });
-    case 14:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           author: S.optional(S.String),
           commentary: S.optional(S.String),
           visibility: S.optional(S.String),
-          distribution: S.optional(__S(14880, __c465, 0)),
-          content: S.optional(__S(14892, __c465, 12)),
+          distribution: S.optional(__S(15200, __c475, 0)),
+          content: S.optional(__S(14731, __c460, 11)),
           lifecycleState: S.optional(S.String),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
-          reshareContext: S.optional(__S(14893, __c465, 13)),
-          adContext: S.optional(__S(14913, __c466, 1)),
+          reshareContext: S.optional(__S(15201, __c475, 1)),
+          adContext: S.optional(__S(15232, __c476, 0)),
           contentLandingPage: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/rest/posts", code: 200 })),
       ).annotate({ identifier: "CreatePostRequest" });
-    case 15:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           parent: S.optional(S.String),
           root: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreatePostResponseReshareContext" });
-    case 16:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           author: S.optional(S.String),
           commentary: S.optional(S.String),
           visibility: S.optional(S.String),
-          distribution: S.optional(__S(14880, __c465, 0)),
+          distribution: S.optional(__S(15200, __c475, 0)),
           lifecycleState: S.optional(S.String),
           isReshareDisabledByAuthor: S.optional(S.Boolean),
-          reshareContext: S.optional(__S(14895, __c465, 15)),
+          reshareContext: S.optional(__S(15203, __c475, 3)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreatePostResponse" });
   }
 }
-function __c466(j: number): any {
+function __c476(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentCarouselCardsItemMedia" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           dscAdAccount: S.optional(S.String),
@@ -29950,25 +30584,17 @@ function __c466(j: number): any {
       ).annotate({ identifier: "CreatePostRequestAdContext" });
   }
 }
-function __c467(j: number): any {
+function __c477(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePostRequestContentPollOptionsItem" });
-  }
-}
-function __c468(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/rest/profileComponents", code: 200 })),
+          elements: S.optional(__S(1156, __c36, 4)),
+        }).pipe(T.Http({ method: "POST", uri: "/rest/profileComponents", code: 200 })),
       ).annotate({ identifier: "CreateProfileComponentRequest" });
   }
 }
-function __c469(j: number): any {
+function __c478(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29983,15 +30609,15 @@ function __c469(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           reactionType: S.optional(S.String),
-          created: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
           root: S.optional(S.String),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateReactionResponse" });
   }
 }
-function __c470(j: number): any {
+function __c479(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30000,20 +30626,20 @@ function __c470(j: number): any {
         }),
       ).annotate({ identifier: "CreateShareRequestContentContentEntitiesItemThumbnailsItem" });
     case 1:
-      return S.Array(__S(15040, __c470, 0));
+      return S.Array(__S(15328, __c479, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           entityLocation: S.optional(S.String),
-          thumbnails: S.optional(__S(15041, __c470, 1)),
+          thumbnails: S.optional(__S(15329, __c479, 1)),
         }),
       ).annotate({ identifier: "CreateShareRequestContentContentEntitiesItem" });
     case 3:
-      return S.Array(__S(15042, __c470, 2));
+      return S.Array(__S(15330, __c479, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          contentEntities: S.optional(__S(15043, __c470, 3)),
+          contentEntities: S.optional(__S(15331, __c479, 3)),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateShareRequestContent" });
@@ -30029,40 +30655,40 @@ function __c470(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          externalEntities: S.optional(__S(13696, __c428, 0)),
-          linkedInDistributionTarget: S.optional(__S(15045, __c470, 5)),
+          externalEntities: S.optional(__S(13920, __c435, 0)),
+          linkedInDistributionTarget: S.optional(__S(15333, __c479, 5)),
         }),
       ).annotate({ identifier: "CreateShareRequestDistribution" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(15044, __c470, 4)),
-          distribution: S.optional(__S(15046, __c470, 6)),
+          content: S.optional(__S(15332, __c479, 4)),
+          distribution: S.optional(__S(15334, __c479, 6)),
           owner: S.optional(S.String),
           subject: S.optional(S.String),
-          text: S.optional(__S(14944, __c467, 0)),
+          text: S.optional(__S(14784, __c462, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/shares", code: 200 })),
       ).annotate({ identifier: "CreateShareRequest" });
   }
 }
-function __c471(j: number): any {
+function __c480(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          entity: S.optional(__S(15232, __c476, 0)),
+          entity: S.optional(__S(15520, __c485, 0)),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentRequestContentItem" });
     case 1:
-      return S.Array(__S(15072, __c471, 0));
+      return S.Array(__S(15360, __c480, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           socialActionId: S.String.pipe(T.Label()),
           actor: S.optional(S.String),
           object: S.optional(S.String),
-          message: S.optional(__S(14944, __c467, 0)),
-          content: S.optional(__S(15073, __c471, 1)),
+          message: S.optional(__S(14784, __c462, 0)),
+          content: S.optional(__S(15361, __c480, 1)),
           parentComment: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -30087,18 +30713,18 @@ function __c471(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mediaType: S.optional(S.String),
-          rawCodecSpec: S.optional(__S(15168, __c474, 0)),
-          displaySize: S.optional(__S(15075, __c471, 3)),
-          storageSize: S.optional(__S(15169, __c474, 1)),
-          storageAspectRatio: S.optional(__S(15136, __c473, 0)),
-          displayAspectRatio: S.optional(__S(15136, __c473, 0)),
+          rawCodecSpec: S.optional(__S(15456, __c483, 0)),
+          displaySize: S.optional(__S(15363, __c480, 3)),
+          storageSize: S.optional(__S(15457, __c483, 1)),
+          storageAspectRatio: S.optional(__S(15424, __c482, 0)),
+          displayAspectRatio: S.optional(__S(15424, __c482, 0)),
         }),
       ).annotate({
         identifier:
           "CreateSocialActionCommentResponseElementsItemActorProfilePictureDisplayImageElementsItemDataValue",
       });
     case 5:
-      return S.Record(S.String, __S(15076, __c471, 4));
+      return S.Record(S.String, __S(15364, __c480, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -30114,26 +30740,26 @@ function __c471(j: number): any {
           "CreateSocialActionCommentResponseElementsItemActorProfilePictureDisplayImageElementsItemIdentifiersItem",
       });
     case 7:
-      return S.Array(__S(15078, __c471, 6));
+      return S.Array(__S(15366, __c480, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           artifact: S.optional(S.String),
           authorizationMethod: S.optional(S.String),
-          data: S.optional(__S(15077, __c471, 5)),
-          identifiers: S.optional(__S(15079, __c471, 7)),
+          data: S.optional(__S(15365, __c480, 5)),
+          identifiers: S.optional(__S(15367, __c480, 7)),
         }),
       ).annotate({
         identifier:
           "CreateSocialActionCommentResponseElementsItemActorProfilePictureDisplayImageElementsItem",
       });
     case 9:
-      return S.Array(__S(15080, __c471, 8));
+      return S.Array(__S(15368, __c480, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          paging: S.optional(__S(15104, __c472, 0)),
-          elements: S.optional(__S(15081, __c471, 9)),
+          paging: S.optional(__S(15392, __c481, 0)),
+          elements: S.optional(__S(15369, __c480, 9)),
         }),
       ).annotate({
         identifier: "CreateSocialActionCommentResponseElementsItemActorProfilePictureDisplayImage",
@@ -30142,7 +30768,7 @@ function __c471(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayImage: S.optional(S.String),
-          displayImage_: S.optional(__S(15082, __c471, 10).pipe(T.Body("displayImage~"))),
+          displayImage_: S.optional(__S(15370, __c480, 10).pipe(T.Body("displayImage~"))),
         }),
       ).annotate({
         identifier: "CreateSocialActionCommentResponseElementsItemActorProfilePicture",
@@ -30151,13 +30777,13 @@ function __c471(j: number): any {
       return S.suspend(() =>
         S.Struct({
           localizedLastName: S.optional(S.String),
-          lastName: S.optional(__S(11744, __c367, 0)),
+          lastName: S.optional(__S(11968, __c374, 0)),
           vanityName: S.optional(S.String),
           localizedHeadline: S.optional(S.String),
-          profilePicture: S.optional(__S(15083, __c471, 11)),
-          firstName: S.optional(__S(11744, __c367, 0)),
+          profilePicture: S.optional(__S(15371, __c480, 11)),
+          firstName: S.optional(__S(11968, __c374, 0)),
           id: S.optional(S.String),
-          headline: S.optional(__S(11744, __c367, 0)),
+          headline: S.optional(__S(11968, __c374, 0)),
           localizedFirstName: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentResponseElementsItemActor" });
@@ -30181,47 +30807,47 @@ function __c471(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          actor_: S.optional(__S(15084, __c471, 12).pipe(T.Body("actor~"))),
-          created: S.optional(__S(6560, __c205, 0)),
-          message: S.optional(__S(15296, __c478, 0)),
+          actor_: S.optional(__S(15372, __c480, 12).pipe(T.Body("actor~"))),
+          created: S.optional(__S(6784, __c212, 0)),
+          message: S.optional(__S(15584, __c487, 0)),
           actor: S.optional(S.String),
-          commentsSummary: S.optional(__S(15085, __c471, 13)),
+          commentsSummary: S.optional(__S(15373, __c480, 13)),
           commentUrn: S.optional(S.String),
           id: S.optional(S.String),
-          lastModified: S.optional(__S(6560, __c205, 0)),
-          likesSummary: S.optional(__S(15086, __c471, 14)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
+          likesSummary: S.optional(__S(15374, __c480, 14)),
           object: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentResponseElementsItem" });
     case 16:
-      return S.Array(__S(15087, __c471, 15));
+      return S.Array(__S(15375, __c480, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           actor: S.optional(S.String),
           agent: S.optional(S.String),
           commentUrn: S.optional(S.String),
-          created: S.optional(__S(15264, __c477, 0)),
+          created: S.optional(__S(15552, __c486, 0)),
           id: S.optional(S.String),
-          lastModified: S.optional(__S(15264, __c477, 0)),
-          message: S.optional(__S(15296, __c478, 0)),
-          content: S.optional(__S(15201, __c475, 1)),
+          lastModified: S.optional(__S(15552, __c486, 0)),
+          message: S.optional(__S(15584, __c487, 0)),
+          content: S.optional(__S(15489, __c484, 1)),
           object: S.optional(S.String),
-          elements: S.optional(__S(15088, __c471, 16)),
-          likesSummary: S.optional(__S(12256, __c383, 0)),
+          elements: S.optional(__S(15376, __c480, 16)),
+          likesSummary: S.optional(__S(12480, __c390, 0)),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentResponse" });
   }
 }
-function __c472(j: number): any {
+function __c481(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           start: S.optional(S.Number),
-          links: S.optional(__S(13696, __c428, 0)),
+          links: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({
         identifier:
@@ -30229,7 +30855,7 @@ function __c472(j: number): any {
       });
   }
 }
-function __c473(j: number): any {
+function __c482(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30244,7 +30870,7 @@ function __c473(j: number): any {
       });
   }
 }
-function __c474(j: number): any {
+function __c483(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30268,20 +30894,20 @@ function __c474(j: number): any {
       });
   }
 }
-function __c475(j: number): any {
+function __c484(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          entity: S.optional(__S(15232, __c476, 0)),
+          entity: S.optional(__S(15520, __c485, 0)),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentResponseContentItem" });
     case 1:
-      return S.Array(__S(15200, __c475, 0));
+      return S.Array(__S(15488, __c484, 0));
   }
 }
-function __c476(j: number): any {
+function __c485(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30291,7 +30917,7 @@ function __c476(j: number): any {
       ).annotate({ identifier: "CreateSocialActionCommentRequestContentItemEntity" });
   }
 }
-function __c477(j: number): any {
+function __c486(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30303,18 +30929,18 @@ function __c477(j: number): any {
       ).annotate({ identifier: "CreateSocialActionCommentResponseCreated" });
   }
 }
-function __c478(j: number): any {
+function __c487(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(13696, __c428, 0)),
+          attributes: S.optional(__S(13920, __c435, 0)),
           text: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSocialActionCommentResponseMessage" });
   }
 }
-function __c479(j: number): any {
+function __c488(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30332,15 +30958,15 @@ function __c479(j: number): any {
           id: S.optional(S.String),
           actor: S.optional(S.String),
           agent: S.optional(S.String),
-          created: S.optional(__S(6560, __c205, 0)),
-          lastModified: S.optional(__S(6560, __c205, 0)),
+          created: S.optional(__S(6784, __c212, 0)),
+          lastModified: S.optional(__S(6784, __c212, 0)),
           object: S.optional(S.String),
           xRestliId: S.optional(S.String.pipe(T.Header("x-restli-id"))),
         }),
       ).annotate({ identifier: "CreateSocialActionLikeResponse" });
   }
 }
-function __c480(j: number): any {
+function __c489(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30353,28 +30979,28 @@ function __c480(j: number): any {
       ).annotate({ identifier: "CreateThirdPartyTrackingTagRequest" });
   }
 }
-function __c481(j: number): any {
+function __c490(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           media: S.optional(S.String),
           status: S.optional(S.String),
-          title: S.optional(__S(15296, __c478, 0)),
+          title: S.optional(__S(15584, __c487, 0)),
         }),
       ).annotate({ identifier: "CreateUgcPostRequestSpecificContentValueMediaItem" });
     case 1:
-      return S.Array(__S(15392, __c481, 0));
+      return S.Array(__S(15680, __c490, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          media: S.optional(__S(15393, __c481, 1)),
-          shareCommentary: S.optional(__S(15296, __c478, 0)),
+          media: S.optional(__S(15681, __c490, 1)),
+          shareCommentary: S.optional(__S(15584, __c487, 0)),
           shareMediaCategory: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateUgcPostRequestSpecificContentValue" });
     case 3:
-      return S.Record(S.String, __S(15394, __c481, 2));
+      return S.Record(S.String, __S(15682, __c490, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -30384,11 +31010,11 @@ function __c481(j: number): any {
         }),
       ).annotate({ identifier: "CreateUgcPostRequestTargetAudienceTargetedEntitiesItem" });
     case 5:
-      return S.Array(__S(15396, __c481, 4));
+      return S.Array(__S(15684, __c490, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          targetedEntities: S.optional(__S(15397, __c481, 5)),
+          targetedEntities: S.optional(__S(15685, __c490, 5)),
         }),
       ).annotate({ identifier: "CreateUgcPostRequestTargetAudience" });
     case 7:
@@ -30396,20 +31022,14 @@ function __c481(j: number): any {
         S.Struct({
           author: S.optional(S.String),
           lifecycleState: S.optional(S.String),
-          specificContent: S.optional(__S(15395, __c481, 3)),
-          targetAudience: S.optional(__S(15398, __c481, 6)),
-          visibility: S.optional(__S(15424, __c482, 0)),
+          specificContent: S.optional(__S(15683, __c490, 3)),
+          targetAudience: S.optional(__S(15686, __c490, 6)),
+          visibility: S.optional(__S(1216, __c38, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/rest/ugcPosts", code: 200 })),
       ).annotate({ identifier: "CreateUgcPostRequest" });
   }
 }
-function __c482(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c483(j: number): any {
+function __c491(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

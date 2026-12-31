@@ -2644,6 +2644,7 @@ export interface DescribeCloudNativeAPIGatewayRoutesRequest {
   OrderType?: string | undefined;
   TagIds?: LongList | undefined;
   TagFilters?: TagKVFilterList | undefined;
+  RouteNameOrID?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -14073,6 +14074,7 @@ function __c221(j: number): any {
           OrderType: S.optional(S.String),
           TagIds: S.optional(__S(128, __c4, 0)),
           TagFilters: S.optional(__S(7073, __c221, 1)),
+          RouteNameOrID: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({

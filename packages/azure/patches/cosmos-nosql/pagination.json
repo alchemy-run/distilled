@@ -1,0 +1,27 @@
+{
+  "description": "Page List Documents and Query Documents on their continuation token. Cosmos DB returns at most `x-ms-max-item-count` documents per response and, when more remain, an `x-ms-continuation` response header; the next call sends it back in the `x-ms-continuation` request header (https://learn.microsoft.com/en-us/rest/api/cosmos-db/list-documents, https://learn.microsoft.com/en-us/rest/api/cosmos-db/query-documents).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cosmos_nosql#ListDocuments/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continuation",
+        "outputToken": "continuation",
+        "items": "Documents",
+        "pageSize": "maxItemCount"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cosmos_nosql#QueryDocuments/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continuation",
+        "outputToken": "continuation",
+        "items": "Documents",
+        "pageSize": "maxItemCount"
+      }
+    }
+  ]
+}

@@ -37,7 +37,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { convertOpenApiToSmithy } from "@distilled.cloud/dev/codegen/openapi";
-import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
+import { finalizeConvert, patchSchemas } from "@distilled.cloud/dev/codegen/patches";
 import { toVerbNoun } from "@distilled.cloud/dev/codegen/rewrite-operation-ids";
 import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
 import { markUnstable } from "@distilled.cloud/dev/codegen/stability";
@@ -210,10 +210,15 @@ for (const slug of [...buckets.keys()].sort()) {
       serviceName: toPascal(slug),
       headerParams: true,
       binaryTypes: true,
+      // Event and content-block unions are told apart by a `type` const;
+      // read it as a literal so `e.type === "…"` narrows.
+      constEnums: true,
       // Every failure is the shared error envelope — see the module docblock
       // and src/errors.ts.
       statusToErrorClass: {},
       operationNames: (id, ctx) => operationName(id, ctx.path, ctx.method),
+      // Spec schemas a patch in patches/<slug>/ targets but no operation uses.
+      extraSchemas: await patchSchemas(path.join(rootDir, "patches", slug)),
     },
   );
 

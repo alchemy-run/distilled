@@ -482,7 +482,7 @@ export interface RatingScaleItem {
 export type RatingScale = RatingScaleItem[];
 export interface CustomMetricDefinition {
   name: redacted.Redacted<string>;
-  instructions: string;
+  instructions: redacted.Redacted<string>;
   ratingScale?: RatingScaleItem[] | undefined;
 }
 export type AutomatedEvaluationCustomMetricSource = {
@@ -753,9 +753,9 @@ export type RetrievalFilter =
     };
 export type AttributeType = "STRING" | "NUMBER" | "BOOLEAN" | "STRING_LIST" | (string & {});
 export interface MetadataAttributeSchema {
-  key: string;
+  key: redacted.Redacted<string>;
   type: AttributeType;
-  description: string;
+  description: redacted.Redacted<string>;
 }
 export type MetadataAttributeSchemaList = MetadataAttributeSchema[];
 export type BedrockModelArn = string;
@@ -1225,22 +1225,22 @@ export type CustomizationType =
   | (string & {});
 export type UsePromptResponse = boolean;
 export type InvocationLogSource = { s3Uri: string };
-export type RequestMetadataMap = { [key: string]: string | undefined };
+export type RequestMetadataMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface RequestMetadataBaseFilters {
-  equals?: { [key: string]: string | undefined } | undefined;
-  notEquals?: { [key: string]: string | undefined } | undefined;
+  equals?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  notEquals?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type RequestMetadataFiltersList = RequestMetadataBaseFilters[];
 export type RequestMetadataFilters =
   | {
-      equals: { [key: string]: string | undefined };
+      equals: { [key: string]: redacted.Redacted<string> | undefined };
       notEquals?: undefined;
       andAll?: undefined;
       orAll?: undefined;
     }
   | {
       equals?: undefined;
-      notEquals: { [key: string]: string | undefined };
+      notEquals: { [key: string]: redacted.Redacted<string> | undefined };
       andAll?: undefined;
       orAll?: undefined;
     }
@@ -10691,7 +10691,7 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: SensitiveString,
-          instructions: S.String,
+          instructions: SensitiveString,
           ratingScale: S.optional(__S(2280, __c71, 8)),
         }),
       ).annotate({ identifier: "CustomMetricDefinition" });
@@ -10804,7 +10804,7 @@ function __c71(j: number): any {
       ]);
     case 28:
       return S.suspend(() =>
-        S.Struct({ key: S.String, type: S.String, description: S.String }),
+        S.Struct({ key: SensitiveString, type: S.String, description: SensitiveString }),
       ).annotate({ identifier: "MetadataAttributeSchema" });
     case 29:
       return S.Array(__S(2300, __c71, 28));
@@ -11352,9 +11352,9 @@ function __c85(j: number): any {
           trainingDataConfig: __S(2757, __c86, 5),
           validationDataConfig: S.optional(__S(2759, __c86, 7)),
           outputDataConfig: __S(1664, __c52, 0),
-          hyperParameters: S.optional(__S(2752, __c86, 0)),
+          hyperParameters: S.optional(__S(2760, __c86, 8)),
           vpcConfig: S.optional(__S(2624, __c82, 0)),
-          customizationConfig: S.optional(__S(2766, __c86, 14)),
+          customizationConfig: S.optional(__S(2767, __c86, 15)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/model-customization-jobs" }),
@@ -11371,7 +11371,7 @@ function __c85(j: number): any {
 function __c86(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -11410,23 +11410,25 @@ function __c86(j: number): any {
         identifier: "ValidationDataConfig",
       });
     case 8:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           teacherModelIdentifier: S.String,
           maxResponseLengthForInference: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TeacherModelConfig" });
-    case 9:
-      return S.suspend(() => S.Struct({ teacherModelConfig: __S(2760, __c86, 8) })).annotate({
+    case 10:
+      return S.suspend(() => S.Struct({ teacherModelConfig: __S(2761, __c86, 9) })).annotate({
         identifier: "DistillationConfig",
       });
-    case 10:
+    case 11:
       return S.suspend(() => S.Struct({ lambdaArn: S.String })).annotate({
         identifier: "LambdaGraderConfig",
       });
-    case 11:
-      return S.Union([/*@__PURE__*/ S.Struct({ lambdaGrader: __S(2762, __c86, 10) })]);
     case 12:
+      return S.Union([/*@__PURE__*/ S.Struct({ lambdaGrader: __S(2763, __c86, 11) })]);
+    case 13:
       return S.suspend(() =>
         S.Struct({
           epochCount: S.optional(S.Number),
@@ -11439,17 +11441,17 @@ function __c86(j: number): any {
           evalInterval: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RFTHyperParameters" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          graderConfig: S.optional(__S(2763, __c86, 11)),
-          hyperParameters: S.optional(__S(2764, __c86, 12)),
+          graderConfig: S.optional(__S(2764, __c86, 12)),
+          hyperParameters: S.optional(__S(2765, __c86, 13)),
         }),
       ).annotate({ identifier: "RFTConfig" });
-    case 14:
+    case 15:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ distillationConfig: __S(2761, __c86, 9) }),
-        /*@__PURE__*/ S.Struct({ rftConfig: __S(2765, __c86, 13) }),
+        /*@__PURE__*/ S.Struct({ distillationConfig: __S(2762, __c86, 10) }),
+        /*@__PURE__*/ S.Struct({ rftConfig: __S(2766, __c86, 14) }),
       ]);
   }
 }
@@ -12820,14 +12822,14 @@ function __c134(j: number): any {
           baseModelArn: S.optional(S.String),
           customizationType: S.optional(S.String),
           modelKmsKeyArn: S.optional(S.String),
-          hyperParameters: S.optional(__S(2752, __c86, 0)),
+          hyperParameters: S.optional(__S(2760, __c86, 8)),
           trainingDataConfig: S.optional(__S(2757, __c86, 5)),
           validationDataConfig: S.optional(__S(2759, __c86, 7)),
           outputDataConfig: S.optional(__S(1664, __c52, 0)),
           trainingMetrics: S.optional(__S(4320, __c135, 0)),
           validationMetrics: S.optional(__S(4322, __c135, 2)),
           creationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          customizationConfig: S.optional(__S(2766, __c86, 14)),
+          customizationConfig: S.optional(__S(2767, __c86, 15)),
           modelStatus: S.optional(S.String),
           failureMessage: S.optional(S.String),
         }),
@@ -13278,7 +13280,7 @@ function __c149(j: number): any {
           lastModifiedTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           endTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           baseModelArn: S.String,
-          hyperParameters: S.optional(__S(2752, __c86, 0)),
+          hyperParameters: S.optional(__S(2760, __c86, 8)),
           trainingDataConfig: __S(2757, __c86, 5),
           validationDataConfig: __S(2759, __c86, 7),
           outputDataConfig: __S(1664, __c52, 0),
@@ -13287,7 +13289,7 @@ function __c149(j: number): any {
           trainingMetrics: S.optional(__S(4320, __c135, 0)),
           validationMetrics: S.optional(__S(4322, __c135, 2)),
           vpcConfig: S.optional(__S(2624, __c82, 0)),
-          customizationConfig: S.optional(__S(2766, __c86, 14)),
+          customizationConfig: S.optional(__S(2767, __c86, 15)),
         }),
       ).annotate({ identifier: "GetModelCustomizationJobResponse" });
   }

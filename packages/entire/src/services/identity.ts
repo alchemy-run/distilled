@@ -332,6 +332,10 @@ export interface GetMeOutputBody {
   [key: string]: unknown;
 }
 export interface GetMyProfileRequest {}
+/** Time per point for bars and line, default week. If unknown, omit the whole layout on edits to preserve it. */
+export type ProfileLayoutContributionInterval = "day" | "week";
+/** Chart style, default heatmap. hours means time of day. If unknown, omit the whole layout on edits to preserve it. */
+export type ProfileLayoutContributionStyle = "heatmap" | "bars" | "line" | "hours";
 /** Profile pins that no row shows, as pin: followed by the repo_id. A saved entry can outlive its pin; ignore it, and leave it out of a replacement. */
 export type ProfileLayoutHiddenPinsList = Array<string>;
 /** Widgets from top to bottom: contributions, readme, models, agents, sessions, repositories, summary, timeline, rhythm, or pin: followed by the repo_id of a profile pin. Empty for a spacer. */
@@ -347,6 +351,10 @@ export type ProfileLayoutRowsItemList = Array<ProfileLayoutColumn>;
 /** Rows from top to bottom, each with 1 to 3 columns and at least one widget. A layout names at most 12 widgets and 3 pins, hidden pins included, and none twice. */
 export type ProfileLayoutRowsList = Array<ProfileLayoutRowsItemList>;
 export interface ProfileLayout {
+  /** Time per point for bars and line, default week. If unknown, omit the whole layout on edits to preserve it. */
+  contribution_interval?: ProfileLayoutContributionInterval | (string & {}) | undefined;
+  /** Chart style, default heatmap. hours means time of day. If unknown, omit the whole layout on edits to preserve it. */
+  contribution_style?: ProfileLayoutContributionStyle | (string & {}) | undefined;
   /** Whether the README widget shows the whole file. */
   full_readme: boolean;
   /** Profile pins that no row shows, as pin: followed by the repo_id. A saved entry can outlive its pin; ignore it, and leave it out of a replacement. */
@@ -1163,6 +1171,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
+            contribution_interval: S.optional(S.String),
+            contribution_style: S.optional(S.String),
             full_readme: S.Boolean,
             hidden_pins: __S(448, __c28, 0),
             rows: __S(82, __c5, 2),

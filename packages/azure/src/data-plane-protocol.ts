@@ -40,6 +40,7 @@ import { fromBase64Url } from "@distilled.cloud/core/base64";
 import type { Checked } from "@distilled.cloud/core/config";
 import { Crypto, hex } from "@distilled.cloud/core/crypto";
 import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
+import { recordPageHeaders } from "@distilled.cloud/core/pagination";
 import type { DecodeArgs, EncodeArgs, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
 import {
   buildRequest,
@@ -53,6 +54,7 @@ import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/proto
 import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import { httpSymbol } from "@distilled.cloud/core/trait";
+import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
@@ -136,6 +138,10 @@ const encodeRequest = (
     if (http?.host !== undefined) {
       const host = buildHost(http, unwrapped);
       if (typeof host !== "string") return yield* Effect.fail(host);
+      if (creds !== undefined) {
+        const refused = tokenEndpointError(http.host, host);
+        if (refused !== undefined) return yield* Effect.fail(refused);
+      }
       baseUrl = host;
       fields = withoutHostMembers(http.host, unwrapped);
     }
@@ -708,6 +714,23 @@ const buildHost = (http: HttpTrait, input: unknown): string | InvalidInput => {
   return url.replace(/\/+$/, "");
 };
 
+const LOOPBACK_HOST = /^(localhost|.+\.localhost|127(\.\d+){3}|\[::1\])$/;
+
+const tokenEndpointError = (template: string, baseUrl: string): InvalidInput | undefined => {
+  const url = parseUrl(baseUrl);
+  const safe =
+    url !== undefined &&
+    url.username === "" &&
+    url.password === "" &&
+    (url.protocol === "https:" || (url.protocol === "http:" && LOOPBACK_HOST.test(url.hostname)));
+  if (safe) return undefined;
+  const member = /\{([^}]+)\}/.exec(template)?.[1] ?? "endpoint";
+  return new InvalidInput({
+    member,
+    message: `${member} must be an https URL without a user name or password (http only for localhost); the credentials are only sent there`,
+  });
+};
+
 /** `T.JsonHeader(name)` members of a schema, read once per schema. */
 const jsonHeaderPlans = /*@__PURE__*/ new WeakMap<
   AST.AST,
@@ -780,6 +803,11 @@ const decode = ({ response, outputAst, errors }: DecodeArgs) =>
   Effect.gen(function* () {
     const status = response.status;
     const headers = response.headers as Record<string, string | undefined>;
+    // Link-mode pagination (Container Registry's `Link: <...>; rel="next"`)
+    // reads the next page from the response headers.
+    yield* Effect.withFiber((fiber) =>
+      Effect.sync(() => recordPageHeaders(fiber.context as Context.Context<never>, headers)),
+    );
 
     // A raw-bytes body (Storage download, Service Bus message): the body is
     // the bytes, the rest are headers. A 204 (no message within the

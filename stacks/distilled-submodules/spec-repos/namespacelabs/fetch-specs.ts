@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 /**
  * Mirrors Namespace's public protobuf API (the Buf Schema Registry module
- * `buf.build/namespace/cloud`) into ../specs/proto/namespace/. The registry
- * has no raw per-file URL, so the module is exported with the `buf` CLI (run
- * through `pnpm dlx`, whose binary download is not a blocked install script);
- * `--exclude-imports` leaves out the `buf.build/namespace/bazel` dependency.
+ * `buf.build/namespace/cloud`) into ../specs/proto/namespace/, from the
+ * registry's archive of the module's `main` label. The archive leaves out the
+ * `buf.build/namespace/bazel` dependency.
  */
 
-import { spawnSync } from "child_process";
+import { execFileSync } from "child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { dirname, join, relative } from "path";
 
 const MODULE = "buf.build/namespace/cloud";
+const ARCHIVE_URL = `https://${MODULE}/archive/main.tar.gz`;
 const KEEP_PREFIX = "proto/namespace/";
 
 const SPECS_DIR = "../specs";
@@ -27,16 +27,16 @@ const isProto3 = (text: string): boolean => /syntax\s*=\s*"proto3"\s*;/.test(tex
 const hasService = (text: string): boolean => /\bservice\s+\w+\s*\{/.test(text);
 
 async function main() {
-  const exportDir = mkdtempSync(join(tmpdir(), "buf-export-"));
+  const exportDir = mkdtempSync(join(tmpdir(), "namespacelabs-spec-"));
   try {
     console.log(`Exporting ${MODULE}...`);
-    const buf = spawnSync(
-      "pnpm",
-      ["dlx", "@bufbuild/buf", "export", MODULE, "--exclude-imports", "-o", exportDir],
-      { stdio: "inherit" },
-    );
-    if (buf.error) throw buf.error;
-    if (buf.status !== 0) throw new Error(`buf export exited with ${buf.status}`);
+    const response = await fetch(ARCHIVE_URL, { signal: AbortSignal.timeout(120_000) });
+    if (!response.ok) {
+      throw new Error(`${ARCHIVE_URL}: ${response.status} ${response.statusText}`);
+    }
+    execFileSync("tar", ["-xzf", "-", "-C", exportDir], {
+      input: Buffer.from(await response.arrayBuffer()),
+    });
 
     const files = walk(exportDir)
       .map((file) => relative(exportDir, file))

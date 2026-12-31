@@ -1303,7 +1303,9 @@ export const frame = (payload: Uint8Array): Uint8Array => {
  * not a message: its `name: value` lines are collected in `trailers`.
  */
 export class FrameReader {
-  private buf: Uint8Array<ArrayBufferLike> = new Uint8Array(0);
+  private chunks: Uint8Array[] = [];
+  private size = 0;
+  private needed = 5;
   private readonly maxBytes: number;
 
   /** `maxBytes`: the largest frame payload accepted; a larger one throws {@link FrameTooLargeError}. */
@@ -1315,22 +1317,21 @@ export class FrameReader {
   readonly trailers: Record<string, string> = {};
 
   get rest(): number {
-    return this.buf.length;
+    return this.size;
   }
 
   pushOrThrow(chunk: Uint8Array): Uint8Array[] {
-    if (this.buf.length === 0) this.buf = chunk;
-    else {
-      const next = new Uint8Array(this.buf.length + chunk.length);
-      next.set(this.buf);
-      next.set(chunk, this.buf.length);
-      this.buf = next;
-    }
+    if (chunk.length > 0) this.chunks.push(chunk);
+    this.size += chunk.length;
     const out: Uint8Array[] = [];
+    if (this.size < this.needed) return out;
+    const buf = concatBytes(this.chunks);
+    this.chunks = [buf];
     let pos = 0;
-    const view = new DataView(this.buf.buffer, this.buf.byteOffset, this.buf.byteLength);
-    while (pos + 5 <= this.buf.length) {
-      const flag = this.buf[pos]!;
+    this.needed = 5;
+    const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    while (pos + 5 <= buf.length) {
+      const flag = buf[pos]!;
       const len = view.getUint32(pos + 1, false);
       // Checked before waiting for the payload, so it is never buffered.
       if (len > this.maxBytes) {
@@ -1338,15 +1339,19 @@ export class FrameReader {
           `a ${len}-byte gRPC message is over the ${this.maxBytes}-byte limit (maxMessageBytes)`,
         );
       }
-      if (pos + 5 + len > this.buf.length) break;
+      if (pos + 5 + len > buf.length) {
+        this.needed = 5 + len;
+        break;
+      }
       if (flag & 1 && !(flag & 0x80)) {
         throw new ProtobufDecodeError("compressed gRPC frames are not supported");
       }
-      if (flag & 0x80) this.readTrailers(this.buf.subarray(pos + 5, pos + 5 + len));
-      else out.push(this.buf.slice(pos + 5, pos + 5 + len));
+      if (flag & 0x80) this.readTrailers(buf.subarray(pos + 5, pos + 5 + len));
+      else out.push(buf.slice(pos + 5, pos + 5 + len));
       pos += 5 + len;
     }
-    this.buf = this.buf.subarray(pos);
+    this.size = buf.length - pos;
+    this.chunks = this.size > 0 ? [buf.subarray(pos)] : [];
     return out;
   }
 

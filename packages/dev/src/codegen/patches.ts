@@ -138,6 +138,21 @@ export const listRfc6902PatchFiles = async (dir: string): Promise<string[]> => {
     .filter((f) => !skipsFile(skip, f));
 };
 
+/**
+ * The spec schemas the patch files in `dir` ask the converter for (their
+ * `schemas`), in file order, without repeats. Files named by
+ * {@link SKIP_PATCHES_ENV} are left out, so an audit that drops a file
+ * also drops its schemas. Missing dir → `[]`.
+ */
+export const patchSchemas = async (dir: string): Promise<string[]> => {
+  const names: string[] = [];
+  for (const file of await listRfc6902PatchFiles(dir)) {
+    const parsed = JSON.parse(await fs.readFile(file, "utf8")) as PatchFile;
+    for (const name of parsed.schemas ?? []) if (!names.includes(name)) names.push(name);
+  }
+  return names;
+};
+
 export const applyRfc6902Files = async (
   target: unknown,
   files: readonly string[],
