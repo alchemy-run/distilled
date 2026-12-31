@@ -1,0 +1,10 @@
+{
+  "server": {
+    "rex_version": "1.0.2-snapshot.3385",
+    "platform": "darwin_arm64",
+    "commit": "30a756c1735ab1e32824dcab1e76c9988a717c91",
+    "built_at": "2026-12-17T05:02:44Z",
+    "dirty": false,
+    "api_revision": 48
+  }
+}
