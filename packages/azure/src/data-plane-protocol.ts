@@ -138,6 +138,10 @@ const encodeRequest = (
     if (http?.host !== undefined) {
       const host = buildHost(http, unwrapped);
       if (typeof host !== "string") return yield* Effect.fail(host);
+      if (creds !== undefined) {
+        const refused = tokenEndpointError(http.host, host);
+        if (refused !== undefined) return yield* Effect.fail(refused);
+      }
       baseUrl = host;
       fields = withoutHostMembers(http.host, unwrapped);
     }
@@ -708,6 +712,23 @@ const buildHost = (http: HttpTrait, input: unknown): string | InvalidInput => {
     });
   }
   return url.replace(/\/+$/, "");
+};
+
+const LOOPBACK_HOST = /^(localhost|.+\.localhost|127(\.\d+){3}|\[::1\])$/;
+
+const tokenEndpointError = (template: string, baseUrl: string): InvalidInput | undefined => {
+  const url = parseUrl(baseUrl);
+  const safe =
+    url !== undefined &&
+    url.username === "" &&
+    url.password === "" &&
+    (url.protocol === "https:" || (url.protocol === "http:" && LOOPBACK_HOST.test(url.hostname)));
+  if (safe) return undefined;
+  const member = /\{([^}]+)\}/.exec(template)?.[1] ?? "endpoint";
+  return new InvalidInput({
+    member,
+    message: `${member} must be an https URL without a user name or password (http only for localhost); the credentials are only sent there`,
+  });
 };
 
 /** `T.JsonHeader(name)` members of a schema, read once per schema. */
