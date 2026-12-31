@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). The CLI management OpenAPI document omits deployment selection. lib/api.ts defines DeploymentAuthResponse and the requests for production, named and preview deployments. lib/deploymentSelection.ts defines ProjectSelection and reads the bare URL. deploy.ts uses instanceUrl, adminKey and isNewDeployment when claiming a preview. Keep both the input keys and the returned admin keys redacted. Treat deployment kinds as extensible like deployment types in the Management API. In deploy.ts, --preview-create sends reuse: false to claim_preview_deployment and deletes and recreates an existing preview of that name. Send a claim once so a lost response cannot trigger another replacement.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). The CLI management OpenAPI document omits deployment selection. lib/api.ts defines DeploymentAuthResponse and the requests for production, named and preview deployments. lib/deploymentSelection.ts defines ProjectSelection and reads the bare URL. deploy.ts uses instanceUrl, adminKey and isNewDeployment when claiming a preview. Keep both the input keys and the returned admin keys redacted. Treat deployment kinds as extensible like deployment types in the Management API. In deploy.ts, --preview-create sends reuse: false to claim_preview_deployment and deletes and recreates an existing preview of that name. Send a claim once so a lost response cannot trigger another replacement. On 2026-12-31, Convex Cloud returned deploymentId, reference and isDefault from team_and_project for prod, preview, dev and registered local deployments. All three matched the cloud deployment records. For a registered local deployment, deploymentId and reference were null. The team_and_project_for_key response also included deploymentId for restricted prod, preview and dev deploy keys. The CLI uses only a subset of these fields.",
   "patches": [
     {
       "op": "add",
@@ -212,6 +212,21 @@
             "traits": {
               "smithy.api#required": {}
             }
+          },
+          "deploymentId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "isDefault": {
+            "target": "smithy.api#Boolean"
           }
         },
         "traits": {
@@ -309,6 +324,9 @@
             "traits": {
               "smithy.api#required": {}
             }
+          },
+          "deploymentId": {
+            "target": "smithy.api#Integer"
           }
         },
         "traits": {

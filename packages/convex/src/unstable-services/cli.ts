@@ -175,6 +175,12 @@ export interface CheckExistingDevDeploymentRequest {
 export type DevDeploymentStatus = "Exists" | "DoesNotExist";
 export interface CheckExistingDevDeploymentResponse {
   kind: DevDeploymentStatus;
+  deploymentName?: string | undefined;
+  url?: string | undefined;
+  adminKey?: Redacted.Redacted<string> | undefined;
+  reference?: string | null | undefined;
+  isDefault?: boolean | undefined;
+  deploymentType?: DeploymentKind | undefined;
 }
 export interface CheckOptInsRequest {}
 export interface PendingOptIn {
@@ -332,6 +338,9 @@ export interface GetDeploymentTeamAndProjectResponse {
   project: string;
   teamId: number;
   projectId: number;
+  deploymentId?: number | null | undefined;
+  reference?: string | null | undefined;
+  isDefault?: boolean | undefined;
 }
 export interface GetDeploymentUrlForKeyRequest {
   deployKey: Redacted.Redacted<string>;
@@ -438,6 +447,7 @@ export interface GetTeamAndProjectForKeyResponse {
   projectId: number;
   reference: string | null;
   isDefault: boolean;
+  deploymentId?: number | undefined;
 }
 export interface GetTeamsForMemberRequest {}
 export type ManagedByCase0 = "vercel";
@@ -702,7 +712,7 @@ export const checkExistingDevDeployment: API.OperationMethod<
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CheckExistingDevDeploymentRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CheckExistingDevDeploymentResponse>,
+  output: __S(1, __c0, 1) as any as S.Schema<CheckExistingDevDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -718,8 +728,8 @@ export const checkOptIns: API.OperationMethod<
   CheckOptInsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CheckOptInsRequest>,
-  output: __S(19, __c2, 3) as any as S.Schema<CheckOptInsResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<CheckOptInsRequest>,
+  output: __S(11, __c1, 3) as any as S.Schema<CheckOptInsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -736,8 +746,8 @@ export const checkProjectEnvironmentHealth: API.OperationMethod<
   CheckProjectEnvironmentHealthError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CheckProjectEnvironmentHealthRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<CheckProjectEnvironmentHealthRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -754,8 +764,8 @@ export const claimPreviewDeployment: API.OperationMethod<
   ClaimPreviewDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ClaimPreviewDeploymentRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<ClaimPreviewDeploymentResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<ClaimPreviewDeploymentRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<ClaimPreviewDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -773,8 +783,8 @@ export const deleteProjectEnvironment: API.OperationMethod<
   DeleteProjectEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteProjectEnvironmentRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectEnvironmentResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteProjectEnvironmentRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<DeleteProjectEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -791,8 +801,8 @@ export const deleteWorkosEnvironment: API.OperationMethod<
   DeleteWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DeleteWorkosEnvironmentRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DeleteWorkOSEnvironmentResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<DeleteWorkosEnvironmentRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<DeleteWorkOSEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -809,8 +819,8 @@ export const disconnectWorkosTeam: API.OperationMethod<
   DisconnectWorkosTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DisconnectWorkosTeamRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<DisconnectWorkOSTeamResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<DisconnectWorkosTeamRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<DisconnectWorkOSTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -827,8 +837,8 @@ export const exchangeDeviceCode: API.OperationMethod<
   ExchangeDeviceCodeError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ExchangeDeviceCodeRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<ExchangeDeviceCodeResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<ExchangeDeviceCodeRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<ExchangeDeviceCodeResponse>,
   errors: [AuthorizationPending],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -846,8 +856,8 @@ export const exchangeVercelToken: API.OperationMethod<
   ExchangeVercelTokenError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ExchangeVercelTokenRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<ExchangeVercelTokenResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ExchangeVercelTokenRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<ExchangeVercelTokenResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -864,8 +874,8 @@ export const getAgentSkills: API.OperationMethod<
   GetAgentSkillsError,
   PublicCliContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetAgentSkillsRequest>,
-  output: __S(101, __c12, 5) as any as S.Schema<GetAgentSkillsResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetAgentSkillsRequest>,
+  output: __S(93, __c11, 5) as any as S.Schema<GetAgentSkillsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexPublicCliProtocol,
@@ -1134,7 +1144,7 @@ export const getWorkosEnvironmentHealth: API.OperationMethod<
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<GetWorkosEnvironmentHealthRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
   errors: [DeploymentNotFound, WorkOSEnvironmentNotProvisioned],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1422,19 +1432,21 @@ function __c0(j: number): any {
           projectSlug: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/api/deployment/existing_dev", code: 200 })),
       ).annotate({ identifier: "CheckExistingDevDeploymentRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
+          deploymentName: S.optional(S.String),
+          url: S.optional(S.String),
+          adminKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          reference: S.optional(S.NullOr(S.String)),
+          isDefault: S.optional(S.Boolean),
+          deploymentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckExistingDevDeploymentResponse" });
   }
 }
-function __c2(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1448,16 +1460,16 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "PendingOptIn" });
     case 2:
-      return S.Array(__S(17, __c2, 1));
+      return S.Array(__S(9, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          optInsToAccept: __S(18, __c2, 2),
+          optInsToAccept: __S(10, __c1, 2),
         }),
       ).annotate({ identifier: "CheckOptInsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1474,7 +1486,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CheckProjectEnvironmentHealthRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1486,7 +1498,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "WorkOSEnvironmentHealthResponse" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1508,7 +1520,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ClaimPreviewDeploymentResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1521,7 +1533,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteProjectEnvironmentRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1533,7 +1545,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteProjectEnvironmentResponse" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1543,7 +1555,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteWorkosEnvironmentRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1560,7 +1572,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DisconnectWorkOSTeamResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1591,7 +1603,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ExchangeDeviceCodeResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1608,7 +1620,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ExchangeVercelTokenResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1633,26 +1645,36 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "DeletedSkillStatus" });
     case 2:
-      return S.Union([__S(8, __c1, 0), __S(97, __c12, 1)]);
+      return S.Union([__S(96, __c12, 0), __S(89, __c11, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           skillName: S.String,
-          status: __S(98, __c12, 2),
+          status: __S(90, __c11, 2),
           hash: S.String,
           lastSeenRepoSha: S.String,
           lastSeenAt: S.Number,
         }),
       ).annotate({ identifier: "SkillEntry" });
     case 4:
-      return S.Array(__S(99, __c12, 3));
+      return S.Array(__S(91, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           latestRepoSha: S.NullOr(S.String),
-          skills: __S(100, __c12, 4),
+          skills: __S(92, __c11, 4),
         }),
       ).annotate({ identifier: "GetAgentSkillsResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+        }),
+      ).annotate({ identifier: "ActiveSkillStatus" });
   }
 }
 function __c13(j: number): any {
@@ -1755,6 +1777,9 @@ function __c17(j: number): any {
           project: S.String,
           teamId: S.Number,
           projectId: S.Number,
+          deploymentId: S.optional(S.NullOr(S.Number)),
+          reference: S.optional(S.NullOr(S.String)),
+          isDefault: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetDeploymentTeamAndProjectResponse" });
   }
@@ -1841,7 +1866,7 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalProjects: __S(8, __c1, 0),
+          totalProjects: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "GetLocalDeploymentFeatureMetadataResponse" });
   }
@@ -2006,6 +2031,7 @@ function __c27(j: number): any {
           projectId: S.Number,
           reference: S.NullOr(S.String),
           isDefault: S.Boolean,
+          deploymentId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetTeamAndProjectForKeyResponse" });
   }

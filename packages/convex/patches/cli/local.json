@@ -1,5 +1,5 @@
 {
-  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/localDeployment/bigBrain.ts and lib/localDeployment/dashboard.ts send these local project and optional event requests. The CLI management spec omits them. Self-hosted dashboard events can run without a Convex login. The CLI bigBrainFetch helper adds Authorization only if present. The CLI declares eventFields as an optional Record<string, unknown>. lib/localDeployment/dashboard.ts uses the same persistent anonymous identifier as CLI login. Mark selfHostedUuid sensitive too. In lib/localDeployment the CLI can register a deployment with instanceName set to null. The self-hosted event includes the installation identifier, not a unique event ID. Send each once by default to avoid repeating a registration or recording an event twice after a lost reply.",
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/localDeployment/bigBrain.ts and lib/localDeployment/dashboard.ts send these local project and optional event requests. The CLI management spec omits them. Self-hosted dashboard events can run without a Convex login. The CLI bigBrainFetch helper adds Authorization only if present. The CLI declares eventFields as an optional Record<string, unknown>. lib/localDeployment/dashboard.ts uses the same persistent anonymous identifier as CLI login. Mark selfHostedUuid sensitive too. In lib/localDeployment the CLI can register a deployment with instanceName set to null. The self-hosted event includes the installation identifier, not a unique event ID. Send each once by default to avoid repeating a registration or recording an event twice after a lost reply. On 2026-12-31, Convex Cloud returned just kind from POST /api/deployment/existing_dev before a dev deployment existed. After provisioning it, the same request also returned the deployment authorization fields. The CLI only reads kind. Treat the returned admin key as sensitive, as in AuthorizeProd.",
   "patches": [
     {
       "op": "add",
@@ -99,6 +99,30 @@
             "traits": {
               "smithy.api#required": {}
             }
+          },
+          "deploymentName": {
+            "target": "smithy.api#String"
+          },
+          "url": {
+            "target": "smithy.api#String"
+          },
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "isDefault": {
+            "target": "smithy.api#Boolean"
+          },
+          "deploymentType": {
+            "target": "com.convex.cli#DeploymentKind"
           }
         },
         "traits": {

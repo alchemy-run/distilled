@@ -1632,7 +1632,9 @@ export interface RestoreFromCloudBackupRequest {
   deploymentId: number;
   id: number;
 }
-export interface RestoreFromCloudBackupResponse {}
+export interface RestoreFromCloudBackupResponse {
+  importId: string;
+}
 export interface ResumeOrbSubscriptionRequest {
   teamId: number;
 }
@@ -3664,7 +3666,7 @@ export const restoreFromCloudBackup: API.OperationMethod<
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<RestoreFromCloudBackupRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<RestoreFromCloudBackupResponse>,
+  output: __S(193, __c12, 1) as any as S.Schema<RestoreFromCloudBackupResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -4312,6 +4314,12 @@ function __c12(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RestoreFromCloudBackupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          importId: S.String,
+        }),
+      ).annotate({ identifier: "RestoreFromCloudBackupResponse" });
   }
 }
 function __c13(j: number): any {
