@@ -1,5 +1,5 @@
 {
-  "description": "Convex Cloud, 2026-12-30. Authorizing a missing preview returned 404 PreviewNotFound. After project deletion, the same request returned 404 ProjectNotFound. Deployment lookup and WorkOS environment health then returned 404 DeploymentNotFound. Before deletion, a deployment without WorkOS returned 400 WorkOSEnvironmentNotProvisioned.",
+  "description": "Convex Cloud, 2026-12-30. Authorizing a missing preview returned 404 PreviewNotFound. After project deletion, the same request returned 404 ProjectNotFound. Deployment lookup and WorkOS environment health then returned 404 DeploymentNotFound. Before deletion, a deployment without WorkOS returned 400 WorkOSEnvironmentNotProvisioned. On 2026-12-31, reading a missing WorkOS project environment and checking its health both returned 404 EnvironmentNotFound.",
   "patches": [
     {
       "op": "add",
@@ -18,6 +18,30 @@
             {
               "body": {
                 "/code": "DeploymentNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#EnvironmentNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/code": "EnvironmentNotFound"
               }
             }
           ]
@@ -107,10 +131,28 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.convex.cli#CheckProjectEnvironmentHealth/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#EnvironmentNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.convex.cli#GetDeploymentTeamAndProject/errors",
       "value": [
         {
           "target": "com.convex.cli#DeploymentNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetProjectWorkosEnvironment/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#EnvironmentNotFound"
         }
       ]
     },

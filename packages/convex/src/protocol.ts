@@ -155,7 +155,7 @@ const adminRest = /*@__PURE__*/ restProtocol({
 
 export const ConvexAdminProtocol: typeof adminRest = {
   // Use core's encode/send/decode path so calls and API.encodeRequest validate alike.
-  decode: adminRest.decode,
+  decode: (args) => adminRest.decode(args),
   encode(args) {
     const { input, inputAst } = args;
     // Convex silently returns all logs if it receives only half a request ID.

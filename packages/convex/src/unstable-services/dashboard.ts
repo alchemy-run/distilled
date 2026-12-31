@@ -27,6 +27,54 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export class AuditLogsDisabled
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AuditLogsDisabled>()("AuditLogsDisabled", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "AuditLogsDisabled" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class CannotMoveProjectAcrossFreeTeams
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<CannotMoveProjectAcrossFreeTeams>()(
+      "CannotMoveProjectAcrossFreeTeams",
+      {
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/code": "CannotMoveProjectAcrossFreeTeams" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class CouponNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<CouponNotFound>()("CouponNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404, body: { "/code": "CouponNotFound" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class DeploymentNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<DeploymentNotFound>()("DeploymentNotFound", {
@@ -57,6 +105,66 @@ export class DirectoryNotConfigured
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class EnvironmentNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<EnvironmentNotFound>()("EnvironmentNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404, body: { "/code": "EnvironmentNotFound" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class InvalidUsageStateChange
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidUsageStateChange>()("InvalidUsageStateChange", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/code": "InvalidUsageStateChange" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class NoSubscriptionForTeam
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NoSubscriptionForTeam>()("NoSubscriptionForTeam", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/code": "NoSubscriptionForTeam" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class NotAllowed
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotAllowed>()("NotAllowed", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "NotAllowed" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class ProjectNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<ProjectNotFound>()("ProjectNotFound", {
@@ -65,6 +173,84 @@ export class ProjectNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withNotFoundError),
     [{ body: { "/code": "ProjectNotFound" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class ScheduledBackupsDisabled
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScheduledBackupsDisabled>()("ScheduledBackupsDisabled", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/code": "ScheduledBackupsDisabled" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class ServiceAccountCannotManageTeam
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ServiceAccountCannotManageTeam>()(
+      "ServiceAccountCannotManageTeam",
+      {
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "ServiceAccountCannotManageTeam" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class TooManyTeams
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<TooManyTeams>()("TooManyTeams", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "TooManyTeams" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class UnknownIntegration
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UnknownIntegration>()("UnknownIntegration", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404, body: { "/code": "UnknownIntegration" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class UsageAccessDenied
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UsageAccessDenied>()("UsageAccessDenied", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/code": "UsageAccessDenied" } }],
   )
 {
   declare readonly message: string;
@@ -83,6 +269,21 @@ export class WorkOSEnvironmentNotProvisioned
       },
     ).pipe(C.withBadRequestError),
     [{ body: { "/code": "WorkOSEnvironmentNotProvisioned" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class WorkOSSessionRequired
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<WorkOSSessionRequired>()("WorkOSSessionRequired", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "WorkOSSessionRequired" } }],
   )
 {
   declare readonly message: string;
@@ -1786,8 +1987,8 @@ export const acceptDashboardOptIns: API.OperationMethod<
   AcceptDashboardOptInsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1185, __c74, 1) as any as S.Schema<AcceptDashboardOptInsRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<AcceptDashboardOptInsResponse>,
+  input: __S(753, __c47, 1) as any as S.Schema<AcceptDashboardOptInsRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<AcceptDashboardOptInsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1803,8 +2004,8 @@ export const acceptInvitation: API.OperationMethod<
   AcceptInvitationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<AcceptInvitationRequest>,
-  output: __S(1442, __c90, 2) as any as S.Schema<TeamResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<AcceptInvitationRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<TeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1821,8 +2022,8 @@ export const applyReferralCode: API.OperationMethod<
   ApplyReferralCodeError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<ApplyReferralCodeRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<ApplyReferralCodeResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ApplyReferralCodeRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<ApplyReferralCodeResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1838,8 +2039,8 @@ export const authorizeApp: API.OperationMethod<
   AuthorizeAppError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<AuthorizeAppRequest>,
-  output: __S(1921, __c120, 1) as any as S.Schema<AuthorizeCodeResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<AuthorizeAppRequest>,
+  output: __S(849, __c53, 1) as any as S.Schema<AuthorizeCodeResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1857,8 +2058,8 @@ export const authorizeDevice: API.OperationMethod<
   AuthorizeDeviceError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<AuthorizeDeviceRequest>,
-  output: __S(2113, __c132, 1) as any as S.Schema<AuthorizeResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<AuthorizeDeviceRequest>,
+  output: __S(865, __c54, 1) as any as S.Schema<AuthorizeResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1875,8 +2076,8 @@ export const authorizeDiscordAccount: API.OperationMethod<
   AuthorizeDiscordAccountError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<AuthorizeDiscordAccountRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<AuthorizeDiscordAccountResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<AuthorizeDiscordAccountRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<AuthorizeDiscordAccountResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1893,8 +2094,8 @@ export const cancelCloudBackup: API.OperationMethod<
   CancelCloudBackupError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CancelCloudBackupRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CancelCloudBackupResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<CancelCloudBackupRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<CancelCloudBackupResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1910,8 +2111,8 @@ export const cancelOrbSubscription: API.OperationMethod<
   CancelOrbSubscriptionError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<CancelOrbSubscriptionRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<CancelOrbSubscriptionResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<CancelOrbSubscriptionRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<CancelOrbSubscriptionResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1927,8 +2128,8 @@ export const changeSubscriptionPlan: API.OperationMethod<
   ChangeSubscriptionPlanError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<ChangeSubscriptionPlanRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<ChangeSubscriptionPlanResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<ChangeSubscriptionPlanRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<ChangeSubscriptionPlanResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1945,8 +2146,8 @@ export const checkOauthApp: API.OperationMethod<
   CheckOauthAppError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CheckOauthAppRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<OauthAppResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<CheckOauthAppRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<OauthAppResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1955,7 +2156,7 @@ export const checkOauthApp: API.OperationMethod<
   span: "CheckOauthApp",
 }));
 
-export type CheckProjectEnvironmentHealthError = ConvexOpError;
+export type CheckProjectEnvironmentHealthError = EnvironmentNotFound | ConvexOpError;
 /** Check the health of a project WorkOS environment. Returns HTTP error on failure. */
 export const checkProjectEnvironmentHealth: API.OperationMethod<
   CheckProjectEnvironmentHealthRequest,
@@ -1963,9 +2164,9 @@ export const checkProjectEnvironmentHealth: API.OperationMethod<
   CheckProjectEnvironmentHealthError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<CheckProjectEnvironmentHealthRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
-  errors: [],
+  input: __S(992, __c62, 0) as any as S.Schema<CheckProjectEnvironmentHealthRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
+  errors: [EnvironmentNotFound],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -1980,8 +2181,8 @@ export const completeIntegrationAuthorization: API.OperationMethod<
   CompleteIntegrationAuthorizationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<CompleteIntegrationAuthorizationRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<CompleteIntegrationAuthorizationResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<CompleteIntegrationAuthorizationRequest>,
+  output: __S(1025, __c64, 1) as any as S.Schema<CompleteIntegrationAuthorizationResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -1991,16 +2192,16 @@ export const completeIntegrationAuthorization: API.OperationMethod<
   retryPolicy: { maxAttempts: 1 },
 }));
 
-export type ConfigurePeriodicBackupError = ConvexOpError;
+export type ConfigurePeriodicBackupError = ScheduledBackupsDisabled | ConvexOpError;
 export const configurePeriodicBackup: API.OperationMethod<
   ConfigurePeriodicBackupRequest,
   ConfigurePeriodicBackupResponse,
   ConfigurePeriodicBackupError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<ConfigurePeriodicBackupRequest>,
-  output: __S(689, __c43, 1) as any as S.Schema<ConfigurePeriodicBackupResponse>,
-  errors: [],
+  input: __S(1040, __c65, 0) as any as S.Schema<ConfigurePeriodicBackupRequest>,
+  output: __S(1057, __c66, 1) as any as S.Schema<ConfigurePeriodicBackupResponse>,
+  errors: [ScheduledBackupsDisabled],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2015,8 +2216,8 @@ export const createProfileEmail: API.OperationMethod<
   CreateProfileEmailError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<CreateProfileEmailRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<CreateProfileEmailResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<CreateProfileEmailRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<CreateProfileEmailResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2033,8 +2234,8 @@ export const createProjectAndProvisionDeployment: API.OperationMethod<
   CreateProjectAndProvisionDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<CreateProjectAndProvisionDeploymentRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<CreateProjectResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<CreateProjectAndProvisionDeploymentRequest>,
+  output: __S(1089, __c68, 1) as any as S.Schema<CreateProjectResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2051,8 +2252,8 @@ export const createSetupIntent: API.OperationMethod<
   CreateSetupIntentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<CreateSetupIntentRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<SetupIntentResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<CreateSetupIntentRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<SetupIntentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2069,8 +2270,8 @@ export const createSubscription: API.OperationMethod<
   CreateSubscriptionError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<CreateSubscriptionRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<CreateSubscriptionResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<CreateSubscriptionRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<CreateSubscriptionResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2080,16 +2281,16 @@ export const createSubscription: API.OperationMethod<
   retryPolicy: { maxAttempts: 1 },
 }));
 
-export type CreateTeamError = ConvexOpError;
+export type CreateTeamError = TooManyTeams | ConvexOpError;
 export const createTeam: API.OperationMethod<
   CreateTeamRequest,
   TeamResponse,
   CreateTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<CreateTeamRequest>,
-  output: __S(1442, __c90, 2) as any as S.Schema<TeamResponse>,
-  errors: [],
+  input: __S(1152, __c72, 0) as any as S.Schema<CreateTeamRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<TeamResponse>,
+  errors: [TooManyTeams],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2105,8 +2306,8 @@ export const deleteAccessToken: API.OperationMethod<
   DeleteAccessTokenError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<DeleteAccessTokenRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DeleteAccessTokenResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<DeleteAccessTokenRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteAccessTokenResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2122,8 +2323,8 @@ export const deleteAccount: API.OperationMethod<
   DeleteAccountError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<DeleteAccountRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DeleteAccountResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<DeleteAccountRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteAccountResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2139,8 +2340,8 @@ export const deleteCloudBackup: API.OperationMethod<
   DeleteCloudBackupError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<DeleteCloudBackupRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DeleteCloudBackupResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<DeleteCloudBackupRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteCloudBackupResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2156,8 +2357,8 @@ export const deleteDashboardProjects: API.OperationMethod<
   DeleteDashboardProjectsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<DeleteDashboardProjectsRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DeleteDashboardProjectsResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<DeleteDashboardProjectsRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteDashboardProjectsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2173,8 +2374,8 @@ export const deleteGroupRoleMapping: API.OperationMethod<
   DeleteGroupRoleMappingError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<DeleteGroupRoleMappingRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DeleteGroupRoleMappingResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<DeleteGroupRoleMappingRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteGroupRoleMappingResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2190,8 +2391,8 @@ export const deleteOauthApp: API.OperationMethod<
   DeleteOauthAppError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<DeleteOauthAppRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DeleteOauthAppResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<DeleteOauthAppRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteOauthAppResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2207,8 +2408,8 @@ export const deleteProfileEmail: API.OperationMethod<
   DeleteProfileEmailError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<DeleteProfileEmailRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DeleteProfileEmailResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<DeleteProfileEmailRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteProfileEmailResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2225,8 +2426,8 @@ export const deleteProjectEnvironment: API.OperationMethod<
   DeleteProjectEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<DeleteProjectEnvironmentRequest>,
-  output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectEnvironmentResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<DeleteProjectEnvironmentRequest>,
+  output: __S(1312, __c82, 0) as any as S.Schema<DeleteProjectEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2242,8 +2443,8 @@ export const deleteTeam: API.OperationMethod<
   DeleteTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<DeleteTeamRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DeleteTeamResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<DeleteTeamRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2259,8 +2460,8 @@ export const deleteTeamDomain: API.OperationMethod<
   DeleteTeamDomainError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<DeleteTeamDomainRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DeleteTeamDomainResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<DeleteTeamDomainRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DeleteTeamDomainResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2277,8 +2478,8 @@ export const deleteWorkosEnvironment: API.OperationMethod<
   DeleteWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<DeleteWorkosEnvironmentRequest>,
-  output: __S(944, __c59, 0) as any as S.Schema<DeleteWorkOSEnvironmentResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<DeleteWorkosEnvironmentRequest>,
+  output: __S(1312, __c82, 0) as any as S.Schema<DeleteWorkOSEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2294,8 +2495,8 @@ export const disableDirectorySync: API.OperationMethod<
   DisableDirectorySyncError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<DisableDirectorySyncRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DisableDirectorySyncResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<DisableDirectorySyncRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DisableDirectorySyncResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2304,16 +2505,16 @@ export const disableDirectorySync: API.OperationMethod<
   span: "DisableDirectorySync",
 }));
 
-export type DisablePeriodicBackupError = ConvexOpError;
+export type DisablePeriodicBackupError = ScheduledBackupsDisabled | ConvexOpError;
 export const disablePeriodicBackup: API.OperationMethod<
   DisablePeriodicBackupRequest,
   DisablePeriodicBackupResponse,
   DisablePeriodicBackupError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<DisablePeriodicBackupRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DisablePeriodicBackupResponse>,
-  errors: [],
+  input: __S(1392, __c87, 0) as any as S.Schema<DisablePeriodicBackupRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DisablePeriodicBackupResponse>,
+  errors: [ScheduledBackupsDisabled],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2328,8 +2529,8 @@ export const disableSso: API.OperationMethod<
   DisableSsoError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<DisableSsoRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<DisableSsoResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<DisableSsoRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<DisableSsoResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2346,8 +2547,8 @@ export const disconnectWorkosTeam: API.OperationMethod<
   DisconnectWorkosTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<DisconnectWorkosTeamRequest>,
-  output: __S(1057, __c66, 1) as any as S.Schema<DisconnectWorkOSTeamResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<DisconnectWorkosTeamRequest>,
+  output: __S(1425, __c89, 1) as any as S.Schema<DisconnectWorkOSTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2363,8 +2564,8 @@ export const enableDirectorySync: API.OperationMethod<
   EnableDirectorySyncError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<EnableDirectorySyncRequest>,
-  output: __S(1089, __c68, 1) as any as S.Schema<DirectorySyncResponse>,
+  input: __S(1440, __c90, 0) as any as S.Schema<EnableDirectorySyncRequest>,
+  output: __S(1457, __c91, 1) as any as S.Schema<DirectorySyncResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2380,8 +2581,8 @@ export const enableSso: API.OperationMethod<
   EnableSsoError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<EnableSsoRequest>,
-  output: __S(1122, __c70, 2) as any as S.Schema<SSOOrganizationResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<EnableSsoRequest>,
+  output: __S(1490, __c93, 2) as any as S.Schema<SSOOrganizationResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2397,8 +2598,8 @@ export const generateDirectorySyncConfigurationLink: API.OperationMethod<
   GenerateDirectorySyncConfigurationLinkError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<GenerateDirectorySyncConfigurationLinkRequest>,
-  output: __S(1168, __c73, 0) as any as S.Schema<GenerateDirectorySyncConfigurationLinkResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<GenerateDirectorySyncConfigurationLinkRequest>,
+  output: __S(1536, __c96, 0) as any as S.Schema<GenerateDirectorySyncConfigurationLinkResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2415,8 +2616,8 @@ export const generateDomainPortalLink: API.OperationMethod<
   GenerateDomainPortalLinkError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<GenerateDomainPortalLinkRequest>,
-  output: __S(1168, __c73, 0) as any as S.Schema<GenerateDomainPortalLinkResponse>,
+  input: __S(1552, __c97, 0) as any as S.Schema<GenerateDomainPortalLinkRequest>,
+  output: __S(1536, __c96, 0) as any as S.Schema<GenerateDomainPortalLinkResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2433,8 +2634,8 @@ export const generateSsoConfigurationLink: API.OperationMethod<
   GenerateSsoConfigurationLinkError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<GenerateSsoConfigurationLinkRequest>,
-  output: __S(1168, __c73, 0) as any as S.Schema<GenerateSSOConfigurationLinkResponse>,
+  input: __S(1568, __c98, 0) as any as S.Schema<GenerateSsoConfigurationLinkRequest>,
+  output: __S(1536, __c96, 0) as any as S.Schema<GenerateSSOConfigurationLinkResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2444,7 +2645,7 @@ export const generateSsoConfigurationLink: API.OperationMethod<
   retryPolicy: { maxAttempts: 1 },
 }));
 
-export type GetAuditLogEventsError = ConvexOpError;
+export type GetAuditLogEventsError = AuditLogsDisabled | ConvexOpError;
 export const getAuditLogEvents: API.PaginatedOperationMethod<
   GetAuditLogEventsRequest,
   AuditLogResponse,
@@ -2453,9 +2654,9 @@ export const getAuditLogEvents: API.PaginatedOperationMethod<
   AuditLogEventResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1264, __c79, 0) as any as S.Schema<GetAuditLogEventsRequest>,
-    output: __S(1276, __c79, 12) as any as S.Schema<AuditLogResponse>,
-    errors: [],
+    input: __S(1584, __c99, 0) as any as S.Schema<GetAuditLogEventsRequest>,
+    output: __S(1596, __c99, 12) as any as S.Schema<AuditLogResponse>,
+    errors: [AuditLogsDisabled],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexCliProtocol,
     retry: Retry.Retry,
@@ -2480,8 +2681,8 @@ export const getAvailableWorkosTeamEmails: API.OperationMethod<
   GetAvailableWorkosTeamEmailsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<GetAvailableWorkosTeamEmailsRequest>,
-  output: __S(1281, __c80, 1) as any as S.Schema<AvailableWorkOSTeamEmailsResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<GetAvailableWorkosTeamEmailsRequest>,
+  output: __S(1601, __c100, 1) as any as S.Schema<AvailableWorkOSTeamEmailsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2497,8 +2698,8 @@ export const getCloudBackup: API.OperationMethod<
   GetCloudBackupError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<GetCloudBackupRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<CloudBackupResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<GetCloudBackupRequest>,
+  output: __S(1632, __c102, 0) as any as S.Schema<CloudBackupResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2507,16 +2708,16 @@ export const getCloudBackup: API.OperationMethod<
   span: "GetCloudBackup",
 }));
 
-export type GetCurrentSpendError = ConvexOpError;
+export type GetCurrentSpendError = NoSubscriptionForTeam | ConvexOpError;
 export const getCurrentSpend: API.OperationMethod<
   GetCurrentSpendRequest,
   GetCurrentSpendResponse,
   GetCurrentSpendError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<GetCurrentSpendRequest>,
-  output: __S(1329, __c83, 1) as any as S.Schema<GetCurrentSpendResponse>,
-  errors: [],
+  input: __S(1648, __c103, 0) as any as S.Schema<GetCurrentSpendRequest>,
+  output: __S(1649, __c103, 1) as any as S.Schema<GetCurrentSpendResponse>,
+  errors: [NoSubscriptionForTeam],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2524,16 +2725,16 @@ export const getCurrentSpend: API.OperationMethod<
   span: "GetCurrentSpend",
 }));
 
-export type GetDashboardOptInsError = ConvexOpError;
+export type GetDashboardOptInsError = WorkOSSessionRequired | ConvexOpError;
 export const getDashboardOptIns: API.OperationMethod<
   GetDashboardOptInsRequest,
   GetOptInsResponse,
   GetDashboardOptInsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<GetDashboardOptInsRequest>,
-  output: __S(1345, __c84, 1) as any as S.Schema<GetOptInsResponse>,
-  errors: [],
+  input: __S(1664, __c104, 0) as any as S.Schema<GetDashboardOptInsRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<GetOptInsResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2548,8 +2749,8 @@ export const getDeploymentWorkosEnvironment: API.OperationMethod<
   GetDeploymentWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<GetDeploymentWorkosEnvironmentRequest>,
-  output: __S(1379, __c86, 3) as any as S.Schema<DeploymentWorkOSEnvironmentResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<GetDeploymentWorkosEnvironmentRequest>,
+  output: __S(1699, __c106, 3) as any as S.Schema<DeploymentWorkOSEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2558,16 +2759,16 @@ export const getDeploymentWorkosEnvironment: API.OperationMethod<
   span: "GetDeploymentWorkosEnvironment",
 }));
 
-export type GetDirectorySyncError = ConvexOpError;
+export type GetDirectorySyncError = NotAllowed | ConvexOpError;
 export const getDirectorySync: API.OperationMethod<
   GetDirectorySyncRequest,
   DirectorySyncResponse,
   GetDirectorySyncError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<GetDirectorySyncRequest>,
-  output: __S(1089, __c68, 1) as any as S.Schema<DirectorySyncResponse>,
-  errors: [],
+  input: __S(1712, __c107, 0) as any as S.Schema<GetDirectorySyncRequest>,
+  output: __S(1457, __c91, 1) as any as S.Schema<DirectorySyncResponse>,
+  errors: [NotAllowed],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2575,16 +2776,16 @@ export const getDirectorySync: API.OperationMethod<
   span: "GetDirectorySync",
 }));
 
-export type GetDiscordAccountsError = ConvexOpError;
+export type GetDiscordAccountsError = WorkOSSessionRequired | ConvexOpError;
 export const getDiscordAccounts: API.OperationMethod<
   GetDiscordAccountsRequest,
   DiscordAccountsResponse,
   GetDiscordAccountsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<GetDiscordAccountsRequest>,
-  output: __S(1412, __c88, 4) as any as S.Schema<DiscordAccountsResponse>,
-  errors: [],
+  input: __S(1728, __c108, 0) as any as S.Schema<GetDiscordAccountsRequest>,
+  output: __S(1732, __c108, 4) as any as S.Schema<DiscordAccountsResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2592,16 +2793,16 @@ export const getDiscordAccounts: API.OperationMethod<
   span: "GetDiscordAccounts",
 }));
 
-export type GetDiscordLoginUrlError = ConvexOpError;
+export type GetDiscordLoginUrlError = WorkOSSessionRequired | ConvexOpError;
 export const getDiscordLoginUrl: API.OperationMethod<
   GetDiscordLoginUrlRequest,
   DiscordLoginUrlResponse,
   GetDiscordLoginUrlError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<GetDiscordLoginUrlRequest>,
-  output: __S(1457, __c91, 1) as any as S.Schema<DiscordLoginUrlResponse>,
-  errors: [],
+  input: __S(1744, __c109, 0) as any as S.Schema<GetDiscordLoginUrlRequest>,
+  output: __S(1745, __c109, 1) as any as S.Schema<DiscordLoginUrlResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2609,16 +2810,16 @@ export const getDiscordLoginUrl: API.OperationMethod<
   span: "GetDiscordLoginUrl",
 }));
 
-export type GetDiscountedPlanError = ConvexOpError;
+export type GetDiscountedPlanError = CouponNotFound | ConvexOpError;
 export const getDiscountedPlan: API.OperationMethod<
   GetDiscountedPlanRequest,
   DiscountedPlanResponse,
   GetDiscountedPlanError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<GetDiscountedPlanRequest>,
-  output: __S(1473, __c92, 1) as any as S.Schema<DiscountedPlanResponse>,
-  errors: [],
+  input: __S(1760, __c110, 0) as any as S.Schema<GetDiscountedPlanRequest>,
+  output: __S(1761, __c110, 1) as any as S.Schema<DiscountedPlanResponse>,
+  errors: [CouponNotFound],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2634,8 +2835,8 @@ export const getHasAssociatedWorkosTeam: API.OperationMethod<
   GetHasAssociatedWorkosTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<GetHasAssociatedWorkosTeamRequest>,
-  output: __S(1489, __c93, 1) as any as S.Schema<HasAssociatedWorkOSTeamResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<GetHasAssociatedWorkosTeamRequest>,
+  output: __S(1777, __c111, 1) as any as S.Schema<HasAssociatedWorkOSTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2651,8 +2852,8 @@ export const getLocalDeploymentAuthDashboard: API.OperationMethod<
   GetLocalDeploymentAuthDashboardError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<GetLocalDeploymentAuthDashboardRequest>,
-  output: __S(1505, __c94, 1) as any as S.Schema<LocalDeploymentAuthResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<GetLocalDeploymentAuthDashboardRequest>,
+  output: __S(1793, __c112, 1) as any as S.Schema<LocalDeploymentAuthResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2661,16 +2862,16 @@ export const getLocalDeploymentAuthDashboard: API.OperationMethod<
   span: "GetLocalDeploymentAuthDashboard",
 }));
 
-export type GetMemberDataError = ConvexOpError;
+export type GetMemberDataError = WorkOSSessionRequired | ConvexOpError;
 export const getMemberData: API.OperationMethod<
   GetMemberDataRequest,
   MemberDataResponse,
   GetMemberDataError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<GetMemberDataRequest>,
-  output: __S(1525, __c95, 5) as any as S.Schema<MemberDataResponse>,
-  errors: [],
+  input: __S(1808, __c113, 0) as any as S.Schema<GetMemberDataRequest>,
+  output: __S(1813, __c113, 5) as any as S.Schema<MemberDataResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2678,16 +2879,16 @@ export const getMemberData: API.OperationMethod<
   span: "GetMemberData",
 }));
 
-export type GetMfaStatusError = ConvexOpError;
+export type GetMfaStatusError = WorkOSSessionRequired | ConvexOpError;
 export const getMfaStatus: API.OperationMethod<
   GetMfaStatusRequest,
   MfaStatusResponse,
   GetMfaStatusError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<GetMfaStatusRequest>,
-  output: __S(1617, __c101, 1) as any as S.Schema<MfaStatusResponse>,
-  errors: [],
+  input: __S(1904, __c119, 0) as any as S.Schema<GetMfaStatusRequest>,
+  output: __S(1905, __c119, 1) as any as S.Schema<MfaStatusResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2702,8 +2903,8 @@ export const getOrbSubscription: API.OperationMethod<
   GetOrbSubscriptionError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<GetOrbSubscriptionRequest>,
-  output: __S(1637, __c102, 5) as any as S.Schema<GetOrbSubscriptionResponse>,
+  input: __S(1920, __c120, 0) as any as S.Schema<GetOrbSubscriptionRequest>,
+  output: __S(1925, __c120, 5) as any as S.Schema<GetOrbSubscriptionResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2720,8 +2921,8 @@ export const getOrProvisionWorkosEnvironment: API.OperationMethod<
   GetOrProvisionWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<GetOrProvisionWorkosEnvironmentRequest>,
-  output: __S(1665, __c104, 1) as any as S.Schema<ProvisionEnvironmentResponse>,
+  input: __S(1952, __c122, 0) as any as S.Schema<GetOrProvisionWorkosEnvironmentRequest>,
+  output: __S(1953, __c122, 1) as any as S.Schema<ProvisionEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2737,8 +2938,8 @@ export const getPeriodicBackupConfig: API.OperationMethod<
   GetPeriodicBackupConfigError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<GetPeriodicBackupConfigRequest>,
-  output: __S(689, __c43, 1) as any as S.Schema<GetPeriodicBackupConfigResponse>,
+  input: __S(1968, __c123, 0) as any as S.Schema<GetPeriodicBackupConfigRequest>,
+  output: __S(1057, __c66, 1) as any as S.Schema<GetPeriodicBackupConfigResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2747,16 +2948,16 @@ export const getPeriodicBackupConfig: API.OperationMethod<
   span: "GetPeriodicBackupConfig",
 }));
 
-export type GetPreferencesError = ConvexOpError;
+export type GetPreferencesError = WorkOSSessionRequired | ConvexOpError;
 export const getPreferences: API.OperationMethod<
   GetPreferencesRequest,
   PreferencesResponse,
   GetPreferencesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<GetPreferencesRequest>,
-  output: __S(1697, __c106, 1) as any as S.Schema<PreferencesResponse>,
-  errors: [],
+  input: __S(1984, __c124, 0) as any as S.Schema<GetPreferencesRequest>,
+  output: __S(1985, __c124, 1) as any as S.Schema<PreferencesResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2771,8 +2972,8 @@ export const getPrices: API.OperationMethod<
   GetPricesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<GetPricesRequest>,
-  output: __S(1738, __c108, 10) as any as S.Schema<GetPricesResponse>,
+  input: __S(2000, __c125, 0) as any as S.Schema<GetPricesRequest>,
+  output: __S(2010, __c125, 10) as any as S.Schema<GetPricesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2781,16 +2982,16 @@ export const getPrices: API.OperationMethod<
   span: "GetPrices",
 }));
 
-export type GetProfileError = ConvexOpError;
+export type GetProfileError = WorkOSSessionRequired | ConvexOpError;
 export const getProfile: API.OperationMethod<
   GetProfileRequest,
   MemberResponse,
   GetProfileError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<GetProfileRequest>,
-  output: __S(1745, __c109, 1) as any as S.Schema<MemberResponse>,
-  errors: [],
+  input: __S(2016, __c126, 0) as any as S.Schema<GetProfileRequest>,
+  output: __S(2017, __c126, 1) as any as S.Schema<MemberResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2805,8 +3006,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(1568, __c98, 0) as any as S.Schema<ProjectDetails>,
+  input: __S(2032, __c127, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(1856, __c116, 0) as any as S.Schema<ProjectDetails>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2822,8 +3023,8 @@ export const getProjectAppAccessTokens: API.OperationMethod<
   GetProjectAppAccessTokensError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<GetProjectAppAccessTokensRequest>,
-  output: __S(1794, __c112, 2) as any as S.Schema<GetProjectAppAccessTokensResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<GetProjectAppAccessTokensRequest>,
+  output: __S(2066, __c129, 2) as any as S.Schema<GetProjectAppAccessTokensResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2839,8 +3040,8 @@ export const getProjectBySlug: API.OperationMethod<
   GetProjectBySlugError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<GetProjectBySlugRequest>,
-  output: __S(1568, __c98, 0) as any as S.Schema<ProjectDetails>,
+  input: __S(2080, __c130, 0) as any as S.Schema<GetProjectBySlugRequest>,
+  output: __S(1856, __c116, 0) as any as S.Schema<ProjectDetails>,
   errors: [ProjectNotFound],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2856,8 +3057,8 @@ export const getProjectRolesForTeam: API.OperationMethod<
   GetProjectRolesForTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<GetProjectRolesForTeamRequest>,
-  output: __S(1827, __c114, 3) as any as S.Schema<GetProjectRolesForTeamResponse>,
+  input: __S(2096, __c131, 0) as any as S.Schema<GetProjectRolesForTeamRequest>,
+  output: __S(2099, __c131, 3) as any as S.Schema<GetProjectRolesForTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2873,8 +3074,8 @@ export const getProjectsForTeam: API.OperationMethod<
   GetProjectsForTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<GetProjectsForTeamRequest>,
-  output: __S(1843, __c115, 3) as any as S.Schema<GetProjectsForTeamResponse>,
+  input: __S(2112, __c132, 0) as any as S.Schema<GetProjectsForTeamRequest>,
+  output: __S(2115, __c132, 3) as any as S.Schema<GetProjectsForTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2883,7 +3084,7 @@ export const getProjectsForTeam: API.OperationMethod<
   span: "GetProjectsForTeam",
 }));
 
-export type GetProjectWorkosEnvironmentError = ConvexOpError;
+export type GetProjectWorkosEnvironmentError = EnvironmentNotFound | ConvexOpError;
 /** Get a specific WorkOS environment for a project including credentials. This action is audited. */
 export const getProjectWorkosEnvironment: API.OperationMethod<
   GetProjectWorkosEnvironmentRequest,
@@ -2891,9 +3092,9 @@ export const getProjectWorkosEnvironment: API.OperationMethod<
   GetProjectWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<GetProjectWorkosEnvironmentRequest>,
-  output: __S(1873, __c117, 1) as any as S.Schema<GetProjectEnvironmentResponse>,
-  errors: [],
+  input: __S(2144, __c134, 0) as any as S.Schema<GetProjectWorkosEnvironmentRequest>,
+  output: __S(2145, __c134, 1) as any as S.Schema<GetProjectEnvironmentResponse>,
+  errors: [EnvironmentNotFound],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2909,8 +3110,8 @@ export const getProjectWorkosEnvironments: API.OperationMethod<
   GetProjectWorkosEnvironmentsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<GetProjectWorkosEnvironmentsRequest>,
-  output: __S(1891, __c118, 3) as any as S.Schema<GetProjectEnvironmentsResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<GetProjectWorkosEnvironmentsRequest>,
+  output: __S(2163, __c135, 3) as any as S.Schema<GetProjectEnvironmentsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2926,8 +3127,8 @@ export const getReferralStateForTeam: API.OperationMethod<
   GetReferralStateForTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<GetReferralStateForTeamRequest>,
-  output: __S(1905, __c119, 1) as any as S.Schema<ReferralState>,
+  input: __S(2176, __c136, 0) as any as S.Schema<GetReferralStateForTeamRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<ReferralState>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2943,8 +3144,8 @@ export const getSpendingLimits: API.OperationMethod<
   GetSpendingLimitsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<GetSpendingLimitsRequest>,
-  output: __S(1937, __c121, 1) as any as S.Schema<GetSpendingLimitsResponse>,
+  input: __S(2192, __c137, 0) as any as S.Schema<GetSpendingLimitsRequest>,
+  output: __S(2193, __c137, 1) as any as S.Schema<GetSpendingLimitsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2953,16 +3154,16 @@ export const getSpendingLimits: API.OperationMethod<
   span: "GetSpendingLimits",
 }));
 
-export type GetSsoError = ConvexOpError;
+export type GetSsoError = NotAllowed | ConvexOpError;
 export const getSso: API.OperationMethod<
   GetSsoRequest,
   SSOOrganizationResponse,
   GetSsoError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<GetSsoRequest>,
-  output: __S(1122, __c70, 2) as any as S.Schema<SSOOrganizationResponse>,
-  errors: [],
+  input: __S(2208, __c138, 0) as any as S.Schema<GetSsoRequest>,
+  output: __S(1490, __c93, 2) as any as S.Schema<SSOOrganizationResponse>,
+  errors: [NotAllowed],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -2977,8 +3178,8 @@ export const getTeamAppAccessTokens: API.OperationMethod<
   GetTeamAppAccessTokensError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<GetTeamAppAccessTokensRequest>,
-  output: __S(1794, __c112, 2) as any as S.Schema<GetTeamAppAccessTokensResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<GetTeamAppAccessTokensRequest>,
+  output: __S(2066, __c129, 2) as any as S.Schema<GetTeamAppAccessTokensResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -2987,16 +3188,16 @@ export const getTeamAppAccessTokens: API.OperationMethod<
   span: "GetTeamAppAccessTokens",
 }));
 
-export type GetTeamCurrentBillingPeriodError = ConvexOpError;
+export type GetTeamCurrentBillingPeriodError = ServiceAccountCannotManageTeam | ConvexOpError;
 export const getTeamCurrentBillingPeriod: API.OperationMethod<
   GetTeamCurrentBillingPeriodRequest,
   TeamCurrentBillingPeriodResponse,
   GetTeamCurrentBillingPeriodError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<GetTeamCurrentBillingPeriodRequest>,
-  output: __S(1985, __c124, 1) as any as S.Schema<TeamCurrentBillingPeriodResponse>,
-  errors: [],
+  input: __S(2240, __c140, 0) as any as S.Schema<GetTeamCurrentBillingPeriodRequest>,
+  output: __S(2241, __c140, 1) as any as S.Schema<TeamCurrentBillingPeriodResponse>,
+  errors: [ServiceAccountCannotManageTeam],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3004,16 +3205,16 @@ export const getTeamCurrentBillingPeriod: API.OperationMethod<
   span: "GetTeamCurrentBillingPeriod",
 }));
 
-export type GetTeamEntitlementsError = ConvexOpError;
+export type GetTeamEntitlementsError = ServiceAccountCannotManageTeam | ConvexOpError;
 export const getTeamEntitlements: API.OperationMethod<
   GetTeamEntitlementsRequest,
   TeamEntitlementsResponse,
   GetTeamEntitlementsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetTeamEntitlementsRequest>,
-  output: __S(2001, __c125, 1) as any as S.Schema<TeamEntitlementsResponse>,
-  errors: [],
+  input: __S(2256, __c141, 0) as any as S.Schema<GetTeamEntitlementsRequest>,
+  output: __S(2257, __c141, 1) as any as S.Schema<TeamEntitlementsResponse>,
+  errors: [ServiceAccountCannotManageTeam],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3021,16 +3222,16 @@ export const getTeamEntitlements: API.OperationMethod<
   span: "GetTeamEntitlements",
 }));
 
-export type GetTeamIntegrationHealthError = ConvexOpError;
+export type GetTeamIntegrationHealthError = UnknownIntegration | ConvexOpError;
 export const getTeamIntegrationHealth: API.OperationMethod<
   GetTeamIntegrationHealthRequest,
   IntegrationLinkHealthResponse,
   GetTeamIntegrationHealthError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<GetTeamIntegrationHealthRequest>,
-  output: __S(2017, __c126, 1) as any as S.Schema<IntegrationLinkHealthResponse>,
-  errors: [],
+  input: __S(2272, __c142, 0) as any as S.Schema<GetTeamIntegrationHealthRequest>,
+  output: __S(2273, __c142, 1) as any as S.Schema<IntegrationLinkHealthResponse>,
+  errors: [UnknownIntegration],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3045,8 +3246,8 @@ export const getTeamsForMember: API.OperationMethod<
   GetTeamsForMemberError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<GetTeamsForMemberRequest>,
-  output: __S(2049, __c128, 1) as any as S.Schema<GetTeamsForMemberResponse>,
+  input: __S(2304, __c144, 0) as any as S.Schema<GetTeamsForMemberRequest>,
+  output: __S(2305, __c144, 1) as any as S.Schema<GetTeamsForMemberResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3055,16 +3256,16 @@ export const getTeamsForMember: API.OperationMethod<
   span: "GetTeamsForMember",
 }));
 
-export type GetTeamUsageStateError = ConvexOpError;
+export type GetTeamUsageStateError = UsageAccessDenied | ConvexOpError;
 export const getTeamUsageState: API.OperationMethod<
   GetTeamUsageStateRequest,
   TeamUsageStateResponse,
   GetTeamUsageStateError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<GetTeamUsageStateRequest>,
-  output: __S(2065, __c129, 1) as any as S.Schema<TeamUsageStateResponse>,
-  errors: [],
+  input: __S(2320, __c145, 0) as any as S.Schema<GetTeamUsageStateRequest>,
+  output: __S(2321, __c145, 1) as any as S.Schema<TeamUsageStateResponse>,
+  errors: [UsageAccessDenied],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3072,16 +3273,16 @@ export const getTeamUsageState: API.OperationMethod<
   span: "GetTeamUsageState",
 }));
 
-export type GetTeamWorkosIntegrationError = ConvexOpError;
+export type GetTeamWorkosIntegrationError = NotAllowed | ConvexOpError;
 export const getTeamWorkosIntegration: API.OperationMethod<
   GetTeamWorkosIntegrationRequest,
   WorkOSTeamIntegrationResponse,
   GetTeamWorkosIntegrationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<GetTeamWorkosIntegrationRequest>,
-  output: __S(2084, __c130, 4) as any as S.Schema<WorkOSTeamIntegrationResponse>,
-  errors: [],
+  input: __S(2336, __c146, 0) as any as S.Schema<GetTeamWorkosIntegrationRequest>,
+  output: __S(2340, __c146, 4) as any as S.Schema<WorkOSTeamIntegrationResponse>,
+  errors: [NotAllowed],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3100,8 +3301,8 @@ export const getWorkosEnvironmentHealth: API.OperationMethod<
   GetWorkosEnvironmentHealthError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<GetWorkosEnvironmentHealthRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<GetWorkosEnvironmentHealthRequest>,
+  output: __S(1008, __c63, 0) as any as S.Schema<WorkOSEnvironmentHealthResponse>,
   errors: [DeploymentNotFound, WorkOSEnvironmentNotProvisioned],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3118,8 +3319,8 @@ export const getWorkosInvitationEligibleEmails: API.OperationMethod<
   GetWorkosInvitationEligibleEmailsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<GetWorkosInvitationEligibleEmailsRequest>,
-  output: __S(2129, __c133, 1) as any as S.Schema<InvitationEligibleEmailsResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<GetWorkosInvitationEligibleEmailsRequest>,
+  output: __S(2369, __c148, 1) as any as S.Schema<InvitationEligibleEmailsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3128,7 +3329,7 @@ export const getWorkosInvitationEligibleEmails: API.OperationMethod<
   span: "GetWorkosInvitationEligibleEmails",
 }));
 
-export type GetWorkosTeamHealthError = ConvexOpError;
+export type GetWorkosTeamHealthError = NotAllowed | ConvexOpError;
 /** Check if the WorkOS team associated with this Convex team is still accessible */
 export const getWorkosTeamHealth: API.OperationMethod<
   GetWorkosTeamHealthRequest,
@@ -3136,9 +3337,9 @@ export const getWorkosTeamHealth: API.OperationMethod<
   GetWorkosTeamHealthError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<GetWorkosTeamHealthRequest>,
-  output: __S(2146, __c134, 2) as any as S.Schema<WorkOSTeamHealthResponse>,
-  errors: [],
+  input: __S(2384, __c149, 0) as any as S.Schema<GetWorkosTeamHealthRequest>,
+  output: __S(2386, __c149, 2) as any as S.Schema<WorkOSTeamHealthResponse>,
+  errors: [NotAllowed],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3153,8 +3354,8 @@ export const hasFailedPayment: API.OperationMethod<
   HasFailedPaymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<HasFailedPaymentRequest>,
-  output: __S(2161, __c135, 1) as any as S.Schema<HasFailedPaymentResponse>,
+  input: __S(2400, __c150, 0) as any as S.Schema<HasFailedPaymentRequest>,
+  output: __S(2401, __c150, 1) as any as S.Schema<HasFailedPaymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3171,8 +3372,8 @@ export const inviteWorkosTeamMember: API.OperationMethod<
   InviteWorkosTeamMemberError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<InviteWorkosTeamMemberRequest>,
-  output: __S(2177, __c136, 1) as any as S.Schema<InviteWorkOSTeamMemberResponse>,
+  input: __S(2416, __c151, 0) as any as S.Schema<InviteWorkosTeamMemberRequest>,
+  output: __S(2417, __c151, 1) as any as S.Schema<InviteWorkOSTeamMemberResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3189,8 +3390,8 @@ export const joinDirectorySyncedTeam: API.OperationMethod<
   JoinDirectorySyncedTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<JoinDirectorySyncedTeamRequest>,
-  output: __S(2193, __c137, 1) as any as S.Schema<JoinDirectorySyncedTeamResponse>,
+  input: __S(2432, __c152, 0) as any as S.Schema<JoinDirectorySyncedTeamRequest>,
+  output: __S(2433, __c152, 1) as any as S.Schema<JoinDirectorySyncedTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3206,8 +3407,8 @@ export const joinVercelTeamDashboard: API.OperationMethod<
   JoinVercelTeamDashboardError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<JoinVercelTeamDashboardRequest>,
-  output: __S(1442, __c90, 2) as any as S.Schema<TeamResponse>,
+  input: __S(2448, __c153, 0) as any as S.Schema<JoinVercelTeamDashboardRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<TeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3224,8 +3425,8 @@ export const linkAgentClaim: API.OperationMethod<
   LinkAgentClaimError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<LinkAgentClaimRequest>,
-  output: __S(2226, __c139, 2) as any as S.Schema<LinkAgentClaimResponse>,
+  input: __S(2464, __c154, 0) as any as S.Schema<LinkAgentClaimRequest>,
+  output: __S(2466, __c154, 2) as any as S.Schema<LinkAgentClaimResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3235,16 +3436,16 @@ export const linkAgentClaim: API.OperationMethod<
   retryPolicy: { maxAttempts: 1 },
 }));
 
-export type ListActivePlansError = ConvexOpError;
+export type ListActivePlansError = ServiceAccountCannotManageTeam | ConvexOpError;
 export const listActivePlans: API.OperationMethod<
   ListActivePlansRequest,
   PlansResponse,
   ListActivePlansError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<ListActivePlansRequest>,
-  output: __S(2242, __c140, 2) as any as S.Schema<PlansResponse>,
-  errors: [],
+  input: __S(0, __c0, 0) as any as S.Schema<ListActivePlansRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<PlansResponse>,
+  errors: [ServiceAccountCannotManageTeam],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3252,7 +3453,7 @@ export const listActivePlans: API.OperationMethod<
   span: "ListActivePlans",
 }));
 
-export type ListAgentsError = ConvexOpError;
+export type ListAgentsError = WorkOSSessionRequired | ConvexOpError;
 /** The team's claimed agents that have not been revoked. */
 export const listAgents: API.OperationMethod<
   ListAgentsRequest,
@@ -3260,9 +3461,9 @@ export const listAgents: API.OperationMethod<
   ListAgentsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<ListAgentsRequest>,
-  output: __S(2259, __c141, 3) as any as S.Schema<ListAgentsResponse>,
-  errors: [],
+  input: __S(16, __c1, 0) as any as S.Schema<ListAgentsRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<ListAgentsResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3277,8 +3478,8 @@ export const listCloudBackupsByDeployment: API.OperationMethod<
   ListCloudBackupsByDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<ListCloudBackupsByDeploymentRequest>,
-  output: __S(2274, __c142, 2) as any as S.Schema<ListCloudBackupsByDeploymentResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<ListCloudBackupsByDeploymentRequest>,
+  output: __S(34, __c2, 2) as any as S.Schema<ListCloudBackupsByDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3295,8 +3496,8 @@ export const listCredits: API.OperationMethod<
   ListCreditsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<ListCreditsRequest>,
-  output: __S(2307, __c144, 3) as any as S.Schema<PaginatedCreditsResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<ListCreditsRequest>,
+  output: __S(51, __c3, 3) as any as S.Schema<PaginatedCreditsResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3305,7 +3506,7 @@ export const listCredits: API.OperationMethod<
   span: "ListCredits",
 }));
 
-export type ListDirectorySyncGroupsError = ConvexOpError;
+export type ListDirectorySyncGroupsError = NotAllowed | ConvexOpError;
 export const listDirectorySyncGroups: API.PaginatedOperationMethod<
   ListDirectorySyncGroupsRequest,
   ListDirectorySyncGroupsResponse,
@@ -3314,9 +3515,9 @@ export const listDirectorySyncGroups: API.PaginatedOperationMethod<
   DirectoryGroupResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2320, __c145, 0) as any as S.Schema<ListDirectorySyncGroupsRequest>,
-    output: __S(2324, __c145, 4) as any as S.Schema<ListDirectorySyncGroupsResponse>,
-    errors: [],
+    input: __S(64, __c4, 0) as any as S.Schema<ListDirectorySyncGroupsRequest>,
+    output: __S(68, __c4, 4) as any as S.Schema<ListDirectorySyncGroupsResponse>,
+    errors: [NotAllowed],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexCliProtocol,
     retry: Retry.Retry,
@@ -3340,8 +3541,8 @@ export const listDirectorySyncOffers: API.OperationMethod<
   ListDirectorySyncOffersError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<ListDirectorySyncOffersRequest>,
-  output: __S(2355, __c147, 3) as any as S.Schema<DirectorySyncOffersResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<ListDirectorySyncOffersRequest>,
+  output: __S(99, __c6, 3) as any as S.Schema<DirectorySyncOffersResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3357,8 +3558,8 @@ export const listInvoices: API.OperationMethod<
   ListInvoicesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<ListInvoicesRequest>,
-  output: __S(2371, __c148, 3) as any as S.Schema<InvoicesResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<ListInvoicesRequest>,
+  output: __S(115, __c7, 3) as any as S.Schema<InvoicesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3374,8 +3575,8 @@ export const listMyCustomRoles: API.OperationMethod<
   ListMyCustomRolesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<ListMyCustomRolesRequest>,
-  output: __S(2391, __c149, 7) as any as S.Schema<ListMyCustomRolesResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<ListMyCustomRolesRequest>,
+  output: __S(135, __c8, 7) as any as S.Schema<ListMyCustomRolesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3391,8 +3592,8 @@ export const listOauthAppsForTeam: API.OperationMethod<
   ListOauthAppsForTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<ListOauthAppsForTeamRequest>,
-  output: __S(2402, __c150, 2) as any as S.Schema<ListOauthAppsForTeamResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<ListOauthAppsForTeamRequest>,
+  output: __S(146, __c9, 2) as any as S.Schema<ListOauthAppsForTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3401,16 +3602,16 @@ export const listOauthAppsForTeam: API.OperationMethod<
   span: "ListOauthAppsForTeam",
 }));
 
-export type ListPotentialVercelTeamsDashboardError = ConvexOpError;
+export type ListPotentialVercelTeamsDashboardError = WorkOSSessionRequired | ConvexOpError;
 export const listPotentialVercelTeamsDashboard: API.OperationMethod<
   ListPotentialVercelTeamsDashboardRequest,
   ListPotentialVercelTeamsDashboardResponse,
   ListPotentialVercelTeamsDashboardError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<ListPotentialVercelTeamsDashboardRequest>,
-  output: __S(2419, __c151, 3) as any as S.Schema<ListPotentialVercelTeamsDashboardResponse>,
-  errors: [],
+  input: __S(160, __c10, 0) as any as S.Schema<ListPotentialVercelTeamsDashboardRequest>,
+  output: __S(163, __c10, 3) as any as S.Schema<ListPotentialVercelTeamsDashboardResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3418,16 +3619,16 @@ export const listPotentialVercelTeamsDashboard: API.OperationMethod<
   span: "ListPotentialVercelTeamsDashboard",
 }));
 
-export type ListProfileEmailsError = ConvexOpError;
+export type ListProfileEmailsError = WorkOSSessionRequired | ConvexOpError;
 export const listProfileEmails: API.OperationMethod<
   ListProfileEmailsRequest,
   ListProfileEmailsResponse,
   ListProfileEmailsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<ListProfileEmailsRequest>,
-  output: __S(2435, __c152, 3) as any as S.Schema<ListProfileEmailsResponse>,
-  errors: [],
+  input: __S(176, __c11, 0) as any as S.Schema<ListProfileEmailsRequest>,
+  output: __S(179, __c11, 3) as any as S.Schema<ListProfileEmailsResponse>,
+  errors: [WorkOSSessionRequired],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3435,7 +3636,7 @@ export const listProfileEmails: API.OperationMethod<
   span: "ListProfileEmails",
 }));
 
-export type ListStagedDirectoryMembersError = DirectoryNotConfigured | ConvexOpError;
+export type ListStagedDirectoryMembersError = DirectoryNotConfigured | NotAllowed | ConvexOpError;
 export const listStagedDirectoryMembers: API.PaginatedOperationMethod<
   ListStagedDirectoryMembersRequest,
   ListStagedDirectoryMembersResponse,
@@ -3444,9 +3645,9 @@ export const listStagedDirectoryMembers: API.PaginatedOperationMethod<
   StagedDirectoryMemberResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2448, __c153, 0) as any as S.Schema<ListStagedDirectoryMembersRequest>,
-    output: __S(2455, __c153, 7) as any as S.Schema<ListStagedDirectoryMembersResponse>,
-    errors: [DirectoryNotConfigured],
+    input: __S(192, __c12, 0) as any as S.Schema<ListStagedDirectoryMembersRequest>,
+    output: __S(199, __c12, 7) as any as S.Schema<ListStagedDirectoryMembersResponse>,
+    errors: [DirectoryNotConfigured, NotAllowed],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexCliProtocol,
     retry: Retry.Retry,
@@ -3463,16 +3664,16 @@ export const listStagedDirectoryMembers: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type ListTeamDomainsError = ConvexOpError;
+export type ListTeamDomainsError = NotAllowed | ConvexOpError;
 export const listTeamDomains: API.OperationMethod<
   ListTeamDomainsRequest,
   ListTeamDomainsResponse,
   ListTeamDomainsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<ListTeamDomainsRequest>,
-  output: __S(2465, __c154, 1) as any as S.Schema<ListTeamDomainsResponse>,
-  errors: [],
+  input: __S(208, __c13, 0) as any as S.Schema<ListTeamDomainsRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<ListTeamDomainsResponse>,
+  errors: [NotAllowed],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3480,16 +3681,16 @@ export const listTeamDomains: API.OperationMethod<
   span: "ListTeamDomains",
 }));
 
-export type ListTeamIntegrationsError = ConvexOpError;
+export type ListTeamIntegrationsError = NotAllowed | ConvexOpError;
 export const listTeamIntegrations: API.OperationMethod<
   ListTeamIntegrationsRequest,
   TeamIntegrationsResponse,
   ListTeamIntegrationsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<ListTeamIntegrationsRequest>,
-  output: __S(18, __c1, 2) as any as S.Schema<TeamIntegrationsResponse>,
-  errors: [],
+  input: __S(224, __c14, 0) as any as S.Schema<ListTeamIntegrationsRequest>,
+  output: __S(226, __c14, 2) as any as S.Schema<TeamIntegrationsResponse>,
+  errors: [NotAllowed],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3505,8 +3706,8 @@ export const provisionAssociatedWorkosTeam: API.OperationMethod<
   ProvisionAssociatedWorkosTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<ProvisionAssociatedWorkosTeamRequest>,
-  output: __S(33, __c2, 1) as any as S.Schema<ProvisionWorkOSTeamResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<ProvisionAssociatedWorkosTeamRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<ProvisionWorkOSTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3524,8 +3725,8 @@ export const provisionProjectWorkosEnvironment: API.OperationMethod<
   ProvisionProjectWorkosEnvironmentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<ProvisionProjectWorkosEnvironmentRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<ProvisionProjectEnvironmentResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<ProvisionProjectWorkosEnvironmentRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<ProvisionProjectEnvironmentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3542,8 +3743,8 @@ export const putGroupRoleMapping: API.OperationMethod<
   PutGroupRoleMappingError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<PutGroupRoleMappingRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<PutGroupRoleMappingResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<PutGroupRoleMappingRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<PutGroupRoleMappingResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3559,8 +3760,8 @@ export const queryUsageDatabricks: API.OperationMethod<
   QueryUsageDatabricksError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<QueryUsageDatabricksRequest>,
-  output: __S(83, __c5, 3) as any as S.Schema<QueryUsageDatabricksResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<QueryUsageDatabricksRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<QueryUsageDatabricksResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3576,8 +3777,8 @@ export const regenerateOauthClientSecret: API.OperationMethod<
   RegenerateOauthClientSecretError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<RegenerateOauthClientSecretRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<RegenerateOauthClientSecretResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<RegenerateOauthClientSecretRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<RegenerateOauthClientSecretResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3594,8 +3795,8 @@ export const registerOauthApp: API.OperationMethod<
   RegisterOauthAppError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<RegisterOauthAppRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<OauthAppResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<RegisterOauthAppRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<OauthAppResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3612,8 +3813,8 @@ export const removeMemberFromTeam: API.OperationMethod<
   RemoveMemberFromTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<RemoveMemberFromTeamRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<RemoveMemberFromTeamResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<RemoveMemberFromTeamRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<RemoveMemberFromTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3629,8 +3830,8 @@ export const requestCloudBackup: API.OperationMethod<
   RequestCloudBackupError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<RequestCloudBackupRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<CloudBackupResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<RequestCloudBackupRequest>,
+  output: __S(1632, __c102, 0) as any as S.Schema<CloudBackupResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3647,8 +3848,8 @@ export const resendVerificationEmail: API.OperationMethod<
   ResendVerificationEmailError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ResendVerificationEmailRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<ResendVerificationEmailResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<ResendVerificationEmailRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<ResendVerificationEmailResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3665,8 +3866,8 @@ export const restoreFromCloudBackup: API.OperationMethod<
   RestoreFromCloudBackupError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<RestoreFromCloudBackupRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<RestoreFromCloudBackupResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<RestoreFromCloudBackupRequest>,
+  output: __S(385, __c24, 1) as any as S.Schema<RestoreFromCloudBackupResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3683,8 +3884,8 @@ export const resumeOrbSubscription: API.OperationMethod<
   ResumeOrbSubscriptionError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ResumeOrbSubscriptionRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<ResumeOrbSubscriptionResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<ResumeOrbSubscriptionRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<ResumeOrbSubscriptionResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3701,8 +3902,8 @@ export const revokeAgent: API.OperationMethod<
   RevokeAgentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<RevokeAgentRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<RevokeAgentResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<RevokeAgentRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<RevokeAgentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3718,8 +3919,8 @@ export const setPreference: API.OperationMethod<
   SetPreferenceError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<SetPreferenceRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<SetPreferenceResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<SetPreferenceRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<SetPreferenceResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3735,8 +3936,8 @@ export const setSpendingLimit: API.OperationMethod<
   SetSpendingLimitError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<SetSpendingLimitRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<SetSpendingLimitResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<SetSpendingLimitRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<SetSpendingLimitResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3752,8 +3953,8 @@ export const startIntegrationAuthorization: API.OperationMethod<
   StartIntegrationAuthorizationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<StartIntegrationAuthorizationRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<StartIntegrationAuthorizationResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<StartIntegrationAuthorizationRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<StartIntegrationAuthorizationResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3763,16 +3964,16 @@ export const startIntegrationAuthorization: API.OperationMethod<
   retryPolicy: { maxAttempts: 1 },
 }));
 
-export type TransferProjectError = ConvexOpError;
+export type TransferProjectError = CannotMoveProjectAcrossFreeTeams | ConvexOpError;
 export const transferProject: API.OperationMethod<
   TransferProjectRequest,
   TransferProjectResponse,
   TransferProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<TransferProjectRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<TransferProjectResponse>,
-  errors: [],
+  input: __S(480, __c30, 0) as any as S.Schema<TransferProjectRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<TransferProjectResponse>,
+  errors: [CannotMoveProjectAcrossFreeTeams],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3787,8 +3988,8 @@ export const unlinkDiscordAccount: API.OperationMethod<
   UnlinkDiscordAccountError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<UnlinkDiscordAccountRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UnlinkDiscordAccountResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<UnlinkDiscordAccountRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UnlinkDiscordAccountResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3804,8 +4005,8 @@ export const unlinkTeamIntegration: API.OperationMethod<
   UnlinkTeamIntegrationError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<UnlinkTeamIntegrationRequest>,
-  output: __S(2032, __c127, 0) as any as S.Schema<IntegrationLinkResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<UnlinkTeamIntegrationRequest>,
+  output: __S(2288, __c143, 0) as any as S.Schema<IntegrationLinkResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3814,16 +4015,16 @@ export const unlinkTeamIntegration: API.OperationMethod<
   span: "UnlinkTeamIntegration",
 }));
 
-export type UnpauseDeploymentsError = ConvexOpError;
+export type UnpauseDeploymentsError = InvalidUsageStateChange | ConvexOpError;
 export const unpauseDeployments: API.OperationMethod<
   UnpauseDeploymentsRequest,
   UnpauseDeploymentsResponse,
   UnpauseDeploymentsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<UnpauseDeploymentsRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UnpauseDeploymentsResponse>,
-  errors: [],
+  input: __S(528, __c33, 0) as any as S.Schema<UnpauseDeploymentsRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UnpauseDeploymentsResponse>,
+  errors: [InvalidUsageStateChange],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
   retry: Retry.Retry,
@@ -3838,8 +4039,8 @@ export const updateBillingAddress: API.OperationMethod<
   UpdateBillingAddressError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<UpdateBillingAddressRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdateBillingAddressResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<UpdateBillingAddressRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdateBillingAddressResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3855,8 +4056,8 @@ export const updateBillingContact: API.OperationMethod<
   UpdateBillingContactError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<UpdateBillingContactRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdateBillingContactResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<UpdateBillingContactRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdateBillingContactResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3872,8 +4073,8 @@ export const updateOauthApp: API.OperationMethod<
   UpdateOauthAppError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<UpdateOauthAppRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<OauthAppResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<UpdateOauthAppRequest>,
+  output: __S(960, __c60, 0) as any as S.Schema<OauthAppResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3889,8 +4090,8 @@ export const updatePaymentMethod: API.OperationMethod<
   UpdatePaymentMethodError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<UpdatePaymentMethodRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdatePaymentMethodResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<UpdatePaymentMethodRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdatePaymentMethodResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3906,8 +4107,8 @@ export const updatePrimaryProfileEmail: API.OperationMethod<
   UpdatePrimaryProfileEmailError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<UpdatePrimaryProfileEmailRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdatePrimaryProfileEmailResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<UpdatePrimaryProfileEmailRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdatePrimaryProfileEmailResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3923,8 +4124,8 @@ export const updateProfileName: API.OperationMethod<
   UpdateProfileNameError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<UpdateProfileNameRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdateProfileNameResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<UpdateProfileNameRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdateProfileNameResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3940,8 +4141,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdateProjectResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdateProjectResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3957,8 +4158,8 @@ export const updateProjectRoles: API.OperationMethod<
   UpdateProjectRolesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(482, __c30, 2) as any as S.Schema<UpdateProjectRolesRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdateProjectRolesResponse>,
+  input: __S(658, __c41, 2) as any as S.Schema<UpdateProjectRolesRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdateProjectRolesResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3974,8 +4175,8 @@ export const updateSso: API.OperationMethod<
   UpdateSsoError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<UpdateSsoRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdateSsoResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<UpdateSsoRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdateSsoResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -3992,8 +4193,8 @@ export const updateTaxId: API.OperationMethod<
   UpdateTaxIdError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(513, __c32, 1) as any as S.Schema<UpdateTaxIdRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdateTaxIdResponse>,
+  input: __S(689, __c43, 1) as any as S.Schema<UpdateTaxIdRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdateTaxIdResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -4009,8 +4210,8 @@ export const updateTeam: API.OperationMethod<
   UpdateTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<UpdateTeamRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<UpdateTeamResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<UpdateTeamRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<UpdateTeamResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -4026,8 +4227,8 @@ export const validateReferralCode: API.OperationMethod<
   ValidateReferralCodeError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ValidateReferralCodeRequest>,
-  output: __S(596, __c37, 4) as any as S.Schema<ValidateReferralCodeResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<ValidateReferralCodeRequest>,
+  output: __S(724, __c45, 4) as any as S.Schema<ValidateReferralCodeResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -4043,8 +4244,8 @@ export const verifyProfileEmail: API.OperationMethod<
   VerifyProfileEmailError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<VerifyProfileEmailRequest>,
-  output: __S(1216, __c76, 0) as any as S.Schema<VerifyProfileEmailResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<VerifyProfileEmailRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<VerifyProfileEmailResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexCliProtocol,
@@ -4060,22 +4261,427 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudBackupId: S.Number.pipe(T.Label("cloud_backup_id")),
+          teamId: S.Number.pipe(T.Label("team_id")),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/api/dashboard/cloud_backups/{cloud_backup_id}/cancel",
+            method: "GET",
+            uri: "/api/dashboard/teams/{team_id}/list_active_plans",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CancelCloudBackupRequest" });
+      ).annotate({ identifier: "ListActivePlansRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CancelCloudBackupResponse",
-      });
+      return S.Array(__S(1936, __c121, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          plans: __S(1, __c0, 1),
+        }),
+      ).annotate({ identifier: "PlansResponse" });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+        }).pipe(T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/agents", code: 200 })),
+      ).annotate({ identifier: "ListAgentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          registrationId: S.String,
+          name: S.String,
+          memberId: S.Number,
+          createTime: S.Number,
+          projectId: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "AgentResponse" });
+    case 2:
+      return S.Array(__S(17, __c1, 1));
+    case 3:
+      return S.suspend(() => __S(18, __c1, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListAgentsResponse",
+      });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentId: S.Number.pipe(T.Label("deployment_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/dashboard/deployments/{deployment_id}/list_cloud_backups",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListCloudBackupsByDeploymentRequest" });
+    case 1:
+      return S.Array(__S(1632, __c102, 0));
+    case 2:
+      return S.suspend(() => __S(33, __c2, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListCloudBackupsByDeploymentResponse",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/list_credits", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListCreditsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          itemName: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          balance: S.Number,
+          initialBalance: S.Number,
+          expiryDate: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreditResponse" });
+    case 2:
+      return S.Array(__S(49, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(50, __c3, 2),
+          pagination: __S(2128, __c133, 0),
+        }),
+      ).annotate({ identifier: "PaginatedCreditsResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/dashboard/teams/{team_id}/directory_sync/groups",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDirectorySyncGroupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String,
+          customRoles: S.optional(__S(81, __c5, 1)),
+        }),
+      ).annotate({ identifier: "GroupRoleMappingResponse" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          workosGroupId: S.String,
+          name: S.String,
+          idpId: S.String,
+          mapping: S.optional(S.NullOr(__S(65, __c4, 1))),
+        }),
+      ).annotate({ identifier: "DirectoryGroupResponse" });
+    case 3:
+      return S.Array(__S(66, __c4, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          groups: __S(67, __c4, 3),
+          pagination: __S(2128, __c133, 0),
+        }),
+      ).annotate({ identifier: "ListDirectorySyncGroupsResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "TeamMemberCustomRole" });
+    case 1:
+      return S.Array(__S(80, __c5, 0));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/api/dashboard/member/directory_sync_offers", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListDirectorySyncOffersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number,
+          teamName: S.String,
+          email: S.String,
+        }),
+      ).annotate({ identifier: "DirectorySyncOffer" });
+    case 2:
+      return S.Array(__S(97, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          offers: __S(98, __c6, 2),
+        }),
+      ).annotate({ identifier: "DirectorySyncOffersResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/list_invoices", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListInvoicesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          invoiceDate: S.Number,
+          invoiceNumber: S.String,
+          currency: S.String,
+          amountDue: S.String,
+          total: S.String,
+          status: S.String,
+          hostedInvoiceUrl: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          hasFailedPayment: S.Boolean,
+        }),
+      ).annotate({ identifier: "InvoiceResponse" });
+    case 2:
+      return S.Array(__S(113, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          invoices: __S(114, __c7, 2),
+        }),
+      ).annotate({ identifier: "InvoicesResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/dashboard/teams/{team_id}/list_my_custom_roles",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListMyCustomRolesRequest" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.Union([S.String, __S(129, __c8, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          effect: S.String,
+          actions: __S(130, __c8, 2),
+          resource: S.String,
+        }),
+      ).annotate({ identifier: "RoleStatement" });
+    case 4:
+      return S.Array(__S(131, __c8, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          teamId: S.Number,
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          statements: __S(132, __c8, 4),
+          creator: S.optional(S.NullOr(S.Number)),
+          createTime: S.Number,
+        }),
+      ).annotate({ identifier: "CustomRoleResponse" });
+    case 6:
+      return S.Array(__S(133, __c8, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String,
+          customRoles: __S(134, __c8, 6),
+        }),
+      ).annotate({ identifier: "ListMyCustomRolesResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/oauth_apps", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListOauthAppsForTeamRequest" });
+    case 1:
+      return S.Array(__S(960, __c60, 0));
+    case 2:
+      return S.suspend(() => __S(145, __c9, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListOauthAppsForTeamResponse",
+      });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/api/dashboard/vercel/potential_teams", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListPotentialVercelTeamsDashboardRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number,
+          teamName: S.String,
+          teamSlug: S.String,
+          planId: S.String,
+          planName: S.String,
+          pricingNotice: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PotentialVercelTeam" });
+    case 2:
+      return S.Array(__S(161, __c10, 1));
+    case 3:
+      return S.suspend(() => __S(162, __c10, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListPotentialVercelTeamsDashboardResponse",
+      });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/api/dashboard/profile_emails/list", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListProfileEmailsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          email: S.String,
+          isVerified: S.Boolean,
+          isPrimary: S.Boolean,
+          creationTime: S.Number,
+        }),
+      ).annotate({ identifier: "MemberEmailResponse" });
+    case 2:
+      return S.Array(__S(177, __c11, 1));
+    case 3:
+      return S.suspend(() => __S(178, __c11, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListProfileEmailsResponse",
+      });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/dashboard/teams/{team_id}/directory_sync/staged_members",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListStagedDirectoryMembersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.optional(S.NullOr(S.String)),
+          email: S.String,
+          role: S.String,
+          customRoles: S.optional(__S(81, __c5, 1)),
+        }),
+      ).annotate({ identifier: "StagedMemberResponse" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          workosGroupId: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "StagedDirectoryGroupResponse" });
+    case 3:
+      return S.Array(__S(194, __c12, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          directoryUserId: S.String,
+          email: S.String,
+          state: S.String,
+          groups: __S(195, __c12, 3),
+          role: S.optional(S.NullOr(S.String)),
+          customRoles: S.optional(__S(81, __c5, 1)),
+        }),
+      ).annotate({ identifier: "StagedDirectoryUserResponse" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          member: S.optional(S.NullOr(__S(193, __c12, 1))),
+          directoryUser: S.optional(S.NullOr(__S(196, __c12, 4))),
+        }),
+      ).annotate({ identifier: "StagedDirectoryMemberResponse" });
+    case 6:
+      return S.Array(__S(197, __c12, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(198, __c12, 6),
+          pagination: __S(2128, __c133, 0),
+        }),
+      ).annotate({ identifier: "ListStagedDirectoryMembersResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/domains", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListTeamDomainsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          domains: __S(1505, __c94, 1),
+        }),
+      ).annotate({ identifier: "ListTeamDomainsResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4086,16 +4692,16 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "ListTeamIntegrationsRequest" });
     case 1:
-      return S.Array(__S(2032, __c127, 0));
+      return S.Array(__S(2288, __c143, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: __S(17, __c1, 1),
+          links: __S(225, __c14, 1),
         }),
       ).annotate({ identifier: "TeamIntegrationsResponse" });
   }
 }
-function __c2(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4120,7 +4726,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ProvisionWorkOSTeamResponse" });
   }
 }
-function __c3(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4149,7 +4755,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ProvisionProjectEnvironmentResponse" });
   }
 }
-function __c4(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4157,7 +4763,7 @@ function __c4(j: number): any {
           teamId: S.Number.pipe(T.Label("team_id")),
           workosGroupId: S.String.pipe(T.Label("workos_group_id")),
           role: S.optional(S.NullOr(S.String)),
-          customRoles: S.optional(S.NullOr(__S(864, __c54, 0))),
+          customRoles: S.optional(S.NullOr(__S(1232, __c77, 0))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -4168,7 +4774,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "PutGroupRoleMappingRequest" });
   }
 }
-function __c5(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4191,14 +4797,14 @@ function __c5(j: number): any {
     case 1:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
     case 2:
-      return S.Array(__S(81, __c5, 1));
+      return S.Array(__S(289, __c18, 1));
     case 3:
-      return S.suspend(() => __S(82, __c5, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(290, __c18, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "QueryUsageDatabricksResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4215,14 +4821,14 @@ function __c6(j: number): any {
       ).annotate({ identifier: "RegenerateOauthClientSecretRequest" });
   }
 }
-function __c7(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           teamId: S.Number.pipe(T.Label("team_id")),
           appName: S.String,
-          redirectUris: __S(544, __c34, 0),
+          redirectUris: __S(976, __c61, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4233,7 +4839,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "RegisterOauthAppRequest" });
   }
 }
-function __c8(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4250,7 +4856,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "RemoveMemberFromTeamRequest" });
   }
 }
-function __c9(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4267,7 +4873,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "RequestCloudBackupRequest" });
   }
 }
-function __c10(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4283,23 +4889,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ResendVerificationEmailRequest" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/dashboard/teams/{team_id}/cancel_orb_subscription",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelOrbSubscriptionRequest" });
-  }
-}
-function __c12(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4322,7 +4912,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "RestoreFromCloudBackupResponse" });
   }
 }
-function __c13(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4338,7 +4928,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ResumeOrbSubscriptionRequest" });
   }
 }
-function __c14(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4355,18 +4945,18 @@ function __c14(j: number): any {
       ).annotate({ identifier: "RevokeAgentRequest" });
   }
 }
-function __c15(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          value: __S(1552, __c97, 0),
+          value: __S(1840, __c115, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/api/dashboard/set_preference", code: 200 })),
       ).annotate({ identifier: "SetPreferenceRequest" });
   }
 }
-function __c16(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4384,7 +4974,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "SetSpendingLimitRequest" });
   }
 }
-function __c17(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4408,7 +4998,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "StartIntegrationAuthorizationResponse" });
   }
 }
-function __c18(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4425,7 +5015,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "TransferProjectRequest" });
   }
 }
-function __c19(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4435,7 +5025,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "UnlinkDiscordAccountRequest" });
   }
 }
-function __c20(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4452,7 +5042,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "UnlinkTeamIntegrationRequest" });
   }
 }
-function __c21(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4464,31 +5054,13 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UnpauseDeploymentsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           teamId: S.Number.pipe(T.Label("team_id")),
-          newPlanId: S.String,
-          promoCode: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/dashboard/teams/{team_id}/change_subscription_plan",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ChangeSubscriptionPlanRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-          billingAddress: __S(768, __c48, 0),
+          billingAddress: __S(1136, __c71, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -4499,7 +5071,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "UpdateBillingAddressRequest" });
   }
 }
-function __c24(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4517,7 +5089,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UpdateBillingContactRequest" });
   }
 }
-function __c25(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4525,7 +5097,7 @@ function __c25(j: number): any {
           teamId: S.Number.pipe(T.Label("team_id")),
           clientId: S.String.pipe(T.Label("client_id")),
           appName: S.optional(S.NullOr(S.String)),
-          redirectUris: S.optional(S.NullOr(__S(544, __c34, 0))),
+          redirectUris: S.optional(S.NullOr(__S(976, __c61, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4536,7 +5108,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateOauthAppRequest" });
   }
 }
-function __c26(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4553,7 +5125,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdatePaymentMethodRequest" });
   }
 }
-function __c27(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4569,7 +5141,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdatePrimaryProfileEmailRequest" });
   }
 }
-function __c28(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4579,7 +5151,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "UpdateProfileNameRequest" });
   }
 }
-function __c29(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4591,7 +5163,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c30(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4602,12 +5174,12 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "ProjectRoleUpdateArg" });
     case 1:
-      return S.Array(__S(480, __c30, 0));
+      return S.Array(__S(656, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           teamId: S.Number.pipe(T.Label("team_id")),
-          updates: __S(481, __c30, 1),
+          updates: __S(657, __c41, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4618,7 +5190,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateProjectRolesRequest" });
   }
 }
-function __c31(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4631,7 +5203,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "UpdateSsoRequest" });
   }
 }
-function __c32(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4644,55 +5216,14 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamId: S.Number.pipe(T.Label("team_id")),
-          taxId: S.NullOr(__S(512, __c32, 0)),
+          taxId: S.NullOr(__S(688, __c43, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/dashboard/teams/{team_id}/update_tax_id", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateTaxIdRequest" });
   }
 }
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-          clientId: S.String,
-          redirectUri: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/dashboard/teams/{team_id}/oauth_apps/check",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CheckOauthAppRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.String,
-          appName: S.String,
-          redirectUris: __S(544, __c34, 0),
-          verified: S.Boolean,
-          clientSecret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          createTime: S.Number,
-          authorizedTeamCount: S.Number,
-          unverifiedTeamLimit: S.Number,
-        }),
-      ).annotate({ identifier: "OauthAppResponse" });
-  }
-}
-function __c36(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4705,7 +5236,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "UpdateTeamRequest" });
   }
 }
-function __c37(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4723,18 +5254,18 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          valid: __S(593, __c37, 1).pipe(T.Body("Valid")),
+          valid: __S(721, __c45, 1).pipe(T.Body("Valid")),
         }),
       ).annotate({ identifier: "ValidateReferralCodeResultCase0" });
     case 3:
-      return S.Union([__S(594, __c37, 2), S.String]);
+      return S.Union([__S(722, __c45, 2), S.String]);
     case 4:
-      return S.suspend(() => __S(595, __c37, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(723, __c45, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ValidateReferralCodeResponse",
       });
   }
 }
-function __c38(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4746,7 +5277,238 @@ function __c38(j: number): any {
       ).annotate({ identifier: "VerifyProfileEmailRequest" });
   }
 }
-function __c39(j: number): any {
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(784, __c49, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          body: __S(752, __c47, 0).pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PUT", uri: "/api/dashboard/optins", code: 200 })),
+      ).annotate({ identifier: "AcceptDashboardOptInsRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "AcceptDashboardOptInsResponse",
+      });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tos: S.String,
+        }),
+      ).annotate({ identifier: "OptIn" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String.pipe(T.Label(), T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/api/dashboard/invites/{code}/accept", code: 200 })),
+      ).annotate({ identifier: "AcceptInvitationRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          oauthApp: S.String,
+        }),
+      ).annotate({ identifier: "ManagedByCase1" });
+    case 1:
+      return S.Union([S.String, __S(816, __c51, 0), S.String]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.String,
+          slug: S.String,
+          creator: S.optional(S.NullOr(S.Number)),
+          suspended: S.Boolean,
+          referralCode: S.String,
+          referredBy: S.optional(S.NullOr(S.Number)),
+          managedBy: S.optional(S.NullOr(__S(817, __c51, 1))),
+          defaultRegion: S.optional(S.NullOr(S.String)),
+          ssoLoginId: S.optional(S.NullOr(S.String)),
+          managedByUrl: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TeamResponse" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+          referralCode: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/dashboard/teams/{team_id}/apply_referral_code",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ApplyReferralCodeRequest" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          authnToken: S.String.pipe(T.SensitiveValue({})),
+          mode: S.String,
+          clientId: S.String,
+          projectId: S.optional(S.NullOr(S.Number)),
+          teamId: S.optional(S.NullOr(S.Number)),
+          redirectUri: S.String,
+          codeChallenge: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/api/dashboard/authorize_app", code: 200 })),
+      ).annotate({ identifier: "AuthorizeAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "AuthorizeCodeResponse" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          authnToken: S.String.pipe(T.SensitiveValue({})),
+          deviceName: S.optional(S.NullOr(S.String)),
+          anonymousId: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "POST", uri: "/api/dashboard/authorize", code: 200 })),
+      ).annotate({ identifier: "AuthorizeDeviceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessToken: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "AuthorizeResponse" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          authorizationCode: S.String.pipe(T.SensitiveValue({})),
+          csrfToken: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/api/dashboard/discord/authorize", code: 200 })),
+      ).annotate({ identifier: "AuthorizeDiscordAccountRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cloudBackupId: S.Number.pipe(T.Label("cloud_backup_id")),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/dashboard/cloud_backups/{cloud_backup_id}/cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelCloudBackupRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CancelCloudBackupResponse",
+      });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/dashboard/teams/{team_id}/cancel_orb_subscription",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelOrbSubscriptionRequest" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+          newPlanId: S.String,
+          promoCode: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/dashboard/teams/{team_id}/change_subscription_plan",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ChangeSubscriptionPlanRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.Number.pipe(T.Label("team_id")),
+          clientId: S.String,
+          redirectUri: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/dashboard/teams/{team_id}/oauth_apps/check",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CheckOauthAppRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.String,
+          appName: S.String,
+          redirectUris: __S(976, __c61, 0),
+          verified: S.Boolean,
+          clientSecret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          createTime: S.Number,
+          authorizedTeamCount: S.Number,
+          unverifiedTeamLimit: S.Number,
+        }),
+      ).annotate({ identifier: "OauthAppResponse" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4763,7 +5525,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CheckProjectEnvironmentHealthRequest" });
   }
 }
-function __c40(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4775,7 +5537,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "WorkOSEnvironmentHealthResponse" });
   }
 }
-function __c41(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4802,7 +5564,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CompleteIntegrationAuthorizationResponse" });
   }
 }
-function __c42(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4821,7 +5583,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ConfigurePeriodicBackupRequest" });
   }
 }
-function __c43(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4834,12 +5596,12 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "PeriodicBackupConfig" });
     case 1:
-      return S.suspend(() => S.NullOr(__S(688, __c43, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(1056, __c66, 0)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ConfigurePeriodicBackupResponse",
       });
   }
 }
-function __c44(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4849,7 +5611,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "CreateProfileEmailRequest" });
   }
 }
-function __c45(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4876,7 +5638,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
-function __c46(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4898,7 +5660,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "SetupIntentResponse" });
   }
 }
-function __c47(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4908,7 +5670,7 @@ function __c47(j: number): any {
           email: S.String,
           paymentMethod: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           planId: S.String,
-          billingAddress: S.optional(S.NullOr(__S(768, __c48, 0))),
+          billingAddress: S.optional(S.NullOr(__S(1136, __c71, 0))),
           disableThresholdCents: S.optional(S.NullOr(S.Number)),
           warningThresholdCents: S.optional(S.NullOr(S.Number)),
           promoCode: S.optional(S.NullOr(S.String)),
@@ -4922,7 +5684,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionRequest" });
   }
 }
-function __c48(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4937,7 +5699,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "Address" });
   }
 }
-function __c49(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4947,7 +5709,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateTeamRequest" });
   }
 }
-function __c50(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4957,7 +5719,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "DeleteAccessTokenRequest" });
   }
 }
-function __c51(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4967,7 +5729,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DeleteAccountRequest" });
   }
 }
-function __c52(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4983,23 +5745,23 @@ function __c52(j: number): any {
       ).annotate({ identifier: "DeleteCloudBackupRequest" });
   }
 }
-function __c53(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectIds: __S(864, __c54, 0),
+          projectIds: __S(1232, __c77, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/dashboard/delete_projects", code: 200 })),
       ).annotate({ identifier: "DeleteDashboardProjectsRequest" });
   }
 }
-function __c54(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c55(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5016,7 +5778,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "DeleteGroupRoleMappingRequest" });
   }
 }
-function __c56(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5033,7 +5795,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "DeleteOauthAppRequest" });
   }
 }
-function __c57(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5043,7 +5805,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "DeleteProfileEmailRequest" });
   }
 }
-function __c58(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5060,7 +5822,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "DeleteProjectEnvironmentRequest" });
   }
 }
-function __c59(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5072,7 +5834,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "DeleteProjectEnvironmentResponse" });
   }
 }
-function __c60(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5084,7 +5846,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "DeleteTeamRequest" });
   }
 }
-function __c61(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5101,7 +5863,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "DeleteTeamDomainRequest" });
   }
 }
-function __c62(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5113,7 +5875,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "DeleteWorkosEnvironmentRequest" });
   }
 }
-function __c63(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5129,7 +5891,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "DisableDirectorySyncRequest" });
   }
 }
-function __c64(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5145,7 +5907,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "DisablePeriodicBackupRequest" });
   }
 }
-function __c65(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5157,7 +5919,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "DisableSsoRequest" });
   }
 }
-function __c66(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5180,7 +5942,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "DisconnectWorkOSTeamResponse" });
   }
 }
-function __c67(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5196,7 +5958,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "EnableDirectorySyncRequest" });
   }
 }
-function __c68(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5211,14 +5973,14 @@ function __c68(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          directory: S.optional(S.NullOr(__S(1088, __c68, 0))),
+          directory: S.optional(S.NullOr(__S(1456, __c91, 0))),
           enabled: S.Boolean,
           mirrored: S.Boolean,
         }),
       ).annotate({ identifier: "DirectorySyncResponse" });
   }
 }
-function __c69(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5230,7 +5992,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "EnableSsoRequest" });
   }
 }
-function __c70(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5243,19 +6005,19 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "SSOConnectionResponse" });
     case 1:
-      return S.Array(__S(1120, __c70, 0));
+      return S.Array(__S(1488, __c93, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           createTime: S.optional(S.NullOr(S.Number)),
-          domains: __S(1137, __c71, 1),
+          domains: __S(1505, __c94, 1),
           requireSsoLogin: S.Boolean,
-          connections: __S(1121, __c70, 1),
+          connections: __S(1489, __c93, 1),
         }),
       ).annotate({ identifier: "SSOOrganizationResponse" });
   }
 }
-function __c71(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5266,10 +6028,10 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "SSOOrganizationDomain" });
     case 1:
-      return S.Array(__S(1136, __c71, 0));
+      return S.Array(__S(1504, __c94, 0));
   }
 }
-function __c72(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5285,7 +6047,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "GenerateDirectorySyncConfigurationLinkRequest" });
   }
 }
-function __c73(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5295,37 +6057,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GenerateDirectorySyncConfigurationLinkResponse" });
   }
 }
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1200, __c75, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          body: __S(1184, __c74, 0).pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "PUT", uri: "/api/dashboard/optins", code: 200 })),
-      ).annotate({ identifier: "AcceptDashboardOptInsRequest" });
-  }
-}
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tos: S.String,
-        }),
-      ).annotate({ identifier: "OptIn" });
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "AcceptDashboardOptInsResponse",
-      });
-  }
-}
-function __c77(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5341,7 +6073,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GenerateDomainPortalLinkRequest" });
   }
 }
-function __c78(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5358,7 +6090,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "GenerateSsoConfigurationLinkRequest" });
   }
 }
-function __c79(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5388,7 +6120,7 @@ function __c79(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          member: __S(1265, __c79, 1),
+          member: __S(1585, __c99, 1),
         }),
       ).annotate({ identifier: "AuditLogActorCase1" });
     case 3:
@@ -5402,7 +6134,7 @@ function __c79(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          serviceAccount: __S(1267, __c79, 3),
+          serviceAccount: __S(1587, __c99, 3),
         }),
       ).annotate({ identifier: "AuditLogActorCase2" });
     case 5:
@@ -5416,7 +6148,7 @@ function __c79(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          team: __S(1269, __c79, 5),
+          team: __S(1589, __c99, 5),
         }),
       ).annotate({ identifier: "AuditLogActorCase3" });
     case 7:
@@ -5428,22 +6160,22 @@ function __c79(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          app: __S(1271, __c79, 7),
+          app: __S(1591, __c99, 7),
         }),
       ).annotate({ identifier: "AuditLogActorCase4" });
     case 9:
       return S.Union([
         S.String,
-        __S(1266, __c79, 2),
-        __S(1268, __c79, 4),
-        __S(1270, __c79, 6),
-        __S(1272, __c79, 8),
+        __S(1586, __c99, 2),
+        __S(1588, __c99, 4),
+        __S(1590, __c99, 6),
+        __S(1592, __c99, 8),
       ]);
     case 10:
       return S.suspend(() =>
         S.Struct({
           teamId: S.Number,
-          actor: __S(1273, __c79, 9),
+          actor: __S(1593, __c99, 9),
           action: S.String,
           createTime: S.Number,
           metadata: S.Unknown,
@@ -5452,17 +6184,17 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogEventResponse" });
     case 11:
-      return S.Array(__S(1274, __c79, 10));
+      return S.Array(__S(1594, __c99, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          events: __S(1275, __c79, 11),
+          events: __S(1595, __c99, 11),
           cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AuditLogResponse" });
   }
 }
-function __c80(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5477,13 +6209,13 @@ function __c80(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          availableEmails: __S(544, __c34, 0),
-          usedEmails: __S(544, __c34, 0),
+          availableEmails: __S(976, __c61, 0),
+          usedEmails: __S(976, __c61, 0),
         }),
       ).annotate({ identifier: "AvailableWorkOSTeamEmailsResponse" });
   }
 }
-function __c81(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5499,7 +6231,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetCloudBackupRequest" });
   }
 }
-function __c82(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5517,7 +6249,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "CloudBackupResponse" });
   }
 }
-function __c83(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5539,7 +6271,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "GetCurrentSpendResponse" });
   }
 }
-function __c84(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5548,25 +6280,25 @@ function __c84(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          optInsToAccept: __S(1361, __c85, 1),
+          optInsToAccept: __S(1681, __c105, 1),
         }),
       ).annotate({ identifier: "GetOptInsResponse" });
   }
 }
-function __c85(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          optIn: __S(1200, __c75, 0),
+          optIn: __S(784, __c49, 0),
           message: S.String,
         }),
       ).annotate({ identifier: "OptInToAccept" });
     case 1:
-      return S.Array(__S(1360, __c85, 0));
+      return S.Array(__S(1680, __c105, 0));
   }
 }
-function __c86(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5605,14 +6337,14 @@ function __c86(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(S.NullOr(__S(1377, __c86, 1))),
-          workosTeam: S.optional(S.NullOr(__S(1378, __c86, 2))),
+          environment: S.optional(S.NullOr(__S(1697, __c106, 1))),
+          workosTeam: S.optional(S.NullOr(__S(1698, __c106, 2))),
           teamId: S.Number,
         }),
       ).annotate({ identifier: "DeploymentWorkOSEnvironmentResponse" });
   }
 }
-function __c87(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5628,7 +6360,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "GetDirectorySyncRequest" });
   }
 }
-function __c88(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5649,58 +6381,20 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          details: S.optional(S.NullOr(__S(1409, __c88, 1))),
+          details: S.optional(S.NullOr(__S(1729, __c108, 1))),
         }),
       ).annotate({ identifier: "DiscordAccount" });
     case 3:
-      return S.Array(__S(1410, __c88, 2));
+      return S.Array(__S(1730, __c108, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          accounts: __S(1411, __c88, 3),
+          accounts: __S(1731, __c108, 3),
         }),
       ).annotate({ identifier: "DiscordAccountsResponse" });
   }
 }
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String.pipe(T.Label(), T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/api/dashboard/invites/{code}/accept", code: 200 })),
-      ).annotate({ identifier: "AcceptInvitationRequest" });
-  }
-}
-function __c90(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          oauthApp: S.String,
-        }),
-      ).annotate({ identifier: "ManagedByCase1" });
-    case 1:
-      return S.Union([S.String, __S(1440, __c90, 0), S.String]);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          name: S.String,
-          slug: S.String,
-          creator: S.optional(S.NullOr(S.Number)),
-          suspended: S.Boolean,
-          referralCode: S.String,
-          referredBy: S.optional(S.NullOr(S.Number)),
-          managedBy: S.optional(S.NullOr(__S(1441, __c90, 1))),
-          defaultRegion: S.optional(S.NullOr(S.String)),
-          ssoLoginId: S.optional(S.NullOr(S.String)),
-          managedByUrl: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "TeamResponse" });
-  }
-}
-function __c91(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5716,7 +6410,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DiscordLoginUrlResponse" });
   }
 }
-function __c92(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5743,7 +6437,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "DiscountedPlanResponse" });
   }
 }
-function __c93(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5769,7 +6463,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "HasAssociatedWorkOSTeamResponse" });
   }
 }
-function __c94(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5792,7 +6486,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "LocalDeploymentAuthResponse" });
   }
 }
-function __c95(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5838,34 +6532,34 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "PlatformDeploymentResponseCase1" });
     case 3:
-      return S.Union([__S(1521, __c95, 1), __S(1522, __c95, 2)]);
+      return S.Union([__S(1809, __c113, 1), __S(1810, __c113, 2)]);
     case 4:
-      return S.Array(__S(1523, __c95, 3));
+      return S.Array(__S(1811, __c113, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          teams: __S(1600, __c100, 0),
-          projects: __S(1584, __c99, 0),
-          deployments: __S(1524, __c95, 4),
-          optInsToAccept: __S(1361, __c85, 1),
-          preferences: __S(1536, __c96, 0),
+          teams: __S(1888, __c118, 0),
+          projects: __S(1872, __c117, 0),
+          deployments: __S(1812, __c113, 4),
+          optInsToAccept: __S(1681, __c105, 1),
+          preferences: __S(1824, __c114, 0),
         }),
       ).annotate({ identifier: "MemberDataResponse" });
   }
 }
-function __c96(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(1552, __c97, 0));
+      return S.Record(S.String, __S(1840, __c115, 0));
   }
 }
-function __c97(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.Union([S.Boolean, S.Number, S.String]);
   }
 }
-function __c98(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5879,24 +6573,24 @@ function __c98(j: number): any {
           devDeploymentName: S.optional(S.NullOr(S.String)),
           prodDeploymentReference: S.optional(S.NullOr(S.String)),
           devDeploymentReference: S.optional(S.NullOr(S.String)),
-          tags: __S(544, __c34, 0),
+          tags: __S(976, __c61, 0),
         }),
       ).annotate({ identifier: "ProjectDetails" });
   }
 }
-function __c99(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1568, __c98, 0));
+      return S.Array(__S(1856, __c116, 0));
   }
 }
-function __c100(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1442, __c90, 2));
+      return S.Array(__S(818, __c51, 2));
   }
 }
-function __c101(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5910,7 +6604,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "MfaStatusResponse" });
   }
 }
-function __c102(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5949,11 +6643,11 @@ function __c102(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          plan: __S(1648, __c103, 0),
-          billingContact: S.optional(S.NullOr(__S(1633, __c102, 1))),
-          billingAddress: S.optional(S.NullOr(__S(768, __c48, 0))),
-          taxId: S.optional(S.NullOr(__S(1634, __c102, 2))),
-          paymentMethod: S.optional(S.NullOr(__S(1635, __c102, 3))),
+          plan: __S(1936, __c121, 0),
+          billingContact: S.optional(S.NullOr(__S(1921, __c120, 1))),
+          billingAddress: S.optional(S.NullOr(__S(1136, __c71, 0))),
+          taxId: S.optional(S.NullOr(__S(1922, __c120, 2))),
+          paymentMethod: S.optional(S.NullOr(__S(1923, __c120, 3))),
           status: S.String,
           endDate: S.optional(S.NullOr(S.Number)),
           nextBillingPeriodStart: S.String,
@@ -5962,12 +6656,12 @@ function __c102(j: number): any {
         }),
       ).annotate({ identifier: "OrbSubscriptionResponse" });
     case 5:
-      return S.suspend(() => S.NullOr(__S(1636, __c102, 4)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(1924, __c120, 4)).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetOrbSubscriptionResponse",
       });
   }
 }
-function __c103(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5982,7 +6676,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "PlanResponse" });
   }
 }
-function __c104(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6010,7 +6704,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "ProvisionEnvironmentResponse" });
   }
 }
-function __c105(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6026,7 +6720,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "GetPeriodicBackupConfigRequest" });
   }
 }
-function __c106(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6035,29 +6729,12 @@ function __c106(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          preferences: __S(1536, __c96, 0),
+          preferences: __S(1824, __c114, 0),
         }),
       ).annotate({ identifier: "PreferencesResponse" });
   }
 }
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-          referralCode: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/dashboard/teams/{team_id}/apply_referral_code",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ApplyReferralCodeRequest" });
-  }
-}
-function __c108(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6085,48 +6762,48 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "MetricPriceAmount" });
     case 3:
-      return S.Record(S.String, __S(1730, __c108, 2));
+      return S.Record(S.String, __S(2002, __c125, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          regionRate: __S(1731, __c108, 3),
+          regionRate: __S(2003, __c125, 3),
         }),
       ).annotate({ identifier: "CurrentPlanPriceResponseDeploymentClassRateValue" });
     case 5:
-      return S.Record(S.String, __S(1732, __c108, 4));
+      return S.Record(S.String, __S(2004, __c125, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rate: S.optional(__S(1730, __c108, 2)),
-          regionRate: S.optional(__S(1731, __c108, 3)),
-          deploymentClassRate: S.optional(__S(1733, __c108, 5)),
+          rate: S.optional(__S(2002, __c125, 2)),
+          regionRate: S.optional(__S(2003, __c125, 3)),
+          deploymentClassRate: S.optional(__S(2005, __c125, 5)),
           includedUnits: S.String,
           roundUpUnits: S.Boolean,
         }),
       ).annotate({ identifier: "CurrentPlanPriceResponse" });
     case 7:
-      return S.Record(S.String, __S(1734, __c108, 6));
+      return S.Record(S.String, __S(2006, __c125, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           start: S.Number,
           end: S.NullOr(S.Number),
-          plan: __S(1729, __c108, 1),
-          metrics: __S(1735, __c108, 7),
+          plan: __S(2001, __c125, 1),
+          metrics: __S(2007, __c125, 7),
         }),
       ).annotate({ identifier: "GetPricesPeriodResponse" });
     case 9:
-      return S.Array(__S(1736, __c108, 8));
+      return S.Array(__S(2008, __c125, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
-          periods: __S(1737, __c108, 9),
+          periods: __S(2009, __c125, 9),
         }),
       ).annotate({ identifier: "GetPricesResponse" });
   }
 }
-function __c109(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6142,7 +6819,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "MemberResponse" });
   }
 }
-function __c110(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6152,7 +6829,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c111(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6168,7 +6845,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GetProjectAppAccessTokensRequest" });
   }
 }
-function __c112(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6182,14 +6859,14 @@ function __c112(j: number): any {
         }),
       ).annotate({ identifier: "AppAccessTokenResponse" });
     case 1:
-      return S.Array(__S(1792, __c112, 0));
+      return S.Array(__S(2064, __c129, 0));
     case 2:
-      return S.suspend(() => __S(1793, __c112, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2065, __c129, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectAppAccessTokensResponse",
       });
   }
 }
-function __c113(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6206,7 +6883,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "GetProjectBySlugRequest" });
   }
 }
-function __c114(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6231,14 +6908,14 @@ function __c114(j: number): any {
         }),
       ).annotate({ identifier: "ProjectMemberRoleResponse" });
     case 2:
-      return S.Array(__S(1825, __c114, 1));
+      return S.Array(__S(2097, __c131, 1));
     case 3:
-      return S.suspend(() => __S(1826, __c114, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2098, __c131, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectRolesForTeamResponse",
       });
   }
 }
-function __c115(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6247,7 +6924,7 @@ function __c115(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
-          tag: S.optional(__S(544, __c34, 0).pipe(T.Query())),
+          tag: S.optional(__S(976, __c61, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/projects", code: 200 }),
         ),
@@ -6255,19 +6932,19 @@ function __c115(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1584, __c99, 0),
-          pagination: __S(1856, __c116, 0),
+          items: __S(1872, __c117, 0),
+          pagination: __S(2128, __c133, 0),
         }),
       ).annotate({ identifier: "PaginatedProjectsResponse" });
     case 2:
-      return S.Union([__S(1841, __c115, 1), __S(1584, __c99, 0)]);
+      return S.Union([__S(2113, __c132, 1), __S(1872, __c117, 0)]);
     case 3:
-      return S.suspend(() => __S(1842, __c115, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2114, __c132, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectsForTeamResponse",
       });
   }
 }
-function __c116(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6278,7 +6955,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "PaginationMetadata" });
   }
 }
-function __c117(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6306,7 +6983,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "GetProjectEnvironmentResponse" });
   }
 }
-function __c118(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6331,16 +7008,16 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "ProjectEnvironmentSummary" });
     case 2:
-      return S.Array(__S(1889, __c118, 1));
+      return S.Array(__S(2161, __c135, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          environments: __S(1890, __c118, 2),
+          environments: __S(2162, __c135, 2),
         }),
       ).annotate({ identifier: "GetProjectEnvironmentsResponse" });
   }
 }
-function __c119(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6357,35 +7034,13 @@ function __c119(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          referrals: __S(544, __c34, 0),
+          referrals: __S(976, __c61, 0),
           referredBy: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ReferralState" });
   }
 }
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          authnToken: S.String.pipe(T.SensitiveValue({})),
-          mode: S.String,
-          clientId: S.String,
-          projectId: S.optional(S.NullOr(S.Number)),
-          teamId: S.optional(S.NullOr(S.Number)),
-          redirectUri: S.String,
-          codeChallenge: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/api/dashboard/authorize_app", code: 200 })),
-      ).annotate({ identifier: "AuthorizeAppRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "AuthorizeCodeResponse" });
-  }
-}
-function __c121(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6409,7 +7064,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetSpendingLimitsResponse" });
   }
 }
-function __c122(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6421,7 +7076,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetSsoRequest" });
   }
 }
-function __c123(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6437,7 +7092,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "GetTeamAppAccessTokensRequest" });
   }
 }
-function __c124(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6460,7 +7115,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "TeamCurrentBillingPeriodResponse" });
   }
 }
-function __c125(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6509,7 +7164,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "TeamEntitlementsResponse" });
   }
 }
-function __c126(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6527,7 +7182,7 @@ function __c126(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          link: __S(2032, __c127, 0),
+          link: __S(2288, __c143, 0),
           status: S.String,
           message: S.optional(S.NullOr(S.String)),
           reason: S.optional(S.NullOr(S.String)),
@@ -6536,7 +7191,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "IntegrationLinkHealthResponse" });
   }
 }
-function __c127(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6550,19 +7205,19 @@ function __c127(j: number): any {
       ).annotate({ identifier: "IntegrationLinkResponse" });
   }
 }
-function __c128(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/dashboard/teams", code: 200 })),
       ).annotate({ identifier: "GetTeamsForMemberRequest" });
     case 1:
-      return S.suspend(() => __S(1600, __c100, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1888, __c118, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetTeamsForMemberResponse",
       });
   }
 }
-function __c129(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6585,7 +7240,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "TeamUsageStateResponse" });
   }
 }
-function __c130(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6619,17 +7274,17 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "WorkOSEnvironmentInfo" });
     case 3:
-      return S.Array(__S(2082, __c130, 2));
+      return S.Array(__S(2338, __c146, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          teamAssociation: S.optional(S.NullOr(__S(2081, __c130, 1))),
-          environments: __S(2083, __c130, 3),
+          teamAssociation: S.optional(S.NullOr(__S(2337, __c146, 1))),
+          environments: __S(2339, __c146, 3),
         }),
       ).annotate({ identifier: "WorkOSTeamIntegrationResponse" });
   }
 }
-function __c131(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6645,25 +7300,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "GetWorkosEnvironmentHealthRequest" });
   }
 }
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          authnToken: S.String.pipe(T.SensitiveValue({})),
-          deviceName: S.optional(S.NullOr(S.String)),
-          anonymousId: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-        }).pipe(T.Http({ method: "POST", uri: "/api/dashboard/authorize", code: 200 })),
-      ).annotate({ identifier: "AuthorizeDeviceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accessToken: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "AuthorizeResponse" });
-  }
-}
-function __c133(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6680,13 +7317,13 @@ function __c133(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          eligibleEmails: __S(544, __c34, 0),
+          eligibleEmails: __S(976, __c61, 0),
           adminEmail: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "InvitationEligibleEmailsResponse" });
   }
 }
-function __c134(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6712,12 +7349,12 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamProvisioned: S.Boolean,
-          teamInfo: S.optional(S.NullOr(__S(2145, __c134, 1))),
+          teamInfo: S.optional(S.NullOr(__S(2385, __c149, 1))),
         }),
       ).annotate({ identifier: "WorkOSTeamHealthResponse" });
   }
 }
-function __c135(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6739,7 +7376,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "HasFailedPaymentResponse" });
   }
 }
-function __c136(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6759,7 +7396,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "InviteWorkOSTeamMemberResponse" });
   }
 }
-function __c137(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6778,7 +7415,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "JoinDirectorySyncedTeamResponse" });
   }
 }
-function __c138(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6794,7 +7431,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "JoinVercelTeamDashboardRequest" });
   }
 }
-function __c139(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6823,445 +7460,9 @@ function __c139(j: number): any {
         S.Struct({
           registrationId: S.String,
           userCode: S.String.pipe(T.SensitiveValue({})),
-          movedProject: S.optional(S.NullOr(__S(2225, __c139, 1))),
+          movedProject: S.optional(S.NullOr(__S(2465, __c154, 1))),
         }),
       ).annotate({ identifier: "LinkAgentClaimResponse" });
-  }
-}
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/dashboard/teams/{team_id}/list_active_plans",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListActivePlansRequest" });
-    case 1:
-      return S.Array(__S(1648, __c103, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          plans: __S(2241, __c140, 1),
-        }),
-      ).annotate({ identifier: "PlansResponse" });
-  }
-}
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-        }).pipe(T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/agents", code: 200 })),
-      ).annotate({ identifier: "ListAgentsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          registrationId: S.String,
-          name: S.String,
-          memberId: S.Number,
-          createTime: S.Number,
-          projectId: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "AgentResponse" });
-    case 2:
-      return S.Array(__S(2257, __c141, 1));
-    case 3:
-      return S.suspend(() => __S(2258, __c141, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListAgentsResponse",
-      });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentId: S.Number.pipe(T.Label("deployment_id")),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/dashboard/deployments/{deployment_id}/list_cloud_backups",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListCloudBackupsByDeploymentRequest" });
-    case 1:
-      return S.Array(__S(1312, __c82, 0));
-    case 2:
-      return S.suspend(() => __S(2273, __c142, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListCloudBackupsByDeploymentResponse",
-      });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          authorizationCode: S.String.pipe(T.SensitiveValue({})),
-          csrfToken: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/api/dashboard/discord/authorize", code: 200 })),
-      ).annotate({ identifier: "AuthorizeDiscordAccountRequest" });
-  }
-}
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/list_credits", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListCreditsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          itemName: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          balance: S.Number,
-          initialBalance: S.Number,
-          expiryDate: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "CreditResponse" });
-    case 2:
-      return S.Array(__S(2305, __c144, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(2306, __c144, 2),
-          pagination: __S(1856, __c116, 0),
-        }),
-      ).annotate({ identifier: "PaginatedCreditsResponse" });
-  }
-}
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/dashboard/teams/{team_id}/directory_sync/groups",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListDirectorySyncGroupsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.String,
-          customRoles: S.optional(__S(2337, __c146, 1)),
-        }),
-      ).annotate({ identifier: "GroupRoleMappingResponse" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          workosGroupId: S.String,
-          name: S.String,
-          idpId: S.String,
-          mapping: S.optional(S.NullOr(__S(2321, __c145, 1))),
-        }),
-      ).annotate({ identifier: "DirectoryGroupResponse" });
-    case 3:
-      return S.Array(__S(2322, __c145, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          groups: __S(2323, __c145, 3),
-          pagination: __S(1856, __c116, 0),
-        }),
-      ).annotate({ identifier: "ListDirectorySyncGroupsResponse" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "TeamMemberCustomRole" });
-    case 1:
-      return S.Array(__S(2336, __c146, 0));
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/api/dashboard/member/directory_sync_offers", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListDirectorySyncOffersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number,
-          teamName: S.String,
-          email: S.String,
-        }),
-      ).annotate({ identifier: "DirectorySyncOffer" });
-    case 2:
-      return S.Array(__S(2353, __c147, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          offers: __S(2354, __c147, 2),
-        }),
-      ).annotate({ identifier: "DirectorySyncOffersResponse" });
-  }
-}
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/list_invoices", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListInvoicesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          invoiceDate: S.Number,
-          invoiceNumber: S.String,
-          currency: S.String,
-          amountDue: S.String,
-          total: S.String,
-          status: S.String,
-          hostedInvoiceUrl: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          hasFailedPayment: S.Boolean,
-        }),
-      ).annotate({ identifier: "InvoiceResponse" });
-    case 2:
-      return S.Array(__S(2369, __c148, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          invoices: __S(2370, __c148, 2),
-        }),
-      ).annotate({ identifier: "InvoicesResponse" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/dashboard/teams/{team_id}/list_my_custom_roles",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListMyCustomRolesRequest" });
-    case 1:
-      return S.Array(S.String);
-    case 2:
-      return S.Union([S.String, __S(2385, __c149, 1)]);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          effect: S.String,
-          actions: __S(2386, __c149, 2),
-          resource: S.String,
-        }),
-      ).annotate({ identifier: "RoleStatement" });
-    case 4:
-      return S.Array(__S(2387, __c149, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          teamId: S.Number,
-          name: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          statements: __S(2388, __c149, 4),
-          creator: S.optional(S.NullOr(S.Number)),
-          createTime: S.Number,
-        }),
-      ).annotate({ identifier: "CustomRoleResponse" });
-    case 6:
-      return S.Array(__S(2389, __c149, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.String,
-          customRoles: __S(2390, __c149, 6),
-        }),
-      ).annotate({ identifier: "ListMyCustomRolesResponse" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/oauth_apps", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListOauthAppsForTeamRequest" });
-    case 1:
-      return S.Array(__S(560, __c35, 0));
-    case 2:
-      return S.suspend(() => __S(2401, __c150, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListOauthAppsForTeamResponse",
-      });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/api/dashboard/vercel/potential_teams", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListPotentialVercelTeamsDashboardRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number,
-          teamName: S.String,
-          teamSlug: S.String,
-          planId: S.String,
-          planName: S.String,
-          pricingNotice: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PotentialVercelTeam" });
-    case 2:
-      return S.Array(__S(2417, __c151, 1));
-    case 3:
-      return S.suspend(() => __S(2418, __c151, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListPotentialVercelTeamsDashboardResponse",
-      });
-  }
-}
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/api/dashboard/profile_emails/list", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListProfileEmailsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          email: S.String,
-          isVerified: S.Boolean,
-          isPrimary: S.Boolean,
-          creationTime: S.Number,
-        }),
-      ).annotate({ identifier: "MemberEmailResponse" });
-    case 2:
-      return S.Array(__S(2433, __c152, 1));
-    case 3:
-      return S.suspend(() => __S(2434, __c152, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListProfileEmailsResponse",
-      });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/dashboard/teams/{team_id}/directory_sync/staged_members",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListStagedDirectoryMembersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          name: S.optional(S.NullOr(S.String)),
-          email: S.String,
-          role: S.String,
-          customRoles: S.optional(__S(2337, __c146, 1)),
-        }),
-      ).annotate({ identifier: "StagedMemberResponse" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          workosGroupId: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "StagedDirectoryGroupResponse" });
-    case 3:
-      return S.Array(__S(2450, __c153, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          directoryUserId: S.String,
-          email: S.String,
-          state: S.String,
-          groups: __S(2451, __c153, 3),
-          role: S.optional(S.NullOr(S.String)),
-          customRoles: S.optional(__S(2337, __c146, 1)),
-        }),
-      ).annotate({ identifier: "StagedDirectoryUserResponse" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          member: S.optional(S.NullOr(__S(2449, __c153, 1))),
-          directoryUser: S.optional(S.NullOr(__S(2452, __c153, 4))),
-        }),
-      ).annotate({ identifier: "StagedDirectoryMemberResponse" });
-    case 6:
-      return S.Array(__S(2453, __c153, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(2454, __c153, 6),
-          pagination: __S(1856, __c116, 0),
-        }),
-      ).annotate({ identifier: "ListStagedDirectoryMembersResponse" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number.pipe(T.Label("team_id")),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/dashboard/teams/{team_id}/domains", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListTeamDomainsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          domains: __S(1137, __c71, 1),
-        }),
-      ).annotate({ identifier: "ListTeamDomainsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

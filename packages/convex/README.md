@@ -118,39 +118,18 @@ Check `status` even on HTTP 200.
 
 ## CLI and dashboard APIs
 
-Convex publishes separate specifications for the [CLI](https://github.com/convex/convex-backend/tree/main/npm-packages/convex)
+These modules follow Convex’s [CLI](https://github.com/convex/convex-backend/tree/main/npm-packages/convex)
 and [dashboard](https://github.com/convex/convex-backend/tree/main/npm-packages/dashboard).
-These routes can change independently of the public platform API. The SDK
-also covers calls in Convex CLI 1.52.0 that the specifications omit, including
-preview authorization, snapshot transfers and local deployment management.
-
-`Admin.streamFunctionLogs({ cursor })` reads one batch. If no logs arrive,
-Convex waits up to 60 seconds and returns an empty batch with the same cursor.
-Allow more than 60 seconds for each request. Always pass `newCursor` as the
-next `cursor`, even when `entries` is empty. A filter can exclude every entry
-in a batch while the cursor still advances.
-
-To read logs for one request, pass `{ cursor, sessionId, clientRequestCounter }`.
-Supplying only one filter or passing `null` fails with `InvalidInput` before the SDK sends a request.
-Check `entry.kind === "Completion"` before reading
-`entry.usageStats` or `entry.occInfo`. Progress entries have no final counts.
-
-Convex returns text in `entry.logLines` by default. For structured logs,
-pass a supported CLI or dashboard version in `convexClient` (the `Convex-Client`
-header). When `typeof line !== "string"`, read `line.level`, `line.timestamp`
-and `line.messages`.
-Convex publishes the [log schemas](https://github.com/convex/convex-backend/blob/main/npm-packages/convex/function-logs-openapi.json)
-separately from the dashboard routes.
+They can change independently of the public platform API.
 
 | Import under `@distilled.cloud/convex` | Use | Credentials |
 | --- | --- | --- |
-| `unstable/cli` | Select, provision and authorize deployments, manage CLI accounts | Bearer token for management. Public version, sign-in and self-hosted event calls omit it. |
-| `unstable/dashboard` | Manage teams, projects, integrations and usage | [Bearer token with access to the operation](#dashboard-access) |
-| `unstable/admin` | Deployment indexes, logs, imports, exports and diagnostics | Deployment URL and key. Diagnostics only need the URL. |
+| `unstable/cli` | Preview authorization, deployment setup and login | Management token, omitted for public calls |
+| `unstable/dashboard` | Teams, projects, integrations and usage | [Token with access to the operation](#dashboard-access) |
+| `unstable/admin` | Indexes, logs, imports, exports and diagnostics | Deployment URL and key. Diagnostics only need the URL. |
 
-For an existing preview, authorize the branch by name. Use the returned
-deployment URL and key to read its indexes. Supply an HTTP client as in the
-quick start.
+Use a management token to authorize an existing preview, then its deployment
+key to read indexes. Supply an HTTP client as in the quick start.
 
 ```ts
 import { Effect, Redacted } from "effect";
@@ -175,100 +154,84 @@ const previewIndexes = (token: Redacted.Redacted<string>) =>
   });
 ```
 
-`Cli.authorizePreview` distinguishes a missing preview (`PreviewNotFound`)
-from a missing project (`ProjectNotFound`). Only the first is a reason to
-consider creating a preview with `Cli.claimPreviewDeployment`.
-
-When Convex rejects a configuration change, the error keeps the server's
-message and response body. For example, a `BadRequest` with code
-`InvalidAuthConfig` can explain which URL is invalid. A message from your
-own auth code may include a value it read. Check it before logging it.
+If `Cli.authorizePreview` fails with `PreviewNotFound`, you can create the
+preview with `Cli.claimPreviewDeployment`. For `ProjectNotFound`, check the
+project selection first.
 
 ### Dashboard access
 
-Convex checks access per operation. A team token that can read projects
-can still be denied access to usage data. Here are results from the same
-requests on one Convex Cloud team.
+Convex checks each operation separately. A team token may list projects
+but get `UsageAccessDenied` from `Dashboard.getTeamUsageState` (HTTP 400).
+Use `Effect.catchTag` to handle that case. Some operations, such as
+`Dashboard.listAgents`, can return `WorkOSSessionRequired` even with a CLI login.
 
-| Dashboard operation | Team access token | CLI login token |
-| --- | --- | --- |
-| `getProjectBySlug`, `getPeriodicBackupConfig` | 200 | 200 |
-| `getTeamUsageState` | 400 `UsageAccessDenied` | 200 |
-| `getTeamEntitlements`, `getTeamCurrentBillingPeriod` | 403 `ServiceAccountCannotManageTeam` | 200 |
-| `getSso`, `listDirectorySyncGroups` | 403 `NotAllowed` | 200 |
-| `listAgents` | 403 `WorkOSSessionRequired` | 403 `WorkOSSessionRequired` |
-
-Check the Convex code in the error body as well as the HTTP status.
-For example, `getTeamUsageState` reported an access denial as `BadRequest`.
+Errors retain the original message and body. Check them before logging,
+since your auth code may include sensitive values in an error message.
 
 ### Dashboard pagination
 
-For projects and audit logs, use the stable management API.
-`Management.listProjects.items({ teamId })` streams projects.
-`Management.listAuditLogEvents.items({ teamId, from, to })` streams audit
-events for a time range in milliseconds since the Unix epoch.
+Use `Management.listProjects.items({ teamId })` or
+`Management.listAuditLogEvents.items({ teamId, from, to })` to stream results.
+Times are in milliseconds since the Unix epoch. Use `.pages()` for whole pages.
+`Dashboard.listDirectorySyncGroups` and `Dashboard.listStagedDirectoryMembers`
+also support both helpers.
 
-Use `.pages(...)` to stream whole pages or call either operation directly
-to read one page. `Dashboard.listDirectorySyncGroups` and
-`Dashboard.listStagedDirectoryMembers` support the same helpers.
+### Function logs
+
+`Admin.streamFunctionLogs({ cursor })` waits up to 60 seconds for one batch.
+Allow a longer timeout. Pass `newCursor` to the next call even if `entries` is
+empty. A filter can exclude every entry while the cursor advances.
+To filter by request, supply both `sessionId` and `clientRequestCounter`.
+A partial filter or a null value fails locally with `InvalidInput`.
+
+`entry.logLines` contains text by default. Set `convexClient` to a supported
+CLI or dashboard version for [structured logs](https://github.com/convex/convex-backend/blob/main/npm-packages/convex/function-logs-openapi.json).
+When a line is an object, read `level`, `timestamp` and `messages`. Check
+`entry.kind === "Completion"` before reading `usageStats` or `occInfo`.
 
 ### Retries
 
-The SDK normally retries transient failures. Some CLI, dashboard and admin calls
-make one attempt by default because repeating them can have side effects.
+Most calls retry transient failures. These make one attempt by default.
 
-- `Cli.claimPreviewDeployment` can replace a preview. The CLI module also
-  avoids repeating local registrations and self-hosted events. Device sign-in
-  and token polling make one attempt so the caller controls the interval.
-- `Admin.startImportUpload`, `Admin.finishImportUpload` and `Admin.requestZipExport`
-  can create another upload, import or export.
-- The CLI and dashboard both send WorkOS invitations and provision WorkOS teams
-  and project environments once per call.
-- The dashboard sends one request for team and project creation, backup requests
-  and restores, subscription creation and plan changes, and payment setup.
-  The same applies to verification emails, one-use codes, agent claims,
-  OAuth app registration, secret rotation and sign-in or portal links.
+- CLI preview claims, local registrations, self-hosted events, device
+  sign-in and token polling.
+- Admin uploads (start and finish) and export requests.
+- WorkOS invitations and provisioning in both the CLI and dashboard.
+- Dashboard team and project creation, backups and restores, subscriptions,
+  plan changes, payment setup, verification emails, one-use codes, agent
+  claims, OAuth app registration, secret rotation and sign-in or portal links.
 
-Other writes, including `Management.createTeam` and `Deployment.requestBackup`,
-still use the standard retry policy. An explicit policy such as
-`Convex.Retry.transient` replaces the defaults, including the single attempt.
-To keep a call from retrying even under a broader policy, apply
-`.pipe(Convex.Retry.none)` directly to the call. After a lost reply, check
-what Convex changed before repeating the request.
+`Management.createTeam` and `Deployment.requestBackup` still use standard
+retries. An explicit policy such as `Convex.Retry.transient` overrides these
+defaults. Apply `.pipe(Convex.Retry.none)` directly to a call to prevent retries.
+After a lost reply, check what Convex changed before repeating a write.
 
 ### Device login and Vercel deployments
 
-The SDK exposes individual requests. The application handles browser
-interaction, polling, credential storage and cancellation.
+Your app handles the browser, polling, cancellation and credential storage.
+Use the same public OAuth client ID for both device requests. The
+[Convex CLI](https://unpkg.com/convex@1.52.0/src/cli/lib/login.ts) shows its
+default and how to override it.
 
-Use the public OAuth client ID registered with the issuer for your device
-flow. The [Convex CLI login code](https://unpkg.com/convex@1.52.0/src/cli/lib/login.ts)
-shows its default public `clientId` and how to override it. Use the same
-ID for both requests.
-
-1. `Cli.getOpenIdConfiguration({})` reads [Convex's issuer metadata](https://auth.convex.dev/.well-known/openid-configuration).
-2. `Cli.startDeviceAuthorization({ clientId, scope: "openid" })` starts a
-   device login. Show the verification URL and user code to the person
-   signing in. Keep the device code private.
+1. Read issuer metadata with `Cli.getOpenIdConfiguration({})`.
+2. Call `Cli.startDeviceAuthorization({ clientId, scope: "openid" })`.
+   Show the verification URL and user code. Keep the device code private.
 3. `Cli.exchangeDeviceCode({ clientId, deviceCode, grantType: "urn:ietf:params:oauth:grant-type:device_code" })`
-   makes one attempt. On `AuthorizationPending`, wait for the polling interval.
-   If Convex sends a `BadRequest` with `error` set to `slow_down` in its body,
+   polls once. Wait the specified interval after `AuthorizationPending`.
+   For a `BadRequest` with `error: "slow_down"` in its body,
    [add five seconds](https://www.rfc-editor.org/rfc/rfc8628.html#section-3.5)
    to this and all later intervals. Back off after a connection timeout.
    Stop on other OAuth errors.
-4. To create a personal access token for a named device, provide
-   `Convex.fromToken(result.accessToken)` to
+4. After approval, provide `Convex.fromToken(result.accessToken)` to
    `Management.createPersonalAccessToken({ name }).pipe(Convex.Retry.none)`
-   after approval. This last call uses the management API, which otherwise
-   retries transient failures. Convex deprecated `Dashboard.authorizeDevice`
-   in favor of this operation.
+   to create a token for a named device. This replaces the deprecated
+   `Dashboard.authorizeDevice`.
 
-For Vercel deployments, obtain a resource token from Vercel first.
-`Cli.exchangeVercelToken` takes the full redacted `Bearer <resource token>`
-header as `authorization` and returns a redacted Convex deploy key in
-`token`. This exchange and `reportSelfHostedEvent` use the configured
-management URL without the trailing `/v1`. Neither forwards your Convex
-token. Device login and version checks use their own fixed hosts.
+For Vercel, pass the full redacted `Bearer <resource token>` header as
+`authorization` to `Cli.exchangeVercelToken`. It returns a redacted deployment
+key in `token`. This exchange and `reportSelfHostedEvent` use the management
+URL without the trailing `/v1` and omit your Convex token. Device login and
+version checks use fixed hosts.
 
 ## Code push
 
