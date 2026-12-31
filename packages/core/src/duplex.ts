@@ -6,7 +6,7 @@
  *
  *   {@link request}  we ask, the peer answers    an `Effect` of the reply
  *   {@link notify}   we send, no answer          an `Effect<void>`
- *   {@link events}   the peer sends, no answer   a `Stream` of `Result`s
+ *   {@link events}   the peer sends, no answer   a `Stream` of `Result`s, or a handler given to {@link open}
  *   {@link Ask}      the peer asks, we answer    a handler given to {@link open}
  *
  * A {@link Wire} turns messages into frames and back: {@link jsonRpc} for
@@ -19,6 +19,7 @@
 
 import * as Cause from "effect/Cause";
 import type * as Context from "effect/Context";
+import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
@@ -70,6 +71,15 @@ export class AskRefused
 /** Answers to what the peer asks, by {@link Ask.key}. */
 export type Handlers<R = never> = Readonly<
   Record<string, ((input: any) => Effect.Effect<unknown, AskRefused, R>) | undefined>
+>;
+
+/**
+ * What handles the peer's events, by {@link Event.type}. An item is what the
+ * event's stream would have: a message that does not match its schema is a
+ * failed `Result`.
+ */
+export type EventHandlers<E, R = never> = Readonly<
+  Record<string, ((item: Result.Result<any, E>) => Effect.Effect<unknown, unknown, R>) | undefined>
 >;
 
 //#endregion
@@ -193,6 +203,14 @@ export interface Connection<E> {
    * that does not match its schema is a failed `Result`, and the stream goes on.
    */
   readonly events: (type: string) => Stream.Stream<Result.Result<unknown, E>, E>;
+  /**
+   * Waits until {@link OpenOptions.onEvent} has handled every event that
+   * arrived before now. A reply arrives after the events the peer sent before
+   * it, so once a request returns, this waits for those. It also returns when
+   * the connection's scope closes. An event handler that waits for it waits
+   * for itself.
+   */
+  readonly drained: Effect.Effect<void>;
   /** The failure for a value that does not match its schema. */
   readonly invalid: (invalid: InvalidMessage) => E;
 }
@@ -210,6 +228,11 @@ export interface OpenOptions<E, R> {
   readonly asks?: ReadonlyArray<Ask>;
   /** An ask with no handler is answered "method not found". */
   readonly handlers?: Handlers<R>;
+  /**
+   * Handles events in place of their stream: one at a time, in the order they
+   * arrived, whatever their type. What a handler fails with is logged.
+   */
+  readonly onEvent?: EventHandlers<E, R>;
   readonly wire: Wire<E>;
   readonly transport: Transport<E>;
   readonly onInvalid: (invalid: InvalidMessage) => E;
@@ -217,7 +240,11 @@ export interface OpenOptions<E, R> {
   readonly onClosed: () => E;
   /** The failure of an event stream whose reader fell {@link eventBuffer} messages behind. */
   readonly onOverflow: (type: string) => E;
-  /** Messages of one type held until they are read. @default 1024 */
+  /**
+   * Messages of one type held until they are read. More than this many waiting
+   * for {@link onEvent}, of all types, end the connection.
+   * @default 1024
+   */
   readonly eventBuffer?: number;
   /** Ends the connection when an event stream overflows. @default false: only that stream fails */
   readonly closeOnOverflow?: boolean;
@@ -259,6 +286,19 @@ const decode = <E>(
 const passThrough = (tag: string) =>
   Rpc.make(tag, { payload: Schema.Unknown, success: Schema.Unknown, error: Schema.Unknown });
 
+/** Who reads the events of one type. */
+type Reader<E, R> =
+  | {
+      readonly _tag: "Stream";
+      readonly input: SchemaLike;
+      readonly queue: Queue.Queue<Result.Result<unknown, E>, E | Cause.Done>;
+    }
+  | {
+      readonly _tag: "Handler";
+      readonly input: SchemaLike;
+      readonly handle: (item: Result.Result<unknown, E>) => Effect.Effect<unknown, unknown, R>;
+    };
+
 /** Every request goes through one RPC, whose payload names the message. */
 const REQUEST = "request";
 
@@ -283,19 +323,28 @@ export const open = <E, R = never>(
     const askTypes = new Set(asks.map((ask) => ask.type));
 
     const eventBuffer = options.eventBuffer ?? 1024;
-    const events = new Map<
-      string,
-      {
-        readonly input: SchemaLike;
-        readonly queue: Queue.Queue<Result.Result<unknown, E>, E | Cause.Done>;
-      }
-    >();
-    for (const event of options.events ?? []) {
-      events.set(event.type, {
-        input: event.input,
-        queue: yield* Queue.bounded<Result.Result<unknown, E>, E | Cause.Done>(eventBuffer),
-      });
+    const events = new Map<string, Reader<E, R>>();
+    for (const { type, input } of options.events ?? []) {
+      const handle = options.onEvent?.[type];
+      events.set(
+        type,
+        handle === undefined
+          ? {
+              _tag: "Stream",
+              input,
+              queue: yield* Queue.bounded<Result.Result<unknown, E>, E | Cause.Done>(eventBuffer),
+            }
+          : { _tag: "Handler", input, handle },
+      );
     }
+
+    /** What the event handlers have left to do, in order. */
+    const inbox = yield* Queue.unbounded<Effect.Effect<unknown, never, R>>();
+    const stopped = yield* Deferred.make<void>();
+    yield* Effect.forever(Effect.flatten(Queue.take(inbox))).pipe(
+      Effect.ensuring(Deferred.succeed(stopped, undefined)),
+      Effect.forkScoped({ startImmediately: true }),
+    );
 
     let ended: { readonly error: E } | undefined;
 
@@ -339,8 +388,11 @@ export const open = <E, R = never>(
         return Effect.gen(function* () {
           yield* Queue.offer(disconnects, PEER);
           yield* deliverReply({ _tag: "ClientProtocolError", error: carried(error) });
-          for (const { queue } of events.values()) {
-            yield* outcome === undefined ? Queue.end(queue) : Queue.fail(queue, error);
+          for (const reader of events.values()) {
+            if (reader._tag === "Handler") continue;
+            yield* outcome === undefined
+              ? Queue.end(reader.queue)
+              : Queue.fail(reader.queue, error);
           }
           if (transport.close !== undefined) yield* transport.close;
         });
@@ -435,11 +487,27 @@ export const open = <E, R = never>(
       );
     }
 
+    const handled = (type: string, handling: Effect.Effect<unknown, unknown, R>) =>
+      Effect.catchCause(Effect.scoped(handling), (cause) =>
+        Effect.logError(`The handler of ${type} failed`, Cause.squash(cause)),
+      );
+
     const onEvent = (method: string, payload: unknown): Effect.Effect<void, E> => {
       const event = events.get(method);
       if (event === undefined) return Effect.void;
       return Effect.result(decode(event.input, method, payload, onInvalid)).pipe(
         Effect.flatMap((item): Effect.Effect<unknown, E> => {
+          if (event._tag === "Handler") {
+            return Queue.sizeUnsafe(inbox) < eventBuffer
+              ? Queue.offer(
+                  inbox,
+                  handled(
+                    method,
+                    Effect.suspend(() => event.handle(item)),
+                  ),
+                )
+              : Effect.fail(options.onOverflow(method));
+          }
           if (!Queue.isFullUnsafe(event.queue)) return Queue.offer(event.queue, item);
           const error = options.onOverflow(method);
           return options.closeOnOverflow === true
@@ -507,16 +575,26 @@ export const open = <E, R = never>(
       notify: (method, payload) => send({ _tag: "Notification", method, payload }),
       events: (method) => {
         const event = events.get(method);
-        return event === undefined
-          ? Stream.fail(
+        return event?._tag === "Stream"
+          ? Stream.fromQueue(event.queue)
+          : Stream.fail(
               onInvalid({
                 type: method,
                 body: undefined,
-                cause: "not an event of this connection",
+                cause:
+                  event === undefined
+                    ? "not an event of this connection"
+                    : "a handler reads this event",
               }),
-            )
-          : Stream.fromQueue(event.queue);
+            );
       },
+      drained: Effect.suspend(() => {
+        const reached = Deferred.makeUnsafe<void>();
+        return Effect.andThen(
+          Queue.offer(inbox, Deferred.succeed(reached, undefined)),
+          Effect.raceFirst(Deferred.await(reached), Deferred.await(stopped)),
+        );
+      }),
       invalid: onInvalid,
     } satisfies Connection<E>;
   });
