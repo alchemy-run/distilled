@@ -71,6 +71,7 @@ const connectPeer = Effect.fn(function* (
     readonly eventBuffer?: number;
     readonly closeOnOverflow?: boolean;
   } = {},
+  wire: { readonly cancellation?: Duplex.JsonRpcCancellation } = {},
 ) {
   const sent = yield* Queue.unbounded<string>();
   const inbox = yield* Queue.unbounded<string, PeerError | Cause.Done>();
@@ -91,7 +92,10 @@ const connectPeer = Effect.fn(function* (
         output: S.Struct({ text: S.String }),
       },
     ],
-    wire: Duplex.jsonRpc({ onUnreadable: () => new PeerError({ reason: "unreadable" }) }),
+    wire: Duplex.jsonRpc({
+      onUnreadable: () => new PeerError({ reason: "unreadable" }),
+      ...wire,
+    }),
     transport: {
       pull: Effect.map(Queue.take(inbox), (frame) => [frame]),
       write: (frame) => Effect.asVoid(Queue.offer(sent, String(frame))),
@@ -108,6 +112,7 @@ const connectPeer = Effect.fn(function* (
     Effect.provideService(call, Peer, connection);
   return {
     on,
+    sent,
     /** The next message we sent. */
     next: Effect.map(Queue.take(sent), (text) => JSON.parse(text)),
     say: (message: object) =>
@@ -326,6 +331,117 @@ describe("asks", () => {
         yield* Deferred.await(started);
         yield* hangUp;
         yield* Deferred.await(stopped);
+      }),
+    ));
+});
+
+describe("cancellation", () => {
+  const cancellation = { method: "$/cancel", idParam: "requestId" };
+  const cancelMessage = (requestId: unknown) => ({ method: "$/cancel", params: { requestId } });
+
+  test("an interrupted or timed out request tells the peer, once", () =>
+    scoped(
+      Effect.gen(function* () {
+        const { on, next, say } = yield* connectPeer({}, { cancellation });
+        const fiber = yield* Effect.forkChild(on(newSession({ cwd: "/" })));
+        const { id } = yield* next;
+        yield* Fiber.interrupt(fiber);
+        expect(yield* next).toEqual({ jsonrpc: "2.0", ...cancelMessage(id) });
+        yield* say({ id, error: { code: -32800, message: "Request cancelled" } });
+
+        yield* Effect.flip(on(closeSession()));
+        const timedOut = yield* next;
+        expect(yield* next).toEqual({ jsonrpc: "2.0", ...cancelMessage(timedOut.id) });
+
+        const answered = yield* Effect.forkChild(on(newSession({ cwd: "/" })));
+        yield* say({ id: (yield* next).id, result: { sessionId: "s" } });
+        expect(yield* Fiber.join(answered)).toEqual({ sessionId: "s" });
+        yield* Fiber.interrupt(answered);
+        yield* on(cancel({ sessionId: "last" }));
+        expect((yield* next).method).toBe("session/cancel");
+      }),
+    ));
+
+  test("a request interrupted as the connection ends sends nothing", () =>
+    scoped(
+      Effect.gen(function* () {
+        const { on, next, sent, hangUp } = yield* connectPeer({}, { cancellation });
+        const fiber = yield* Effect.forkChild(Effect.exit(on(newSession({ cwd: "/" }))));
+        yield* next;
+        yield* hangUp;
+        yield* Fiber.join(fiber);
+        yield* Fiber.interrupt(fiber);
+        expect(yield* Queue.size(sent)).toBe(0);
+      }),
+    ));
+
+  test("the peer's cancel interrupts that handler only, and gets one answer", () =>
+    scoped(
+      Effect.gen(function* () {
+        const stopped = yield* Queue.unbounded<string>();
+        const gate = yield* Deferred.make<void>();
+        const { next, say, sent } = yield* connectPeer(
+          {
+            handlers: {
+              onRequestPermission: ({ tool }) =>
+                Effect.as(Deferred.await(gate), { optionId: tool }).pipe(
+                  Effect.onInterrupt(() => Queue.offer(stopped, tool)),
+                ),
+            },
+          },
+          { cancellation },
+        );
+        const ask = (id: unknown, tool: string) =>
+          say({ id, method: "session/request_permission", params: { tool } });
+        yield* ask(1, "one");
+        yield* ask("1", "two");
+        yield* say(cancelMessage(1));
+        yield* say(cancelMessage(1));
+        yield* say(cancelMessage("unknown"));
+        yield* say(cancelMessage(null));
+        expect(yield* next).toEqual({
+          jsonrpc: "2.0",
+          id: 1,
+          error: { code: -32800, message: "Request cancelled" },
+        });
+        expect(yield* Queue.take(stopped)).toBe("one");
+        yield* Deferred.succeed(gate, undefined);
+        expect(yield* next).toEqual({ jsonrpc: "2.0", id: "1", result: { optionId: "two" } });
+        yield* say(cancelMessage("1"));
+        yield* Effect.sleep(20);
+        expect(yield* Queue.size(sent)).toBe(0);
+      }),
+    ));
+
+  test("a handler that interrupts itself was not cancelled", () =>
+    scoped(
+      Effect.gen(function* () {
+        const { next, say } = yield* connectPeer(
+          { handlers: { onRequestPermission: () => Effect.interrupt } },
+          { cancellation },
+        );
+        yield* say({ id: 1, method: "session/request_permission", params: { tool: "ls" } });
+        expect((yield* next).error).toEqual({ code: -32603, message: "Internal error" });
+      }),
+    ));
+
+  test("without the option, neither side cancels", () =>
+    scoped(
+      Effect.gen(function* () {
+        const gate = yield* Deferred.make<void>();
+        const { on, next, say } = yield* connectPeer({
+          handlers: {
+            onRequestPermission: () => Effect.as(Deferred.await(gate), { optionId: "done" }),
+          },
+        });
+        const fiber = yield* Effect.forkChild(on(newSession({ cwd: "/" })));
+        yield* next;
+        yield* Fiber.interrupt(fiber);
+        yield* say({ id: 1, method: "session/request_permission", params: { tool: "ls" } });
+        yield* say(cancelMessage(1));
+        yield* Effect.sleep(20);
+        yield* Deferred.succeed(gate, undefined);
+        expect(yield* next).toEqual({ jsonrpc: "2.0", id: 1, result: { optionId: "done" } });
       }),
     ));
 });
