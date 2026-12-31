@@ -203,7 +203,7 @@ export interface GenerateMcpAnalyticsSessionIntentRequest {
 export interface MCPSessionIntent {
   /** $mcp_session_id the intent summary was generated for. */
   session_id: string;
-  /** LLM-generated summary (at most two sentences) of the agent's overall goal for the session. */
+  /** LLM-generated summary (at most two sentences) of the agent's overall goal for the session, or a message saying so when property access rules hide $mcp_intent from the caller. */
   intent: string;
 }
 export interface GetMcpAnalyticsCustomHarnessRequest {
@@ -822,7 +822,7 @@ export interface MCPIntentTheme {
 /** Up to 5 semantic groupings of the analysed intents, largest first. May be empty when the digest is null, or when none of the LLM's groupings resolved to recorded intents. */
 export type MCPIntentDigestThemesList = Array<MCPIntentTheme>;
 export interface MCPIntentDigest {
-  /** LLM-generated one-sentence summary of what agents are trying to do with this MCP server, derived from the most recent recorded $mcp_intents across all sessions. Null when the project has no recorded intents yet. */
+  /** LLM-generated one-sentence summary of what agents are trying to do with this MCP server, derived from the most recent recorded $mcp_intents across all sessions. Null when the project has no recorded intents yet, or when property access rules hide $mcp_intent from the caller. */
   digest: string | null;
   /** How many recorded intents (the most recent, capped at 100) the digest was derived from. */
   intent_count: number;

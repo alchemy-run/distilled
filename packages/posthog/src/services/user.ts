@@ -74,6 +74,7 @@ export interface ToolbarEntitlementsError {
   error: string;
 }
 export type GetUserToolbarEntitlementError = BadRequest | Forbidden | PosthogOpError;
+/** Deprecated: the browser extension's `/api/projects/:id/extension/context/` returns the same entitlements. The floating toolbar and older versions of the extension still call this. Remove it when neither is in use. */
 export const getUserToolbarEntitlement: API.OperationMethod<
   GetUserToolbarEntitlementRequest,
   ToolbarEntitlements,
