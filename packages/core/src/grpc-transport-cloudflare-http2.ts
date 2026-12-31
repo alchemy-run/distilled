@@ -32,6 +32,7 @@ import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 import {
+  checkHeaders,
   isResponseStatus,
   layer as transportLayer,
   type Reply,
@@ -573,7 +574,10 @@ const exchange = (
 
 /** An `HttpClient` that sends each request as an HTTP/2 stream on its own `cloudflare:sockets` socket. */
 export const client: HttpClient.HttpClient = /*@__PURE__*/ HttpClient.make((request, url, signal) =>
-  Effect.mapError(send(request, url, signal), (cause) => transportError(request, cause)),
+  Effect.andThen(
+    checkHeaders(request),
+    Effect.mapError(send(request, url, signal), (cause) => transportError(request, cause)),
+  ),
 );
 
 /** Send gRPC calls over HTTP/2 on `cloudflare:sockets` in this scope. */
