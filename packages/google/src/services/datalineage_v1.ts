@@ -711,6 +711,10 @@ export interface GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse {
   /** Output only. The lineage links that match the search criteria. Can be empty if no links match. */
   links?: GoogleCloudDatacatalogLineageV1LineageLinkList | undefined;
 }
+export type GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponseList =
+  Array<GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse>;
+export type SearchLineageStreamingProjectsLocationsResponse =
+  GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponseList;
 /** Request message for SearchLinks. */
 export interface GoogleCloudDatacatalogLineageV1SearchLinksRequest {
   /** Optional. The maximum number of links to return in a single page of the response. A page may contain fewer links than this value. If unspecified, at most 10 links are returned. Maximum value is 100; values greater than 100 are reduced to 100. */
@@ -1383,25 +1387,25 @@ export type SearchLineageStreamingProjectsLocationsError =
   | Conflict
   | GcpOpError;
 /** Retrieves a streaming response of lineage links connected to the requested assets by performing a breadth-first search in the given direction. Links represent the data flow between **source** (upstream) and **target** (downstream) assets in transformation pipelines. Links are stored in the same project as the Lineage Events that create them. This method retrieves links from all valid locations provided in the request. This method supports Column-Level Lineage (CLL) along with wildcard support to retrieve all CLL for an Entity FQN. Following permissions are required to retrieve links: * `datalineage.events.get` permission for the project where the link is stored for entity-level lineage. * `datalineage.events.getFields` permission for the project where the link is stored for column-level lineage. This method also returns processes that created the links if explicitly requested by setting [max_process_per_link](google.cloud.datacatalog.lineage.v1.SearchLineageStreamingRequest.limits.max_process_per_link) is non-zero and full process details are requested via `links.processes.process` in the [FieldMask](https://developers.google.com/workspace/docs/api/how-tos/field-masks#read_with_a_field_mask). Permission required to retrieve processes: * `datalineage.processes.get` permission for the project where the process is stored. */
-export const searchLineageStreamingProjectsLocations: API.OperationMethod<
+export const searchLineageStreamingProjectsLocations: API.StreamableOperationMethod<
   SearchLineageStreamingProjectsLocationsRequest,
-  GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse,
+  SearchLineageStreamingProjectsLocationsResponse,
   SearchLineageStreamingProjectsLocationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(358, __c22, 6) as any as S.Schema<SearchLineageStreamingProjectsLocationsRequest>,
-  output: __S(
-    363,
-    __c22,
-    11,
-  ) as any as S.Schema<GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse>,
+  output: __S(365, __c22, 13) as any as S.Schema<SearchLineageStreamingProjectsLocationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(363, __c22, 11),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "SearchLineageStreamingProjectsLocations",
-}));
+})) as any;
 
 export type SearchLinksProjectsLocationsError =
   | NotFound
@@ -2013,6 +2017,12 @@ function __c22(j: number): any {
           links: S.optional(__S(362, __c22, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse" });
+    case 12:
+      return S.Array(__S(363, __c22, 11));
+    case 13:
+      return S.suspend(() => __S(364, __c22, 12).pipe(T.RawResponseRoot())).annotate({
+        identifier: "SearchLineageStreamingProjectsLocationsResponse",
+      });
   }
 }
 function __c23(j: number): any {

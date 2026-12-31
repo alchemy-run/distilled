@@ -6527,7 +6527,6 @@ export interface ArtifactChunk {
   /** The IANA media type of the artifact content, e.g. "text/markdown". */
   mimeType?: string | undefined;
 }
-export type StreamChatAiAssistantResponseList = Array<StreamChatAiAssistantResponse>;
 /** A compacted replay of an in-flight turn: everything needed to render the turn's visible output so far, plus the position live events continue from. */
 export interface TurnResumeSnapshot {
   /** Identifies the turn being attached to. */
@@ -6578,6 +6577,9 @@ export interface StreamChatAiAssistantResponse {
   /** Optional. UI event payload. */
   uiEvent?: UiEvent | undefined;
 }
+export type StreamChatAiAssistantResponseList = Array<StreamChatAiAssistantResponse>;
+export type StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsResponse =
+  StreamChatAiAssistantResponseList;
 export interface StreamProjectsLocationsAppsDeploymentsMessageRequest extends LfA2aV1SendMessageRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -6639,6 +6641,8 @@ export interface StreamRunSessionProjectsLocationsAppsSessionsRequest extends Ru
   /** Required. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/sessions/{session}` */
   session: string;
 }
+export type RunSessionResponseList = Array<RunSessionResponse>;
+export type StreamRunSessionProjectsLocationsAppsSessionsResponse = RunSessionResponseList;
 export type SyncAppConfigRequestConflictResolutionStrategyEnum =
   | "CONFLICT_RESOLUTION_STRATEGY_UNSPECIFIED"
   | "REPLACE"
@@ -9684,25 +9688,33 @@ export type StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsError =
   | Conflict
   | GcpOpError;
 /** Runs Arc, the AI assistant, for the specified assistant session in a streaming fashion. */
-export const streamChatAiAssistantProjectsLocationsAppsAssistantSessions: API.OperationMethod<
+export const streamChatAiAssistantProjectsLocationsAppsAssistantSessions: API.StreamableOperationMethod<
   StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsRequest,
-  StreamChatAiAssistantResponse,
+  StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsResponse,
   StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  StreamChatAiAssistantResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     1795,
     __c56,
     3,
   ) as any as S.Schema<StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsRequest>,
-  output: __S(1810, __c56, 18) as any as S.Schema<StreamChatAiAssistantResponse>,
+  output: __S(
+    1811,
+    __c56,
+    19,
+  ) as any as S.Schema<StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(1809, __c56, 17),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "StreamChatAiAssistantProjectsLocationsAppsAssistantSessions",
-}));
+})) as any;
 
 export type StreamProjectsLocationsAppsDeploymentsMessageError =
   | NotFound
@@ -9784,25 +9796,33 @@ export type StreamRunSessionProjectsLocationsAppsSessionsError =
   | Conflict
   | GcpOpError;
 /** Initiates a single-turn interaction with the CES agent. Uses server-side streaming to deliver incremental results and partial responses as they are generated. By default, complete responses (e.g., messages from callbacks or full LLM responses) are sent to the client as soon as they are available. To enable streaming individual text chunks directly from the model, set enable_text_streaming to true. */
-export const streamRunSessionProjectsLocationsAppsSessions: API.OperationMethod<
+export const streamRunSessionProjectsLocationsAppsSessions: API.StreamableOperationMethod<
   StreamRunSessionProjectsLocationsAppsSessionsRequest,
-  RunSessionResponse,
+  StreamRunSessionProjectsLocationsAppsSessionsResponse,
   StreamRunSessionProjectsLocationsAppsSessionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  RunSessionResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     1952,
     __c61,
     0,
   ) as any as S.Schema<StreamRunSessionProjectsLocationsAppsSessionsRequest>,
-  output: __S(1546, __c48, 10) as any as S.Schema<RunSessionResponse>,
+  output: __S(
+    1954,
+    __c61,
+    2,
+  ) as any as S.Schema<StreamRunSessionProjectsLocationsAppsSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(1546, __c48, 10),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "StreamRunSessionProjectsLocationsAppsSessions",
-}));
+})) as any;
 
 export type SyncAppConfigProjectsLocationsAppsError =
   | NotFound
@@ -11982,17 +12002,15 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "ArtifactChunk" });
     case 16:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1810, __c56, 18)));
-    case 17:
       return S.suspend(() =>
         S.Struct({
           turnId: S.optional(S.String),
           resolvedSequenceNumber: S.optional(S.BigInt.pipe(T.BigIntString())),
           orphanDeadlineTime: S.optional(S.String),
-          events: S.optional(__S(1808, __c56, 16)),
+          events: S.optional(S.suspend(() => __S(1810, __c56, 18))),
         }),
       ).annotate({ identifier: "TurnResumeSnapshot" });
-    case 18:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           turnMetadata: S.optional(__S(1796, __c56, 4)),
@@ -12011,10 +12029,16 @@ function __c56(j: number): any {
           turnCompleted: S.optional(__S(1806, __c56, 14)),
           artifactChunk: S.optional(__S(1807, __c56, 15)),
           turnInProgress: S.optional(S.Boolean),
-          resumeSnapshot: S.optional(__S(1809, __c56, 17)),
+          resumeSnapshot: S.optional(__S(1808, __c56, 16)),
           uiEvent: S.optional(__S(5792, __c181, 0)),
         }),
       ).annotate({ identifier: "StreamChatAiAssistantResponse" });
+    case 18:
+      return S.Array(__S(1809, __c56, 17));
+    case 19:
+      return S.suspend(() => __S(1810, __c56, 18).pipe(T.RawResponseRoot())).annotate({
+        identifier: "StreamChatAiAssistantProjectsLocationsAppsAssistantSessionsResponse",
+      });
   }
 }
 function __c57(j: number): any {
@@ -12128,6 +12152,12 @@ function __c61(j: number): any {
           }),
         ),
       ).annotate({ identifier: "StreamRunSessionProjectsLocationsAppsSessionsRequest" });
+    case 1:
+      return S.Array(__S(1546, __c48, 10));
+    case 2:
+      return S.suspend(() => __S(1953, __c61, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "StreamRunSessionProjectsLocationsAppsSessionsResponse",
+      });
   }
 }
 function __c62(j: number): any {

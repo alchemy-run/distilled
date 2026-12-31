@@ -3100,11 +3100,17 @@ export interface ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsS
   fields?: string | undefined;
   session: string;
 }
+export type GoogleCloudDialogflowCxV3DetectIntentResponseList =
+  Array<GoogleCloudDialogflowCxV3DetectIntentResponse>;
+export type ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessionsResponse =
+  GoogleCloudDialogflowCxV3DetectIntentResponseList;
 export interface ServerStreamingDetectIntentProjectsLocationsAgentsSessionsRequest extends GoogleCloudDialogflowCxV3DetectIntentRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   session: string;
 }
+export type ServerStreamingDetectIntentProjectsLocationsAgentsSessionsResponse =
+  GoogleCloudDialogflowCxV3DetectIntentResponseList;
 export type GoogleCloudDialogflowCxV3StartExperimentRequest =
   GoogleCloudDialogflowCxV3ResponseMessageKnowledgeInfoCard;
 export interface StartProjectsLocationsAgentsEnvironmentsExperimentsRequest {
@@ -3192,11 +3198,11 @@ export const batchDeleteProjectsLocationsAgentsTestCases: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3969,
-    __c124,
+    4001,
+    __c125,
     1,
   ) as any as S.Schema<BatchDeleteProjectsLocationsAgentsTestCasesRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3217,8 +3223,8 @@ export const batchRunProjectsLocationsAgentsTestCases: API.OperationMethod<
   BatchRunProjectsLocationsAgentsTestCasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4385, __c137, 1) as any as S.Schema<BatchRunProjectsLocationsAgentsTestCasesRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(4417, __c138, 1) as any as S.Schema<BatchRunProjectsLocationsAgentsTestCasesRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3238,13 +3244,13 @@ export const calculateCoverageProjectsLocationsAgentsTestCases: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4960,
-    __c155,
+    4992,
+    __c156,
     0,
   ) as any as S.Schema<CalculateCoverageProjectsLocationsAgentsTestCasesRequest>,
   output: __S(
-    4973,
-    __c155,
+    5005,
+    __c156,
     13,
   ) as any as S.Schema<GoogleCloudDialogflowCxV3CalculateCoverageResponse>,
   errors: [NotFound, Forbidden],
@@ -3267,8 +3273,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(5888, __c184, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3289,8 +3295,8 @@ export const cancelProjectsOperations: API.OperationMethod<
   CancelProjectsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<CancelProjectsOperationsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(6240, __c195, 0) as any as S.Schema<CancelProjectsOperationsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3312,11 +3318,11 @@ export const compareVersionsProjectsLocationsAgentsFlowsVersions: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6561,
-    __c205,
+    6593,
+    __c206,
     1,
   ) as any as S.Schema<CompareVersionsProjectsLocationsAgentsFlowsVersionsRequest>,
-  output: __S(6562, __c205, 2) as any as S.Schema<GoogleCloudDialogflowCxV3CompareVersionsResponse>,
+  output: __S(6594, __c206, 2) as any as S.Schema<GoogleCloudDialogflowCxV3CompareVersionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3382,7 +3388,7 @@ export const createProjectsLocationsAgentsEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<CreateProjectsLocationsAgentsEnvironmentsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3456,7 +3462,7 @@ export const createProjectsLocationsAgentsFlows: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<CreateProjectsLocationsAgentsFlowsRequest>,
-  output: __S(5249, __c164, 1) as any as S.Schema<GoogleCloudDialogflowCxV3Flow>,
+  output: __S(5281, __c165, 1) as any as S.Schema<GoogleCloudDialogflowCxV3Flow>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3477,8 +3483,8 @@ export const createProjectsLocationsAgentsFlowsPages: API.OperationMethod<
   CreateProjectsLocationsAgentsFlowsPagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<CreateProjectsLocationsAgentsFlowsPagesRequest>,
-  output: __S(5284, __c165, 4) as any as S.Schema<GoogleCloudDialogflowCxV3Page>,
+  input: __S(2624, __c82, 0) as any as S.Schema<CreateProjectsLocationsAgentsFlowsPagesRequest>,
+  output: __S(5316, __c166, 4) as any as S.Schema<GoogleCloudDialogflowCxV3Page>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3500,11 +3506,11 @@ export const createProjectsLocationsAgentsFlowsTransitionRouteGroups: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2720,
-    __c85,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<CreateProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest>,
-  output: __S(5312, __c166, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
+  output: __S(5344, __c167, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3525,8 +3531,8 @@ export const createProjectsLocationsAgentsFlowsVersions: API.OperationMethod<
   CreateProjectsLocationsAgentsFlowsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<CreateProjectsLocationsAgentsFlowsVersionsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(2784, __c87, 0) as any as S.Schema<CreateProjectsLocationsAgentsFlowsVersionsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3547,8 +3553,8 @@ export const createProjectsLocationsAgentsGenerators: API.OperationMethod<
   CreateProjectsLocationsAgentsGeneratorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<CreateProjectsLocationsAgentsGeneratorsRequest>,
-  output: __S(2915, __c91, 3) as any as S.Schema<GoogleCloudDialogflowCxV3Generator>,
+  input: __S(2848, __c89, 0) as any as S.Schema<CreateProjectsLocationsAgentsGeneratorsRequest>,
+  output: __S(2947, __c92, 3) as any as S.Schema<GoogleCloudDialogflowCxV3Generator>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3569,8 +3575,8 @@ export const createProjectsLocationsAgentsIntents: API.OperationMethod<
   CreateProjectsLocationsAgentsIntentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<CreateProjectsLocationsAgentsIntentsRequest>,
-  output: __S(2982, __c93, 6) as any as S.Schema<GoogleCloudDialogflowCxV3Intent>,
+  input: __S(2976, __c93, 0) as any as S.Schema<CreateProjectsLocationsAgentsIntentsRequest>,
+  output: __S(3014, __c94, 6) as any as S.Schema<GoogleCloudDialogflowCxV3Intent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3591,8 +3597,8 @@ export const createProjectsLocationsAgentsPlaybooks: API.OperationMethod<
   CreateProjectsLocationsAgentsPlaybooksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<CreateProjectsLocationsAgentsPlaybooksRequest>,
-  output: __S(3048, __c95, 8) as any as S.Schema<GoogleCloudDialogflowCxV3Playbook>,
+  input: __S(3040, __c95, 0) as any as S.Schema<CreateProjectsLocationsAgentsPlaybooksRequest>,
+  output: __S(3080, __c96, 8) as any as S.Schema<GoogleCloudDialogflowCxV3Playbook>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3614,11 +3620,11 @@ export const createProjectsLocationsAgentsPlaybooksExamples: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3072,
-    __c96,
+    3104,
+    __c97,
     0,
   ) as any as S.Schema<CreateProjectsLocationsAgentsPlaybooksExamplesRequest>,
-  output: __S(3136, __c98, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Example>,
+  output: __S(3168, __c99, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Example>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3640,11 +3646,11 @@ export const createProjectsLocationsAgentsPlaybooksVersions: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3168,
-    __c99,
+    3200,
+    __c100,
     0,
   ) as any as S.Schema<CreateProjectsLocationsAgentsPlaybooksVersionsRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<GoogleCloudDialogflowCxV3PlaybookVersion>,
+  output: __S(3264, __c102, 0) as any as S.Schema<GoogleCloudDialogflowCxV3PlaybookVersion>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3666,8 +3672,8 @@ export const createProjectsLocationsAgentsSessionsEntityTypes: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3264,
-    __c102,
+    3296,
+    __c103,
     0,
   ) as any as S.Schema<CreateProjectsLocationsAgentsSessionsEntityTypesRequest>,
   output: __S(1888, __c59, 0) as any as S.Schema<GoogleCloudDialogflowCxV3SessionEntityType>,
@@ -3691,8 +3697,8 @@ export const createProjectsLocationsAgentsTestCases: API.OperationMethod<
   CreateProjectsLocationsAgentsTestCasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<CreateProjectsLocationsAgentsTestCasesRequest>,
-  output: __S(3361, __c105, 1) as any as S.Schema<GoogleCloudDialogflowCxV3TestCase>,
+  input: __S(3328, __c104, 0) as any as S.Schema<CreateProjectsLocationsAgentsTestCasesRequest>,
+  output: __S(3393, __c106, 1) as any as S.Schema<GoogleCloudDialogflowCxV3TestCase>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3713,8 +3719,8 @@ export const createProjectsLocationsAgentsTools: API.OperationMethod<
   CreateProjectsLocationsAgentsToolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<CreateProjectsLocationsAgentsToolsRequest>,
-  output: __S(3468, __c108, 12) as any as S.Schema<GoogleCloudDialogflowCxV3Tool>,
+  input: __S(3456, __c108, 0) as any as S.Schema<CreateProjectsLocationsAgentsToolsRequest>,
+  output: __S(3500, __c109, 12) as any as S.Schema<GoogleCloudDialogflowCxV3Tool>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3735,8 +3741,8 @@ export const createProjectsLocationsAgentsToolsVersions: API.OperationMethod<
   CreateProjectsLocationsAgentsToolsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<CreateProjectsLocationsAgentsToolsVersionsRequest>,
-  output: __S(3520, __c110, 0) as any as S.Schema<GoogleCloudDialogflowCxV3ToolVersion>,
+  input: __S(3520, __c110, 0) as any as S.Schema<CreateProjectsLocationsAgentsToolsVersionsRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<GoogleCloudDialogflowCxV3ToolVersion>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3758,11 +3764,11 @@ export const createProjectsLocationsAgentsTransitionRouteGroups: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3552,
-    __c111,
+    3584,
+    __c112,
     0,
   ) as any as S.Schema<CreateProjectsLocationsAgentsTransitionRouteGroupsRequest>,
-  output: __S(5312, __c166, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
+  output: __S(5344, __c167, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3783,7 +3789,7 @@ export const createProjectsLocationsAgentsWebhooks: API.OperationMethod<
   CreateProjectsLocationsAgentsWebhooksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<CreateProjectsLocationsAgentsWebhooksRequest>,
+  input: __S(3616, __c113, 0) as any as S.Schema<CreateProjectsLocationsAgentsWebhooksRequest>,
   output: __S(997, __c31, 5) as any as S.Schema<GoogleCloudDialogflowCxV3Webhook>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3805,8 +3811,8 @@ export const createProjectsLocationsSecuritySettings: API.OperationMethod<
   CreateProjectsLocationsSecuritySettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<CreateProjectsLocationsSecuritySettingsRequest>,
-  output: __S(3651, __c114, 3) as any as S.Schema<GoogleCloudDialogflowCxV3SecuritySettings>,
+  input: __S(3648, __c114, 0) as any as S.Schema<CreateProjectsLocationsSecuritySettingsRequest>,
+  output: __S(3683, __c115, 3) as any as S.Schema<GoogleCloudDialogflowCxV3SecuritySettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3827,8 +3833,8 @@ export const deleteProjectsLocationsAgents: API.OperationMethod<
   DeleteProjectsLocationsAgentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<DeleteProjectsLocationsAgentsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(3712, __c116, 0) as any as S.Schema<DeleteProjectsLocationsAgentsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3849,8 +3855,8 @@ export const deleteProjectsLocationsAgentsEntityTypes: API.OperationMethod<
   DeleteProjectsLocationsAgentsEntityTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<DeleteProjectsLocationsAgentsEntityTypesRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(3744, __c117, 0) as any as S.Schema<DeleteProjectsLocationsAgentsEntityTypesRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3871,8 +3877,8 @@ export const deleteProjectsLocationsAgentsEnvironments: API.OperationMethod<
   DeleteProjectsLocationsAgentsEnvironmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<DeleteProjectsLocationsAgentsEnvironmentsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(3776, __c118, 0) as any as S.Schema<DeleteProjectsLocationsAgentsEnvironmentsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3894,11 +3900,11 @@ export const deleteProjectsLocationsAgentsEnvironmentsExperiments: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3776,
-    __c118,
+    3808,
+    __c119,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAgentsEnvironmentsExperimentsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3920,11 +3926,11 @@ export const deleteProjectsLocationsAgentsEnvironmentsSessionsEntityTypes: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3808,
-    __c119,
+    3840,
+    __c120,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAgentsEnvironmentsSessionsEntityTypesRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3945,8 +3951,8 @@ export const deleteProjectsLocationsAgentsFlows: API.OperationMethod<
   DeleteProjectsLocationsAgentsFlowsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<DeleteProjectsLocationsAgentsFlowsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(3872, __c121, 0) as any as S.Schema<DeleteProjectsLocationsAgentsFlowsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3967,8 +3973,8 @@ export const deleteProjectsLocationsAgentsFlowsPages: API.OperationMethod<
   DeleteProjectsLocationsAgentsFlowsPagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<DeleteProjectsLocationsAgentsFlowsPagesRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(3904, __c122, 0) as any as S.Schema<DeleteProjectsLocationsAgentsFlowsPagesRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3990,11 +3996,11 @@ export const deleteProjectsLocationsAgentsFlowsTransitionRouteGroups: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3904,
-    __c122,
+    3936,
+    __c123,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4015,8 +4021,8 @@ export const deleteProjectsLocationsAgentsFlowsVersions: API.OperationMethod<
   DeleteProjectsLocationsAgentsFlowsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<DeleteProjectsLocationsAgentsFlowsVersionsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(3968, __c124, 0) as any as S.Schema<DeleteProjectsLocationsAgentsFlowsVersionsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4037,8 +4043,8 @@ export const deleteProjectsLocationsAgentsGenerators: API.OperationMethod<
   DeleteProjectsLocationsAgentsGeneratorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<DeleteProjectsLocationsAgentsGeneratorsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(4096, __c128, 0) as any as S.Schema<DeleteProjectsLocationsAgentsGeneratorsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4059,8 +4065,8 @@ export const deleteProjectsLocationsAgentsIntents: API.OperationMethod<
   DeleteProjectsLocationsAgentsIntentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<DeleteProjectsLocationsAgentsIntentsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(4128, __c129, 0) as any as S.Schema<DeleteProjectsLocationsAgentsIntentsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4081,8 +4087,8 @@ export const deleteProjectsLocationsAgentsPlaybooks: API.OperationMethod<
   DeleteProjectsLocationsAgentsPlaybooksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<DeleteProjectsLocationsAgentsPlaybooksRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(4160, __c130, 0) as any as S.Schema<DeleteProjectsLocationsAgentsPlaybooksRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4104,11 +4110,11 @@ export const deleteProjectsLocationsAgentsPlaybooksExamples: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4160,
-    __c130,
+    4192,
+    __c131,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAgentsPlaybooksExamplesRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4130,11 +4136,11 @@ export const deleteProjectsLocationsAgentsPlaybooksVersions: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4192,
-    __c131,
+    4224,
+    __c132,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAgentsPlaybooksVersionsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4156,11 +4162,11 @@ export const deleteProjectsLocationsAgentsSessionsEntityTypes: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4224,
-    __c132,
+    4256,
+    __c133,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAgentsSessionsEntityTypesRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4181,8 +4187,8 @@ export const deleteProjectsLocationsAgentsTools: API.OperationMethod<
   DeleteProjectsLocationsAgentsToolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<DeleteProjectsLocationsAgentsToolsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(4288, __c134, 0) as any as S.Schema<DeleteProjectsLocationsAgentsToolsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4203,8 +4209,8 @@ export const deleteProjectsLocationsAgentsToolsVersions: API.OperationMethod<
   DeleteProjectsLocationsAgentsToolsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<DeleteProjectsLocationsAgentsToolsVersionsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(4320, __c135, 0) as any as S.Schema<DeleteProjectsLocationsAgentsToolsVersionsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4226,11 +4232,11 @@ export const deleteProjectsLocationsAgentsTransitionRouteGroups: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4320,
-    __c135,
+    4352,
+    __c136,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsAgentsTransitionRouteGroupsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4251,8 +4257,8 @@ export const deleteProjectsLocationsAgentsWebhooks: API.OperationMethod<
   DeleteProjectsLocationsAgentsWebhooksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<DeleteProjectsLocationsAgentsWebhooksRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(4384, __c137, 0) as any as S.Schema<DeleteProjectsLocationsAgentsWebhooksRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4273,8 +4279,8 @@ export const deleteProjectsLocationsSecuritySettings: API.OperationMethod<
   DeleteProjectsLocationsSecuritySettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<DeleteProjectsLocationsSecuritySettingsRequest>,
-  output: __S(4032, __c126, 0) as any as S.Schema<GoogleProtobufEmpty>,
+  input: __S(4544, __c142, 0) as any as S.Schema<DeleteProjectsLocationsSecuritySettingsRequest>,
+  output: __S(4064, __c127, 0) as any as S.Schema<GoogleProtobufEmpty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4296,11 +4302,11 @@ export const deployFlowProjectsLocationsAgentsEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4545,
-    __c142,
+    4577,
+    __c143,
     1,
   ) as any as S.Schema<DeployFlowProjectsLocationsAgentsEnvironmentsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4322,11 +4328,11 @@ export const detectIntentProjectsLocationsAgentsEnvironmentsSessions: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4576,
-    __c143,
+    4608,
+    __c144,
     0,
   ) as any as S.Schema<DetectIntentProjectsLocationsAgentsEnvironmentsSessionsRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<GoogleCloudDialogflowCxV3DetectIntentResponse>,
+  output: __S(4641, __c145, 1) as any as S.Schema<GoogleCloudDialogflowCxV3DetectIntentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4348,11 +4354,11 @@ export const detectIntentProjectsLocationsAgentsSessions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4736,
-    __c148,
+    4768,
+    __c149,
     0,
   ) as any as S.Schema<DetectIntentProjectsLocationsAgentsSessionsRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<GoogleCloudDialogflowCxV3DetectIntentResponse>,
+  output: __S(4641, __c145, 1) as any as S.Schema<GoogleCloudDialogflowCxV3DetectIntentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4373,8 +4379,8 @@ export const exportProjectsLocationsAgents: API.OperationMethod<
   ExportProjectsLocationsAgentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4770, __c149, 2) as any as S.Schema<ExportProjectsLocationsAgentsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(4802, __c150, 2) as any as S.Schema<ExportProjectsLocationsAgentsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4395,8 +4401,8 @@ export const exportProjectsLocationsAgentsEntityTypes: API.OperationMethod<
   ExportProjectsLocationsAgentsEntityTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4801, __c150, 1) as any as S.Schema<ExportProjectsLocationsAgentsEntityTypesRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(4833, __c151, 1) as any as S.Schema<ExportProjectsLocationsAgentsEntityTypesRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4417,8 +4423,8 @@ export const exportProjectsLocationsAgentsFlows: API.OperationMethod<
   ExportProjectsLocationsAgentsFlowsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4833, __c151, 1) as any as S.Schema<ExportProjectsLocationsAgentsFlowsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(4865, __c152, 1) as any as S.Schema<ExportProjectsLocationsAgentsFlowsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4439,8 +4445,8 @@ export const exportProjectsLocationsAgentsIntents: API.OperationMethod<
   ExportProjectsLocationsAgentsIntentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4865, __c152, 1) as any as S.Schema<ExportProjectsLocationsAgentsIntentsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(4897, __c153, 1) as any as S.Schema<ExportProjectsLocationsAgentsIntentsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4461,8 +4467,8 @@ export const exportProjectsLocationsAgentsPlaybooks: API.OperationMethod<
   ExportProjectsLocationsAgentsPlaybooksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4897, __c153, 1) as any as S.Schema<ExportProjectsLocationsAgentsPlaybooksRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(4929, __c154, 1) as any as S.Schema<ExportProjectsLocationsAgentsPlaybooksRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4483,8 +4489,8 @@ export const exportProjectsLocationsAgentsTestCases: API.OperationMethod<
   ExportProjectsLocationsAgentsTestCasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4929, __c154, 1) as any as S.Schema<ExportProjectsLocationsAgentsTestCasesRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(4961, __c155, 1) as any as S.Schema<ExportProjectsLocationsAgentsTestCasesRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4506,11 +4512,11 @@ export const fulfillIntentProjectsLocationsAgentsEnvironmentsSessions: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5344,
-    __c167,
+    5376,
+    __c168,
     0,
   ) as any as S.Schema<FulfillIntentProjectsLocationsAgentsEnvironmentsSessionsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<GoogleCloudDialogflowCxV3FulfillIntentResponse>,
+  output: __S(5409, __c169, 1) as any as S.Schema<GoogleCloudDialogflowCxV3FulfillIntentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4532,11 +4538,11 @@ export const fulfillIntentProjectsLocationsAgentsSessions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5440,
-    __c170,
+    5472,
+    __c171,
     0,
   ) as any as S.Schema<FulfillIntentProjectsLocationsAgentsSessionsRequest>,
-  output: __S(5377, __c168, 1) as any as S.Schema<GoogleCloudDialogflowCxV3FulfillIntentResponse>,
+  output: __S(5409, __c169, 1) as any as S.Schema<GoogleCloudDialogflowCxV3FulfillIntentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4553,11 +4559,11 @@ export const getGenerativeSettingsProjectsLocationsAgents: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5472,
-    __c171,
+    5504,
+    __c172,
     0,
   ) as any as S.Schema<GetGenerativeSettingsProjectsLocationsAgentsRequest>,
-  output: __S(5515, __c172, 11) as any as S.Schema<GoogleCloudDialogflowCxV3GenerativeSettings>,
+  output: __S(5547, __c173, 11) as any as S.Schema<GoogleCloudDialogflowCxV3GenerativeSettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4573,8 +4579,8 @@ export const getProjectsLocations: API.OperationMethod<
   GetProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<GetProjectsLocationsRequest>,
-  output: __S(5568, __c174, 0) as any as S.Schema<GoogleCloudLocationLocation>,
+  input: __S(5568, __c174, 0) as any as S.Schema<GetProjectsLocationsRequest>,
+  output: __S(5600, __c175, 0) as any as S.Schema<GoogleCloudLocationLocation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4590,7 +4596,7 @@ export const getProjectsLocationsAgents: API.OperationMethod<
   GetProjectsLocationsAgentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<GetProjectsLocationsAgentsRequest>,
+  input: __S(5632, __c176, 0) as any as S.Schema<GetProjectsLocationsAgentsRequest>,
   output: __S(73, __c2, 9) as any as S.Schema<GoogleCloudDialogflowCxV3Agent>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -4607,8 +4613,8 @@ export const getProjectsLocationsAgentsChangelogs: API.OperationMethod<
   GetProjectsLocationsAgentsChangelogsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<GetProjectsLocationsAgentsChangelogsRequest>,
-  output: __S(5664, __c177, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Changelog>,
+  input: __S(5664, __c177, 0) as any as S.Schema<GetProjectsLocationsAgentsChangelogsRequest>,
+  output: __S(5696, __c178, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Changelog>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4624,7 +4630,7 @@ export const getProjectsLocationsAgentsEntityTypes: API.OperationMethod<
   GetProjectsLocationsAgentsEntityTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<GetProjectsLocationsAgentsEntityTypesRequest>,
+  input: __S(5728, __c179, 0) as any as S.Schema<GetProjectsLocationsAgentsEntityTypesRequest>,
   output: __S(578, __c18, 2) as any as S.Schema<GoogleCloudDialogflowCxV3EntityType>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -4641,7 +4647,7 @@ export const getProjectsLocationsAgentsEnvironments: API.OperationMethod<
   GetProjectsLocationsAgentsEnvironmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<GetProjectsLocationsAgentsEnvironmentsRequest>,
+  input: __S(5760, __c180, 0) as any as S.Schema<GetProjectsLocationsAgentsEnvironmentsRequest>,
   output: __S(1060, __c33, 4) as any as S.Schema<GoogleCloudDialogflowCxV3Environment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -4662,11 +4668,11 @@ export const getProjectsLocationsAgentsEnvironmentsDeployments: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5760,
-    __c180,
+    5792,
+    __c181,
     0,
   ) as any as S.Schema<GetProjectsLocationsAgentsEnvironmentsDeploymentsRequest>,
-  output: __S(5793, __c181, 1) as any as S.Schema<GoogleCloudDialogflowCxV3Deployment>,
+  output: __S(5825, __c182, 1) as any as S.Schema<GoogleCloudDialogflowCxV3Deployment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4686,8 +4692,8 @@ export const getProjectsLocationsAgentsEnvironmentsExperiments: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5824,
-    __c182,
+    5856,
+    __c183,
     0,
   ) as any as S.Schema<GetProjectsLocationsAgentsEnvironmentsExperimentsRequest>,
   output: __S(1520, __c47, 16) as any as S.Schema<GoogleCloudDialogflowCxV3Experiment>,
@@ -4710,8 +4716,8 @@ export const getProjectsLocationsAgentsEnvironmentsSessionsEntityTypes: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5888,
-    __c184,
+    5920,
+    __c185,
     0,
   ) as any as S.Schema<GetProjectsLocationsAgentsEnvironmentsSessionsEntityTypesRequest>,
   output: __S(1888, __c59, 0) as any as S.Schema<GoogleCloudDialogflowCxV3SessionEntityType>,
@@ -4730,8 +4736,8 @@ export const getProjectsLocationsAgentsFlows: API.OperationMethod<
   GetProjectsLocationsAgentsFlowsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetProjectsLocationsAgentsFlowsRequest>,
-  output: __S(5249, __c164, 1) as any as S.Schema<GoogleCloudDialogflowCxV3Flow>,
+  input: __S(5952, __c186, 0) as any as S.Schema<GetProjectsLocationsAgentsFlowsRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<GoogleCloudDialogflowCxV3Flow>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4747,8 +4753,8 @@ export const getProjectsLocationsAgentsFlowsPages: API.OperationMethod<
   GetProjectsLocationsAgentsFlowsPagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<GetProjectsLocationsAgentsFlowsPagesRequest>,
-  output: __S(5284, __c165, 4) as any as S.Schema<GoogleCloudDialogflowCxV3Page>,
+  input: __S(5984, __c187, 0) as any as S.Schema<GetProjectsLocationsAgentsFlowsPagesRequest>,
+  output: __S(5316, __c166, 4) as any as S.Schema<GoogleCloudDialogflowCxV3Page>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4768,11 +4774,11 @@ export const getProjectsLocationsAgentsFlowsTransitionRouteGroups: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5984,
-    __c187,
+    6016,
+    __c188,
     0,
   ) as any as S.Schema<GetProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest>,
-  output: __S(5312, __c166, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
+  output: __S(5344, __c167, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4788,8 +4794,8 @@ export const getProjectsLocationsAgentsFlowsVersions: API.OperationMethod<
   GetProjectsLocationsAgentsFlowsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<GetProjectsLocationsAgentsFlowsVersionsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Version>,
+  input: __S(6048, __c189, 0) as any as S.Schema<GetProjectsLocationsAgentsFlowsVersionsRequest>,
+  output: __S(2816, __c88, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Version>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4805,8 +4811,8 @@ export const getProjectsLocationsAgentsGenerators: API.OperationMethod<
   GetProjectsLocationsAgentsGeneratorsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<GetProjectsLocationsAgentsGeneratorsRequest>,
-  output: __S(2915, __c91, 3) as any as S.Schema<GoogleCloudDialogflowCxV3Generator>,
+  input: __S(6080, __c190, 0) as any as S.Schema<GetProjectsLocationsAgentsGeneratorsRequest>,
+  output: __S(2947, __c92, 3) as any as S.Schema<GoogleCloudDialogflowCxV3Generator>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4822,8 +4828,8 @@ export const getProjectsLocationsAgentsIntents: API.OperationMethod<
   GetProjectsLocationsAgentsIntentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<GetProjectsLocationsAgentsIntentsRequest>,
-  output: __S(2982, __c93, 6) as any as S.Schema<GoogleCloudDialogflowCxV3Intent>,
+  input: __S(6112, __c191, 0) as any as S.Schema<GetProjectsLocationsAgentsIntentsRequest>,
+  output: __S(3014, __c94, 6) as any as S.Schema<GoogleCloudDialogflowCxV3Intent>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4839,8 +4845,8 @@ export const getProjectsLocationsAgentsPlaybooks: API.OperationMethod<
   GetProjectsLocationsAgentsPlaybooksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<GetProjectsLocationsAgentsPlaybooksRequest>,
-  output: __S(3048, __c95, 8) as any as S.Schema<GoogleCloudDialogflowCxV3Playbook>,
+  input: __S(6144, __c192, 0) as any as S.Schema<GetProjectsLocationsAgentsPlaybooksRequest>,
+  output: __S(3080, __c96, 8) as any as S.Schema<GoogleCloudDialogflowCxV3Playbook>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4857,11 +4863,11 @@ export const getProjectsLocationsAgentsPlaybooksExamples: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6144,
-    __c192,
+    6176,
+    __c193,
     0,
   ) as any as S.Schema<GetProjectsLocationsAgentsPlaybooksExamplesRequest>,
-  output: __S(3136, __c98, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Example>,
+  output: __S(3168, __c99, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Example>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4878,11 +4884,11 @@ export const getProjectsLocationsAgentsPlaybooksVersions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6176,
-    __c193,
+    6208,
+    __c194,
     0,
   ) as any as S.Schema<GetProjectsLocationsAgentsPlaybooksVersionsRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<GoogleCloudDialogflowCxV3PlaybookVersion>,
+  output: __S(3264, __c102, 0) as any as S.Schema<GoogleCloudDialogflowCxV3PlaybookVersion>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4899,8 +4905,8 @@ export const getProjectsLocationsAgentsSessionsEntityTypes: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6240,
-    __c195,
+    6272,
+    __c196,
     0,
   ) as any as S.Schema<GetProjectsLocationsAgentsSessionsEntityTypesRequest>,
   output: __S(1888, __c59, 0) as any as S.Schema<GoogleCloudDialogflowCxV3SessionEntityType>,
@@ -4919,8 +4925,8 @@ export const getProjectsLocationsAgentsTestCases: API.OperationMethod<
   GetProjectsLocationsAgentsTestCasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetProjectsLocationsAgentsTestCasesRequest>,
-  output: __S(3361, __c105, 1) as any as S.Schema<GoogleCloudDialogflowCxV3TestCase>,
+  input: __S(6304, __c197, 0) as any as S.Schema<GetProjectsLocationsAgentsTestCasesRequest>,
+  output: __S(3393, __c106, 1) as any as S.Schema<GoogleCloudDialogflowCxV3TestCase>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4936,8 +4942,8 @@ export const getProjectsLocationsAgentsTestCasesResults: API.OperationMethod<
   GetProjectsLocationsAgentsTestCasesResultsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<GetProjectsLocationsAgentsTestCasesResultsRequest>,
-  output: __S(3399, __c106, 7) as any as S.Schema<GoogleCloudDialogflowCxV3TestCaseResult>,
+  input: __S(6336, __c198, 0) as any as S.Schema<GetProjectsLocationsAgentsTestCasesResultsRequest>,
+  output: __S(3431, __c107, 7) as any as S.Schema<GoogleCloudDialogflowCxV3TestCaseResult>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4953,8 +4959,8 @@ export const getProjectsLocationsAgentsTools: API.OperationMethod<
   GetProjectsLocationsAgentsToolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<GetProjectsLocationsAgentsToolsRequest>,
-  output: __S(3468, __c108, 12) as any as S.Schema<GoogleCloudDialogflowCxV3Tool>,
+  input: __S(6368, __c199, 0) as any as S.Schema<GetProjectsLocationsAgentsToolsRequest>,
+  output: __S(3500, __c109, 12) as any as S.Schema<GoogleCloudDialogflowCxV3Tool>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4970,8 +4976,8 @@ export const getProjectsLocationsAgentsToolsVersions: API.OperationMethod<
   GetProjectsLocationsAgentsToolsVersionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetProjectsLocationsAgentsToolsVersionsRequest>,
-  output: __S(3520, __c110, 0) as any as S.Schema<GoogleCloudDialogflowCxV3ToolVersion>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetProjectsLocationsAgentsToolsVersionsRequest>,
+  output: __S(3552, __c111, 0) as any as S.Schema<GoogleCloudDialogflowCxV3ToolVersion>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4991,11 +4997,11 @@ export const getProjectsLocationsAgentsTransitionRouteGroups: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6400,
-    __c200,
+    6432,
+    __c201,
     0,
   ) as any as S.Schema<GetProjectsLocationsAgentsTransitionRouteGroupsRequest>,
-  output: __S(5312, __c166, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
+  output: __S(5344, __c167, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5011,7 +5017,7 @@ export const getProjectsLocationsAgentsWebhooks: API.OperationMethod<
   GetProjectsLocationsAgentsWebhooksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<GetProjectsLocationsAgentsWebhooksRequest>,
+  input: __S(6464, __c202, 0) as any as S.Schema<GetProjectsLocationsAgentsWebhooksRequest>,
   output: __S(997, __c31, 5) as any as S.Schema<GoogleCloudDialogflowCxV3Webhook>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -5028,8 +5034,8 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5045,8 +5051,8 @@ export const getProjectsLocationsSecuritySettings: API.OperationMethod<
   GetProjectsLocationsSecuritySettingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<GetProjectsLocationsSecuritySettingsRequest>,
-  output: __S(3651, __c114, 3) as any as S.Schema<GoogleCloudDialogflowCxV3SecuritySettings>,
+  input: __S(6528, __c204, 0) as any as S.Schema<GetProjectsLocationsSecuritySettingsRequest>,
+  output: __S(3683, __c115, 3) as any as S.Schema<GoogleCloudDialogflowCxV3SecuritySettings>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5062,8 +5068,8 @@ export const getProjectsOperations: API.OperationMethod<
   GetProjectsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<GetProjectsOperationsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(6560, __c205, 0) as any as S.Schema<GetProjectsOperationsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5079,8 +5085,8 @@ export const getValidationResultProjectsLocationsAgents: API.OperationMethod<
   GetValidationResultProjectsLocationsAgentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<GetValidationResultProjectsLocationsAgentsRequest>,
-  output: __S(6625, __c207, 1) as any as S.Schema<GoogleCloudDialogflowCxV3AgentValidationResult>,
+  input: __S(6624, __c207, 0) as any as S.Schema<GetValidationResultProjectsLocationsAgentsRequest>,
+  output: __S(6657, __c208, 1) as any as S.Schema<GoogleCloudDialogflowCxV3AgentValidationResult>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5100,11 +5106,11 @@ export const getValidationResultProjectsLocationsAgentsFlows: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6688,
-    __c209,
+    6720,
+    __c210,
     0,
   ) as any as S.Schema<GetValidationResultProjectsLocationsAgentsFlowsRequest>,
-  output: __S(6660, __c208, 4) as any as S.Schema<GoogleCloudDialogflowCxV3FlowValidationResult>,
+  output: __S(6692, __c209, 4) as any as S.Schema<GoogleCloudDialogflowCxV3FlowValidationResult>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5125,8 +5131,8 @@ export const importProjectsLocationsAgentsEntityTypes: API.OperationMethod<
   ImportProjectsLocationsAgentsEntityTypesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6721, __c210, 1) as any as S.Schema<ImportProjectsLocationsAgentsEntityTypesRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(6753, __c211, 1) as any as S.Schema<ImportProjectsLocationsAgentsEntityTypesRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5147,8 +5153,8 @@ export const importProjectsLocationsAgentsFlows: API.OperationMethod<
   ImportProjectsLocationsAgentsFlowsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6786, __c212, 2) as any as S.Schema<ImportProjectsLocationsAgentsFlowsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(6818, __c213, 2) as any as S.Schema<ImportProjectsLocationsAgentsFlowsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5169,8 +5175,8 @@ export const importProjectsLocationsAgentsIntents: API.OperationMethod<
   ImportProjectsLocationsAgentsIntentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6817, __c213, 1) as any as S.Schema<ImportProjectsLocationsAgentsIntentsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(6849, __c214, 1) as any as S.Schema<ImportProjectsLocationsAgentsIntentsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5191,8 +5197,8 @@ export const importProjectsLocationsAgentsPlaybooks: API.OperationMethod<
   ImportProjectsLocationsAgentsPlaybooksError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6850, __c214, 2) as any as S.Schema<ImportProjectsLocationsAgentsPlaybooksRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(6882, __c215, 2) as any as S.Schema<ImportProjectsLocationsAgentsPlaybooksRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5213,8 +5219,8 @@ export const importProjectsLocationsAgentsTestCases: API.OperationMethod<
   ImportProjectsLocationsAgentsTestCasesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6881, __c215, 1) as any as S.Schema<ImportProjectsLocationsAgentsTestCasesRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(6913, __c216, 1) as any as S.Schema<ImportProjectsLocationsAgentsTestCasesRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5231,8 +5237,8 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudLocationListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<ListProjectsLocationsRequest>,
-  output: __S(6914, __c216, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  output: __S(6946, __c217, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5250,8 +5256,8 @@ export const listProjectsLocationsAgents: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudDialogflowCxV3ListAgentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<ListProjectsLocationsAgentsRequest>,
-  output: __S(6946, __c217, 2) as any as S.Schema<GoogleCloudDialogflowCxV3ListAgentsResponse>,
+  input: __S(6976, __c218, 0) as any as S.Schema<ListProjectsLocationsAgentsRequest>,
+  output: __S(6978, __c218, 2) as any as S.Schema<GoogleCloudDialogflowCxV3ListAgentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5269,8 +5275,8 @@ export const listProjectsLocationsAgentsChangelogs: API.PaginatedOperationMethod
   GcpOpContext,
   GoogleCloudDialogflowCxV3ListChangelogsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<ListProjectsLocationsAgentsChangelogsRequest>,
-  output: __S(6978, __c218, 2) as any as S.Schema<GoogleCloudDialogflowCxV3ListChangelogsResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<ListProjectsLocationsAgentsChangelogsRequest>,
+  output: __S(7010, __c219, 2) as any as S.Schema<GoogleCloudDialogflowCxV3ListChangelogsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5846,7 +5852,7 @@ export const loadProjectsLocationsAgentsFlowsVersions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1281, __c40, 1) as any as S.Schema<LoadProjectsLocationsAgentsFlowsVersionsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5990,7 +5996,7 @@ export const patchProjectsLocationsAgentsEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<PatchProjectsLocationsAgentsEnvironmentsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6064,7 +6070,7 @@ export const patchProjectsLocationsAgentsFlows: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<PatchProjectsLocationsAgentsFlowsRequest>,
-  output: __S(5249, __c164, 1) as any as S.Schema<GoogleCloudDialogflowCxV3Flow>,
+  output: __S(5281, __c165, 1) as any as S.Schema<GoogleCloudDialogflowCxV3Flow>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6086,7 +6092,7 @@ export const patchProjectsLocationsAgentsFlowsPages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<PatchProjectsLocationsAgentsFlowsPagesRequest>,
-  output: __S(5284, __c165, 4) as any as S.Schema<GoogleCloudDialogflowCxV3Page>,
+  output: __S(5316, __c166, 4) as any as S.Schema<GoogleCloudDialogflowCxV3Page>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6112,7 +6118,7 @@ export const patchProjectsLocationsAgentsFlowsTransitionRouteGroups: API.Operati
     __c54,
     0,
   ) as any as S.Schema<PatchProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest>,
-  output: __S(5312, __c166, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
+  output: __S(5344, __c167, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6134,7 +6140,7 @@ export const patchProjectsLocationsAgentsFlowsVersions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<PatchProjectsLocationsAgentsFlowsVersionsRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Version>,
+  output: __S(2816, __c88, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Version>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6156,7 +6162,7 @@ export const patchProjectsLocationsAgentsGenerators: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<PatchProjectsLocationsAgentsGeneratorsRequest>,
-  output: __S(2915, __c91, 3) as any as S.Schema<GoogleCloudDialogflowCxV3Generator>,
+  output: __S(2947, __c92, 3) as any as S.Schema<GoogleCloudDialogflowCxV3Generator>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6178,7 +6184,7 @@ export const patchProjectsLocationsAgentsIntents: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<PatchProjectsLocationsAgentsIntentsRequest>,
-  output: __S(2982, __c93, 6) as any as S.Schema<GoogleCloudDialogflowCxV3Intent>,
+  output: __S(3014, __c94, 6) as any as S.Schema<GoogleCloudDialogflowCxV3Intent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6200,7 +6206,7 @@ export const patchProjectsLocationsAgentsPlaybooks: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<PatchProjectsLocationsAgentsPlaybooksRequest>,
-  output: __S(3048, __c95, 8) as any as S.Schema<GoogleCloudDialogflowCxV3Playbook>,
+  output: __S(3080, __c96, 8) as any as S.Schema<GoogleCloudDialogflowCxV3Playbook>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6226,7 +6232,7 @@ export const patchProjectsLocationsAgentsPlaybooksExamples: API.OperationMethod<
     __c61,
     0,
   ) as any as S.Schema<PatchProjectsLocationsAgentsPlaybooksExamplesRequest>,
-  output: __S(3136, __c98, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Example>,
+  output: __S(3168, __c99, 0) as any as S.Schema<GoogleCloudDialogflowCxV3Example>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6274,7 +6280,7 @@ export const patchProjectsLocationsAgentsTestCases: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<PatchProjectsLocationsAgentsTestCasesRequest>,
-  output: __S(3361, __c105, 1) as any as S.Schema<GoogleCloudDialogflowCxV3TestCase>,
+  output: __S(3393, __c106, 1) as any as S.Schema<GoogleCloudDialogflowCxV3TestCase>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6296,7 +6302,7 @@ export const patchProjectsLocationsAgentsTools: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<PatchProjectsLocationsAgentsToolsRequest>,
-  output: __S(3468, __c108, 12) as any as S.Schema<GoogleCloudDialogflowCxV3Tool>,
+  output: __S(3500, __c109, 12) as any as S.Schema<GoogleCloudDialogflowCxV3Tool>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6322,7 +6328,7 @@ export const patchProjectsLocationsAgentsTransitionRouteGroups: API.OperationMet
     __c65,
     0,
   ) as any as S.Schema<PatchProjectsLocationsAgentsTransitionRouteGroupsRequest>,
-  output: __S(5312, __c166, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
+  output: __S(5344, __c167, 0) as any as S.Schema<GoogleCloudDialogflowCxV3TransitionRouteGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6366,7 +6372,7 @@ export const patchProjectsLocationsSecuritySettings: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<PatchProjectsLocationsSecuritySettingsRequest>,
-  output: __S(3651, __c114, 3) as any as S.Schema<GoogleCloudDialogflowCxV3SecuritySettings>,
+  output: __S(3683, __c115, 3) as any as S.Schema<GoogleCloudDialogflowCxV3SecuritySettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6388,7 +6394,7 @@ export const restoreProjectsLocationsAgents: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2178, __c68, 2) as any as S.Schema<RestoreProjectsLocationsAgentsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6470,7 +6476,7 @@ export const runContinuousTestProjectsLocationsAgentsEnvironments: API.Operation
     __c72,
     0,
   ) as any as S.Schema<RunContinuousTestProjectsLocationsAgentsEnvironmentsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6492,7 +6498,7 @@ export const runProjectsLocationsAgentsTestCases: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2337, __c73, 1) as any as S.Schema<RunProjectsLocationsAgentsTestCasesRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6507,26 +6513,34 @@ export type ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessio
   | BadRequest
   | Conflict
   | GcpOpError;
-export const serverStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessions: API.OperationMethod<
+export const serverStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessions: API.StreamableOperationMethod<
   ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessionsRequest,
-  GoogleCloudDialogflowCxV3DetectIntentResponse,
+  ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessionsResponse,
   ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDialogflowCxV3DetectIntentResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     2368,
     __c74,
     0,
   ) as any as S.Schema<ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessionsRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<GoogleCloudDialogflowCxV3DetectIntentResponse>,
+  output: __S(
+    2401,
+    __c75,
+    1,
+  ) as any as S.Schema<ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(4641, __c145, 1),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessions",
   retryPolicy: { maxAttempts: 1 },
-}));
+})) as any;
 
 export type ServerStreamingDetectIntentProjectsLocationsAgentsSessionsError =
   | NotFound
@@ -6534,26 +6548,34 @@ export type ServerStreamingDetectIntentProjectsLocationsAgentsSessionsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-export const serverStreamingDetectIntentProjectsLocationsAgentsSessions: API.OperationMethod<
+export const serverStreamingDetectIntentProjectsLocationsAgentsSessions: API.StreamableOperationMethod<
   ServerStreamingDetectIntentProjectsLocationsAgentsSessionsRequest,
-  GoogleCloudDialogflowCxV3DetectIntentResponse,
+  ServerStreamingDetectIntentProjectsLocationsAgentsSessionsResponse,
   ServerStreamingDetectIntentProjectsLocationsAgentsSessionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDialogflowCxV3DetectIntentResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
-    2400,
-    __c75,
+    2432,
+    __c76,
     0,
   ) as any as S.Schema<ServerStreamingDetectIntentProjectsLocationsAgentsSessionsRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<GoogleCloudDialogflowCxV3DetectIntentResponse>,
+  output: __S(
+    2401,
+    __c75,
+    1,
+  ) as any as S.Schema<ServerStreamingDetectIntentProjectsLocationsAgentsSessionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(4641, __c145, 1),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "ServerStreamingDetectIntentProjectsLocationsAgentsSessions",
   retryPolicy: { maxAttempts: 1 },
-}));
+})) as any;
 
 export type StartProjectsLocationsAgentsEnvironmentsExperimentsError =
   | NotFound
@@ -6568,8 +6590,8 @@ export const startProjectsLocationsAgentsEnvironmentsExperiments: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2432,
-    __c76,
+    2464,
+    __c77,
     0,
   ) as any as S.Schema<StartProjectsLocationsAgentsEnvironmentsExperimentsRequest>,
   output: __S(1520, __c47, 16) as any as S.Schema<GoogleCloudDialogflowCxV3Experiment>,
@@ -6594,8 +6616,8 @@ export const stopProjectsLocationsAgentsEnvironmentsExperiments: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2464,
-    __c77,
+    2496,
+    __c78,
     0,
   ) as any as S.Schema<StopProjectsLocationsAgentsEnvironmentsExperimentsRequest>,
   output: __S(1520, __c47, 16) as any as S.Schema<GoogleCloudDialogflowCxV3Experiment>,
@@ -6620,11 +6642,11 @@ export const submitAnswerFeedbackProjectsLocationsAgentsSessions: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2499,
-    __c78,
+    2531,
+    __c79,
     3,
   ) as any as S.Schema<SubmitAnswerFeedbackProjectsLocationsAgentsSessionsRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<GoogleCloudDialogflowCxV3AnswerFeedback>,
+  output: __S(2529, __c79, 1) as any as S.Schema<GoogleCloudDialogflowCxV3AnswerFeedback>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6645,8 +6667,8 @@ export const trainProjectsLocationsAgentsFlows: API.OperationMethod<
   TrainProjectsLocationsAgentsFlowsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<TrainProjectsLocationsAgentsFlowsRequest>,
-  output: __S(4448, __c139, 0) as any as S.Schema<GoogleLongrunningOperation>,
+  input: __S(2560, __c80, 0) as any as S.Schema<TrainProjectsLocationsAgentsFlowsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6668,11 +6690,11 @@ export const updateGenerativeSettingsProjectsLocationsAgents: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2560,
-    __c80,
+    2592,
+    __c81,
     0,
   ) as any as S.Schema<UpdateGenerativeSettingsProjectsLocationsAgentsRequest>,
-  output: __S(5515, __c172, 11) as any as S.Schema<GoogleCloudDialogflowCxV3GenerativeSettings>,
+  output: __S(5547, __c173, 11) as any as S.Schema<GoogleCloudDialogflowCxV3GenerativeSettings>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6693,8 +6715,8 @@ export const validateProjectsLocationsAgents: API.OperationMethod<
   ValidateProjectsLocationsAgentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<ValidateProjectsLocationsAgentsRequest>,
-  output: __S(6625, __c207, 1) as any as S.Schema<GoogleCloudDialogflowCxV3AgentValidationResult>,
+  input: __S(2656, __c83, 0) as any as S.Schema<ValidateProjectsLocationsAgentsRequest>,
+  output: __S(6657, __c208, 1) as any as S.Schema<GoogleCloudDialogflowCxV3AgentValidationResult>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6715,8 +6737,8 @@ export const validateProjectsLocationsAgentsFlows: API.OperationMethod<
   ValidateProjectsLocationsAgentsFlowsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ValidateProjectsLocationsAgentsFlowsRequest>,
-  output: __S(6660, __c208, 4) as any as S.Schema<GoogleCloudDialogflowCxV3FlowValidationResult>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ValidateProjectsLocationsAgentsFlowsRequest>,
+  output: __S(6692, __c209, 4) as any as S.Schema<GoogleCloudDialogflowCxV3FlowValidationResult>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -6761,7 +6783,7 @@ function __c1(j: number): any {
           volumeGainDb: S.optional(S.Number),
           pitch: S.optional(S.Number),
           voice: S.optional(__S(32, __c1, 0)),
-          effectsProfileId: S.optional(__S(4000, __c125, 0)),
+          effectsProfileId: S.optional(__S(4032, __c126, 0)),
           speakingRate: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3SynthesizeSpeechConfig" });
@@ -6780,7 +6802,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          defaultEndUserMetadata: S.optional(__S(4480, __c140, 0)),
+          defaultEndUserMetadata: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3AgentPersonalizationSettings" });
     case 2:
@@ -6800,7 +6822,7 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          branches: S.optional(__S(4000, __c125, 0)),
+          branches: S.optional(__S(4032, __c126, 0)),
           trackingBranch: S.optional(S.String),
           displayName: S.optional(S.String),
           accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -6832,7 +6854,7 @@ function __c2(j: number): any {
         S.Struct({
           startPlaybook: S.optional(S.String),
           timeZone: S.optional(S.String),
-          supportedLanguageCodes: S.optional(__S(4000, __c125, 0)),
+          supportedLanguageCodes: S.optional(__S(4032, __c126, 0)),
           clientCertificateSettings: S.optional(__S(64, __c2, 0)),
           enableSpellCorrection: S.optional(S.Boolean),
           description: S.optional(S.String),
@@ -6853,7 +6875,7 @@ function __c2(j: number): any {
           enableStackdriverLogging: S.optional(S.Boolean),
           enableMultiLanguageTraining: S.optional(S.Boolean),
           speechToTextSettings: S.optional(__S(72, __c2, 8)),
-          advancedSettings: S.optional(__S(5028, __c157, 4)),
+          advancedSettings: S.optional(__S(5060, __c158, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Agent" });
   }
@@ -6942,7 +6964,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          testCaseResults: S.optional(__S(4000, __c125, 0)),
+          testCaseResults: S.optional(__S(4032, __c126, 0)),
           runTime: S.optional(S.String),
           result: S.optional(S.String),
         }),
@@ -6976,7 +6998,7 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsEnvironmentsDeploymentsRequest" });
     case 1:
-      return S.Array(__S(5793, __c181, 1));
+      return S.Array(__S(5825, __c182, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7040,7 +7062,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionEntityTypes: S.optional(__S(4640, __c145, 0)),
+          sessionEntityTypes: S.optional(__S(4672, __c146, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ListSessionEntityTypesResponse" });
@@ -7065,7 +7087,7 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsFlowsRequest" });
     case 1:
-      return S.Array(__S(5249, __c164, 1));
+      return S.Array(__S(5281, __c165, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7094,7 +7116,7 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsFlowsPagesRequest" });
     case 1:
-      return S.Array(__S(5284, __c165, 4));
+      return S.Array(__S(5316, __c166, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7127,7 +7149,7 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5312, __c166, 0));
+      return S.Array(__S(5344, __c167, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -7155,7 +7177,7 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsFlowsVersionsRequest" });
     case 1:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(2816, __c88, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7191,7 +7213,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          synonyms: S.optional(__S(4000, __c125, 0)),
+          synonyms: S.optional(__S(4032, __c126, 0)),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3EntityTypeEntity" });
@@ -7243,7 +7265,7 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsGeneratorsRequest" });
     case 1:
-      return S.Array(__S(2915, __c91, 3));
+      return S.Array(__S(2947, __c92, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7273,7 +7295,7 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsIntentsRequest" });
     case 1:
-      return S.Array(__S(2982, __c93, 6));
+      return S.Array(__S(3014, __c94, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7301,7 +7323,7 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsPlaybooksRequest" });
     case 1:
-      return S.Array(__S(3048, __c95, 8));
+      return S.Array(__S(3080, __c96, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7333,7 +7355,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          examples: S.optional(__S(3200, __c100, 0)),
+          examples: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ListExamplesResponse" });
   }
@@ -7356,7 +7378,7 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsPlaybooksVersionsRequest" });
     case 1:
-      return S.Array(__S(3232, __c101, 0));
+      return S.Array(__S(3264, __c102, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7404,7 +7426,7 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsTestCasesRequest" });
     case 1:
-      return S.Array(__S(3361, __c105, 1));
+      return S.Array(__S(3393, __c106, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7433,7 +7455,7 @@ function __c26(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsTestCasesResultsRequest" });
     case 1:
-      return S.Array(__S(3399, __c106, 7));
+      return S.Array(__S(3431, __c107, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7461,7 +7483,7 @@ function __c27(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsToolsRequest" });
     case 1:
-      return S.Array(__S(3468, __c108, 12));
+      return S.Array(__S(3500, __c109, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7489,7 +7511,7 @@ function __c28(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsToolsVersionsRequest" });
     case 1:
-      return S.Array(__S(3520, __c110, 0));
+      return S.Array(__S(3552, __c111, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7540,7 +7562,7 @@ function __c31(j: number): any {
           clientId: S.optional(S.String),
           tokenEndpoint: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          scopes: S.optional(__S(4000, __c125, 0)),
+          scopes: S.optional(__S(4032, __c126, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3WebhookGenericWebServiceOAuthConfig" });
     case 1:
@@ -7556,14 +7578,14 @@ function __c31(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          requestHeaders: S.optional(__S(4992, __c156, 0)),
+          requestHeaders: S.optional(__S(5024, __c157, 0)),
           oauthConfig: S.optional(__S(992, __c31, 0)),
           webhookType: S.optional(S.String),
           secretVersionsForRequestHeaders: S.optional(__S(994, __c31, 2)),
           serviceAccountAuthConfig: S.optional(__S(960, __c30, 0)),
           uri: S.optional(S.String),
-          parameterMapping: S.optional(__S(4992, __c156, 0)),
-          allowedCaCerts: S.optional(__S(4000, __c125, 0)),
+          parameterMapping: S.optional(__S(5024, __c157, 0)),
+          allowedCaCerts: S.optional(__S(4032, __c126, 0)),
           httpMethod: S.optional(S.String),
           serviceAgentAuth: S.optional(S.String),
           requestBody: S.optional(S.String),
@@ -7610,7 +7632,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enablePredeploymentRun: S.optional(S.Boolean),
-          testCases: S.optional(__S(4000, __c125, 0)),
+          testCases: S.optional(__S(4032, __c126, 0)),
           enableContinuousRun: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3EnvironmentTestCasesConfig" });
@@ -7706,13 +7728,13 @@ function __c36(j: number): any {
 function __c37(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4448, __c139, 0));
+      return S.Array(__S(4480, __c140, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(1184, __c37, 0)),
-          unreachable: S.optional(__S(4000, __c125, 0)),
+          unreachable: S.optional(__S(4032, __c126, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -7735,7 +7757,7 @@ function __c38(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsSecuritySettingsRequest" });
     case 1:
-      return S.Array(__S(3651, __c114, 3));
+      return S.Array(__S(3683, __c115, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7825,7 +7847,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5408, __c169, 0),
+          __S(5440, __c170, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
@@ -7843,13 +7865,13 @@ function __c42(j: number): any {
 function __c43(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4686, __c146, 14));
+      return S.Array(__S(4718, __c147, 14));
     case 1:
       return S.suspend(() =>
         S.Struct({
           matches: S.optional(__S(1376, __c43, 0)),
           triggerIntent: S.optional(S.String),
-          currentPage: S.optional(__S(5284, __c165, 4)),
+          currentPage: S.optional(__S(5316, __c166, 4)),
           transcript: S.optional(S.String),
           triggerEvent: S.optional(S.String),
           text: S.optional(S.String),
@@ -7862,7 +7884,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5408, __c169, 0),
+          __S(5440, __c170, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
@@ -8130,7 +8152,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5249, __c164, 1),
+          __S(5281, __c165, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -8152,7 +8174,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5284, __c165, 4),
+          __S(5316, __c166, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8174,7 +8196,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5312, __c166, 0),
+          __S(5344, __c167, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
@@ -8196,7 +8218,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2784, __c87, 0),
+          __S(2816, __c88, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -8217,7 +8239,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2915, __c91, 3),
+          __S(2947, __c92, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8239,7 +8261,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2982, __c93, 6),
+          __S(3014, __c94, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
@@ -8295,7 +8317,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3048, __c95, 8),
+          __S(3080, __c96, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8316,7 +8338,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3136, __c98, 0),
+          __S(3168, __c99, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -8358,7 +8380,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3361, __c105, 1),
+          __S(3393, __c106, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -8379,7 +8401,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3468, __c108, 12),
+          __S(3500, __c109, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8400,7 +8422,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5312, __c166, 0),
+          __S(5344, __c167, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
@@ -8443,7 +8465,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3651, __c114, 3),
+          __S(3683, __c115, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8501,7 +8523,7 @@ function __c69(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(4064, __c127, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8513,7 +8535,7 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          playbook: S.optional(__S(3048, __c95, 8)),
+          playbook: S.optional(__S(3080, __c96, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3RestorePlaybookVersionResponse" });
   }
@@ -8523,7 +8545,7 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5249, __c164, 1),
+          __S(5281, __c165, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8546,7 +8568,7 @@ function __c71(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(4064, __c127, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8558,7 +8580,7 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tool: S.optional(__S(3468, __c108, 12)),
+          tool: S.optional(__S(3500, __c109, 12)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3RestoreToolVersionResponse" });
   }
@@ -8570,7 +8592,7 @@ function __c72(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           environment: S.String.pipe(T.Label()),
-          body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(4064, __c127, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8612,7 +8634,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4608, __c144, 0),
+          __S(4640, __c145, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
@@ -8632,9 +8654,20 @@ function __c74(j: number): any {
 function __c75(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(4641, __c145, 1));
+    case 1:
+      return S.suspend(() => __S(2400, __c75, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier:
+          "ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessionsResponse",
+      });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4608, __c144, 0),
+          __S(4640, __c145, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
@@ -8651,14 +8684,14 @@ function __c75(j: number): any {
       });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(4064, __c127, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8669,14 +8702,14 @@ function __c76(j: number): any {
       ).annotate({ identifier: "StartProjectsLocationsAgentsEnvironmentsExperimentsRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(4064, __c127, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8687,19 +8720,19 @@ function __c77(j: number): any {
       ).annotate({ identifier: "StopProjectsLocationsAgentsEnvironmentsExperimentsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reasonLabels: S.optional(__S(4000, __c125, 0)),
+          reasonLabels: S.optional(__S(4032, __c126, 0)),
           feedback: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3AnswerFeedbackRatingReason" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ratingReason: S.optional(__S(2496, __c78, 0)),
+          ratingReason: S.optional(__S(2528, __c79, 0)),
           customRating: S.optional(S.String),
           rating: S.optional(S.String),
         }),
@@ -8709,13 +8742,13 @@ function __c78(j: number): any {
         S.Struct({
           updateMask: S.optional(S.String),
           responseId: S.optional(S.String),
-          answerFeedback: S.optional(__S(2497, __c78, 1)),
+          answerFeedback: S.optional(__S(2529, __c79, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3SubmitAnswerFeedbackRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(2498, __c78, 2),
+          __S(2530, __c79, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
@@ -8730,14 +8763,14 @@ function __c78(j: number): any {
       ).annotate({ identifier: "SubmitAnswerFeedbackProjectsLocationsAgentsSessionsRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(4032, __c126, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(4064, __c127, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8748,12 +8781,12 @@ function __c79(j: number): any {
       ).annotate({ identifier: "TrainProjectsLocationsAgentsFlowsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5515, __c172, 11),
+          __S(5547, __c173, 11),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8769,12 +8802,12 @@ function __c80(j: number): any {
       ).annotate({ identifier: "UpdateGenerativeSettingsProjectsLocationsAgentsRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5284, __c165, 4),
+          __S(5316, __c166, 4),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
@@ -8790,12 +8823,12 @@ function __c81(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsFlowsPagesRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2656, __c83, 0),
+          __S(2688, __c84, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8810,7 +8843,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "ValidateProjectsLocationsAgentsRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8820,12 +8853,12 @@ function __c83(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ValidateAgentRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2656, __c83, 0),
+          __S(2688, __c84, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -8840,12 +8873,12 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ValidateProjectsLocationsAgentsFlowsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5312, __c166, 0),
+          __S(5344, __c167, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8861,12 +8894,12 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2784, __c87, 0),
+          __S(2816, __c88, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8881,14 +8914,14 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsFlowsVersionsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
           createTime: S.optional(S.String),
-          nluSettings: S.optional(__S(5184, __c162, 0)),
+          nluSettings: S.optional(__S(5216, __c163, 0)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           state: S.optional(S.String),
@@ -8896,12 +8929,12 @@ function __c87(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Version" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2915, __c91, 3),
+          __S(2947, __c92, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -8917,7 +8950,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsGeneratorsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8928,7 +8961,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3LlmModelSettings" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8938,7 +8971,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Phrase" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8948,7 +8981,7 @@ function __c91(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3GeneratorPlaceholder" });
     case 1:
-      return S.Array(__S(2912, __c91, 0));
+      return S.Array(__S(2944, __c92, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8961,22 +8994,22 @@ function __c91(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          llmModelSettings: S.optional(__S(2848, __c89, 0)),
+          llmModelSettings: S.optional(__S(2880, __c90, 0)),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
-          placeholders: S.optional(__S(2913, __c91, 1)),
-          modelParameter: S.optional(__S(2914, __c91, 2)),
-          promptText: S.optional(__S(2880, __c90, 0)),
+          placeholders: S.optional(__S(2945, __c92, 1)),
+          modelParameter: S.optional(__S(2946, __c92, 2)),
+          promptText: S.optional(__S(2912, __c91, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Generator" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2982, __c93, 6),
+          __S(3014, __c94, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
@@ -8992,7 +9025,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsIntentsRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9002,17 +9035,17 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3IntentTrainingPhrasePart" });
     case 1:
-      return S.Array(__S(2976, __c93, 0));
+      return S.Array(__S(3008, __c94, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          parts: S.optional(__S(2977, __c93, 1)),
+          parts: S.optional(__S(3009, __c94, 1)),
           id: S.optional(S.String),
           repeatCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3IntentTrainingPhrase" });
     case 3:
-      return S.Array(__S(2978, __c93, 2));
+      return S.Array(__S(3010, __c94, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -9023,14 +9056,14 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3IntentParameter" });
     case 5:
-      return S.Array(__S(2980, __c93, 4));
+      return S.Array(__S(3012, __c94, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          trainingPhrases: S.optional(__S(2979, __c93, 3)),
-          parameters: S.optional(__S(2981, __c93, 5)),
+          trainingPhrases: S.optional(__S(3011, __c94, 3)),
+          parameters: S.optional(__S(3013, __c94, 5)),
           displayName: S.optional(S.String),
-          labels: S.optional(__S(4992, __c156, 0)),
+          labels: S.optional(__S(5024, __c157, 0)),
           priority: S.optional(S.Number),
           name: S.optional(S.String),
           isFallback: S.optional(S.Boolean),
@@ -9040,12 +9073,12 @@ function __c93(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Intent" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3048, __c95, 8),
+          __S(3080, __c96, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9060,12 +9093,12 @@ function __c94(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsPlaybooksRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fulfillment: S.optional(__S(5077, __c158, 21)),
+          fulfillment: S.optional(__S(5109, __c159, 21)),
           lifecycleStage: S.optional(S.String),
           condition: S.optional(S.String),
         }),
@@ -9073,7 +9106,7 @@ function __c95(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fulfillment: S.optional(__S(5077, __c158, 21)),
+          fulfillment: S.optional(__S(5109, __c159, 21)),
           event: S.optional(S.String),
           condition: S.optional(S.String),
         }),
@@ -9081,25 +9114,25 @@ function __c95(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lifecycleHandler: S.optional(__S(3040, __c95, 0)),
-          eventHandler: S.optional(__S(3041, __c95, 1)),
+          lifecycleHandler: S.optional(__S(3072, __c96, 0)),
+          eventHandler: S.optional(__S(3073, __c96, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Handler" });
     case 3:
-      return S.Array(__S(3042, __c95, 2));
+      return S.Array(__S(3074, __c96, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
-          steps: S.optional(S.suspend(() => __S(3045, __c95, 5))),
+          steps: S.optional(S.suspend(() => __S(3077, __c96, 5))),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3PlaybookStep" });
     case 5:
-      return S.Array(__S(3044, __c95, 4));
+      return S.Array(__S(3076, __c96, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          steps: S.optional(__S(3045, __c95, 5)),
+          steps: S.optional(__S(3077, __c96, 5)),
           guidelines: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3PlaybookInstruction" });
@@ -9112,33 +9145,33 @@ function __c95(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          handlers: S.optional(__S(3043, __c95, 3)),
-          llmModelSettings: S.optional(__S(2848, __c89, 0)),
-          instruction: S.optional(__S(3046, __c95, 6)),
+          handlers: S.optional(__S(3075, __c96, 3)),
+          llmModelSettings: S.optional(__S(2880, __c90, 0)),
+          instruction: S.optional(__S(3078, __c96, 6)),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           displayName: S.optional(S.String),
-          referencedPlaybooks: S.optional(__S(4000, __c125, 0)),
+          referencedPlaybooks: S.optional(__S(4032, __c126, 0)),
           goal: S.optional(S.String),
-          inlineActions: S.optional(__S(4000, __c125, 0)),
-          referencedTools: S.optional(__S(4000, __c125, 0)),
+          inlineActions: S.optional(__S(4032, __c126, 0)),
+          referencedTools: S.optional(__S(4032, __c126, 0)),
           tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
-          outputParameterDefinitions: S.optional(__S(5220, __c163, 4)),
-          referencedFlows: S.optional(__S(4000, __c125, 0)),
-          inputParameterDefinitions: S.optional(__S(5220, __c163, 4)),
+          outputParameterDefinitions: S.optional(__S(5252, __c164, 4)),
+          referencedFlows: S.optional(__S(4032, __c126, 0)),
+          inputParameterDefinitions: S.optional(__S(5252, __c164, 4)),
           name: S.optional(S.String),
-          codeBlock: S.optional(__S(3047, __c95, 7)),
+          codeBlock: S.optional(__S(3079, __c96, 7)),
           playbookType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Playbook" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3136, __c98, 0),
+          __S(3168, __c99, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9153,7 +9186,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsPlaybooksExamplesRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9179,10 +9212,10 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           playbook: S.optional(S.String),
-          playbookInput: S.optional(__S(3106, __c97, 2)),
+          playbookInput: S.optional(__S(3138, __c98, 2)),
           playbookState: S.optional(S.String),
           displayName: S.optional(S.String),
-          playbookOutput: S.optional(__S(3104, __c97, 0)),
+          playbookOutput: S.optional(__S(3136, __c98, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3PlaybookInvocation" });
     case 4:
@@ -9203,41 +9236,41 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          inputActionParameters: S.optional(__S(4480, __c140, 0)),
+          inputActionParameters: S.optional(__S(4512, __c141, 0)),
           tool: S.optional(S.String),
-          outputActionParameters: S.optional(__S(4480, __c140, 0)),
+          outputActionParameters: S.optional(__S(4512, __c141, 0)),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ToolUse" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          flowInvocation: S.optional(__S(3105, __c97, 1)),
-          playbookInvocation: S.optional(__S(3107, __c97, 3)),
-          playbookTransition: S.optional(__S(3108, __c97, 4)),
-          flowTransition: S.optional(__S(3109, __c97, 5)),
-          agentUtterance: S.optional(__S(2880, __c90, 0)),
-          userUtterance: S.optional(__S(2880, __c90, 0)),
-          toolUse: S.optional(__S(3110, __c97, 6)),
+          flowInvocation: S.optional(__S(3137, __c98, 1)),
+          playbookInvocation: S.optional(__S(3139, __c98, 3)),
+          playbookTransition: S.optional(__S(3140, __c98, 4)),
+          flowTransition: S.optional(__S(3141, __c98, 5)),
+          agentUtterance: S.optional(__S(2912, __c91, 0)),
+          userUtterance: S.optional(__S(2912, __c91, 0)),
+          toolUse: S.optional(__S(3142, __c98, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Action" });
     case 8:
-      return S.Array(__S(3111, __c97, 7));
+      return S.Array(__S(3143, __c98, 7));
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          playbookOutput: S.optional(__S(3104, __c97, 0)),
-          actions: S.optional(__S(3112, __c97, 8)),
+          playbookOutput: S.optional(__S(3136, __c98, 0)),
+          actions: S.optional(__S(3144, __c98, 8)),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          playbookInput: S.optional(__S(3106, __c97, 2)),
+          playbookInput: S.optional(__S(3138, __c98, 2)),
           conversationState: S.optional(S.String),
           languageCode: S.optional(S.String),
           displayName: S.optional(S.String),
@@ -9245,12 +9278,12 @@ function __c98(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Example" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3232, __c101, 0),
+          __S(3264, __c102, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9265,27 +9298,27 @@ function __c99(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsPlaybooksVersionsRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3136, __c98, 0));
+      return S.Array(__S(3168, __c99, 0));
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          examples: S.optional(__S(3200, __c100, 0)),
+          examples: S.optional(__S(3232, __c101, 0)),
           description: S.optional(S.String),
-          playbook: S.optional(__S(3048, __c95, 8)),
+          playbook: S.optional(__S(3080, __c96, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3PlaybookVersion" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9305,12 +9338,12 @@ function __c102(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsSessionsEntityTypesRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3361, __c105, 1),
+          __S(3393, __c106, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9325,7 +9358,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsTestCasesRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9352,19 +9385,19 @@ function __c104(j: number): any {
         S.Struct({
           sampleRateHertz: S.optional(S.Number),
           enableWordInfo: S.optional(S.Boolean),
-          bargeInConfig: S.optional(__S(3330, __c104, 2)),
+          bargeInConfig: S.optional(__S(3362, __c105, 2)),
           optOutConformerModelMigration: S.optional(S.Boolean),
           audioEncoding: S.optional(S.String),
           model: S.optional(S.String),
           singleUtterance: S.optional(S.Boolean),
-          phraseHints: S.optional(__S(4000, __c125, 0)),
+          phraseHints: S.optional(__S(4032, __c126, 0)),
           modelVariant: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3InputAudioConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(3331, __c104, 3)),
+          config: S.optional(__S(3363, __c105, 3)),
           audio: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3AudioInput" });
@@ -9377,8 +9410,8 @@ function __c104(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          outputParameters: S.optional(__S(4480, __c140, 0)),
-          error: S.optional(__S(3333, __c104, 5)),
+          outputParameters: S.optional(__S(4512, __c141, 0)),
+          error: S.optional(__S(3365, __c105, 5)),
           tool: S.optional(S.String),
           action: S.optional(S.String),
         }),
@@ -9392,23 +9425,23 @@ function __c104(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(__S(2880, __c90, 0)),
-          dtmf: S.optional(__S(3328, __c104, 0)),
+          text: S.optional(__S(2912, __c91, 0)),
+          dtmf: S.optional(__S(3360, __c105, 0)),
           languageCode: S.optional(S.String),
-          event: S.optional(__S(3329, __c104, 1)),
-          audio: S.optional(__S(3332, __c104, 4)),
-          toolCallResult: S.optional(__S(3334, __c104, 6)),
-          intent: S.optional(__S(3335, __c104, 7)),
+          event: S.optional(__S(3361, __c105, 1)),
+          audio: S.optional(__S(3364, __c105, 4)),
+          toolCallResult: S.optional(__S(3366, __c105, 6)),
+          intent: S.optional(__S(3367, __c105, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3QueryInput" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          trackingParameters: S.optional(__S(4000, __c125, 0)),
+          trackingParameters: S.optional(__S(4032, __c126, 0)),
           flow: S.optional(S.String),
           page: S.optional(S.String),
         }),
@@ -9416,19 +9449,19 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(4000, __c125, 0)),
+          tags: S.optional(__S(4032, __c126, 0)),
           creationTime: S.optional(S.String),
           notes: S.optional(S.String),
-          testConfig: S.optional(__S(3360, __c105, 0)),
+          testConfig: S.optional(__S(3392, __c106, 0)),
           displayName: S.optional(S.String),
-          lastTestResult: S.optional(__S(3399, __c106, 7)),
-          testCaseConversationTurns: S.optional(__S(3398, __c106, 6)),
+          lastTestResult: S.optional(__S(3431, __c107, 7)),
+          testCaseConversationTurns: S.optional(__S(3430, __c107, 6)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TestCase" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9438,57 +9471,57 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TestRunDifference" });
     case 1:
-      return S.Array(__S(3392, __c106, 0));
+      return S.Array(__S(3424, __c107, 0));
     case 2:
-      return S.Array(__S(5067, __c158, 11));
+      return S.Array(__S(5099, __c159, 11));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sessionParameters: S.optional(__S(4480, __c140, 0)),
-          currentPage: S.optional(__S(5284, __c165, 4)),
-          differences: S.optional(__S(3393, __c106, 1)),
-          textResponses: S.optional(__S(3394, __c106, 2)),
-          status: S.optional(__S(4417, __c138, 1)),
-          diagnosticInfo: S.optional(__S(4480, __c140, 0)),
-          triggeredIntent: S.optional(__S(2982, __c93, 6)),
+          sessionParameters: S.optional(__S(4512, __c141, 0)),
+          currentPage: S.optional(__S(5316, __c166, 4)),
+          differences: S.optional(__S(3425, __c107, 1)),
+          textResponses: S.optional(__S(3426, __c107, 2)),
+          status: S.optional(__S(4449, __c139, 1)),
+          diagnosticInfo: S.optional(__S(4512, __c141, 0)),
+          triggeredIntent: S.optional(__S(3014, __c94, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ConversationTurnVirtualAgentOutput" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          input: S.optional(__S(3336, __c104, 8)),
+          input: S.optional(__S(3368, __c105, 8)),
           isWebhookEnabled: S.optional(S.Boolean),
           enableSentimentAnalysis: S.optional(S.Boolean),
-          injectedParameters: S.optional(__S(4480, __c140, 0)),
+          injectedParameters: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ConversationTurnUserInput" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          virtualAgentOutput: S.optional(__S(3395, __c106, 3)),
-          userInput: S.optional(__S(3396, __c106, 4)),
+          virtualAgentOutput: S.optional(__S(3427, __c107, 3)),
+          userInput: S.optional(__S(3428, __c107, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ConversationTurn" });
     case 6:
-      return S.Array(__S(3397, __c106, 5));
+      return S.Array(__S(3429, __c107, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           environment: S.optional(S.String),
           testTime: S.optional(S.String),
           name: S.optional(S.String),
-          conversationTurns: S.optional(__S(3398, __c106, 6)),
+          conversationTurns: S.optional(__S(3430, __c107, 6)),
           testResult: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TestCaseResult" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3468, __c108, 12),
+          __S(3500, __c109, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9503,13 +9536,13 @@ function __c107(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsToolsRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fallbackPrompt: S.optional(__S(4032, __c126, 0)),
-          dataStoreConnections: S.optional(__S(5121, __c160, 1)),
+          fallbackPrompt: S.optional(__S(4064, __c127, 0)),
+          dataStoreConnections: S.optional(__S(5153, __c161, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ToolDataStoreTool" });
     case 1:
@@ -9520,11 +9553,11 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ToolTLSConfigCACert" });
     case 2:
-      return S.Array(__S(3457, __c108, 1));
+      return S.Array(__S(3489, __c109, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          caCerts: S.optional(__S(3458, __c108, 2)),
+          caCerts: S.optional(__S(3490, __c109, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ToolTLSConfig" });
     case 4:
@@ -9554,7 +9587,7 @@ function __c108(j: number): any {
         S.Struct({
           secretVersionForClientSecret: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          scopes: S.optional(__S(4000, __c125, 0)),
+          scopes: S.optional(__S(4032, __c126, 0)),
           clientId: S.optional(S.String),
           tokenEndpoint: S.optional(S.String),
           oauthGrantType: S.optional(S.String),
@@ -9571,49 +9604,49 @@ function __c108(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          apiKeyConfig: S.optional(__S(3461, __c108, 5)),
-          bearerTokenConfig: S.optional(__S(3462, __c108, 6)),
+          apiKeyConfig: S.optional(__S(3493, __c109, 5)),
+          bearerTokenConfig: S.optional(__S(3494, __c109, 6)),
           serviceAccountAuthConfig: S.optional(__S(960, __c30, 0)),
-          oauthConfig: S.optional(__S(3463, __c108, 7)),
-          serviceAgentAuthConfig: S.optional(__S(3464, __c108, 8)),
+          oauthConfig: S.optional(__S(3495, __c109, 7)),
+          serviceAgentAuthConfig: S.optional(__S(3496, __c109, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ToolAuthentication" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          tlsConfig: S.optional(__S(3459, __c108, 3)),
-          serviceDirectoryConfig: S.optional(__S(3460, __c108, 4)),
-          authentication: S.optional(__S(3465, __c108, 9)),
+          tlsConfig: S.optional(__S(3491, __c109, 3)),
+          serviceDirectoryConfig: S.optional(__S(3492, __c109, 4)),
+          authentication: S.optional(__S(3497, __c109, 9)),
           textSchema: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ToolOpenApiTool" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          inputSchema: S.optional(__S(4480, __c140, 0)),
-          outputSchema: S.optional(__S(4480, __c140, 0)),
+          inputSchema: S.optional(__S(4512, __c141, 0)),
+          outputSchema: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ToolFunctionTool" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          dataStoreSpec: S.optional(__S(3456, __c108, 0)),
+          dataStoreSpec: S.optional(__S(3488, __c109, 0)),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
-          openApiSpec: S.optional(__S(3466, __c108, 10)),
-          functionSpec: S.optional(__S(3467, __c108, 11)),
+          openApiSpec: S.optional(__S(3498, __c109, 10)),
+          functionSpec: S.optional(__S(3499, __c109, 11)),
           toolType: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Tool" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3520, __c110, 0),
+          __S(3552, __c111, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9628,7 +9661,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsToolsVersionsRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9637,17 +9670,17 @@ function __c110(j: number): any {
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          tool: S.optional(__S(3468, __c108, 12)),
+          tool: S.optional(__S(3500, __c109, 12)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ToolVersion" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(5312, __c166, 0),
+          __S(5344, __c167, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
@@ -9663,7 +9696,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsTransitionRouteGroupsRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9683,12 +9716,12 @@ function __c112(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsAgentsWebhooksRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3651, __c114, 3),
+          __S(3683, __c115, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9703,7 +9736,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsSecuritySettingsRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9732,16 +9765,16 @@ function __c114(j: number): any {
           redactionScope: S.optional(S.String),
           displayName: S.optional(S.String),
           deidentifyTemplate: S.optional(S.String),
-          audioExportSettings: S.optional(__S(3648, __c114, 0)),
-          insightsExportSettings: S.optional(__S(3649, __c114, 1)),
-          purgeDataTypes: S.optional(__S(3650, __c114, 2)),
+          audioExportSettings: S.optional(__S(3680, __c115, 0)),
+          insightsExportSettings: S.optional(__S(3681, __c115, 1)),
+          purgeDataTypes: S.optional(__S(3682, __c115, 2)),
           retentionStrategy: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3SecuritySettings" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9758,7 +9791,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9776,7 +9809,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsEntityTypesRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9793,7 +9826,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsEnvironmentsRequest" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9810,7 +9843,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsEnvironmentsExperimentsRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9829,7 +9862,7 @@ function __c119(j: number): any {
       });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9847,7 +9880,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsFlowsRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9865,7 +9898,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsFlowsPagesRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9883,7 +9916,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9900,18 +9933,18 @@ function __c123(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsFlowsVersionsRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(4000, __c125, 0)),
+          names: S.optional(__S(4032, __c126, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3BatchDeleteTestCasesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3968, __c124, 0),
+          __S(4000, __c125, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -9926,19 +9959,19 @@ function __c124(j: number): any {
       ).annotate({ identifier: "BatchDeleteProjectsLocationsAgentsTestCasesRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "GoogleProtobufEmpty" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9956,7 +9989,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsGeneratorsRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9973,7 +10006,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsIntentsRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9990,7 +10023,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsPlaybooksRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10007,7 +10040,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsPlaybooksExamplesRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10024,7 +10057,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsPlaybooksVersionsRequest" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10041,7 +10074,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsSessionsEntityTypesRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10059,7 +10092,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsToolsRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10077,7 +10110,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsToolsVersionsRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10095,7 +10128,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsTransitionRouteGroupsRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10113,19 +10146,19 @@ function __c136(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsAgentsWebhooksRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           environment: S.optional(S.String),
-          testCases: S.optional(__S(4000, __c125, 0)),
+          testCases: S.optional(__S(4032, __c126, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3BatchRunTestCasesRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4384, __c137, 0),
+          __S(4416, __c138, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10140,41 +10173,41 @@ function __c137(j: number): any {
       ).annotate({ identifier: "BatchRunProjectsLocationsAgentsTestCasesRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4480, __c140, 0));
+      return S.Array(__S(4512, __c141, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
           code: S.optional(S.Number),
-          details: S.optional(__S(4416, __c138, 0)),
+          details: S.optional(__S(4448, __c139, 0)),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(4480, __c140, 0)),
-          error: S.optional(__S(4417, __c138, 1)),
-          response: S.optional(__S(4480, __c140, 0)),
+          metadata: S.optional(__S(4512, __c141, 0)),
+          error: S.optional(__S(4449, __c139, 1)),
+          response: S.optional(__S(4512, __c141, 0)),
           done: S.optional(S.Boolean),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10191,7 +10224,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsSecuritySettingsRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10202,7 +10235,7 @@ function __c142(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4544, __c142, 0),
+          __S(4576, __c143, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             environment: S.String.pipe(T.Label()),
@@ -10217,12 +10250,12 @@ function __c142(j: number): any {
       ).annotate({ identifier: "DeployFlowProjectsLocationsAgentsEnvironmentsRequest" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4608, __c144, 0),
+          __S(4640, __c145, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
@@ -10237,14 +10270,14 @@ function __c143(j: number): any {
       ).annotate({ identifier: "DetectIntentProjectsLocationsAgentsEnvironmentsSessionsRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          queryInput: S.optional(__S(3336, __c104, 8)),
-          outputAudioConfig: S.optional(__S(4704, __c147, 0)),
-          queryParams: S.optional(__S(4685, __c146, 13)),
+          queryInput: S.optional(__S(3368, __c105, 8)),
+          outputAudioConfig: S.optional(__S(4736, __c148, 0)),
+          queryParams: S.optional(__S(4717, __c147, 13)),
           responseView: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3DetectIntentRequest" });
@@ -10252,22 +10285,22 @@ function __c144(j: number): any {
       return S.suspend(() =>
         S.Struct({
           allowCancellation: S.optional(S.Boolean),
-          queryResult: S.optional(__S(4723, __c147, 19)),
+          queryResult: S.optional(__S(4755, __c148, 19)),
           responseId: S.optional(S.String),
           responseType: S.optional(S.String),
           outputAudio: S.optional(S.String),
-          outputAudioConfig: S.optional(__S(4704, __c147, 0)),
+          outputAudioConfig: S.optional(__S(4736, __c148, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3DetectIntentResponse" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1888, __c59, 0));
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10287,12 +10320,12 @@ function __c146(j: number): any {
           "GoogleCloudDialogflowCxV3BoostSpecConditionBoostSpecBoostControlSpecControlPoint",
       });
     case 2:
-      return S.Array(__S(4673, __c146, 1));
+      return S.Array(__S(4705, __c147, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           interpolationType: S.optional(S.String),
-          controlPoints: S.optional(__S(4674, __c146, 2)),
+          controlPoints: S.optional(__S(4706, __c147, 2)),
           attributeType: S.optional(S.String),
           fieldName: S.optional(S.String),
         }),
@@ -10302,75 +10335,75 @@ function __c146(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          boostControlSpec: S.optional(__S(4675, __c146, 3)),
+          boostControlSpec: S.optional(__S(4707, __c147, 3)),
           boost: S.optional(S.Number),
           condition: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3BoostSpecConditionBoostSpec" });
     case 5:
-      return S.Array(__S(4676, __c146, 4));
+      return S.Array(__S(4708, __c147, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          conditionBoostSpecs: S.optional(__S(4677, __c146, 5)),
+          conditionBoostSpecs: S.optional(__S(4709, __c147, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3BoostSpec" });
     case 7:
-      return S.Array(__S(4678, __c146, 6));
+      return S.Array(__S(4710, __c147, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          spec: S.optional(__S(4679, __c146, 7)),
-          dataStores: S.optional(__S(4000, __c125, 0)),
+          spec: S.optional(__S(4711, __c147, 7)),
+          dataStores: S.optional(__S(4032, __c126, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3BoostSpecs" });
     case 9:
-      return S.Array(__S(4680, __c146, 8));
+      return S.Array(__S(4712, __c147, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
-          dataStores: S.optional(__S(4000, __c125, 0)),
+          dataStores: S.optional(__S(4032, __c126, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FilterSpecs" });
     case 11:
-      return S.Array(__S(4682, __c146, 10));
+      return S.Array(__S(4714, __c147, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          boostSpecs: S.optional(__S(4681, __c146, 9)),
-          filterSpecs: S.optional(__S(4683, __c146, 11)),
+          boostSpecs: S.optional(__S(4713, __c147, 9)),
+          filterSpecs: S.optional(__S(4715, __c147, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3SearchConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(4480, __c140, 0)),
-          flowVersions: S.optional(__S(4000, __c125, 0)),
+          parameters: S.optional(__S(4512, __c141, 0)),
+          flowVersions: S.optional(__S(4032, __c126, 0)),
           sessionTtl: S.optional(S.String),
           currentPage: S.optional(S.String),
           disableWebhook: S.optional(S.Boolean),
           currentPlaybook: S.optional(S.String),
-          payload: S.optional(__S(4480, __c140, 0)),
+          payload: S.optional(__S(4512, __c141, 0)),
           populateDataStoreConnectionSignals: S.optional(S.Boolean),
           analyzeQueryTextSentiment: S.optional(S.Boolean),
-          sessionEntityTypes: S.optional(__S(4640, __c145, 0)),
+          sessionEntityTypes: S.optional(__S(4672, __c146, 0)),
           channel: S.optional(S.String),
           timeZone: S.optional(S.String),
-          endUserMetadata: S.optional(__S(4480, __c140, 0)),
-          geoLocation: S.optional(__S(4672, __c146, 0)),
+          endUserMetadata: S.optional(__S(4512, __c141, 0)),
+          geoLocation: S.optional(__S(4704, __c147, 0)),
           parameterScope: S.optional(S.String),
-          llmModelSettings: S.optional(__S(2848, __c89, 0)),
-          webhookHeaders: S.optional(__S(4992, __c156, 0)),
-          searchConfig: S.optional(__S(4684, __c146, 12)),
+          llmModelSettings: S.optional(__S(2880, __c90, 0)),
+          webhookHeaders: S.optional(__S(5024, __c157, 0)),
+          searchConfig: S.optional(__S(4716, __c147, 12)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3QueryParameters" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          intent: S.optional(__S(2982, __c93, 6)),
+          intent: S.optional(__S(3014, __c94, 6)),
           resolvedInput: S.optional(S.String),
-          parameters: S.optional(__S(4480, __c140, 0)),
+          parameters: S.optional(__S(4512, __c141, 0)),
           confidence: S.optional(S.Number),
           event: S.optional(S.String),
           matchType: S.optional(S.String),
@@ -10378,7 +10411,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Match" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10403,12 +10436,12 @@ function __c147(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          supportingIndices: S.optional(__S(4706, __c147, 2)),
+          supportingIndices: S.optional(__S(4738, __c148, 2)),
           text: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3DataStoreConnectionSignalsAnswerPart" });
     case 4:
-      return S.Array(__S(4707, __c147, 3));
+      return S.Array(__S(4739, __c148, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -10436,13 +10469,13 @@ function __c147(j: number): any {
           text: S.optional(S.String),
           documentUri: S.optional(S.String),
           documentTitle: S.optional(S.String),
-          metadata: S.optional(__S(4480, __c140, 0)),
+          metadata: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowCxV3DataStoreConnectionSignalsSearchSnippet",
       });
     case 8:
-      return S.Array(__S(4711, __c147, 7));
+      return S.Array(__S(4743, __c148, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -10455,24 +10488,24 @@ function __c147(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          searchSnippet: S.optional(__S(4711, __c147, 7)),
+          searchSnippet: S.optional(__S(4743, __c148, 7)),
           snippetIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3DataStoreConnectionSignalsCitedSnippet" });
     case 11:
-      return S.Array(__S(4714, __c147, 10));
+      return S.Array(__S(4746, __c148, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          safetySignals: S.optional(__S(4705, __c147, 1)),
-          answerParts: S.optional(__S(4708, __c147, 4)),
-          rewriterModelCallSignals: S.optional(__S(4709, __c147, 5)),
+          safetySignals: S.optional(__S(4737, __c148, 1)),
+          answerParts: S.optional(__S(4740, __c148, 4)),
+          rewriterModelCallSignals: S.optional(__S(4741, __c148, 5)),
           rewrittenQuery: S.optional(S.String),
           answer: S.optional(S.String),
-          answerGenerationModelCallSignals: S.optional(__S(4710, __c147, 6)),
-          searchSnippets: S.optional(__S(4712, __c147, 8)),
-          groundingSignals: S.optional(__S(4713, __c147, 9)),
-          citedSnippets: S.optional(__S(4715, __c147, 11)),
+          answerGenerationModelCallSignals: S.optional(__S(4742, __c148, 6)),
+          searchSnippets: S.optional(__S(4744, __c148, 8)),
+          groundingSignals: S.optional(__S(4745, __c148, 9)),
+          citedSnippets: S.optional(__S(4747, __c148, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3DataStoreConnectionSignals" });
     case 13:
@@ -10483,7 +10516,7 @@ function __c147(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3SentimentAnalysisResult" });
     case 14:
-      return S.Array(__S(4417, __c138, 1));
+      return S.Array(__S(4449, __c139, 1));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -10501,52 +10534,52 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endState: S.optional(S.String),
-          actions: S.optional(__S(3112, __c97, 8)),
-          playbookTraceMetadata: S.optional(__S(4719, __c147, 15)),
-          inputParameters: S.optional(__S(4480, __c140, 0)),
+          actions: S.optional(__S(3144, __c98, 8)),
+          playbookTraceMetadata: S.optional(__S(4751, __c148, 15)),
+          inputParameters: S.optional(__S(4512, __c141, 0)),
           completeTime: S.optional(S.String),
-          flowTraceMetadata: S.optional(__S(3109, __c97, 5)),
-          outputParameters: S.optional(__S(4480, __c140, 0)),
-          speechProcessingMetadata: S.optional(__S(4720, __c147, 16)),
+          flowTraceMetadata: S.optional(__S(3141, __c98, 5)),
+          outputParameters: S.optional(__S(4512, __c141, 0)),
+          speechProcessingMetadata: S.optional(__S(4752, __c148, 16)),
           startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TraceBlock" });
     case 18:
-      return S.Array(__S(4721, __c147, 17));
+      return S.Array(__S(4753, __c148, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           triggerEvent: S.optional(S.String),
-          webhookPayloads: S.optional(__S(4416, __c138, 0)),
-          intent: S.optional(__S(2982, __c93, 6)),
-          currentPage: S.optional(__S(5284, __c165, 4)),
+          webhookPayloads: S.optional(__S(4448, __c139, 0)),
+          intent: S.optional(__S(3014, __c94, 6)),
+          currentPage: S.optional(__S(5316, __c166, 4)),
           triggerIntent: S.optional(S.String),
-          parameters: S.optional(__S(4480, __c140, 0)),
-          dataStoreConnectionSignals: S.optional(__S(4716, __c147, 12)),
-          sentimentAnalysisResult: S.optional(__S(4717, __c147, 13)),
-          webhookStatuses: S.optional(__S(4718, __c147, 14)),
-          currentFlow: S.optional(__S(5249, __c164, 1)),
+          parameters: S.optional(__S(4512, __c141, 0)),
+          dataStoreConnectionSignals: S.optional(__S(4748, __c148, 12)),
+          sentimentAnalysisResult: S.optional(__S(4749, __c148, 13)),
+          webhookStatuses: S.optional(__S(4750, __c148, 14)),
+          currentFlow: S.optional(__S(5281, __c165, 1)),
           allowAnswerFeedback: S.optional(S.Boolean),
-          match: S.optional(__S(4686, __c146, 14)),
-          traceBlocks: S.optional(__S(4722, __c147, 18)),
+          match: S.optional(__S(4718, __c147, 14)),
+          traceBlocks: S.optional(__S(4754, __c148, 18)),
           languageCode: S.optional(S.String),
           text: S.optional(S.String),
-          dtmf: S.optional(__S(3328, __c104, 0)),
+          dtmf: S.optional(__S(3360, __c105, 0)),
           transcript: S.optional(S.String),
           intentDetectionConfidence: S.optional(S.Number),
-          diagnosticInfo: S.optional(__S(4480, __c140, 0)),
-          responseMessages: S.optional(__S(5076, __c158, 20)),
-          advancedSettings: S.optional(__S(5028, __c157, 4)),
+          diagnosticInfo: S.optional(__S(4512, __c141, 0)),
+          responseMessages: S.optional(__S(5108, __c159, 20)),
+          advancedSettings: S.optional(__S(5060, __c158, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3QueryResult" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4608, __c144, 0),
+          __S(4640, __c145, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
@@ -10561,7 +10594,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "DetectIntentProjectsLocationsAgentsSessionsRequest" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10573,7 +10606,7 @@ function __c149(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gitDestination: S.optional(__S(4768, __c149, 0)),
+          gitDestination: S.optional(__S(4800, __c150, 0)),
           includeBigqueryExportSettings: S.optional(S.Boolean),
           dataFormat: S.optional(S.String),
           agentUri: S.optional(S.String),
@@ -10583,7 +10616,7 @@ function __c149(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(4769, __c149, 1),
+          __S(4801, __c150, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10598,13 +10631,13 @@ function __c149(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsAgentsRequest" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           entityTypesUri: S.optional(S.String),
-          entityTypes: S.optional(__S(4000, __c125, 0)),
+          entityTypes: S.optional(__S(4032, __c126, 0)),
           languageCode: S.optional(S.String),
           dataFormat: S.optional(S.String),
           entityTypesContentInline: S.optional(S.Boolean),
@@ -10613,7 +10646,7 @@ function __c150(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4800, __c150, 0),
+          __S(4832, __c151, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10628,7 +10661,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsAgentsEntityTypesRequest" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10640,7 +10673,7 @@ function __c151(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4832, __c151, 0),
+          __S(4864, __c152, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10655,13 +10688,13 @@ function __c151(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsAgentsFlowsRequest" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           intentsContentInline: S.optional(S.Boolean),
-          intents: S.optional(__S(4000, __c125, 0)),
+          intents: S.optional(__S(4032, __c126, 0)),
           intentsUri: S.optional(S.String),
           dataFormat: S.optional(S.String),
         }),
@@ -10669,7 +10702,7 @@ function __c152(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4864, __c152, 0),
+          __S(4896, __c153, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10684,7 +10717,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsAgentsIntentsRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10696,7 +10729,7 @@ function __c153(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4896, __c153, 0),
+          __S(4928, __c154, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -10711,7 +10744,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsAgentsPlaybooksRequest" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10724,7 +10757,7 @@ function __c154(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(4928, __c154, 0),
+          __S(4960, __c155, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -10739,7 +10772,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "ExportProjectsLocationsAgentsTestCasesRequest" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10758,27 +10791,27 @@ function __c155(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          flow: S.optional(__S(5249, __c164, 1)),
-          page: S.optional(__S(5284, __c165, 4)),
+          flow: S.optional(__S(5281, __c165, 1)),
+          page: S.optional(__S(5316, __c166, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TransitionCoverageTransitionNode" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           covered: S.optional(S.Boolean),
-          source: S.optional(__S(4961, __c155, 1)),
-          eventHandler: S.optional(__S(5152, __c161, 0)),
-          target: S.optional(__S(4961, __c155, 1)),
+          source: S.optional(__S(4993, __c156, 1)),
+          eventHandler: S.optional(__S(5184, __c162, 0)),
+          target: S.optional(__S(4993, __c156, 1)),
           index: S.optional(S.Number),
-          transitionRoute: S.optional(__S(5088, __c159, 0)),
+          transitionRoute: S.optional(__S(5120, __c160, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TransitionCoverageTransition" });
     case 3:
-      return S.Array(__S(4962, __c155, 2));
+      return S.Array(__S(4994, __c156, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          transitions: S.optional(__S(4963, __c155, 3)),
+          transitions: S.optional(__S(4995, __c156, 3)),
           coverageScore: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TransitionCoverage" });
@@ -10790,11 +10823,11 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3IntentCoverageIntent" });
     case 6:
-      return S.Array(__S(4965, __c155, 5));
+      return S.Array(__S(4997, __c156, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          intents: S.optional(__S(4966, __c155, 6)),
+          intents: S.optional(__S(4998, __c156, 6)),
           coverageScore: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3IntentCoverage" });
@@ -10802,55 +10835,55 @@ function __c155(j: number): any {
       return S.suspend(() =>
         S.Struct({
           covered: S.optional(S.Boolean),
-          transitionRoute: S.optional(__S(5088, __c159, 0)),
+          transitionRoute: S.optional(__S(5120, __c160, 0)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowCxV3TransitionRouteGroupCoverageCoverageTransition",
       });
     case 9:
-      return S.Array(__S(4968, __c155, 8));
+      return S.Array(__S(5000, __c156, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          transitions: S.optional(__S(4969, __c155, 9)),
-          routeGroup: S.optional(__S(5312, __c166, 0)),
+          transitions: S.optional(__S(5001, __c156, 9)),
+          routeGroup: S.optional(__S(5344, __c167, 0)),
           coverageScore: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TransitionRouteGroupCoverageCoverage" });
     case 11:
-      return S.Array(__S(4970, __c155, 10));
+      return S.Array(__S(5002, __c156, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           coverageScore: S.optional(S.Number),
-          coverages: S.optional(__S(4971, __c155, 11)),
+          coverages: S.optional(__S(5003, __c156, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TransitionRouteGroupCoverage" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          transitionCoverage: S.optional(__S(4964, __c155, 4)),
-          intentCoverage: S.optional(__S(4967, __c155, 7)),
+          transitionCoverage: S.optional(__S(4996, __c156, 4)),
+          intentCoverage: S.optional(__S(4999, __c156, 7)),
           agent: S.optional(S.String),
-          routeGroupCoverage: S.optional(__S(4972, __c155, 12)),
+          routeGroupCoverage: S.optional(__S(5004, __c156, 12)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3CalculateCoverageResponse" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           useTimeoutBasedEndpointing: S.optional(S.Boolean),
           noSpeechTimeout: S.optional(S.String),
-          models: S.optional(__S(4992, __c156, 0)),
+          models: S.optional(__S(5024, __c157, 0)),
           endpointerSensitivity: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3AdvancedSettingsSpeechSettings" });
@@ -10881,26 +10914,26 @@ function __c157(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          speechSettings: S.optional(__S(5024, __c157, 0)),
-          dtmfSettings: S.optional(__S(5025, __c157, 1)),
-          audioExportGcsDestination: S.optional(__S(5026, __c157, 2)),
-          loggingSettings: S.optional(__S(5027, __c157, 3)),
+          speechSettings: S.optional(__S(5056, __c158, 0)),
+          dtmfSettings: S.optional(__S(5057, __c158, 1)),
+          audioExportGcsDestination: S.optional(__S(5058, __c158, 2)),
+          loggingSettings: S.optional(__S(5059, __c158, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3AdvancedSettings" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           outputParameter: S.optional(S.String),
-          inputParameters: S.optional(__S(4992, __c156, 0)),
+          inputParameters: S.optional(__S(5024, __c157, 0)),
           generator: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FulfillmentGeneratorSettings" });
     case 1:
-      return S.Array(__S(5056, __c158, 0));
+      return S.Array(__S(5088, __c159, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10909,11 +10942,11 @@ function __c158(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FulfillmentSetParameterAction" });
     case 3:
-      return S.Array(__S(5058, __c158, 2));
+      return S.Array(__S(5090, __c159, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(4480, __c140, 0)),
+          metadata: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ResponseMessageLiveAgentHandoff" });
     case 5:
@@ -10925,11 +10958,11 @@ function __c158(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ResponseMessageMixedAudioSegment" });
     case 6:
-      return S.Array(__S(5061, __c158, 5));
+      return S.Array(__S(5093, __c159, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          segments: S.optional(__S(5062, __c158, 6)),
+          segments: S.optional(__S(5094, __c159, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ResponseMessageMixedAudio" });
     case 8:
@@ -10952,14 +10985,14 @@ function __c158(j: number): any {
         S.Struct({
           action: S.optional(S.String),
           tool: S.optional(S.String),
-          inputParameters: S.optional(__S(4480, __c140, 0)),
+          inputParameters: S.optional(__S(4512, __c141, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ToolCall" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           allowPlaybackInterruption: S.optional(S.Boolean),
-          text: S.optional(__S(4000, __c125, 0)),
+          text: S.optional(__S(4032, __c126, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ResponseMessageText" });
     case 12:
@@ -10971,51 +11004,51 @@ function __c158(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          liveAgentHandoff: S.optional(__S(5060, __c158, 4)),
+          liveAgentHandoff: S.optional(__S(5092, __c159, 4)),
           responseType: S.optional(S.String),
           channel: S.optional(S.String),
-          mixedAudio: S.optional(__S(5063, __c158, 7)),
-          conversationSuccess: S.optional(__S(5060, __c158, 4)),
-          playAudio: S.optional(__S(5064, __c158, 8)),
-          knowledgeInfoCard: S.optional(__S(4032, __c126, 0)),
-          outputAudioText: S.optional(__S(5065, __c158, 9)),
-          payload: S.optional(__S(4480, __c140, 0)),
-          toolCall: S.optional(__S(5066, __c158, 10)),
-          text: S.optional(__S(5067, __c158, 11)),
-          endInteraction: S.optional(__S(4032, __c126, 0)),
-          telephonyTransferCall: S.optional(__S(5068, __c158, 12)),
+          mixedAudio: S.optional(__S(5095, __c159, 7)),
+          conversationSuccess: S.optional(__S(5092, __c159, 4)),
+          playAudio: S.optional(__S(5096, __c159, 8)),
+          knowledgeInfoCard: S.optional(__S(4064, __c127, 0)),
+          outputAudioText: S.optional(__S(5097, __c159, 9)),
+          payload: S.optional(__S(4512, __c141, 0)),
+          toolCall: S.optional(__S(5098, __c159, 10)),
+          text: S.optional(__S(5099, __c159, 11)),
+          endInteraction: S.optional(__S(4064, __c127, 0)),
+          telephonyTransferCall: S.optional(__S(5100, __c159, 12)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ResponseMessage" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          additionalCases: S.optional(S.suspend(() => __S(5074, __c158, 18))),
-          message: S.optional(__S(5069, __c158, 13)),
+          additionalCases: S.optional(S.suspend(() => __S(5106, __c159, 18))),
+          message: S.optional(__S(5101, __c159, 13)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowCxV3FulfillmentConditionalCasesCaseCaseContent",
       });
     case 15:
-      return S.Array(__S(5070, __c158, 14));
+      return S.Array(__S(5102, __c159, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           condition: S.optional(S.String),
-          caseContent: S.optional(__S(5071, __c158, 15)),
+          caseContent: S.optional(__S(5103, __c159, 15)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FulfillmentConditionalCasesCase" });
     case 17:
-      return S.Array(__S(5072, __c158, 16));
+      return S.Array(__S(5104, __c159, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          cases: S.optional(__S(5073, __c158, 17)),
+          cases: S.optional(__S(5105, __c159, 17)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FulfillmentConditionalCases" });
     case 19:
-      return S.Array(__S(5074, __c158, 18));
+      return S.Array(__S(5106, __c159, 18));
     case 20:
-      return S.Array(__S(5069, __c158, 13));
+      return S.Array(__S(5101, __c159, 13));
     case 21:
       return S.suspend(() =>
         S.Struct({
@@ -11023,17 +11056,17 @@ function __c158(j: number): any {
           webhook: S.optional(S.String),
           enableGenerativeFallback: S.optional(S.Boolean),
           tag: S.optional(S.String),
-          generators: S.optional(__S(5057, __c158, 1)),
-          advancedSettings: S.optional(__S(5028, __c157, 4)),
+          generators: S.optional(__S(5089, __c159, 1)),
+          advancedSettings: S.optional(__S(5060, __c158, 4)),
           codeBlockFunction: S.optional(S.String),
-          setParameterActions: S.optional(__S(5059, __c158, 3)),
-          conditionalCases: S.optional(__S(5075, __c158, 19)),
-          messages: S.optional(__S(5076, __c158, 20)),
+          setParameterActions: S.optional(__S(5091, __c159, 3)),
+          conditionalCases: S.optional(__S(5107, __c159, 19)),
+          messages: S.optional(__S(5108, __c159, 20)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Fulfillment" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11044,14 +11077,14 @@ function __c159(j: number): any {
           name: S.optional(S.String),
           condition: S.optional(S.String),
           targetPage: S.optional(S.String),
-          triggerFulfillment: S.optional(__S(5077, __c158, 21)),
+          triggerFulfillment: S.optional(__S(5109, __c159, 21)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TransitionRoute" });
     case 1:
-      return S.Array(__S(5088, __c159, 0));
+      return S.Array(__S(5120, __c160, 0));
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11062,10 +11095,10 @@ function __c160(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3DataStoreConnection" });
     case 1:
-      return S.Array(__S(5120, __c160, 0));
+      return S.Array(__S(5152, __c161, 0));
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11074,25 +11107,25 @@ function __c161(j: number): any {
           name: S.optional(S.String),
           targetPage: S.optional(S.String),
           event: S.optional(S.String),
-          triggerFulfillment: S.optional(__S(5077, __c158, 21)),
+          triggerFulfillment: S.optional(__S(5109, __c159, 21)),
           targetFlow: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3EventHandler" });
     case 1:
-      return S.Array(__S(5152, __c161, 0));
+      return S.Array(__S(5184, __c162, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           targetPage: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           targetFlow: S.optional(S.String),
-          dataStoreConnections: S.optional(__S(5121, __c160, 1)),
-          triggerFulfillment: S.optional(__S(5077, __c158, 21)),
+          dataStoreConnections: S.optional(__S(5153, __c161, 1)),
+          triggerFulfillment: S.optional(__S(5109, __c159, 21)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3KnowledgeConnectorSettings" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11104,13 +11137,13 @@ function __c162(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3NluSettings" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          items: S.optional(S.suspend(() => __S(5218, __c163, 2))),
+          items: S.optional(S.suspend(() => __S(5250, __c164, 2))),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3InlineSchema" });
     case 1:
@@ -11123,8 +11156,8 @@ function __c163(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          inlineSchema: S.optional(__S(5216, __c163, 0)),
-          schemaReference: S.optional(__S(5217, __c163, 1)),
+          inlineSchema: S.optional(__S(5248, __c164, 0)),
+          schemaReference: S.optional(__S(5249, __c164, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3TypeSchema" });
     case 3:
@@ -11132,41 +11165,12 @@ function __c163(j: number): any {
         S.Struct({
           description: S.optional(S.String),
           name: S.optional(S.String),
-          typeSchema: S.optional(__S(5218, __c163, 2)),
+          typeSchema: S.optional(__S(5250, __c164, 2)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ParameterDefinition" });
     case 4:
-      return S.Array(__S(5219, __c163, 3));
-  }
-}
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enableMultiLanguageDetection: S.optional(S.Boolean),
-          supportedResponseLanguageCodes: S.optional(__S(4000, __c125, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowCxV3FlowMultiLanguageSettings" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          inputParameterDefinitions: S.optional(__S(5220, __c163, 4)),
-          advancedSettings: S.optional(__S(5028, __c157, 4)),
-          eventHandlers: S.optional(__S(5153, __c161, 1)),
-          description: S.optional(S.String),
-          outputParameterDefinitions: S.optional(__S(5220, __c163, 4)),
-          transitionRoutes: S.optional(__S(5089, __c159, 1)),
-          nluSettings: S.optional(__S(5184, __c162, 0)),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          knowledgeConnectorSettings: S.optional(__S(5154, __c161, 2)),
-          transitionRouteGroups: S.optional(__S(4000, __c125, 0)),
-          multiLanguageSettings: S.optional(__S(5248, __c164, 0)),
-          locked: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowCxV3Flow" });
+      return S.Array(__S(5251, __c164, 3));
   }
 }
 function __c165(j: number): any {
@@ -11174,8 +11178,37 @@ function __c165(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          initialPromptFulfillment: S.optional(__S(5077, __c158, 21)),
-          repromptEventHandlers: S.optional(__S(5153, __c161, 1)),
+          enableMultiLanguageDetection: S.optional(S.Boolean),
+          supportedResponseLanguageCodes: S.optional(__S(4032, __c126, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowCxV3FlowMultiLanguageSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          inputParameterDefinitions: S.optional(__S(5252, __c164, 4)),
+          advancedSettings: S.optional(__S(5060, __c158, 4)),
+          eventHandlers: S.optional(__S(5185, __c162, 1)),
+          description: S.optional(S.String),
+          outputParameterDefinitions: S.optional(__S(5252, __c164, 4)),
+          transitionRoutes: S.optional(__S(5121, __c160, 1)),
+          nluSettings: S.optional(__S(5216, __c163, 0)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          knowledgeConnectorSettings: S.optional(__S(5186, __c162, 2)),
+          transitionRouteGroups: S.optional(__S(4032, __c126, 0)),
+          multiLanguageSettings: S.optional(__S(5280, __c165, 0)),
+          locked: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowCxV3Flow" });
+  }
+}
+function __c166(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          initialPromptFulfillment: S.optional(__S(5109, __c159, 21)),
+          repromptEventHandlers: S.optional(__S(5185, __c162, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FormParameterFillBehavior" });
     case 1:
@@ -11184,56 +11217,56 @@ function __c165(j: number): any {
           redact: S.optional(S.Boolean),
           entityType: S.optional(S.String),
           displayName: S.optional(S.String),
-          advancedSettings: S.optional(__S(5028, __c157, 4)),
+          advancedSettings: S.optional(__S(5060, __c158, 4)),
           defaultValue: S.optional(S.Unknown),
-          fillBehavior: S.optional(__S(5280, __c165, 0)),
+          fillBehavior: S.optional(__S(5312, __c166, 0)),
           required: S.optional(S.Boolean),
           isList: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FormParameter" });
     case 2:
-      return S.Array(__S(5281, __c165, 1));
+      return S.Array(__S(5313, __c166, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(5282, __c165, 2)),
+          parameters: S.optional(__S(5314, __c166, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Form" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          entryFulfillment: S.optional(__S(5077, __c158, 21)),
+          entryFulfillment: S.optional(__S(5109, __c159, 21)),
           name: S.optional(S.String),
-          transitionRoutes: S.optional(__S(5089, __c159, 1)),
-          eventHandlers: S.optional(__S(5153, __c161, 1)),
-          knowledgeConnectorSettings: S.optional(__S(5154, __c161, 2)),
-          transitionRouteGroups: S.optional(__S(4000, __c125, 0)),
-          advancedSettings: S.optional(__S(5028, __c157, 4)),
+          transitionRoutes: S.optional(__S(5121, __c160, 1)),
+          eventHandlers: S.optional(__S(5185, __c162, 1)),
+          knowledgeConnectorSettings: S.optional(__S(5186, __c162, 2)),
+          transitionRouteGroups: S.optional(__S(4032, __c126, 0)),
+          advancedSettings: S.optional(__S(5060, __c158, 4)),
           displayName: S.optional(S.String),
-          form: S.optional(__S(5283, __c165, 3)),
+          form: S.optional(__S(5315, __c166, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Page" });
-  }
-}
-function __c166(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          transitionRoutes: S.optional(__S(5089, __c159, 1)),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowCxV3TransitionRouteGroup" });
   }
 }
 function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          transitionRoutes: S.optional(__S(5121, __c160, 1)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowCxV3TransitionRouteGroup" });
+  }
+}
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(5376, __c168, 0),
+          __S(5408, __c169, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
@@ -11248,45 +11281,45 @@ function __c167(j: number): any {
       ).annotate({ identifier: "FulfillIntentProjectsLocationsAgentsEnvironmentsSessionsRequest" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          matchIntentRequest: S.optional(__S(5408, __c169, 0)),
-          match: S.optional(__S(4686, __c146, 14)),
-          outputAudioConfig: S.optional(__S(4704, __c147, 0)),
+          matchIntentRequest: S.optional(__S(5440, __c170, 0)),
+          match: S.optional(__S(4718, __c147, 14)),
+          outputAudioConfig: S.optional(__S(4736, __c148, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FulfillIntentRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           outputAudio: S.optional(S.String),
-          outputAudioConfig: S.optional(__S(4704, __c147, 0)),
+          outputAudioConfig: S.optional(__S(4736, __c148, 0)),
           responseId: S.optional(S.String),
-          queryResult: S.optional(__S(4723, __c147, 19)),
+          queryResult: S.optional(__S(4755, __c148, 19)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FulfillIntentResponse" });
-  }
-}
-function __c169(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          persistParameterChanges: S.optional(S.Boolean),
-          queryInput: S.optional(__S(3336, __c104, 8)),
-          queryParams: S.optional(__S(4685, __c146, 13)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowCxV3MatchIntentRequest" });
   }
 }
 function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          persistParameterChanges: S.optional(S.Boolean),
+          queryInput: S.optional(__S(3368, __c105, 8)),
+          queryParams: S.optional(__S(4717, __c147, 13)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowCxV3MatchIntentRequest" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(5376, __c168, 0),
+          __S(5408, __c169, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             session: S.String.pipe(T.Label()),
@@ -11301,7 +11334,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "FulfillIntentProjectsLocationsAgentsSessionsRequest" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11319,7 +11352,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "GetGenerativeSettingsProjectsLocationsAgentsRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11332,11 +11365,11 @@ function __c172(j: number): any {
         identifier: "GoogleCloudDialogflowCxV3GenerativeSettingsFallbackSettingsPromptTemplate",
       });
     case 1:
-      return S.Array(__S(5504, __c172, 0));
+      return S.Array(__S(5536, __c173, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          promptTemplates: S.optional(__S(5505, __c172, 1)),
+          promptTemplates: S.optional(__S(5537, __c173, 1)),
           selectedPrompt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3GenerativeSettingsFallbackSettings" });
@@ -11350,11 +11383,11 @@ function __c172(j: number): any {
         identifier: "GoogleCloudDialogflowCxV3SafetySettingsRaiSettingsCategoryFilter",
       });
     case 4:
-      return S.Array(__S(5507, __c172, 3));
+      return S.Array(__S(5539, __c173, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          categoryFilters: S.optional(__S(5508, __c172, 4)),
+          categoryFilters: S.optional(__S(5540, __c173, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3SafetySettingsRaiSettings" });
     case 6:
@@ -11371,15 +11404,15 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3SafetySettingsPhrase" });
     case 8:
-      return S.Array(__S(5511, __c172, 7));
+      return S.Array(__S(5543, __c173, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           defaultBannedPhraseMatchStrategy: S.optional(S.String),
-          defaultRaiSettings: S.optional(__S(5509, __c172, 5)),
-          promptSecuritySettings: S.optional(__S(5510, __c172, 6)),
-          raiSettings: S.optional(__S(5509, __c172, 5)),
-          bannedPhrases: S.optional(__S(5512, __c172, 8)),
+          defaultRaiSettings: S.optional(__S(5541, __c173, 5)),
+          promptSecuritySettings: S.optional(__S(5542, __c173, 6)),
+          raiSettings: S.optional(__S(5541, __c173, 5)),
+          bannedPhrases: S.optional(__S(5544, __c173, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3SafetySettings" });
     case 10:
@@ -11399,16 +11432,16 @@ function __c172(j: number): any {
       return S.suspend(() =>
         S.Struct({
           languageCode: S.optional(S.String),
-          fallbackSettings: S.optional(__S(5506, __c172, 2)),
-          llmModelSettings: S.optional(__S(2848, __c89, 0)),
+          fallbackSettings: S.optional(__S(5538, __c173, 2)),
+          llmModelSettings: S.optional(__S(2880, __c90, 0)),
           name: S.optional(S.String),
-          generativeSafetySettings: S.optional(__S(5513, __c172, 9)),
-          knowledgeConnectorSettings: S.optional(__S(5514, __c172, 10)),
+          generativeSafetySettings: S.optional(__S(5545, __c173, 9)),
+          knowledgeConnectorSettings: S.optional(__S(5546, __c173, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3GenerativeSettings" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11425,35 +11458,18 @@ function __c173(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsRequest" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
           name: S.optional(S.String),
-          metadata: S.optional(__S(4480, __c140, 0)),
-          labels: S.optional(__S(4992, __c156, 0)),
+          metadata: S.optional(__S(4512, __c141, 0)),
+          labels: S.optional(__S(5024, __c157, 0)),
           locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudLocationLocation" });
-  }
-}
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v3/{+name}",
-            baseUrl: "https://dialogflow.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsAgentsRequest" });
   }
 }
 function __c176(j: number): any {
@@ -11470,10 +11486,27 @@ function __c176(j: number): any {
             baseUrl: "https://dialogflow.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "GetProjectsLocationsAgentsChangelogsRequest" });
+      ).annotate({ identifier: "GetProjectsLocationsAgentsRequest" });
   }
 }
 function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v3/{+name}",
+            baseUrl: "https://dialogflow.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsAgentsChangelogsRequest" });
+  }
+}
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11490,7 +11523,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Changelog" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11508,7 +11541,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsEntityTypesRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11525,7 +11558,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsEnvironmentsRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11542,13 +11575,13 @@ function __c180(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsEnvironmentsDeploymentsRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           experiment: S.optional(S.String),
-          deploymentTestResults: S.optional(__S(4000, __c125, 0)),
+          deploymentTestResults: S.optional(__S(4032, __c126, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3DeploymentResult" });
     case 1:
@@ -11557,14 +11590,14 @@ function __c181(j: number): any {
           name: S.optional(S.String),
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
-          result: S.optional(__S(5792, __c181, 0)),
+          result: S.optional(__S(5824, __c182, 0)),
           flowVersion: S.optional(S.String),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3Deployment" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11581,7 +11614,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsEnvironmentsExperimentsRequest" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11598,7 +11631,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11617,7 +11650,7 @@ function __c184(j: number): any {
       });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11635,7 +11668,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsFlowsRequest" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11653,7 +11686,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsFlowsPagesRequest" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11671,7 +11704,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsFlowsTransitionRouteGroupsRequest" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11688,7 +11721,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsFlowsVersionsRequest" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11706,7 +11739,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsGeneratorsRequest" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11724,7 +11757,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsIntentsRequest" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11741,7 +11774,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsPlaybooksRequest" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11758,7 +11791,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsPlaybooksExamplesRequest" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11775,7 +11808,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsPlaybooksVersionsRequest" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11792,7 +11825,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "CancelProjectsOperationsRequest" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11809,7 +11842,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsSessionsEntityTypesRequest" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11826,7 +11859,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsTestCasesRequest" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11843,7 +11876,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsTestCasesResultsRequest" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11860,7 +11893,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsToolsRequest" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11877,7 +11910,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsToolsVersionsRequest" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11895,7 +11928,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsTransitionRouteGroupsRequest" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11912,7 +11945,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsAgentsWebhooksRequest" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11929,7 +11962,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11946,7 +11979,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsSecuritySettingsRequest" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11963,7 +11996,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "GetProjectsOperationsRequest" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11975,7 +12008,7 @@ function __c205(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(6560, __c205, 0),
+          __S(6592, __c206, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             baseVersion: S.String.pipe(T.Label()),
@@ -11998,7 +12031,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3CompareVersionsResponse" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12016,20 +12049,20 @@ function __c206(j: number): any {
       ).annotate({ identifier: "GetValidationResultProjectsLocationsAgentsRequest" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6660, __c208, 4));
+      return S.Array(__S(6692, __c209, 4));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          flowValidationResults: S.optional(__S(6624, __c207, 0)),
+          flowValidationResults: S.optional(__S(6656, __c208, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3AgentValidationResult" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12039,30 +12072,30 @@ function __c208(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ResourceName" });
     case 1:
-      return S.Array(__S(6656, __c208, 0));
+      return S.Array(__S(6688, __c209, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           resourceType: S.optional(S.String),
-          resourceNames: S.optional(__S(6657, __c208, 1)),
-          resources: S.optional(__S(4000, __c125, 0)),
+          resourceNames: S.optional(__S(6689, __c209, 1)),
+          resources: S.optional(__S(4032, __c126, 0)),
           detail: S.optional(S.String),
           severity: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ValidationMessage" });
     case 3:
-      return S.Array(__S(6658, __c208, 2));
+      return S.Array(__S(6690, __c209, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          validationMessages: S.optional(__S(6659, __c208, 3)),
+          validationMessages: S.optional(__S(6691, __c209, 3)),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3FlowValidationResult" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12080,13 +12113,13 @@ function __c209(j: number): any {
       ).annotate({ identifier: "GetValidationResultProjectsLocationsAgentsFlowsRequest" });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           entityTypesUri: S.optional(S.String),
-          entityTypesContent: S.optional(__S(6752, __c211, 0)),
+          entityTypesContent: S.optional(__S(6784, __c212, 0)),
           mergeOption: S.optional(S.String),
           targetEntityType: S.optional(S.String),
         }),
@@ -12094,7 +12127,7 @@ function __c210(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(6720, __c210, 0),
+          __S(6752, __c211, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12109,7 +12142,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "ImportProjectsLocationsAgentsEntityTypesRequest" });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12119,7 +12152,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3InlineSource" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12131,7 +12164,7 @@ function __c212(j: number): any {
       return S.suspend(() =>
         S.Struct({
           flowContent: S.optional(S.String),
-          flowImportStrategy: S.optional(__S(6784, __c212, 0)),
+          flowImportStrategy: S.optional(__S(6816, __c213, 0)),
           importOption: S.optional(S.String),
           flowUri: S.optional(S.String),
         }),
@@ -12139,7 +12172,7 @@ function __c212(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(6785, __c212, 1),
+          __S(6817, __c213, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12154,20 +12187,20 @@ function __c212(j: number): any {
       ).annotate({ identifier: "ImportProjectsLocationsAgentsFlowsRequest" });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           intentsUri: S.optional(S.String),
-          intentsContent: S.optional(__S(6752, __c211, 0)),
+          intentsContent: S.optional(__S(6784, __c212, 0)),
           mergeOption: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ImportIntentsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(6816, __c213, 0),
+          __S(6848, __c214, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12182,7 +12215,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "ImportProjectsLocationsAgentsIntentsRequest" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12195,7 +12228,7 @@ function __c214(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          importStrategy: S.optional(__S(6848, __c214, 0)),
+          importStrategy: S.optional(__S(6880, __c215, 0)),
           playbookContent: S.optional(S.String),
           playbookUri: S.optional(S.String),
         }),
@@ -12203,7 +12236,7 @@ function __c214(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(6849, __c214, 1),
+          __S(6881, __c215, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12218,7 +12251,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "ImportProjectsLocationsAgentsPlaybooksRequest" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12230,7 +12263,7 @@ function __c215(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(6880, __c215, 0),
+          __S(6912, __c216, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -12245,7 +12278,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "ImportProjectsLocationsAgentsTestCasesRequest" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12255,7 +12288,7 @@ function __c216(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(4000, __c125, 0).pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(4032, __c126, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12265,17 +12298,17 @@ function __c216(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
     case 1:
-      return S.Array(__S(5568, __c174, 0));
+      return S.Array(__S(5600, __c175, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(6913, __c216, 1)),
+          locations: S.optional(__S(6945, __c217, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudLocationListLocationsResponse" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12298,12 +12331,12 @@ function __c217(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          agents: S.optional(__S(6945, __c217, 1)),
+          agents: S.optional(__S(6977, __c218, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ListAgentsResponse" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12322,11 +12355,11 @@ function __c218(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsAgentsChangelogsRequest" });
     case 1:
-      return S.Array(__S(5664, __c177, 0));
+      return S.Array(__S(5696, __c178, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changelogs: S.optional(__S(6977, __c218, 1)),
+          changelogs: S.optional(__S(7009, __c219, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowCxV3ListChangelogsResponse" });

@@ -339,6 +339,8 @@ export interface GenerateMediationReportResponse {
   /** Actual report data. */
   row?: ReportRow | undefined;
 }
+export type GenerateMediationReportResponseList = Array<GenerateMediationReportResponse>;
+export type GenerateAccountsMediationReportResponse = GenerateMediationReportResponseList;
 export type NetworkReportSpecDimensionFilterDimensionEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
@@ -473,6 +475,8 @@ export interface GenerateNetworkReportResponse {
   /** Additional information about the generated report, such as warnings about the data. */
   footer?: ReportFooter | undefined;
 }
+export type GenerateNetworkReportResponseList = Array<GenerateNetworkReportResponse>;
+export type GenerateAccountsNetworkReportResponse = GenerateNetworkReportResponseList;
 export interface GetAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -596,21 +600,25 @@ export type GenerateAccountsMediationReportError =
   | Conflict
   | GcpOpError;
 /** Generates an AdMob Mediation report based on the provided report specification. Returns result of a server-side streaming RPC. The result is returned in a sequence of responses. */
-export const generateAccountsMediationReport: API.OperationMethod<
+export const generateAccountsMediationReport: API.StreamableOperationMethod<
   GenerateAccountsMediationReportRequest,
-  GenerateMediationReportResponse,
+  GenerateAccountsMediationReportResponse,
   GenerateAccountsMediationReportError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GenerateMediationReportResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<GenerateAccountsMediationReportRequest>,
-  output: __S(5, __c0, 5) as any as S.Schema<GenerateMediationReportResponse>,
+  output: __S(7, __c0, 7) as any as S.Schema<GenerateAccountsMediationReportResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(5, __c0, 5),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "GenerateAccountsMediationReport",
-}));
+})) as any;
 
 export type GenerateAccountsNetworkReportError =
   | NotFound
@@ -619,21 +627,25 @@ export type GenerateAccountsNetworkReportError =
   | Conflict
   | GcpOpError;
 /** Generates an AdMob Network report based on the provided report specification. Returns result of a server-side streaming RPC. The result is returned in a sequence of responses. */
-export const generateAccountsNetworkReport: API.OperationMethod<
+export const generateAccountsNetworkReport: API.StreamableOperationMethod<
   GenerateAccountsNetworkReportRequest,
-  GenerateNetworkReportResponse,
+  GenerateAccountsNetworkReportResponse,
   GenerateAccountsNetworkReportError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GenerateNetworkReportResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(52, __c3, 4) as any as S.Schema<GenerateAccountsNetworkReportRequest>,
-  output: __S(53, __c3, 5) as any as S.Schema<GenerateNetworkReportResponse>,
+  output: __S(55, __c3, 7) as any as S.Schema<GenerateAccountsNetworkReportResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(53, __c3, 5),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "GenerateAccountsNetworkReport",
-}));
+})) as any;
 
 export type GetAccountsError = NotFound | Forbidden | GcpOpError;
 /** Gets information about the specified AdMob publisher account. */
@@ -768,6 +780,12 @@ function __c0(j: number): any {
           row: S.optional(__S(31, __c1, 15)),
         }),
       ).annotate({ identifier: "GenerateMediationReportResponse" });
+    case 6:
+      return S.Array(__S(5, __c0, 5));
+    case 7:
+      return S.suspend(() => __S(6, __c0, 6).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GenerateAccountsMediationReportResponse",
+      });
   }
 }
 function __c1(j: number): any {
@@ -924,6 +942,12 @@ function __c3(j: number): any {
           footer: S.optional(__S(26, __c1, 10)),
         }),
       ).annotate({ identifier: "GenerateNetworkReportResponse" });
+    case 6:
+      return S.Array(__S(53, __c3, 5));
+    case 7:
+      return S.suspend(() => __S(54, __c3, 6).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GenerateAccountsNetworkReportResponse",
+      });
   }
 }
 function __c4(j: number): any {
