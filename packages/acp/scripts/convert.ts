@@ -86,7 +86,7 @@ writeModel(
   path.join(root, ".generated-specs/acp.json"),
   convertMessagesToSmithy(
     { schemas, messages },
-    { namespace: "com.agentclientprotocol", serviceName: "Acp" },
+    { namespace: "com.agentclientprotocol", serviceName: "Acp", constEnums: true },
   ),
 );
 await finalizeConvert({ root });
