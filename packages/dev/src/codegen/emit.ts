@@ -17,7 +17,7 @@
  * whitespace.
  */
 
-import { q } from "./naming.ts";
+import { identifierOrThrow, q } from "./naming.ts";
 
 /** PURE annotates calls, never property reads. Both @ and # forms are supported. */
 export const PURE = "/*@__PURE__*/ ";
@@ -210,4 +210,8 @@ export const barrel = (
   header: string,
   entries: ReadonlyArray<{ name: string; path: string }>,
 ): string =>
-  header + entries.map((e) => `export * as ${e.name} from ${q(e.path)};`).join("\n") + "\n";
+  header +
+  entries
+    .map((e) => `export * as ${identifierOrThrow(e.name, "barrel export")} from ${q(e.path)};`)
+    .join("\n") +
+  "\n";
