@@ -26,6 +26,7 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
+import { invalidSandboxId } from "./sandbox-id.ts";
 
 /** Daytona Cloud's platform API root. */
 export const DEFAULT_API_BASE_URL = "https://app.daytona.io/api";
@@ -63,6 +64,12 @@ export class Credentials
     "DaytonaCredentials",
   ) {}
 
+/** An empty sandbox id counts as unset. */
+const checked = (config: Config): Effect.Effect<Effect.Effect<Config>, ConfigError> => {
+  const refused = config.sandboxId ? invalidSandboxId(config.sandboxId) : undefined;
+  return refused === undefined ? Effect.succeed(Effect.succeed(config)) : Effect.fail(refused);
+};
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.Redacted("DAYTONA_API_KEY"),
   apiBaseUrl: /*@__PURE__*/ EffectConfig.String("DAYTONA_API_URL").pipe(
@@ -86,7 +93,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  */
 export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
         () =>
@@ -105,11 +112,14 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    checked,
   ),
 );
 
-/** Convenience layer from a redacted API key + optional endpoints/scope. */
+/**
+ * Convenience layer from a redacted API key + optional endpoints/scope. Fails
+ * with `ConfigError` when `sandboxId` is not one path segment.
+ */
 export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
@@ -117,10 +127,10 @@ export const credentials = (config: {
   readonly toolboxBaseUrl?: string;
   readonly sandboxId?: string;
   readonly organizationId?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
+    checked({
       apiKey: config.apiKey,
       apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
       analyticsBaseUrl: config.analyticsBaseUrl ?? DEFAULT_ANALYTICS_BASE_URL,
