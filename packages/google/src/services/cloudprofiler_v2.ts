@@ -115,16 +115,6 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type StringMap = { [key: string]: string | undefined };
-/** Deployment contains the deployment identification information. */
-export interface Deployment {
-  /** Project ID is the ID of a cloud project. Validation regex: `^a-z{4,61}[a-z0-9]$`. */
-  projectId?: string | undefined;
-  /** Target is the service name used to group related deployments: * Service name for App Engine Flex / Standard. * Cluster and container name for GKE. * User-specified string for direct Compute Engine profiling (e.g. Java). * Job name for Dataflow. Validation regex: `^[a-z0-9]([-a-z0-9_.]{0,253}[a-z0-9])?$`. */
-  target?: string | undefined;
-  /** Labels identify the deployment within the user universe and same target. Validation regex for label names: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`. Value for an individual label must be <= 512 bytes, the total size of all label names and values must be <= 1024 bytes. Label named "language" can be used to record the programming language of the profiled deployment. The standard choices for the value include "java", "go", "python", "ruby", "nodejs", "php", "dotnet". For deployments running on Google Cloud Platform, "zone" or "region" label should be present describing the deployment location. An example of a zone is "us-central1-a", an example of a region is "us-central1" or "us-central". */
-  labels?: StringMap | undefined;
-}
 export type ProfileProfileTypeEnum =
   | "PROFILE_TYPE_UNSPECIFIED"
   | "CPU"
@@ -134,22 +124,32 @@ export type ProfileProfileTypeEnum =
   | "CONTENTION"
   | "PEAK_HEAP"
   | "HEAP_ALLOC";
+export type StringMap = { [key: string]: string | undefined };
+/** Deployment contains the deployment identification information. */
+export interface Deployment {
+  /** Target is the service name used to group related deployments: * Service name for App Engine Flex / Standard. * Cluster and container name for GKE. * User-specified string for direct Compute Engine profiling (e.g. Java). * Job name for Dataflow. Validation regex: `^[a-z0-9]([-a-z0-9_.]{0,253}[a-z0-9])?$`. */
+  target?: string | undefined;
+  /** Project ID is the ID of a cloud project. Validation regex: `^a-z{4,61}[a-z0-9]$`. */
+  projectId?: string | undefined;
+  /** Labels identify the deployment within the user universe and same target. Validation regex for label names: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`. Value for an individual label must be <= 512 bytes, the total size of all label names and values must be <= 1024 bytes. Label named "language" can be used to record the programming language of the profiled deployment. The standard choices for the value include "java", "go", "python", "ruby", "nodejs", "php", "dotnet". For deployments running on Google Cloud Platform, "zone" or "region" label should be present describing the deployment location. An example of a zone is "us-central1-a", an example of a region is "us-central1" or "us-central". */
+  labels?: StringMap | undefined;
+}
 /** Profile resource. */
 export interface Profile {
-  /** Deployment this profile corresponds to. */
-  deployment?: Deployment | undefined;
-  /** Type of profile. For offline mode, this must be specified when creating the profile. For online mode it is assigned and returned by the server. */
-  profileType?: ProfileProfileTypeEnum | (string & {}) | undefined;
-  /** Duration of the profiling session. Input (for the offline mode) or output (for the online mode). The field represents requested profiling duration. It may slightly differ from the effective profiling duration, which is recorded in the profile data, in case the profiling can't be stopped immediately (e.g. in case stopping the profiling is handled asynchronously). */
-  duration?: string | undefined;
-  /** Output only. Opaque, server-assigned, unique ID for this profile. */
-  name?: string | undefined;
   /** Input only. Profile bytes, as a gzip compressed serialized proto, the format is https://github.com/google/pprof/blob/master/proto/profile.proto. */
   profileBytes?: string | undefined;
-  /** Input only. Labels associated to this specific profile. These labels will get merged with the deployment labels for the final data set. See documentation on deployment labels for validation rules and limits. */
-  labels?: StringMap | undefined;
   /** Output only. Start time for the profile. This output is only present in response from the ListProfiles method. */
   startTime?: string | undefined;
+  /** Output only. Opaque, server-assigned, unique ID for this profile. */
+  name?: string | undefined;
+  /** Duration of the profiling session. Input (for the offline mode) or output (for the online mode). The field represents requested profiling duration. It may slightly differ from the effective profiling duration, which is recorded in the profile data, in case the profiling can't be stopped immediately (e.g. in case stopping the profiling is handled asynchronously). */
+  duration?: string | undefined;
+  /** Type of profile. For offline mode, this must be specified when creating the profile. For online mode it is assigned and returned by the server. */
+  profileType?: ProfileProfileTypeEnum | (string & {}) | undefined;
+  /** Input only. Labels associated to this specific profile. These labels will get merged with the deployment labels for the final data set. See documentation on deployment labels for validation rules and limits. */
+  labels?: StringMap | undefined;
+  /** Deployment this profile corresponds to. */
+  deployment?: Deployment | undefined;
 }
 export interface CreateOfflineProjectsProfilesRequest extends Profile {
   /** Selector specifying which fields to include in a partial response. */
@@ -171,10 +171,10 @@ export type CreateProfileRequestProfileTypeItemEnumList = Array<
 >;
 /** CreateProfileRequest describes a profile resource online creation request. The deployment field must be populated. The profile_type specifies the list of profile types supported by the agent. The creation call will hang until a profile of one of these types needs to be collected. */
 export interface CreateProfileRequest {
-  /** One or more profile types that the agent is capable of providing. */
-  profileType?: CreateProfileRequestProfileTypeItemEnumList | undefined;
   /** Deployment details. */
   deployment?: Deployment | undefined;
+  /** One or more profile types that the agent is capable of providing. */
+  profileType?: CreateProfileRequestProfileTypeItemEnumList | undefined;
 }
 export interface CreateProjectsProfilesRequest extends CreateProfileRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -197,10 +197,10 @@ export type ProfileList = Array<Profile>;
 export interface ListProfilesResponse {
   /** Number of profiles that were skipped in the current page since they were not able to be fetched successfully. This should typically be zero. A non-zero value may indicate a transient failure, in which case if the number is too high for your use case, the call may be retried. */
   skippedProfiles?: number | undefined;
-  /** List of profiles fetched. */
-  profiles?: ProfileList | undefined;
   /** Token to receive the next page of results. This field maybe empty if there are no more profiles to fetch. */
   nextPageToken?: string | undefined;
+  /** List of profiles fetched. */
+  profiles?: ProfileList | undefined;
 }
 export interface PatchProjectsProfilesRequest extends Omit<Profile, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -320,21 +320,21 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
           target: S.optional(S.String),
+          projectId: S.optional(S.String),
           labels: S.optional(__S(4, __c1, 0)),
         }),
       ).annotate({ identifier: "Deployment" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deployment: S.optional(__S(5, __c1, 1)),
-          profileType: S.optional(S.String),
-          duration: S.optional(S.String),
-          name: S.optional(S.String),
           profileBytes: S.optional(S.String),
-          labels: S.optional(__S(4, __c1, 0)),
           startTime: S.optional(S.String),
+          name: S.optional(S.String),
+          duration: S.optional(S.String),
+          profileType: S.optional(S.String),
+          labels: S.optional(__S(4, __c1, 0)),
+          deployment: S.optional(__S(5, __c1, 1)),
         }),
       ).annotate({ identifier: "Profile" });
   }
@@ -346,8 +346,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          profileType: S.optional(__S(8, __c2, 0)),
           deployment: S.optional(__S(5, __c1, 1)),
+          profileType: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "CreateProfileRequest" });
     case 2:
@@ -391,8 +391,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           skippedProfiles: S.optional(S.Number),
-          profiles: S.optional(__S(13, __c3, 1)),
           nextPageToken: S.optional(S.String),
+          profiles: S.optional(__S(13, __c3, 1)),
         }),
       ).annotate({ identifier: "ListProfilesResponse" });
   }
