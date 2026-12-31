@@ -28,8 +28,4 @@ packages/core/test/send-credentials.test.ts > undici client a retry sends the or
 packages/core/test/send-credentials.test.ts > undici client a retry sends the original form body again
 packages/core/test/send-credentials.test.ts > undici client a retry sends the original text body again
 packages/core/test/send-credentials.test.ts > undici client a retry sends the original raw body again
-
-# The fixture runs under `process.execPath`, and Bun prints an uncaught error
-# as a source excerpt, without the error's request headers.
-packages/core/test/send-credentials.test.ts > Node prints a refused connection left unhandled without the credentials
-packages/core/test/send-credentials.test.ts > Node prints a dropped body left unhandled without the credentials
+packages/core/test/send-credentials.test.ts > undici client a dropped body fails without the URL's path, query and hash
