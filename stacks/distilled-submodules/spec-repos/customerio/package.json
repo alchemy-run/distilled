@@ -15,8 +15,8 @@
   },
   "devDependencies": {
     "@types/node": "24.19.5",
-    "oxfmt": "0.21.0",
-    "oxlint": "1.36.0"
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0"
   },
-  "packageManager": "pnpm@12.9.1"
+  "packageManager": "pnpm@12.31.0"
 }

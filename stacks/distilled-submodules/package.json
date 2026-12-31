@@ -14,7 +14,7 @@
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@distilled.cloud/aws": "1.0.0-rc.18",
+    "@distilled.cloud/aws": "1.0.0-rc.25",
     "graphql": "catalog:",
     "parse5": "8.1.1",
     "tsrs": "catalog:",

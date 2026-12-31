@@ -33,7 +33,7 @@
     "config-errors:check": "node scripts/check-config-errors.ts"
   },
   "devDependencies": {
-    "@alchemy.run/pkg": "2.0.0-beta.85",
+    "@alchemy.run/pkg": "2.0.0-beta.88",
     "@effect/platform-node": "catalog:",
     "@types/node": "catalog:",
     "changelogithub": "catalog:",
@@ -54,5 +54,5 @@
       }
     ]
   },
-  "packageManager": "pnpm@12.9.1"
+  "packageManager": "pnpm@12.31.0"
 }
