@@ -5,6 +5,7 @@ import type * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Queue from "effect/Queue";
+import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { generateService } from "../src/codegen/generator.ts";
@@ -178,7 +179,7 @@ describe.each(Object.keys(wires))("generated messages over %s", (name) => {
         // 2. they send, not a reply
         yield* peerSays({ type: "session/update", body: { text: "hi" } });
         expect(yield* on(Stream.runCollect(Stream.take(Peer.updates(), 1) as any))).toEqual([
-          { text: "hi" },
+          Result.succeed({ text: "hi" }),
         ]);
 
         // 3. we ask

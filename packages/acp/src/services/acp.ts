@@ -4,8 +4,15 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Effect from "effect/Effect";
 import type * as Redacted from "effect/Redacted";
+import type * as Result from "effect/Result";
 import type * as Stream from "effect/Stream";
-import { AcpProtocol, type AcpOpError, type AcpConnection } from "../protocol.ts";
+import {
+  AcpProtocol,
+  type AcpOpError,
+  type AcpParseError,
+  type AcpConnectionError,
+  type AcpConnection,
+} from "../protocol.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -2472,8 +2479,8 @@ export const authStatus: (
 
 /** Notification the Agent sends when its authentication status changes. Each notification has the same fields as an `auth/status` result. It is a complete snapshot that replaces the status the Client holds for the whole connection. Agents that advertise `auth.status` MAY send `auth/status_update` at any time after `initialize`. After the first snapshot, the Agent SHOULD send an update only if the new snapshot differs from the previous one. The previous snapshot is the `auth/status` result or `auth/status_update` notification the Agent sent most recently on the same connection. See protocol docs: [Status updates](https://agentclientprotocol.com/protocol/v1/authentication#status-updates) */
 export const authStatusUpdates: () => Stream.Stream<
-  AuthStatusUpdatesRequest,
-  AcpOpError,
+  Result.Result<AuthStatusUpdatesRequest, AcpParseError>,
+  AcpConnectionError,
   AcpConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: AcpProtocol,
@@ -2527,8 +2534,8 @@ export const deleteSession: (
 
 /** Notification sent by the agent when a URL-based elicitation is complete. */
 export const elicitationCompletes: () => Stream.Stream<
-  ElicitationCompletesRequest,
-  AcpOpError,
+  Result.Result<ElicitationCompletesRequest, AcpParseError>,
+  AcpConnectionError,
   AcpConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: AcpProtocol,
@@ -2643,12 +2650,15 @@ export const sessionOptions: (
   }));
 
 /** Notification containing a session update from the agent. Used to stream real-time progress and results during prompt processing. See protocol docs: [Agent Reports Output](https://agentclientprotocol.com/protocol/v1/prompt-turn#3-agent-reports-output) */
-export const sessionUpdates: () => Stream.Stream<SessionUpdatesRequest, AcpOpError, AcpConnection> =
-  /*@__PURE__*/ Duplex.events(() => ({
-    protocol: AcpProtocol,
-    type: "session/update",
-    input: __S(162, __c5, 2) as any as S.Schema<SessionUpdatesRequest>,
-  }));
+export const sessionUpdates: () => Stream.Stream<
+  Result.Result<SessionUpdatesRequest, AcpParseError>,
+  AcpConnectionError,
+  AcpConnection
+> = /*@__PURE__*/ Duplex.events(() => ({
+  protocol: AcpProtocol,
+  type: "session/update",
+  input: __S(162, __c5, 2) as any as S.Schema<SessionUpdatesRequest>,
+}));
 
 export type SetSessionConfigOptionError = AcpOpError;
 /** Request parameters for setting a session configuration option. */

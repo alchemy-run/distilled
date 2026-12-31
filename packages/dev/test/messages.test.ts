@@ -68,7 +68,7 @@ describe("two-way messages", () => {
       "export const cancel: (input?: CancelRequest) => Effect.Effect<void, PeerError, PeerConnection>",
     );
     expect(code).toContain(
-      "export const updates: () => Stream.Stream<Update, PeerError, PeerConnection>",
+      "export const updates: () => Stream.Stream<Result.Result<Update, PeerError>, PeerError, PeerConnection>",
     );
     expect(code).toContain("export type Update = TextUpdate | PlanUpdate;");
     expect(code).toContain(

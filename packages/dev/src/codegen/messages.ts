@@ -154,7 +154,14 @@ export interface MessageEmissionOptions {
   readonly connection: string;
   /** What every operation fails with besides its own errors: a type `from` exports. */
   readonly commonErrorType: string;
-  /** The hand-written module with the three above, relative to `src/services/`. */
+  /** Narrower types for an event stream, which `from` exports. @default `commonErrorType` for both */
+  readonly eventErrorTypes?: {
+    /** An event that does not match its schema. */
+    readonly invalid: string;
+    /** What ends the stream. */
+    readonly connection: string;
+  };
+  /** The hand-written module with the types above, relative to `src/services/`. */
   readonly from: string;
   readonly sourceNote?: string;
 }
@@ -169,6 +176,10 @@ const messageOf = (ctx: OperationEmit): MessageTrait => {
 export const messageEmission = (
   o: MessageEmissionOptions,
 ): Pick<Required<SdkSpec>, "operation" | "header" | "footer" | "postProcess"> => {
+  const { invalid, connection } = o.eventErrorTypes ?? {
+    invalid: o.commonErrorType,
+    connection: o.commonErrorType,
+  };
   const events: string[] = [];
   const asks: Array<{ readonly entry: string; readonly handler: string }> = [];
 
@@ -201,7 +212,7 @@ export const messageEmission = (
         events.push(`{ type: ${type}, input: ${ctx.inputName} }`);
         return make(
           "Duplex.events",
-          `() => Stream.Stream<${ctx.inputName}, ${o.commonErrorType}, ${o.connection}>`,
+          `() => Stream.Stream<Result.Result<${ctx.inputName}, ${invalid}>, ${connection}, ${o.connection}>`,
           `{ ${common} }`,
         );
       case "ask": {
@@ -226,9 +237,10 @@ export const messageEmission = (
       `import * as Duplex from "@distilled.cloud/core/duplex";`,
       `import * as S from "@distilled.cloud/core/schema-lite";`,
       `import type * as Effect from "effect/Effect";`,
+      `import type * as Result from "effect/Result";`,
       `import type * as Stream from "effect/Stream";`,
       `import * as T from "../traits.ts";`,
-      `import { ${o.protocol}, type ${o.commonErrorType}, type ${o.connection} } from ${JSON.stringify(o.from)};`,
+      `import { ${[o.protocol, ...[...new Set([o.commonErrorType, invalid, connection, o.connection])].map((name) => `type ${name}`)].join(", ")} } from ${JSON.stringify(o.from)};`,
       "",
       `export type { ${o.commonErrorType}, ${o.connection} };`,
       "",
@@ -254,7 +266,7 @@ export const messageEmission = (
 
   /** Drop the header's imports that this module has no use for. */
   const postProcess = (code: string): string =>
-    ["T", "Effect", "Stream"].reduce((text, name) => {
+    ["T", "Effect", "Result", "Stream"].reduce((text, name) => {
       const line = new RegExp(`^import (?:type )?\\* as ${name} from [^\\n]*\\n`, "m");
       return new RegExp(`\\b${name}\\.`).test(text.replace(line, ""))
         ? text

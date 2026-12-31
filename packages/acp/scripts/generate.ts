@@ -32,6 +32,7 @@ const spec: SdkSpec = {
     protocol: "AcpProtocol",
     connection: "AcpConnection",
     commonErrorType: "AcpOpError",
+    eventErrorTypes: { invalid: "AcpParseError", connection: "AcpConnectionError" },
     from: "../protocol.ts",
     sourceNote: ".generated-specs (specs/spec-mirror-acp/specs/schema.json)",
   }),

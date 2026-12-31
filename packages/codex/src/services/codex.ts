@@ -4,8 +4,15 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Effect from "effect/Effect";
 import type * as Redacted from "effect/Redacted";
+import type * as Result from "effect/Result";
 import type * as Stream from "effect/Stream";
-import { CodexProtocol, type CodexOpError, type CodexConnection } from "../protocol.ts";
+import {
+  CodexProtocol,
+  type CodexOpError,
+  type CodexParseError,
+  type CodexConnectionError,
+  type CodexConnection,
+} from "../protocol.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -5886,8 +5893,8 @@ export const accountGatewayOAuthCancel: (
   }));
 
 export const accountGatewayOAuthChangedNotifications: () => Stream.Stream<
-  AccountGatewayOAuthChangedNotificationsRequest,
-  CodexOpError,
+  Result.Result<AccountGatewayOAuthChangedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -5932,8 +5939,8 @@ export const accountLoginCancel: (
   }));
 
 export const accountLoginCompletedNotifications: () => Stream.Stream<
-  AccountLoginCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<AccountLoginCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6008,8 +6015,8 @@ export const accountRateLimitsRead: (
   }));
 
 export const accountRateLimitsUpdatedNotifications: () => Stream.Stream<
-  AccountRateLimitsUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<AccountRateLimitsUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6060,8 +6067,8 @@ export const accountSendAddCreditsNudgeEmail: (
 }));
 
 export const accountUpdatedNotifications: () => Stream.Stream<
-  AccountUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<AccountUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6122,8 +6129,8 @@ export const appList: (
 );
 
 export const appListUpdatedNotifications: () => Stream.Stream<
-  AppListUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<AppListUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6145,8 +6152,8 @@ export const appRead: (
 );
 
 export const autoApprovalReviewStrictReviewRequiredNotifications: () => Stream.Stream<
-  AutoApprovalReviewStrictReviewRequiredNotificationsRequest,
-  CodexOpError,
+  Result.Result<AutoApprovalReviewStrictReviewRequiredNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6173,8 +6180,8 @@ export const commandExec: (
 
 /** Stream base64-encoded stdout/stderr chunks for a running `command/exec` session. */
 export const commandExecOutputDeltaNotifications: () => Stream.Stream<
-  CommandExecOutputDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<CommandExecOutputDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6282,8 +6289,8 @@ export const configValueWrite: (
   }));
 
 export const configWarningNotifications: () => Stream.Stream<
-  ConfigWarningNotificationsRequest,
-  CodexOpError,
+  Result.Result<ConfigWarningNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6292,8 +6299,8 @@ export const configWarningNotifications: () => Stream.Stream<
 }));
 
 export const deprecationNoticeNotifications: () => Stream.Stream<
-  DeprecationNoticeNotificationsRequest,
-  CodexOpError,
+  Result.Result<DeprecationNoticeNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6303,8 +6310,8 @@ export const deprecationNoticeNotifications: () => Stream.Stream<
 
 /** NEW NOTIFICATIONS */
 export const errorNotifications: () => Stream.Stream<
-  ErrorNotificationsRequest,
-  CodexOpError,
+  Result.Result<ErrorNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6370,8 +6377,8 @@ export const externalAgentConfigImport: (
 }));
 
 export const externalAgentConfigImportCompletedNotifications: () => Stream.Stream<
-  ExternalAgentConfigImportCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ExternalAgentConfigImportCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6384,8 +6391,8 @@ export const externalAgentConfigImportCompletedNotifications: () => Stream.Strea
 }));
 
 export const externalAgentConfigImportProgressNotifications: () => Stream.Stream<
-  ExternalAgentConfigImportProgressNotificationsRequest,
-  CodexOpError,
+  Result.Result<ExternalAgentConfigImportProgressNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6452,8 +6459,8 @@ export const feedbackUpload: (
   }));
 
 export const fsChangedNotifications: () => Stream.Stream<
-  FsChangedNotificationsRequest,
-  CodexOpError,
+  Result.Result<FsChangedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6585,8 +6592,8 @@ export const fuzzyFileSearch: (
   }));
 
 export const fuzzyFileSearchSessionCompletedNotifications: () => Stream.Stream<
-  FuzzyFileSearchSessionCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<FuzzyFileSearchSessionCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6595,8 +6602,8 @@ export const fuzzyFileSearchSessionCompletedNotifications: () => Stream.Stream<
 }));
 
 export const fuzzyFileSearchSessionUpdatedNotifications: () => Stream.Stream<
-  FuzzyFileSearchSessionUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<FuzzyFileSearchSessionUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6605,8 +6612,8 @@ export const fuzzyFileSearchSessionUpdatedNotifications: () => Stream.Stream<
 }));
 
 export const guardianWarningNotifications: () => Stream.Stream<
-  GuardianWarningNotificationsRequest,
-  CodexOpError,
+  Result.Result<GuardianWarningNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6615,8 +6622,8 @@ export const guardianWarningNotifications: () => Stream.Stream<
 }));
 
 export const hookCompletedNotifications: () => Stream.Stream<
-  HookCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<HookCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6637,8 +6644,8 @@ export const hooksList: (
   }));
 
 export const hookStartedNotifications: () => Stream.Stream<
-  HookStartedNotificationsRequest,
-  CodexOpError,
+  Result.Result<HookStartedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6667,8 +6674,8 @@ export const initialized: (
 }));
 
 export const itemAgentMessageDeltaNotifications: () => Stream.Stream<
-  ItemAgentMessageDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemAgentMessageDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6677,8 +6684,8 @@ export const itemAgentMessageDeltaNotifications: () => Stream.Stream<
 }));
 
 export const itemAutoApprovalReviewCompletedNotifications: () => Stream.Stream<
-  ItemAutoApprovalReviewCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemAutoApprovalReviewCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6687,8 +6694,8 @@ export const itemAutoApprovalReviewCompletedNotifications: () => Stream.Stream<
 }));
 
 export const itemAutoApprovalReviewStartedNotifications: () => Stream.Stream<
-  ItemAutoApprovalReviewStartedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemAutoApprovalReviewStartedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6697,8 +6704,8 @@ export const itemAutoApprovalReviewStartedNotifications: () => Stream.Stream<
 }));
 
 export const itemCommandExecutionOutputDeltaNotifications: () => Stream.Stream<
-  ItemCommandExecutionOutputDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemCommandExecutionOutputDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6707,8 +6714,8 @@ export const itemCommandExecutionOutputDeltaNotifications: () => Stream.Stream<
 }));
 
 export const itemCommandExecutionTerminalInteractionNotifications: () => Stream.Stream<
-  ItemCommandExecutionTerminalInteractionNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemCommandExecutionTerminalInteractionNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6721,8 +6728,8 @@ export const itemCommandExecutionTerminalInteractionNotifications: () => Stream.
 }));
 
 export const itemCompletedNotifications: () => Stream.Stream<
-  ItemCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6732,8 +6739,8 @@ export const itemCompletedNotifications: () => Stream.Stream<
 
 /** Deprecated legacy apply_patch output stream notification. */
 export const itemFileChangeOutputDeltaNotifications: () => Stream.Stream<
-  ItemFileChangeOutputDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemFileChangeOutputDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6742,8 +6749,8 @@ export const itemFileChangeOutputDeltaNotifications: () => Stream.Stream<
 }));
 
 export const itemFileChangePatchUpdatedNotifications: () => Stream.Stream<
-  ItemFileChangePatchUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemFileChangePatchUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6752,8 +6759,8 @@ export const itemFileChangePatchUpdatedNotifications: () => Stream.Stream<
 }));
 
 export const itemMcpToolCallProgressNotifications: () => Stream.Stream<
-  ItemMcpToolCallProgressNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemMcpToolCallProgressNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6763,8 +6770,8 @@ export const itemMcpToolCallProgressNotifications: () => Stream.Stream<
 
 /** EXPERIMENTAL - proposed plan streaming deltas for plan items. */
 export const itemPlanDeltaNotifications: () => Stream.Stream<
-  ItemPlanDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemPlanDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6773,8 +6780,8 @@ export const itemPlanDeltaNotifications: () => Stream.Stream<
 }));
 
 export const itemReasoningSummaryPartAddedNotifications: () => Stream.Stream<
-  ItemReasoningSummaryPartAddedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemReasoningSummaryPartAddedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6783,8 +6790,8 @@ export const itemReasoningSummaryPartAddedNotifications: () => Stream.Stream<
 }));
 
 export const itemReasoningSummaryTextDeltaNotifications: () => Stream.Stream<
-  ItemReasoningSummaryTextDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemReasoningSummaryTextDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6793,8 +6800,8 @@ export const itemReasoningSummaryTextDeltaNotifications: () => Stream.Stream<
 }));
 
 export const itemReasoningTextDeltaNotifications: () => Stream.Stream<
-  ItemReasoningTextDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemReasoningTextDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6803,8 +6810,8 @@ export const itemReasoningTextDeltaNotifications: () => Stream.Stream<
 }));
 
 export const itemStartedNotifications: () => Stream.Stream<
-  ItemStartedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ItemStartedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6861,8 +6868,8 @@ export const marketplaceUpgrade: (
   }));
 
 export const mcpServerEventStreamNotificationNotifications: () => Stream.Stream<
-  McpServerEventStreamNotificationNotificationsRequest,
-  CodexOpError,
+  Result.Result<McpServerEventStreamNotificationNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6887,8 +6894,8 @@ export const mcpServerOauthLogin: (
   }));
 
 export const mcpServerOauthLoginCompletedNotifications: () => Stream.Stream<
-  McpServerOauthLoginCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<McpServerOauthLoginCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6909,8 +6916,8 @@ export const mcpServerResourceRead: (
   }));
 
 export const mcpServerStartupStatusUpdatedNotifications: () => Stream.Stream<
-  McpServerStartupStatusUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<McpServerStartupStatusUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6955,8 +6962,8 @@ export const modelList: (
   }));
 
 export const modelProviderAuthRecoveryCompletedNotifications: () => Stream.Stream<
-  ModelProviderAuthRecoveryCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ModelProviderAuthRecoveryCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -6969,8 +6976,8 @@ export const modelProviderAuthRecoveryCompletedNotifications: () => Stream.Strea
 }));
 
 export const modelProviderAuthRecoveryStartedNotifications: () => Stream.Stream<
-  ModelProviderAuthRecoveryStartedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ModelProviderAuthRecoveryStartedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7037,8 +7044,8 @@ export const modelProviderList: (
   }));
 
 export const modelReroutedNotifications: () => Stream.Stream<
-  ModelReroutedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ModelReroutedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7047,8 +7054,8 @@ export const modelReroutedNotifications: () => Stream.Stream<
 }));
 
 export const modelSafetyBufferingUpdatedNotifications: () => Stream.Stream<
-  ModelSafetyBufferingUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ModelSafetyBufferingUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7057,8 +7064,8 @@ export const modelSafetyBufferingUpdatedNotifications: () => Stream.Stream<
 }));
 
 export const modelVerificationNotifications: () => Stream.Stream<
-  ModelVerificationNotificationsRequest,
-  CodexOpError,
+  Result.Result<ModelVerificationNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7227,8 +7234,8 @@ export const pluginUninstall: (
 
 /** Final exit notification for a `process/spawn` session. */
 export const processExitedNotifications: () => Stream.Stream<
-  ProcessExitedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ProcessExitedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7238,8 +7245,8 @@ export const processExitedNotifications: () => Stream.Stream<
 
 /** Stream base64-encoded stdout/stderr chunks for a running `process/spawn` session. */
 export const processOutputDeltaNotifications: () => Stream.Stream<
-  ProcessOutputDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ProcessOutputDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7248,8 +7255,8 @@ export const processOutputDeltaNotifications: () => Stream.Stream<
 }));
 
 export const projectChangedNotifications: () => Stream.Stream<
-  ProjectChangedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ProjectChangedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7273,8 +7280,8 @@ export const readWindowsSandboxReadiness: (
 }));
 
 export const remoteControlStatusChangedNotifications: () => Stream.Stream<
-  RemoteControlStatusChangedNotificationsRequest,
-  CodexOpError,
+  Result.Result<RemoteControlStatusChangedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7295,8 +7302,8 @@ export const reviewStart: (
   }));
 
 export const serverRequestResolvedNotifications: () => Stream.Stream<
-  ServerRequestResolvedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ServerRequestResolvedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7305,8 +7312,8 @@ export const serverRequestResolvedNotifications: () => Stream.Stream<
 }));
 
 export const skillsChangedNotifications: () => Stream.Stream<
-  SkillsChangedNotificationsRequest,
-  CodexOpError,
+  Result.Result<SkillsChangedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7378,8 +7385,8 @@ export const threadArchive: (
   }));
 
 export const threadArchivedNotifications: () => Stream.Stream<
-  ThreadArchivedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadArchivedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7439,8 +7446,8 @@ export const threadAttachmentRemove: (
   }));
 
 export const threadAttachmentUpdatedNotifications: () => Stream.Stream<
-  ThreadAttachmentUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadAttachmentUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7449,8 +7456,8 @@ export const threadAttachmentUpdatedNotifications: () => Stream.Stream<
 }));
 
 export const threadClosedNotifications: () => Stream.Stream<
-  ThreadClosedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadClosedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7460,8 +7467,8 @@ export const threadClosedNotifications: () => Stream.Stream<
 
 /** Deprecated: Use `ContextCompaction` item type instead. */
 export const threadCompactedNotifications: () => Stream.Stream<
-  ThreadCompactedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadCompactedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7494,8 +7501,8 @@ export const threadDelete: (
   }));
 
 export const threadDeletedNotifications: () => Stream.Stream<
-  ThreadDeletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadDeletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7504,8 +7511,8 @@ export const threadDeletedNotifications: () => Stream.Stream<
 }));
 
 export const threadEnvironmentConnectedNotifications: () => Stream.Stream<
-  ThreadEnvironmentConnectedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadEnvironmentConnectedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7514,8 +7521,8 @@ export const threadEnvironmentConnectedNotifications: () => Stream.Stream<
 }));
 
 export const threadEnvironmentDisconnectedNotifications: () => Stream.Stream<
-  ThreadEnvironmentDisconnectedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadEnvironmentDisconnectedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7548,8 +7555,8 @@ export const threadGoalClear: (
   }));
 
 export const threadGoalClearedNotifications: () => Stream.Stream<
-  ThreadGoalClearedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadGoalClearedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7582,8 +7589,8 @@ export const threadGoalSet: (
   }));
 
 export const threadGoalUpdatedNotifications: () => Stream.Stream<
-  ThreadGoalUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadGoalUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7665,8 +7672,8 @@ export const threadNameSet: (
   }));
 
 export const threadNameUpdatedNotifications: () => Stream.Stream<
-  ThreadNameUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadNameUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7675,8 +7682,8 @@ export const threadNameUpdatedNotifications: () => Stream.Stream<
 }));
 
 export const threadPredictionUpdatedNotifications: () => Stream.Stream<
-  ThreadPredictionUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadPredictionUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7685,8 +7692,8 @@ export const threadPredictionUpdatedNotifications: () => Stream.Stream<
 }));
 
 export const threadProjectUpdatedNotifications: () => Stream.Stream<
-  ThreadProjectUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadProjectUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7695,8 +7702,8 @@ export const threadProjectUpdatedNotifications: () => Stream.Stream<
 }));
 
 export const threadQueueChangedNotifications: () => Stream.Stream<
-  ThreadQueueChangedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadQueueChangedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7717,8 +7724,8 @@ export const threadRead: (
   }));
 
 export const threadReadStateChangedNotifications: () => Stream.Stream<
-  ThreadReadStateChangedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadReadStateChangedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7727,8 +7734,8 @@ export const threadReadStateChangedNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeClosedNotifications: () => Stream.Stream<
-  ThreadRealtimeClosedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeClosedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7737,8 +7744,8 @@ export const threadRealtimeClosedNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeErrorNotifications: () => Stream.Stream<
-  ThreadRealtimeErrorNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeErrorNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7747,8 +7754,8 @@ export const threadRealtimeErrorNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeItemAddedNotifications: () => Stream.Stream<
-  ThreadRealtimeItemAddedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeItemAddedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7757,8 +7764,8 @@ export const threadRealtimeItemAddedNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeItemCompletedNotifications: () => Stream.Stream<
-  ThreadRealtimeItemCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeItemCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7767,8 +7774,8 @@ export const threadRealtimeItemCompletedNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeItemStartedNotifications: () => Stream.Stream<
-  ThreadRealtimeItemStartedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeItemStartedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7777,8 +7784,8 @@ export const threadRealtimeItemStartedNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeItemTranscriptDeltaNotifications: () => Stream.Stream<
-  ThreadRealtimeItemTranscriptDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeItemTranscriptDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7791,8 +7798,8 @@ export const threadRealtimeItemTranscriptDeltaNotifications: () => Stream.Stream
 }));
 
 export const threadRealtimeOutputAudioDeltaNotifications: () => Stream.Stream<
-  ThreadRealtimeOutputAudioDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeOutputAudioDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7801,8 +7808,8 @@ export const threadRealtimeOutputAudioDeltaNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeSdpNotifications: () => Stream.Stream<
-  ThreadRealtimeSdpNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeSdpNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7811,8 +7818,8 @@ export const threadRealtimeSdpNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeStartedNotifications: () => Stream.Stream<
-  ThreadRealtimeStartedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeStartedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7821,8 +7828,8 @@ export const threadRealtimeStartedNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeTranscriptDeltaNotifications: () => Stream.Stream<
-  ThreadRealtimeTranscriptDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeTranscriptDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7831,8 +7838,8 @@ export const threadRealtimeTranscriptDeltaNotifications: () => Stream.Stream<
 }));
 
 export const threadRealtimeTranscriptDoneNotifications: () => Stream.Stream<
-  ThreadRealtimeTranscriptDoneNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRealtimeTranscriptDoneNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7865,8 +7872,8 @@ export const threadRevert: (
   }));
 
 export const threadRevertedNotifications: () => Stream.Stream<
-  ThreadRevertedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadRevertedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7875,8 +7882,8 @@ export const threadRevertedNotifications: () => Stream.Stream<
 }));
 
 export const threadSampleTextDeltaNotifications: () => Stream.Stream<
-  ThreadSampleTextDeltaNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadSampleTextDeltaNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7885,8 +7892,8 @@ export const threadSampleTextDeltaNotifications: () => Stream.Stream<
 }));
 
 export const threadSearchPartialNotifications: () => Stream.Stream<
-  ThreadSearchPartialNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadSearchPartialNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7895,8 +7902,8 @@ export const threadSearchPartialNotifications: () => Stream.Stream<
 }));
 
 export const threadSectionChangedNotifications: () => Stream.Stream<
-  ThreadSectionChangedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadSectionChangedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -7965,8 +7972,8 @@ export const threadSectionUpdate: (
   }));
 
 export const threadSettingsUpdatedNotifications: () => Stream.Stream<
-  ThreadSettingsUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadSettingsUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8000,8 +8007,8 @@ export const threadStart: (
   }));
 
 export const threadStartedNotifications: () => Stream.Stream<
-  ThreadStartedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadStartedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8010,8 +8017,8 @@ export const threadStartedNotifications: () => Stream.Stream<
 }));
 
 export const threadStatusChangedNotifications: () => Stream.Stream<
-  ThreadStatusChangedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadStatusChangedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8020,8 +8027,8 @@ export const threadStatusChangedNotifications: () => Stream.Stream<
 }));
 
 export const threadTokenUsageUpdatedNotifications: () => Stream.Stream<
-  ThreadTokenUsageUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadTokenUsageUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8042,8 +8049,8 @@ export const threadUnarchive: (
   }));
 
 export const threadUnarchivedNotifications: () => Stream.Stream<
-  ThreadUnarchivedNotificationsRequest,
-  CodexOpError,
+  Result.Result<ThreadUnarchivedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8064,8 +8071,8 @@ export const threadUnsubscribe: (
   }));
 
 export const turnCompletedNotifications: () => Stream.Stream<
-  TurnCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<TurnCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8074,8 +8081,8 @@ export const turnCompletedNotifications: () => Stream.Stream<
 }));
 
 export const turnDiffUpdatedNotifications: () => Stream.Stream<
-  TurnDiffUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<TurnDiffUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8096,8 +8103,8 @@ export const turnInterrupt: (
   }));
 
 export const turnModerationMetadataNotifications: () => Stream.Stream<
-  TurnModerationMetadataNotificationsRequest,
-  CodexOpError,
+  Result.Result<TurnModerationMetadataNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8106,8 +8113,8 @@ export const turnModerationMetadataNotifications: () => Stream.Stream<
 }));
 
 export const turnPlanUpdatedNotifications: () => Stream.Stream<
-  TurnPlanUpdatedNotificationsRequest,
-  CodexOpError,
+  Result.Result<TurnPlanUpdatedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8128,8 +8135,8 @@ export const turnStart: (
   }));
 
 export const turnStartedNotifications: () => Stream.Stream<
-  TurnStartedNotificationsRequest,
-  CodexOpError,
+  Result.Result<TurnStartedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8150,8 +8157,8 @@ export const turnSteer: (
   }));
 
 export const warningNotifications: () => Stream.Stream<
-  WarningNotificationsRequest,
-  CodexOpError,
+  Result.Result<WarningNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8160,8 +8167,8 @@ export const warningNotifications: () => Stream.Stream<
 }));
 
 export const windowsSandboxSetupCompletedNotifications: () => Stream.Stream<
-  WindowsSandboxSetupCompletedNotificationsRequest,
-  CodexOpError,
+  Result.Result<WindowsSandboxSetupCompletedNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8186,8 +8193,8 @@ export const windowsSandboxSetupStart: (
 
 /** Notifies the user of world-writable directories on Windows, which cannot be protected by the sandbox. */
 export const windowsWorldWritableWarningNotifications: () => Stream.Stream<
-  WindowsWorldWritableWarningNotificationsRequest,
-  CodexOpError,
+  Result.Result<WindowsWorldWritableWarningNotificationsRequest, CodexParseError>,
+  CodexConnectionError,
   CodexConnection
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
@@ -8794,7 +8801,7 @@ function __c0(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          apiKey: S.String,
+          apiKey: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
         }),
       ).annotate({ identifier: "LoginAccountParamsCase0" });
@@ -8816,7 +8823,7 @@ function __c0(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.String,
+          accessToken: S.String.pipe(T.SensitiveValue({})),
           chatgptAccountId: S.String,
           chatgptPlanType: S.optional(S.NullOr(S.String)),
           type: S.String,
@@ -8825,7 +8832,7 @@ function __c0(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          apiKey: S.String,
+          apiKey: S.String.pipe(T.SensitiveValue({})),
           providerId: S.optional(S.NullOr(S.String)),
           region: S.String,
           type: S.String,
@@ -8834,11 +8841,11 @@ function __c0(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.String,
+          accessKeyId: S.String.pipe(T.SensitiveValue({})),
           providerId: S.optional(S.NullOr(S.String)),
           region: S.String,
-          secretAccessKey: S.String,
-          sessionToken: S.optional(S.NullOr(S.String)),
+          secretAccessKey: S.String.pipe(T.SensitiveValue({})),
+          sessionToken: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           type: S.String,
         }),
       ).annotate({ identifier: "LoginAccountParamsCase5" });
@@ -9412,7 +9419,7 @@ function __c2(j: number): any {
     case 31:
       return S.suspend(() =>
         S.Struct({
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "AttestationGenerateResponse" });
   }
@@ -9437,7 +9444,7 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.String,
+          accessToken: S.String.pipe(T.SensitiveValue({})),
           chatgptAccountId: S.String,
           chatgptPlanType: S.optional(S.NullOr(S.String)),
         }),
@@ -10038,7 +10045,9 @@ function __c5(j: number): any {
         S.Struct({
           ca_certificate: S.optional(S.NullOr(S.String).pipe(T.Body("ca-certificate"))),
           client_certificate: S.optional(S.NullOr(S.String).pipe(T.Body("client-certificate"))),
-          client_private_key: S.optional(S.NullOr(S.String).pipe(T.Body("client-private-key"))),
+          client_private_key: S.optional(
+            S.NullOr(S.String).pipe(T.Body("client-private-key"), T.SensitiveValue({})),
+          ),
         }),
       ).annotate({ identifier: "OtelTlsConfig" });
     case 23:
@@ -10749,7 +10758,7 @@ function __c8(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          cancellationToken: S.optional(S.NullOr(S.String)),
+          cancellationToken: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           query: S.String,
           roots: __S(64, __c2, 0),
         }),
