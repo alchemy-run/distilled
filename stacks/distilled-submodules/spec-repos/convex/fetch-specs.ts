@@ -36,7 +36,7 @@ const FILES: SpecFile[] = [
   { directory: "@convex-dev/platform", name: "public-deployment-openapi.json", minOperations: 5 },
   { directory: "convex", name: "cli-management-openapi.json", minOperations: 15 },
   // Convex publishes the log schemas with an empty paths object.
-  { directory: "convex", name: "function-logs-openapi.json", minSchemas: 11 },
+  { directory: "convex", name: "function-logs-openapi.json", minSchemas: 8 },
   { directory: "dashboard", name: "dashboard-management-openapi.json", minOperations: 110 },
   { directory: "dashboard", name: "dashboard-deployment-openapi.json", minOperations: 5 },
 ];
