@@ -1,5 +1,5 @@
 {
-  "description": "Convex CLI 1.52.0 lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. Convex's crates/local_backend/src/logs.rs binds StreamFunctionLogs as query parameters and returns StreamUdfExecutionResponse. Its client version check selects structured log lines for supported CLI and dashboard clients. On local backend 26984c6 the same entries returned strings without Convex-Client and LogLineJson objects with npm-cli-1.52.0, matching the LogLine union in lib/logs.ts. It only filters when both sessionId and clientRequestCounter are present. On 2026-12-31 the local backend returned all four entries with either filter alone, 400 for clientRequestCounter=null and 500 for sessionId=null with a counter. Omit absent query parameters instead of encoding null. GetIndexesArgs in crates/local_backend/src/dashboard.rs uses camelCase. On local backend 26984c6 the documented component_id returned the root index for a child component. Only componentId returned the child index.",
+  "description": "Convex CLI 1.52.0 lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. The handler (convex/convex-backend@26984c6, crates/local_backend/src/logs.rs:79–169) takes StreamFunctionLogs query parameters and returns StreamUdfExecutionResponse. It filters after advancing the cursor. On an idle local backend a poll returned 200 with no entries and the same cursor after 60 seconds. Its client version check selects structured log lines for supported CLI and dashboard clients. On local backend 26984c6 the same entries returned strings without Convex-Client and LogLineJson objects with npm-cli-1.52.0, matching the LogLine union in lib/logs.ts. It only filters when both sessionId and clientRequestCounter are present. On 2026-12-31 the local backend returned all four entries with either filter alone, 400 for clientRequestCounter=null and 500 for sessionId=null with a counter. Omit absent query parameters instead of encoding null. GetIndexesArgs in crates/local_backend/src/dashboard.rs uses camelCase. On local backend 26984c6 the documented component_id returned the root index for a child component. Only componentId returned the child index.",
   "patches": [
     {
       "op": "move",
@@ -88,7 +88,10 @@
             "code": 200
           },
           "smithy.api#unstable": {},
-          "smithy.api#documentation": "Read one batch of function logs. Pass both sessionId and clientRequestCounter to filter by request, or omit both. Pass newCursor on the next poll."
+          "distilled.retry#policy": {
+            "longPoll": true
+          },
+          "smithy.api#documentation": "Read one batch of function logs. If no logs arrive, Convex waits up to 60 seconds and returns an empty batch with the same cursor. Pass both sessionId and clientRequestCounter to filter by request, or omit both. Use newCursor for the next poll even if the filter excluded every entry."
         }
       }
     },

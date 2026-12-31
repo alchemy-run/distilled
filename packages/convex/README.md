@@ -124,8 +124,13 @@ These routes can change independently of the public platform API. The SDK
 also covers calls in Convex CLI 1.52.0 that the specifications omit, including
 preview authorization, snapshot transfers and local deployment management.
 
-`Admin.streamFunctionLogs({ cursor })` returns a batch of entries and the
-next cursor. To read logs for one request, pass `{ cursor, sessionId, clientRequestCounter }`.
+`Admin.streamFunctionLogs({ cursor })` reads one batch. If no logs arrive,
+Convex waits up to 60 seconds and returns an empty batch with the same cursor.
+Allow more than 60 seconds for each request. Always pass `newCursor` as the
+next `cursor`, even when `entries` is empty. A filter can exclude every entry
+in a batch while the cursor still advances.
+
+To read logs for one request, pass `{ cursor, sessionId, clientRequestCounter }`.
 Supplying only one filter or passing `null` fails with `InvalidInput` before the SDK sends a request.
 Check `entry.kind === "Completion"` before reading
 `entry.usageStats` or `entry.occInfo`. Progress entries have no final counts.
@@ -198,14 +203,14 @@ For example, `getTeamUsageState` reported an access denial as `BadRequest`.
 
 ### Dashboard pagination
 
-Calling `Dashboard.listDirectorySyncGroups({ teamId })` reads one page.
-Use `Dashboard.listDirectorySyncGroups.items({ teamId })` to stream individual
-groups or `.pages({ teamId })` to stream whole pages. `Dashboard.getAuditLogEvents`
-and `Dashboard.listStagedDirectoryMembers` support the same helpers.
+For projects and audit logs, use the stable management API.
+`Management.listProjects.items({ teamId })` streams projects.
+`Management.listAuditLogEvents.items({ teamId, from, to })` streams audit
+events for a time range in milliseconds since the Unix epoch.
 
-`Dashboard.getProjectsForTeam` can return an array or a page. Read an array
-directly. For a page, read `items` and pass `pagination.nextCursor` as
-`cursor` on the next call while `pagination.hasMore` is true.
+Use `.pages(...)` to stream whole pages or call either operation directly
+to read one page. `Dashboard.listDirectorySyncGroups` and
+`Dashboard.listStagedDirectoryMembers` support the same helpers.
 
 ### Retries
 

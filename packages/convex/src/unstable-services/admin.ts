@@ -556,7 +556,7 @@ export const startImportUpload: API.OperationMethod<
 }));
 
 export type StreamFunctionLogsError = ConvexOpError;
-/** Read one batch of function logs. Pass both sessionId and clientRequestCounter to filter by request, or omit both. Pass newCursor on the next poll. */
+/** Read one batch of function logs. If no logs arrive, Convex waits up to 60 seconds and returns an empty batch with the same cursor. Pass both sessionId and clientRequestCounter to filter by request, or omit both. Use newCursor for the next poll even if the filter excluded every entry. */
 export const streamFunctionLogs: API.OperationMethod<
   StreamFunctionLogsRequest,
   StreamUdfExecutionResponse,
@@ -571,6 +571,7 @@ export const streamFunctionLogs: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StreamFunctionLogs",
+  retryPolicy: { longPoll: true },
 }));
 
 export type UploadImportPartError = ConvexOpError;
