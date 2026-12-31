@@ -113,6 +113,8 @@ const DEFAULT_MAX_FRAME = 16_384;
 const RECEIVE_WINDOW = 1_048_576;
 /** Read octets are handed back to the server in steps of this size. */
 const WINDOW_STEP = 65_536;
+/** Unread chunks are joined at this count: each costs far more memory than a small frame's octets. */
+const MAX_CHUNKS = 1024;
 /** The most octets of HEADERS and CONTINUATION frames one header block may take. */
 const MAX_HEADER_BLOCK = 65_536;
 
@@ -344,20 +346,13 @@ const exchange = (
             const start = (flags & PADDED) !== 0 ? 1 : 0;
             const end = payload.length - (start === 1 ? (payload[0] ?? 0) : 0);
             if (end < start) return fail("DATA padding exceeds the frame");
-            if (end > start) chunks.push(payload.subarray(start, end));
-            if ((flags & END_STREAM) !== 0) ended = true;
             // Padding counts against the window too.
             unacknowledged += payload.length;
-            if (unacknowledged >= WINDOW_STEP && !ended) {
-              const increment = uint32Payload(unacknowledged);
-              unacknowledged = 0;
-              yield* write(
-                concat([
-                  frame(WINDOW_UPDATE, 0, 0, increment),
-                  frame(WINDOW_UPDATE, 0, STREAM, increment),
-                ]),
-              );
-            }
+            if (unacknowledged > RECEIVE_WINDOW)
+              return fail("DATA exceeds the flow-control window");
+            if (end > start) chunks.push(payload.subarray(start, end));
+            if (chunks.length >= MAX_CHUNKS) chunks.splice(0, chunks.length, concat(chunks));
+            if ((flags & END_STREAM) !== 0) ended = true;
             return;
           }
           case HEADERS: {
@@ -528,9 +523,25 @@ const exchange = (
       if (ended || hasNoBody(status)) yield* close;
 
       const trailersDone = yield* Deferred.make<Trailers, unknown>();
+      const endOnFailure = Effect.catch((cause: unknown) =>
+        Effect.sync(() => {
+          failure = { cause };
+          ended = true;
+        }),
+      );
       /** The next reply octets, or `undefined` once the stream has ended. */
       const next: Effect.Effect<Uint8Array[] | undefined, unknown> = Effect.gen(function* () {
         for (;;) {
+          if (unacknowledged >= WINDOW_STEP && !ended) {
+            const increment = uint32Payload(unacknowledged);
+            unacknowledged = 0;
+            yield* write(
+              concat([
+                frame(WINDOW_UPDATE, 0, 0, increment),
+                frame(WINDOW_UPDATE, 0, STREAM, increment),
+              ]),
+            ).pipe(endOnFailure);
+          }
           // What arrived before a failure is handed over before the failure.
           if (chunks.length > 0) return chunks.splice(0);
           if (ended) {
@@ -538,12 +549,7 @@ const exchange = (
             yield* Deferred.succeed(trailersDone, trailers);
             return undefined;
           }
-          yield* Effect.catch(step, (cause) =>
-            Effect.sync(() => {
-              failure = { cause };
-              ended = true;
-            }),
-          );
+          yield* step.pipe(endOnFailure);
         }
       });
       const stream = Stream.unfold(undefined, () =>
