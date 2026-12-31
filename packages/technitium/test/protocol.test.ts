@@ -191,7 +191,7 @@ describe("credentials in failures", () => {
     );
     expect(HttpClientError.isHttpClientError(error)).toBe(true);
     if (!HttpClientError.isHttpClientError(error)) return;
-    expect(error.reason.request.url).toBe("https://dns.example.invalid:53443/<redacted>");
+    expect(error.reason.request.url).toBe("https://dns.example.invalid:53443/api/user/createToken");
     expect(crashOutput(error)).not.toContain(TOKEN);
     expect(crashOutput(error)).not.toContain(password);
   });

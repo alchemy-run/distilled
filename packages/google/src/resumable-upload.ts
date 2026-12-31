@@ -151,7 +151,7 @@ export const open = <I, O, E, R>(
         { input, inputAst },
         { contentType: file.contentType, size: file.size },
       );
-      const response = yield* Send.send(context, client, built.request);
+      const response = yield* Send.send(context, client, built.request, undefined, built.template);
       if (response.status < 200 || response.status >= 300) {
         // The method's own failure, decoded as its call would.
         yield* decode({ response, outputAst, errors, config: {} });

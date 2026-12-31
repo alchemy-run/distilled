@@ -52,6 +52,7 @@ import {
   hasPropAnn,
   mapKeys,
   matchTypedError,
+  uriTemplate,
 } from "@distilled.cloud/core/protocol-http";
 import {
   declaredStatusClass,
@@ -314,8 +315,10 @@ const call = (op: Operation, input: unknown) =>
       return Effect.flatMap(
         encode({ input, inputAst: op.inputAst, config: op.config }),
         (request) =>
-          Effect.flatMap(Send.send(context, client, request), (response) =>
-            decode({ response, outputAst: op.outputAst, errors: op.errors, config: op.config }),
+          Effect.flatMap(
+            Send.send(context, client, request, undefined, uriTemplate(op.inputAst)),
+            (response) =>
+              decode({ response, outputAst: op.outputAst, errors: op.errors, config: op.config }),
           ),
       );
     }),
