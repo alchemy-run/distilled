@@ -48,6 +48,8 @@ export interface RequestCounts {
   /** Number of requests in the Message Batch that have completed successfully. This is zero until processing of the entire Message Batch has ended. */
   succeeded: number;
 }
+/** Object type. For Message Batches, this is always `"message_batch"`. */
+export type MessageBatchType = "message_batch";
 export interface MessageBatch {
   /** RFC 3339 datetime string representing the time at which the Message Batch was archived and its results became unavailable. */
   archived_at: string | null;
@@ -68,31 +70,35 @@ export interface MessageBatch {
   /** URL to a `.jsonl` file containing the results of the Message Batch requests. Specified only once processing ends. Results in the file are not guaranteed to be in the same order as requests. Use the `custom_id` field to match results to requests. */
   results_url: string | null;
   /** Object type. For Message Batches, this is always `"message_batch"`. */
-  type: string;
+  type: MessageBatchType;
 }
 /** The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`: 5 minutes - `1h`: 1 hour Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for details. */
 export type CacheControlEphemeralTtl = "5m" | "1h";
+export type CacheControlEphemeralType = "ephemeral";
 export interface CacheControlEphemeral {
   /** The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`: 5 minutes - `1h`: 1 hour Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for details. */
   ttl?: CacheControlEphemeralTtl | (string & {}) | undefined;
-  type: string;
+  type: CacheControlEphemeralType | (string & {});
 }
+export type RequestCharLocationCitationType = "char_location";
 export interface RequestCharLocationCitation {
   cited_text: string;
   document_index: number;
   document_title: string | null;
   end_char_index: number;
   start_char_index: number;
-  type: string;
+  type: RequestCharLocationCitationType;
 }
+export type RequestPageLocationCitationType = "page_location";
 export interface RequestPageLocationCitation {
   cited_text: string;
   document_index: number;
   document_title: string | null;
   end_page_number: number;
   start_page_number: number;
-  type: string;
+  type: RequestPageLocationCitationType;
 }
+export type RequestContentBlockLocationCitationType = "content_block_location";
 export interface RequestContentBlockLocationCitation {
   /** The full text of the cited block range, concatenated. Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns. */
   cited_text: string;
@@ -102,15 +108,17 @@ export interface RequestContentBlockLocationCitation {
   end_block_index: number;
   /** 0-based index of the first cited block in the source's `content` array. */
   start_block_index: number;
-  type: string;
+  type: RequestContentBlockLocationCitationType;
 }
+export type RequestWebSearchResultLocationCitationType = "web_search_result_location";
 export interface RequestWebSearchResultLocationCitation {
   cited_text: string;
   encrypted_index: string;
   title: string | null;
-  type: string;
+  type: RequestWebSearchResultLocationCitationType;
   url: string;
 }
+export type RequestSearchResultLocationCitationType = "search_result_location";
 export interface RequestSearchResultLocationCitation {
   /** The full text of the cited block range, concatenated. Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns. */
   cited_text: string;
@@ -122,7 +130,7 @@ export interface RequestSearchResultLocationCitation {
   /** 0-based index of the first cited block in the source's `content` array. */
   start_block_index: number;
   title: string | null;
-  type: string;
+  type: RequestSearchResultLocationCitationType;
 }
 export type RequestTextBlockCitationsItem =
   | RequestCharLocationCitation
@@ -131,26 +139,30 @@ export type RequestTextBlockCitationsItem =
   | RequestWebSearchResultLocationCitation
   | RequestSearchResultLocationCitation;
 export type RequestTextBlockCitationsList = Array<RequestTextBlockCitationsItem>;
+export type RequestTextBlockType = "text";
 export interface RequestTextBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   citations?: RequestTextBlockCitationsList | null | undefined;
   text: string;
-  type: string;
+  type: RequestTextBlockType;
 }
 export type Base64ImageSourceMediaType = "image/jpeg" | "image/png" | "image/gif" | "image/webp";
+export type Base64ImageSourceType = "base64";
 export interface Base64ImageSource {
   data: string;
   media_type: Base64ImageSourceMediaType | (string & {});
-  type: string;
+  type: Base64ImageSourceType;
 }
+export type URLImageSourceType = "url";
 export interface URLImageSource {
-  type: string;
+  type: URLImageSourceType;
   url: string;
 }
+export type FileImageSourceType = "file";
 export interface FileImageSource {
   file_id: string;
-  type: string;
+  type: FileImageSourceType;
 }
 export type RequestImageBlockSource = Base64ImageSource | URLImageSource | FileImageSource;
 /** What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately -- your image is never silently scaled down. */
@@ -160,38 +172,57 @@ export interface RequestImageTransformations {
   /** What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately -- your image is never silently scaled down. */
   oversized_image?: RequestImageTransformationsOversizedImage | (string & {}) | undefined;
 }
+export type RequestImageBlockType = "image";
 export interface RequestImageBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   source: RequestImageBlockSource;
   /** Configures the transformations the server applies to this image before the model observes it. Each key names a condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their default behavior, and an empty object is equivalent to omitting the field. */
   transformations?: RequestImageTransformations | null | undefined;
-  type: string;
+  type: RequestImageBlockType;
 }
 export interface RequestCitationsConfig {
   enabled?: boolean | undefined;
 }
+export type Base64PDFSourceMediaType = "application/pdf";
+export type Base64PDFSourceType = "base64";
 export interface Base64PDFSource {
   data: string;
-  media_type: string;
-  type: string;
+  media_type: Base64PDFSourceMediaType;
+  type: Base64PDFSourceType;
 }
-export type PlainTextSource = Base64PDFSource;
+export type PlainTextSourceMediaType = "text/plain";
+export type PlainTextSourceType = "text";
+export interface PlainTextSource {
+  data: string;
+  media_type: PlainTextSourceMediaType;
+  type: PlainTextSourceType;
+}
 export type ContentBlockSourceContentCase1Item = RequestTextBlock | RequestImageBlock;
 export type ContentBlockSourceContentCase1List = Array<ContentBlockSourceContentCase1Item>;
 export type ContentBlockSourceContent = string | ContentBlockSourceContentCase1List;
+export type ContentBlockSourceType = "content";
 export interface ContentBlockSource {
   content: ContentBlockSourceContent;
-  type: string;
+  type: ContentBlockSourceType;
 }
-export type URLPDFSource = URLImageSource;
-export type FileDocumentSource = FileImageSource;
+export type URLPDFSourceType = "url";
+export interface URLPDFSource {
+  type: URLPDFSourceType;
+  url: string;
+}
+export type FileDocumentSourceType = "file";
+export interface FileDocumentSource {
+  file_id: string;
+  type: FileDocumentSourceType;
+}
 export type RequestDocumentBlockSource =
   | Base64PDFSource
-  | Base64PDFSource
+  | PlainTextSource
   | ContentBlockSource
-  | URLImageSource
-  | FileImageSource;
+  | URLPDFSource
+  | FileDocumentSource;
+export type RequestDocumentBlockType = "document";
 export interface RequestDocumentBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
@@ -199,9 +230,10 @@ export interface RequestDocumentBlock {
   context?: string | null | undefined;
   source: RequestDocumentBlockSource;
   title?: string | null | undefined;
-  type: string;
+  type: RequestDocumentBlockType;
 }
 export type RequestSearchResultBlockContentList = Array<RequestTextBlock>;
+export type RequestSearchResultBlockType = "search_result";
 export interface RequestSearchResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
@@ -209,32 +241,41 @@ export interface RequestSearchResultBlock {
   content: RequestSearchResultBlockContentList;
   source: string;
   title: string;
-  type: string;
+  type: RequestSearchResultBlockType;
 }
+export type RequestThinkingBlockType = "thinking";
 export interface RequestThinkingBlock {
   /** The `signature` value of this thinking block, exactly as returned by the API in a previous response. Used to verify that the block was generated by Claude. Thinking blocks must be passed back unmodified and in their original order; a modified block results in a 400 `invalid_request_error`. */
   signature: string;
   /** The `thinking` text of this block as returned by the API. */
   thinking: string;
-  type: string;
+  type: RequestThinkingBlockType;
 }
+export type RequestRedactedThinkingBlockType = "redacted_thinking";
 export interface RequestRedactedThinkingBlock {
   /** The `data` value of this redacted thinking block, exactly as returned by the API in a previous response. Opaque and encrypted; pass it back unchanged. */
   data: string;
-  type: string;
+  type: RequestRedactedThinkingBlockType;
 }
+export type DirectCallerType = "direct";
 /** Tool invocation directly from the model. */
 export interface DirectCaller {
-  type: string;
+  type: DirectCallerType;
 }
+export type ServerToolCallerType = "code_execution_20250825";
 /** Tool invocation generated by a server-side tool. */
 export interface ServerToolCaller {
   tool_id: string;
-  type: string;
+  type: ServerToolCallerType;
 }
-export type ServerToolCaller20260120 = ServerToolCaller;
-export type RequestToolUseBlockCaller = DirectCaller | ServerToolCaller | ServerToolCaller;
+export type ServerToolCaller20260120Type = "code_execution_20260120";
+export interface ServerToolCaller20260120 {
+  tool_id: string;
+  type: ServerToolCaller20260120Type;
+}
+export type RequestToolUseBlockCaller = DirectCaller | ServerToolCaller | ServerToolCaller20260120;
 export type RequestToolUseBlockInputMap = { [key: string]: unknown | undefined };
+export type RequestToolUseBlockType = "tool_use";
 export interface RequestToolUseBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
@@ -244,29 +285,33 @@ export interface RequestToolUseBlock {
   name: string;
   /** For a toolset member tool_use, the toolset family this member belongs to. */
   toolset_name?: string | null | undefined;
-  type: string;
+  type: RequestToolUseBlockType;
 }
+export type RequestToolReferenceBlockType = "tool_reference";
 /** Tool reference block that can be included in tool_result content. */
 export interface RequestToolReferenceBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   tool_name: string;
-  type: string;
+  type: RequestToolReferenceBlockType;
 }
+export type BrowserStateChangeTabOpenedType = "tab_opened";
 /** A tab this call's execution opened that remains open at its end -- the creation delta of the `tabs` inventory, not an event log. Carries only the `tab_id`; the tab's `title` and `url` live on its `tabs` entry, which must include the same `tab_id`. A tab opened during a failed call gets no deferred `tab_opened`; it simply appears in the next result's `tabs` inventory. */
 export interface BrowserStateChangeTabOpened {
   /** The `tab_id` of the opened tab, present in `tabs`. */
   tab_id: string;
-  type: string;
+  type: BrowserStateChangeTabOpenedType;
 }
+export type BrowserStateChangeDownloadStartedType = "download_started";
 /** A file download that started during this call. */
 export interface BrowserStateChangeDownloadStarted {
   /** The caller-assigned identifier for this download, stable across the state changes reporting it. */
   download_id: string;
-  type: string;
+  type: BrowserStateChangeDownloadStartedType;
   /** The final post-redirect URL the download was served from. */
   url: string;
 }
+export type BrowserStateChangeDownloadCompletedType = "download_completed";
 /** A file download that finished during this call, reported with the same `download_id` as its `download_started` -- or without a prior `download_started`, when the download finished during the call that started it (at most one state change per `download_id` per result). */
 export interface BrowserStateChangeDownloadCompleted {
   /** The caller-assigned identifier for this download, stable across the state changes reporting it. */
@@ -275,17 +320,18 @@ export interface BrowserStateChangeDownloadCompleted {
   path?: string | null | undefined;
   /** The completed download's size. */
   size_bytes?: number | null | undefined;
-  type: string;
+  type: BrowserStateChangeDownloadCompletedType;
   /** The final post-redirect URL the download was served from. */
   url: string;
 }
+export type BrowserStateChangeDownloadFailedType = "download_failed";
 /** A file download that failed -- or was cancelled -- during this call. */
 export interface BrowserStateChangeDownloadFailed {
   /** The caller-assigned identifier for this download, stable across the state changes reporting it. */
   download_id: string;
   /** The failure or cancellation detail, when known. */
   error?: string | null | undefined;
-  type: string;
+  type: BrowserStateChangeDownloadFailedType;
   /** The final post-redirect URL the download was served from. */
   url: string;
 }
@@ -309,6 +355,7 @@ export interface BrowserStateTabEntry {
 }
 /** All tabs open in the browser after this call -- the full inventory, not a delta. May be empty. Whenever non-empty, exactly one entry carries `active: true`. */
 export type RequestBrowserStateBlockTabsList = Array<BrowserStateTabEntry>;
+export type RequestBrowserStateBlockType = "browser_state";
 /** The caller's browser state after a browser toolset member call -- the full inventory of open tabs, which tab is active, and any side effects (tabs opened, download state changes) the call produced. At most one per `tool_result`, only on a non-error result answering a browser toolset member `tool_use`. The server renders the model-visible text from it; the model never sees the raw fields. */
 export interface RequestBrowserStateBlock {
   /** Create a cache control breakpoint at this content block. */
@@ -317,7 +364,7 @@ export interface RequestBrowserStateBlock {
   state_changes?: RequestBrowserStateBlockStateChangesList | null | undefined;
   /** All tabs open in the browser after this call -- the full inventory, not a delta. May be empty. Whenever non-empty, exactly one entry carries `active: true`. */
   tabs: RequestBrowserStateBlockTabsList;
-  type: string;
+  type: RequestBrowserStateBlockType;
 }
 export type RequestToolResultBlockContentCase1Item =
   | RequestTextBlock
@@ -330,6 +377,7 @@ export type RequestToolResultBlockContentCase1List = Array<RequestToolResultBloc
 export type RequestToolResultBlockContent = string | RequestToolResultBlockContentCase1List;
 /** The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise. */
 export type RequestToolResultBlockStatus = "running" | "completed" | "failed";
+export type RequestToolResultBlockType = "tool_result";
 export interface RequestToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
@@ -340,9 +388,12 @@ export interface RequestToolResultBlock {
   tool_use_id: string;
   /** For a toolset member tool_result, the toolset family of the paired tool_use. */
   toolset_name?: string | null | undefined;
-  type: string;
+  type: RequestToolResultBlockType;
 }
-export type RequestServerToolUseBlockCaller = DirectCaller | ServerToolCaller | ServerToolCaller;
+export type RequestServerToolUseBlockCaller =
+  | DirectCaller
+  | ServerToolCaller
+  | ServerToolCaller20260120;
 export type RequestServerToolUseBlockInputMap = { [key: string]: unknown | undefined };
 export type RequestServerToolUseBlockName =
   | "web_search"
@@ -352,6 +403,7 @@ export type RequestServerToolUseBlockName =
   | "text_editor_code_execution"
   | "tool_search_tool_regex"
   | "tool_search_tool_bm25";
+export type RequestServerToolUseBlockType = "server_tool_use";
 export interface RequestServerToolUseBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
@@ -359,17 +411,18 @@ export interface RequestServerToolUseBlock {
   id: string;
   input: RequestServerToolUseBlockInputMap;
   name: RequestServerToolUseBlockName | (string & {});
-  type: string;
+  type: RequestServerToolUseBlockType;
 }
 export type RequestWebSearchToolResultBlockCaller =
   | DirectCaller
   | ServerToolCaller
-  | ServerToolCaller;
+  | ServerToolCaller20260120;
+export type RequestWebSearchResultBlockType = "web_search_result";
 export interface RequestWebSearchResultBlock {
   encrypted_content: string;
   page_age?: string | null | undefined;
   title: string;
-  type: string;
+  type: RequestWebSearchResultBlockType | (string & {});
   url: string;
 }
 export type RequestWebSearchToolResultBlockContentCase0List = Array<RequestWebSearchResultBlock>;
@@ -380,25 +433,27 @@ export type WebSearchToolResultErrorCode =
   | "too_many_requests"
   | "query_too_long"
   | "request_too_large";
+export type RequestWebSearchToolResultErrorType = "web_search_tool_result_error";
 export interface RequestWebSearchToolResultError {
   error_code: WebSearchToolResultErrorCode | (string & {});
-  type: string;
+  type: RequestWebSearchToolResultErrorType;
 }
 export type RequestWebSearchToolResultBlockContent =
   | RequestWebSearchToolResultBlockContentCase0List
   | RequestWebSearchToolResultError;
+export type RequestWebSearchToolResultBlockType = "web_search_tool_result";
 export interface RequestWebSearchToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   caller?: RequestWebSearchToolResultBlockCaller | undefined;
   content: RequestWebSearchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: RequestWebSearchToolResultBlockType;
 }
 export type RequestWebFetchToolResultBlockCaller =
   | DirectCaller
   | ServerToolCaller
-  | ServerToolCaller;
+  | ServerToolCaller20260120;
 export type WebFetchToolResultErrorCode =
   | "invalid_tool_input"
   | "url_too_long"
@@ -410,66 +465,78 @@ export type WebFetchToolResultErrorCode =
   | "max_uses_exceeded"
   | "unavailable"
   | "content_too_large";
+export type RequestWebFetchToolResultErrorType = "web_fetch_tool_result_error";
 export interface RequestWebFetchToolResultError {
   error_code: WebFetchToolResultErrorCode | (string & {});
-  type: string;
+  type: RequestWebFetchToolResultErrorType;
 }
+export type RequestWebFetchResultBlockType = "web_fetch_result";
 export interface RequestWebFetchResultBlock {
   content: RequestDocumentBlock;
   /** ISO 8601 timestamp when the content was retrieved */
   retrieved_at?: string | null | undefined;
-  type: string;
+  type: RequestWebFetchResultBlockType;
   /** Fetched content URL */
   url: string;
 }
 export type RequestWebFetchToolResultBlockContent =
   | RequestWebFetchToolResultError
   | RequestWebFetchResultBlock;
+export type RequestWebFetchToolResultBlockType = "web_fetch_tool_result";
 export interface RequestWebFetchToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   caller?: RequestWebFetchToolResultBlockCaller | undefined;
   content: RequestWebFetchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: RequestWebFetchToolResultBlockType;
 }
 export type CodeExecutionToolResultErrorCode =
   | "invalid_tool_input"
   | "unavailable"
   | "too_many_requests"
   | "execution_time_exceeded";
+export type RequestCodeExecutionToolResultErrorType = "code_execution_tool_result_error";
 export interface RequestCodeExecutionToolResultError {
   error_code: CodeExecutionToolResultErrorCode | (string & {});
-  type: string;
+  type: RequestCodeExecutionToolResultErrorType;
 }
-export type RequestCodeExecutionOutputBlock = FileImageSource;
-export type RequestCodeExecutionResultBlockContentList = Array<FileImageSource>;
+export type RequestCodeExecutionOutputBlockType = "code_execution_output";
+export interface RequestCodeExecutionOutputBlock {
+  file_id: string;
+  type: RequestCodeExecutionOutputBlockType | (string & {});
+}
+export type RequestCodeExecutionResultBlockContentList = Array<RequestCodeExecutionOutputBlock>;
+export type RequestCodeExecutionResultBlockType = "code_execution_result";
 export interface RequestCodeExecutionResultBlock {
   content: RequestCodeExecutionResultBlockContentList;
   return_code: number;
   stderr: string;
   stdout: string;
-  type: string;
+  type: RequestCodeExecutionResultBlockType;
 }
-export type RequestEncryptedCodeExecutionResultBlockContentList = Array<FileImageSource>;
+export type RequestEncryptedCodeExecutionResultBlockContentList =
+  Array<RequestCodeExecutionOutputBlock>;
+export type RequestEncryptedCodeExecutionResultBlockType = "encrypted_code_execution_result";
 /** The output and exit code of Python code that Claude ran with the code execution tool, with standard output in encrypted form, sent back in a later request. */
 export interface RequestEncryptedCodeExecutionResultBlock {
   content: RequestEncryptedCodeExecutionResultBlockContentList;
   encrypted_stdout: string;
   return_code: number;
   stderr: string;
-  type: string;
+  type: RequestEncryptedCodeExecutionResultBlockType;
 }
 export type RequestCodeExecutionToolResultBlockContent =
   | RequestCodeExecutionToolResultError
   | RequestCodeExecutionResultBlock
   | RequestEncryptedCodeExecutionResultBlock;
+export type RequestCodeExecutionToolResultBlockType = "code_execution_tool_result";
 export interface RequestCodeExecutionToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   content: RequestCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: RequestCodeExecutionToolResultBlockType;
 }
 export type BashCodeExecutionToolResultErrorCode =
   | "invalid_tool_input"
@@ -477,28 +544,36 @@ export type BashCodeExecutionToolResultErrorCode =
   | "too_many_requests"
   | "execution_time_exceeded"
   | "output_file_too_large";
+export type RequestBashCodeExecutionToolResultErrorType = "bash_code_execution_tool_result_error";
 export interface RequestBashCodeExecutionToolResultError {
   error_code: BashCodeExecutionToolResultErrorCode | (string & {});
-  type: string;
+  type: RequestBashCodeExecutionToolResultErrorType;
 }
-export type RequestBashCodeExecutionOutputBlock = FileImageSource;
-export type RequestBashCodeExecutionResultBlockContentList = Array<FileImageSource>;
+export type RequestBashCodeExecutionOutputBlockType = "bash_code_execution_output";
+export interface RequestBashCodeExecutionOutputBlock {
+  file_id: string;
+  type: RequestBashCodeExecutionOutputBlockType | (string & {});
+}
+export type RequestBashCodeExecutionResultBlockContentList =
+  Array<RequestBashCodeExecutionOutputBlock>;
+export type RequestBashCodeExecutionResultBlockType = "bash_code_execution_result";
 export interface RequestBashCodeExecutionResultBlock {
   content: RequestBashCodeExecutionResultBlockContentList;
   return_code: number;
   stderr: string;
   stdout: string;
-  type: string;
+  type: RequestBashCodeExecutionResultBlockType;
 }
 export type RequestBashCodeExecutionToolResultBlockContent =
   | RequestBashCodeExecutionToolResultError
   | RequestBashCodeExecutionResultBlock;
+export type RequestBashCodeExecutionToolResultBlockType = "bash_code_execution_tool_result";
 export interface RequestBashCodeExecutionToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   content: RequestBashCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: RequestBashCodeExecutionToolResultBlockType;
 }
 export type TextEditorCodeExecutionToolResultErrorCode =
   | "invalid_tool_input"
@@ -506,77 +581,91 @@ export type TextEditorCodeExecutionToolResultErrorCode =
   | "too_many_requests"
   | "execution_time_exceeded"
   | "file_not_found";
+export type RequestTextEditorCodeExecutionToolResultErrorType =
+  "text_editor_code_execution_tool_result_error";
 export interface RequestTextEditorCodeExecutionToolResultError {
   error_code: TextEditorCodeExecutionToolResultErrorCode | (string & {});
   error_message?: string | null | undefined;
-  type: string;
+  type: RequestTextEditorCodeExecutionToolResultErrorType;
 }
 export type RequestTextEditorCodeExecutionViewResultBlockFileType = "text" | "image" | "pdf";
+export type RequestTextEditorCodeExecutionViewResultBlockType =
+  "text_editor_code_execution_view_result";
 export interface RequestTextEditorCodeExecutionViewResultBlock {
   content: string;
   file_type: RequestTextEditorCodeExecutionViewResultBlockFileType | (string & {});
   num_lines?: number | null | undefined;
   start_line?: number | null | undefined;
   total_lines?: number | null | undefined;
-  type: string;
+  type: RequestTextEditorCodeExecutionViewResultBlockType;
 }
+export type RequestTextEditorCodeExecutionCreateResultBlockType =
+  "text_editor_code_execution_create_result";
 export interface RequestTextEditorCodeExecutionCreateResultBlock {
   is_file_update: boolean;
-  type: string;
+  type: RequestTextEditorCodeExecutionCreateResultBlockType;
 }
 export type RequestTextEditorCodeExecutionStrReplaceResultBlockLinesList = Array<string>;
+export type RequestTextEditorCodeExecutionStrReplaceResultBlockType =
+  "text_editor_code_execution_str_replace_result";
 export interface RequestTextEditorCodeExecutionStrReplaceResultBlock {
   lines?: RequestTextEditorCodeExecutionStrReplaceResultBlockLinesList | null | undefined;
   new_lines?: number | null | undefined;
   new_start?: number | null | undefined;
   old_lines?: number | null | undefined;
   old_start?: number | null | undefined;
-  type: string;
+  type: RequestTextEditorCodeExecutionStrReplaceResultBlockType;
 }
 export type RequestTextEditorCodeExecutionToolResultBlockContent =
   | RequestTextEditorCodeExecutionToolResultError
   | RequestTextEditorCodeExecutionViewResultBlock
   | RequestTextEditorCodeExecutionCreateResultBlock
   | RequestTextEditorCodeExecutionStrReplaceResultBlock;
+export type RequestTextEditorCodeExecutionToolResultBlockType =
+  "text_editor_code_execution_tool_result";
 export interface RequestTextEditorCodeExecutionToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   content: RequestTextEditorCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: RequestTextEditorCodeExecutionToolResultBlockType;
 }
 export type ToolSearchToolResultErrorCode =
   | "invalid_tool_input"
   | "unavailable"
   | "too_many_requests"
   | "execution_time_exceeded";
+export type RequestToolSearchToolResultErrorType = "tool_search_tool_result_error";
 export interface RequestToolSearchToolResultError {
   error_code: ToolSearchToolResultErrorCode | (string & {});
   error_message?: string | null | undefined;
-  type: string;
+  type: RequestToolSearchToolResultErrorType;
 }
 export type RequestToolSearchToolSearchResultBlockToolReferencesList =
   Array<RequestToolReferenceBlock>;
+export type RequestToolSearchToolSearchResultBlockType = "tool_search_tool_search_result";
 export interface RequestToolSearchToolSearchResultBlock {
   tool_references: RequestToolSearchToolSearchResultBlockToolReferencesList;
-  type: string;
+  type: RequestToolSearchToolSearchResultBlockType;
 }
 export type RequestToolSearchToolResultBlockContent =
   | RequestToolSearchToolResultError
   | RequestToolSearchToolSearchResultBlock;
+export type RequestToolSearchToolResultBlockType = "tool_search_tool_result";
 export interface RequestToolSearchToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   content: RequestToolSearchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: RequestToolSearchToolResultBlockType;
 }
+export type RequestContainerUploadBlockType = "container_upload";
 /** A content block that represents a file to be uploaded to the container Files uploaded via this block will be available in the container's input directory. */
 export interface RequestContainerUploadBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   file_id: string;
-  type: string;
+  type: RequestContainerUploadBlockType;
 }
 export type InputContentBlock =
   | RequestTextBlock
@@ -597,18 +686,24 @@ export type InputContentBlock =
   | RequestContainerUploadBlock;
 export type InputMessageContentCase1List = Array<InputContentBlock>;
 export type InputMessageContent = string | InputMessageContentCase1List;
+export type UserInputMessageRole = "user";
 export interface UserInputMessage {
   content: InputMessageContent;
-  role: string;
+  role: UserInputMessageRole;
 }
-export type AssistantInputMessage = UserInputMessage;
+export type AssistantInputMessageRole = "assistant";
+export interface AssistantInputMessage {
+  content: InputMessageContent;
+  role: AssistantInputMessageRole;
+}
 export type SystemInputMessageContentCase1List = Array<RequestTextBlock>;
 export type SystemInputMessageContent = string | SystemInputMessageContentCase1List;
+export type SystemInputMessageRole = "system";
 export interface SystemInputMessage {
   content: SystemInputMessageContent;
-  role: string;
+  role: SystemInputMessageRole;
 }
-export type InputMessageUnion = UserInputMessage | UserInputMessage | SystemInputMessage;
+export type InputMessageUnion = UserInputMessage | AssistantInputMessage | SystemInputMessage;
 /** Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your request will be combined into a single turn. Each input message must be an object with a `role` and `content`. You can specify a single `user`-role message, or you can include multiple `user` and `assistant` messages. If the final message uses the `assistant` role, the response content will continue immediately from the content in that message. This can be used to constrain part of the model's response. This is called prefill. On models that don't support prefill, creating a message that ends with a partial `assistant` response returns a 400 error. See [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported). Example with a single `user` message: ```json [{"role": "user", "content": "Hello, Claude"}] ``` Example with multiple conversational turns: ```json [ {"role": "user", "content": "Hello there."}, {"role": "assistant", "content": "Hi, I'm Claude. How can I help you?"}, {"role": "user", "content": "Can you explain LLMs in plain English?"}, ] ``` Example with a partially-filled response from Claude, for models that support prefill: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("}, ] ``` Each input message `content` may be either a single `string` or an array of content blocks, where each block has a specific `type`. Using a `string` for `content` is shorthand for an array of one content block of type `"text"`. The following input messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello, Claude"}]} ``` See [input examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). Note that if you want to include a [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role), you can use the top-level `system` parameter. There is a limit of 100,000 messages in a single request. */
 export type CountMessageTokensRequestMessagesList = Array<InputMessageUnion>;
 /** The model that will complete your prompt. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
@@ -639,10 +734,11 @@ export type Model =
 export type EffortLevel = "low" | "medium" | "high" | "xhigh" | "max";
 /** The JSON schema of the format */
 export type JsonOutputFormatSchemaMap = { [key: string]: unknown | undefined };
+export type JsonOutputFormatType = "json_schema";
 export interface JsonOutputFormat {
   /** The JSON schema of the format */
   schema: JsonOutputFormatSchemaMap;
-  type: string;
+  type: JsonOutputFormatType | (string & {});
 }
 export interface OutputConfig {
   /** How much effort the model should put into its response. Higher effort levels may result in more thorough analysis but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or `max`. */
@@ -655,56 +751,72 @@ export type CountMessageTokensRequestSystemCase1List = Array<RequestTextBlock>;
 /** System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role). */
 export type CountMessageTokensRequestSystem = string | CountMessageTokensRequestSystemCase1List;
 export type ThinkingDisplayMode = "summarized" | "omitted";
+export type ThinkingConfigEnabledType = "enabled";
 export interface ThinkingConfigEnabled {
   /** Determines how many tokens Claude can use for its internal reasoning process. Larger budgets can enable more thorough analysis for complex problems, improving response quality. Must be >=1024 and less than `max_tokens`. See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for details. */
   budget_tokens: number;
   /** Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display). */
   display?: ThinkingDisplayMode | (string & {}) | null | undefined;
-  type: string;
+  type: ThinkingConfigEnabledType;
 }
-export type ThinkingConfigDisabled = DirectCaller;
-export type ThinkingConfigBetweenTools = DirectCaller;
+export type ThinkingConfigDisabledType = "disabled";
+export interface ThinkingConfigDisabled {
+  type: ThinkingConfigDisabledType;
+}
+export type ThinkingConfigBetweenToolsType = "between_tools";
+export interface ThinkingConfigBetweenTools {
+  type: ThinkingConfigBetweenToolsType;
+}
+export type ThinkingConfigAdaptiveType = "adaptive";
 export interface ThinkingConfigAdaptive {
   /** Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display). */
   display?: ThinkingDisplayMode | (string & {}) | null | undefined;
-  type: string;
+  type: ThinkingConfigAdaptiveType;
 }
 /** Configuration for Claude's thinking. With `{"type": "adaptive"}`, Claude decides when and how much to think. With `{"type": "enabled"}` (manual extended thinking), you set a `budget_tokens` of at least 1,024. Thinking tokens count toward your `max_tokens` limit. Which `type` values are accepted, and what happens when you omit `thinking`, depend on the model. See [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking) for each model's behavior. */
 export type ThinkingConfigParam =
   | ThinkingConfigEnabled
-  | DirectCaller
-  | DirectCaller
+  | ThinkingConfigDisabled
+  | ThinkingConfigBetweenTools
   | ThinkingConfigAdaptive;
+export type ToolChoiceAutoType = "auto";
 /** The model will automatically decide whether to use tools. */
 export interface ToolChoiceAuto {
   /** Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output at most one tool use. */
   disable_parallel_tool_use?: boolean | undefined;
-  type: string;
+  type: ToolChoiceAutoType;
 }
+export type ToolChoiceAnyType = "any";
 /** The model will use any available tools. */
 export interface ToolChoiceAny {
   /** Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one tool use. */
   disable_parallel_tool_use?: boolean | undefined;
-  type: string;
+  type: ToolChoiceAnyType;
 }
+export type ToolChoiceToolType = "tool";
 /** The model will use the specified tool with `tool_choice.name`. */
 export interface ToolChoiceTool {
   /** Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one tool use. */
   disable_parallel_tool_use?: boolean | undefined;
   /** The name of the tool to use. */
   name: string;
-  type: string;
+  type: ToolChoiceToolType;
 }
+export type ToolChoiceNoneType = "none";
 /** The model will not be allowed to use tools. */
-export type ToolChoiceNone = DirectCaller;
+export interface ToolChoiceNone {
+  type: ToolChoiceNoneType;
+}
 /** How the model should use the provided tools. The model can use a specific tool, any available tool, decide by itself, or not use tools at all. */
-export type ToolChoice = ToolChoiceAuto | ToolChoiceAny | ToolChoiceTool | DirectCaller;
+export type ToolChoice = ToolChoiceAuto | ToolChoiceAny | ToolChoiceTool | ToolChoiceNone;
+export type ToolType = "custom";
 export type InputSchemaPropertiesMap = { [key: string]: unknown | undefined };
 export type InputSchemaRequiredList = Array<string>;
+export type InputSchemaType = "object";
 export interface InputSchema {
   properties?: InputSchemaPropertiesMap | null | undefined;
   required?: InputSchemaRequiredList | null | undefined;
-  type: string;
+  type: InputSchemaType | (string & {});
   [key: string]: unknown;
 }
 /** Specifies who can invoke a tool. Values: direct: The model can call this tool directly. code_execution_20250825: The tool can be called from the code execution environment (v1). code_execution_20260120: The tool can be called from the code execution environment (v2 with persistence). code_execution_20260521: The tool can be called from the code execution environment (v2 with persistence). */
@@ -717,7 +829,7 @@ export type ToolAllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type ToolInputExamplesItemMap = { [key: string]: unknown | undefined };
 export type ToolInputExamplesList = Array<ToolInputExamplesItemMap>;
 export interface Tool {
-  type?: string | null | undefined;
+  type?: ToolType | (string & {}) | null | undefined;
   /** Description of what this tool does. Tool descriptions should be as detailed as possible. The more information that the model has about what the tool is and how to use it, the better it will perform. You can use natural language descriptions to reinforce important aspects of the tool input JSON schema. */
   description?: string | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
@@ -738,6 +850,9 @@ export interface Tool {
 export type BashTool20250124AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type BashTool20250124InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type BashTool20250124InputExamplesList = Array<BashTool20250124InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BashTool20250124Name = "bash";
+export type BashTool20250124Type = "bash_20250124";
 export interface BashTool20250124 {
   allowed_callers?: BashTool20250124AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -746,12 +861,15 @@ export interface BashTool20250124 {
   defer_loading?: boolean | undefined;
   input_examples?: BashTool20250124InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BashTool20250124Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BashTool20250124Type;
 }
 export type CodeExecutionTool20250522AllowedCallersList = Array<AllowedCaller | (string & {})>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type CodeExecutionTool20250522Name = "code_execution";
+export type CodeExecutionTool20250522Type = "code_execution_20250522";
 export interface CodeExecutionTool20250522 {
   allowed_callers?: CodeExecutionTool20250522AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -759,12 +877,15 @@ export interface CodeExecutionTool20250522 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: CodeExecutionTool20250522Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: CodeExecutionTool20250522Type;
 }
 export type CodeExecutionTool20250825AllowedCallersList = Array<AllowedCaller | (string & {})>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type CodeExecutionTool20250825Name = "code_execution";
+export type CodeExecutionTool20250825Type = "code_execution_20250825";
 export interface CodeExecutionTool20250825 {
   allowed_callers?: CodeExecutionTool20250825AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -772,12 +893,15 @@ export interface CodeExecutionTool20250825 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: CodeExecutionTool20250825Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: CodeExecutionTool20250825Type;
 }
 export type CodeExecutionTool20260120AllowedCallersList = Array<AllowedCaller | (string & {})>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type CodeExecutionTool20260120Name = "code_execution";
+export type CodeExecutionTool20260120Type = "code_execution_20260120";
 /** A `tools` entry for the code execution tool, version `code_execution_20260120`. It adds REPL state persistence to version `code_execution_20250825`. REPL state persistence applies with programmatic tool calling. With it, the Python interpreter state, such as variable bindings, persists across requests that reuse the container. See the [code execution tool guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#tool-versions) to learn what each tool version adds. */
 export interface CodeExecutionTool20260120 {
   allowed_callers?: CodeExecutionTool20260120AllowedCallersList | undefined;
@@ -786,12 +910,15 @@ export interface CodeExecutionTool20260120 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: CodeExecutionTool20260120Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: CodeExecutionTool20260120Type;
 }
 export type CodeExecutionTool20260521AllowedCallersList = Array<AllowedCaller | (string & {})>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type CodeExecutionTool20260521Name = "code_execution";
+export type CodeExecutionTool20260521Type = "code_execution_20260521";
 /** Code execution tool with REPL state persistence. */
 export interface CodeExecutionTool20260521 {
   allowed_callers?: CodeExecutionTool20260521AllowedCallersList | undefined;
@@ -800,10 +927,10 @@ export interface CodeExecutionTool20260521 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: CodeExecutionTool20260521Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: CodeExecutionTool20260521Type;
 }
 /** ``close_tab``'s config overrides. */
 export interface BrowserCloseTabConfig {
@@ -906,17 +1033,21 @@ export interface BrowserToolsetConfigs {
   wait?: BrowserCloseTabConfig | null | undefined;
   zoom?: BrowserCloseTabConfig | null | undefined;
 }
+export type BrowserToolset20260801Type = "browser_toolset_20260801";
 /** The browser toolset: a single ``tools[]`` entry (carrying no ``name``) that declares the browser tool family. The model is served the family's tool with any members disabled via ``configs`` removed from its schema. */
 export interface BrowserToolset20260801 {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   /** Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent. */
   configs?: BrowserToolsetConfigs | null | undefined;
-  type: string;
+  type: BrowserToolset20260801Type;
 }
 export type MemoryTool20250818AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type MemoryTool20250818InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type MemoryTool20250818InputExamplesList = Array<MemoryTool20250818InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type MemoryTool20250818Name = "memory";
+export type MemoryTool20250818Type = "memory_20250818";
 export interface MemoryTool20250818 {
   allowed_callers?: MemoryTool20250818AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -925,10 +1056,10 @@ export interface MemoryTool20250818 {
   defer_loading?: boolean | undefined;
   input_examples?: MemoryTool20250818InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: MemoryTool20250818Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: MemoryTool20250818Type;
 }
 /** ``cursor_position``'s config overrides. */
 export type ComputerCursorPositionConfig = BrowserCloseTabConfig;
@@ -984,17 +1115,21 @@ export interface ComputerToolsetConfigs {
   wait?: BrowserCloseTabConfig | null | undefined;
   zoom?: BrowserCloseTabConfig | null | undefined;
 }
+export type ComputerToolset20260801Type = "computer_toolset_20260801";
 /** The computer toolset: a single ``tools[]`` entry (carrying no ``name``) that declares the computer tool family. The model is served the family's tool with any members disabled via ``configs`` removed from its schema. Every member is enabled by default, zoom included. The single-tool options ``display_number`` and ``enable_zoom`` are not fields of a toolset entry -- it carries only ``type``, ``configs``, and ``cache_control``; zoom is controlled via ``configs.zoom.enabled``. */
 export interface ComputerToolset20260801 {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   /** Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent. */
   configs?: ComputerToolsetConfigs | null | undefined;
-  type: string;
+  type: ComputerToolset20260801Type;
 }
 export type TextEditor20250124AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type TextEditor20250124InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type TextEditor20250124InputExamplesList = Array<TextEditor20250124InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type TextEditor20250124Name = "str_replace_editor";
+export type TextEditor20250124Type = "text_editor_20250124";
 export interface TextEditor20250124 {
   allowed_callers?: TextEditor20250124AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1003,14 +1138,17 @@ export interface TextEditor20250124 {
   defer_loading?: boolean | undefined;
   input_examples?: TextEditor20250124InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: TextEditor20250124Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: TextEditor20250124Type;
 }
 export type TextEditor20250429AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type TextEditor20250429InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type TextEditor20250429InputExamplesList = Array<TextEditor20250429InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type TextEditor20250429Name = "str_replace_based_edit_tool";
+export type TextEditor20250429Type = "text_editor_20250429";
 export interface TextEditor20250429 {
   allowed_callers?: TextEditor20250429AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1019,14 +1157,17 @@ export interface TextEditor20250429 {
   defer_loading?: boolean | undefined;
   input_examples?: TextEditor20250429InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: TextEditor20250429Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: TextEditor20250429Type;
 }
 export type TextEditor20250728AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type TextEditor20250728InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type TextEditor20250728InputExamplesList = Array<TextEditor20250728InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type TextEditor20250728Name = "str_replace_based_edit_tool";
+export type TextEditor20250728Type = "text_editor_20250728";
 export interface TextEditor20250728 {
   allowed_callers?: TextEditor20250728AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1037,14 +1178,18 @@ export interface TextEditor20250728 {
   /** Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file. */
   max_characters?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: TextEditor20250728Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: TextEditor20250728Type;
 }
 export type WebSearchTool20250305AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type WebSearchTool20250305AllowedDomainsList = Array<string>;
 export type WebSearchTool20250305BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type WebSearchTool20250305Name = "web_search";
+export type WebSearchTool20250305Type = "web_search_20250305";
+export type UserLocationType = "approximate";
 export interface UserLocation {
   /** The city of the user. */
   city?: string | null | undefined;
@@ -1054,7 +1199,7 @@ export interface UserLocation {
   region?: string | null | undefined;
   /** The [IANA timezone](https://nodatime.org/TimeZones) of the user. */
   timezone?: string | null | undefined;
-  type: string;
+  type: UserLocationType | (string & {});
 }
 export interface WebSearchTool20250305 {
   allowed_callers?: WebSearchTool20250305AllowedCallersList | undefined;
@@ -1069,51 +1214,63 @@ export interface WebSearchTool20250305 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: WebSearchTool20250305Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: WebSearchTool20250305Type;
   /** Parameters for the user's location. Used to provide more relevant search results. */
   user_location?: UserLocation | null | undefined;
 }
 export type WebFetchTool20250910AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type WebFetchTool20250910AllowedDomainsList = Array<string>;
 export type WebFetchTool20250910BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type WebFetchTool20250910Name = "web_fetch";
+export type WebFetchTool20250910Type = "web_fetch_20250910";
+export type WebFetchUrlSourceAllType = "all";
 /** The ``url_sources`` variant under which a source contributes in full: every result of the tool filter's source, or all user input. */
-export type WebFetchUrlSourceAll = DirectCaller;
+export interface WebFetchUrlSourceAll {
+  type: WebFetchUrlSourceAllType;
+}
+export type WebFetchUrlSourceNoneType = "none";
 /** The ``url_sources`` variant under which a source contributes nothing: no result of the tool filter's source, or no user input. */
-export type WebFetchUrlSourceNone = DirectCaller;
+export interface WebFetchUrlSourceNone {
+  type: WebFetchUrlSourceNoneType;
+}
+export type WebFetchUrlSourceToolReferenceType = "tool_reference";
 /** One entry of a tool filter's ``tools``: it must name a tool declared in this request's ``tools[]``. */
 export interface WebFetchUrlSourceToolReference {
   name: string;
-  type: string;
+  type: WebFetchUrlSourceToolReferenceType | (string & {});
 }
 export type WebFetchUrlSourceOnlyToolsList = Array<WebFetchUrlSourceToolReference>;
+export type WebFetchUrlSourceOnlyType = "only";
 /** The tool filter variant under which only the named tools' results contribute. */
 export interface WebFetchUrlSourceOnly {
   tools: WebFetchUrlSourceOnlyToolsList;
-  type: string;
+  type: WebFetchUrlSourceOnlyType;
 }
 export type WebFetchUrlSourceExceptToolsList = Array<WebFetchUrlSourceToolReference>;
+export type WebFetchUrlSourceExceptType = "except";
 /** The tool filter variant under which every result but the named tools' contributes. */
 export interface WebFetchUrlSourceExcept {
   tools: WebFetchUrlSourceExceptToolsList;
-  type: string;
+  type: WebFetchUrlSourceExceptType;
 }
 /** Which client tools' results contribute fetchable URLs: "all", "none", or an only or except list of client tool names from tools[]. */
 export type WebFetchUrlSourcesClientToolResults =
-  | DirectCaller
-  | DirectCaller
+  | WebFetchUrlSourceAll
+  | WebFetchUrlSourceNone
   | WebFetchUrlSourceOnly
   | WebFetchUrlSourceExcept;
 /** Which server tools' results contribute fetchable URLs: "all", "none", or an only or except list of server tool names from tools[]; only web_search and web_fetch results ever contribute. */
 export type WebFetchUrlSourcesServerToolResults =
-  | DirectCaller
-  | DirectCaller
+  | WebFetchUrlSourceAll
+  | WebFetchUrlSourceNone
   | WebFetchUrlSourceOnly
   | WebFetchUrlSourceExcept;
 /** Whether URLs in user messages are fetchable: "all" or "none". */
-export type WebFetchUrlSourcesUserInput = DirectCaller | DirectCaller;
+export type WebFetchUrlSourcesUserInput = WebFetchUrlSourceAll | WebFetchUrlSourceNone;
 /** Which sources contribute to the set of URLs web fetch may fetch. Each key is a tagged variant: ``user_input`` is ``all`` or ``none``; the two tool filters are ``all``, ``none``, ``only`` (only the named tools' results) or ``except`` (every result but the named tools'). A named tool must be declared in this request's ``tools[]``. */
 export interface WebFetchUrlSources {
   /** Which client tools' results contribute fetchable URLs: "all", "none", or an only or except list of client tool names from tools[]. */
@@ -1140,16 +1297,19 @@ export interface WebFetchTool20250910 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: WebFetchTool20250910Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: WebFetchTool20250910Type;
   /** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source. */
   url_sources?: WebFetchUrlSources | null | undefined;
 }
 export type WebSearchTool20260209AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type WebSearchTool20260209AllowedDomainsList = Array<string>;
 export type WebSearchTool20260209BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type WebSearchTool20260209Name = "web_search";
+export type WebSearchTool20260209Type = "web_search_20260209";
 export interface WebSearchTool20260209 {
   allowed_callers?: WebSearchTool20260209AllowedCallersList | undefined;
   /** If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`. */
@@ -1163,16 +1323,19 @@ export interface WebSearchTool20260209 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: WebSearchTool20260209Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: WebSearchTool20260209Type;
   /** Parameters for the user's location. Used to provide more relevant search results. */
   user_location?: UserLocation | null | undefined;
 }
 export type WebFetchTool20260209AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type WebFetchTool20260209AllowedDomainsList = Array<string>;
 export type WebFetchTool20260209BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type WebFetchTool20260209Name = "web_fetch";
+export type WebFetchTool20260209Type = "web_fetch_20260209";
 export interface WebFetchTool20260209 {
   allowed_callers?: WebFetchTool20260209AllowedCallersList | undefined;
   /** List of domains to allow fetching from */
@@ -1190,16 +1353,19 @@ export interface WebFetchTool20260209 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: WebFetchTool20260209Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: WebFetchTool20260209Type;
   /** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source. */
   url_sources?: WebFetchUrlSources | null | undefined;
 }
 export type WebFetchTool20260309AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type WebFetchTool20260309AllowedDomainsList = Array<string>;
 export type WebFetchTool20260309BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type WebFetchTool20260309Name = "web_fetch";
+export type WebFetchTool20260309Type = "web_fetch_20260309";
 /** Web fetch tool with use_cache parameter for bypassing cached content. */
 export interface WebFetchTool20260309 {
   allowed_callers?: WebFetchTool20260309AllowedCallersList | undefined;
@@ -1218,10 +1384,10 @@ export interface WebFetchTool20260309 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: WebFetchTool20260309Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: WebFetchTool20260309Type;
   /** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source. */
   url_sources?: WebFetchUrlSources | null | undefined;
   /** Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources. */
@@ -1230,8 +1396,11 @@ export interface WebFetchTool20260309 {
 export type WebSearchTool20260318AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type WebSearchTool20260318AllowedDomainsList = Array<string>;
 export type WebSearchTool20260318BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type WebSearchTool20260318Name = "web_search";
 /** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. */
 export type WebSearchTool20260318ResponseInclusion = "full" | "excluded";
+export type WebSearchTool20260318Type = "web_search_20260318";
 export interface WebSearchTool20260318 {
   allowed_callers?: WebSearchTool20260318AllowedCallersList | undefined;
   /** If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`. */
@@ -1245,20 +1414,23 @@ export interface WebSearchTool20260318 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: WebSearchTool20260318Name;
   /** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. */
   response_inclusion?: WebSearchTool20260318ResponseInclusion | (string & {}) | undefined;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: WebSearchTool20260318Type;
   /** Parameters for the user's location. Used to provide more relevant search results. */
   user_location?: UserLocation | null | undefined;
 }
 export type WebFetchTool20260318AllowedCallersList = Array<AllowedCaller | (string & {})>;
 export type WebFetchTool20260318AllowedDomainsList = Array<string>;
 export type WebFetchTool20260318BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type WebFetchTool20260318Name = "web_fetch";
 /** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. */
 export type WebFetchTool20260318ResponseInclusion = "full" | "excluded";
+export type WebFetchTool20260318Type = "web_fetch_20260318";
 export interface WebFetchTool20260318 {
   allowed_callers?: WebFetchTool20260318AllowedCallersList | undefined;
   /** List of domains to allow fetching from */
@@ -1276,18 +1448,20 @@ export interface WebFetchTool20260318 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: WebFetchTool20260318Name;
   /** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. */
   response_inclusion?: WebFetchTool20260318ResponseInclusion | (string & {}) | undefined;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: WebFetchTool20260318Type;
   /** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source. */
   url_sources?: WebFetchUrlSources | null | undefined;
   /** Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources. */
   use_cache?: boolean | undefined;
 }
 export type ToolSearchToolBM2520251119AllowedCallersList = Array<AllowedCaller | (string & {})>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type ToolSearchToolBM2520251119Name = "tool_search_tool_bm25";
 export type ToolSearchToolBM2520251119Type =
   | "tool_search_tool_bm25_20251119"
   | "tool_search_tool_bm25";
@@ -1298,12 +1472,14 @@ export interface ToolSearchToolBM2520251119 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: ToolSearchToolBM2520251119Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
   type: ToolSearchToolBM2520251119Type | (string & {});
 }
 export type ToolSearchToolRegex20251119AllowedCallersList = Array<AllowedCaller | (string & {})>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type ToolSearchToolRegex20251119Name = "tool_search_tool_regex";
 export type ToolSearchToolRegex20251119Type =
   | "tool_search_tool_regex_20251119"
   | "tool_search_tool_regex";
@@ -1314,11 +1490,14 @@ export interface ToolSearchToolRegex20251119 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: ToolSearchToolRegex20251119Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
   type: ToolSearchToolRegex20251119Type | (string & {});
 }
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type WaitTool20261101Name = "wait";
+export type WaitTool20261101Type = "wait_20261101";
 /** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
 export interface WaitTool20261101 {
   /** Create a cache control breakpoint at this content block. */
@@ -1326,8 +1505,8 @@ export interface WaitTool20261101 {
   /** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. */
   max_wait_seconds?: number | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
-  type: string;
+  name: WaitTool20261101Name;
+  type: WaitTool20261101Type;
 }
 export type CountMessageTokensRequestToolsItem =
   | Tool
@@ -1484,6 +1663,11 @@ export interface CreateMessageRequest {
   /** Definitions of tools that the model may use. If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the tool input generated by the model and then optionally return results back to the model using `tool_result` content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below applies to client tools. For [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), see their individual documentation as each has its own behavior (e.g., the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)). Each tool definition includes: * `name`: Name of the tool. * `description`: Optional, but strongly-recommended description of the tool. * `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input` shape that the model will produce in `tool_use` output content blocks. For example, if you defined `tools` as: ```json [ { "name": "get_stock_price", "description": "Get the current stock price for a given ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker": { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P 500 at today?", the model might produce `tool_use` content blocks in the response like this: ```json [ { "type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": { "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool with `{"ticker": "^GSPC"}` as an input, and return the following back to the model in a subsequent `user` message: ```json [ { "type": "tool_result", "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ] ``` Tools can be used for workflows that include running client-side tools and functions, or more generally whenever you want the model to produce a particular JSON structure of output. See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details. */
   tools?: CreateMessageRequestToolsList | undefined;
 }
+/** Object type. For Messages, this is always `"message"`. */
+export type MessageType = "message";
+/** Conversational role of the generated message. This will always be `"assistant"`. */
+export type MessageRole = "assistant";
+export type ResponseCharLocationCitationType = "char_location";
 export interface ResponseCharLocationCitation {
   cited_text: string;
   document_index: number;
@@ -1491,8 +1675,9 @@ export interface ResponseCharLocationCitation {
   end_char_index: number;
   file_id: string | null;
   start_char_index: number;
-  type: string;
+  type: ResponseCharLocationCitationType;
 }
+export type ResponsePageLocationCitationType = "page_location";
 export interface ResponsePageLocationCitation {
   cited_text: string;
   document_index: number;
@@ -1500,8 +1685,9 @@ export interface ResponsePageLocationCitation {
   end_page_number: number;
   file_id: string | null;
   start_page_number: number;
-  type: string;
+  type: ResponsePageLocationCitationType;
 }
+export type ResponseContentBlockLocationCitationType = "content_block_location";
 export interface ResponseContentBlockLocationCitation {
   /** The full text of the cited block range, concatenated. Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns. */
   cited_text: string;
@@ -1512,37 +1698,61 @@ export interface ResponseContentBlockLocationCitation {
   file_id: string | null;
   /** 0-based index of the first cited block in the source's `content` array. */
   start_block_index: number;
-  type: string;
+  type: ResponseContentBlockLocationCitationType;
 }
-export type ResponseWebSearchResultLocationCitation = RequestWebSearchResultLocationCitation;
-export type ResponseSearchResultLocationCitation = RequestSearchResultLocationCitation;
+export type ResponseWebSearchResultLocationCitationType = "web_search_result_location";
+export interface ResponseWebSearchResultLocationCitation {
+  cited_text: string;
+  encrypted_index: string;
+  title: string | null;
+  type: ResponseWebSearchResultLocationCitationType;
+  url: string;
+}
+export type ResponseSearchResultLocationCitationType = "search_result_location";
+export interface ResponseSearchResultLocationCitation {
+  /** The full text of the cited block range, concatenated. Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns. */
+  cited_text: string;
+  /** Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`. */
+  end_block_index: number;
+  /** 0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results. Counted separately from `document_index`; server-side web search results are not included in this count. */
+  search_result_index: number;
+  source: string;
+  /** 0-based index of the first cited block in the source's `content` array. */
+  start_block_index: number;
+  title: string | null;
+  type: ResponseSearchResultLocationCitationType;
+}
 export type ResponseTextBlockCitationsItem =
   | ResponseCharLocationCitation
   | ResponsePageLocationCitation
   | ResponseContentBlockLocationCitation
-  | RequestWebSearchResultLocationCitation
-  | RequestSearchResultLocationCitation;
+  | ResponseWebSearchResultLocationCitation
+  | ResponseSearchResultLocationCitation;
 export type ResponseTextBlockCitationsList = Array<ResponseTextBlockCitationsItem>;
+export type ResponseTextBlockType = "text";
 export interface ResponseTextBlock {
   /** Citations supporting the text block. The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`. */
   citations: ResponseTextBlockCitationsList | null;
   text: string;
-  type: string;
+  type: ResponseTextBlockType;
 }
+export type ResponseThinkingBlockType = "thinking";
 export interface ResponseThinkingBlock {
   /** A value used to verify that this thinking block was generated by Claude when it is passed back to the API. This is an opaque field and should not be interpreted or parsed. When passing thinking blocks back to the API (required when using tools with extended thinking), pass them back exactly as received, with this field intact. See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for details. */
   signature: string;
   /** The text of Claude's thinking process for this block. */
   thinking: string;
-  type: string;
+  type: ResponseThinkingBlockType;
 }
+export type ResponseRedactedThinkingBlockType = "redacted_thinking";
 export interface ResponseRedactedThinkingBlock {
   /** The contents of this redacted thinking block, returned when portions of the model's thinking were safety-redacted. This field is opaque and encrypted, with no readable content. Pass `redacted_thinking` blocks back to the API unchanged when continuing a multi-turn conversation. See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#redacted-thinking-blocks) for details. */
   data: string;
-  type: string;
+  type: ResponseRedactedThinkingBlockType;
 }
-export type ResponseToolUseBlockCaller = DirectCaller | ServerToolCaller | ServerToolCaller;
+export type ResponseToolUseBlockCaller = DirectCaller | ServerToolCaller | ServerToolCaller20260120;
 export type ResponseToolUseBlockInputMap = { [key: string]: unknown | undefined };
+export type ResponseToolUseBlockType = "tool_use";
 export interface ResponseToolUseBlock {
   caller: ResponseToolUseBlockCaller;
   id: string;
@@ -1550,9 +1760,12 @@ export interface ResponseToolUseBlock {
   name: string;
   /** For a toolset member tool_use, the toolset family. */
   toolset_name?: string | null | undefined;
-  type: string;
+  type: ResponseToolUseBlockType;
 }
-export type ResponseServerToolUseBlockCaller = DirectCaller | ServerToolCaller | ServerToolCaller;
+export type ResponseServerToolUseBlockCaller =
+  | DirectCaller
+  | ServerToolCaller
+  | ServerToolCaller20260120;
 export type ResponseServerToolUseBlockInputMap = { [key: string]: unknown | undefined };
 export type ResponseServerToolUseBlockName =
   | "web_search"
@@ -1562,187 +1775,232 @@ export type ResponseServerToolUseBlockName =
   | "text_editor_code_execution"
   | "tool_search_tool_regex"
   | "tool_search_tool_bm25";
+export type ResponseServerToolUseBlockType = "server_tool_use";
 export interface ResponseServerToolUseBlock {
   caller: ResponseServerToolUseBlockCaller;
   id: string;
   input: ResponseServerToolUseBlockInputMap;
   name: ResponseServerToolUseBlockName;
-  type: string;
+  type: ResponseServerToolUseBlockType;
 }
 export type ResponseWebSearchToolResultBlockCaller =
   | DirectCaller
   | ServerToolCaller
-  | ServerToolCaller;
+  | ServerToolCaller20260120;
+export type ResponseWebSearchToolResultErrorType = "web_search_tool_result_error";
 export interface ResponseWebSearchToolResultError {
   error_code: WebSearchToolResultErrorCode;
-  type: string;
+  type: ResponseWebSearchToolResultErrorType;
 }
+export type ResponseWebSearchResultBlockType = "web_search_result";
 export interface ResponseWebSearchResultBlock {
   encrypted_content: string;
   page_age: string | null;
   title: string;
-  type: string;
+  type: ResponseWebSearchResultBlockType;
   url: string;
 }
 export type ResponseWebSearchToolResultBlockContentCase1List = Array<ResponseWebSearchResultBlock>;
 export type ResponseWebSearchToolResultBlockContent =
   | ResponseWebSearchToolResultError
   | ResponseWebSearchToolResultBlockContentCase1List;
+export type ResponseWebSearchToolResultBlockType = "web_search_tool_result";
 export interface ResponseWebSearchToolResultBlock {
   caller: ResponseWebSearchToolResultBlockCaller;
   content: ResponseWebSearchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: ResponseWebSearchToolResultBlockType;
 }
 export type ResponseWebFetchToolResultBlockCaller =
   | DirectCaller
   | ServerToolCaller
-  | ServerToolCaller;
+  | ServerToolCaller20260120;
+export type ResponseWebFetchToolResultErrorType = "web_fetch_tool_result_error";
 export interface ResponseWebFetchToolResultError {
   error_code: WebFetchToolResultErrorCode;
-  type: string;
+  type: ResponseWebFetchToolResultErrorType;
 }
 export interface ResponseCitationsConfig {
   enabled: boolean;
 }
-export type ResponseDocumentBlockSource = Base64PDFSource | Base64PDFSource;
+export type ResponseDocumentBlockSource = Base64PDFSource | PlainTextSource;
+export type ResponseDocumentBlockType = "document";
 export interface ResponseDocumentBlock {
   /** Citation configuration for the document */
   citations: ResponseCitationsConfig | null;
   source: ResponseDocumentBlockSource;
   /** The title of the document */
   title: string | null;
-  type: string;
+  type: ResponseDocumentBlockType;
 }
+export type ResponseWebFetchResultBlockType = "web_fetch_result";
 export interface ResponseWebFetchResultBlock {
   content: ResponseDocumentBlock;
   /** ISO 8601 timestamp when the content was retrieved */
   retrieved_at: string | null;
-  type: string;
+  type: ResponseWebFetchResultBlockType;
   /** Fetched content URL */
   url: string;
 }
 export type ResponseWebFetchToolResultBlockContent =
   | ResponseWebFetchToolResultError
   | ResponseWebFetchResultBlock;
+export type ResponseWebFetchToolResultBlockType = "web_fetch_tool_result";
 export interface ResponseWebFetchToolResultBlock {
   caller: ResponseWebFetchToolResultBlockCaller;
   content: ResponseWebFetchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: ResponseWebFetchToolResultBlockType;
 }
+export type ResponseCodeExecutionToolResultErrorType = "code_execution_tool_result_error";
 export interface ResponseCodeExecutionToolResultError {
   error_code: CodeExecutionToolResultErrorCode;
-  type: string;
+  type: ResponseCodeExecutionToolResultErrorType;
 }
-export type ResponseCodeExecutionOutputBlock = FileImageSource;
-export type ResponseCodeExecutionResultBlockContentList = Array<FileImageSource>;
+export type ResponseCodeExecutionOutputBlockType = "code_execution_output";
+export interface ResponseCodeExecutionOutputBlock {
+  file_id: string;
+  type: ResponseCodeExecutionOutputBlockType;
+}
+export type ResponseCodeExecutionResultBlockContentList = Array<ResponseCodeExecutionOutputBlock>;
+export type ResponseCodeExecutionResultBlockType = "code_execution_result";
 export interface ResponseCodeExecutionResultBlock {
   content: ResponseCodeExecutionResultBlockContentList;
   return_code: number;
   stderr: string;
   stdout: string;
-  type: string;
+  type: ResponseCodeExecutionResultBlockType;
 }
-export type ResponseEncryptedCodeExecutionResultBlockContentList = Array<FileImageSource>;
+export type ResponseEncryptedCodeExecutionResultBlockContentList =
+  Array<ResponseCodeExecutionOutputBlock>;
+export type ResponseEncryptedCodeExecutionResultBlockType = "encrypted_code_execution_result";
 /** The output and exit code of Python code that Claude ran with the code execution tool, with standard output in encrypted form. The API returns this block in place of `code_execution_result` when the code called the web search tool. See the [programmatic tool calling guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) to learn more about programmatic tool calling. */
 export interface ResponseEncryptedCodeExecutionResultBlock {
   content: ResponseEncryptedCodeExecutionResultBlockContentList;
   encrypted_stdout: string;
   return_code: number;
   stderr: string;
-  type: string;
+  type: ResponseEncryptedCodeExecutionResultBlockType;
 }
 export type ResponseCodeExecutionToolResultBlockContent =
   | ResponseCodeExecutionToolResultError
   | ResponseCodeExecutionResultBlock
   | ResponseEncryptedCodeExecutionResultBlock;
+export type ResponseCodeExecutionToolResultBlockType = "code_execution_tool_result";
 export interface ResponseCodeExecutionToolResultBlock {
   content: ResponseCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: ResponseCodeExecutionToolResultBlockType;
 }
+export type ResponseBashCodeExecutionToolResultErrorType = "bash_code_execution_tool_result_error";
 export interface ResponseBashCodeExecutionToolResultError {
   error_code: BashCodeExecutionToolResultErrorCode;
-  type: string;
+  type: ResponseBashCodeExecutionToolResultErrorType;
 }
-export type ResponseBashCodeExecutionOutputBlock = FileImageSource;
-export type ResponseBashCodeExecutionResultBlockContentList = Array<FileImageSource>;
+export type ResponseBashCodeExecutionOutputBlockType = "bash_code_execution_output";
+export interface ResponseBashCodeExecutionOutputBlock {
+  file_id: string;
+  type: ResponseBashCodeExecutionOutputBlockType;
+}
+export type ResponseBashCodeExecutionResultBlockContentList =
+  Array<ResponseBashCodeExecutionOutputBlock>;
+export type ResponseBashCodeExecutionResultBlockType = "bash_code_execution_result";
 export interface ResponseBashCodeExecutionResultBlock {
   content: ResponseBashCodeExecutionResultBlockContentList;
   return_code: number;
   stderr: string;
   stdout: string;
-  type: string;
+  type: ResponseBashCodeExecutionResultBlockType;
 }
 export type ResponseBashCodeExecutionToolResultBlockContent =
   | ResponseBashCodeExecutionToolResultError
   | ResponseBashCodeExecutionResultBlock;
+export type ResponseBashCodeExecutionToolResultBlockType = "bash_code_execution_tool_result";
 export interface ResponseBashCodeExecutionToolResultBlock {
   content: ResponseBashCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: ResponseBashCodeExecutionToolResultBlockType;
 }
+export type ResponseTextEditorCodeExecutionToolResultErrorType =
+  "text_editor_code_execution_tool_result_error";
 export interface ResponseTextEditorCodeExecutionToolResultError {
   error_code: TextEditorCodeExecutionToolResultErrorCode;
   error_message: string | null;
-  type: string;
+  type: ResponseTextEditorCodeExecutionToolResultErrorType;
 }
 export type ResponseTextEditorCodeExecutionViewResultBlockFileType = "text" | "image" | "pdf";
+export type ResponseTextEditorCodeExecutionViewResultBlockType =
+  "text_editor_code_execution_view_result";
 export interface ResponseTextEditorCodeExecutionViewResultBlock {
   content: string;
   file_type: ResponseTextEditorCodeExecutionViewResultBlockFileType;
   num_lines: number | null;
   start_line: number | null;
   total_lines: number | null;
-  type: string;
+  type: ResponseTextEditorCodeExecutionViewResultBlockType;
 }
-export type ResponseTextEditorCodeExecutionCreateResultBlock =
-  RequestTextEditorCodeExecutionCreateResultBlock;
+export type ResponseTextEditorCodeExecutionCreateResultBlockType =
+  "text_editor_code_execution_create_result";
+export interface ResponseTextEditorCodeExecutionCreateResultBlock {
+  is_file_update: boolean;
+  type: ResponseTextEditorCodeExecutionCreateResultBlockType;
+}
 export type ResponseTextEditorCodeExecutionStrReplaceResultBlockLinesList = Array<string>;
+export type ResponseTextEditorCodeExecutionStrReplaceResultBlockType =
+  "text_editor_code_execution_str_replace_result";
 export interface ResponseTextEditorCodeExecutionStrReplaceResultBlock {
   lines: ResponseTextEditorCodeExecutionStrReplaceResultBlockLinesList | null;
   new_lines: number | null;
   new_start: number | null;
   old_lines: number | null;
   old_start: number | null;
-  type: string;
+  type: ResponseTextEditorCodeExecutionStrReplaceResultBlockType;
 }
 export type ResponseTextEditorCodeExecutionToolResultBlockContent =
   | ResponseTextEditorCodeExecutionToolResultError
   | ResponseTextEditorCodeExecutionViewResultBlock
-  | RequestTextEditorCodeExecutionCreateResultBlock
+  | ResponseTextEditorCodeExecutionCreateResultBlock
   | ResponseTextEditorCodeExecutionStrReplaceResultBlock;
+export type ResponseTextEditorCodeExecutionToolResultBlockType =
+  "text_editor_code_execution_tool_result";
 export interface ResponseTextEditorCodeExecutionToolResultBlock {
   content: ResponseTextEditorCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: ResponseTextEditorCodeExecutionToolResultBlockType;
 }
+export type ResponseToolSearchToolResultErrorType = "tool_search_tool_result_error";
 export interface ResponseToolSearchToolResultError {
   error_code: ToolSearchToolResultErrorCode;
   error_message: string | null;
-  type: string;
+  type: ResponseToolSearchToolResultErrorType;
 }
+export type ResponseToolReferenceBlockType = "tool_reference";
 export interface ResponseToolReferenceBlock {
   tool_name: string;
-  type: string;
+  type: ResponseToolReferenceBlockType;
 }
 export type ResponseToolSearchToolSearchResultBlockToolReferencesList =
   Array<ResponseToolReferenceBlock>;
+export type ResponseToolSearchToolSearchResultBlockType = "tool_search_tool_search_result";
 export interface ResponseToolSearchToolSearchResultBlock {
   tool_references: ResponseToolSearchToolSearchResultBlockToolReferencesList;
-  type: string;
+  type: ResponseToolSearchToolSearchResultBlockType;
 }
 export type ResponseToolSearchToolResultBlockContent =
   | ResponseToolSearchToolResultError
   | ResponseToolSearchToolSearchResultBlock;
+export type ResponseToolSearchToolResultBlockType = "tool_search_tool_result";
 export interface ResponseToolSearchToolResultBlock {
   content: ResponseToolSearchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: ResponseToolSearchToolResultBlockType;
 }
+export type ResponseContainerUploadBlockType = "container_upload";
 /** Response model for a file uploaded to the container. */
-export type ResponseContainerUploadBlock = FileImageSource;
+export interface ResponseContainerUploadBlock {
+  file_id: string;
+  type: ResponseContainerUploadBlockType;
+}
 export type ContentBlock =
   | ResponseTextBlock
   | ResponseThinkingBlock
@@ -1755,7 +2013,7 @@ export type ContentBlock =
   | ResponseBashCodeExecutionToolResultBlock
   | ResponseTextEditorCodeExecutionToolResultBlock
   | ResponseToolSearchToolResultBlock
-  | FileImageSource;
+  | ResponseContainerUploadBlock;
 /** Content generated by the model. This is an array of content blocks, each of which has a `type` that determines its shape. Example: ```json [{"type": "text", "text": "Hi, I'm Claude."}] ``` If the request input `messages` ended with an `assistant` turn, then the response `content` will continue directly from that last turn. You can use this to constrain the model's output. For example, if the input `messages` were: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("} ] ``` Then the response `content` might be: ```json [{"type": "text", "text": "B)"}] ``` */
 export type MessageContentList = Array<ContentBlock>;
 export type StopReason =
@@ -1767,13 +2025,34 @@ export type StopReason =
   | "refusal"
   | "model_context_window_exceeded"
   | "schema_enforcement_failed";
+/** The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category. */
+export type RefusalCategoryCase0 = "cyber";
+/** The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category. */
+export type RefusalCategoryCase1 = "bio";
+/** The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category. */
+export type RefusalCategoryCase2 = "frontier_llm";
+/** The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking). */
+export type RefusalCategoryCase3 = "reasoning_extraction";
+/** The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category. */
+export type RefusalCategoryCase4 = "general_harms";
+/** The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category. */
+export type RefusalCategoryCase5 = "cryptanalysis";
+/** The policy category that triggered a refusal. */
+export type RefusalCategory =
+  | RefusalCategoryCase0
+  | RefusalCategoryCase1
+  | RefusalCategoryCase2
+  | RefusalCategoryCase3
+  | RefusalCategoryCase4
+  | RefusalCategoryCase5;
+export type RefusalStopDetailsType = "refusal";
 /** Structured information about a refusal. */
 export interface RefusalStopDetails {
   /** The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category. */
-  category: string | null;
+  category: RefusalCategory | null;
   /** Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation is available for the category. */
   explanation: string | null;
-  type: string;
+  type: RefusalStopDetailsType;
 }
 export interface CacheCreation {
   /** The number of input tokens used to create the 1 hour cache entry. */
@@ -1814,29 +2093,51 @@ export interface Usage {
   /** The inference speed mode used for this request. */
   speed: Speed | null;
 }
+export type CacheMissModelChangedType = "model_changed";
 /** A `cache_miss_reason` for a request whose `model` or `speed` differs from the previous request's. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
 export interface CacheMissModelChanged {
   /** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. */
   cache_missed_input_tokens: number;
-  type: string;
+  type: CacheMissModelChangedType;
 }
+export type CacheMissSystemChangedType = "system_changed";
 /** A `cache_miss_reason` for a request whose `system` differs from the previous request's. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type CacheMissSystemChanged = CacheMissModelChanged;
+export interface CacheMissSystemChanged {
+  /** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. */
+  cache_missed_input_tokens: number;
+  type: CacheMissSystemChangedType;
+}
+export type CacheMissToolsChangedType = "tools_changed";
 /** A `cache_miss_reason` for a request whose `tools` differ from the previous request's, for example because tools were added, removed, or reordered. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type CacheMissToolsChanged = CacheMissModelChanged;
+export interface CacheMissToolsChanged {
+  /** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. */
+  cache_missed_input_tokens: number;
+  type: CacheMissToolsChangedType;
+}
+export type CacheMissMessagesChangedType = "messages_changed";
 /** A `cache_miss_reason` for a request whose `messages` differ from the previous request's in an earlier entry, instead of only having entries appended. The `model`, `system`, and `tools` match. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type CacheMissMessagesChanged = CacheMissModelChanged;
+export interface CacheMissMessagesChanged {
+  /** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. */
+  cache_missed_input_tokens: number;
+  type: CacheMissMessagesChangedType;
+}
+export type CacheMissPreviousMessageNotFoundType = "previous_message_not_found";
 /** A `cache_miss_reason` for when the API doesn't have a stored record of the request that `diagnostics.previous_message_id` references. This doesn't mean that this request changed. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type CacheMissPreviousMessageNotFound = DirectCaller;
+export interface CacheMissPreviousMessageNotFound {
+  type: CacheMissPreviousMessageNotFoundType;
+}
+export type CacheMissUnavailableType = "unavailable";
 /** A `cache_miss_reason` for when the API can't give a diagnosis. The request itself was processed normally. This includes a request whose `model`, `system`, and `tools` match the previous request's but whose other prompt-affecting parameters, such as `thinking` or `tool_choice`, differ. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type CacheMissUnavailable = DirectCaller;
+export interface CacheMissUnavailable {
+  type: CacheMissUnavailableType;
+}
 export type CacheMissReason =
   | CacheMissModelChanged
-  | CacheMissModelChanged
-  | CacheMissModelChanged
-  | CacheMissModelChanged
-  | DirectCaller
-  | DirectCaller;
+  | CacheMissSystemChanged
+  | CacheMissToolsChanged
+  | CacheMissMessagesChanged
+  | CacheMissPreviousMessageNotFound
+  | CacheMissUnavailable;
 /** Request-level diagnostics: why the prompt cache could not fully reuse the prefix of the request named by `diagnostics.previous_message_id`. */
 export interface Diagnostics {
   /** Explains why the prompt cache could not fully reuse the prefix from the request identified by `diagnostics.previous_message_id`. `null` means diagnosis is still pending -- the response was serialized before the background comparison completed. */
@@ -1867,9 +2168,9 @@ export interface Message {
   /** Unique object identifier. The format and length of IDs may change over time. */
   id: string;
   /** Object type. For Messages, this is always `"message"`. */
-  type: string;
+  type: MessageType;
   /** Conversational role of the generated message. This will always be `"assistant"`. */
-  role: string;
+  role: MessageRole;
   /** Content generated by the model. This is an array of content blocks, each of which has a `type` that determines its shape. Example: ```json [{"type": "text", "text": "Hi, I'm Claude."}] ``` If the request input `messages` ended with an `assistant` turn, then the response `content` will continue directly from that last turn. You can use this to constrain the model's output. For example, if the input `messages` were: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("} ] ``` Then the response `content` might be: ```json [{"type": "text", "text": "B)"}] ``` */
   content: MessageContentList;
   model: Model;
@@ -1886,9 +2187,10 @@ export interface Message {
   /** Information about the container used in this request. This will be non-null if a container tool (e.g. code execution) was used. */
   container: Container | null;
 }
+export type MessageStartEventType = "message_start";
 export interface MessageStartEvent {
   message: Message;
-  type: string;
+  type: MessageStartEventType;
 }
 export interface MessageDelta {
   /** Information about the container used in this request. This will be non-null if a container tool (e.g. code execution) was used. */
@@ -1898,6 +2200,7 @@ export interface MessageDelta {
   stop_reason: StopReason | null;
   stop_sequence: string | null;
 }
+export type MessageDeltaEventType = "message_delta";
 export interface MessageDeltaUsage {
   /** The cumulative number of input tokens used to create the cache entry. */
   cache_creation_input_tokens: number | null;
@@ -1914,11 +2217,14 @@ export interface MessageDeltaUsage {
 }
 export interface MessageDeltaEvent {
   delta: MessageDelta;
-  type: string;
+  type: MessageDeltaEventType;
   /** Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For example, `output_tokens` will be non-zero, even for an empty string response from Claude. Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`. */
   usage: MessageDeltaUsage;
 }
-export type MessageStopEvent = DirectCaller;
+export type MessageStopEventType = "message_stop";
+export interface MessageStopEvent {
+  type: MessageStopEventType;
+}
 export type ContentBlockStartEventContentBlock =
   | ResponseTextBlock
   | ResponseThinkingBlock
@@ -1931,39 +2237,45 @@ export type ContentBlockStartEventContentBlock =
   | ResponseBashCodeExecutionToolResultBlock
   | ResponseTextEditorCodeExecutionToolResultBlock
   | ResponseToolSearchToolResultBlock
-  | FileImageSource;
+  | ResponseContainerUploadBlock;
+export type ContentBlockStartEventType = "content_block_start";
 export interface ContentBlockStartEvent {
   content_block: ContentBlockStartEventContentBlock;
   index: number;
-  type: string;
+  type: ContentBlockStartEventType;
 }
+export type TextContentBlockDeltaType = "text_delta";
 export interface TextContentBlockDelta {
   text: string;
-  type: string;
+  type: TextContentBlockDeltaType;
 }
+export type InputJsonContentBlockDeltaType = "input_json_delta";
 export interface InputJsonContentBlockDelta {
   partial_json: string;
-  type: string;
+  type: InputJsonContentBlockDeltaType;
 }
 export type CitationsDeltaCitation =
   | ResponseCharLocationCitation
   | ResponsePageLocationCitation
   | ResponseContentBlockLocationCitation
-  | RequestWebSearchResultLocationCitation
-  | RequestSearchResultLocationCitation;
+  | ResponseWebSearchResultLocationCitation
+  | ResponseSearchResultLocationCitation;
+export type CitationsDeltaType = "citations_delta";
 export interface CitationsDelta {
   citation: CitationsDeltaCitation;
-  type: string;
+  type: CitationsDeltaType;
 }
+export type ThinkingContentBlockDeltaType = "thinking_delta";
 export interface ThinkingContentBlockDelta {
   /** The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive `thinking_delta` events to assemble the block's full `thinking` value. */
   thinking: string;
-  type: string;
+  type: ThinkingContentBlockDeltaType;
 }
+export type SignatureContentBlockDeltaType = "signature_delta";
 export interface SignatureContentBlockDelta {
   /** The `signature` for this thinking block: an opaque value used to verify that the block was generated by Claude when it is passed back to the API. Delivered in a `signature_delta` event just before the block's `content_block_stop` event. */
   signature: string;
-  type: string;
+  type: SignatureContentBlockDeltaType;
 }
 export type ContentBlockDeltaEventDelta =
   | TextContentBlockDelta
@@ -1971,19 +2283,21 @@ export type ContentBlockDeltaEventDelta =
   | CitationsDelta
   | ThinkingContentBlockDelta
   | SignatureContentBlockDelta;
+export type ContentBlockDeltaEventType = "content_block_delta";
 export interface ContentBlockDeltaEvent {
   delta: ContentBlockDeltaEventDelta;
   index: number;
-  type: string;
+  type: ContentBlockDeltaEventType;
 }
+export type ContentBlockStopEventType = "content_block_stop";
 export interface ContentBlockStopEvent {
   index: number;
-  type: string;
+  type: ContentBlockStopEventType;
 }
 export type MessageStreamEvent =
   | MessageStartEvent
   | MessageDeltaEvent
-  | DirectCaller
+  | MessageStopEvent
   | ContentBlockStartEvent
   | ContentBlockDeltaEvent
   | ContentBlockStopEvent;
@@ -2083,13 +2397,15 @@ export interface DeleteMessageBatchRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
+export type DeleteMessageBatchResponseType = "message_batch_deleted";
 export interface DeleteMessageBatchResponse {
   /** ID of the Message Batch. */
   id: string;
   /** ID of the Message Batch. */
   message_batch_id: string;
   /** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
-  type: string;
+  type: DeleteMessageBatchResponseType;
 }
 export interface GetMessageBatchRequest {
   /** ID of the Message Batch. */
@@ -2434,7 +2750,7 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          category: S.NullOr(S.String),
+          category: S.NullOr(S.Unknown),
           explanation: S.NullOr(S.String),
           type: S.String,
         }),

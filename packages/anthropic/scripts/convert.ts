@@ -210,6 +210,9 @@ for (const slug of [...buckets.keys()].sort()) {
       serviceName: toPascal(slug),
       headerParams: true,
       binaryTypes: true,
+      // Event and content-block unions are told apart by a `type` const;
+      // read it as a literal so `e.type === "…"` narrows.
+      constEnums: true,
       // Every failure is the shared error envelope — see the module docblock
       // and src/errors.ts.
       statusToErrorClass: {},

@@ -97,9 +97,10 @@ export interface ArchiveTunnelRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaTunnelType = "tunnel";
 /** An MCP tunnel. */
 export interface BetaTunnel {
-  type: string;
+  type: BetaTunnelType;
   /** Unique identifier for the tunnel, prefixed with `tnl_`. */
   id: string;
   /** Anthropic-assigned hostname for the tunnel. MCP server URLs whose host is a subdomain of this value are routed through the tunnel. Globally unique and never reused, even after the tunnel is archived. */
@@ -124,9 +125,10 @@ export interface ArchiveTunnelCertificateRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaTunnelCertificateType = "tunnel_certificate";
 /** A CA certificate attached to a tunnel. */
 export interface BetaTunnelCertificate {
-  type: string;
+  type: BetaTunnelCertificateType;
   /** Unique identifier for the certificate, prefixed with `tcrt_`. */
   id: string;
   /** ID of the tunnel the certificate is registered against. */
@@ -249,9 +251,10 @@ export interface RevealTunnelTokenRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaTunnelTokenType = "tunnel_token";
 /** A tunnel's connector token. */
 export interface BetaTunnelToken {
-  type: string;
+  type: BetaTunnelTokenType;
   /** Stable identifier for the current token value. Changes when the token is rotated. */
   id: string;
   /** The connector token used to run the tunnel. Treat as a credential. */

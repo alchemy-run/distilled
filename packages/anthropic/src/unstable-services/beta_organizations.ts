@@ -135,6 +135,7 @@ export interface ActivateExternalStorageRequest {
   /** This endpoint is in beta: requests must send `efs-2026-10-01` in this header. */
   anthropicBeta: ActivateExternalStorageRequestAnthropicBetaList;
 }
+export type BetaAwsExternalStorageConfigType = "aws";
 /** An Amazon S3 bucket. */
 export interface BetaAwsExternalStorageConfig {
   /** 12-digit ID of the AWS account that owns the bucket. */
@@ -143,8 +144,9 @@ export interface BetaAwsExternalStorageConfig {
   bucket_name: string;
   /** The bucket's AWS region. */
   region: string;
-  type: string;
+  type: BetaAwsExternalStorageConfigType;
 }
+export type BetaGcpExternalStorageConfigType = "gcp";
 /** A Google Cloud Storage bucket. */
 export interface BetaGcpExternalStorageConfig {
   /** The bucket's name, without `gs://`. */
@@ -153,25 +155,35 @@ export interface BetaGcpExternalStorageConfig {
   project_number: string;
   /** The bucket's Google Cloud region. */
   region: string;
-  type: string;
+  type: BetaGcpExternalStorageConfigType;
 }
 export type BetaExternalStorageProviderConfig =
   | BetaAwsExternalStorageConfig
   | BetaGcpExternalStorageConfig;
+export type BetaPendingConfigurationExternalStorageStatusType = "pending_configuration";
 /** The storage isn't verified yet. */
 export interface BetaPendingConfigurationExternalStorageStatus {
-  type: string;
+  type: BetaPendingConfigurationExternalStorageStatusType;
 }
+export type BetaAvailableExternalStorageStatusType = "available";
 /** The storage is verified, no Workspace has it attached, and Anthropic doesn't use the bucket. */
 export interface BetaAvailableExternalStorageStatus {
   /** Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring. */
   healthy: boolean;
   /** When the bucket's latest recorded check ran, in RFC 3339. */
   last_checked_at: string;
-  type: string;
+  type: BetaAvailableExternalStorageStatusType;
 }
+export type BetaActiveExternalStorageStatusType = "active";
 /** At least one Workspace has the storage attached. */
-export type BetaActiveExternalStorageStatus = BetaAvailableExternalStorageStatus;
+export interface BetaActiveExternalStorageStatus {
+  /** Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring. */
+  healthy: boolean;
+  /** When the bucket's latest recorded check ran, in RFC 3339. */
+  last_checked_at: string;
+  type: BetaActiveExternalStorageStatusType;
+}
+export type BetaDrainingExternalStorageStatusType = "draining";
 /** No Workspace has the storage attached. A Workspace can attach it again, unless `removal_started` is true. */
 export interface BetaDrainingExternalStorageStatus {
   /** Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring. */
@@ -180,13 +192,14 @@ export interface BetaDrainingExternalStorageStatus {
   last_checked_at: string;
   /** True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal. */
   removal_started: boolean;
-  type: string;
+  type: BetaDrainingExternalStorageStatusType;
 }
 export type BetaExternalStorageStatus =
   | BetaPendingConfigurationExternalStorageStatus
   | BetaAvailableExternalStorageStatus
-  | BetaAvailableExternalStorageStatus
+  | BetaActiveExternalStorageStatus
   | BetaDrainingExternalStorageStatus;
+export type BetaExternalStorageType = "external_storage";
 /** A storage bucket in the organization's own cloud account. Anthropic writes inference data to it from each Workspace it is attached to. */
 export interface BetaExternalStorage {
   created_at: string;
@@ -198,7 +211,7 @@ export interface BetaExternalStorage {
   /** The version of Anthropic's setup template whose IAM role names this storage was found to use at activation. Null if no version was recorded, as for storage not yet activated or not on S3. */
   setup_template_version: string | null;
   status: BetaExternalStorageStatus;
-  type: string;
+  type: BetaExternalStorageType;
   updated_at: string;
   /** The user profile the storage is bound to, or null. */
   user_profile_id: string | null;
@@ -214,6 +227,7 @@ export interface AddFederationRuleWorkspaceRequest {
   /** Tagged ID of the workspace to enable this rule for. */
   workspace_id: string;
 }
+export type BetaFederationRuleWorkspaceType = "federation_rule_workspace";
 export interface BetaFederationRuleWorkspace {
   /** When this workspace was enabled for the rule. */
   created_at: string;
@@ -221,7 +235,7 @@ export interface BetaFederationRuleWorkspace {
   created_by_actor_id: string | null;
   /** Tagged ID of the federation rule. */
   federation_rule_id: string;
-  type: string;
+  type: BetaFederationRuleWorkspaceType;
   /** Tagged ID of the workspace this rule is enabled for. */
   workspace_id: string;
   /** Workspace display name. Populated when listing; null in the enable response. */
@@ -238,6 +252,8 @@ export interface AddProjectTagValueRequest {
   /** The value to add, 1 to 256 characters. A value that's already on the list, compared exactly and case-sensitively, is returned unchanged. If it's archived, it stays archived, so check `archived_at` in the response. */
   value: string;
 }
+/** Object type. Always `project_tag_value`. */
+export type BetaProjectTagValueSchemaType = "project_tag_value";
 /** One of a tag key's listed values. */
 export interface BetaProjectTagValueSchema {
   /** RFC 3339 datetime at which the value was archived, or `null` while it is active. */
@@ -247,7 +263,7 @@ export interface BetaProjectTagValueSchema {
   /** ID of the tag key the value belongs to (prefixed `tkey_`). */
   project_tag_key_id: string;
   /** Object type. Always `project_tag_value`. */
-  type: string;
+  type: BetaProjectTagValueSchemaType;
   /** The value's text. Unique within its tag key and matched exactly, including letter case. */
   value: string;
 }
@@ -259,6 +275,8 @@ export interface AddRbacGroupMemberRequest {
   /** ID of the User. */
   user_id: string;
 }
+/** Object type. For RBAC Group Members, this is always `"rbac_group_member"`. */
+export type BetaRbacGroupMemberType = "rbac_group_member";
 export interface BetaRbacGroupMember {
   /** RFC 3339 timestamp of when the User was added to the RBAC Group. */
   created_at: string;
@@ -267,7 +285,7 @@ export interface BetaRbacGroupMember {
   /** ID of the RBAC Group. */
   rbac_group_id: string;
   /** Object type. For RBAC Group Members, this is always `"rbac_group_member"`. */
-  type: string;
+  type: BetaRbacGroupMemberType;
   /** ID of the User. */
   user_id: string;
 }
@@ -282,9 +300,10 @@ export interface AddTelemetryDestinationWorkspaceRequest {
   /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: AddTelemetryDestinationWorkspaceRequestAnthropicBetaList | undefined;
 }
+export type BetaTelemetryDestinationWorkspaceType = "telemetry_destination_workspace";
 /** A workspace on a telemetry destination's workspace list. Under `include`, the destination covers the workspace. Under `exclude`, the destination covers every workspace except this one. The entry doesn't have an `id`. Its `telemetry_destination_id` and `workspace_id` together identify it. */
 export interface BetaTelemetryDestinationWorkspace {
-  type: string;
+  type: BetaTelemetryDestinationWorkspaceType;
   /** ID of the telemetry destination (`tdst_...`). */
   telemetry_destination_id: string;
   /** ID of the workspace (`wrkspc_...`). */
@@ -310,6 +329,7 @@ export interface AddWorkspaceToServiceAccountRequest {
   /** Role to assign to the service account in this workspace. */
   workspace_role: BetaNoBillingWorkspaceRoleSchema | (string & {});
 }
+export type BetaServiceAccountWorkspaceMemberType = "service_account_workspace_member";
 export type BetaWorkspaceRoleSchema =
   | "workspace_admin"
   | "workspace_billing"
@@ -323,7 +343,7 @@ export interface BetaServiceAccountWorkspaceMember {
   implicit: boolean | null;
   /** Tagged service account ID (`svac_...`). */
   service_account_id: string;
-  type: string;
+  type: BetaServiceAccountWorkspaceMemberType;
   /** Tagged workspace ID (`wrkspc_...`). */
   workspace_id: string;
   /** Role of the service account in this workspace. Service accounts cannot hold the `workspace_billing` role. */
@@ -336,6 +356,8 @@ export interface ApproveConnectorRequestRequest {
   /** This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header. */
   anthropicBeta: ApproveConnectorRequestRequestAnthropicBetaList;
 }
+/** Object type. Always `directory_connector`. */
+export type BetaDirectoryConnectorSchemaType = "directory_connector";
 /** A connector's listing in the connector directory, embedded to identify a Connector Request, a Connector Request Block or the listing a Connector was added from. Not a resource of this API. */
 export interface BetaDirectoryConnectorSchema {
   /** The listing's one-line description; null when the listing gives none, or once delisted. */
@@ -347,10 +369,12 @@ export interface BetaDirectoryConnectorSchema {
   /** The listing's display name as members see it; when the directory no longer lists the connector, the name it last gave it, or null. */
   name: string | null;
   /** Object type. Always `directory_connector`. */
-  type: string;
+  type: BetaDirectoryConnectorSchemaType;
   /** The origin (scheme://host[:port]) of the server's URL, never its path or query; null when the listing has no fixed URL (none, or one chosen at enable time), or once delisted. */
   url: string | null;
 }
+/** Actor type. Always `user_actor`. */
+export type BetaMemberActorSchemaType = "user_actor";
 /** A member of the organization, by identity only: their user ID, name and email address. */
 export interface BetaMemberActorSchema {
   /** The member's email address; null if the account was deleted. */
@@ -358,19 +382,23 @@ export interface BetaMemberActorSchema {
   /** The member's full name; null if not set or the account was deleted. */
   name: string | null;
   /** Actor type. Always `user_actor`. */
-  type: string;
+  type: BetaMemberActorSchemaType;
   /** Tagged ID of the user (`user_` prefix). */
   user_id: string;
 }
+/** Actor type. Always `api_actor`. */
+export type BetaApiActorSchemaType = "api_actor";
 /** The Admin API key that acted, identified by its ID. */
 export interface BetaApiActorSchema {
   /** Tagged ID of the API key (`apikey_` prefix). */
   api_key_id: string;
   /** Actor type. Always `api_actor`. */
-  type: string;
+  type: BetaApiActorSchemaType;
 }
 export type BetaConnectorRequestResolvedBy = BetaMemberActorSchema | BetaApiActorSchema;
 export type BetaConnectorRequestStatus = "approved" | "denied" | "pending";
+/** Object type. Always `connector_request`. */
+export type BetaConnectorRequestSchemaType = "connector_request";
 /** The requests the organization's current members made for one directory connector, gathered into one object. It has no ID of its own and is addressed by `directory_connector.id`. */
 export interface BetaConnectorRequestSchema {
   /** Whether a Connector Request Block is set on the connector, so that members cannot ask for it. */
@@ -392,7 +420,7 @@ export interface BetaConnectorRequestSchema {
   /** `pending` while any member is waiting for a decision; otherwise the most recent decision, `approved` or `denied`, whether made through this API or in claude.ai. It reports the requests, not whether the connector is enabled now. */
   status: BetaConnectorRequestStatus;
   /** Object type. Always `connector_request`. */
-  type: string;
+  type: BetaConnectorRequestSchemaType;
 }
 export type BetaSpendLimitPeriod = "daily" | "monthly" | "weekly";
 export interface ApproveSpendLimitIncreaseRequestRequest {
@@ -405,6 +433,8 @@ export interface ApproveSpendLimitIncreaseRequestRequest {
   period?: BetaSpendLimitPeriod | (string & {}) | null | undefined;
   suppress_notification?: boolean | undefined;
 }
+/** Actor type. Always `user_actor`. */
+export type BetaUserActorSchemaType = "user_actor";
 /** A user within the organization. `name` and `email_address` are null when the underlying account is unavailable or has been deleted; `deleted` is true only for deleted accounts. */
 export interface BetaUserActorSchema {
   /** True only when the underlying account has been deleted. */
@@ -414,22 +444,27 @@ export interface BetaUserActorSchema {
   /** The user's current display name. Null when the account is unavailable, has been deleted, or has no name set. */
   name: string | null;
   /** Actor type. Always `user_actor`. */
-  type: string;
+  type: BetaUserActorSchemaType;
   /** Tagged ID of the user. */
   user_id: string;
 }
+export type BetaScopedApiKeyActorSchemaType = "scoped_api_key_actor";
 /** A scoped Admin API key acting on behalf of the organization. */
 export interface BetaScopedApiKeyActorSchema {
   scoped_api_key_id: string;
-  type: string;
+  type: BetaScopedApiKeyActorSchemaType;
 }
 /** Who submitted the increase request. */
 export type BetaSpendLimitIncreaseRequestActor = BetaUserActorSchema | BetaScopedApiKeyActorSchema;
+/** Always `decision` for this variant. */
+export type BetaSpendLimitIncreaseRequestDecisionResolutionType = "decision";
 /** The request was resolved in some way other than automatic approval: an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic. */
 export interface BetaSpendLimitIncreaseRequestDecisionResolution {
   /** Always `decision` for this variant. */
-  type: string;
+  type: BetaSpendLimitIncreaseRequestDecisionResolutionType;
 }
+/** Always `auto_approval` for this variant. */
+export type BetaSpendLimitIncreaseRequestAutoApprovalResolutionType = "auto_approval";
 /** The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's `period` was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's `auto_raise` field says when it expires. */
 export interface BetaSpendLimitIncreaseRequestAutoApprovalResolution {
   /** The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`. */
@@ -439,7 +474,7 @@ export interface BetaSpendLimitIncreaseRequestAutoApprovalResolution {
   /** What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`. */
   increase_amount: string;
   /** Always `auto_approval` for this variant. */
-  type: string;
+  type: BetaSpendLimitIncreaseRequestAutoApprovalResolutionType;
 }
 /** How the request was resolved: `auto_approval` when it was approved automatically under the organization's auto-approval setting, and `decision` for every other resolution (an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic). */
 export type BetaSpendLimitIncreaseRequestResolution =
@@ -449,17 +484,21 @@ export type BetaSpendLimitIncreaseRequestResolution =
 export type BetaSpendLimitIncreaseRequestResolvedBy =
   | BetaUserActorSchema
   | BetaScopedApiKeyActorSchema;
+/** Always `amount` for this variant. */
+export type BetaSpendLimitAutoRaiseRevertsToAmountType = "amount";
 /** The member had a per-user limit before the raise. The revert restores this amount. */
 export interface BetaSpendLimitAutoRaiseRevertsToAmount {
   /** The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`. */
   amount: string;
   /** Always `amount` for this variant. */
-  type: string;
+  type: BetaSpendLimitAutoRaiseRevertsToAmountType;
 }
+/** Always `inherited` for this variant. */
+export type BetaSpendLimitAutoRaiseRevertsToInheritedType = "inherited";
 /** The member had no per-user limit for this period before the raise. The revert removes this limit, and any inherited limit applies again. */
 export interface BetaSpendLimitAutoRaiseRevertsToInherited {
   /** Always `inherited` for this variant. */
-  type: string;
+  type: BetaSpendLimitAutoRaiseRevertsToInheritedType;
 }
 /** What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again. */
 export type BetaSpendLimitAutoRaiseRevertsTo =
@@ -473,37 +512,49 @@ export interface BetaSpendLimitAutoRaise {
   /** Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit. */
   spend_limit_increase_request_id: string;
 }
+/** Scope type. Always `user` for this scope. */
+export type BetaUserScopeType = "user";
 /** Scope selecting a single member of the organization. */
 export interface BetaUserScope {
   /** Scope type. Always `user` for this scope. */
-  type: string;
+  type: BetaUserScopeType;
   /** Tagged ID of the member the spend limit applies to. */
   user_id: string;
 }
+export type BetaSeatTierScopeType = "seat_tier";
 export interface BetaSeatTierScope {
   seat_tier: string;
-  type: string;
+  type: BetaSeatTierScopeType;
 }
+export type BetaRbacGroupScopeType = "rbac_group";
 export interface BetaRbacGroupScope {
   rbac_group_id: string;
-  type: string;
+  type: BetaRbacGroupScopeType;
 }
+export type BetaOrgServiceScopeType = "organization_service";
 export interface BetaOrgServiceScope {
   service: string;
-  type: string;
+  type: BetaOrgServiceScopeType;
 }
-export type BetaOrganizationScope = BetaPendingConfigurationExternalStorageStatus;
+export type BetaOrganizationScopeType = "organization";
+export interface BetaOrganizationScope {
+  type: BetaOrganizationScopeType;
+}
+/** Scope type. Always `workspace` for this scope. */
+export type BetaWorkspaceScopeType = "workspace";
 /** Scope selecting one workspace of a Claude Console organization. */
 export interface BetaWorkspaceScope {
   /** Scope type. Always `workspace` for this scope. */
-  type: string;
+  type: BetaWorkspaceScopeType;
   /** Tagged ID of the workspace the spend limit applies to. */
   workspace_id: string;
 }
+/** Scope type. Always `usage_tier` for this scope. */
+export type BetaUsageTierScopeType = "usage_tier";
 /** Scope of the monthly spend cap Anthropic sets for a Claude Console organization from its usage tier, or a higher cap Anthropic granted the organization. Read-only; its `created_at` and `updated_at` are the organization's creation time, so `amount` can change while `updated_at` stays the same. */
 export interface BetaUsageTierScope {
   /** Scope type. Always `usage_tier` for this scope. */
-  type: string;
+  type: BetaUsageTierScopeType;
 }
 /** What the limit applies to. A tagged union on `type`; each variant carries the identifier for its scope. */
 export type BetaSpendLimitScope =
@@ -511,9 +562,11 @@ export type BetaSpendLimitScope =
   | BetaSeatTierScope
   | BetaRbacGroupScope
   | BetaOrgServiceScope
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaOrganizationScope
   | BetaWorkspaceScope
   | BetaUsageTierScope;
+/** Object type. Always `spend_limit`. */
+export type BetaSpendLimitType = "spend_limit";
 /** A configured spend limit: a cap on metered spend for one scope and period. */
 export interface BetaSpendLimit {
   /** Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope -- see the effective report for whether a limit applies. */
@@ -533,7 +586,7 @@ export interface BetaSpendLimit {
   /** What the limit applies to. A tagged union on `type`; each variant carries the identifier for its scope. */
   scope: BetaSpendLimitScope;
   /** Object type. Always `spend_limit`. */
-  type: string;
+  type: BetaSpendLimitType;
   /** RFC 3339 datetime at which the spend limit was last modified. */
   updated_at: string;
 }
@@ -543,7 +596,7 @@ export type BetaSpendSummaryScope =
   | BetaSeatTierScope
   | BetaRbacGroupScope
   | BetaOrgServiceScope
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaOrganizationScope
   | BetaWorkspaceScope
   | BetaUsageTierScope;
 export type BetaSpendSummarySource =
@@ -551,7 +604,7 @@ export type BetaSpendSummarySource =
   | BetaSeatTierScope
   | BetaRbacGroupScope
   | BetaOrgServiceScope
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaOrganizationScope
   | BetaWorkspaceScope
   | BetaUsageTierScope;
 /** Per-member effective-limit report row (`GET /spend_limits/effective`). */
@@ -572,6 +625,7 @@ export interface BetaSpendSummary {
   spend_limit_id: string;
 }
 export type BetaSpendLimitIncreaseRequestStatus = "approved" | "denied" | "pending";
+export type BetaApproveSpendLimitIncreaseRequestResponseType = "spend_limit_increase_request";
 export interface BetaApproveSpendLimitIncreaseRequestResponse {
   actor: BetaSpendLimitIncreaseRequestActor;
   created_at: string;
@@ -584,7 +638,7 @@ export interface BetaApproveSpendLimitIncreaseRequestResponse {
   spend_limit: BetaSpendLimit | null;
   spend_summary: BetaSpendSummary | null;
   status: BetaSpendLimitIncreaseRequestStatus;
-  type: string;
+  type: BetaApproveSpendLimitIncreaseRequestResponseType;
 }
 export type ArchiveFederationIssuerRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveFederationIssuerRequest {
@@ -595,30 +649,33 @@ export interface ArchiveFederationIssuerRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type BetaJwksDiscoveryType = "discovery";
 /** JWKS via the issuer's OIDC discovery document. */
 export interface BetaJwksDiscovery {
   /** Optional custom CA (PEM) for TLS verification of the JWKS fetch. */
   ca_cert_pem?: string | null | undefined;
   /** Set when the discovery URL differs from `issuer_url`. */
   discovery_base?: string | null | undefined;
-  type: string;
+  type: BetaJwksDiscoveryType;
 }
+export type BetaJwksExplicitUrlType = "explicit_url";
 /** JWKS fetched from a fixed endpoint. */
 export interface BetaJwksExplicitUrl {
   /** Optional custom CA (PEM) for TLS verification of the JWKS fetch. */
   ca_cert_pem?: string | null | undefined;
-  type: string;
+  type: BetaJwksExplicitUrlType;
   /** JWKS endpoint. */
   url: string;
 }
 export type BetaJwksInlineKeysItemMap = { [key: string]: unknown | undefined };
 /** Inline JWK objects. */
 export type BetaJwksInlineKeysList = Array<BetaJwksInlineKeysItemMap>;
+export type BetaJwksInlineType = "inline";
 /** JWKS supplied directly; no network fetch. */
 export interface BetaJwksInline {
   /** Inline JWK objects. */
   keys: BetaJwksInlineKeysList;
-  type: string;
+  type: BetaJwksInlineType;
 }
 /** How signing keys are obtained for signature verification. */
 export type BetaFederationIssuerJwks = BetaJwksDiscovery | BetaJwksExplicitUrl | BetaJwksInline;
@@ -631,6 +688,7 @@ export interface BetaIssuerPollStatus {
   /** When the next fetch is scheduled. Null if paused. */
   next_poll_at: string | null;
 }
+export type BetaFederationIssuerType = "federation_issuer";
 /** Registered external OIDC identity provider. Records an external IdP the organization trusts for the RFC 7523 jwt-bearer grant. The `issuer_url` must match the JWT `iss` claim exactly. */
 export interface BetaFederationIssuer {
   /** If set, all rules referencing this issuer reject token exchange. */
@@ -657,7 +715,7 @@ export interface BetaFederationIssuer {
   name: string;
   /** Live state of Anthropic's JWKS polling for this issuer. Populated on both single-issuer retrieval and list responses, including archived issuers. Typically null for inline-key issuers (no polling), or when poll status is temporarily unavailable or polling has not started yet. */
   poll_status: BetaIssuerPollStatus | null;
-  type: string;
+  type: BetaFederationIssuerType;
   /** When this issuer was last updated. */
   updated_at: string;
   /** Tagged ID (`user_`/`svac_`) of the actor that last updated this issuer. */
@@ -685,14 +743,16 @@ export interface BetaRuleMatch {
   /** Match the verified JWT `sub` claim. Exact match unless the value ends with `*`, in which case it is a prefix match. Example: `repo:my-org/my-repo:ref:refs/heads/main`. */
   subject_prefix?: string | null | undefined;
 }
+export type BetaServiceAccountTargetType = "service_account";
 /** Bind to a fixed service account by ID. */
 export interface BetaServiceAccountTarget {
   /** Tagged ID of the service account to mint tokens for. */
   service_account_id: string;
   /** Service account's display name at read time. Ignored on writes. */
   service_account_name?: string | null | undefined;
-  type: string;
+  type: BetaServiceAccountTargetType | (string & {});
 }
+export type BetaFederationRuleType = "federation_rule";
 /** Tagged IDs of the workspaces this rule is enabled for. May be empty for older rules that only carry the legacy `workspace_id` binding. Ignored at exchange time when `applies_to_all_workspaces` is true (the list may still be non-empty). */
 export type BetaFederationRuleWorkspaceIdsList = Array<string>;
 /** Authorization rule binding an external OIDC identity to Anthropic. Evaluates the match conditions and mints an OAuth access token for the resolved target, scoped to a single workspace where the rule is enabled (chosen by the caller at exchange time when the rule is enabled for more than one). For rules enabled via `workspace_ids` or `applies_to_all_workspaces`, the target service account must be a member of that workspace (it is implicitly a member of the default workspace); rules carrying only the legacy `workspace_id` binding do not enforce this. */
@@ -727,7 +787,7 @@ export interface BetaFederationRule {
   target: BetaServiceAccountTarget;
   /** Lifetime in seconds of access tokens minted via this rule. Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds. */
   token_lifetime_seconds: number;
-  type: string;
+  type: BetaFederationRuleType;
   /** When this rule was last updated. */
   updated_at: string;
   /** Tagged ID (`user_`/`svac_`) of the actor that last updated this rule. */
@@ -748,6 +808,7 @@ export interface ArchiveServiceAccountRequest {
 }
 /** Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console. */
 export type BetaServiceAccountOrganizationRole = "admin" | "developer";
+export type BetaServiceAccountType = "service_account";
 /** Named non-human identity within the caller's organization. A service account is a pure identity: name + org. Authorization lives on whatever references it (federation rules). */
 export interface BetaServiceAccount {
   /** If set, this service account is archived. */
@@ -766,7 +827,7 @@ export interface BetaServiceAccount {
   name: string;
   /** Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console. */
   organization_role: BetaServiceAccountOrganizationRole;
-  type: string;
+  type: BetaServiceAccountType;
   /** When this service account was last updated. */
   updated_at: string;
   /** Tagged ID (`user_`/`svac_`) of the actor that last updated this service account. */
@@ -782,10 +843,11 @@ export interface ArchiveWorkspaceRequest {
 }
 export type BetaAllowedInferenceGeo = "global" | "us";
 export type BetaDataResidencyAllowedInferenceGeosCase0List = Array<BetaAllowedInferenceGeo>;
+export type BetaDataResidencyAllowedInferenceGeosCase1 = "unrestricted";
 /** Permitted inference geo values. 'unrestricted' means all geos are allowed. */
 export type BetaDataResidencyAllowedInferenceGeos =
   | BetaDataResidencyAllowedInferenceGeosCase0List
-  | string;
+  | BetaDataResidencyAllowedInferenceGeosCase1;
 export type BetaInferenceGeo = "global" | "us";
 export type BetaWorkspaceGeo = "us";
 export interface BetaDataResidency {
@@ -801,20 +863,24 @@ export type BetaHumanReviewType = "disabled" | "enabled";
 export interface BetaHumanReview {
   type: BetaHumanReviewType;
 }
+export type BetaInternalStorageType = "internal";
 /** No External Storage for this purpose. */
-export type BetaInternalStorage = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaInternalStorage {
+  type: BetaInternalStorageType;
+}
+export type BetaExternalStorageMemberType = "external";
 /** The organization's External Storage that `external_storage_id` names. */
 export interface BetaExternalStorageMember {
   /** The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region. */
   external_storage_id: string;
-  type: string;
+  type: BetaExternalStorageMemberType;
 }
+export type BetaNoStorageType = "none";
 /** The organization's zero data retention applies. For `safeguards_storage` only. */
-export type BetaNoStorage = BetaPendingConfigurationExternalStorageStatus;
-export type BetaStorageMember =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaExternalStorageMember
-  | BetaPendingConfigurationExternalStorageStatus;
+export interface BetaNoStorage {
+  type: BetaNoStorageType;
+}
+export type BetaStorageMember = BetaInternalStorage | BetaExternalStorageMember | BetaNoStorage;
 export interface BetaInferenceDataPrivacy {
   /** The Workspace's human review setting. Human review is off only while this is `disabled` and Anthropic's approval stands. */
   human_review?: BetaHumanReview | undefined;
@@ -825,6 +891,8 @@ export interface BetaInferenceDataPrivacy {
 }
 /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
 export type BetaWorkspaceTagsMap = { [key: string]: string | undefined };
+/** Object type. For Workspaces, this is always `"workspace"`. */
+export type BetaWorkspaceType = "workspace";
 export interface BetaWorkspace {
   /** RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not archived. */
   archived_at: string | null;
@@ -847,7 +915,7 @@ export interface BetaWorkspace {
   /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
   tags: BetaWorkspaceTagsMap;
   /** Object type. For Workspaces, this is always `"workspace"`. */
-  type: string;
+  type: BetaWorkspaceType;
   /** ID of the user profile attached to the Workspace, or null if it has none. Every inference request through a Workspace that has a user profile must name that profile. */
   user_profile_id: string | null;
 }
@@ -858,6 +926,8 @@ export interface BlockSetConnectorRequestRequest {
   /** This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header. */
   anthropicBeta: BlockSetConnectorRequestRequestAnthropicBetaList;
 }
+/** Object type. Always `connector_request_block`. */
+export type BetaConnectorRequestBlockSchemaType = "connector_request_block";
 /** Stops the organization's members from asking for one directory connector. It has no ID of its own and is addressed by `directory_connector.id`. */
 export interface BetaConnectorRequestBlockSchema {
   /** RFC 3339 datetime string: when the block was last set. Setting a block through this API when one is already present does not change it, and an owner who declines the connector with a block again in claude.ai moves it. */
@@ -865,7 +935,7 @@ export interface BetaConnectorRequestBlockSchema {
   /** The blocked directory connector. When the connector directory does not show the listing to the organization, only `id` is set. */
   directory_connector: BetaDirectoryConnectorSchema;
   /** Object type. Always `connector_request_block`. */
-  type: string;
+  type: BetaConnectorRequestBlockSchemaType;
 }
 export type CreateBundleRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CreateBundleRequest {
@@ -880,9 +950,10 @@ export interface CreateBundleRequest {
   /** Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session that can use the Bundle. If null or empty, the Bundle has no instructions. */
   instructions?: string | null | undefined;
 }
+export type BetaClaudeTagBundleType = "bundle";
 /** A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai. */
 export interface BetaClaudeTagBundle {
-  type: string;
+  type: BetaClaudeTagBundleType;
   /** The Bundle's identifier. Starts with `capp_`. */
   id: string;
   /** The Bundle's name. Always set. */
@@ -900,6 +971,7 @@ export type CreateBundleCredentialRequestAnthropicBetaList = Array<AnthropicBeta
 /** The hosts to send the credential to. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain. */
 export type CreateBundleCredentialRequestAllowedHostsList = Array<string>;
 export type CreateBundleCredentialRequestPathPrefixesList = Array<string>;
+export type BetaClaudeTagBundleCredentialBearerAuthParamType = "bearer";
 /** A header for a credential to send. */
 export interface BetaClaudeTagBundleCredentialHeaderParam {
   /** An HTTP header name, up to 128 bytes. */
@@ -912,21 +984,24 @@ export type BetaClaudeTagBundleCredentialBearerAuthParamHeadersList =
   Array<BetaClaudeTagBundleCredentialHeaderParam>;
 /** Send fixed headers. Each replaces a header of the same name that the session sent. */
 export interface BetaClaudeTagBundleCredentialBearerAuthParam {
-  type: string;
+  type: BetaClaudeTagBundleCredentialBearerAuthParamType;
   /** The headers to send, 1 to 16. */
   headers: BetaClaudeTagBundleCredentialBearerAuthParamHeadersList;
 }
+export type BetaClaudeTagBundleCredentialBasicAuthParamType = "basic";
 /** Send a username and password by HTTP Basic authentication. */
 export interface BetaClaudeTagBundleCredentialBasicAuthParam {
-  type: string;
+  type: BetaClaudeTagBundleCredentialBasicAuthParamType;
   /** The username, 1 to 512 bytes. Never returned. */
   username: string;
   /** The password, up to 8,192 bytes. It can be empty. Never returned. */
   password: Redacted.Redacted<string>;
 }
+export type BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthParamType =
+  "gcp_service_account_key";
 /** Send an access token that Claude Tag gets with a Google Cloud service-account key. */
 export interface BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthParam {
-  type: string;
+  type: BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthParamType;
   /** The JSON key file of a Google Cloud service account. Never returned. */
   key: string;
   /** One or more OAuth scopes, separated by spaces. */
@@ -934,9 +1009,10 @@ export interface BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthParam {
   /** The email address of the Google Workspace user to act as. Null acts as the service account. */
   subject?: string | null | undefined;
 }
+export type BetaClaudeTagBundleCredentialOauth2JwtBearerAuthParamType = "oauth2_jwt_bearer";
 /** Send an access token that Claude Tag gets with a signed JWT (RFC 7523). */
 export interface BetaClaudeTagBundleCredentialOauth2JwtBearerAuthParam {
-  type: string;
+  type: BetaClaudeTagBundleCredentialOauth2JwtBearerAuthParamType;
   /** An unencrypted RSA private key in PEM format. Never returned. */
   private_key: Redacted.Redacted<string>;
   /** The HTTPS URL that exchanges the JWT for an access token. */
@@ -974,9 +1050,11 @@ export interface CreateBundleCredentialRequest {
   /** How the credential authenticates. */
   auth: BetaClaudeTagBundleCredentialAuthParam;
 }
+export type BetaClaudeTagBundleCredentialType = "bundle_credential";
 /** The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty. */
 export type BetaClaudeTagBundleCredentialAllowedHostsList = Array<string>;
 export type BetaClaudeTagBundleCredentialPathPrefixesList = Array<string>;
+export type BetaClaudeTagBundleCredentialBearerAuthType = "bearer";
 /** A header a credential sends. */
 export interface BetaClaudeTagBundleCredentialHeader {
   /** The header's name. */
@@ -987,41 +1065,60 @@ export type BetaClaudeTagBundleCredentialBearerAuthHeadersList =
   Array<BetaClaudeTagBundleCredentialHeader>;
 /** The credential sends fixed headers. */
 export interface BetaClaudeTagBundleCredentialBearerAuth {
-  type: string;
+  type: BetaClaudeTagBundleCredentialBearerAuthType;
   /** The headers it sends. Their values are never returned. */
   headers: BetaClaudeTagBundleCredentialBearerAuthHeadersList;
 }
+export type BetaClaudeTagBundleCredentialBasicAuthType = "basic";
 /** The credential sends a username and password by HTTP Basic authentication. Neither is returned. */
-export type BetaClaudeTagBundleCredentialBasicAuth = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleCredentialBasicAuth {
+  type: BetaClaudeTagBundleCredentialBasicAuthType;
+}
+export type BetaClaudeTagBundleCredentialAnthropicOidcAuthType = "anthropic_oidc";
 /** A credential of the type `anthropic_oidc`, which is managed in claude.ai. */
-export type BetaClaudeTagBundleCredentialAnthropicOidcAuth =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleCredentialAnthropicOidcAuth {
+  type: BetaClaudeTagBundleCredentialAnthropicOidcAuthType;
+}
+export type BetaClaudeTagBundleCredentialAwsSigv4AuthType = "aws_sigv4";
 /** A credential of the type `aws_sigv4`, which is managed in claude.ai. */
-export type BetaClaudeTagBundleCredentialAwsSigv4Auth =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleCredentialAwsSigv4Auth {
+  type: BetaClaudeTagBundleCredentialAwsSigv4AuthType;
+}
+export type BetaClaudeTagBundleCredentialBodyParamAuthType = "body_param";
 /** A credential of the type `body_param`, which is managed in claude.ai. */
-export type BetaClaudeTagBundleCredentialBodyParamAuth =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleCredentialBodyParamAuth {
+  type: BetaClaudeTagBundleCredentialBodyParamAuthType;
+}
+export type BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthType = "gcp_service_account_key";
 /** An access token that Claude Tag gets with a Google Cloud service-account key. */
 export interface BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuth {
-  type: string;
+  type: BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthType;
   /** The scope of its access tokens. */
   scope: string;
   /** The email address of the Google Workspace user it acts as. Null when it acts as the service account. */
   subject: string | null;
 }
+export type BetaClaudeTagBundleCredentialMcpOauthAuthType = "mcp_oauth";
 /** A credential of the type `mcp_oauth`, which is managed in claude.ai. */
-export type BetaClaudeTagBundleCredentialMcpOauthAuth =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleCredentialMcpOauthAuth {
+  type: BetaClaudeTagBundleCredentialMcpOauthAuthType;
+}
+export type BetaClaudeTagBundleCredentialOauth2AuthorizationCodeAuthType =
+  "oauth2_authorization_code";
 /** A credential of the type `oauth2_authorization_code`, which is managed in claude.ai. */
-export type BetaClaudeTagBundleCredentialOauth2AuthorizationCodeAuth =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleCredentialOauth2AuthorizationCodeAuth {
+  type: BetaClaudeTagBundleCredentialOauth2AuthorizationCodeAuthType;
+}
+export type BetaClaudeTagBundleCredentialOauth2ClientCredentialsAuthType =
+  "oauth2_client_credentials";
 /** A credential of the type `oauth2_client_credentials`, which is managed in claude.ai. */
-export type BetaClaudeTagBundleCredentialOauth2ClientCredentialsAuth =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleCredentialOauth2ClientCredentialsAuth {
+  type: BetaClaudeTagBundleCredentialOauth2ClientCredentialsAuthType;
+}
+export type BetaClaudeTagBundleCredentialOauth2JwtBearerAuthType = "oauth2_jwt_bearer";
 /** An access token that Claude Tag gets with a signed JWT (RFC 7523). */
 export interface BetaClaudeTagBundleCredentialOauth2JwtBearerAuth {
-  type: string;
+  type: BetaClaudeTagBundleCredentialOauth2JwtBearerAuthType;
   /** The URL that exchanges the JWT for an access token. */
   token_endpoint: string;
   /** The JWT's `iss` claim. */
@@ -1035,24 +1132,27 @@ export interface BetaClaudeTagBundleCredentialOauth2JwtBearerAuth {
   /** How many seconds each JWT is valid. */
   jwt_lifetime_seconds: number;
 }
+export type BetaClaudeTagBundleCredentialGcpIapAuthType = "gcp_iap";
 /** A credential of the type `gcp_iap`, which is managed in claude.ai. */
-export type BetaClaudeTagBundleCredentialGcpIapAuth = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleCredentialGcpIapAuth {
+  type: BetaClaudeTagBundleCredentialGcpIapAuthType;
+}
 /** How a credential authenticates. A response can have a type that is not listed here. */
 export type BetaClaudeTagBundleCredentialAuth =
   | BetaClaudeTagBundleCredentialBearerAuth
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaClaudeTagBundleCredentialBasicAuth
+  | BetaClaudeTagBundleCredentialAnthropicOidcAuth
+  | BetaClaudeTagBundleCredentialAwsSigv4Auth
+  | BetaClaudeTagBundleCredentialBodyParamAuth
   | BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuth
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaClaudeTagBundleCredentialMcpOauthAuth
+  | BetaClaudeTagBundleCredentialOauth2AuthorizationCodeAuth
+  | BetaClaudeTagBundleCredentialOauth2ClientCredentialsAuth
   | BetaClaudeTagBundleCredentialOauth2JwtBearerAuth
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaClaudeTagBundleCredentialGcpIapAuth;
 /** A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session. */
 export interface BetaClaudeTagBundleCredential {
-  type: string;
+  type: BetaClaudeTagBundleCredentialType;
   /** The credential's identifier. Starts with `apc_`. */
   id: string;
   /** The Bundle's identifier. Starts with `capp_`. */
@@ -1102,14 +1202,20 @@ export interface BetaClaudeTagBundleDomainMatchParam {
   /** RE2 regular expressions for the paths. A pattern can match anywhere in the path. Null, the default, covers every path. */
   path_patterns?: BetaClaudeTagBundleDomainMatchParamPathPatternsList | null | undefined;
 }
+export type BetaClaudeTagBundleDomainAllowType = "allow";
 /** Let the requests through. */
-export type BetaClaudeTagBundleDomainAllow = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleDomainAllow {
+  type: BetaClaudeTagBundleDomainAllowType;
+}
+export type BetaClaudeTagBundleDomainBlockType = "block";
 /** Refuse the requests. */
-export type BetaClaudeTagBundleDomainBlock = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagBundleDomainBlock {
+  type: BetaClaudeTagBundleDomainBlockType;
+}
 /** What happens to the requests. More types can be added. */
 export type BetaClaudeTagBundleDomainAction =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaClaudeTagBundleDomainAllow
+  | BetaClaudeTagBundleDomainBlock;
 export interface CreateBundleDomainRequest {
   /** The Bundle's identifier, starting with `capp_`. */
   bundle_id: string;
@@ -1122,6 +1228,7 @@ export interface CreateBundleDomainRequest {
   /** What happens to those requests. */
   action: BetaClaudeTagBundleDomainAction;
 }
+export type BetaClaudeTagBundleDomainType = "bundle_domain";
 /** The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty. */
 export type BetaClaudeTagBundleDomainMatchHostsList = Array<string>;
 export type BetaClaudeTagBundleDomainMatchPortsList = Array<number>;
@@ -1142,7 +1249,7 @@ export interface BetaClaudeTagBundleDomainMatch {
 }
 /** A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle. */
 export interface BetaClaudeTagBundleDomain {
-  type: string;
+  type: BetaClaudeTagBundleDomainType;
   /** The Bundle Domain's identifier. Starts with `apr_`. */
   id: string;
   /** The Bundle's identifier. Starts with `capp_`. */
@@ -1159,15 +1266,17 @@ export interface BetaClaudeTagBundleDomain {
   updated_at: string;
 }
 export type CreateBundleTargetRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaClaudeTagSlackChannelBundleTargetCreateType = "slack_channel";
 /** Attach the Bundle to a Slack channel. */
 export interface BetaClaudeTagSlackChannelBundleTargetCreate {
-  type: string;
+  type: BetaClaudeTagSlackChannelBundleTargetCreateType;
   /** The identifier of the Slack channel to attach the Bundle to, starting with `slch_`. It is the channel object's `id`, not Slack's `channel_id`. */
   slack_channel_id: string;
 }
+export type BetaClaudeTagSlackWorkspaceBundleTargetCreateType = "slack_workspace";
 /** Attach the Bundle to a Slack workspace. */
 export interface BetaClaudeTagSlackWorkspaceBundleTargetCreate {
-  type: string;
+  type: BetaClaudeTagSlackWorkspaceBundleTargetCreateType;
   /** The identifier of the Slack workspace to attach the Bundle to, starting with `slws_`. */
   slack_workspace_id: string;
 }
@@ -1183,9 +1292,10 @@ export interface CreateBundleTargetRequest {
   anthropicBeta?: CreateBundleTargetRequestAnthropicBetaList | undefined;
   body: BetaClaudeTagCreateBundleTargetRequestBody;
 }
+export type BetaClaudeTagSlackChannelBundleTargetType = "slack_channel";
 /** One Bundle attached to one Slack channel. The Bundle can be used in that channel only. */
 export interface BetaClaudeTagSlackChannelBundleTarget {
-  type: string;
+  type: BetaClaudeTagSlackChannelBundleTargetType;
   /** The Bundle Target's identifier. Starts with `btgt_`. No two Bundle Targets have the same one, and the same Bundle and target always give the same one, also after a detach and a new attach. It is opaque. */
   id: string;
   /** The identifier of the Slack channel the Bundle is attached to, starting with `slch_`. It is the channel object's `id`, not Slack's `channel_id`. */
@@ -1193,9 +1303,10 @@ export interface BetaClaudeTagSlackChannelBundleTarget {
   /** Time the Bundle was attached. */
   created_at: string;
 }
+export type BetaClaudeTagSlackWorkspaceBundleTargetType = "slack_workspace";
 /** One Bundle attached to one Slack workspace. The Bundle can be used in the workspace and in every channel in it. */
 export interface BetaClaudeTagSlackWorkspaceBundleTarget {
-  type: string;
+  type: BetaClaudeTagSlackWorkspaceBundleTargetType;
   /** The Bundle Target's identifier. Starts with `btgt_`. No two Bundle Targets have the same one, and the same Bundle and target always give the same one, also after a detach and a new attach. It is opaque. */
   id: string;
   /** The identifier of the Slack workspace the Bundle is attached to, starting with `slws_`. */
@@ -1208,6 +1319,9 @@ export type BetaClaudeTagBundleTarget =
   | BetaClaudeTagSlackChannelBundleTarget
   | BetaClaudeTagSlackWorkspaceBundleTarget;
 export type CreateBundleTargetResponse = BetaClaudeTagBundleTarget;
+/** Data residency geo. Only `us` is supported. */
+export type CreateExternalKeyRequestGeo = "us";
+export type BetaAwsExternalKeyConfigType = "aws";
 export interface BetaAwsExternalKeyConfig {
   /** Full ARN of the AWS KMS key. On Claude Platform on AWS, alias ARNs are rejected, and your organization's own key must be a single-Region key. */
   kms_arn: string;
@@ -1215,13 +1329,15 @@ export interface BetaAwsExternalKeyConfig {
   region?: string | null | undefined;
   /** IAM role ARN. This field is ignored. */
   role_arn?: string | null | undefined;
-  type: string;
+  type: BetaAwsExternalKeyConfigType;
 }
+export type BetaGcpExternalKeyConfigType = "gcp";
 export interface BetaGcpExternalKeyConfig {
   /** Full resource name of the Cloud KMS key. */
   key_name: string;
-  type: string;
+  type: BetaGcpExternalKeyConfigType;
 }
+export type BetaAzureExternalKeyConfigParamsType = "azure";
 /** Azure Key Vault provider configuration. */
 export interface BetaAzureExternalKeyConfigParams {
   /** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory. */
@@ -1230,7 +1346,7 @@ export interface BetaAzureExternalKeyConfigParams {
   key_name: string;
   /** Azure AD tenant ID. */
   tenant_id: string;
-  type: string;
+  type: BetaAzureExternalKeyConfigParamsType;
   /** Key Vault data-plane URI -- `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`. */
   vault_uri: string;
 }
@@ -1245,24 +1361,40 @@ export interface CreateExternalKeyRequest {
   /** Human-friendly display name. */
   display_name?: string | null | undefined;
   /** Data residency geo. Only `us` is supported. */
-  geo?: string | undefined;
+  geo?: CreateExternalKeyRequestGeo | (string & {}) | undefined;
   /** KMS provider identity and auth coordinates. */
   provider_config: CreateExternalKeyRequestProviderConfig;
   /** ID of a user profile to bind the key to. A user profile represents one of your customers: bind a customer's key to that customer's user profile. A key bound to a user profile can only be attached to a Workspace that has the same user profile, and the binding cannot be changed later. Omit this field only for your organization's own key, never a customer's. A key created without a user profile ID can't be attached to a Workspace that has a user profile, and you can't add one to the key later. */
   user_profile_id?: string | null | undefined;
 }
-export type BetaAttachedAttachment = BetaPendingConfigurationExternalStorageStatus;
-export type BetaUnattachedAttachment = BetaPendingConfigurationExternalStorageStatus;
+export type BetaAttachedAttachmentType = "attached";
+export interface BetaAttachedAttachment {
+  type: BetaAttachedAttachmentType;
+}
+export type BetaUnattachedAttachmentType = "unattached";
+export interface BetaUnattachedAttachment {
+  type: BetaUnattachedAttachmentType;
+}
 /** Whether any workspace uses this config to encrypt its data -- counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted. */
-export type BetaExternalKeyAttachment =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
-export type BetaAzureExternalKeyConfig = BetaAzureExternalKeyConfigParams;
+export type BetaExternalKeyAttachment = BetaAttachedAttachment | BetaUnattachedAttachment;
+export type BetaAzureExternalKeyConfigType = "azure";
+export interface BetaAzureExternalKeyConfig {
+  /** Azure AD application (client) ID. Omit to use Anthropic's multitenant app. Provide only if using a single-tenant app registration in the customer's directory. */
+  client_id?: string | null | undefined;
+  /** Name of the key within the vault. */
+  key_name: string;
+  /** Azure AD tenant ID. */
+  tenant_id: string;
+  type: BetaAzureExternalKeyConfigType;
+  /** Key Vault data-plane URI -- `https://{vault-name}.vault.azure.net` or `https://{hsm-name}.managedhsm.azure.net`. */
+  vault_uri: string;
+}
 /** KMS provider identity and auth coordinates. */
 export type BetaExternalKeyProviderConfig =
   | BetaAwsExternalKeyConfig
   | BetaGcpExternalKeyConfig
-  | BetaAzureExternalKeyConfigParams;
+  | BetaAzureExternalKeyConfig;
+export type BetaExternalKeyType = "external_key";
 /** CMEK external key config belonging to the caller's organization. Configs are organization-scoped. Workspaces attach to a config; once any workspace references it, the provider fields become effectively immutable (existing encrypted data needs the config for decrypt). */
 export interface BetaExternalKey {
   /** Whether any workspace uses this config to encrypt its data -- counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted. */
@@ -1276,12 +1408,13 @@ export interface BetaExternalKey {
   id: string;
   /** KMS provider identity and auth coordinates. */
   provider_config: BetaExternalKeyProviderConfig;
-  type: string;
+  type: BetaExternalKeyType;
   updated_at: string;
   /** ID of the user profile the key is bound to, or null if the key is not bound to one. A key bound to a user profile can only be attached to a Workspace that has the same user profile. A key that isn't bound can only be attached to a Workspace that has no user profile. */
   user_profile_id: string | null;
 }
 export type CreateExternalStorageRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaAwsExternalStorageConfigParamsType = "aws";
 /** An Amazon S3 bucket. */
 export interface BetaAwsExternalStorageConfigParams {
   /** 12-digit ID of the AWS account that owns the bucket. */
@@ -1290,8 +1423,9 @@ export interface BetaAwsExternalStorageConfigParams {
   bucket_name: string;
   /** The bucket's AWS region. Activating the storage fails if Anthropic can't use buckets in that region. */
   region: string;
-  type: string;
+  type: BetaAwsExternalStorageConfigParamsType;
 }
+export type BetaGcpExternalStorageConfigParamsType = "gcp";
 /** A Google Cloud Storage bucket. */
 export interface BetaGcpExternalStorageConfigParams {
   /** The bucket's name, without `gs://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit. It can't start with `goog` or contain `google`. */
@@ -1300,7 +1434,7 @@ export interface BetaGcpExternalStorageConfigParams {
   project_number: string;
   /** The bucket's Google Cloud region, such as `us-east5`: one of the single regions that the setup guide lists. Dual-regions and multi-regions aren't supported. */
   region: string;
-  type: string;
+  type: BetaGcpExternalStorageConfigParamsType;
 }
 export type CreateExternalStorageRequestProviderConfig =
   | BetaAwsExternalStorageConfigParams
@@ -1398,6 +1532,8 @@ export type BetaOrganizationRoleSchema =
   | "primary_owner"
   | "user";
 export type BetaInviteStatusSchema = "accepted" | "deleted" | "expired" | "pending";
+/** Object type. For Invites, this is always `"invite"`. */
+export type BetaInviteSchemaType = "invite";
 export interface BetaInviteSchema {
   /** RFC 3339 datetime string indicating when the Invite was accepted, or null. */
   accepted_at: string | null;
@@ -1416,7 +1552,7 @@ export interface BetaInviteSchema {
   /** Status of the Invite. */
   status: BetaInviteStatusSchema;
   /** Object type. For Invites, this is always `"invite"`. */
-  type: string;
+  type: BetaInviteSchemaType;
 }
 export type CreateOrganizationWebhookEndpointRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type CreateOrganizationWebhookEndpointRequestEnabledEventsItem =
@@ -1536,19 +1672,23 @@ export interface BetaPluginContentScan {
   /** `processing` while a scan runs, `completed` when it ran to completion, `errored` when it could not run. Once a scan of the version has completed, `content_scan` describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, `status` is `errored` instead. */
   status: BetaPluginContentScanStatus;
 }
+/** A member of the organization. */
+export type BetaPluginUserActorType = "user_actor";
 export interface BetaPluginUserActor {
   /** The member's email address; may be null, for example when they are no longer a member of the organization. */
   email_address: string | null;
   /** A member of the organization. */
-  type: string;
+  type: BetaPluginUserActorType;
   /** The member's User ID. */
   user_id: string;
 }
+/** An Admin API key, in the same form the Compliance API activity feed uses for it. */
+export type BetaPluginApiActorType = "api_actor";
 export interface BetaPluginApiActor {
   /** The key's ID. */
   api_key_id: string;
   /** An Admin API key, in the same form the Compliance API activity feed uses for it. */
-  type: string;
+  type: BetaPluginApiActorType;
 }
 export type BetaPluginActor = BetaPluginUserActor | BetaPluginApiActor;
 export type BetaPluginInstallationPreference =
@@ -1556,18 +1696,24 @@ export type BetaPluginInstallationPreference =
   | "available"
   | "not_available"
   | "required";
+/** The Plugin lives in a plugin marketplace the organization owns. */
+export type BetaPluginOwnerOrganizationType = "organization";
 export interface BetaPluginOwnerOrganization {
   /** The Plugin lives in a plugin marketplace the organization owns. */
-  type: string;
+  type: BetaPluginOwnerOrganizationType;
 }
+/** The Plugin lives in one member's personal plugin marketplace. */
+export type BetaPluginOwnerUserType = "user";
 export interface BetaPluginOwnerUser {
   /** The Plugin lives in one member's personal plugin marketplace. */
-  type: string;
+  type: BetaPluginOwnerUserType;
   /** The member's User ID. */
   user_id: string;
 }
 export type BetaPluginOwner = BetaPluginOwnerOrganization | BetaPluginOwnerUser;
 export type BetaPluginReach = "contained" | "privileged" | "remote";
+/** Always `plugin`. */
+export type BetaPluginType = "plugin";
 export interface BetaPlugin {
   /** What the served version contains; null when not enumerated. */
   components: BetaPluginComponentsList | null;
@@ -1604,7 +1750,7 @@ export interface BetaPlugin {
   /** True once the served version has been pinned, through Update Plugin or in claude.ai. While false, a new version normally becomes the served version when it is stored. While the newest version is not the served version, as when a version saved in claude.ai is waiting for its content scan, `served_version_id` differs from `latest_version_id`. */
   served_version_pinned: boolean;
   /** Always `plugin`. */
-  type: string;
+  type: BetaPluginType;
   /** RFC 3339. Moves on a served-version change (including pinning an unpinned Plugin to the version it already serves) and, normally, on a new version. A version saved in claude.ai that waits for its content scan moves it when it becomes the served version, and not necessarily when it is stored. A change to the Plugin's installation settings or shares does not move it. */
   updated_at: string;
 }
@@ -1624,6 +1770,8 @@ export interface CreatePluginVersionRequest {
   release_notes?: string | undefined;
 }
 export type BetaPluginVersionComponentsList = Array<BetaPluginComponent>;
+/** Always `plugin_version`. */
+export type BetaPluginVersionType = "plugin_version";
 export interface BetaPluginVersion {
   /** What the version contains; null when not enumerated. */
   components: BetaPluginVersionComponentsList | null;
@@ -1648,7 +1796,7 @@ export interface BetaPluginVersion {
   /** As supplied with the upload; null when none were supplied. */
   release_notes: string | null;
   /** Always `plugin_version`. */
-  type: string;
+  type: BetaPluginVersionType;
 }
 export interface CreateRbacGroupRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
@@ -1659,6 +1807,8 @@ export interface CreateRbacGroupRequest {
 export type BetaRbacGroupRoleIdsList = Array<string>;
 /** How the RBAC Group was created: `"direct"` for groups created directly (for example, in the organization's admin settings), `"scim"` for groups provisioned by the identity provider. */
 export type BetaRbacGroupSourceType = "direct" | "scim";
+/** Object type. For RBAC Groups, this is always `"rbac_group"`. */
+export type BetaRbacGroupType = "rbac_group";
 export interface BetaRbacGroup {
   /** RFC 3339 timestamp of when the RBAC Group was created. */
   created_at: string;
@@ -1671,7 +1821,7 @@ export interface BetaRbacGroup {
   /** How the RBAC Group was created: `"direct"` for groups created directly (for example, in the organization's admin settings), `"scim"` for groups provisioned by the identity provider. */
   source_type: BetaRbacGroupSourceType;
   /** Object type. For RBAC Groups, this is always `"rbac_group"`. */
-  type: string;
+  type: BetaRbacGroupType;
   /** RFC 3339 timestamp of when the RBAC Group was last updated. */
   updated_at: string;
 }
@@ -1711,31 +1861,52 @@ export interface BetaClaudeTagSlackChannelIdentifiers {
   /** Slack's identifier for the channel, starting with `C` or `G`, such as `C0456EFGH`. */
   channel_id: string;
 }
+export type BetaClaudeTagGuestPolicyAllowType = "allow";
 /** Claude answers in the channel. */
-export type BetaClaudeTagGuestPolicyAllow = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagGuestPolicyAllow {
+  type: BetaClaudeTagGuestPolicyAllowType;
+}
+export type BetaClaudeTagGuestPolicyRestrictType = "restrict";
 /** Claude does not answer in the channel. */
-export type BetaClaudeTagGuestPolicyRestrict = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagGuestPolicyRestrict {
+  type: BetaClaudeTagGuestPolicyRestrictType;
+}
+export type BetaClaudeTagGuestPolicyChannelOnlyType = "channel_only";
 /** Claude answers with only the Bundles attached to the channel itself. */
-export type BetaClaudeTagGuestPolicyChannelOnly = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagGuestPolicyChannelOnly {
+  type: BetaClaudeTagGuestPolicyChannelOnlyType;
+}
 /** What Claude does in a channel while a Slack guest is in it, for everyone in the channel. It changes nothing in a channel without Slack guests. More types can be added. */
 export type BetaClaudeTagGuestPolicy =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaClaudeTagGuestPolicyAllow
+  | BetaClaudeTagGuestPolicyRestrict
+  | BetaClaudeTagGuestPolicyChannelOnly;
+export type BetaClaudeTagReplyModeAutomaticType = "automatic";
 /** Claude reads along and joins in when it can help, and pauses on its own in quiet or busy channels. */
-export type BetaClaudeTagReplyModeAutomatic = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagReplyModeAutomatic {
+  type: BetaClaudeTagReplyModeAutomaticType;
+}
+export type BetaClaudeTagReplyModeMentionOnlyType = "mention_only";
 /** Claude replies only when it is @-mentioned. */
-export type BetaClaudeTagReplyModeMentionOnly = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagReplyModeMentionOnly {
+  type: BetaClaudeTagReplyModeMentionOnlyType;
+}
+export type BetaClaudeTagReplyModeAlwaysAwakeType = "always_awake";
 /** Like `automatic`, but Claude never pauses on its own. Available where it is enabled for the channel. */
-export type BetaClaudeTagReplyModeAlwaysAwake = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagReplyModeAlwaysAwake {
+  type: BetaClaudeTagReplyModeAlwaysAwakeType;
+}
+export type BetaClaudeTagReplyModeThreadType = "thread";
 /** Every new top-level message in the channel gets its own reply from Claude, in a thread under it. Available where it is enabled for the channel, and only once Claude has been used in the channel. */
-export type BetaClaudeTagReplyModeThread = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagReplyModeThread {
+  type: BetaClaudeTagReplyModeThreadType;
+}
 /** How Claude takes part in a Slack channel. A channel alone stores one. More types can be added. */
 export type BetaClaudeTagReplyMode =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaClaudeTagReplyModeAutomatic
+  | BetaClaudeTagReplyModeMentionOnly
+  | BetaClaudeTagReplyModeAlwaysAwake
+  | BetaClaudeTagReplyModeThread;
 /** The settings in a request that sets a Slack channel up. A setting left out is not set. A setting sent as null is cleared. */
 export interface BetaClaudeTagSettingsCreate {
   /** Whether Claude is on. `true` on a channel turns Claude on in it even when its workspace stores `false`. Null clears it. */
@@ -1761,6 +1932,7 @@ export interface CreateSlackChannelRequest {
   /** Settings to store on the channel, applied as Update Slack Channel applies them. */
   settings?: BetaClaudeTagSettingsCreate | undefined;
 }
+export type BetaClaudeTagSlackChannelType = "slack_channel";
 /** Claude Tag settings. Without `include_inherited`, a setting that is null is not set on the settings level and is inherited. With it, `enabled` and `guest_policy` are never null, `instructions`, `model` and `environment_id` are null when no settings level sets them, and `reply_mode` is null unless the channel itself stores one. */
 export interface BetaClaudeTagSettings {
   /** Whether Claude is on. The nearest settings level that sets it decides. */
@@ -1776,31 +1948,41 @@ export interface BetaClaudeTagSettings {
   /** How Claude takes part in the channel. Only a channel stores one, and no settings level passes one on, so it is always null on a workspace. Null on a channel means the channel stores none yet: Claude then follows the reply mode chosen in Slack, if one was, else `automatic`. A stored reply mode can be changed but never cleared. */
   reply_mode: BetaClaudeTagReplyMode | null;
 }
+export type BetaClaudeTagSlackChannelSettingSourceType = "slack_channel";
 /** The value comes from the addressed Slack channel itself. */
 export interface BetaClaudeTagSlackChannelSettingSource {
-  type: string;
+  type: BetaClaudeTagSlackChannelSettingSourceType;
   /** The channel's identifier, starting with `slch_`. */
   slack_channel_id: string;
 }
+export type BetaClaudeTagSlackWorkspaceSettingSourceType = "slack_workspace";
 /** The value comes from a Slack workspace of the organization. */
 export interface BetaClaudeTagSlackWorkspaceSettingSource {
-  type: string;
+  type: BetaClaudeTagSlackWorkspaceSettingSourceType;
   /** The workspace's identifier, starting with `slws_`. */
   slack_workspace_id: string;
 }
+export type BetaClaudeTagSlackParentChannelSettingSourceType = "slack_parent_channel";
 /** The value comes from the channel that a code channel was started from. A parent channel contributes `instructions` and `environment_id` only. */
 export interface BetaClaudeTagSlackParentChannelSettingSource {
-  type: string;
+  type: BetaClaudeTagSlackParentChannelSettingSourceType;
   /** The parent channel's identifier, starting with `slch_`. */
   slack_channel_id: string;
 }
+export type BetaClaudeTagSlackDefaultSettingSourceType = "slack_default";
 /** The value comes from the organization's Slack defaults, which have no identifier. */
-export type BetaClaudeTagSlackDefaultSettingSource = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagSlackDefaultSettingSource {
+  type: BetaClaudeTagSlackDefaultSettingSourceType;
+}
+export type BetaClaudeTagDefaultSettingSourceType = "default";
 /** No settings level sets a value, and the built-in default applies. */
-export type BetaClaudeTagDefaultSettingSource = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaClaudeTagDefaultSettingSource {
+  type: BetaClaudeTagDefaultSettingSourceType;
+}
+export type BetaClaudeTagSlackGridChannelSettingSourceType = "slack_grid_channel";
 /** The value comes from the addressed channel as it is set up under another workspace of its Enterprise Grid: a channel shared across the Grid keeps one Slack channel identifier in every workspace that sees it. */
 export interface BetaClaudeTagSlackGridChannelSettingSource {
-  type: string;
+  type: BetaClaudeTagSlackGridChannelSettingSourceType;
   /** Slack's own identifiers for the channel under that other workspace. */
   slack: BetaClaudeTagSlackChannelIdentifiers;
 }
@@ -1809,8 +1991,8 @@ export type BetaClaudeTagSettingSource =
   | BetaClaudeTagSlackChannelSettingSource
   | BetaClaudeTagSlackWorkspaceSettingSource
   | BetaClaudeTagSlackParentChannelSettingSource
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaClaudeTagSlackDefaultSettingSource
+  | BetaClaudeTagDefaultSettingSource
   | BetaClaudeTagSlackGridChannelSettingSource;
 /** Every settings level that contributes text to `instructions`, broadest first, in the order their text is joined. Empty when none does. */
 export type BetaClaudeTagSettingSourcesInstructionsList = Array<BetaClaudeTagSettingSource>;
@@ -1831,7 +2013,7 @@ export interface BetaClaudeTagSettingSources {
 }
 /** A Slack channel set up for Claude Tag, with the settings it stores or, with `include_inherited`, the settings that apply in it. */
 export interface BetaClaudeTagSlackChannel {
-  type: string;
+  type: BetaClaudeTagSlackChannelType;
   /** The channel's identifier. Starts with `slch_`. It does not change for as long as the channel is set up, with one exception: a channel that is not configured can get a new one. A channel that is removed and set up again also has a new one. The old one keeps returning 404; look the channel up by its Slack identifiers for the new one. */
   id: string;
   /** Slack's own identifiers for the channel. */
@@ -1861,28 +2043,32 @@ export interface BetaTelemetryDestinationTracesParams {
   /** The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies. On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum. */
   max_content_bytes?: number | null | undefined;
 }
+export type BetaTelemetryDestinationWorkspacesAllParamsType = "all";
 /** Cover every workspace of the organization. Doesn't take `workspace_ids`. An update that sets `all` empties the destination's workspace list. */
-export type BetaTelemetryDestinationWorkspacesAllParams =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationWorkspacesAllParams {
+  type: BetaTelemetryDestinationWorkspacesAllParamsType;
+}
+export type BetaTelemetryDestinationWorkspacesIncludeParamsType = "include";
 /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
 export type BetaTelemetryDestinationWorkspacesIncludeParamsWorkspaceIdsList = Array<string>;
 /** Cover only the workspaces on the list. */
 export interface BetaTelemetryDestinationWorkspacesIncludeParams {
-  type: string;
+  type: BetaTelemetryDestinationWorkspacesIncludeParamsType;
   /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
   workspace_ids?: BetaTelemetryDestinationWorkspacesIncludeParamsWorkspaceIdsList | undefined;
 }
+export type BetaTelemetryDestinationWorkspacesExcludeParamsType = "exclude";
 /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
 export type BetaTelemetryDestinationWorkspacesExcludeParamsWorkspaceIdsList = Array<string>;
 /** Cover every workspace of the organization except the workspaces on the list. */
 export interface BetaTelemetryDestinationWorkspacesExcludeParams {
-  type: string;
+  type: BetaTelemetryDestinationWorkspacesExcludeParamsType;
   /** The IDs of the workspaces on the destination's list (`wrkspc_...`). At most 100 per request. On create, these workspaces become the destination's list. If you leave `workspace_ids` out, the list starts empty. If the API refuses one of the IDs, it doesn't create the destination. On update, `workspace_ids` replaces the whole list. A workspace that stays on the list keeps its entry and its `created_at`. An empty array empties the list. If you leave `workspace_ids` out and the type stays the same, the list doesn't change. If you leave it out and the type changes, the new list starts empty. After a change to `include` without `workspace_ids`, the destination doesn't cover any workspace until one is added. After a change to `exclude` without `workspace_ids`, it covers every workspace. An ID sent more than once is added once. An archived workspace can't be added to a list. An update can keep an archived workspace that is already on the list. */
   workspace_ids?: BetaTelemetryDestinationWorkspacesExcludeParamsWorkspaceIdsList | undefined;
 }
 /** Which of the organization's workspaces a telemetry destination covers, as a create or update request sets it. */
 export type BetaTelemetryDestinationWorkspacesParams =
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaTelemetryDestinationWorkspacesAllParams
   | BetaTelemetryDestinationWorkspacesIncludeParams
   | BetaTelemetryDestinationWorkspacesExcludeParams;
 export interface CreateTelemetryDestinationRequest {
@@ -1901,6 +2087,7 @@ export interface CreateTelemetryDestinationRequest {
   /** Which of the organization's workspaces the destination covers. */
   workspaces: BetaTelemetryDestinationWorkspacesParams;
 }
+export type BetaTelemetryDestinationType = "telemetry_destination";
 /** Names of the registered request headers. Header values are write-only and are never returned. */
 export type BetaTelemetryDestinationHeaderNamesList = Array<string>;
 /** A telemetry destination's settings for the traces it receives. */
@@ -1914,35 +2101,47 @@ export interface BetaTelemetryDestinationTraces {
   /** The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies. Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `content_mode` is `metadata_only` keeps this value. It applies once `content_mode` is `content`. */
   max_content_bytes: number | null;
 }
+export type BetaTelemetryDestinationStateEnabledType = "enabled";
 /** The telemetry destination receives the spans of the workspaces that it covers. */
-export type BetaTelemetryDestinationStateEnabled = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationStateEnabled {
+  type: BetaTelemetryDestinationStateEnabledType;
+}
+export type BetaTelemetryDestinationStateDisabledType = "disabled";
+export type BetaTelemetryDestinationDisabledReasonCallerType = "caller";
 /** A caller disabled the destination with an update that set `state` to `disabled`. */
-export type BetaTelemetryDestinationDisabledReasonCaller =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationDisabledReasonCaller {
+  type: BetaTelemetryDestinationDisabledReasonCallerType;
+}
+export type BetaTelemetryDestinationDisabledReasonSustainedFailureType = "sustained_failure";
 /** The API disabled the destination because deliveries to it failed, with no successful delivery in between, for longer than a threshold that Anthropic configures and that is not part of this contract. The reason is `invalid_address` instead when the most recent failed delivery failed with an invalid address. */
-export type BetaTelemetryDestinationDisabledReasonSustainedFailure =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationDisabledReasonSustainedFailure {
+  type: BetaTelemetryDestinationDisabledReasonSustainedFailureType;
+}
+export type BetaTelemetryDestinationDisabledReasonInvalidAddressType = "invalid_address";
 /** The API disabled the destination because deliveries to it failed for longer than the same threshold as for `sustained_failure`, and the most recent failed delivery failed with an invalid address: the DNS answer says that the endpoint's hostname doesn't exist or doesn't have an address, or the address that the API would connect to isn't publicly routable or is reserved, for example a loopback, link-local, private-network, or cloud-metadata address. The API doesn't connect to such an address, and retries the delivery a bounded number of times as it does after a timeout. A timeout or a server failure of the DNS lookup is a temporary DNS failure instead, not an invalid address. */
-export type BetaTelemetryDestinationDisabledReasonInvalidAddress =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationDisabledReasonInvalidAddress {
+  type: BetaTelemetryDestinationDisabledReasonInvalidAddressType;
+}
+export type BetaTelemetryDestinationDisabledReasonRedirectType = "redirect";
 /** The API disabled the destination because the endpoint answered a delivery with a 3xx status. Redirects are never followed, and one such answer disables the destination at once. */
-export type BetaTelemetryDestinationDisabledReasonRedirect =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationDisabledReasonRedirect {
+  type: BetaTelemetryDestinationDisabledReasonRedirectType;
+}
 /** Why the destination is disabled: `caller` when a caller disabled it, or the reason the API disabled it automatically (`sustained_failure`, `invalid_address`, or `redirect`). Every automatic disable is reversible with an update that sets `state` to `enabled`. An update that sets `disabled` on a destination that is already disabled keeps its reason. */
 export type BetaTelemetryDestinationDisabledReason =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaTelemetryDestinationDisabledReasonCaller
+  | BetaTelemetryDestinationDisabledReasonSustainedFailure
+  | BetaTelemetryDestinationDisabledReasonInvalidAddress
+  | BetaTelemetryDestinationDisabledReasonRedirect;
 /** The API doesn't deliver anything to the telemetry destination. Spans produced while it is disabled aren't delivered later. */
 export interface BetaTelemetryDestinationStateDisabled {
-  type: string;
+  type: BetaTelemetryDestinationStateDisabledType;
   /** Whether a caller or the API disabled the destination and, when the API did, why. Read-only. */
   reason: BetaTelemetryDestinationDisabledReason;
 }
 /** Whether a telemetry destination receives deliveries. A caller can set either state. The API also disables an enabled destination on its own in some cases. The `reason` of the disabled state says whether a caller or the API disabled the destination and, when the API did, why. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn when the API disables a destination. */
 export type BetaTelemetryDestinationState =
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaTelemetryDestinationStateEnabled
   | BetaTelemetryDestinationStateDisabled;
 /** The most recent delivery results that the API records for one signal of a telemetry destination. Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change `updated_at`. The values can lag behind the latest deliveries. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) to learn how the API delivers data and when it disables a destination. */
 export interface BetaTelemetryDestinationSignalDeliveryHealth {
@@ -1958,22 +2157,29 @@ export interface BetaTelemetryDestinationDeliveryHealth {
   /** The most recent results of the deliveries of spans to this destination. */
   traces: BetaTelemetryDestinationSignalDeliveryHealth;
 }
+export type BetaTelemetryDestinationWorkspacesAllType = "all";
 /** The destination covers every workspace of the organization, including the default workspace, archived workspaces, and workspaces created later. It doesn't have a list. */
-export type BetaTelemetryDestinationWorkspacesAll = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationWorkspacesAll {
+  type: BetaTelemetryDestinationWorkspacesAllType;
+}
+export type BetaTelemetryDestinationWorkspacesIncludeType = "include";
 /** The destination covers the workspaces on its list, and no others. */
-export type BetaTelemetryDestinationWorkspacesInclude =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationWorkspacesInclude {
+  type: BetaTelemetryDestinationWorkspacesIncludeType;
+}
+export type BetaTelemetryDestinationWorkspacesExcludeType = "exclude";
 /** The destination covers every workspace of the organization except the workspaces on its list. A workspace created later is covered until it is added to the list. */
-export type BetaTelemetryDestinationWorkspacesExclude =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationWorkspacesExclude {
+  type: BetaTelemetryDestinationWorkspacesExcludeType;
+}
 /** Which of the organization's workspaces a telemetry destination covers. Several destinations can cover the same workspace. Each of them receives the workspace's spans while it is enabled. The workspace list of an `include` or `exclude` destination isn't part of the destination object. List the destination's workspaces to read it. Add or remove one workspace at a time, or replace the whole list with an update. A list holds at most 1,000 workspaces. */
 export type BetaTelemetryDestinationWorkspaces =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaTelemetryDestinationWorkspacesAll
+  | BetaTelemetryDestinationWorkspacesInclude
+  | BetaTelemetryDestinationWorkspacesExclude;
 /** An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace's spans go to every enabled destination that covers it. */
 export interface BetaTelemetryDestination {
-  type: string;
+  type: BetaTelemetryDestinationType;
   /** The unique ID of the destination (`tdst_...`). */
   id: string;
   /** Human-readable name for the destination. Null when none was set. */
@@ -1999,10 +2205,11 @@ export type CreateWorkspaceRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type BetaDataResidencyCreateParamsAllowedInferenceGeosCase0List = Array<
   BetaAllowedInferenceGeo | (string & {})
 >;
+export type BetaDataResidencyCreateParamsAllowedInferenceGeosCase1 = "unrestricted";
 /** Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos. */
 export type BetaDataResidencyCreateParamsAllowedInferenceGeos =
   | BetaDataResidencyCreateParamsAllowedInferenceGeosCase0List
-  | string;
+  | BetaDataResidencyCreateParamsAllowedInferenceGeosCase1;
 export interface BetaDataResidencyCreateParams {
   /** Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos. */
   allowed_inference_geos?: BetaDataResidencyCreateParamsAllowedInferenceGeos | null | undefined;
@@ -2016,16 +2223,27 @@ export type BetaHumanReviewParamsType = "disabled" | "enabled";
 export interface BetaHumanReviewParams {
   type: BetaHumanReviewParamsType | (string & {});
 }
+export type BetaInternalStorageParamsType = "internal";
 /** No External Storage for this purpose. */
-export type BetaInternalStorageParams = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaInternalStorageParams {
+  type: BetaInternalStorageParamsType;
+}
+export type BetaExternalStorageMemberParamsType = "external";
 /** The organization's External Storage that `external_storage_id` names. */
-export type BetaExternalStorageMemberParams = BetaExternalStorageMember;
+export interface BetaExternalStorageMemberParams {
+  /** The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region. */
+  external_storage_id: string;
+  type: BetaExternalStorageMemberParamsType;
+}
+export type BetaNoStorageParamsType = "none";
 /** The organization's zero data retention applies. For `safeguards_storage` only. */
-export type BetaNoStorageParams = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaNoStorageParams {
+  type: BetaNoStorageParamsType;
+}
 export type BetaStorageMemberParams =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaExternalStorageMember
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaInternalStorageParams
+  | BetaExternalStorageMemberParams
+  | BetaNoStorageParams;
 /** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. A member cannot be null; omit it instead. */
 export interface BetaInferenceDataPrivacyCreateParams {
   /** Whether Anthropic's human review applies to the Workspace. `disabled` needs Anthropic's approval. When omitted, `enabled`. Cannot be null. */
@@ -2066,9 +2284,11 @@ export interface CreateWorkspaceMemberRequest {
   /** Role of the new Workspace Member. Cannot be `workspace_billing`. */
   workspace_role: BetaNoBillingWorkspaceRoleSchema | (string & {});
 }
+/** Object type. For Workspace Members, this is always `"workspace_member"`. */
+export type BetaWorkspaceMemberSchemaType = "workspace_member";
 export interface BetaWorkspaceMemberSchema {
   /** Object type. For Workspace Members, this is always `"workspace_member"`. */
-  type: string;
+  type: BetaWorkspaceMemberSchemaType;
   /** ID of the User. */
   user_id: string;
   /** ID of the Workspace. */
@@ -2087,9 +2307,10 @@ export interface DeleteBundleCredentialRequest {
   /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
   anthropicBeta?: DeleteBundleCredentialRequestAnthropicBetaList | undefined;
 }
+export type BetaClaudeTagDeletedBundleCredentialType = "bundle_credential_deleted";
 /** Confirms that a credential was deleted. */
 export interface BetaClaudeTagDeletedBundleCredential {
-  type: string;
+  type: BetaClaudeTagDeletedBundleCredentialType;
   /** The identifier the credential had. */
   bundle_credential_id: string;
 }
@@ -2104,9 +2325,10 @@ export interface DeleteBundleDomainRequest {
   /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
   anthropicBeta?: DeleteBundleDomainRequestAnthropicBetaList | undefined;
 }
+export type BetaClaudeTagDeletedBundleDomainType = "bundle_domain_deleted";
 /** Confirms that a Bundle Domain was deleted. */
 export interface BetaClaudeTagDeletedBundleDomain {
-  type: string;
+  type: BetaClaudeTagDeletedBundleDomainType;
   /** The identifier the Bundle Domain had. */
   bundle_domain_id: string;
 }
@@ -2121,9 +2343,10 @@ export interface DeleteBundleTargetRequest {
   /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
   anthropicBeta?: DeleteBundleTargetRequestAnthropicBetaList | undefined;
 }
+export type BetaClaudeTagDeletedBundleTargetType = "bundle_target_deleted";
 /** Confirms that a Bundle was detached. */
 export interface BetaClaudeTagDeletedBundleTarget {
-  type: string;
+  type: BetaClaudeTagDeletedBundleTargetType;
   /** The identifier the Bundle Target had. */
   bundle_target_id: string;
   /** The identifier the Bundle Target had. */
@@ -2138,11 +2361,14 @@ export interface DeleteClaudeCodeRbacGroupManagedSettingsRequest {
   /** This endpoint is in beta: requests must send `ce-claude-code-managed-settings-2026-10-06` in this header. */
   anthropicBeta: DeleteClaudeCodeRbacGroupManagedSettingsRequestAnthropicBetaList;
 }
+/** Always `claude_code_rbac_group_managed_settings_deleted`. */
+export type BetaClaudeCodeRbacGroupManagedSettingsDeletedType =
+  "claude_code_rbac_group_managed_settings_deleted";
 export interface BetaClaudeCodeRbacGroupManagedSettingsDeleted {
   /** The RBAC Group's ID, prefixed `rbac_group_`. */
   rbac_group_id: string;
   /** Always `claude_code_rbac_group_managed_settings_deleted`. */
-  type: string;
+  type: BetaClaudeCodeRbacGroupManagedSettingsDeletedType;
 }
 export type DeleteConnectorRequestBlockRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteConnectorRequestBlockRequest {
@@ -2151,11 +2377,13 @@ export interface DeleteConnectorRequestBlockRequest {
   /** This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header. */
   anthropicBeta: DeleteConnectorRequestBlockRequestAnthropicBetaList;
 }
+/** Object type. Always `connector_request_block_deleted`. */
+export type BetaConnectorRequestBlockDeletedResponseType = "connector_request_block_deleted";
 export interface BetaConnectorRequestBlockDeletedResponse {
   /** The directory connector whose block was removed (prefixed `mcpd_`). */
   directory_connector_id: string;
   /** Object type. Always `connector_request_block_deleted`. */
-  type: string;
+  type: BetaConnectorRequestBlockDeletedResponseType;
 }
 export interface DeleteExternalKeyRequest {
   /** ID of the External Key. */
@@ -2163,12 +2391,13 @@ export interface DeleteExternalKeyRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type BetaDeleteExternalKeyResponseType = "external_key_deleted";
 export interface BetaDeleteExternalKeyResponse {
   /** ID of the deleted External Key. */
   external_key_id: string;
   /** ID of the deleted External Key. */
   id: string;
-  type: string;
+  type: BetaDeleteExternalKeyResponseType;
 }
 export type DeleteExternalStorageRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteExternalStorageRequest {
@@ -2179,12 +2408,13 @@ export interface DeleteExternalStorageRequest {
   /** This endpoint is in beta: requests must send `efs-2026-10-01` in this header. */
   anthropicBeta: DeleteExternalStorageRequestAnthropicBetaList;
 }
+export type BetaExternalStorageDeletedResponseType = "external_storage_deleted";
 export interface BetaExternalStorageDeletedResponse {
   /** The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region. */
   external_storage_id: string;
   /** The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region. */
   id: string;
-  type: string;
+  type: BetaExternalStorageDeletedResponseType;
 }
 export interface DeleteInviteRequest {
   /** ID of the Invite. */
@@ -2192,13 +2422,15 @@ export interface DeleteInviteRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For Invites, this is always `"invite_deleted"`. */
+export type BetaDeleteInviteResponseType = "invite_deleted";
 export interface BetaDeleteInviteResponse {
   /** ID of the Invite. */
   id: string;
   /** ID of the Invite. */
   invite_id: string;
   /** Deleted object type. For Invites, this is always `"invite_deleted"`. */
-  type: string;
+  type: BetaDeleteInviteResponseType;
 }
 export type DeleteOrganizationWebhookEndpointRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteOrganizationWebhookEndpointRequest {
@@ -2209,12 +2441,14 @@ export interface DeleteOrganizationWebhookEndpointRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Always `webhook_endpoint_deleted`. */
+export type BetaDeletedOrganizationWebhookEndpointType = "webhook_endpoint_deleted";
 /** A deleted organization webhook endpoint. */
 export interface BetaDeletedOrganizationWebhookEndpoint {
   /** ID of the deleted webhook endpoint. */
   id: string;
   /** Always `webhook_endpoint_deleted`. */
-  type: string;
+  type: BetaDeletedOrganizationWebhookEndpointType;
   /** ID of the deleted webhook endpoint. */
   webhook_endpoint_id: string;
 }
@@ -2227,13 +2461,15 @@ export interface DeletePluginRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Always `plugin_deleted`. */
+export type BetaPluginDeletedType = "plugin_deleted";
 export interface BetaPluginDeleted {
   /** The deleted Plugin's ID. */
   id: string;
   /** The deleted Plugin's ID. */
   plugin_id: string;
   /** Always `plugin_deleted`. */
-  type: string;
+  type: BetaPluginDeletedType;
 }
 export interface DeleteRbacGroupRequest {
   /** ID of the RBAC Group. */
@@ -2241,13 +2477,15 @@ export interface DeleteRbacGroupRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`. */
+export type BetaDeleteRbacGroupResponseType = "rbac_group_deleted";
 export interface BetaDeleteRbacGroupResponse {
   /** ID of the RBAC Group. */
   id: string;
   /** ID of the RBAC Group. */
   rbac_group_id: string;
   /** Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`. */
-  type: string;
+  type: BetaDeleteRbacGroupResponseType;
 }
 export type DeleteServiceAccountWorkspaceMemberRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteServiceAccountWorkspaceMemberRequest {
@@ -2260,10 +2498,12 @@ export interface DeleteServiceAccountWorkspaceMemberRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type BetaServiceAccountWorkspaceMemberDeleteResponseType =
+  "service_account_workspace_member_deleted";
 export interface BetaServiceAccountWorkspaceMemberDeleteResponse {
   /** Tagged service account ID (`svac_...`) named in the delete request. Removal is idempotent; see the endpoint description for the implicit-membership no-op. */
   service_account_id: string;
-  type: string;
+  type: BetaServiceAccountWorkspaceMemberDeleteResponseType;
   /** Tagged workspace ID (`wrkspc_...`) named in the delete request. */
   workspace_id: string;
 }
@@ -2276,9 +2516,10 @@ export interface DeleteSlackChannelRequest {
   /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
   anthropicBeta?: DeleteSlackChannelRequestAnthropicBetaList | undefined;
 }
+export type BetaClaudeTagDeletedSlackChannelType = "slack_channel_deleted";
 /** Confirms that a Slack channel was removed from Claude Tag. */
 export interface BetaClaudeTagDeletedSlackChannel {
-  type: string;
+  type: BetaClaudeTagDeletedSlackChannelType;
   /** The removed channel's identifier, starting with `slch_`. */
   slack_channel_id: string;
   /** The removed channel's identifier. */
@@ -2290,11 +2531,12 @@ export interface DeleteSpendLimitRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type BetaDeleteSpendLimitResponseType = "spend_limit_deleted";
 export interface BetaDeleteSpendLimitResponse {
   id: string;
   /** ID of the deleted spend limit. */
   spend_limit_id: string;
-  type: string;
+  type: BetaDeleteSpendLimitResponseType;
 }
 export type DeleteTelemetryDestinationRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteTelemetryDestinationRequest {
@@ -2305,9 +2547,10 @@ export interface DeleteTelemetryDestinationRequest {
   /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: DeleteTelemetryDestinationRequestAnthropicBetaList | undefined;
 }
+export type BetaDeletedTelemetryDestinationType = "telemetry_destination_deleted";
 /** Confirmation that a destination was deleted. */
 export interface BetaDeletedTelemetryDestination {
-  type: string;
+  type: BetaDeletedTelemetryDestinationType;
   /** ID of the deleted destination (`tdst_...`). */
   telemetry_destination_id: string;
 }
@@ -2319,9 +2562,11 @@ export interface DeleteWorkspaceMemberRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`. */
+export type BetaDeleteWorkspaceMemberResponseType = "workspace_member_deleted";
 export interface BetaDeleteWorkspaceMemberResponse {
   /** Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`. */
-  type: string;
+  type: BetaDeleteWorkspaceMemberResponseType;
   /** ID of the User. */
   user_id: string;
   /** ID of the Workspace. */
@@ -2343,6 +2588,7 @@ export interface DenySpendLimitIncreaseRequestRequest {
   anthropicVersion?: string | undefined;
   suppress_notification?: boolean | undefined;
 }
+export type BetaSpendLimitIncreaseRequestSchemaType = "spend_limit_increase_request";
 export interface BetaSpendLimitIncreaseRequestSchema {
   actor: BetaSpendLimitIncreaseRequestActor;
   created_at: string;
@@ -2354,7 +2600,7 @@ export interface BetaSpendLimitIncreaseRequestSchema {
   resolved_by: BetaSpendLimitIncreaseRequestResolvedBy | null;
   spend_summary: BetaSpendSummary | null;
   status: BetaSpendLimitIncreaseRequestStatus;
-  type: string;
+  type: BetaSpendLimitIncreaseRequestSchemaType;
 }
 /** A dimension to group artifact activity by. */
 export type BetaAnalyticsArtifactGroupBy = "product" | "rbac_group_id" | "user_id";
@@ -2434,6 +2680,8 @@ export interface GetAnalyticsChatProjectsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Object type. Always `user`. */
+export type BetaAnalyticsUserType = "user";
 /** A user in the organization, identified by tagged id and email address. */
 export interface BetaAnalyticsUser {
   /** Email address of the user */
@@ -2441,7 +2689,7 @@ export interface BetaAnalyticsUser {
   /** Tagged user identifier (e.g. `user_...`) */
   id: string;
   /** Object type. Always `user`. */
-  type: string;
+  type: BetaAnalyticsUserType;
 }
 /** Per-project activity data for a given day. */
 export interface BetaAnalyticsProjectActivity {
@@ -2773,6 +3021,8 @@ export interface BetaAnalyticsFlatCostMetrics {
   /** Number of API requests in this row's scope. Null when `group_by` includes `cost_type` or `token_type` (the count has no per-component attribution; read it from the ungrouped response). For sandbox / code-execution events, this counts execution spans rather than HTTP requests (these rows surface with `product: null`). */
   requests: number | null;
 }
+/** Actor type. Always `"user_actor"`. */
+export type BetaAnalyticsReportUserActorType = "user_actor";
 export interface BetaAnalyticsReportUserActor {
   /** True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation. */
   deleted: boolean;
@@ -2781,53 +3031,60 @@ export interface BetaAnalyticsReportUserActor {
   /** The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld. */
   name: string | null;
   /** Actor type. Always `"user_actor"`. */
-  type: string;
+  type: BetaAnalyticsReportUserActorType;
   /** Tagged user ID. */
   user_id: string;
 }
+export type BetaAnalyticsServiceAccountActorType = "service_account_actor";
 export interface BetaAnalyticsServiceAccountActor {
   /** Tagged service account ID. */
   service_account_id: string;
-  type: string;
+  type: BetaAnalyticsServiceAccountActorType;
 }
+export type BetaAnalyticsFederatedActorAwsProviderType = "aws";
 export interface BetaAnalyticsFederatedActorAwsProvider {
   /** The AWS account the organization is bound to. */
   account_id: string;
   /** The AWS-signed ARN of the IAM principal that made the requests. */
   signed_principal: string;
-  type: string;
+  type: BetaAnalyticsFederatedActorAwsProviderType;
 }
+export type BetaAnalyticsFederatedActorAzureProviderType = "azure";
 export interface BetaAnalyticsFederatedActorAzureProvider {
   /** The Azure subscription the organization is bound to. */
   subscription_id: string;
-  type: string;
+  type: BetaAnalyticsFederatedActorAzureProviderType;
 }
+export type BetaAnalyticsFederatedActorGcpProviderType = "gcp";
 export interface BetaAnalyticsFederatedActorGcpProvider {
   /** The Google Cloud project the organization is bound to. */
   project_number: string;
-  type: string;
+  type: BetaAnalyticsFederatedActorGcpProviderType;
 }
+export type BetaAnalyticsFederatedActorOidcProviderType = "oidc";
 export interface BetaAnalyticsFederatedActorOidcProvider {
   /** The federation issuer's URL. */
   issuer: string | null;
-  type: string;
+  type: BetaAnalyticsFederatedActorOidcProviderType;
 }
 export type BetaAnalyticsFederatedActorProvider =
   | BetaAnalyticsFederatedActorAwsProvider
   | BetaAnalyticsFederatedActorAzureProvider
   | BetaAnalyticsFederatedActorGcpProvider
   | BetaAnalyticsFederatedActorOidcProvider;
+export type BetaAnalyticsFederatedActorType = "federated_actor";
 export interface BetaAnalyticsFederatedActor {
   /** The trusted provider that asserted the caller's identity. */
   provider: BetaAnalyticsFederatedActorProvider;
   /** The provider's identifier for the caller: on `aws`, the IAM principal ARN (one role is one actor across its sessions); on `gcp`, the caller's IAM principal identifier as Google Cloud reports it, such as `serviceAccount:<email>`, `user:<email>`, or a `principal://...` URI. */
   subject: string | null;
-  type: string;
+  type: BetaAnalyticsFederatedActorType;
 }
+export type BetaAnalyticsApiActorType = "api_actor";
 export interface BetaAnalyticsApiActor {
   /** Tagged API key ID. */
   api_key_id: string;
-  type: string;
+  type: BetaAnalyticsApiActorType;
 }
 export type BetaAnalyticsReportActor =
   | BetaAnalyticsReportUserActor
@@ -3807,6 +4064,8 @@ export interface GetAnalyticsUserCostReportRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Actor type. Always `"user_actor"`. */
+export type BetaAnalyticsUserActorType = "user_actor";
 export interface BetaAnalyticsUserActor {
   /** True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation. */
   deleted: boolean;
@@ -3815,7 +4074,7 @@ export interface BetaAnalyticsUserActor {
   /** The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The name is then null too. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null. */
   name: string | null;
   /** Actor type. Always `"user_actor"`. */
-  type: string;
+  type: BetaAnalyticsUserActorType;
   /** Tagged user ID. */
   user_id: string;
 }
@@ -4313,26 +4572,34 @@ export interface BetaCreatedBy {
 }
 /** Type of an API key. */
 export type BetaApiKeyType = "legacy_admin" | "legacy_workspace" | "service_account" | "user";
+/** Principal type. Always `"user_actor"` for a User. */
+export type BetaApiKeyUserActorType = "user_actor";
 export interface BetaApiKeyUserActor {
   /** Principal type. Always `"user_actor"` for a User. */
-  type: string;
+  type: BetaApiKeyUserActorType;
   /** ID of the User the API key acts as. */
   user_id: string;
 }
+/** Principal type. Always `"service_account_actor"` for a Service Account. */
+export type BetaApiKeyServiceAccountActorType = "service_account_actor";
 export interface BetaApiKeyServiceAccountActor {
   /** ID of the Service Account the API key acts as. */
   service_account_id: string;
   /** Principal type. Always `"service_account_actor"` for a Service Account. */
-  type: string;
+  type: BetaApiKeyServiceAccountActorType;
 }
 export type BetaApiKeyPrincipal = BetaApiKeyUserActor | BetaApiKeyServiceAccountActor;
+/** Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope. */
+export type BetaApiKeyOrganizationScopeType = "organization";
 export interface BetaApiKeyOrganizationScope {
   /** Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope. */
-  type: string;
+  type: BetaApiKeyOrganizationScopeType;
 }
+/** Scope type. Always `"workspace"`: the API key belongs to one Workspace. */
+export type BetaApiKeyWorkspaceScopeType = "workspace";
 export interface BetaApiKeyWorkspaceScope {
   /** Scope type. Always `"workspace"`: the API key belongs to one Workspace. */
-  type: string;
+  type: BetaApiKeyWorkspaceScopeType;
   /** ID of the Workspace the API key belongs to, including when it is the organization's default Workspace. */
   workspace_id: string;
 }
@@ -4340,6 +4607,8 @@ export interface BetaApiKeyWorkspaceScope {
 export type BetaApiKeyScope = BetaApiKeyOrganizationScope | BetaApiKeyWorkspaceScope;
 /** Status of the API key. */
 export type BetaApiKeyStatus = "active" | "archived" | "expired" | "inactive";
+/** Object type. For API Keys, this is always `"api_key"`. */
+export type BetaApiKeyType2 = "api_key";
 export interface BetaApiKey {
   /** RFC 3339 datetime string indicating when the API Key was created. */
   created_at: string;
@@ -4362,7 +4631,7 @@ export interface BetaApiKey {
   /** Status of the API key. */
   status: BetaApiKeyStatus;
   /** Object type. For API Keys, this is always `"api_key"`. */
-  type: string;
+  type: BetaApiKeyType2;
 }
 export type GetBundleRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetBundleRequest {
@@ -4404,11 +4673,12 @@ export interface GetBundlePluginsRequest {
   /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
   anthropicBeta?: GetBundlePluginsRequestAnthropicBetaList | undefined;
 }
+export type BetaClaudeTagBundlePluginsType = "bundle_plugins";
 /** The Plugins' identifiers, in the order the Bundle holds them. Each starts with `plugin_`, except that an entry added in claude.ai can have another form. Empty when it holds none. */
 export type BetaClaudeTagBundlePluginsPluginIdsList = Array<string>;
 /** The Plugins a Bundle holds, which load in the sessions that can use the Bundle. */
 export interface BetaClaudeTagBundlePlugins {
-  type: string;
+  type: BetaClaudeTagBundlePluginsType;
   /** The Bundle's identifier. Starts with `capp_`. */
   bundle_id: string;
   /** The Plugins' identifiers, in the order the Bundle holds them. Each starts with `plugin_`, except that an entry added in claude.ai can have another form. Empty when it holds none. */
@@ -4423,13 +4693,14 @@ export interface GetBundleRepositoriesRequest {
   /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
   anthropicBeta?: GetBundleRepositoriesRequestAnthropicBetaList | undefined;
 }
+export type BetaClaudeTagBundleRepositoriesType = "bundle_repositories";
 /** The repositories with write access. Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing. */
 export type BetaClaudeTagBundleRepositoriesRepositoriesList = Array<string>;
 /** The repositories with read-only access, spelled and sorted like `repositories`. A repository with write access is only in `repositories`. */
 export type BetaClaudeTagBundleRepositoriesReadOnlyRepositoriesList = Array<string>;
 /** The GitHub repositories a Bundle grants Claude write access or read-only access to. */
 export interface BetaClaudeTagBundleRepositories {
-  type: string;
+  type: BetaClaudeTagBundleRepositoriesType;
   /** The Bundle's identifier, starting with `capp_`. */
   bundle_id: string;
   /** The repositories with write access. Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing. */
@@ -4457,19 +4728,26 @@ export interface GetClaudeCodeManagedSettingsConfigurationRequest {
   /** This endpoint is in beta: requests must send `ce-claude-code-managed-settings-2026-10-06` in this header. */
   anthropicBeta: GetClaudeCodeManagedSettingsConfigurationRequestAnthropicBetaList;
 }
+/** Always `organization`. */
+export type BetaClaudeCodeManagedSettingsOrganizationModeType = "organization";
 export interface BetaClaudeCodeManagedSettingsOrganizationMode {
   /** Always `organization`. */
-  type: string;
+  type: BetaClaudeCodeManagedSettingsOrganizationModeType;
 }
+/** Always `rbac_groups`. */
+export type BetaClaudeCodeManagedSettingsRbacGroupsModeType = "rbac_groups";
 export interface BetaClaudeCodeManagedSettingsRbacGroupsMode {
   /** Always `rbac_groups`. */
-  type: string;
+  type: BetaClaudeCodeManagedSettingsRbacGroupsModeType;
 }
 export type BetaClaudeCodeManagedSettingsMode =
   | BetaClaudeCodeManagedSettingsOrganizationMode
   | BetaClaudeCodeManagedSettingsRbacGroupsMode;
 /** The ID of every RBAC Group with settings, deleted groups included, highest precedence first. */
 export type BetaClaudeCodeManagedSettingsConfigurationRbacGroupOrderList = Array<string>;
+/** Always `claude_code_managed_settings_configuration`. */
+export type BetaClaudeCodeManagedSettingsConfigurationType =
+  "claude_code_managed_settings_configuration";
 export interface BetaClaudeCodeManagedSettingsConfiguration {
   /** How the organization serves managed settings. In `organization` mode every member receives the organization settings, which are set in claude.ai. In `rbac_groups` mode each member receives the settings of the first RBAC Group in `rbac_group_order` that they belong to. A member in none of them receives the default settings, or no settings if no default is set. */
   mode: BetaClaudeCodeManagedSettingsMode;
@@ -4480,7 +4758,7 @@ export interface BetaClaudeCodeManagedSettingsConfiguration {
   /** An opaque version of `rbac_group_order`, which changes whenever the order does. Send it back with a new order. */
   rbac_group_order_version: string;
   /** Always `claude_code_managed_settings_configuration`. */
-  type: string;
+  type: BetaClaudeCodeManagedSettingsConfigurationType;
 }
 export type GetClaudeCodeRbacGroupDefaultManagedSettingsRequestAnthropicBetaList =
   Array<AnthropicBeta>;
@@ -4493,11 +4771,14 @@ export interface GetClaudeCodeRbacGroupDefaultManagedSettingsRequest {
 export type BetaClaudeCodeRbacGroupDefaultManagedSettingsSettingsMap = {
   [key: string]: unknown | undefined;
 };
+/** Always `claude_code_rbac_group_default_managed_settings`. */
+export type BetaClaudeCodeRbacGroupDefaultManagedSettingsType =
+  "claude_code_rbac_group_default_managed_settings";
 export interface BetaClaudeCodeRbacGroupDefaultManagedSettings {
   /** The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced. */
   settings: BetaClaudeCodeRbacGroupDefaultManagedSettingsSettingsMap | null;
   /** Always `claude_code_rbac_group_default_managed_settings`. */
-  type: string;
+  type: BetaClaudeCodeRbacGroupDefaultManagedSettingsType;
   /** When the default settings last changed, in RFC 3339 format, or `null` if none are set. */
   updated_at: string | null;
 }
@@ -4510,17 +4791,23 @@ export interface GetClaudeCodeRbacGroupManagedSettingsRequest {
   /** This endpoint is in beta: requests must send `ce-claude-code-managed-settings-2026-10-06` in this header. */
   anthropicBeta: GetClaudeCodeRbacGroupManagedSettingsRequestAnthropicBetaList;
 }
+/** Always `active`. */
+export type BetaClaudeCodeRbacGroupStatusActiveType = "active";
 export interface BetaClaudeCodeRbacGroupStatusActive {
   /** Always `active`. */
-  type: string;
+  type: BetaClaudeCodeRbacGroupStatusActiveType;
 }
+/** Always `deleted`. */
+export type BetaClaudeCodeRbacGroupStatusDeletedType = "deleted";
 export interface BetaClaudeCodeRbacGroupStatusDeleted {
   /** Always `deleted`. */
-  type: string;
+  type: BetaClaudeCodeRbacGroupStatusDeletedType;
 }
+/** Always `unknown`. */
+export type BetaClaudeCodeRbacGroupStatusUnknownType = "unknown";
 export interface BetaClaudeCodeRbacGroupStatusUnknown {
   /** Always `unknown`. */
-  type: string;
+  type: BetaClaudeCodeRbacGroupStatusUnknownType;
 }
 export type BetaClaudeCodeRbacGroupStatus =
   | BetaClaudeCodeRbacGroupStatusActive
@@ -4529,6 +4816,8 @@ export type BetaClaudeCodeRbacGroupStatus =
 export type BetaClaudeCodeRbacGroupManagedSettingsSettingsMap = {
   [key: string]: unknown | undefined;
 };
+/** Always `claude_code_rbac_group_managed_settings`. */
+export type BetaClaudeCodeRbacGroupManagedSettingsType = "claude_code_rbac_group_managed_settings";
 export interface BetaClaudeCodeRbacGroupManagedSettings {
   /** When the settings document this group uses was first stored, in RFC 3339 format. This can be earlier than when the group got its settings, and it changes if the group gets a different document. */
   created_at: string;
@@ -4539,7 +4828,7 @@ export interface BetaClaudeCodeRbacGroupManagedSettings {
   /** The group's settings document, or `null` if it can no longer be read. Replacing it fixes this. */
   settings: BetaClaudeCodeRbacGroupManagedSettingsSettingsMap | null;
   /** Always `claude_code_rbac_group_managed_settings`. */
-  type: string;
+  type: BetaClaudeCodeRbacGroupManagedSettingsType;
   /** When this group's settings or its position in the order last changed, in RFC 3339 format. Its position changes whenever the number of groups ahead of it changes. */
   updated_at: string;
 }
@@ -4553,17 +4842,21 @@ export interface GetClaudeCodeUsageReportRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Actor type. Always `"user_actor"` for a user. */
+export type BetaClaudeCodeUserActorType = "user_actor";
 export interface BetaClaudeCodeUserActor {
   /** Email address of the user who performed Claude Code actions. */
   email_address: string;
   /** Actor type. Always `"user_actor"` for a user. */
-  type: string;
+  type: BetaClaudeCodeUserActorType;
 }
+/** Actor type. Always `"api_actor"` for an API key. */
+export type BetaClaudeCodeApiActorType = "api_actor";
 export interface BetaClaudeCodeApiActor {
   /** Name of the API key used to perform Claude Code actions. */
   api_key_name: string;
   /** Actor type. Always `"api_actor"` for an API key. */
-  type: string;
+  type: BetaClaudeCodeApiActorType;
 }
 /** The user or API key that performed the Claude Code actions. */
 export type BetaClaudeCodeUsageReportItemActor = BetaClaudeCodeUserActor | BetaClaudeCodeApiActor;
@@ -4665,17 +4958,24 @@ export type BetaAccessTransparencyType = "disabled" | "enabled";
 export interface BetaAccessTransparency {
   type: BetaAccessTransparencyType;
 }
-export type BetaComplianceSettingsStateEnabled = BetaPendingConfigurationExternalStorageStatus;
-export type BetaComplianceSettingsStateDisabled = BetaPendingConfigurationExternalStorageStatus;
+export type BetaComplianceSettingsStateEnabledType = "enabled";
+export interface BetaComplianceSettingsStateEnabled {
+  type: BetaComplianceSettingsStateEnabledType;
+}
+export type BetaComplianceSettingsStateDisabledType = "disabled";
+export interface BetaComplianceSettingsStateDisabled {
+  type: BetaComplianceSettingsStateDisabledType;
+}
 export type BetaComplianceSettingsState =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaComplianceSettingsStateEnabled
+  | BetaComplianceSettingsStateDisabled;
+export type BetaComplianceSettingsType = "compliance_settings";
 export interface BetaComplianceSettings {
   /** Read-only. Whether Access Transparency is on for the organization. Returned only when the request sends the `anthropic-beta: efs-2026-10-01` header and Access Transparency is available to the organization; otherwise omitted. If the status can't be read, getting Compliance Settings returns an error; an update still saves, but then reports `disabled` whatever the real status, so get the settings again to check it. */
   access_transparency?: BetaAccessTransparency | undefined;
   /** Whether the Compliance API is enabled for this organization. */
   state: BetaComplianceSettingsState;
-  type: string;
+  type: BetaComplianceSettingsType;
 }
 export type GetConnectorRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetConnectorRequest2 {
@@ -4686,12 +4986,14 @@ export interface GetConnectorRequest2 {
   /** This endpoint is in beta: requests must send `ce-connectors-2026-09-16` in this header. */
   anthropicBeta: GetConnectorRequestAnthropicBetaList;
 }
+/** Actor type. Always `system_actor`. */
+export type BetaSystemActorSchemaType = "system_actor";
 /** An automated Anthropic process, acting without a member or an API key. */
 export interface BetaSystemActorSchema {
   /** Which Anthropic process acted: `default-connectors`, which adds an organization's default connectors, or `connector-migration`, which turned the organization's earlier Google integrations (Gmail, Google Calendar, Google Drive) into connectors. Always set on a Connector. */
   service: string | null;
   /** Actor type. Always `system_actor`. */
-  type: string;
+  type: BetaSystemActorSchemaType;
 }
 export type BetaConnectorSchemaCreatedBy =
   | BetaMemberActorSchema
@@ -4710,6 +5012,8 @@ export interface BetaConnectorToolPolicySchema {
 }
 /** The most the owner lets members allow for each tool. A tool without an entry is unrestricted; `*` comes first, then entries by `tool_name`, each name once. */
 export type BetaConnectorSchemaToolPoliciesList = Array<BetaConnectorToolPolicySchema>;
+/** Object type. Always `connector`. */
+export type BetaConnectorSchemaType = "connector";
 export type BetaConnectorSchemaUpdatedBy = BetaMemberActorSchema | BetaApiActorSchema;
 /** A remote MCP server the organization has added. `enabled` is false exactly when `tool_policies` has a `*` entry of `blocked`, and `installation_source` is `directory` exactly when `directory_connector` is set. */
 export interface BetaConnectorSchema {
@@ -4732,7 +5036,7 @@ export interface BetaConnectorSchema {
   /** The most the owner lets members allow for each tool. A tool without an entry is unrestricted; `*` comes first, then entries by `tool_name`, each name once. */
   tool_policies: BetaConnectorSchemaToolPoliciesList;
   /** Object type. Always `connector`. */
-  type: string;
+  type: BetaConnectorSchemaType;
   /** RFC 3339 datetime string: when the connector's name, URL or other settings last changed. Setting a tool restriction alone does not change it. */
   updated_at: string;
   /** Who last changed the connector's own settings; null until someone has, or when the last change was Anthropic's. A `user_actor`'s `name` and `email_address` follow the same rule as on `created_by`. */
@@ -4831,13 +5135,15 @@ export interface GetCurrentOrganizationRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Object type. For Organizations, this is always `"organization"`. */
+export type BetaOrganizationSchemaType = "organization";
 export interface BetaOrganizationSchema {
   /** ID of the Organization. */
   id: string;
   /** Name of the Organization. */
   name: string;
   /** Object type. For Organizations, this is always `"organization"`. */
-  type: string;
+  type: BetaOrganizationSchemaType;
 }
 export interface GetExternalKeyRequest {
   /** ID of the External Key. */
@@ -4892,30 +5198,34 @@ export interface BetaRetiredKey {
 }
 /** Keys that a region has retired, earliest `expires_at` first. */
 export type BetaCmekControlDisabledRetiredKeysList = Array<BetaRetiredKey>;
+export type BetaCmekControlDisabledType = "disabled";
 /** The control is off and has no keys. */
 export interface BetaCmekControlDisabled {
   /** Keys that a region has retired, earliest `expires_at` first. */
   retired_keys: BetaCmekControlDisabledRetiredKeysList;
-  type: string;
+  type: BetaCmekControlDisabledType;
 }
 /** The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out. */
 export type BetaCmekControlEnabledExternalKeyIdsMap = { [key: string]: string | undefined };
 /** Keys that a region has retired, earliest `expires_at` first. */
 export type BetaCmekControlEnabledRetiredKeysList = Array<BetaRetiredKey>;
+export type BetaCmekRegionNotConfiguredType = "not_configured";
 /** No key is set for this region. */
 export interface BetaCmekRegionNotConfigured {
   /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
   effective_external_key_id: string | null;
-  type: string;
+  type: BetaCmekRegionNotConfiguredType;
 }
+export type BetaCmekRegionPendingType = "pending";
 /** The region is validating the configured key, or the key has passed validation and the region has not started to apply it. */
 export interface BetaCmekRegionPending {
   /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
   effective_external_key_id: string | null;
   /** Why the latest validation attempt failed. `null` when no attempt has failed. */
   error: string | null;
-  type: string;
+  type: BetaCmekRegionPendingType;
 }
+export type BetaCmekRegionActiveType = "active";
 /** The configured key passed validation, and the region applies it. */
 export interface BetaCmekRegionActive {
   /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
@@ -4924,30 +5234,37 @@ export interface BetaCmekRegionActive {
   error: string | null;
   /** When the region last got a successful answer from Google Cloud KMS for the key, in RFC 3339 format. `null` when it has none to report. */
   last_checked_at: string | null;
-  type: string;
+  type: BetaCmekRegionActiveType;
   /** When the status last became `active`, in RFC 3339 format. */
   validated_at: string;
 }
+export type BetaCmekRegionFailedType = "failed";
 /** The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key. */
 export interface BetaCmekRegionFailed {
   /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
   effective_external_key_id: string | null;
   /** Why the region cannot use the configured key. */
   error: string;
-  type: string;
+  type: BetaCmekRegionFailedType;
 }
+export type BetaCmekRegionSuspendedType = "suspended";
 /** Anthropic has withdrawn or paused its approval of customer-managed keys for this project, so the region does not apply the control. */
-export type BetaCmekRegionSuspended = BetaCmekRegionNotConfigured;
+export interface BetaCmekRegionSuspended {
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+  type: BetaCmekRegionSuspendedType;
+}
 export type BetaCmekControlEnabledStatusValue =
   | BetaCmekRegionNotConfigured
   | BetaCmekRegionPending
   | BetaCmekRegionActive
   | BetaCmekRegionFailed
-  | BetaCmekRegionNotConfigured;
+  | BetaCmekRegionSuspended;
 /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
 export type BetaCmekControlEnabledStatusMap = {
   [key: string]: BetaCmekControlEnabledStatusValue | undefined;
 };
+export type BetaCmekControlEnabledType = "enabled";
 /** The control is on and has a key for at least one region. */
 export interface BetaCmekControlEnabled {
   /** The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out. */
@@ -4956,7 +5273,7 @@ export interface BetaCmekControlEnabled {
   retired_keys: BetaCmekControlEnabledRetiredKeysList;
   /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
   status: BetaCmekControlEnabledStatusMap;
-  type: string;
+  type: BetaCmekControlEnabledType;
 }
 /** The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project. */
 export type BetaGoogleManagedProjectDataControlsCmek =
@@ -4975,11 +5292,12 @@ export interface BetaRetiredBucket {
 }
 /** Buckets that a region has retired, earliest `expires_at` first. */
 export type BetaStorageControlDisabledRetiredBucketsList = Array<BetaRetiredBucket>;
+export type BetaStorageControlDisabledType = "disabled";
 /** The control is off and has no buckets. */
 export interface BetaStorageControlDisabled {
   /** Buckets that a region has retired, earliest `expires_at` first. */
   retired_buckets: BetaStorageControlDisabledRetiredBucketsList;
-  type: string;
+  type: BetaStorageControlDisabledType;
 }
 /** The bucket configured for a region. */
 export interface BetaStorageBucket {
@@ -5005,11 +5323,12 @@ export interface BetaEffectiveBucket {
   /** The number of the Google Cloud project that holds the bucket, in decimal. */
   project_number: string;
 }
+export type BetaStorageRegionNotConfiguredType = "not_configured";
 /** No bucket is set for this region. */
 export interface BetaStorageRegionNotConfigured {
   /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
   effective_bucket: BetaEffectiveBucket | null;
-  type: string;
+  type: BetaStorageRegionNotConfiguredType;
 }
 /** Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values. */
 export type BetaStorageFailedCheckCheck =
@@ -5041,48 +5360,57 @@ export interface BetaStorageFailedCheck {
 }
 /** The checks that the latest reported verification attempt failed. Empty when none has failed. */
 export type BetaStorageRegionPendingFailedChecksList = Array<BetaStorageFailedCheck>;
+export type BetaStorageRegionPendingType = "pending";
 /** The region is verifying the configured bucket. */
 export interface BetaStorageRegionPending {
   /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
   effective_bucket: BetaEffectiveBucket | null;
   /** The checks that the latest reported verification attempt failed. Empty when none has failed. */
   failed_checks: BetaStorageRegionPendingFailedChecksList;
-  type: string;
+  type: BetaStorageRegionPendingType;
 }
 /** The checks that the latest reported daily verification failed. Empty when it passed. */
 export type BetaStorageRegionActiveFailedChecksList = Array<BetaStorageFailedCheck>;
+export type BetaStorageRegionActiveType = "active";
 /** The configured bucket passed verification, and the region applies it. */
 export interface BetaStorageRegionActive {
   /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
   effective_bucket: BetaEffectiveBucket | null;
   /** The checks that the latest reported daily verification failed. Empty when it passed. */
   failed_checks: BetaStorageRegionActiveFailedChecksList;
-  type: string;
+  type: BetaStorageRegionActiveType;
   /** When the status last became `active`, in RFC 3339 format. */
   validated_at: string;
 }
 /** The checks that the last reported verification attempt failed. */
 export type BetaStorageRegionFailedFailedChecksList = Array<BetaStorageFailedCheck>;
+export type BetaStorageRegionFailedType = "failed";
 /** The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket. */
 export interface BetaStorageRegionFailed {
   /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
   effective_bucket: BetaEffectiveBucket | null;
   /** The checks that the last reported verification attempt failed. */
   failed_checks: BetaStorageRegionFailedFailedChecksList;
-  type: string;
+  type: BetaStorageRegionFailedType;
 }
+export type BetaStorageRegionSuspendedType = "suspended";
 /** Anthropic has withdrawn or paused its approval of customer-owned storage for this project, so the region does not apply the control. */
-export type BetaStorageRegionSuspended = BetaStorageRegionNotConfigured;
+export interface BetaStorageRegionSuspended {
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaEffectiveBucket | null;
+  type: BetaStorageRegionSuspendedType;
+}
 export type BetaStorageControlEnabledStatusValue =
   | BetaStorageRegionNotConfigured
   | BetaStorageRegionPending
   | BetaStorageRegionActive
   | BetaStorageRegionFailed
-  | BetaStorageRegionNotConfigured;
+  | BetaStorageRegionSuspended;
 /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
 export type BetaStorageControlEnabledStatusMap = {
   [key: string]: BetaStorageControlEnabledStatusValue | undefined;
 };
+export type BetaStorageControlEnabledType = "enabled";
 /** The control is on and has a bucket for at least one region. */
 export interface BetaStorageControlEnabled {
   /** The bucket configured for each region, keyed by region code. A region with no bucket is left out. */
@@ -5091,12 +5419,14 @@ export interface BetaStorageControlEnabled {
   retired_buckets: BetaStorageControlEnabledRetiredBucketsList;
   /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
   status: BetaStorageControlEnabledStatusMap;
-  type: string;
+  type: BetaStorageControlEnabledType;
 }
 /** The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project. */
 export type BetaGoogleManagedProjectDataControlsStorage =
   | BetaStorageControlDisabled
   | BetaStorageControlEnabled;
+/** Object type. Always `google_managed_project_data_controls`. */
+export type BetaGoogleManagedProjectDataControlsType = "google_managed_project_data_controls";
 /** A Google Cloud project's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Your organization has one of these objects for each Google Cloud project that it has proved it owns. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions. */
 export interface BetaGoogleManagedProjectDataControls {
   /** The customer-managed encryption key control: the key in your Google Cloud KMS that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no key of its own for the project. */
@@ -5106,7 +5436,7 @@ export interface BetaGoogleManagedProjectDataControls {
   /** The customer-owned storage control: your Cloud Storage bucket that is set for each region. It covers the project's requests that name no user profile, or a user profile that has no bucket of its own for the project. */
   storage: BetaGoogleManagedProjectDataControlsStorage;
   /** Object type. Always `google_managed_project_data_controls`. */
-  type: string;
+  type: BetaGoogleManagedProjectDataControlsType;
   /** When an update last changed a control, or a region's status last changed, in RFC 3339 format. A region that starts or stops reading `suspended`, a change to `last_checked_at` alone, and the removal of a retired entry do not count. */
   updated_at: string;
 }
@@ -5123,27 +5453,37 @@ export interface GetIpAllowlistRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type BetaIpAllowlistAdminAccessAnyAddressType = "any_address";
 /** People who manage the list may open its settings page from any address. */
-export type BetaIpAllowlistAdminAccessAnyAddress = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaIpAllowlistAdminAccessAnyAddress {
+  type: BetaIpAllowlistAdminAccessAnyAddressType;
+}
+export type BetaIpAllowlistAdminAccessListedAddressesOnlyType = "listed_addresses_only";
 /** People who manage the list must open its settings page from a listed address. */
-export type BetaIpAllowlistAdminAccessListedAddressesOnly =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaIpAllowlistAdminAccessListedAddressesOnly {
+  type: BetaIpAllowlistAdminAccessListedAddressesOnlyType;
+}
 export type BetaIpAllowlistAdminAccess =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaIpAllowlistAdminAccessAnyAddress
+  | BetaIpAllowlistAdminAccessListedAddressesOnly;
+export type BetaIpAllowlistEnforcementEnabledType = "enabled";
 /** The organization's allowlist is enforced. */
 export interface BetaIpAllowlistEnforcementEnabled {
   /** Whether people who manage the list may open its settings page from an address outside it, where that page is available. This does not exempt API keys. */
   admin_access: BetaIpAllowlistAdminAccess;
-  type: string;
+  type: BetaIpAllowlistEnforcementEnabledType;
 }
+export type BetaIpAllowlistEnforcementDisabledType = "disabled";
 /** The organization's allowlist is not enforced. */
-export type BetaIpAllowlistEnforcementDisabled = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaIpAllowlistEnforcementDisabled {
+  type: BetaIpAllowlistEnforcementDisabledType;
+}
 export type BetaIpAllowlistEnforcement =
   | BetaIpAllowlistEnforcementEnabled
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaIpAllowlistEnforcementDisabled;
 /** The allowed ranges in CIDR notation, sorted by their text. */
 export type BetaIpAllowlistIpRangesList = Array<string>;
+export type BetaIpAllowlistType = "ip_allowlist";
 /** The organization's IP allowlist. */
 export interface BetaIpAllowlist {
   /** Whether the list is enforced. Read-only: turn enforcement on or off in the organization's settings. */
@@ -5152,7 +5492,7 @@ export interface BetaIpAllowlist {
   ip_ranges: BetaIpAllowlistIpRangesList;
   /** An opaque version of `ip_ranges`. Send it with a replace, so that the replace cannot overwrite a change made since this read. */
   ip_ranges_version: string;
-  type: string;
+  type: BetaIpAllowlistType;
 }
 export type GetMessagesUsageReportRequestApiKeyIdsList = Array<string>;
 export type GetMessagesUsageReportRequestWorkspaceIdsList = Array<string>;
@@ -5289,43 +5629,55 @@ export interface GetOrganizationRateLimitsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Always `model_group`: a family of models. */
+export type BetaRateLimitModelGroupType = "model_group";
 export interface BetaRateLimitModelGroup {
   /** Human-readable name of the model group (for example, `Claude Sonnet 4.x`). For display only; it may change. */
   display_name: string;
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `model_group`: a family of models. */
-  type: string;
+  type: BetaRateLimitModelGroupType;
 }
+/** Always `batch`: the Message Batches API. */
+export type BetaRateLimitBatchGroupType = "batch";
 export interface BetaRateLimitBatchGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `batch`: the Message Batches API. */
-  type: string;
+  type: BetaRateLimitBatchGroupType;
 }
+/** Always `token_count`: the Token Count API. */
+export type BetaRateLimitTokenCountGroupType = "token_count";
 export interface BetaRateLimitTokenCountGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `token_count`: the Token Count API. */
-  type: string;
+  type: BetaRateLimitTokenCountGroupType;
 }
+/** Always `files`: the Files API. */
+export type BetaRateLimitFilesGroupType = "files";
 export interface BetaRateLimitFilesGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `files`: the Files API. */
-  type: string;
+  type: BetaRateLimitFilesGroupType;
 }
+/** Always `skills`: the Skills API. */
+export type BetaRateLimitSkillsGroupType = "skills";
 export interface BetaRateLimitSkillsGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `skills`: the Skills API. */
-  type: string;
+  type: BetaRateLimitSkillsGroupType;
 }
+/** Always `web_search`: the Messages API web search tool. */
+export type BetaRateLimitWebSearchGroupType = "web_search";
 export interface BetaRateLimitWebSearchGroup {
   /** Opaque identifier of the rate-limit group (for example, `rlg_01VPTCmyiu5ZLsWkcxYG2pY8`). It is the same in every organization and never changes, unlike the entry's own identifier, which differs per organization. */
   id: string;
   /** Always `web_search`: the Messages API web search tool. */
-  type: string;
+  type: BetaRateLimitWebSearchGroupType;
 }
 /** The rate-limit group this entry's limits apply to. */
 export type BetaRateLimitGroup =
@@ -5344,6 +5696,8 @@ export interface BetaRateLimitValue {
 /** The limiter values that apply to this group. */
 export type BetaRateLimitLimitsList = Array<BetaRateLimitValue>;
 export type BetaRateLimitModelsList = Array<string>;
+/** Object type. Always `rate_limit` for organization rate-limit entries. */
+export type BetaRateLimitType = "rate_limit";
 export interface BetaRateLimit {
   /** The rate-limit group this entry's limits apply to. */
   group: BetaRateLimitGroup;
@@ -5354,7 +5708,7 @@ export interface BetaRateLimit {
   /** Model names this entry's limits apply to, including aliases. `null` when `group.type` is not `"model_group"`. The list covers the models your organization has access to, so it can differ between organizations. */
   models: BetaRateLimitModelsList | null;
   /** Object type. Always `rate_limit` for organization rate-limit entries. */
-  type: string;
+  type: BetaRateLimitType;
 }
 /** Rate-limit entries for the organization, one per group. */
 export type BetaRateLimitListResponseDataList = Array<BetaRateLimit>;
@@ -5440,6 +5794,8 @@ export type BetaPluginMarketplaceSyncStatus =
   | "failed_transient"
   | "in_progress"
   | "success";
+/** Always `plugin_marketplace`. */
+export type BetaPluginMarketplaceType = "plugin_marketplace";
 export interface BetaPluginMarketplace {
   /** RFC 3339. */
   created_at: string;
@@ -5460,7 +5816,7 @@ export interface BetaPluginMarketplace {
   /** Outcome of the plugin marketplace's most recent synchronization: one of `success`, `in_progress`, `failed_content`, `failed_transient`, `failed_auth`, `failed_limits`; a value this API does not yet name is returned as stored. Null until a synchronization is first attempted -- so always for a `manual` plugin marketplace. */
   sync_status: BetaPluginMarketplaceSyncStatus | null;
   /** Always `plugin_marketplace`. */
-  type: string;
+  type: BetaPluginMarketplaceType;
 }
 export type GetPluginVersionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetPluginVersionRequest {
@@ -5502,6 +5858,8 @@ export interface GetProjectTagKeyRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Object type. Always `project_tag_key`. */
+export type BetaProjectTagKeySchemaType = "project_tag_key";
 /** One tag key the organization defined in claude.ai. */
 export interface BetaProjectTagKeySchema {
   /** Whether a project can be given a value that is not on the key's list. If `true`, it can be given any valid value except the key's archived listed values. If `false`, it can be given only the key's active listed values. */
@@ -5517,7 +5875,7 @@ export interface BetaProjectTagKeySchema {
   /** The key's name, as it appears in a project's `tags`. */
   key: string;
   /** Object type. Always `project_tag_key`. */
-  type: string;
+  type: BetaProjectTagKeySchemaType;
 }
 export type GetProjectTagsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetProjectTagsRequest {
@@ -5530,6 +5888,8 @@ export interface GetProjectTagsRequest {
 }
 /** The project's tags. Each name is a tag key's `key`, and each value is the project's value for that key. Archived keys are included. A key with no value is absent, and the object is empty when the project has no tags. */
 export type BetaProjectTagsSchemaTagsMap = { [key: string]: string | undefined };
+/** Object type. Always `project_tags`. */
+export type BetaProjectTagsSchemaType = "project_tags";
 /** A project's tags. */
 export interface BetaProjectTagsSchema {
   /** The project's ID. Treat it as an opaque string. */
@@ -5537,7 +5897,7 @@ export interface BetaProjectTagsSchema {
   /** The project's tags. Each name is a tag key's `key`, and each value is the project's value for that key. Archived keys are included. A key with no value is absent, and the object is empty when the project has no tags. */
   tags: BetaProjectTagsSchemaTagsMap;
   /** Object type. Always `project_tags`. */
-  type: string;
+  type: BetaProjectTagsSchemaType;
 }
 export interface GetRbacGroupRequest {
   /** ID of the RBAC Group. */
@@ -5551,15 +5911,21 @@ export interface GetRbacRoleRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it. */
+export type BetaRbacRoleSourceBuiltInType = "built_in";
 export interface BetaRbacRoleSourceBuiltIn {
   /** Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it. */
-  type: string;
+  type: BetaRbacRoleSourceBuiltInType;
 }
+/** The organization's administrators can change and delete the RBAC Role. */
+export type BetaRbacRoleSourceCustomType = "custom";
 export interface BetaRbacRoleSourceCustom {
   /** The organization's administrators can change and delete the RBAC Role. */
-  type: string;
+  type: BetaRbacRoleSourceCustomType;
 }
 export type BetaRbacRoleSource = BetaRbacRoleSourceBuiltIn | BetaRbacRoleSourceCustom;
+/** Object type. For RBAC Roles, this is always `"rbac_role"`. */
+export type BetaRbacRoleType = "rbac_role";
 export interface BetaRbacRole {
   /** RFC 3339 datetime string indicating when the RBAC Role was created. */
   created_at: string;
@@ -5570,7 +5936,7 @@ export interface BetaRbacRole {
   /** Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `built_in` as `custom`. */
   source: BetaRbacRoleSource;
   /** Object type. For RBAC Roles, this is always `"rbac_role"`. */
-  type: string;
+  type: BetaRbacRoleType;
   /** RFC 3339 datetime string indicating when the RBAC Role was last updated. */
   updated_at: string;
 }
@@ -5622,12 +5988,14 @@ export interface GetSessionProjectsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Actor type. Always `user_actor`. */
+export type BetaAnalyticsProjectCreatorActorType = "user_actor";
 /** The user who created the project, identified by user ID and email address. */
 export interface BetaAnalyticsProjectCreatorActor {
   /** Email address of the user */
   email_address: string;
   /** Actor type. Always `user_actor`. */
-  type: string;
+  type: BetaAnalyticsProjectCreatorActorType;
   /** Tagged user identifier (e.g. `user_...`) */
   user_id: string;
 }
@@ -5695,6 +6063,7 @@ export interface GetSlackWorkspaceRequest {
   /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
   anthropicBeta?: GetSlackWorkspaceRequestAnthropicBetaList | undefined;
 }
+export type BetaClaudeTagSlackWorkspaceType = "slack_workspace";
 /** The identifier Slack shows for a workspace. It is Slack's own, not an identifier of this API. */
 export interface BetaClaudeTagSlackWorkspaceIdentifiers {
   /** Slack's identifier for the workspace, starting with `T`, such as `T0123ABCD`. */
@@ -5702,7 +6071,7 @@ export interface BetaClaudeTagSlackWorkspaceIdentifiers {
 }
 /** A Slack workspace the organization has connected, itself or through its Slack Enterprise Grid, with the settings it stores or, with `include_inherited`, the settings that apply in it. */
 export interface BetaClaudeTagSlackWorkspace {
-  type: string;
+  type: BetaClaudeTagSlackWorkspaceType;
   /** The workspace's identifier. Starts with `slws_`. It does not change for as long as the workspace is set up. A workspace that is removed and set up again has a new one, and the old one keeps returning 404; look the workspace up by its Slack identifier for the new one. */
   id: string;
   /** Slack's own identifier for the workspace. */
@@ -5743,6 +6112,8 @@ export interface GetUserRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Object type. For Users, this is always `"user"`. */
+export type BetaUserType = "user";
 export interface BetaUser {
   /** RFC 3339 datetime string indicating when the User joined the Organization. */
   added_at: string;
@@ -5755,7 +6126,7 @@ export interface BetaUser {
   /** Organization role of the User. */
   role: BetaOrganizationRoleSchema;
   /** Object type. For Users, this is always `"user"`. */
-  type: string;
+  type: BetaUserType;
 }
 export type GetWorkspaceRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetWorkspaceRequest {
@@ -5803,13 +6174,17 @@ export type BetaWorkspaceRateLimitGroup =
   | BetaRateLimitFilesGroup
   | BetaRateLimitSkillsGroup
   | BetaRateLimitWebSearchGroup;
+/** Always `workspace`: a workspace-level override is stored. */
+export type BetaWorkspaceRateLimitWorkspaceSourceType = "workspace";
 export interface BetaWorkspaceRateLimitWorkspaceSource {
   /** Always `workspace`: a workspace-level override is stored. */
-  type: string;
+  type: BetaWorkspaceRateLimitWorkspaceSourceType;
 }
+/** Always `organization`: no workspace-level override is stored, so the organization's value applies. */
+export type BetaWorkspaceRateLimitOrganizationSourceType = "organization";
 export interface BetaWorkspaceRateLimitOrganizationSource {
   /** Always `organization`: no workspace-level override is stored, so the organization's value applies. */
-  type: string;
+  type: BetaWorkspaceRateLimitOrganizationSourceType;
 }
 /** Where `value` comes from. `organization` values are listed only when `include_inherited` is `true`, and then `value` equals `org_limit`. */
 export type BetaWorkspaceRateLimitValueSource =
@@ -5828,6 +6203,8 @@ export interface BetaWorkspaceRateLimitValue {
 /** The workspace's limiter values for this group. By default only the limiter types with a workspace-level override are listed. With `include_inherited` set to `true`, the limiter types the workspace inherits from the organization are listed too, each marked by `source`. */
 export type BetaWorkspaceRateLimitLimitsList = Array<BetaWorkspaceRateLimitValue>;
 export type BetaWorkspaceRateLimitModelsList = Array<string>;
+/** Object type. Always `workspace_rate_limit` for workspace rate-limit entries. */
+export type BetaWorkspaceRateLimitType = "workspace_rate_limit";
 export interface BetaWorkspaceRateLimit {
   /** The rate-limit group this entry's limits apply to. */
   group: BetaWorkspaceRateLimitGroup;
@@ -5838,7 +6215,7 @@ export interface BetaWorkspaceRateLimit {
   /** The `id` of the organization's RateLimit entry this entry applies to. */
   rate_limit_id: string;
   /** Object type. Always `workspace_rate_limit` for workspace rate-limit entries. */
-  type: string;
+  type: BetaWorkspaceRateLimitType;
   /** ID of the Workspace this entry applies to. */
   workspace_id: string;
 }
@@ -5875,31 +6252,43 @@ export interface ListAcademyEnrollmentsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type BetaAcademyEnrollmentUserActorType = "user_actor";
 /** The member whose enrollment this is. */
 export interface BetaAcademyEnrollmentUserActor {
   /** The member's email address; null if they have no verified one. */
   email_address: string | null;
-  type: string;
+  type: BetaAcademyEnrollmentUserActorType;
   /** Tagged ID of the user (`user_` prefix). */
   user_id: string;
 }
+export type BetaAcademyEnrollmentEnrolledStatusType = "enrolled";
 /** The member has enrolled. */
-export type BetaAcademyEnrollmentEnrolledStatus = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaAcademyEnrollmentEnrolledStatus {
+  type: BetaAcademyEnrollmentEnrolledStatusType;
+}
+export type BetaAcademyEnrollmentInProgressStatusType = "in_progress";
 /** The member has started a lesson. */
-export type BetaAcademyEnrollmentInProgressStatus = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaAcademyEnrollmentInProgressStatus {
+  type: BetaAcademyEnrollmentInProgressStatusType;
+}
+export type BetaAcademyEnrollmentCompletedStatusType = "completed";
 /** The member has completed the course. */
 export interface BetaAcademyEnrollmentCompletedStatus {
   /** RFC 3339 timestamp of when the member completed the course; null when the date is not known. */
   completed_at: string | null;
-  type: string;
+  type: BetaAcademyEnrollmentCompletedStatusType;
 }
+export type BetaAcademyEnrollmentWithdrawnStatusType = "withdrawn";
 /** The member has withdrawn from the course. */
-export type BetaAcademyEnrollmentWithdrawnStatus = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaAcademyEnrollmentWithdrawnStatus {
+  type: BetaAcademyEnrollmentWithdrawnStatusType;
+}
 export type BetaAcademyEnrollmentStatus =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaAcademyEnrollmentEnrolledStatus
+  | BetaAcademyEnrollmentInProgressStatus
   | BetaAcademyEnrollmentCompletedStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaAcademyEnrollmentWithdrawnStatus;
+export type BetaAcademyEnrollmentType = "academy_enrollment";
 /** One member's record in one Claude Academy course. */
 export interface BetaAcademyEnrollment {
   /** The member whose enrollment this is. Check `type` before reading the other fields, because other types can be added. */
@@ -5916,7 +6305,7 @@ export interface BetaAcademyEnrollment {
   id: string;
   /** How far the member got. Treat a `type` that you do not recognize as not completed. */
   status: BetaAcademyEnrollmentStatus;
-  type: string;
+  type: BetaAcademyEnrollmentType;
   /** RFC 3339 timestamp of the latest of: when Claude Academy recorded the enrollment, the last change to `status` or `badge_issued_at`, and when the member moved the enrollment to this organization. */
   updated_at: string;
 }
@@ -6053,6 +6442,9 @@ export interface ListClaudeCodeRbacGroupManagedSettingsRequest {
   /** This endpoint is in beta: requests must send `ce-claude-code-managed-settings-2026-10-06` in this header. */
   anthropicBeta: ListClaudeCodeRbacGroupManagedSettingsRequestAnthropicBetaList;
 }
+/** Always `claude_code_rbac_group_managed_settings_summary`. */
+export type BetaClaudeCodeRbacGroupManagedSettingsSummaryType =
+  "claude_code_rbac_group_managed_settings_summary";
 export interface BetaClaudeCodeRbacGroupManagedSettingsSummary {
   /** When the settings document this group uses was first stored, in RFC 3339 format. This can be earlier than when the group got its settings, and it changes if the group gets a different document. */
   created_at: string;
@@ -6061,7 +6453,7 @@ export interface BetaClaudeCodeRbacGroupManagedSettingsSummary {
   /** Whether the group is still one of the organization's RBAC Groups. Its `type` is `active` if it is, `deleted` if it is not, and `unknown` if that cannot be checked right now. A deleted group's settings stay in `rbac_group_order` but match no member. */
   rbac_group_status: BetaClaudeCodeRbacGroupStatus;
   /** Always `claude_code_rbac_group_managed_settings_summary`. */
-  type: string;
+  type: BetaClaudeCodeRbacGroupManagedSettingsSummaryType;
   /** When this group's settings or its position in the order last changed, in RFC 3339 format. Its position changes whenever the number of groups ahead of it changes. */
   updated_at: string;
 }
@@ -6095,6 +6487,8 @@ export type BetaConnectorRbacRoleSchemaPermission =
   | "blocked"
   | "custom"
   | "unknown";
+/** Object type. Always `connector_rbac_role`. */
+export type BetaConnectorRbacRoleSchemaType = "connector_rbac_role";
 /** One of the organization's RBAC Roles paired with what it grants for the connector. RBAC Roles limit only members whose organization role is `managed`, who can use the connector when any RBAC Role they hold grants it, and the connector's `enabled` switch and `tool_policies` still apply. */
 export interface BetaConnectorRbacRoleSchema {
   /** Tagged ID of the connector (`mcpsrv_` prefix). */
@@ -6106,7 +6500,7 @@ export interface BetaConnectorRbacRoleSchema {
   /** Tagged ID of the RBAC Role (`rbac_role_` prefix), as the RBAC Roles endpoints list it. */
   rbac_role_id: string;
   /** Object type. Always `connector_rbac_role`. */
-  type: string;
+  type: BetaConnectorRbacRoleSchemaType;
 }
 export type BetaConnectorRbacRoleListResponseDataList = Array<BetaConnectorRbacRoleSchema>;
 export interface BetaConnectorRbacRoleListResponse {
@@ -6157,6 +6551,8 @@ export interface ListConnectorRequestRequestersRequest {
 }
 /** The member who asked, as a `user_actor`. */
 export type BetaConnectorRequestRequesterSchemaActor = BetaMemberActorSchema | BetaApiActorSchema;
+/** Object type. Always `connector_request_requester`. */
+export type BetaConnectorRequestRequesterSchemaType = "connector_request_requester";
 /** One member's request for the connector, listed under its Connector Request. A member who asked again after a decision appears once per request. It has no ID. */
 export interface BetaConnectorRequestRequesterSchema {
   /** The member who asked, as a `user_actor`. */
@@ -6174,7 +6570,7 @@ export interface BetaConnectorRequestRequesterSchema {
   /** `pending` until this request is decided, then `approved` or `denied`. */
   status: BetaConnectorRequestStatus;
   /** Object type. Always `connector_request_requester`. */
-  type: string;
+  type: BetaConnectorRequestRequesterSchemaType;
 }
 export type BetaConnectorRequestRequesterListResponseDataList =
   Array<BetaConnectorRequestRequesterSchema>;
@@ -6434,17 +6830,23 @@ export interface ListPluginInstallationSettingsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Every member of the organization. */
+export type BetaPluginTargetOrganizationType = "organization";
 export interface BetaPluginTargetOrganization {
   /** Every member of the organization. */
-  type: string;
+  type: BetaPluginTargetOrganizationType;
 }
+/** An RBAC Group. */
+export type BetaPluginTargetRbacGroupType = "rbac_group";
 export interface BetaPluginTargetRbacGroup {
   /** The RBAC Group's ID. */
   rbac_group_id: string;
   /** An RBAC Group. */
-  type: string;
+  type: BetaPluginTargetRbacGroupType;
 }
 export type BetaPluginInstallationTarget = BetaPluginTargetOrganization | BetaPluginTargetRbacGroup;
+/** Always `plugin_installation_setting`. */
+export type BetaPluginInstallationSettingType = "plugin_installation_setting";
 /** The installation setting an organization-owned Plugin holds for one target. It has no ID of its own: it is addressed by the Plugin's ID and the target. */
 export interface BetaPluginInstallationSetting {
   /** When the target was first given a setting for this Plugin. */
@@ -6456,7 +6858,7 @@ export interface BetaPluginInstallationSetting {
   /** Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting). */
   target: BetaPluginInstallationTarget;
   /** Always `plugin_installation_setting`. */
-  type: string;
+  type: BetaPluginInstallationSettingType;
   /** When its setting last changed. */
   updated_at: string;
 }
@@ -6544,9 +6946,11 @@ export interface ListPluginSharesRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** One member of the organization. */
+export type BetaPluginTargetOrganizationMemberType = "organization_member";
 export interface BetaPluginTargetOrganizationMember {
   /** One member of the organization. */
-  type: string;
+  type: BetaPluginTargetOrganizationMemberType;
   /** The member's User ID. */
   user_id: string;
 }
@@ -6554,6 +6958,8 @@ export type BetaPluginShareTarget =
   | BetaPluginTargetOrganization
   | BetaPluginTargetRbacGroup
   | BetaPluginTargetOrganizationMember;
+/** Always `plugin_share`. */
+export type BetaPluginShareType = "plugin_share";
 /** One share the owner of a member-owned Plugin has given. Shares are read-only in this API and have no ID of their own. The Plugin's `owner` is the member who gave the share. */
 export interface BetaPluginShare {
   /** When the share was given; a share whose role is later changed in claude.ai is re-granted and carries the time of that change. */
@@ -6563,7 +6969,7 @@ export interface BetaPluginShare {
   /** Who the Plugin is shared with: `organization` (every member), `rbac_group` (one RBAC Group), or `organization_member` (one member). */
   target: BetaPluginShareTarget;
   /** Always `plugin_share`. */
-  type: string;
+  type: BetaPluginShareType;
 }
 export type BetaPluginShareListDataList = Array<BetaPluginShare>;
 export interface BetaPluginShareList {
@@ -6684,37 +7090,47 @@ export interface ListRbacRolePermissionsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Kind of resource the permission applies to. */
+export type BetaOrganizationPermissionResourceType = "organization";
 export interface BetaOrganizationPermissionResource {
   /** UUID of the organization the permission applies to. */
   organization_id: string;
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: BetaOrganizationPermissionResourceType;
 }
+/** Kind of resource the permission applies to. */
+export type BetaConnectorToolPermissionResourceType = "connector_tool";
 export interface BetaConnectorToolPermissionResource {
   /** ID of the connector the permission applies to. */
   connector_id: string;
   /** Published name of the connector tool the permission applies to. When the published name contains characters outside `[a-zA-Z0-9_-]` (or collides with a reserved form), it is server-encoded into a stable `{prefix}_{32-hex}` form -- a shortened readable prefix of the name plus a hash -- from which the published name is not recoverable. */
   tool_name: string;
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: BetaConnectorToolPermissionResourceType;
 }
+/** Kind of resource the permission applies to. */
+export type BetaConnectorScopePermissionResourceType = "connector_scope";
 export interface BetaConnectorScopePermissionResource {
   /** ID of the connector the permission applies to. */
   connector_id: string;
   /** OAuth scope the permission names -- the role may receive this scope when tokens are minted for the connector. Subject to the same encoding rule as `tool_name`: a scope containing characters outside `[a-zA-Z0-9_-]` (or colliding with a reserved form) appears server-encoded in a stable `{prefix}_{32-hex}` form. OAuth scopes routinely contain `:` and `/`, so most appear encoded. */
   scope: string;
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: BetaConnectorScopePermissionResourceType;
 }
+/** Kind of resource the permission applies to. */
+export type BetaConnectorPermissionResourceType = "connector";
 export interface BetaConnectorPermissionResource {
   /** ID of the connector the permission applies to. */
   connector_id: string;
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: BetaConnectorPermissionResourceType;
 }
+/** Kind of resource the permission applies to. */
+export type BetaAllConnectorsPermissionResourceType = "all_connectors";
 export interface BetaAllConnectorsPermissionResource {
   /** Kind of resource the permission applies to. */
-  type: string;
+  type: BetaAllConnectorsPermissionResourceType;
 }
 /** What the permission applies to. A tagged union: `type` names the kind of resource and determines which identifier fields are present. */
 export type BetaRbacRolePermissionResource =
@@ -6723,13 +7139,15 @@ export type BetaRbacRolePermissionResource =
   | BetaConnectorScopePermissionResource
   | BetaConnectorPermissionResource
   | BetaAllConnectorsPermissionResource;
+/** Object type. For RBAC Role Permissions, this is always `"rbac_role_permission"`. */
+export type BetaRbacRolePermissionType = "rbac_role_permission";
 export interface BetaRbacRolePermission {
   /** Action the permission grants on the resource. The vocabulary follows the resource: an `organization` grant carries a product-feature entitlement (for example `chat`), an admin-panel permission entitlement (`permission_*`), or a blanket capability-access mode -- `capability_access_all` grants every product-feature entitlement except `inference_hooks_inspection`, which a role holds only through its own row, and `capability_access_all_ga` grants the subset of those for stable features as it stands at permission-check time; neither mode grants model-access entitlements. A consumer enumerating a role's per-feature grants should treat a blanket row as granting every product-feature entitlement it covers, or it will under-report the role's effective access. A `connector_tool` grant carries a tool-access action (`use` or `always_allow`); a `connector_scope` grant carries the scope action `grant` (the role may receive the named OAuth scope when tokens are minted for the connector); `connector` and `all_connectors` grants carry a tool-access action, the scope action, or an authentication-method action (`interactive` or `managed`). */
   action: string;
   /** What the permission applies to. A tagged union: `type` names the kind of resource and determines which identifier fields are present. */
   resource: BetaRbacRolePermissionResource;
   /** Object type. For RBAC Role Permissions, this is always `"rbac_role_permission"`. */
-  type: string;
+  type: BetaRbacRolePermissionType;
 }
 export type BetaRbacRolePermissionListDataList = Array<BetaRbacRolePermission>;
 export interface BetaRbacRolePermissionList {
@@ -7059,10 +7477,11 @@ export interface RemoveFederationRuleWorkspaceRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+export type BetaRemoveFederationRuleWorkspaceResponseType = "federation_rule_workspace_deleted";
 export interface BetaRemoveFederationRuleWorkspaceResponse {
   /** Tagged ID of the federation rule. */
   federation_rule_id: string;
-  type: string;
+  type: BetaRemoveFederationRuleWorkspaceResponseType;
   /** Tagged ID of the workspace named in the delete request. Removal is idempotent. */
   workspace_id: string;
 }
@@ -7077,6 +7496,8 @@ export interface RemovePluginInstallationSettingRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Always `plugin_installation_setting_deleted`. */
+export type BetaPluginInstallationSettingDeletedType = "plugin_installation_setting_deleted";
 /** Confirmation that one target's installation setting was removed, naming the Plugin and the target in place of an ID. */
 export interface BetaPluginInstallationSettingDeleted {
   /** The Plugin's ID. */
@@ -7084,7 +7505,7 @@ export interface BetaPluginInstallationSettingDeleted {
   /** Whose setting was removed. */
   target: BetaPluginInstallationTarget;
   /** Always `plugin_installation_setting_deleted`. */
-  type: string;
+  type: BetaPluginInstallationSettingDeletedType;
 }
 export interface RemoveRbacGroupMemberRequest {
   /** ID of the RBAC Group. */
@@ -7094,11 +7515,13 @@ export interface RemoveRbacGroupMemberRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`. */
+export type BetaDeleteRbacGroupMemberResponseType = "rbac_group_member_deleted";
 export interface BetaDeleteRbacGroupMemberResponse {
   /** ID of the RBAC Group. */
   rbac_group_id: string;
   /** Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`. */
-  type: string;
+  type: BetaDeleteRbacGroupMemberResponseType;
   /** ID of the User. */
   user_id: string;
 }
@@ -7113,9 +7536,11 @@ export interface RemoveTelemetryDestinationWorkspaceRequest {
   /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: RemoveTelemetryDestinationWorkspaceRequestAnthropicBetaList | undefined;
 }
+export type BetaDeletedTelemetryDestinationWorkspaceType =
+  "telemetry_destination_workspace_deleted";
 /** Confirmation that a workspace was removed from a destination's list. */
 export interface BetaDeletedTelemetryDestinationWorkspace {
-  type: string;
+  type: BetaDeletedTelemetryDestinationWorkspaceType;
   /** ID of the telemetry destination (`tdst_...`). */
   telemetry_destination_id: string;
   /** ID of the workspace that was removed (`wrkspc_...`). */
@@ -7127,11 +7552,13 @@ export interface RemoveUserRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
+/** Deleted object type. For Users, this is always `"user_deleted"`. */
+export type BetaDeleteUserResponseType = "user_deleted";
 export interface BetaDeleteUserResponse {
   /** ID of the User. */
   id: string;
   /** Deleted object type. For Users, this is always `"user_deleted"`. */
-  type: string;
+  type: BetaDeleteUserResponseType;
   /** ID of the User. */
   user_id: string;
 }
@@ -7189,10 +7616,7 @@ export interface SetPluginInstallationSettingRequest {
 }
 export type SetSpendLimitRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** What the limit applies to. Claude Enterprise organizations set `user` limits. Claude Console organizations set `organization` and `workspace` limits. Any other combination returns 400. Setting `organization` and `workspace` limits through the API is in an early access preview. To request access, contact your Anthropic account team. */
-export type SetSpendLimitRequestScope =
-  | BetaUserScope
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaWorkspaceScope;
+export type SetSpendLimitRequestScope = BetaUserScope | BetaOrganizationScope | BetaWorkspaceScope;
 export interface SetSpendLimitRequest {
   /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: SetSpendLimitRequestAnthropicBetaList | undefined;
@@ -7222,21 +7646,26 @@ export interface TestTelemetryDestinationRequest {
   /** Optional header to specify the beta version(s) you want to use. */
   anthropicBeta?: TestTelemetryDestinationRequestAnthropicBetaList | undefined;
 }
+export type BetaTelemetryDestinationTestType = "telemetry_destination_test";
+export type BetaTelemetryDestinationTestSuccessType = "success";
 /** The destination answered the test span with a 2xx status. */
-export type BetaTelemetryDestinationTestSuccess = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationTestSuccess {
+  type: BetaTelemetryDestinationTestSuccessType;
+}
+export type BetaTelemetryDestinationTestFailureType = "failure";
 /** The test span was not delivered. */
 export interface BetaTelemetryDestinationTestFailure {
-  type: string;
+  type: BetaTelemetryDestinationTestFailureType;
   /** A message that describes why the test span was not delivered, including the HTTP status code when the destination returned one. Examples: `HTTP error (status 403)`, `timeout`, `TLS failure`. It has the same form as the destination's `delivery_health.last_error` and never contains the destination's response body, any header value, a network address, or TLS details. */
   error: string;
 }
 /** The outcome of a test: `success`, or `failure` with the reason. */
 export type BetaTelemetryDestinationTestResult =
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaTelemetryDestinationTestSuccess
   | BetaTelemetryDestinationTestFailure;
 /** The result of one test span sent to a destination. */
 export interface BetaTelemetryDestinationTest {
-  type: string;
+  type: BetaTelemetryDestinationTestType;
   /** How the test went: `success` when the destination answered with a 2xx status, else `failure` with the reason. */
   result: BetaTelemetryDestinationTestResult;
 }
@@ -7270,9 +7699,11 @@ export type UpdateBundleCredentialRequestAnthropicBetaList = Array<AnthropicBeta
 /** The hosts to send the credential to, as the whole list. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain. */
 export type UpdateBundleCredentialRequestAllowedHostsList = Array<string>;
 export type UpdateBundleCredentialRequestPathPrefixesList = Array<string>;
+export type BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthUpdateType =
+  "gcp_service_account_key";
 /** Send an access token that Claude Tag gets with a Google Cloud service-account key. A field left out is unchanged. */
 export interface BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthUpdate {
-  type: string;
+  type: BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthUpdateType;
   /** The JSON key file of a Google Cloud service account. Required when the update changes another field of `auth` or lets the credential match requests that it did not match before. Never returned. */
   key?: string | undefined;
   /** One or more OAuth scopes, separated by spaces. */
@@ -7280,9 +7711,10 @@ export interface BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuthUpdate {
   /** The email address of the Google Workspace user to act as. Null acts as the service account. */
   subject?: string | null | undefined;
 }
+export type BetaClaudeTagBundleCredentialOauth2JwtBearerAuthUpdateType = "oauth2_jwt_bearer";
 /** Send an access token that Claude Tag gets with a signed JWT (RFC 7523). A field left out is unchanged. */
 export interface BetaClaudeTagBundleCredentialOauth2JwtBearerAuthUpdate {
-  type: string;
+  type: BetaClaudeTagBundleCredentialOauth2JwtBearerAuthUpdateType;
   /** An unencrypted RSA private key in PEM format. Required when the update changes another field of `auth` or lets the credential match requests that it did not match before. A new key sent alone keeps the current `token_endpoint`, so check that URL first. Never returned. */
   private_key?: Redacted.Redacted<string> | undefined;
   /** The HTTPS URL that exchanges the JWT for an access token. */
@@ -7387,13 +7819,17 @@ export interface UpdateBundleRepositoriesRequest {
 }
 export type UpdateClaudeCodeManagedSettingsConfigurationRequestAnthropicBetaList =
   Array<AnthropicBeta>;
-export type BetaClaudeCodeManagedSettingsOrganizationModeParams =
-  BetaPendingConfigurationExternalStorageStatus;
-export type BetaClaudeCodeManagedSettingsRbacGroupsModeParams =
-  BetaPendingConfigurationExternalStorageStatus;
+export type BetaClaudeCodeManagedSettingsOrganizationModeParamsType = "organization";
+export interface BetaClaudeCodeManagedSettingsOrganizationModeParams {
+  type: BetaClaudeCodeManagedSettingsOrganizationModeParamsType;
+}
+export type BetaClaudeCodeManagedSettingsRbacGroupsModeParamsType = "rbac_groups";
+export interface BetaClaudeCodeManagedSettingsRbacGroupsModeParams {
+  type: BetaClaudeCodeManagedSettingsRbacGroupsModeParamsType;
+}
 export type BetaClaudeCodeManagedSettingsModeParams =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaClaudeCodeManagedSettingsOrganizationModeParams
+  | BetaClaudeCodeManagedSettingsRbacGroupsModeParams;
 /** Every RBAC Group that has settings, each listed once, in the new order, highest precedence first. Requires `rbac_group_order_version`. */
 export type UpdateClaudeCodeManagedSettingsConfigurationRequestRbacGroupOrderList = Array<string>;
 export interface UpdateClaudeCodeManagedSettingsConfigurationRequest {
@@ -7424,13 +7860,17 @@ export interface UpdateClaudeCodeRbacGroupDefaultManagedSettingsRequest {
   settings: UpdateClaudeCodeRbacGroupDefaultManagedSettingsRequestSettingsMap | null;
 }
 export type UpdateComplianceSettingsRequestAnthropicBetaList = Array<AnthropicBeta>;
-export type BetaComplianceSettingsStateEnabledParams =
-  BetaPendingConfigurationExternalStorageStatus;
-export type BetaComplianceSettingsStateDisabledParams =
-  BetaPendingConfigurationExternalStorageStatus;
+export type BetaComplianceSettingsStateEnabledParamsType = "enabled";
+export interface BetaComplianceSettingsStateEnabledParams {
+  type: BetaComplianceSettingsStateEnabledParamsType;
+}
+export type BetaComplianceSettingsStateDisabledParamsType = "disabled";
+export interface BetaComplianceSettingsStateDisabledParams {
+  type: BetaComplianceSettingsStateDisabledParamsType;
+}
 export type BetaComplianceSettingsStateParams =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaComplianceSettingsStateEnabledParams
+  | BetaComplianceSettingsStateDisabledParams;
 export interface UpdateComplianceSettingsRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
@@ -7439,6 +7879,7 @@ export interface UpdateComplianceSettingsRequest {
   /** Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form. */
   state: BetaComplianceSettingsStateParams;
 }
+export type UpdateExternalKeyRequestGeo = "us";
 export type UpdateExternalKeyRequestProviderConfig =
   | BetaAwsExternalKeyConfig
   | BetaGcpExternalKeyConfig
@@ -7451,7 +7892,7 @@ export interface UpdateExternalKeyRequest {
   /** Human-friendly display name. */
   display_name?: string | null | undefined;
   /** Data residency geo. Only `us` is supported. */
-  geo?: string | null | undefined;
+  geo?: UpdateExternalKeyRequestGeo | (string & {}) | null | undefined;
   /** KMS provider identity and auth coordinates. */
   provider_config?: UpdateExternalKeyRequestProviderConfig | null | undefined;
 }
@@ -7520,39 +7961,47 @@ export interface UpdateFederationRuleRequest {
   workspace_id?: string | null | undefined;
 }
 export type UpdateGoogleManagedProjectDataControlsRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaCmekControlDisabledParamsType = "disabled";
 /** Turns the control off and removes every region's key. */
-export type BetaCmekControlDisabledParams = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaCmekControlDisabledParams {
+  type: BetaCmekControlDisabledParamsType;
+}
 /** The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key. */
 export type BetaCmekControlEnabledParamsExternalKeyIdsMap = {
   [key: string]: string | null | undefined;
 };
+export type BetaCmekControlEnabledParamsType = "enabled";
 /** Turns the control on, or changes its keys while it is on. */
 export interface BetaCmekControlEnabledParams {
   /** The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key. */
   external_key_ids?: BetaCmekControlEnabledParamsExternalKeyIdsMap | undefined;
-  type: string;
+  type: BetaCmekControlEnabledParamsType;
 }
 /** The customer-managed encryption key control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both. */
 export type UpdateGoogleManagedProjectDataControlsRequestCmek =
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaCmekControlDisabledParams
   | BetaCmekControlEnabledParams;
+export type BetaStorageControlDisabledParamsType = "disabled";
 /** Turns the control off and removes every region's bucket. */
-export type BetaStorageControlDisabledParams = BetaPendingConfigurationExternalStorageStatus;
+export interface BetaStorageControlDisabledParams {
+  type: BetaStorageControlDisabledParamsType;
+}
 /** A Cloud Storage bucket, named by the project that holds it and by its own name. */
 export type BetaBucketReference = BetaEffectiveBucket;
 /** The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket. */
 export type BetaStorageControlEnabledParamsBucketsMap = {
   [key: string]: BetaEffectiveBucket | null | undefined;
 };
+export type BetaStorageControlEnabledParamsType = "enabled";
 /** Turns the control on, or changes its buckets while it is on. */
 export interface BetaStorageControlEnabledParams {
   /** The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket. */
   buckets?: BetaStorageControlEnabledParamsBucketsMap | undefined;
-  type: string;
+  type: BetaStorageControlEnabledParamsType;
 }
 /** The customer-owned storage control. Leave it out to keep the control as it is. Send `cmek`, `storage`, or both. */
 export type UpdateGoogleManagedProjectDataControlsRequestStorage =
-  | BetaPendingConfigurationExternalStorageStatus
+  | BetaStorageControlDisabledParams
   | BetaStorageControlEnabledParams;
 export interface UpdateGoogleManagedProjectDataControlsRequest {
   /** The Google Cloud project's number, such as `123456789012`, not its project ID. */
@@ -7701,16 +8150,20 @@ export type UpdateTelemetryDestinationRequestAnthropicBetaList = Array<Anthropic
 export type UpdateTelemetryDestinationRequestHeadersMap = {
   [key: string]: string | null | undefined;
 };
+export type BetaTelemetryDestinationStateEnabledParamsType = "enabled";
 /** Start deliveries to the telemetry destination again. This doesn't reset `delivery_health`. */
-export type BetaTelemetryDestinationStateEnabledParams =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationStateEnabledParams {
+  type: BetaTelemetryDestinationStateEnabledParamsType;
+}
+export type BetaTelemetryDestinationStateDisabledParamsType = "disabled";
 /** Stop deliveries to the telemetry destination. Spans produced while it is disabled aren't delivered later. A destination that is already disabled keeps its `reason`. */
-export type BetaTelemetryDestinationStateDisabledParams =
-  BetaPendingConfigurationExternalStorageStatus;
+export interface BetaTelemetryDestinationStateDisabledParams {
+  type: BetaTelemetryDestinationStateDisabledParamsType;
+}
 /** The state to set on a telemetry destination, by `type` alone. A caller can't set the `reason` of a disabled state. Only the API sets it. */
 export type BetaTelemetryDestinationStateParams =
-  | BetaPendingConfigurationExternalStorageStatus
-  | BetaPendingConfigurationExternalStorageStatus;
+  | BetaTelemetryDestinationStateEnabledParams
+  | BetaTelemetryDestinationStateDisabledParams;
 export interface UpdateTelemetryDestinationRequest {
   /** ID of the destination (`tdst_...`). */
   destination_id: string;
@@ -7750,10 +8203,11 @@ export type UpdateWorkspaceRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type BetaDataResidencyUpdateParamsAllowedInferenceGeosCase0List = Array<
   BetaAllowedInferenceGeo | (string & {})
 >;
+export type BetaDataResidencyUpdateParamsAllowedInferenceGeosCase1 = "unrestricted";
 /** Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos. */
 export type BetaDataResidencyUpdateParamsAllowedInferenceGeos =
   | BetaDataResidencyUpdateParamsAllowedInferenceGeosCase0List
-  | string;
+  | BetaDataResidencyUpdateParamsAllowedInferenceGeosCase1;
 export interface BetaDataResidencyUpdateParams {
   /** Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos. */
   allowed_inference_geos?: BetaDataResidencyUpdateParamsAllowedInferenceGeos | null | undefined;
@@ -7838,13 +8292,14 @@ export interface ValidateExternalKeyRequest {
 }
 /** `success` -- encrypt/decrypt roundtrip succeeded. `failure` -- the roundtrip failed or timed out; see `error`. */
 export type BetaValidateExternalKeyResponseStatus = "failure" | "success";
+export type BetaValidateExternalKeyResponseType = "external_key_validation";
 /** Result of a validation roundtrip against the customer's KMS. HTTP 200 for both outcomes -- the operation completed; `status` says whether the key works. */
 export interface BetaValidateExternalKeyResponse {
   /** Error message when status is `failure`. Null otherwise. */
   error: string | null;
   /** `success` -- encrypt/decrypt roundtrip succeeded. `failure` -- the roundtrip failed or timed out; see `error`. */
   status: BetaValidateExternalKeyResponseStatus;
-  type: string;
+  type: BetaValidateExternalKeyResponseType;
 }
 export type ValidatePluginMarketplaceArchiveRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ValidatePluginMarketplaceArchiveRequest {
@@ -7884,6 +8339,8 @@ export interface BetaPluginMarketplaceValidationPluginWarnings {
 /** One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json. */
 export type BetaPluginMarketplaceValidationReportPluginWarningsList =
   Array<BetaPluginMarketplaceValidationPluginWarnings>;
+/** Always `plugin_marketplace_validation_report`. */
+export type BetaPluginMarketplaceValidationReportType = "plugin_marketplace_validation_report";
 /** The outcome of validating plugin marketplace content: a report, not a stored object, so nothing in it can be retrieved afterwards. */
 export interface BetaPluginMarketplaceValidationReport {
   /** The full SHA of the commit that was validated: for a repository, the commit that was read; for an uploaded archive, the commit recorded in the archive's comment (as a Git host's download writes it; not verified), else null. */
@@ -7901,7 +8358,7 @@ export interface BetaPluginMarketplaceValidationReport {
   /** How many plugins marketplace.json declares; 0 when it could not be read. */
   total_plugin_count: number;
   /** Always `plugin_marketplace_validation_report`. */
-  type: string;
+  type: BetaPluginMarketplaceValidationReportType;
   /** True when marketplace.json is well-formed and no plugin would be skipped; warnings never make it false. */
   valid: boolean;
 }
@@ -7916,81 +8373,163 @@ export interface ValidatePluginMarketplaceRepositoryRequest {
   /** The `https://` URL of a public repository on github.com that holds the marketplace. A URL longer than 2,048 characters, on any other host or scheme, with a port other than 443 or 80, with credentials in it, or that does not name exactly `owner/repo` (a trailing `.git` or `/` is accepted) is a 400. A private or missing repository is reported in the response, not refused. */
   repository_url: string;
 }
+export type BetaGrantRequiredErrorDetailsErrorCode = "grant_required";
 /** Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team. */
 export interface BetaGrantRequiredErrorDetails {
-  error_code: string;
+  error_code: BetaGrantRequiredErrorDetailsErrorCode;
 }
+export type BetaOrganizationNotEligibleErrorDetailsErrorCode = "organization_not_eligible";
 /** The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team. */
-export type BetaOrganizationNotEligibleErrorDetails = BetaGrantRequiredErrorDetails;
+export interface BetaOrganizationNotEligibleErrorDetails {
+  error_code: BetaOrganizationNotEligibleErrorDetailsErrorCode;
+}
+export type BetaProviderNotAllowedErrorDetailsErrorCode = "provider_not_allowed";
 /** The request can't use External Storage on this cloud provider. The error's message says why. */
-export type BetaProviderNotAllowedErrorDetails = BetaGrantRequiredErrorDetails;
+export interface BetaProviderNotAllowedErrorDetails {
+  error_code: BetaProviderNotAllowedErrorDetailsErrorCode;
+}
+export type BetaUnsupportedRegionErrorDetailsErrorCode = "unsupported_region";
 /** `provider_config.region` is not a region where External Storage is available. */
-export type BetaUnsupportedRegionErrorDetails = BetaGrantRequiredErrorDetails;
+export interface BetaUnsupportedRegionErrorDetails {
+  error_code: BetaUnsupportedRegionErrorDetailsErrorCode;
+}
+export type BetaUserProfileNotFoundErrorDetailsErrorCode = "user_profile_not_found";
 /** The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it. */
-export type BetaUserProfileNotFoundErrorDetails = BetaGrantRequiredErrorDetails;
+export interface BetaUserProfileNotFoundErrorDetails {
+  error_code: BetaUserProfileNotFoundErrorDetailsErrorCode;
+}
 /** Machine-readable detail about the cause of the error. `error_code` names the cause; branch on it rather than on `message`. Absent when the error has no code. Treat an unrecognized `error_code` as the bare `type`. */
 export type Error400BodyErrorDetails18 =
   | BetaGrantRequiredErrorDetails
-  | BetaGrantRequiredErrorDetails
-  | BetaGrantRequiredErrorDetails
-  | BetaGrantRequiredErrorDetails
-  | BetaGrantRequiredErrorDetails;
+  | BetaOrganizationNotEligibleErrorDetails
+  | BetaProviderNotAllowedErrorDetails
+  | BetaUnsupportedRegionErrorDetails
+  | BetaUserProfileNotFoundErrorDetails;
+/** The broad category of the error. */
+export type Error400BodyErrorType24 = "invalid_request_error";
 export interface Error400BodyError24 {
   /** Machine-readable detail about the cause of the error. `error_code` names the cause; branch on it rather than on `message`. Absent when the error has no code. Treat an unrecognized `error_code` as the bare `type`. */
   details?: Error400BodyErrorDetails18 | null | undefined;
   /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
   message: string;
   /** The broad category of the error. */
-  type: string;
+  type: Error400BodyErrorType24;
 }
+export type Error400BodyType24 = "error";
 export interface Error400Body24 {
   error: Error400BodyError24;
   request_id: string | null;
-  type: string;
+  type: Error400BodyType24;
 }
+/** The broad category of the error. */
+export type BetaInvalidRequestErrorType = "invalid_request_error";
 export interface BetaInvalidRequestError {
   /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
   message: string;
   /** The broad category of the error. */
-  type: string;
+  type: BetaInvalidRequestErrorType;
 }
-export type BetaAuthenticationError = BetaInvalidRequestError;
-export type BetaBillingError = BetaInvalidRequestError;
-export type BetaPermissionError = BetaInvalidRequestError;
-export type BetaNotFoundError = BetaInvalidRequestError;
-export type BetaRateLimitError = BetaInvalidRequestError;
-export type BetaGatewayTimeoutError = BetaInvalidRequestError;
-export type BetaAPIError = BetaInvalidRequestError;
-export type BetaOverloadedError = BetaInvalidRequestError;
-export type BetaErrorResponseError =
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError;
-export interface BetaErrorResponse {
-  error: BetaErrorResponseError;
-  request_id: string | null;
-  type: string;
-}
-/** The workspace has reached the member limit that Anthropic set for it. */
-export type BetaWorkspaceMemberLimitExceededErrorDetails = BetaGrantRequiredErrorDetails;
-export interface Error400BodyError17 {
-  /** Machine-readable detail about the cause of the error. `error_code` names the cause; branch on it rather than on `message`. Absent when the error has no code. Treat an unrecognized `error_code` as the bare `type`. */
-  details?: BetaGrantRequiredErrorDetails | null | undefined;
+/** The broad category of the error. */
+export type BetaAuthenticationErrorType = "authentication_error";
+export interface BetaAuthenticationError {
   /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
   message: string;
   /** The broad category of the error. */
-  type: string;
+  type: BetaAuthenticationErrorType;
 }
+/** The broad category of the error. */
+export type BetaBillingErrorType = "billing_error";
+export interface BetaBillingError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaBillingErrorType;
+}
+/** The broad category of the error. */
+export type BetaPermissionErrorType = "permission_error";
+export interface BetaPermissionError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaPermissionErrorType;
+}
+/** The broad category of the error. */
+export type BetaNotFoundErrorType = "not_found_error";
+export interface BetaNotFoundError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaNotFoundErrorType;
+}
+/** The broad category of the error. */
+export type BetaRateLimitErrorType = "rate_limit_error";
+export interface BetaRateLimitError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaRateLimitErrorType;
+}
+/** The broad category of the error. */
+export type BetaGatewayTimeoutErrorType = "timeout_error";
+export interface BetaGatewayTimeoutError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaGatewayTimeoutErrorType;
+}
+/** The broad category of the error. */
+export type BetaAPIErrorType = "api_error";
+export interface BetaAPIError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaAPIErrorType;
+}
+/** The broad category of the error. */
+export type BetaOverloadedErrorType = "overloaded_error";
+export interface BetaOverloadedError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaOverloadedErrorType;
+}
+export type BetaErrorResponseError =
+  | BetaInvalidRequestError
+  | BetaAuthenticationError
+  | BetaBillingError
+  | BetaPermissionError
+  | BetaNotFoundError
+  | BetaRateLimitError
+  | BetaGatewayTimeoutError
+  | BetaAPIError
+  | BetaOverloadedError;
+export type BetaErrorResponseType = "error";
+export interface BetaErrorResponse {
+  error: BetaErrorResponseError;
+  request_id: string | null;
+  type: BetaErrorResponseType;
+}
+export type BetaWorkspaceMemberLimitExceededErrorDetailsErrorCode =
+  "workspace_member_limit_exceeded";
+/** The workspace has reached the member limit that Anthropic set for it. */
+export interface BetaWorkspaceMemberLimitExceededErrorDetails {
+  error_code: BetaWorkspaceMemberLimitExceededErrorDetailsErrorCode;
+}
+/** The broad category of the error. */
+export type Error400BodyErrorType17 = "invalid_request_error";
+export interface Error400BodyError17 {
+  /** Machine-readable detail about the cause of the error. `error_code` names the cause; branch on it rather than on `message`. Absent when the error has no code. Treat an unrecognized `error_code` as the bare `type`. */
+  details?: BetaWorkspaceMemberLimitExceededErrorDetails | null | undefined;
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: Error400BodyErrorType17;
+}
+export type Error400BodyType17 = "error";
 export interface Error400Body17 {
   error: Error400BodyError17;
   request_id: string | null;
-  type: string;
+  type: Error400BodyType17;
 }
 export type ActivateExternalStorageError = AnthropicOpError;
 /** Activate External Storage Verify pending External Storage and make it available. Storage that is already available, active or draining comes back unchanged, without any check. */
@@ -13379,7 +13918,7 @@ function __c45(j: number): any {
         S.Struct({
           type: S.String,
         }),
-      ).annotate({ identifier: "BetaHumanReview" });
+      ).annotate({ identifier: "BetaPendingConfigurationExternalStorageStatus" });
   }
 }
 function __c46(j: number): any {
