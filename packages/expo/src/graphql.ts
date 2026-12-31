@@ -9081,11 +9081,11 @@ export interface SecondFactorDeviceConfigurationResult {
 
 export interface SecondFactorInitiationResult {
   readonly configurationResults: ReadonlyArray<SecondFactorDeviceConfigurationResult>;
-  readonly plaintextBackupCodes: ReadonlyArray<string>;
+  readonly plaintextBackupCodes: ReadonlyArray<Redacted.Redacted<string>>;
 }
 
 export interface SecondFactorRegenerateBackupCodesResult {
-  readonly plaintextBackupCodes: ReadonlyArray<string>;
+  readonly plaintextBackupCodes: ReadonlyArray<Redacted.Redacted<string>>;
 }
 
 export interface SentryInstallation {
@@ -22714,11 +22714,17 @@ const SecondFactorInitiationResultFields: TypeMeta["fields"] = {
     undefined,
     "[SecondFactorDeviceConfigurationResult!]!",
   ),
-  plaintextBackupCodes: scalarField("plaintextBackupCodes", { type: "[String!]!" }),
+  plaintextBackupCodes: scalarField("plaintextBackupCodes", {
+    sensitive: true,
+    type: "[String!]!",
+  }),
 };
 
 const SecondFactorRegenerateBackupCodesResultFields: TypeMeta["fields"] = {
-  plaintextBackupCodes: scalarField("plaintextBackupCodes", { type: "[String!]!" }),
+  plaintextBackupCodes: scalarField("plaintextBackupCodes", {
+    sensitive: true,
+    type: "[String!]!",
+  }),
 };
 
 const SentryInstallationFields: TypeMeta["fields"] = {

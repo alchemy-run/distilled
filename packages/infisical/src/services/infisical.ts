@@ -3111,7 +3111,7 @@ export interface AttachKubernetesAuthRequest {
   /** Whether to verify the Kubernetes API server's TLS certificate against the configured CA certificate. When true, caCert is required. When false, the connection is still over HTTPS but the API server's certificate is not verified, and caCert must be empty. If omitted, defaults to true when caCert is provided and false otherwise. */
   verifyTlsCertificate?: boolean | undefined;
   /** Optional JWT token for accessing Kubernetes TokenReview API. If provided, this long-lived token will be used to validate service account tokens during authentication. If omitted, the client's own JWT will be used instead, which requires the client to have the system:auth-delegator ClusterRole binding. */
-  tokenReviewerJwt?: string | undefined;
+  tokenReviewerJwt?: Redacted.Redacted<string> | undefined;
   /** The mode to use for token review. Must be one of: 'api', 'gateway'. Defaults to 'api' when omitted. If gateway is selected, the gateway must be deployed in Kubernetes, and the gateway must have the system:auth-delegator ClusterRole binding. */
   tokenReviewMode?: AttachKubernetesAuthRequestTokenReviewMode | (string & {}) | undefined;
   /** The comma-separated list of trusted namespaces that service accounts must belong to authenticate with Infisical. */
@@ -3152,7 +3152,7 @@ export interface AttachKubernetesAuthResponseIdentityKubernetesAuth {
   isTokenReviewerJwtTemplateSourced?: boolean | undefined;
   caCert: string;
   /** Always empty. The token reviewer JWT is write-only; use hasTokenReviewerJwt to check whether one is stored. */
-  tokenReviewerJwt?: string | null | undefined;
+  tokenReviewerJwt?: Redacted.Redacted<string> | null | undefined;
   /** Whether a token reviewer JWT is stored. */
   hasTokenReviewerJwt?: boolean | undefined;
   gatewayId?: string | null | undefined;
@@ -22635,7 +22635,7 @@ export interface CreateGatewayRequestAuthMethodCase2 {
   /** The PEM-encoded CA certificate that issued the Kubernetes API server's TLS certificate. Required when the API server uses a certificate the system trust store does not recognise, which is the usual case for a cluster CA. */
   caCertificate?: string | undefined;
   /** A long-lived service account token with the system:auth-delegator ClusterRole used to submit TokenReview requests. Omit to have the gateway's own token act as the reviewer. Write-only: never returned by the API. */
-  tokenReviewerJwt?: string | undefined;
+  tokenReviewerJwt?: Redacted.Redacted<string> | undefined;
   /** Who performs the TokenReview. 'api' means Infisical does, using the configured token reviewer JWT. 'gateway' means the selected gateway does, using its own in-cluster service account, which requires no Kubernetes host or reviewer token but requires that gateway to run as a pod in the cluster. */
   tokenReviewMode?: CreateGatewayRequestAuthMethodCase2TokenReviewMode | (string & {}) | undefined;
   /** The gateway to route TokenReview traffic through, for clusters whose API server Infisical cannot reach. Must be a different gateway that is already enrolled and connected. Mutually exclusive with gatewayPoolId. */
@@ -26181,7 +26181,7 @@ export interface CreateIdentityAuthTemplateRequestBodyCase1TemplateFields {
   /** Whether to verify the Kubernetes API server's TLS certificate against the configured CA certificate */
   verifyTlsCertificate?: boolean | undefined;
   /** Optional JWT token for accessing the Kubernetes TokenReview API */
-  tokenReviewerJwt?: string | undefined;
+  tokenReviewerJwt?: Redacted.Redacted<string> | undefined;
   /** The ID of the gateway to use when performing Kubernetes API requests */
   gatewayId?: string | null | undefined;
   /** The ID of the gateway pool to use when performing Kubernetes API requests */
@@ -120851,7 +120851,7 @@ export interface ImportCertificateRequest {
   /** The PEM-encoded leaf certificate. */
   certificatePem: string;
   /** Optional PEM-encoded private key associated with the certificate. */
-  privateKeyPem?: string | undefined;
+  privateKeyPem?: Redacted.Redacted<string> | undefined;
   /** Optional PEM-encoded chain of intermediate certificates. */
   chainPem?: string | undefined;
   /** Optional PEM-encoded certificate signing request generated from the certificate's private key, typically the one it was issued from. Lets renewal reuse the existing key pair, including automatic renewal, without Infisical holding the private key. Requires a profile backed by a certificate authority that issues from a CSR (not AWS Certificate Manager). The CSR must carry the certificate's public key, can't name anything the certificate doesn't, and must satisfy the profile's certificate policy. */
@@ -123627,7 +123627,7 @@ export interface ImportPkiCertificateCertificateRequest {
   /** The PEM-encoded leaf certificate. */
   certificatePem: string;
   /** Optional PEM-encoded private key associated with the certificate. */
-  privateKeyPem?: string | undefined;
+  privateKeyPem?: Redacted.Redacted<string> | undefined;
   /** Optional PEM-encoded chain of intermediate certificates. */
   chainPem?: string | undefined;
   /** A friendly name for the certificate. */
@@ -170515,7 +170515,7 @@ export interface LoginWithAwsAuthResponse {
 export interface LoginWithAzureAuthRequest {
   /** The ID of the machine identity to login. */
   identityId: string;
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   /** When set, this will scope the login session to the specified organization the machine identity has access to. If omitted, the session defaults to the organization where the machine identity was created in. */
   organizationSlug?: string | undefined;
 }
@@ -170529,7 +170529,7 @@ export interface LoginWithAzureAuthResponse {
 export interface LoginWithGcpAuthRequest {
   /** The ID of the machine identity to login. */
   identityId: string;
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   /** When set, this will scope the login session to the specified organization the machine identity has access to. If omitted, the session defaults to the organization where the machine identity was created in. */
   organizationSlug?: string | undefined;
 }
@@ -170543,7 +170543,7 @@ export interface LoginWithGcpAuthResponse {
 export interface LoginWithJwtAuthRequest {
   /** The ID of the machine identity to login. */
   identityId: string;
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   /** When set, this will scope the login session to the specified organization the machine identity has access to. If omitted, the session defaults to the organization where the machine identity was created in. */
   organizationSlug?: string | undefined;
 }
@@ -170557,7 +170557,7 @@ export interface LoginWithJwtAuthResponse {
 export interface LoginWithKubernetesAuthRequest {
   /** The ID of the machine identity to login. */
   identityId: string;
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   /** When set, this will scope the login session to the specified organization the machine identity has access to. If omitted, the session defaults to the organization where the machine identity was created in. */
   organizationSlug?: string | undefined;
 }
@@ -170612,7 +170612,7 @@ export interface LoginWithOciAuthResponse {
 export interface LoginWithOidcAuthRequest {
   /** The ID of the machine identity to login. */
   identityId: string;
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   /** When set, this will scope the login session to the specified organization the machine identity has access to. If omitted, the session defaults to the organization where the machine identity was created in. */
   organizationSlug?: string | undefined;
 }
@@ -170627,7 +170627,7 @@ export interface LoginWithSpiffeAuthRequest {
   /** The ID of the machine identity to login. */
   identityId: string;
   /** The JWT-SVID token to authenticate with. */
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   /** When set, this will scope the login session to the specified organization the machine identity has access to. If omitted, the session defaults to the organization where the machine identity was created in. */
   organizationSlug?: string | undefined;
 }
@@ -212226,7 +212226,7 @@ export interface UpdateGatewayRequestAuthMethodCase2 {
   /** The PEM-encoded CA certificate that issued the Kubernetes API server's TLS certificate. Required when the API server uses a certificate the system trust store does not recognise, which is the usual case for a cluster CA. */
   caCertificate?: string | undefined;
   /** A long-lived service account token with the system:auth-delegator ClusterRole used to submit TokenReview requests. Omit to have the gateway's own token act as the reviewer. Write-only: never returned by the API. */
-  tokenReviewerJwt?: string | undefined;
+  tokenReviewerJwt?: Redacted.Redacted<string> | undefined;
   /** Who performs the TokenReview. 'api' means Infisical does, using the configured token reviewer JWT. 'gateway' means the selected gateway does, using its own in-cluster service account, which requires no Kubernetes host or reviewer token but requires that gateway to run as a pod in the cluster. */
   tokenReviewMode?: UpdateGatewayRequestAuthMethodCase2TokenReviewMode | (string & {}) | undefined;
   /** The gateway to route TokenReview traffic through, for clusters whose API server Infisical cannot reach. Must be a different gateway that is already enrolled and connected. Mutually exclusive with gatewayPoolId. */
@@ -215710,7 +215710,7 @@ export interface UpdateIdentityAuthTemplateRequestTemplateFields {
   /** Whether to verify the Kubernetes API server's TLS certificate against the configured CA certificate */
   verifyTlsCertificate?: boolean | undefined;
   /** Optional JWT token for accessing the Kubernetes TokenReview API */
-  tokenReviewerJwt?: string | undefined;
+  tokenReviewerJwt?: Redacted.Redacted<string> | undefined;
   /** The ID of the gateway to use when performing Kubernetes API requests */
   gatewayId?: string | null | undefined;
   /** The ID of the gateway pool to use when performing Kubernetes API requests */
@@ -220825,7 +220825,7 @@ export interface UpdateKubernetesAuthRequest {
   /** Whether to verify the Kubernetes API server's TLS certificate against the configured CA certificate. When true, caCert is required. When false, the connection is still over HTTPS but the API server's certificate is not verified, and the resulting effective CA must be empty. If omitted while supplying a non-empty caCert in the same update, the toggle is auto-promoted to true; otherwise the stored value is preserved. */
   verifyTlsCertificate?: boolean | undefined;
   /** Optional JWT token for accessing Kubernetes TokenReview API. If provided, this long-lived token replaces the stored one and is used to validate service account tokens during authentication. Omit it, or send an empty string, to keep the stored JWT. Set it to null to remove the stored JWT; the client's own JWT is then used instead, which requires the client to have the system:auth-delegator ClusterRole binding. A stored JWT cannot be read back, so it must be supplied again when changing the host, gateway, gateway pool, CA certificate, or TLS verification. */
-  tokenReviewerJwt?: string | null | undefined;
+  tokenReviewerJwt?: Redacted.Redacted<string> | null | undefined;
   /** The mode to use for token review. Must be one of: 'api', 'gateway'. If gateway is selected, the gateway must be deployed in Kubernetes, and the gateway must have the system:auth-delegator ClusterRole binding. */
   tokenReviewMode?: UpdateKubernetesAuthRequestTokenReviewMode | (string & {}) | undefined;
   /** The new comma-separated list of trusted namespaces that service accounts must belong to authenticate with Infisical. */
@@ -322610,7 +322610,7 @@ function __c565(j: number): any {
       return S.suspend(() =>
         S.Struct({
           certificatePem: S.String,
-          privateKeyPem: S.optional(S.String),
+          privateKeyPem: S.optional(S.String.pipe(T.SensitiveValue({}))),
           chainPem: S.optional(S.String),
           csr: S.optional(S.String),
           friendlyName: S.optional(S.String),
@@ -323678,7 +323678,7 @@ function __c612(j: number): any {
         S.Struct({
           projectSlug: S.String,
           certificatePem: S.String,
-          privateKeyPem: S.optional(S.String),
+          privateKeyPem: S.optional(S.String.pipe(T.SensitiveValue({}))),
           chainPem: S.optional(S.String),
           friendlyName: S.optional(S.String),
           pkiCollectionId: S.optional(S.String),
@@ -338456,7 +338456,7 @@ function __c1354(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityId: S.String,
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           organizationSlug: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/auth/azure-auth/login", code: 200 })),
       ).annotate({ identifier: "LoginWithAzureAuthRequest" });
@@ -338500,7 +338500,7 @@ function __c1356(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityId: S.String,
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           organizationSlug: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/auth/gcp-auth/login", code: 200 })),
       ).annotate({ identifier: "LoginWithGcpAuthRequest" });
@@ -338512,7 +338512,7 @@ function __c1357(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityId: S.String,
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           organizationSlug: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/auth/jwt-auth/login", code: 200 })),
       ).annotate({ identifier: "LoginWithJwtAuthRequest" });
@@ -338524,7 +338524,7 @@ function __c1358(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityId: S.String,
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           organizationSlug: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/auth/kubernetes-auth/login", code: 200 })),
       ).annotate({ identifier: "LoginWithKubernetesAuthRequest" });
@@ -338571,7 +338571,7 @@ function __c1361(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityId: S.String,
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           organizationSlug: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/auth/oidc-auth/login", code: 200 })),
       ).annotate({ identifier: "LoginWithOidcAuthRequest" });
@@ -338583,7 +338583,7 @@ function __c1362(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identityId: S.String,
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           organizationSlug: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/auth/spiffe-auth/login", code: 200 })),
       ).annotate({ identifier: "LoginWithSpiffeAuthRequest" });
@@ -355094,7 +355094,7 @@ function __c2120(j: number): any {
           kubernetesHost: S.optional(S.NullOr(S.String)),
           caCert: S.optional(S.String),
           verifyTlsCertificate: S.optional(S.Boolean),
-          tokenReviewerJwt: S.optional(S.String),
+          tokenReviewerJwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           gatewayId: S.optional(S.NullOr(S.String)),
           gatewayPoolId: S.optional(S.NullOr(S.String)),
           allowedAudience: S.optional(S.String),
@@ -355827,7 +355827,7 @@ function __c2144(j: number): any {
           kubernetesHost: S.optional(S.NullOr(S.String)),
           caCert: S.optional(S.String),
           verifyTlsCertificate: S.optional(S.Boolean),
-          tokenReviewerJwt: S.optional(S.NullOr(S.String)),
+          tokenReviewerJwt: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           tokenReviewMode: S.optional(S.String),
           allowedNamespaces: S.optional(S.String),
           allowedNames: S.optional(S.String),
@@ -362244,7 +362244,7 @@ function __c2412(j: number): any {
           kubernetesHost: S.optional(S.NullOr(S.String)),
           caCert: S.optional(S.String),
           verifyTlsCertificate: S.optional(S.Boolean),
-          tokenReviewerJwt: S.optional(S.String),
+          tokenReviewerJwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
           tokenReviewMode: S.optional(S.String),
           allowedNamespaces: S.String,
           allowedNames: S.String,
@@ -362288,7 +362288,7 @@ function __c2413(j: number): any {
           templateId: S.optional(S.NullOr(S.String)),
           isTokenReviewerJwtTemplateSourced: S.optional(S.Boolean),
           caCert: S.String,
-          tokenReviewerJwt: S.optional(S.NullOr(S.String)),
+          tokenReviewerJwt: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           hasTokenReviewerJwt: S.optional(S.Boolean),
           gatewayId: S.optional(S.NullOr(S.String)),
         }),

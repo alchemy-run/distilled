@@ -1199,7 +1199,7 @@ export interface ApplePayIntegratorRegistration {
 }
 export interface CardSettingsApplePayCertificates {
   merchantIdCert: string;
-  privatePem: string;
+  privatePem: Redacted.Redacted<string>;
   certPem: string;
   merchantDisplay: string;
   merchantIdentifier: string;
@@ -2683,38 +2683,38 @@ export interface CreateCustomerRequest {
   authUserId: string;
 }
 export interface DeleteBankAccountRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteBankAccountResponse {}
 export interface DeleteCardRequest {
   /** - Token of the card to delete */
-  cardToken: string;
+  cardToken: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteCardResponse {}
 export interface DeleteIbanRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteIbanResponse {}
 export interface DeleteInteracRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteInteracResponse {}
 export interface DeletePaypalRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeletePaypalResponse {}
 export interface DeleteVenmoRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
@@ -2949,7 +2949,7 @@ export const deleteBankAccount: API.OperationMethod<
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteBankAccount",
+  span: { op: "DeleteBankAccount", input: { token: [] } },
 }));
 
 export type DeleteCardError = CoinflowOpError;
@@ -2967,7 +2967,7 @@ export const deleteCard: API.OperationMethod<
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteCard",
+  span: { op: "DeleteCard", input: { cardToken: [] } },
 }));
 
 export type DeleteIbanError = CoinflowOpError;
@@ -2985,7 +2985,7 @@ export const deleteIban: API.OperationMethod<
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteIban",
+  span: { op: "DeleteIban", input: { token: [] } },
 }));
 
 export type DeleteInteracError = CoinflowOpError;
@@ -3003,7 +3003,7 @@ export const deleteInterac: API.OperationMethod<
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteInterac",
+  span: { op: "DeleteInterac", input: { token: [] } },
 }));
 
 export type DeletePaypalError = CoinflowOpError;
@@ -3021,7 +3021,7 @@ export const deletePaypal: API.OperationMethod<
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeletePaypal",
+  span: { op: "DeletePaypal", input: { token: [] } },
 }));
 
 export type DeleteVenmoError = CoinflowOpError;
@@ -3039,7 +3039,7 @@ export const deleteVenmo: API.OperationMethod<
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteVenmo",
+  span: { op: "DeleteVenmo", input: { token: [] } },
 }));
 
 export type GetCheckoutBalancesError = CoinflowOpError;
@@ -3120,7 +3120,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3134,7 +3134,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3148,7 +3148,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3626,7 +3626,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3640,7 +3640,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cardToken: S.String.pipe(T.Label()),
+          cardToken: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3654,7 +3654,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),

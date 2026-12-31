@@ -223,7 +223,7 @@ export interface StartLoginMFAWebAuthnRequest {
   origin?: string | undefined;
 }
 /** List of credentials, if any, which can be used to perform the ceremony. */
-export type StartLoginMFAWebAuthnResponseAllowCredentialsList = Array<string>;
+export type StartLoginMFAWebAuthnResponseAllowCredentialsList = Array<Redacted.Redacted<string>>;
 export interface StartLoginMFAWebAuthnResponse {
   /** ID of the ceremony which will be needed for completion. */
   ceremony_id?: string | undefined;
@@ -243,7 +243,7 @@ export const checkLoginMFAOTP: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CheckLoginMFAOTPRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CheckLoginMFAOTPResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<CheckLoginMFAOTPResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -260,8 +260,8 @@ export const commitLogin: API.OperationMethod<
   CommitLoginError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CommitLoginRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<CommitLoginResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<CommitLoginRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<CommitLoginResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -278,8 +278,8 @@ export const createMagicCodeLogin: API.OperationMethod<
   CreateMagicCodeLoginError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<CreateMagicCodeLoginRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<Login>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateMagicCodeLoginRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<Login>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -295,8 +295,8 @@ export const createOAuth2Login: API.OperationMethod<
   CreateOAuth2LoginError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<CreateOAuth2LoginRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<Login>,
+  input: __S(80, __c10, 0) as any as S.Schema<CreateOAuth2LoginRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<Login>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -313,8 +313,8 @@ export const createPasswordLogin: API.OperationMethod<
   CreatePasswordLoginError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<CreatePasswordLoginRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<Login>,
+  input: __S(88, __c11, 0) as any as S.Schema<CreatePasswordLoginRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<Login>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -331,8 +331,8 @@ export const createSamlLogin: API.OperationMethod<
   CreateSamlLoginError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(50, __c12, 2) as any as S.Schema<CreateSamlLoginRequest>,
-  output: __S(51, __c12, 3) as any as S.Schema<ScalewayStdHTTPResponse>,
+  input: __S(99, __c12, 3) as any as S.Schema<CreateSamlLoginRequest>,
+  output: __S(100, __c12, 4) as any as S.Schema<ScalewayStdHTTPResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -349,8 +349,8 @@ export const finishLoginMFAWebAuthn: API.OperationMethod<
   FinishLoginMFAWebAuthnError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<FinishLoginMFAWebAuthnRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<FinishLoginMFAWebAuthnResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<FinishLoginMFAWebAuthnRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<FinishLoginMFAWebAuthnResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -367,8 +367,8 @@ export const getSamlMetadata: API.OperationMethod<
   GetSamlMetadataError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<GetSamlMetadataRequest>,
-  output: __S(61, __c15, 1) as any as S.Schema<ScalewayStdFile>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetSamlMetadataRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<ScalewayStdFile>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -385,8 +385,8 @@ export const loginInitiateMagicCode: API.OperationMethod<
   LoginInitiateMagicCodeError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<LoginInitiateMagicCodeRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<LoginInitiateMagicCodeResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<LoginInitiateMagicCodeRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<LoginInitiateMagicCodeResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -402,8 +402,8 @@ export const loginInitiateOAuth2: API.OperationMethod<
   LoginInitiateOAuth2Error,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<LoginInitiateOAuth2Request>,
-  output: __S(69, __c17, 1) as any as S.Schema<InitiateOAuth2LoginResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<LoginInitiateOAuth2Request>,
+  output: __S(129, __c16, 1) as any as S.Schema<InitiateOAuth2LoginResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -420,8 +420,8 @@ export const loginInitiateSaml: API.OperationMethod<
   LoginInitiateSamlError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<LoginInitiateSamlRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<InitiateSamlLoginResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<LoginInitiateSamlRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<InitiateSamlLoginResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -438,8 +438,8 @@ export const renewJWT: API.OperationMethod<
   RenewJWTError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<RenewJWTRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<EncodedJWT>,
+  input: __S(40, __c5, 0) as any as S.Schema<RenewJWTRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<EncodedJWT>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -456,8 +456,8 @@ export const searchOrganization: API.OperationMethod<
   SearchOrganizationError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<SearchOrganizationRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<OrganizationSummary>,
+  input: __S(48, __c6, 0) as any as S.Schema<SearchOrganizationRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<OrganizationSummary>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -474,8 +474,8 @@ export const startLoginMFAWebAuthn: API.OperationMethod<
   StartLoginMFAWebAuthnError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<StartLoginMFAWebAuthnRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<StartLoginMFAWebAuthnResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<StartLoginMFAWebAuthnRequest>,
+  output: __S(58, __c7, 2) as any as S.Schema<StartLoginMFAWebAuthnResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -545,7 +545,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jwt: S.optional(__S(12, __c3, 0)),
+          jwt: S.optional(__S(24, __c3, 0)),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           renew_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -642,12 +642,14 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "StartLoginMFAWebAuthnRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           ceremony_id: S.optional(S.String),
           challenge: S.optional(S.String),
           timeout: S.optional(S.NullOr(S.String)),
-          allow_credentials: S.optional(__S(52, __c13, 0)),
+          allow_credentials: S.optional(__S(57, __c7, 1)),
         }),
       ).annotate({ identifier: "StartLoginMFAWebAuthnResponse" });
   }
@@ -724,20 +726,22 @@ function __c11(j: number): any {
 function __c12(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(52, __c13, 0)),
+          values: S.optional(__S(96, __c12, 0)),
         }),
       ).annotate({ identifier: "ScalewayStdHeaderValues" });
-    case 1:
-      return S.Record(S.String, __S(48, __c12, 0));
     case 2:
+      return S.Record(S.String, __S(97, __c12, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           method: S.optional(S.String),
           url: S.optional(S.String),
           http_version: S.optional(S.String),
-          headers: S.optional(__S(49, __c12, 1)),
+          headers: S.optional(__S(98, __c12, 2)),
           body: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -748,23 +752,17 @@ function __c12(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateSamlLoginRequest" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           status_code: S.optional(S.Number),
-          headers: S.optional(__S(49, __c12, 1)),
+          headers: S.optional(__S(98, __c12, 2)),
           body: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScalewayStdHTTPResponse" });
   }
 }
 function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -787,7 +785,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "FinishLoginMFAWebAuthnRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -812,7 +810,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ScalewayStdFile" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -830,7 +828,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "LoginInitiateMagicCodeRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

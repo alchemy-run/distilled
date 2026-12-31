@@ -1,0 +1,9 @@
+{
+  "description": "The `{nextFetchToken}` in `browse(skip=@skip,top=@top,order=@order,filter=@filter,orderBy=@orderBy,nextFetchToken='{nextFetchToken}')` is a paging cursor for a backup browse session (https://learn.microsoft.com/en-us/graph/api/browsesessionbase-browse lists it as a query option for the next page of results). It is not a credential. The shared name rule marks a path label whose name ends in `token` sensitive; this removes the mark.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.microsoft.graph.solutions#BrowseSessionBaseBrowseRequest/members/nextFetchToken/traits/smithy.api#sensitive"
+    }
+  ]
+}

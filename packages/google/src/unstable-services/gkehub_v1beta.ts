@@ -2455,7 +2455,7 @@ export interface GenerateConnectManifestProjectsLocationsMembershipsRequest {
   /** Optional. Namespace for GKE Connect agent resources. Defaults to `gke-connect`. The Connect Agent is authorized automatically when run in the default namespace. Otherwise, explicit authorization must be granted with an additional IAM binding. */
   namespace?: string | undefined;
   /** Optional. The image pull secret content for the registry, if not public. */
-  imagePullSecretContent?: string | undefined;
+  imagePullSecretContent?: Redacted.Redacted<string> | undefined;
   /** Optional. URI of a proxy if connectivity from the agent to gkeconnect.googleapis.com requires the use of a proxy. Format must be in the form `http(s)://{proxy_address}`, depending on the HTTP/HTTPS protocol supported by the proxy. This will direct the connect agent's outbound traffic through a HTTP(S) proxy. */
   proxy?: string | undefined;
   /** Optional. The registry to fetch the connect agent image from. Defaults to gcr.io/gkeconnect. */
@@ -5356,7 +5356,7 @@ function __c22(j: number): any {
           name: S.String.pipe(T.Label()),
           version: S.optional(S.String.pipe(T.Query())),
           namespace: S.optional(S.String.pipe(T.Query())),
-          imagePullSecretContent: S.optional(S.String.pipe(T.Query())),
+          imagePullSecretContent: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           proxy: S.optional(S.String.pipe(T.Query())),
           registry: S.optional(S.String.pipe(T.Query())),
         }).pipe(

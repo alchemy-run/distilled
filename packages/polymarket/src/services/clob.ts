@@ -84,7 +84,7 @@ export interface CreateBuilderApiKeyRequest {}
 /** Response containing a newly created builder API key */
 export interface BuilderApiKeyResponse {
   /** Unique UUID identifier for the builder API key */
-  key: string;
+  key: Redacted.Redacted<string>;
   /** Base64-encoded secret key for HMAC authentication */
   secret: Redacted.Redacted<string>;
   /** Hex-encoded passphrase for secret decryption */
@@ -4053,7 +4053,7 @@ function __c79(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
+          key: S.String.pipe(T.SensitiveValue({})),
           secret: S.String.pipe(T.SensitiveValue({})),
           passphrase: S.String.pipe(T.SensitiveValue({})),
         }),

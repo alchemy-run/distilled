@@ -7981,7 +7981,7 @@ export interface GetEeContentTranslationDictionaryRequest {
 export interface GetEeContentTranslationDictionaryResponse {}
 export interface GetEeContentTranslationDictionaryByTokenRequest {
   /** value must be a non-blank string. */
-  token: string;
+  token: Redacted.Redacted<string>;
   locale?: string | undefined;
 }
 export interface GetEeContentTranslationDictionaryByTokenResponse {}
@@ -8370,18 +8370,18 @@ export interface GetEeTransformTestRunResponse {}
 export interface GetEeUploadManagementTablesRequest {}
 export interface GetEeUploadManagementTablesResponse {}
 export interface GetEmbedCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetEmbedCardResponse {}
 export interface GetEmbedCardParamRemappingRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
   value: string;
 }
 export interface GetEmbedCardParamRemappingResponse {}
 export interface GetEmbedCardParamSearchRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
   /** value must be a non-blank string. */
@@ -8389,30 +8389,30 @@ export interface GetEmbedCardParamSearchRequest {
 }
 export interface GetEmbedCardParamSearchResponse {}
 export interface GetEmbedCardParamValuesRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
 }
 export interface GetEmbedCardParamValuesResponse {}
 export interface GetEmbedCardQueryRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetEmbedCardQueryResponse {}
 /** Schema for valid export formats for downloading query results. */
 export type GetEmbedCardQueryByExportFormatRequestExportFormat = "csv" | "api" | "xlsx" | "json";
 export interface GetEmbedCardQueryByExportFormatRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   export_format: GetEmbedCardQueryByExportFormatRequestExportFormat | (string & {});
   format_rows?: boolean | undefined;
   pivot_results?: boolean | undefined;
 }
 export interface GetEmbedCardQueryByExportFormatResponse {}
 export interface GetEmbedDashboardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetEmbedDashboardResponse {}
 export interface GetEmbedDashboardDashcardCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
   /** value must be an integer greater than zero. */
@@ -8426,7 +8426,7 @@ export type GetEmbedDashboardDashcardCardByExportFormatRequestExportFormat =
   | "xlsx"
   | "json";
 export interface GetEmbedDashboardDashcardCardByExportFormatRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
   /** value must be an integer greater than zero. */
@@ -8437,14 +8437,14 @@ export interface GetEmbedDashboardDashcardCardByExportFormatRequest {
 }
 export interface GetEmbedDashboardDashcardCardByExportFormatResponse {}
 export interface GetEmbedDashboardParamRemappingRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
   value: string;
 }
 export interface GetEmbedDashboardParamRemappingResponse {}
 export interface GetEmbedDashboardParamSearchRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
   /** value must be a non-blank string. */
@@ -8452,7 +8452,7 @@ export interface GetEmbedDashboardParamSearchRequest {
 }
 export interface GetEmbedDashboardParamSearchResponse {}
 export interface GetEmbedDashboardParamValuesRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
 }
@@ -8469,11 +8469,11 @@ export interface GetEmbedMcpQueryRequest {
 }
 export interface GetEmbedMcpQueryResponse {}
 export interface GetEmbedPivotCardQueryRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetEmbedPivotCardQueryResponse {}
 export interface GetEmbedPivotDashboardDashcardCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
   /** value must be an integer greater than zero. */
@@ -8488,7 +8488,7 @@ export interface GetEmbedThemeByIdRequest {
 }
 export interface GetEmbedThemeByIdResponse {}
 export interface GetEmbedTilesCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be an integer. */
   zoom: number;
   /** value must be an integer. */
@@ -8501,7 +8501,7 @@ export interface GetEmbedTilesCardRequest {
 }
 export interface GetEmbedTilesCardResponse {}
 export interface GetEmbedTilesDashboardDashcardCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
   /** value must be an integer greater than zero. */
@@ -8901,31 +8901,31 @@ export interface GetPivotDashboardDashcardCardResponse {}
 export interface GetPremiumFeaturesTokenStatusRequest {}
 export interface GetPremiumFeaturesTokenStatusResponse {}
 export interface GetPreviewEmbedCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetPreviewEmbedCardResponse {}
 export interface GetPreviewEmbedCardParamRemappingRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
   value: string;
 }
 export interface GetPreviewEmbedCardParamRemappingResponse {}
 export interface GetPreviewEmbedCardParamValuesRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   param_key: string;
 }
 export interface GetPreviewEmbedCardParamValuesResponse {}
 export interface GetPreviewEmbedCardQueryRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetPreviewEmbedCardQueryResponse {}
 export interface GetPreviewEmbedDashboardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetPreviewEmbedDashboardResponse {}
 export interface GetPreviewEmbedDashboardDashcardCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
   /** value must be an integer greater than zero. */
@@ -8933,14 +8933,14 @@ export interface GetPreviewEmbedDashboardDashcardCardRequest {
 }
 export interface GetPreviewEmbedDashboardDashcardCardResponse {}
 export interface GetPreviewEmbedDashboardParamRemappingRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
   value: string;
 }
 export interface GetPreviewEmbedDashboardParamRemappingResponse {}
 export interface GetPreviewEmbedDashboardParamSearchRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
   /** value must be a non-blank string. */
@@ -8948,17 +8948,17 @@ export interface GetPreviewEmbedDashboardParamSearchRequest {
 }
 export interface GetPreviewEmbedDashboardParamSearchResponse {}
 export interface GetPreviewEmbedDashboardParamValuesRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   param_key: string;
 }
 export interface GetPreviewEmbedDashboardParamValuesResponse {}
 export interface GetPreviewEmbedPivotCardQueryRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetPreviewEmbedPivotCardQueryResponse {}
 export interface GetPreviewEmbedPivotDashboardDashcardCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
   /** value must be an integer greater than zero. */
@@ -8966,7 +8966,7 @@ export interface GetPreviewEmbedPivotDashboardDashcardCardRequest {
 }
 export interface GetPreviewEmbedPivotDashboardDashcardCardResponse {}
 export interface GetPreviewEmbedTilesCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be an integer. */
   zoom: number;
   /** value must be an integer. */
@@ -8979,7 +8979,7 @@ export interface GetPreviewEmbedTilesCardRequest {
 }
 export interface GetPreviewEmbedTilesCardResponse {}
 export interface GetPreviewEmbedTilesDashboardDashcardCardRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
   /** value must be an integer greater than zero. */
@@ -18819,7 +18819,7 @@ export const getEeContentTranslationDictionaryByToken: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEeContentTranslationDictionaryByToken",
+  span: { op: "GetEeContentTranslationDictionaryByToken", input: { token: [] } },
 }));
 
 export type GetEeCustomVizPluginError = MetabaseOpError;
@@ -19845,7 +19845,7 @@ export const getEmbedCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedCard",
+  span: { op: "GetEmbedCard", input: { token: [] } },
 }));
 
 export type GetEmbedCardParamRemappingError = MetabaseOpError;
@@ -19863,7 +19863,7 @@ export const getEmbedCardParamRemapping: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedCardParamRemapping",
+  span: { op: "GetEmbedCardParamRemapping", input: { token: [] } },
 }));
 
 export type GetEmbedCardParamSearchError = MetabaseOpError;
@@ -19881,7 +19881,7 @@ export const getEmbedCardParamSearch: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedCardParamSearch",
+  span: { op: "GetEmbedCardParamSearch", input: { token: [] } },
 }));
 
 export type GetEmbedCardParamValuesError = MetabaseOpError;
@@ -19899,7 +19899,7 @@ export const getEmbedCardParamValues: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedCardParamValues",
+  span: { op: "GetEmbedCardParamValues", input: { token: [] } },
 }));
 
 export type GetEmbedCardQueryError = MetabaseOpError;
@@ -19917,7 +19917,7 @@ export const getEmbedCardQuery: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedCardQuery",
+  span: { op: "GetEmbedCardQuery", input: { token: [] } },
 }));
 
 export type GetEmbedCardQueryByExportFormatError = MetabaseOpError;
@@ -19935,7 +19935,7 @@ export const getEmbedCardQueryByExportFormat: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedCardQueryByExportFormat",
+  span: { op: "GetEmbedCardQueryByExportFormat", input: { token: [] } },
 }));
 
 export type GetEmbedDashboardError = MetabaseOpError;
@@ -19953,7 +19953,7 @@ export const getEmbedDashboard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedDashboard",
+  span: { op: "GetEmbedDashboard", input: { token: [] } },
 }));
 
 export type GetEmbedDashboardDashcardCardError = MetabaseOpError;
@@ -19971,7 +19971,7 @@ export const getEmbedDashboardDashcardCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedDashboardDashcardCard",
+  span: { op: "GetEmbedDashboardDashcardCard", input: { token: [] } },
 }));
 
 export type GetEmbedDashboardDashcardCardByExportFormatError = MetabaseOpError;
@@ -19993,7 +19993,7 @@ export const getEmbedDashboardDashcardCardByExportFormat: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedDashboardDashcardCardByExportFormat",
+  span: { op: "GetEmbedDashboardDashcardCardByExportFormat", input: { token: [] } },
 }));
 
 export type GetEmbedDashboardParamRemappingError = MetabaseOpError;
@@ -20011,7 +20011,7 @@ export const getEmbedDashboardParamRemapping: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedDashboardParamRemapping",
+  span: { op: "GetEmbedDashboardParamRemapping", input: { token: [] } },
 }));
 
 export type GetEmbedDashboardParamSearchError = MetabaseOpError;
@@ -20029,7 +20029,7 @@ export const getEmbedDashboardParamSearch: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedDashboardParamSearch",
+  span: { op: "GetEmbedDashboardParamSearch", input: { token: [] } },
 }));
 
 export type GetEmbedDashboardParamValuesError = MetabaseOpError;
@@ -20047,7 +20047,7 @@ export const getEmbedDashboardParamValues: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedDashboardParamValues",
+  span: { op: "GetEmbedDashboardParamValues", input: { token: [] } },
 }));
 
 export type GetEmbeddingHubChecklistError = MetabaseOpError;
@@ -20137,7 +20137,7 @@ export const getEmbedPivotCardQuery: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedPivotCardQuery",
+  span: { op: "GetEmbedPivotCardQuery", input: { token: [] } },
 }));
 
 export type GetEmbedPivotDashboardDashcardCardError = MetabaseOpError;
@@ -20155,7 +20155,7 @@ export const getEmbedPivotDashboardDashcardCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedPivotDashboardDashcardCard",
+  span: { op: "GetEmbedPivotDashboardDashcardCard", input: { token: [] } },
 }));
 
 export type GetEmbedThemeError = MetabaseOpError;
@@ -20209,7 +20209,7 @@ export const getEmbedTilesCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedTilesCard",
+  span: { op: "GetEmbedTilesCard", input: { token: [] } },
 }));
 
 export type GetEmbedTilesDashboardDashcardCardError = MetabaseOpError;
@@ -20227,7 +20227,7 @@ export const getEmbedTilesDashboardDashcardCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetEmbedTilesDashboardDashcardCard",
+  span: { op: "GetEmbedTilesDashboardDashcardCard", input: { token: [] } },
 }));
 
 export type GetEvalTraceError = MetabaseOpError;
@@ -21523,7 +21523,7 @@ export const getPreviewEmbedCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedCard",
+  span: { op: "GetPreviewEmbedCard", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedCardParamRemappingError = MetabaseOpError;
@@ -21541,7 +21541,7 @@ export const getPreviewEmbedCardParamRemapping: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedCardParamRemapping",
+  span: { op: "GetPreviewEmbedCardParamRemapping", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedCardParamValuesError = MetabaseOpError;
@@ -21559,7 +21559,7 @@ export const getPreviewEmbedCardParamValues: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedCardParamValues",
+  span: { op: "GetPreviewEmbedCardParamValues", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedCardQueryError = MetabaseOpError;
@@ -21577,7 +21577,7 @@ export const getPreviewEmbedCardQuery: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedCardQuery",
+  span: { op: "GetPreviewEmbedCardQuery", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedDashboardError = MetabaseOpError;
@@ -21595,7 +21595,7 @@ export const getPreviewEmbedDashboard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedDashboard",
+  span: { op: "GetPreviewEmbedDashboard", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedDashboardDashcardCardError = MetabaseOpError;
@@ -21613,7 +21613,7 @@ export const getPreviewEmbedDashboardDashcardCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedDashboardDashcardCard",
+  span: { op: "GetPreviewEmbedDashboardDashcardCard", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedDashboardParamRemappingError = MetabaseOpError;
@@ -21631,7 +21631,7 @@ export const getPreviewEmbedDashboardParamRemapping: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedDashboardParamRemapping",
+  span: { op: "GetPreviewEmbedDashboardParamRemapping", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedDashboardParamSearchError = MetabaseOpError;
@@ -21649,7 +21649,7 @@ export const getPreviewEmbedDashboardParamSearch: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedDashboardParamSearch",
+  span: { op: "GetPreviewEmbedDashboardParamSearch", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedDashboardParamValuesError = MetabaseOpError;
@@ -21667,7 +21667,7 @@ export const getPreviewEmbedDashboardParamValues: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedDashboardParamValues",
+  span: { op: "GetPreviewEmbedDashboardParamValues", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedPivotCardQueryError = MetabaseOpError;
@@ -21685,7 +21685,7 @@ export const getPreviewEmbedPivotCardQuery: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedPivotCardQuery",
+  span: { op: "GetPreviewEmbedPivotCardQuery", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedPivotDashboardDashcardCardError = MetabaseOpError;
@@ -21703,7 +21703,7 @@ export const getPreviewEmbedPivotDashboardDashcardCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedPivotDashboardDashcardCard",
+  span: { op: "GetPreviewEmbedPivotDashboardDashcardCard", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedTilesCardError = MetabaseOpError;
@@ -21721,7 +21721,7 @@ export const getPreviewEmbedTilesCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedTilesCard",
+  span: { op: "GetPreviewEmbedTilesCard", input: { token: [] } },
 }));
 
 export type GetPreviewEmbedTilesDashboardDashcardCardError = MetabaseOpError;
@@ -21739,7 +21739,7 @@ export const getPreviewEmbedTilesDashboardDashcardCard: API.OperationMethod<
   protocol: MetabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPreviewEmbedTilesDashboardDashcardCard",
+  span: { op: "GetPreviewEmbedTilesDashboardDashcardCard", input: { token: [] } },
 }));
 
 export type GetPulseError = MetabaseOpError;
@@ -30413,7 +30413,7 @@ function __c368(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           locale: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -31151,7 +31151,7 @@ function __c431(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/api/embed/card/{token}", code: 200 })),
       ).annotate({ identifier: "GetEmbedCardRequest" });
   }
@@ -31161,7 +31161,7 @@ function __c432(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
           value: S.String.pipe(T.Query()),
         }).pipe(
@@ -31179,7 +31179,7 @@ function __c433(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
           prefix: S.String.pipe(T.Label()),
         }).pipe(
@@ -31197,7 +31197,7 @@ function __c434(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -31214,7 +31214,7 @@ function __c435(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/api/embed/card/{token}/query", code: 200 })),
       ).annotate({ identifier: "GetEmbedCardQueryRequest" });
   }
@@ -31224,7 +31224,7 @@ function __c436(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           export_format: S.String.pipe(T.Label()),
           format_rows: S.optional(S.Boolean.pipe(T.Query())),
           pivot_results: S.optional(S.Boolean.pipe(T.Query())),
@@ -31243,7 +31243,7 @@ function __c437(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/api/embed/dashboard/{token}", code: 200 })),
       ).annotate({ identifier: "GetEmbedDashboardRequest" });
   }
@@ -31253,7 +31253,7 @@ function __c438(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           dashcard_id: S.Number.pipe(T.Label()),
           card_id: S.Number.pipe(T.Label()),
         }).pipe(
@@ -31283,7 +31283,7 @@ function __c440(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           dashcard_id: S.Number.pipe(T.Label()),
           card_id: S.Number.pipe(T.Label()),
           export_format: S.String.pipe(T.Label()),
@@ -31304,7 +31304,7 @@ function __c441(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
           value: S.String.pipe(T.Query()),
         }).pipe(
@@ -31322,7 +31322,7 @@ function __c442(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
           prefix: S.String.pipe(T.Label()),
         }).pipe(
@@ -31340,7 +31340,7 @@ function __c443(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -31395,7 +31395,7 @@ function __c448(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/api/embed/pivot/card/{token}/query", code: 200 })),
       ).annotate({ identifier: "GetEmbedPivotCardQueryRequest" });
   }
@@ -31405,7 +31405,7 @@ function __c449(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           dashcard_id: S.Number.pipe(T.Label()),
           card_id: S.Number.pipe(T.Label()),
         }).pipe(
@@ -31511,7 +31511,7 @@ function __c454(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           zoom: S.Number.pipe(T.Label()),
           x: S.Number.pipe(T.Label()),
           y: S.Number.pipe(T.Label()),
@@ -31529,7 +31529,7 @@ function __c455(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           dashcard_id: S.Number.pipe(T.Label()),
           card_id: S.Number.pipe(T.Label()),
           zoom: S.Number.pipe(T.Label()),
@@ -32449,7 +32449,7 @@ function __c536(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/api/preview_embed/card/{token}", code: 200 })),
       ).annotate({ identifier: "GetPreviewEmbedCardRequest" });
   }
@@ -32459,7 +32459,7 @@ function __c537(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
           value: S.String.pipe(T.Query()),
         }).pipe(
@@ -32477,7 +32477,7 @@ function __c538(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -32494,7 +32494,7 @@ function __c539(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/api/preview_embed/card/{token}/query", code: 200 })),
       ).annotate({ identifier: "GetPreviewEmbedCardQueryRequest" });
   }
@@ -32504,7 +32504,7 @@ function __c540(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/api/preview_embed/dashboard/{token}", code: 200 })),
       ).annotate({ identifier: "GetPreviewEmbedDashboardRequest" });
   }
@@ -32524,7 +32524,7 @@ function __c542(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           dashcard_id: S.Number.pipe(T.Label()),
           card_id: S.Number.pipe(T.Label()),
         }).pipe(
@@ -32542,7 +32542,7 @@ function __c543(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
           value: S.String.pipe(T.Query()),
         }).pipe(
@@ -32560,7 +32560,7 @@ function __c544(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
           prefix: S.String.pipe(T.Label()),
         }).pipe(
@@ -32578,7 +32578,7 @@ function __c545(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           param_key: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -32595,7 +32595,7 @@ function __c546(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/preview_embed/pivot/card/{token}/query", code: 200 }),
         ),
@@ -32607,7 +32607,7 @@ function __c547(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           dashcard_id: S.Number.pipe(T.Label()),
           card_id: S.Number.pipe(T.Label()),
         }).pipe(
@@ -32625,7 +32625,7 @@ function __c548(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           zoom: S.Number.pipe(T.Label()),
           x: S.Number.pipe(T.Label()),
           y: S.Number.pipe(T.Label()),
@@ -32647,7 +32647,7 @@ function __c549(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           dashcard_id: S.Number.pipe(T.Label()),
           card_id: S.Number.pipe(T.Label()),
           zoom: S.Number.pipe(T.Label()),

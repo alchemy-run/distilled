@@ -2166,7 +2166,7 @@ export interface BotToken {
   Id?: string | undefined;
   Status?: boolean | undefined;
   Location?: string | undefined;
-  Key?: string | undefined;
+  Key?: Redacted.Redacted<string> | undefined;
   Operator?: string | undefined;
   Timestamp?: number | undefined;
   Scene?: StringList | undefined;
@@ -17886,7 +17886,7 @@ function __c281(j: number): any {
           Id: S.optional(S.String),
           Status: S.optional(S.Boolean),
           Location: S.optional(S.String),
-          Key: S.optional(S.String),
+          Key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           Operator: S.optional(S.String),
           Timestamp: S.optional(S.Number),
           Scene: S.optional(__S(4192, __c131, 0)),
