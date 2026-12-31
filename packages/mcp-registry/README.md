@@ -68,7 +68,7 @@ publishWithOidc(Redacted.make(process.env.GITHUB_OIDC_TOKEN ?? "")).pipe(
 
 ## Pagination
 
-`listServers` (and legacy `listServersV0`) support cursor pagination via `metadata.nextCursor` using `.pages(...)` and `.items(...)`:
+`listServers` and `getServerVersions` (and legacy `listServersV0` and `getServerVersionsV0`) support cursor pagination via `metadata.nextCursor` using `.pages(...)` and `.items(...)`:
 
 ```ts
 import { Effect, Layer, Stream } from "effect";
