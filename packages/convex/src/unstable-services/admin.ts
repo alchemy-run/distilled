@@ -260,11 +260,7 @@ export interface GetIndexesResponse {
   indexes: GetIndexesResponseIndexesList;
 }
 export interface GetInstanceNameRequest {}
-export interface GetInstanceNameResponse {
-  body: BinaryStream;
-  /** Media type of the body, from the response's `Content-Type` header (e.g. `image/jpeg`). */
-  contentType?: string | undefined;
-}
+export type GetInstanceNameResponse = string;
 export interface GetTableShapesRequest {
   /** Component ID to get shapes for */
   component?: string | undefined;
@@ -539,7 +535,7 @@ export const getInstanceName: API.OperationMethod<
   DiagnosticContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<GetInstanceNameRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<GetInstanceNameResponse>,
+  output: __S(145, __c9, 1) as any as S.Schema<GetInstanceNameResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDiagnosticProtocol,
@@ -845,6 +841,10 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/instance_name", code: 200 })),
       ).annotate({ identifier: "GetInstanceNameRequest" });
+    case 1:
+      return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetInstanceNameResponse",
+      });
   }
 }
 function __c10(j: number): any {

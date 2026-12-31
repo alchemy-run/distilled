@@ -59,7 +59,11 @@ await runOpenApiConvert({
   finalize: false,
   specs: [
     internal("cli", "cli-management", "ConvexCli", "/api"),
-    internal("dashboard", "dashboard-management", "ConvexDashboard", "/api/dashboard"),
+    internal("dashboard", "dashboard-management", "ConvexDashboard", "/api/dashboard", {
+      "POST /api/dashboard/teams/{team_id}/unschedule_cancel_orb_subscription":
+        "resumeOrbSubscription",
+      "POST /api/dashboard/teams/{team_id}/agents/link_claim": "linkAgentClaim",
+    }),
     internal("admin", "dashboard-deployment", "ConvexAdmin", "/api", {
       "GET /api/shapes2": "getTableShapes",
     }),

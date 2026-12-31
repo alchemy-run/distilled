@@ -115,7 +115,7 @@ export const ConvexFunctionsProtocol = /*@__PURE__*/ restProtocol({
 });
 
 /** The CLI and dashboard use the management host without the platform /v1 suffix. */
-const cliBaseUrl = (apiBaseUrl: string) => apiBaseUrl.replace(/\/v1\/?$/, "");
+const cliBaseUrl = (apiBaseUrl: string) => apiBaseUrl.replace(/\/v1\/*$/, "").replace(/\/+$/, "");
 
 export const ConvexCliProtocol = /*@__PURE__*/ restProtocol({
   credentials: withToken,
