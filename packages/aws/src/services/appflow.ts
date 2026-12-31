@@ -355,7 +355,7 @@ export type AuthCode = string;
 export type RedirectUri = string;
 export type CodeVerifier = redacted.Redacted<string>;
 export interface ConnectorOAuthRequest {
-  authCode?: string | undefined;
+  authCode?: redacted.Redacted<string> | undefined;
   redirectUri?: string | undefined;
   codeVerifier?: redacted.Redacted<string> | undefined;
 }
@@ -2783,7 +2783,7 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          authCode: S.optional(S.String),
+          authCode: S.optional(SensitiveString),
           redirectUri: S.optional(S.String),
           codeVerifier: S.optional(SensitiveString),
         }),

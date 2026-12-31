@@ -175,7 +175,7 @@ export type GrafanaToken = string;
 export interface AssociateLicenseRequest {
   workspaceId: string;
   licenseType: string;
-  grafanaToken?: string | undefined;
+  grafanaToken?: redacted.Redacted<string> | undefined;
 }
 export type AccountAccessType = string;
 export type DataSourceType = string;
@@ -247,7 +247,7 @@ export interface WorkspaceDescription {
   tags?: { [key: string]: string | undefined } | undefined;
   vpcConfiguration?: VpcConfiguration | undefined;
   networkAccessControl?: NetworkAccessConfiguration | undefined;
-  grafanaToken?: string | undefined;
+  grafanaToken?: redacted.Redacted<string> | undefined;
   ipAddressType?: string | undefined;
   kmsKeyId?: string | undefined;
   degradedWorkspaceReason?: string | undefined;
@@ -480,7 +480,7 @@ export interface WorkspaceSummary {
   authentication: AuthenticationSummary;
   tags?: { [key: string]: string | undefined } | undefined;
   licenseType?: string | undefined;
-  grafanaToken?: string | undefined;
+  grafanaToken?: redacted.Redacted<string> | undefined;
 }
 export type WorkspaceList = WorkspaceSummary[];
 export interface ListWorkspacesResponse {
@@ -1915,7 +1915,7 @@ function __c15(j: number): any {
           authentication: __S(240, __c30, 0),
           tags: S.optional(__S(232, __c29, 0)),
           licenseType: S.optional(S.String),
-          grafanaToken: S.optional(S.String),
+          grafanaToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "WorkspaceSummary" });
     case 2:
@@ -2184,7 +2184,7 @@ function __c26(j: number): any {
         S.Struct({
           workspaceId: S.String.pipe(T.HttpLabel("workspaceId")),
           licenseType: S.String.pipe(T.HttpLabel("licenseType")),
-          grafanaToken: S.optional(S.String).pipe(T.HttpHeader("Grafana-Token")),
+          grafanaToken: S.optional(SensitiveString).pipe(T.HttpHeader("Grafana-Token")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/workspaces/{workspaceId}/licenses/{licenseType}" }),
@@ -2261,7 +2261,7 @@ function __c31(j: number): any {
           tags: S.optional(__S(232, __c29, 0)),
           vpcConfiguration: S.optional(__S(248, __c31, 0)),
           networkAccessControl: S.optional(__S(249, __c31, 1)),
-          grafanaToken: S.optional(S.String),
+          grafanaToken: S.optional(SensitiveString),
           ipAddressType: S.optional(S.String),
           kmsKeyId: S.optional(S.String),
           degradedWorkspaceReason: S.optional(S.String),

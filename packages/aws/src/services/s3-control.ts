@@ -2802,7 +2802,7 @@ export interface VersioningConfiguration {
 export interface PutBucketVersioningRequest {
   AccountId: string;
   Bucket: string;
-  MFA?: string | undefined;
+  MFA?: redacted.Redacted<string> | undefined;
   VersioningConfiguration: VersioningConfiguration;
 }
 export interface PutBucketVersioningResponse {}
@@ -6896,7 +6896,7 @@ function __c6(j: number): any {
             T.HostLabel(),
           ),
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
-          MFA: S.optional(S.String).pipe(T.HttpHeader("x-amz-mfa")),
+          MFA: S.optional(SensitiveString).pipe(T.HttpHeader("x-amz-mfa")),
           VersioningConfiguration: __S(192, __c6, 0)
             .pipe(T.HttpPayload(), T.XmlName("VersioningConfiguration"))
             .annotate({ identifier: "VersioningConfiguration" }),

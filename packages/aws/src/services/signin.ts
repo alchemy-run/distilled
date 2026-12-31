@@ -485,7 +485,7 @@ export interface CreateOAuth2TokenResponseBody {
   tokenType: string;
   expiresIn: number;
   refreshToken: redacted.Redacted<string>;
-  idToken?: string | undefined;
+  idToken?: redacted.Redacted<string> | undefined;
 }
 export interface CreateOAuth2TokenResponse {
   tokenOutput: CreateOAuth2TokenResponseBody;
@@ -1378,7 +1378,7 @@ function __c4(j: number): any {
           tokenType: S.String,
           expiresIn: S.Number,
           refreshToken: SensitiveString,
-          idToken: S.optional(S.String),
+          idToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "CreateOAuth2TokenResponseBody" });
     case 4:

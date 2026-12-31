@@ -1074,7 +1074,7 @@ export interface CompleteWebAuthnRegistrationRequest {
 }
 export interface CompleteWebAuthnRegistrationResponse {}
 export interface DeviceSecretVerifierConfigType {
-  PasswordVerifier?: string | undefined;
+  PasswordVerifier?: redacted.Redacted<string> | undefined;
   Salt?: string | undefined;
 }
 export type DeviceNameType = string;
@@ -1097,7 +1097,7 @@ export interface ConfirmForgotPasswordRequest {
   ClientId: redacted.Redacted<string>;
   SecretHash?: redacted.Redacted<string> | undefined;
   Username: redacted.Redacted<string>;
-  ConfirmationCode: string;
+  ConfirmationCode: redacted.Redacted<string>;
   Password: redacted.Redacted<string>;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
@@ -1108,7 +1108,7 @@ export interface ConfirmSignUpRequest {
   ClientId: redacted.Redacted<string>;
   SecretHash?: redacted.Redacted<string> | undefined;
   Username: redacted.Redacted<string>;
-  ConfirmationCode: string;
+  ConfirmationCode: redacted.Redacted<string>;
   ForceAliasCreation?: boolean | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
@@ -11757,7 +11757,7 @@ function __c0(j: number): any {
           ClientId: SensitiveString,
           SecretHash: S.optional(SensitiveString),
           Username: SensitiveString,
-          ConfirmationCode: S.String,
+          ConfirmationCode: SensitiveString,
           ForceAliasCreation: S.optional(S.Boolean),
           AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
           UserContextData: S.optional(__S(6848, __c214, 0)),
@@ -15262,7 +15262,7 @@ function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ PasswordVerifier: S.optional(S.String), Salt: S.optional(S.String) }),
+        S.Struct({ PasswordVerifier: S.optional(SensitiveString), Salt: S.optional(S.String) }),
       ).annotate({ identifier: "DeviceSecretVerifierConfigType" });
     case 1:
       return S.suspend(() =>
@@ -15289,7 +15289,7 @@ function __c213(j: number): any {
           ClientId: SensitiveString,
           SecretHash: S.optional(SensitiveString),
           Username: SensitiveString,
-          ConfirmationCode: S.String,
+          ConfirmationCode: SensitiveString,
           Password: SensitiveString,
           AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
           UserContextData: S.optional(__S(6848, __c214, 0)),

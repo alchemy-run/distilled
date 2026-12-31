@@ -1195,7 +1195,7 @@ export type ActivationId = string;
 export type ActivationCode = string;
 export interface CreateActivationResult {
   ActivationId?: string | undefined;
-  ActivationCode?: string | undefined;
+  ActivationCode?: redacted.Redacted<string> | undefined;
 }
 export type DocumentARN = string;
 export type DocumentVersion = string;
@@ -4924,7 +4924,7 @@ export type TokenValue = string;
 export type StreamUrl = string;
 export interface ResumeSessionResponse {
   SessionId?: string | undefined;
-  TokenValue?: string | undefined;
+  TokenValue?: redacted.Redacted<string> | undefined;
   StreamUrl?: string | undefined;
 }
 export type SignalType =
@@ -5044,7 +5044,7 @@ export interface StartSessionRequest {
 }
 export interface StartSessionResponse {
   SessionId?: string | undefined;
-  TokenValue?: string | undefined;
+  TokenValue?: redacted.Redacted<string> | undefined;
   StreamUrl?: string | undefined;
 }
 export type StopType = "Complete" | "Cancel" | (string & {});
@@ -10932,9 +10932,10 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateActivationRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ActivationId: S.optional(S.String), ActivationCode: S.optional(S.String) }).pipe(
-          ns,
-        ),
+        S.Struct({
+          ActivationId: S.optional(S.String),
+          ActivationCode: S.optional(SensitiveString),
+        }).pipe(ns),
       ).annotate({ identifier: "CreateActivationResult" });
   }
 }
@@ -15571,7 +15572,7 @@ function __c197(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SessionId: S.optional(S.String),
-          TokenValue: S.optional(S.String),
+          TokenValue: S.optional(SensitiveString),
           StreamUrl: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ResumeSessionResponse" });

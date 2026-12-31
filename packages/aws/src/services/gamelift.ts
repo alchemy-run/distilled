@@ -2720,7 +2720,7 @@ export interface GetComputeAuthTokenOutput {
   FleetArn?: string | undefined;
   ComputeName?: string | undefined;
   ComputeArn?: string | undefined;
-  AuthToken?: string | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
   ExpirationTimestamp?: Date | undefined;
 }
 export interface GetGameSessionLogUrlInput {
@@ -2760,7 +2760,7 @@ export type MaxString = string;
 export interface PlayerConnectionDetail {
   PlayerId?: redacted.Redacted<string> | undefined;
   Endpoints?: PlayerConnectionEndpoint[] | undefined;
-  PlayerGatewayToken?: string | undefined;
+  PlayerGatewayToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export type PlayerConnectionDetailList = PlayerConnectionDetail[];
@@ -13274,7 +13274,7 @@ function __c165(j: number): any {
           FleetArn: S.optional(S.String),
           ComputeName: S.optional(S.String),
           ComputeArn: S.optional(S.String),
-          AuthToken: S.optional(S.String),
+          AuthToken: S.optional(SensitiveString),
           ExpirationTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }).pipe(ns),
       ).annotate({ identifier: "GetComputeAuthTokenOutput" });
@@ -13342,7 +13342,7 @@ function __c168(j: number): any {
         S.Struct({
           PlayerId: S.optional(SensitiveString),
           Endpoints: S.optional(__S(2690, __c168, 2)),
-          PlayerGatewayToken: S.optional(S.String),
+          PlayerGatewayToken: S.optional(SensitiveString),
           Expiration: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "PlayerConnectionDetail" });
