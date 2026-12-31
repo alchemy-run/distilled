@@ -33,3 +33,7 @@ packages/core/test/send-credentials.test.ts > undici client a retry sends the or
 # as a source excerpt, without the error's request headers.
 packages/core/test/send-credentials.test.ts > Node prints a refused connection left unhandled without the credentials
 packages/core/test/send-credentials.test.ts > Node prints a dropped body left unhandled without the credentials
+
+# Bun 1.4.4's `node:http2` sends a `proxy-connection` header, which Node and
+# Bun 1.5.0 refuse in `session.request()`.
+packages/core/test/grpc-transport-headers.test.ts > a header node:http2 refuses is a transport error
