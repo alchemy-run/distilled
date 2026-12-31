@@ -2443,21 +2443,32 @@ export const generateSsoConfigurationLink: API.OperationMethod<
 }));
 
 export type GetAuditLogEventsError = ConvexOpError;
-export const getAuditLogEvents: API.OperationMethod<
+export const getAuditLogEvents: API.PaginatedOperationMethod<
   GetAuditLogEventsRequest,
   AuditLogResponse,
   GetAuditLogEventsError,
-  ConvexOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<GetAuditLogEventsRequest>,
-  output: __S(1276, __c79, 12) as any as S.Schema<AuditLogResponse>,
-  errors: [],
-  serviceErrors: ConvexServiceErrors,
-  protocol: ConvexCliProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetAuditLogEvents",
-}));
+  ConvexOpContext,
+  AuditLogEventResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1264, __c79, 0) as any as S.Schema<GetAuditLogEventsRequest>,
+    output: __S(1276, __c79, 12) as any as S.Schema<AuditLogResponse>,
+    errors: [],
+    serviceErrors: ConvexServiceErrors,
+    protocol: ConvexCliProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetAuditLogEvents",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "cursor",
+      items: "events",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetAvailableWorkosTeamEmailsError = ConvexOpError;
 /** Get candidate email addresses to be WorkOS admins. */
@@ -3293,21 +3304,32 @@ export const listCredits: API.OperationMethod<
 }));
 
 export type ListDirectorySyncGroupsError = ConvexOpError;
-export const listDirectorySyncGroups: API.OperationMethod<
+export const listDirectorySyncGroups: API.PaginatedOperationMethod<
   ListDirectorySyncGroupsRequest,
   ListDirectorySyncGroupsResponse,
   ListDirectorySyncGroupsError,
-  ConvexOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<ListDirectorySyncGroupsRequest>,
-  output: __S(2324, __c145, 4) as any as S.Schema<ListDirectorySyncGroupsResponse>,
-  errors: [],
-  serviceErrors: ConvexServiceErrors,
-  protocol: ConvexCliProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListDirectorySyncGroups",
-}));
+  ConvexOpContext,
+  DirectoryGroupResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2320, __c145, 0) as any as S.Schema<ListDirectorySyncGroupsRequest>,
+    output: __S(2324, __c145, 4) as any as S.Schema<ListDirectorySyncGroupsResponse>,
+    errors: [],
+    serviceErrors: ConvexServiceErrors,
+    protocol: ConvexCliProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDirectorySyncGroups",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "pagination.nextCursor",
+      items: "groups",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListDirectorySyncOffersError = ConvexOpError;
 export const listDirectorySyncOffers: API.OperationMethod<

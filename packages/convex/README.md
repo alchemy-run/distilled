@@ -174,6 +174,17 @@ message and response body. For example, a `BadRequest` with code
 `InvalidAuthConfig` can explain which URL is invalid. A message from your
 own auth code may include a value it read. Check it before logging it.
 
+### Dashboard pagination
+
+Calling `Dashboard.listDirectorySyncGroups({ teamId })` reads one page.
+Use `Dashboard.listDirectorySyncGroups.items({ teamId })` to stream individual
+groups or `.pages({ teamId })` to stream whole pages. `Dashboard.getAuditLogEvents`
+and `Dashboard.listStagedDirectoryMembers` support the same helpers.
+
+`Dashboard.getProjectsForTeam` can return an array or a page. Read an array
+directly. For a page, read `items` and pass `pagination.nextCursor` as
+`cursor` on the next call while `pagination.hasMore` is true.
+
 ### Retries
 
 The SDK normally retries transient failures. Some CLI, dashboard and admin calls
@@ -222,7 +233,8 @@ ID for both requests.
    `Convex.fromToken(result.accessToken)` to
    `Management.createPersonalAccessToken({ name }).pipe(Convex.Retry.none)`
    after approval. This last call uses the management API, which otherwise
-   retries transient failures.
+   retries transient failures. Convex deprecated `Dashboard.authorizeDevice`
+   in favor of this operation.
 
 For Vercel deployments, obtain a resource token from Vercel first.
 `Cli.exchangeVercelToken` takes the full redacted `Bearer <resource token>`
