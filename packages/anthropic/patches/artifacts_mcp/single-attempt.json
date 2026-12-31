@@ -1,0 +1,19 @@
+{
+  "description": "One attempt by default (`distilled.retry#policy`), as `packages/gcp` does for methods that Google does not retry: a repeat of `createArtifactFromType` makes a second artifact, and a repeat of `publishArtifactUploads` after a lost answer is a `Conflict`, because the first one replaced `base_version`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#CreateArtifactFromType/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishArtifactUploads/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

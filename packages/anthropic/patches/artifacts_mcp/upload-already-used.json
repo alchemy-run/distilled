@@ -1,0 +1,39 @@
+{
+  "description": "A second `PUT` to an upload whose bytes are stored answers 409 `{ \"error\": \"already_used\" }` (live, 2026-12-31). An upload that was refused stays usable: after a 400 `hash_mismatch`, the right bytes were stored with a 200. So `already_used` means that the bytes are stored, which is what a retry gets when the first answer was lost. It gets its own class to tell it apart from the `Conflict` of a `base_version` that is not live.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#UploadAlreadyUsed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/error": "already_used"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#UploadArtifactFile/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.anthropic.artifacts_mcp#UploadAlreadyUsed"
+        }
+      ]
+    }
+  ]
+}

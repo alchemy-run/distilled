@@ -19,6 +19,10 @@
  * all beta routes is marked `smithy.api#unstable`, so generate writes it to
  * `src/unstable-services` (`@distilled.cloud/anthropic/unstable/<module>`).
  *
+ * An area the document leaves out whole has only a directory in `patches/`. It
+ * starts as an empty model marked unstable, and its patches add every
+ * operation and shape (`patches/artifacts_mcp`).
+ *
  * Header parameters are modeled (`headerParams`): `anthropic-beta` (an array,
  * sent comma-separated), `anthropic-workspace-id`, `anthropic-user-profile-id`
  * and `anthropic-version`, which overrides the version the protocol sends.
@@ -150,6 +154,12 @@ for (const [pathKey, pathItem] of Object.entries<Record<string, unknown>>(fullSp
   betaOnly.set(slug, (betaOnly.get(slug) ?? true) && literal === BETA_LITERAL);
 }
 
+for (const entry of fs.readdirSync(path.join(rootDir, "patches"), { withFileTypes: true })) {
+  if (!entry.isDirectory() || buckets.has(entry.name)) continue;
+  buckets.set(entry.name, {});
+  betaOnly.set(entry.name, true);
+}
+
 // ---- 3. Pagination ---------------------------------------------------------
 /**
  * The `smithy.api#paginated` trait for one operation, or undefined when it
@@ -223,7 +233,9 @@ for (const slug of [...buckets.keys()].sort()) {
   );
 
   const operations = Object.entries<any>(model.shapes).filter(([, s]) => s.type === "operation");
-  if (operations.length === 0) throw new Error(`${slug}: no operations converted`);
+  if (operations.length === 0 && Object.keys(paths).length > 0) {
+    throw new Error(`${slug}: no operations converted`);
+  }
 
   const byRoute = new Map<string, Record<string, string>>();
   for (const [route, pathItem] of Object.entries<any>(paths)) {
