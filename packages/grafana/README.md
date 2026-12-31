@@ -55,30 +55,50 @@ Grafana has moved these from `/api` to versioned `/apis` groups. Each stable gro
 | `@distilled.cloud/grafana/playlist` | `playlist.grafana.app/v1` |
 | `@distilled.cloud/grafana/preferences` | `preferences.grafana.app/v1` |
 
-Every call takes the `namespace` it goes to: `default` for organization 1, `org-<id>` for another organization, `stacks-<stack id>` on Grafana Cloud.
-
 ```ts
 import * as Folder from "@distilled.cloud/grafana/folder";
 
 const folder = yield* Folder.createFolder({
-  namespace: "default",
   metadata: { name: "team-a" },
   spec: { title: "Team A" },
 });
 
 yield* Folder.replaceFolder({
-  namespace: "default",
   name: "team-a",
   metadata: { name: "team-a", resourceVersion: folder.metadata.resourceVersion },
   spec: { title: "Team A (EU)" },
 });
 ```
 
+### Namespaces
+
+These calls go to a namespace: `default` for organization 1, `org-<id>` for another organization, `stacks-<stack id>` on Grafana Cloud. Set it with the credentials, or leave it out:
+
+```ts
+Grafana.fromApiKey({ apiKey, apiBaseUrl, namespace: "stacks-12345" });
+```
+
+Without `namespace` (or `GRAFANA_NAMESPACE`, for `CredentialsFromEnv`), the first call that needs one asks Grafana which namespace the credentials act on (`GET /apis/iam.grafana.app/v0alpha1/whoami`), so the same code works on a self-hosted Grafana and on Grafana Cloud. If Grafana doesn't answer one, the call fails with `NamespaceLookupFailed`. The endpoint is alpha; set the namespace to skip it.
+
+To send some calls to another namespace:
+
+```ts
+// Every call in the scope:
+program.pipe(Effect.provide(Grafana.Namespace.of("org-2")));
+// One call:
+Folder.getFolder({ name: "team-a", namespace: "org-2" });
+```
+
+A call's own `namespace` wins. Otherwise the layer provided closest to the call does, so put `Namespace.of` inside the credentials layer. `Grafana.Namespace.current` gives the namespace a call without one goes to.
+
+The answer is kept per credentials layer. A layer created per request (`Grafana.fromApiKey({ apiKey: env.GRAFANA_TOKEN })` inside a Worker's `fetch`) asks on every request, so set `namespace` there. A later switch of a user's current organization is not seen.
+
+### Updates
+
 An `update*` operation takes its patch type as `contentType`. For a merge patch, set the fields to change; `null` removes one. A JSON patch goes in `patch`:
 
 ```ts
 yield* Folder.updateFolder({
-  namespace: "default",
   name: "team-a",
   contentType: "application/merge-patch+json",
   spec: { description: null },
@@ -97,7 +117,7 @@ The search and trash operations of the stable groups are under `unstable/` too, 
 
 The legacy and `/apis` modules use the same `Credentials`.
 
-`CredentialsFromEnv` reads `GRAFANA_TOKEN`, a service account token sent as `Authorization: Bearer`. Without one (a blank token counts as unset) it reads `GRAFANA_USER` and `GRAFANA_PASSWORD`, sent as HTTP Basic. Optional: `GRAFANA_URL` (default `http://localhost:3000`) and `GRAFANA_ORG_ID`, a positive whole number. The layer checks them when it is built, and fails with `ConfigError` for a malformed value.
+`CredentialsFromEnv` reads `GRAFANA_TOKEN`, a service account token sent as `Authorization: Bearer`. Without one (a blank token counts as unset) it reads `GRAFANA_USER` and `GRAFANA_PASSWORD`, sent as HTTP Basic. Optional: `GRAFANA_URL` (default `http://localhost:3000`), `GRAFANA_ORG_ID`, a positive whole number, and `GRAFANA_NAMESPACE` (see [Namespaces](#namespaces)). The layer checks them when it is built, and fails with `ConfigError` for a malformed value.
 
 A Grafana Cloud stack takes service account tokens only. User names and passwords are for self-hosted Grafana.
 

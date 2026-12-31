@@ -4,13 +4,17 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaApisOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -1027,7 +1031,7 @@ export interface DashboardStatus {
 }
 export interface CreateDashboardRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -1099,7 +1103,7 @@ export interface DashboardPreferencesSpec {
 }
 export interface CreateDashboardPreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -1504,7 +1508,7 @@ export interface NotebookSpec {
 }
 export interface CreateNotebookRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -1542,7 +1546,7 @@ export type VariableSpec =
   | DashboardConstantVariableKind;
 export interface CreateVariableRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -1570,7 +1574,7 @@ export interface Variable {
 }
 export interface DeletecollectionNotebookRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1660,7 +1664,7 @@ export interface Status {
 }
 export interface DeletecollectionVariableRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1694,7 +1698,7 @@ export interface DeletecollectionVariableRequest {
 }
 export interface DeleteDashboardRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dashboard */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1712,7 +1716,7 @@ export interface DeleteDashboardRequest {
 }
 export interface DeleteDashboardPreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the DashboardPreferences */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1730,7 +1734,7 @@ export interface DeleteDashboardPreferencesRequest {
 }
 export interface DeleteNotebookRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Notebook */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1748,7 +1752,7 @@ export interface DeleteNotebookRequest {
 }
 export interface DeleteVariableRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Variable */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1809,7 +1813,7 @@ export interface APIResourceList {
 }
 export interface GetDashboardRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dashboard */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1817,7 +1821,7 @@ export interface GetDashboardRequest {
 }
 export interface GetDashboardDtoRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the DashboardWithAccessInfo */
   name: string;
 }
@@ -1856,7 +1860,7 @@ export interface DashboardWithAccessInfo {
 }
 export interface GetDashboardPreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the DashboardPreferences */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1864,7 +1868,7 @@ export interface GetDashboardPreferencesRequest {
 }
 export interface GetMergedDashboardPreferencesRequest {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** UID of the folder the dashboard is created in. Omit it, or use general, for the top level. */
   folder?: string | undefined;
   /** Whether the caller's own preferences apply. Defaults to true. False leaves them out, giving what any dashboard created in the folder starts from, the folder's own preferences included. To see what a folder inherits, pass its parent as folder. */
@@ -1902,7 +1906,7 @@ export interface DashboardPreferencesMerged {
 }
 export interface GetNotebookRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Notebook */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1910,7 +1914,7 @@ export interface GetNotebookRequest {
 }
 export interface GetVariableRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Variable */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1918,7 +1922,7 @@ export interface GetVariableRequest {
 }
 export interface ListDashboardRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1965,7 +1969,7 @@ export interface HybridSearchResource {
 export type ListDashboardHybridSearchV2beta1RequestResourcesList = Array<HybridSearchResource>;
 export interface ListDashboardHybridSearchV2beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Filters are ANDed together. Each field may appear once, with at most 1000 values across all filters. Embedding fields supply text only and do not make additional fields available for filtering. */
@@ -2035,7 +2039,7 @@ export interface HybridSearchResults {
 }
 export interface ListDashboardPreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -2147,7 +2151,7 @@ export interface WhereNode {
 }
 export interface ListDashboardSearchV2beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -2207,7 +2211,7 @@ export type ListDashboardTrashV2beta1RequestFieldsList = Array<string>;
 export type ListDashboardTrashV2beta1RequestSortList = Array<SortField>;
 export interface ListDashboardTrashV2beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   continue?: string | undefined;
@@ -2230,7 +2234,7 @@ export interface TrashResults {
 }
 export interface ListNotebookRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -2262,7 +2266,7 @@ export type ListNotebookSearchV2beta1RequestFieldsList = Array<string>;
 export type ListNotebookSearchV2beta1RequestSortList = Array<SortField>;
 export interface ListNotebookSearchV2beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -2283,7 +2287,7 @@ export interface ListNotebookSearchV2beta1Request {
 }
 export interface ListVariableRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -2315,7 +2319,7 @@ export type ListVariableSearchV2beta1RequestFieldsList = Array<string>;
 export type ListVariableSearchV2beta1RequestSortList = Array<SortField>;
 export interface ListVariableSearchV2beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -2336,7 +2340,7 @@ export interface ListVariableSearchV2beta1Request {
 }
 export interface ReplaceDashboardRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dashboard */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -2358,7 +2362,7 @@ export interface ReplaceDashboardRequest {
 }
 export interface ReplaceDashboardPreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the DashboardPreferences */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -2379,7 +2383,7 @@ export interface ReplaceDashboardPreferencesRequest {
 }
 export interface ReplaceNotebookRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Notebook */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -2400,7 +2404,7 @@ export interface ReplaceNotebookRequest {
 }
 export interface ReplaceVariableRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Variable */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -2423,7 +2427,7 @@ export interface ReplaceVariableRequest {
 export type PatchType = "application/json-patch+json" | "application/merge-patch+json";
 export interface UpdateDashboardRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dashboard */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -2451,7 +2455,7 @@ export interface UpdateDashboardRequest {
 }
 export interface UpdateDashboardPreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the DashboardPreferences */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -2467,7 +2471,7 @@ export interface UpdateDashboardPreferencesRequest {
 }
 export interface UpdateNotebookRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Notebook */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -2483,7 +2487,7 @@ export interface UpdateNotebookRequest {
 }
 export interface UpdateVariableRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Variable */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -2508,319 +2512,319 @@ export interface UpdateVariableRequest {
   /** Spec is the spec of the Variable */
   spec?: T.MergePatch<VariableSpec> | undefined;
 }
-export type CreateDashboardError = GrafanaOpError;
+export type CreateDashboardError = GrafanaApisOpError;
 /** create a Dashboard */
 export const createDashboard: API.OperationMethod<
   CreateDashboardRequest,
   Dashboard,
   CreateDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateDashboardRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<Dashboard>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDashboard",
 }));
 
-export type CreateDashboardPreferencesError = GrafanaOpError;
+export type CreateDashboardPreferencesError = GrafanaApisOpError;
 /** create DashboardPreferences */
 export const createDashboardPreferences: API.OperationMethod<
   CreateDashboardPreferencesRequest,
   DashboardPreferences,
   CreateDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<CreateDashboardPreferencesRequest>,
   output: __S(321, __c10, 1) as any as S.Schema<DashboardPreferences>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDashboardPreferences",
 }));
 
-export type CreateNotebookError = GrafanaOpError;
+export type CreateNotebookError = GrafanaApisOpError;
 /** create a Notebook */
 export const createNotebook: API.OperationMethod<
   CreateNotebookRequest,
   Notebook,
   CreateNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<CreateNotebookRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<Notebook>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateNotebook",
 }));
 
-export type CreateVariableError = GrafanaOpError;
+export type CreateVariableError = GrafanaApisOpError;
 /** create a Variable */
 export const createVariable: API.OperationMethod<
   CreateVariableRequest,
   Variable,
   CreateVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<CreateVariableRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<Variable>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateVariable",
 }));
 
-export type DeletecollectionNotebookError = GrafanaOpError;
+export type DeletecollectionNotebookError = GrafanaApisOpError;
 /** delete collection of Notebook */
 export const deletecollectionNotebook: API.OperationMethod<
   DeletecollectionNotebookRequest,
   Status,
   DeletecollectionNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<DeletecollectionNotebookRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionNotebook",
 }));
 
-export type DeletecollectionVariableError = GrafanaOpError;
+export type DeletecollectionVariableError = GrafanaApisOpError;
 /** delete collection of Variable */
 export const deletecollectionVariable: API.OperationMethod<
   DeletecollectionVariableRequest,
   Status,
   DeletecollectionVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<DeletecollectionVariableRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionVariable",
 }));
 
-export type DeleteDashboardError = GrafanaOpError;
+export type DeleteDashboardError = GrafanaApisOpError;
 /** delete a Dashboard */
 export const deleteDashboard: API.OperationMethod<
   DeleteDashboardRequest,
   Status,
   DeleteDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<DeleteDashboardRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDashboard",
 }));
 
-export type DeleteDashboardPreferencesError = GrafanaOpError;
+export type DeleteDashboardPreferencesError = GrafanaApisOpError;
 /** delete DashboardPreferences */
 export const deleteDashboardPreferences: API.OperationMethod<
   DeleteDashboardPreferencesRequest,
   Status,
   DeleteDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<DeleteDashboardPreferencesRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDashboardPreferences",
 }));
 
-export type DeleteNotebookError = GrafanaOpError;
+export type DeleteNotebookError = GrafanaApisOpError;
 /** delete a Notebook */
 export const deleteNotebook: API.OperationMethod<
   DeleteNotebookRequest,
   Status,
   DeleteNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<DeleteNotebookRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteNotebook",
 }));
 
-export type DeleteVariableError = GrafanaOpError;
+export type DeleteVariableError = GrafanaApisOpError;
 /** delete a Variable */
 export const deleteVariable: API.OperationMethod<
   DeleteVariableRequest,
   Status,
   DeleteVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<DeleteVariableRequest>,
   output: __S(1443, __c45, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteVariable",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(355, __c11, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetDashboardError = GrafanaOpError;
+export type GetDashboardError = GrafanaApisOpError;
 /** read the specified Dashboard */
 export const getDashboard: API.OperationMethod<
   GetDashboardRequest,
   Dashboard,
   GetDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetDashboardRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<Dashboard>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDashboard",
 }));
 
-export type GetDashboardDtoError = GrafanaOpError;
+export type GetDashboardDtoError = GrafanaApisOpError;
 /** connect GET requests to dto of Dashboard */
 export const getDashboardDto: API.OperationMethod<
   GetDashboardDtoRequest,
   DashboardWithAccessInfo,
   GetDashboardDtoError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetDashboardDtoRequest>,
   output: __S(420, __c13, 4) as any as S.Schema<DashboardWithAccessInfo>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDashboardDto",
 }));
 
-export type GetDashboardPreferencesError = GrafanaOpError;
+export type GetDashboardPreferencesError = GrafanaApisOpError;
 /** read the specified DashboardPreferences */
 export const getDashboardPreferences: API.OperationMethod<
   GetDashboardPreferencesRequest,
   DashboardPreferences,
   GetDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetDashboardPreferencesRequest>,
   output: __S(321, __c10, 1) as any as S.Schema<DashboardPreferences>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDashboardPreferences",
 }));
 
-export type GetMergedDashboardPreferencesError = GrafanaOpError;
+export type GetMergedDashboardPreferencesError = GrafanaApisOpError;
 /** Get the preferences a new dashboard in a folder starts from: each field from the highest tier that sets or resets it, and the tier it came from. */
 export const getMergedDashboardPreferences: API.OperationMethod<
   GetMergedDashboardPreferencesRequest,
   DashboardPreferencesMerged,
   GetMergedDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetMergedDashboardPreferencesRequest>,
   output: __S(484, __c15, 4) as any as S.Schema<DashboardPreferencesMerged>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMergedDashboardPreferences",
 }));
 
-export type GetNotebookError = GrafanaOpError;
+export type GetNotebookError = GrafanaApisOpError;
 /** read the specified Notebook */
 export const getNotebook: API.OperationMethod<
   GetNotebookRequest,
   Notebook,
   GetNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<GetNotebookRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<Notebook>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetNotebook",
 }));
 
-export type GetVariableError = GrafanaOpError;
+export type GetVariableError = GrafanaApisOpError;
 /** read the specified Variable */
 export const getVariable: API.OperationMethod<
   GetVariableRequest,
   Variable,
   GetVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetVariableRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<Variable>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetVariable",
 }));
 
-export type ListDashboardError = GrafanaOpError;
+export type ListDashboardError = GrafanaApisOpError;
 /** list objects of kind Dashboard */
 export const listDashboard: API.PaginatedOperationMethod<
   ListDashboardRequest,
   DashboardList,
   ListDashboardError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   Dashboard
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -2828,7 +2832,7 @@ export const listDashboard: API.PaginatedOperationMethod<
     output: __S(578, __c18, 2) as any as S.Schema<DashboardList>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListDashboard",
@@ -2843,49 +2847,49 @@ export const listDashboard: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type ListDashboardHybridSearchV2beta1Error = GrafanaOpError;
+export type ListDashboardHybridSearchV2beta1Error = GrafanaApisOpError;
 /** Hybrid lexical and semantic search for Dashboard resources in a namespace. Returns top-k results with opaque scores meaningful only for ordering within this response. No pagination, totals, sorting or facets. */
 export const listDashboardHybridSearchV2beta1: API.OperationMethod<
   ListDashboardHybridSearchV2beta1Request,
   HybridSearchResults,
   ListDashboardHybridSearchV2beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(612, __c19, 4) as any as S.Schema<ListDashboardHybridSearchV2beta1Request>,
   output: __S(618, __c19, 10) as any as S.Schema<HybridSearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDashboardHybridSearchV2beta1",
 }));
 
-export type ListDashboardPreferencesError = GrafanaOpError;
+export type ListDashboardPreferencesError = GrafanaApisOpError;
 /** list objects of kind DashboardPreferences */
 export const listDashboardPreferences: API.OperationMethod<
   ListDashboardPreferencesRequest,
   DashboardPreferencesList,
   ListDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListDashboardPreferencesRequest>,
   output: __S(674, __c21, 2) as any as S.Schema<DashboardPreferencesList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDashboardPreferences",
 }));
 
-export type ListDashboardSearchV2beta1Error = GrafanaOpError;
+export type ListDashboardSearchV2beta1Error = GrafanaApisOpError;
 /** Search Dashboard resources in a namespace. */
 export const listDashboardSearchV2beta1: API.PaginatedOperationMethod<
   ListDashboardSearchV2beta1Request,
   SearchResults,
   ListDashboardSearchV2beta1Error,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -2893,7 +2897,7 @@ export const listDashboardSearchV2beta1: API.PaginatedOperationMethod<
     output: __S(902, __c28, 6) as any as S.Schema<SearchResults>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListDashboardSearchV2beta1",
@@ -2908,13 +2912,13 @@ export const listDashboardSearchV2beta1: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type ListDashboardTrashV2beta1Error = GrafanaOpError;
+export type ListDashboardTrashV2beta1Error = GrafanaApisOpError;
 /** List deleted Dashboard resources in a namespace. */
 export const listDashboardTrashV2beta1: API.PaginatedOperationMethod<
   ListDashboardTrashV2beta1Request,
   TrashResults,
   ListDashboardTrashV2beta1Error,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -2922,7 +2926,7 @@ export const listDashboardTrashV2beta1: API.PaginatedOperationMethod<
     output: __S(929, __c29, 1) as any as S.Schema<TrashResults>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListDashboardTrashV2beta1",
@@ -2937,49 +2941,49 @@ export const listDashboardTrashV2beta1: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type ListNotebookError = GrafanaOpError;
+export type ListNotebookError = GrafanaApisOpError;
 /** list or watch objects of kind Notebook */
 export const listNotebook: API.OperationMethod<
   ListNotebookRequest,
   NotebookList,
   ListNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListNotebookRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<NotebookList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNotebook",
 }));
 
-export type ListNotebookSearchV2beta1Error = GrafanaOpError;
+export type ListNotebookSearchV2beta1Error = GrafanaApisOpError;
 /** Search Notebook resources in a namespace. */
 export const listNotebookSearchV2beta1: API.OperationMethod<
   ListNotebookSearchV2beta1Request,
   SearchResults,
   ListNotebookSearchV2beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListNotebookSearchV2beta1Request>,
   output: __S(902, __c28, 6) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNotebookSearchV2beta1",
 }));
 
-export type ListVariableError = GrafanaOpError;
+export type ListVariableError = GrafanaApisOpError;
 /** list or watch objects of kind Variable */
 export const listVariable: API.PaginatedOperationMethod<
   ListVariableRequest,
   VariableList,
   ListVariableError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   Variable
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -2987,7 +2991,7 @@ export const listVariable: API.PaginatedOperationMethod<
     output: __S(1026, __c32, 2) as any as S.Schema<VariableList>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListVariable",
@@ -3002,13 +3006,13 @@ export const listVariable: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type ListVariableSearchV2beta1Error = GrafanaOpError;
+export type ListVariableSearchV2beta1Error = GrafanaApisOpError;
 /** Search Variable resources in a namespace. */
 export const listVariableSearchV2beta1: API.PaginatedOperationMethod<
   ListVariableSearchV2beta1Request,
   SearchResults,
   ListVariableSearchV2beta1Error,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -3016,7 +3020,7 @@ export const listVariableSearchV2beta1: API.PaginatedOperationMethod<
     output: __S(902, __c28, 6) as any as S.Schema<SearchResults>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListVariableSearchV2beta1",
@@ -3031,145 +3035,145 @@ export const listVariableSearchV2beta1: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type ReplaceDashboardError = GrafanaOpError;
+export type ReplaceDashboardError = GrafanaApisOpError;
 /** replace the specified Dashboard */
 export const replaceDashboard: API.OperationMethod<
   ReplaceDashboardRequest,
   Dashboard,
   ReplaceDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ReplaceDashboardRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<Dashboard>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceDashboard",
 }));
 
-export type ReplaceDashboardPreferencesError = GrafanaOpError;
+export type ReplaceDashboardPreferencesError = GrafanaApisOpError;
 /** replace the specified DashboardPreferences */
 export const replaceDashboardPreferences: API.OperationMethod<
   ReplaceDashboardPreferencesRequest,
   DashboardPreferences,
   ReplaceDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ReplaceDashboardPreferencesRequest>,
   output: __S(321, __c10, 1) as any as S.Schema<DashboardPreferences>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceDashboardPreferences",
 }));
 
-export type ReplaceNotebookError = GrafanaOpError;
+export type ReplaceNotebookError = GrafanaApisOpError;
 /** replace the specified Notebook */
 export const replaceNotebook: API.OperationMethod<
   ReplaceNotebookRequest,
   Notebook,
   ReplaceNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<ReplaceNotebookRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<Notebook>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceNotebook",
 }));
 
-export type ReplaceVariableError = GrafanaOpError;
+export type ReplaceVariableError = GrafanaApisOpError;
 /** replace the specified Variable */
 export const replaceVariable: API.OperationMethod<
   ReplaceVariableRequest,
   Variable,
   ReplaceVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<ReplaceVariableRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<Variable>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceVariable",
 }));
 
-export type UpdateDashboardError = GrafanaOpError;
+export type UpdateDashboardError = GrafanaApisOpError;
 /** partially update the specified Dashboard */
 export const updateDashboard: API.OperationMethod<
   UpdateDashboardRequest,
   Dashboard,
   UpdateDashboardError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<UpdateDashboardRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<Dashboard>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateDashboard",
 }));
 
-export type UpdateDashboardPreferencesError = GrafanaOpError;
+export type UpdateDashboardPreferencesError = GrafanaApisOpError;
 /** partially update the specified DashboardPreferences */
 export const updateDashboardPreferences: API.OperationMethod<
   UpdateDashboardPreferencesRequest,
   DashboardPreferences,
   UpdateDashboardPreferencesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<UpdateDashboardPreferencesRequest>,
   output: __S(321, __c10, 1) as any as S.Schema<DashboardPreferences>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateDashboardPreferences",
 }));
 
-export type UpdateNotebookError = GrafanaOpError;
+export type UpdateNotebookError = GrafanaApisOpError;
 /** partially update the specified Notebook */
 export const updateNotebook: API.OperationMethod<
   UpdateNotebookRequest,
   Notebook,
   UpdateNotebookError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<UpdateNotebookRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<Notebook>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateNotebook",
 }));
 
-export type UpdateVariableError = GrafanaOpError;
+export type UpdateVariableError = GrafanaApisOpError;
 /** partially update the specified Variable */
 export const updateVariable: API.OperationMethod<
   UpdateVariableRequest,
   Variable,
   UpdateVariableError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<UpdateVariableRequest>,
   output: __S(1248, __c39, 0) as any as S.Schema<Variable>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateVariable",
@@ -3181,7 +3185,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -3472,7 +3476,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -3604,7 +3608,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3622,7 +3626,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3678,7 +3682,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3696,7 +3700,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           folder: S.optional(S.String.pipe(T.Query())),
           includeUser: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3740,7 +3744,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3758,7 +3762,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3776,7 +3780,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3829,7 +3833,7 @@ function __c19(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           filters: S.optional(__S(609, __c19, 1)),
           kind: S.optional(S.String),
@@ -3906,7 +3910,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3941,7 +3945,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -4437,7 +4441,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -4591,7 +4595,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           fields: S.optional(__S(32, __c1, 0)),
@@ -4623,7 +4627,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -4658,7 +4662,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -4684,7 +4688,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -4719,7 +4723,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -4745,7 +4749,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4771,7 +4775,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4796,7 +4800,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4821,7 +4825,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4846,7 +4850,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -4883,7 +4887,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4912,7 +4916,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4934,7 +4938,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4956,7 +4960,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4984,7 +4988,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -5066,7 +5070,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -5097,7 +5101,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -5120,7 +5124,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -5143,7 +5147,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -5166,7 +5170,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),

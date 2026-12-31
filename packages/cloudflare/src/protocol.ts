@@ -56,6 +56,7 @@ import {
   matchTypedError,
   nameOf,
   responseHeaderMembers,
+  uriTemplate,
   withResponseHeaders,
   type ResponseHeaderMember,
 } from "@distilled.cloud/core/protocol-http";
@@ -765,12 +766,14 @@ const makeProtocol = <AE, AR>(options: {
       return withAuth(context, (auth) => {
         const client = Context.get(context, HttpClient.HttpClient);
         return Effect.flatMap(requestFor(context, auth, input, op.inputAst), (request) =>
-          Effect.flatMap(Send.send(context, client, request), (response) =>
-            Telemetry.phase(
-              context,
-              "cloudflare.decode",
-              decodeResponse(context, response, op.outputAst, op.errors),
-            ),
+          Effect.flatMap(
+            Send.send(context, client, request, undefined, uriTemplate(op.inputAst)),
+            (response) =>
+              Telemetry.phase(
+                context,
+                "cloudflare.decode",
+                decodeResponse(context, response, op.outputAst, op.errors),
+              ),
           ),
         );
       });
