@@ -239,6 +239,23 @@ describe("asks", () => {
       }),
     ));
 
+  test("a refusal without a code keeps its message", () =>
+    scoped(
+      Effect.gen(function* () {
+        const { next, say } = yield* connectPeer({
+          handlers: {
+            onRequestPermission: () => Effect.fail(new Duplex.AskRefused({ message: "not now" })),
+          },
+        });
+        yield* say({ id: 1, method: "session/request_permission", params: { tool: "ls" } });
+        expect(yield* next).toEqual({
+          jsonrpc: "2.0",
+          id: 1,
+          error: { code: -32603, message: "not now" },
+        });
+      }),
+    ));
+
   test("no handler, a bad payload and a crash each get their JSON-RPC code", async () => {
     const logged: unknown[] = [];
     const logger = Logger.make(({ message }) => logged.push(message));
