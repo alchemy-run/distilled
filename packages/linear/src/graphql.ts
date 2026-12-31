@@ -5930,7 +5930,7 @@ export interface AuthResolverResponse {
   readonly lockedOrganizations: ReadonlyArray<AuthOrganization> | null;
   readonly lockedUsers: ReadonlyArray<AuthUser>;
   readonly service: string | null;
-  readonly token: string | null;
+  readonly token: Redacted.Redacted<string> | null;
   readonly users: ReadonlyArray<AuthUser>;
 }
 
@@ -7137,7 +7137,7 @@ export interface GitHubCommitIntegrationPayload {
   readonly integration: Integration | null;
   readonly lastSyncId: number;
   readonly success: boolean;
-  readonly webhookSecret: string;
+  readonly webhookSecret: Redacted.Redacted<string>;
 }
 
 /** Whether the GitHub Enterprise Server app has connected during setup. */
@@ -7153,7 +7153,7 @@ export interface GitHubEnterpriseServerPayload {
   readonly lastSyncId: number;
   readonly setupUrl: string;
   readonly success: boolean;
-  readonly webhookSecret: string;
+  readonly webhookSecret: Redacted.Redacted<string>;
 }
 
 /** GitHub-specific details that some integration mutations may return alongside the standard payload. Populated only by GitHub-related mutations. */
@@ -7171,7 +7171,7 @@ export interface GitLabIntegrationCreatePayload {
   readonly integration: Integration | null;
   readonly lastSyncId: number;
   readonly success: boolean;
-  readonly webhookSecret: string;
+  readonly webhookSecret: Redacted.Redacted<string>;
 }
 
 /** GitLab connectivity check result, with diagnostic details when the check fails. */
@@ -8733,9 +8733,9 @@ export interface OAuthApplicationCodingSessionTrustedSource {
 /** The result of creating an OAuth application. */
 export interface OAuthApplicationCreatePayload {
   readonly application: OAuthApplication;
-  readonly clientSecret: string | null;
+  readonly clientSecret: Redacted.Redacted<string> | null;
   readonly success: boolean;
-  readonly webhookSecret: string | null;
+  readonly webhookSecret: Redacted.Redacted<string> | null;
 }
 
 /** The result of an OAuth application mutation. */
@@ -8746,14 +8746,14 @@ export interface OAuthApplicationPayload {
 
 /** The result of rotating an OAuth application's client secret. */
 export interface OAuthApplicationRotateSecretPayload {
-  readonly clientSecret: string;
+  readonly clientSecret: Redacted.Redacted<string>;
   readonly success: boolean;
 }
 
 /** The result of rotating an OAuth application's webhook signing secret. */
 export interface OAuthApplicationRotateWebhookSecretPayload {
   readonly success: boolean;
-  readonly webhookSecret: string;
+  readonly webhookSecret: Redacted.Redacted<string>;
 }
 
 /** A request for a workspace administrator to approve installing an OAuth application with specified scopes. status records the decision on scopes; newlyRequestedScopes tracks additional permissions requested after an earlier approval. Approval permits the installation flow to continue but does not itself return an OAuth token. */
@@ -11306,7 +11306,7 @@ export interface Webhook {
   readonly id: string;
   readonly label: string | null;
   readonly resourceTypes: ReadonlyArray<string>;
-  readonly secret: string | null;
+  readonly secret: Redacted.Redacted<string> | null;
   readonly team: Team | null;
   readonly updatedAt: string;
   readonly url: string | null;
@@ -11346,7 +11346,7 @@ export interface WebhookPayload {
 /** The result of a webhook secret rotation mutation. */
 export interface WebhookRotateSecretPayload {
   readonly lastSyncId: number;
-  readonly secret: string;
+  readonly secret: Redacted.Redacted<string>;
   readonly success: boolean;
 }
 
@@ -14971,7 +14971,7 @@ const AuthResolverResponseFields: TypeMeta["fields"] = {
   ),
   lockedUsers: listField("lockedUsers", AuthUser, undefined, "[AuthUser!]!"),
   service: scalarField("service", { type: "String" }),
-  token: scalarField("token", { type: "String" }),
+  token: scalarField("token", { sensitive: true, type: "String" }),
   users: listField("users", AuthUser, undefined, "[AuthUser!]!"),
 };
 
@@ -16316,7 +16316,7 @@ const GitHubCommitIntegrationPayloadFields: TypeMeta["fields"] = {
   integration: objectField("integration", Integration, undefined, "Integration"),
   lastSyncId: scalarField("lastSyncId", { type: "Float!" }),
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String!" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String!" }),
 };
 
 const GitHubEnterpriseServerInstallVerificationPayloadFields: TypeMeta["fields"] = {
@@ -16335,7 +16335,7 @@ const GitHubEnterpriseServerPayloadFields: TypeMeta["fields"] = {
   lastSyncId: scalarField("lastSyncId", { type: "Float!" }),
   setupUrl: scalarField("setupUrl", { type: "String!" }),
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String!" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String!" }),
 };
 
 const GitHubIntegrationConnectDetailsFields: TypeMeta["fields"] = {
@@ -16356,7 +16356,7 @@ const GitLabIntegrationCreatePayloadFields: TypeMeta["fields"] = {
   integration: objectField("integration", Integration, undefined, "Integration"),
   lastSyncId: scalarField("lastSyncId", { type: "Float!" }),
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String!" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String!" }),
 };
 
 const GitLabTestConnectionPayloadFields: TypeMeta["fields"] = {
@@ -18347,9 +18347,9 @@ const OAuthApplicationCodingSessionTrustedSourceFields: TypeMeta["fields"] = {
 
 const OAuthApplicationCreatePayloadFields: TypeMeta["fields"] = {
   application: objectField("application", OAuthApplication, undefined, "OAuthApplication!"),
-  clientSecret: scalarField("clientSecret", { type: "String" }),
+  clientSecret: scalarField("clientSecret", { sensitive: true, type: "String" }),
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String" }),
 };
 
 const OAuthApplicationPayloadFields: TypeMeta["fields"] = {
@@ -18358,13 +18358,13 @@ const OAuthApplicationPayloadFields: TypeMeta["fields"] = {
 };
 
 const OAuthApplicationRotateSecretPayloadFields: TypeMeta["fields"] = {
-  clientSecret: scalarField("clientSecret", { type: "String!" }),
+  clientSecret: scalarField("clientSecret", { sensitive: true, type: "String!" }),
   success: scalarField("success", { type: "Boolean!" }),
 };
 
 const OAuthApplicationRotateWebhookSecretPayloadFields: TypeMeta["fields"] = {
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String!" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String!" }),
 };
 
 const OauthClientApprovalFields: TypeMeta["fields"] = {
@@ -21817,7 +21817,7 @@ const WebhookFields: TypeMeta["fields"] = {
   id: scalarField("id", { type: "ID!" }),
   label: scalarField("label", { type: "String" }),
   resourceTypes: scalarField("resourceTypes", { type: "[String!]!" }),
-  secret: scalarField("secret", { type: "String" }),
+  secret: scalarField("secret", { sensitive: true, type: "String" }),
   team: objectField("team", Team, undefined, "Team"),
   updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
   url: scalarField("url", { type: "String" }),
@@ -21852,7 +21852,7 @@ const WebhookPayloadFields: TypeMeta["fields"] = {
 
 const WebhookRotateSecretPayloadFields: TypeMeta["fields"] = {
   lastSyncId: scalarField("lastSyncId", { type: "Float!" }),
-  secret: scalarField("secret", { type: "String!" }),
+  secret: scalarField("secret", { sensitive: true, type: "String!" }),
   success: scalarField("success", { type: "Boolean!" }),
 };
 

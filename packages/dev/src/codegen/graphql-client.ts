@@ -34,7 +34,10 @@ export interface GraphQLField {
   readonly errors: readonly string[];
   readonly description?: string;
   readonly deprecated?: string | true;
-  /** The value is a secret: typed `Redacted<…>` and wrapped at runtime. Set by patch. */
+  /**
+   * The value is a secret: typed `Redacted<…>` and wrapped at runtime.
+   * Set by the name rule for `String` / `ID` fields, or by patch.
+   */
   readonly sensitive?: true;
 }
 export interface GraphQLType {
@@ -98,6 +101,17 @@ export const convertGraphQLClient = (
     Boolean: "boolean",
     ...options.scalars,
   };
+  // The converters' shared name rule, for string values (`password`, `token`, `apiKey`).
+  const sensitiveMark = (
+    name: string,
+    type: string,
+    parent: string,
+  ): { readonly sensitive?: true } => {
+    const named = type.replace(/[[\]!]/g, "");
+    return (named === "String" || named === "ID") && isSensitiveMemberName(name, { parent })
+      ? { sensitive: true }
+      : {};
+  };
   const argument = (
     value: {
       name: string;
@@ -108,15 +122,11 @@ export const convertGraphQLClient = (
     parent: string,
   ): GraphQLArgument => {
     const type = graphqlTypeString(value.type);
-    // The converters' shared name rule, for string inputs (`password`, `token`, `apiKey`).
-    const named = type.replace(/[[\]!]/g, "");
-    const sensitive =
-      (named === "String" || named === "ID") && isSensitiveMemberName(value.name, { parent });
     return {
       type,
       ...(value.description ? { description: value.description } : {}),
       ...(value.defaultValue != null ? { defaultValue: value.defaultValue } : {}),
-      ...(sensitive ? { sensitive: true as const } : {}),
+      ...sensitiveMark(value.name, type, parent),
     };
   };
   const types: Record<string, GraphQLType> = {};
@@ -141,6 +151,7 @@ export const convertGraphQLClient = (
                       field.args.map((arg) => [arg.name, argument(arg, field.name)]),
                     ),
                     errors: [],
+                    ...sensitiveMark(field.name, graphqlTypeString(field.type), type.name),
                     ...(field.description ? { description: field.description } : {}),
                     ...(field.isDeprecated
                       ? {
