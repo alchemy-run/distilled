@@ -40,7 +40,7 @@ import {
   respond,
   type Trailers,
 } from "./grpc-transport.ts";
-import { encode, type HeaderField, makeDecoder } from "./hpack.ts";
+import { encode, type HeaderField, makeDecoder, MAX_HEADER_LIST_SIZE } from "./hpack.ts";
 
 /** The part of `cloudflare:sockets` this transport uses. */
 type Connect = (
@@ -99,6 +99,7 @@ const PRIORITY = 0x20;
 const SETTINGS_ENABLE_PUSH = 2;
 const SETTINGS_INITIAL_WINDOW_SIZE = 4;
 const SETTINGS_MAX_FRAME_SIZE = 5;
+const SETTINGS_MAX_HEADER_LIST_SIZE = 6;
 
 /** The largest flow-control window and the largest frame HTTP/2 allows. */
 const MAX_WINDOW = 0x7fffffff;
@@ -111,6 +112,8 @@ const DEFAULT_MAX_FRAME = 16_384;
 const RECEIVE_WINDOW = 1_048_576;
 /** Read octets are handed back to the server in steps of this size. */
 const WINDOW_STEP = 65_536;
+/** The most octets of HEADERS and CONTINUATION frames one header block may take. */
+const MAX_HEADER_BLOCK = 65_536;
 
 /** The one stream of a connection. Client streams are odd. */
 const STREAM = 1;
@@ -278,7 +281,9 @@ const exchange = (
     const chunks: Uint8Array[] = [];
 
     // A header block arriving over HEADERS and CONTINUATION frames.
-    let block: { readonly fragments: Uint8Array[]; readonly endStream: boolean } | undefined;
+    let block:
+      | { readonly fragments: Uint8Array[]; readonly endStream: boolean; octets: number }
+      | undefined;
     let buffered: Uint8Array<ArrayBufferLike> = new Uint8Array(0);
 
     // The first failure ends the stream, so there is never a second.
@@ -362,11 +367,16 @@ const exchange = (
             block = {
               fragments: [payload.subarray(start, end)],
               endStream: (flags & END_STREAM) !== 0,
+              octets: 9 + payload.length,
             };
             break;
           }
           case CONTINUATION: {
             if (block === undefined) return fail("CONTINUATION without a header block");
+            block.octets += 9 + payload.length;
+            if (block.octets > MAX_HEADER_BLOCK) {
+              return fail(`a header block exceeds ${MAX_HEADER_BLOCK} octets`);
+            }
             block.fragments.push(payload);
             break;
           }
@@ -485,6 +495,7 @@ const exchange = (
           settings([
             [SETTINGS_ENABLE_PUSH, 0],
             [SETTINGS_INITIAL_WINDOW_SIZE, RECEIVE_WINDOW],
+            [SETTINGS_MAX_HEADER_LIST_SIZE, MAX_HEADER_LIST_SIZE],
           ]),
           frame(WINDOW_UPDATE, 0, 0, uint32Payload(RECEIVE_WINDOW - DEFAULT_WINDOW)),
           ...headerFrames(encode(fields), body.length === 0),
