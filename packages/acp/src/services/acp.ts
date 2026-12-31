@@ -3,8 +3,10 @@ import * as Duplex from "@distilled.cloud/core/duplex";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Effect from "effect/Effect";
+import type * as Redacted from "effect/Redacted";
 import type * as Stream from "effect/Stream";
 import { AcpProtocol, type AcpOpError, type AcpConnection } from "../protocol.ts";
+import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
@@ -371,7 +373,7 @@ export interface EnvVariable {
   /** The name of the environment variable. */
   name: string;
   /** The value to set for the environment variable. */
-  value: string;
+  value: Redacted.Redacted<string>;
   /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
   _meta?: EnvVariableMetaMap | null | undefined;
 }
@@ -847,7 +849,7 @@ export interface HttpHeader {
   /** The name of the HTTP header. */
   name: string;
   /** The value to set for the HTTP header. */
-  value: string;
+  value: Redacted.Redacted<string>;
   /** The _meta property is reserved by ACP to allow clients and agents to attach additional metadata to their interactions. Implementations MUST NOT make assumptions about values at these keys. See protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v1/extensibility) */
   _meta?: HttpHeaderMetaMap | null | undefined;
 }
@@ -2674,7 +2676,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          value: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
           _meta: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "EnvVariable" });
