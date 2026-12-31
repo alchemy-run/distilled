@@ -1,5 +1,7 @@
-// pnpm never re-resolves a tarball URL that has a lockfile entry, not even in `pnpm update`.
-import { readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const lockfile = new URL("../pnpm-lock.yaml", import.meta.url);
 const entry =
@@ -10,5 +12,17 @@ const found = before.match(entry)?.length ?? 0;
 if (found === 0) {
   throw new Error("pnpm-lock.yaml has no alchemy branch:main entry; did its format change?");
 }
-writeFileSync(lockfile, before.replace(entry, ""));
 console.log(`Resolving ${found} alchemy main builds again.`);
+
+// pnpm resolves a tarball URL only once: it reuses the lockfile entry, then its cache directory.
+writeFileSync(lockfile, before.replace(entry, ""));
+const cache = mkdtempSync(join(tmpdir(), "alchemy-main-"));
+const install = spawnSync("pnpm", ["install", "--fix-lockfile", ...process.argv.slice(2)], {
+  stdio: "inherit",
+  env: { ...process.env, XDG_CACHE_HOME: cache },
+});
+rmSync(cache, { recursive: true, force: true });
+if (install.status !== 0) {
+  writeFileSync(lockfile, before);
+  process.exit(install.status ?? 1);
+}
