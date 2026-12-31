@@ -8502,7 +8502,7 @@ function __c0(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          apiKey: S.String,
+          apiKey: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
         }),
       ).annotate({ identifier: "LoginAccountParamsCase0" });
@@ -8524,7 +8524,7 @@ function __c0(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.String,
+          accessToken: S.String.pipe(T.SensitiveValue({})),
           chatgptAccountId: S.String,
           chatgptPlanType: S.optional(S.NullOr(S.String)),
           type: S.String,
@@ -8533,7 +8533,7 @@ function __c0(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          apiKey: S.String,
+          apiKey: S.String.pipe(T.SensitiveValue({})),
           providerId: S.optional(S.NullOr(S.String)),
           region: S.String,
           type: S.String,
@@ -8542,11 +8542,11 @@ function __c0(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.String,
+          accessKeyId: S.String.pipe(T.SensitiveValue({})),
           providerId: S.optional(S.NullOr(S.String)),
           region: S.String,
-          secretAccessKey: S.String,
-          sessionToken: S.optional(S.NullOr(S.String)),
+          secretAccessKey: S.String.pipe(T.SensitiveValue({})),
+          sessionToken: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           type: S.String,
         }),
       ).annotate({ identifier: "LoginAccountParamsCase5" });
@@ -9120,7 +9120,7 @@ function __c2(j: number): any {
     case 31:
       return S.suspend(() =>
         S.Struct({
-          token: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "AttestationGenerateResponse" });
   }
@@ -9145,7 +9145,7 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.String,
+          accessToken: S.String.pipe(T.SensitiveValue({})),
           chatgptAccountId: S.String,
           chatgptPlanType: S.optional(S.NullOr(S.String)),
         }),
@@ -9746,7 +9746,9 @@ function __c5(j: number): any {
         S.Struct({
           ca_certificate: S.optional(S.NullOr(S.String).pipe(T.Body("ca-certificate"))),
           client_certificate: S.optional(S.NullOr(S.String).pipe(T.Body("client-certificate"))),
-          client_private_key: S.optional(S.NullOr(S.String).pipe(T.Body("client-private-key"))),
+          client_private_key: S.optional(
+            S.NullOr(S.String).pipe(T.Body("client-private-key"), T.SensitiveValue({})),
+          ),
         }),
       ).annotate({ identifier: "OtelTlsConfig" });
     case 23:
@@ -10457,7 +10459,7 @@ function __c8(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          cancellationToken: S.optional(S.NullOr(S.String)),
+          cancellationToken: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           query: S.String,
           roots: __S(64, __c2, 0),
         }),
