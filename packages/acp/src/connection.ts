@@ -44,6 +44,7 @@ export const connect = <R = never>({
             new AcpConnectionError({ message: "the connection to the agent failed", cause }),
         }),
         onInvalid: onUnreadable,
+        skipInvalidEvents: true,
         onClosed: () => new AcpConnectionError({ message: "the agent closed the connection" }),
         onOverflow: (type) =>
           new AcpConnectionError({ message: `${type} messages were not read fast enough` }),

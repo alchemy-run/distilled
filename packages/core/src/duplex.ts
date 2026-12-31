@@ -36,7 +36,7 @@ import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { unwrapRedactedDeep } from "./plain-values.ts";
 import { mapKeys, matchTypedError } from "./protocol-http.ts";
-import { checkResponse } from "./response-validation.ts";
+import { checkResponse, type SchemaMismatch, withholdActual } from "./response-validation.ts";
 import * as Lite from "./schema-lite-typed.ts";
 import { wrapSensitive } from "./sensitive.ts";
 import { closeOf, type Frame } from "./websocket.ts";
@@ -218,6 +218,12 @@ export interface OpenOptions<E, R> {
   readonly eventBuffer?: number;
   /** Ends the connection when an event stream overflows. @default false: only that stream fails */
   readonly closeOnOverflow?: boolean;
+  /**
+   * An event that does not match its schema is logged, without the value it
+   * had, and skipped.
+   * @default false: it fails its stream
+   */
+  readonly skipInvalidEvents?: boolean;
   /** The id of the n-th request, counted from 1. @default n */
   readonly requestId?: (n: number) => MessageId;
 }
@@ -243,7 +249,7 @@ const decode = <E>(
   schema: SchemaLike,
   type: string,
   body: unknown,
-  onInvalid: (invalid: InvalidMessage) => E,
+  onInvalid: (invalid: InvalidMessage & { readonly cause: SchemaMismatch }) => E,
 ): Effect.Effect<unknown, E> =>
   Effect.withFiber((fiber) => {
     const value = mapKeys(schema.ast, body, "decode", undefined, true);
@@ -432,16 +438,25 @@ export const open = <E, R = never>(
     const onEvent = (method: string, payload: unknown): Effect.Effect<void, E> => {
       const event = events.get(method);
       if (event === undefined) return Effect.void;
-      return Effect.matchEffect(decode(event.input, method, payload, onInvalid), {
-        onFailure: (error) => Queue.fail(event.queue, error),
-        onSuccess: (value) => {
-          if (!Queue.isFullUnsafe(event.queue)) return Queue.offer(event.queue, value);
-          const error = options.onOverflow(method);
-          return options.closeOnOverflow === true
-            ? Effect.fail(error)
-            : Queue.fail(event.queue, error);
+      return Effect.matchEffect(
+        decode(event.input, method, payload, (invalid) => invalid),
+        {
+          onFailure: (invalid) =>
+            options.skipInvalidEvents === true
+              ? Effect.logWarning(
+                  `Skipped a ${method} message that does not match its schema`,
+                  withholdActual(invalid.cause),
+                )
+              : Queue.fail(event.queue, onInvalid(invalid)),
+          onSuccess: (value) => {
+            if (!Queue.isFullUnsafe(event.queue)) return Queue.offer(event.queue, value);
+            const error = options.onOverflow(method);
+            return options.closeOnOverflow === true
+              ? Effect.fail(error)
+              : Queue.fail(event.queue, error);
+          },
         },
-      }).pipe(Effect.asVoid);
+      ).pipe(Effect.asVoid);
     };
 
     const dispatch = (message: IncomingMessage<E>): Effect.Effect<void, E> => {

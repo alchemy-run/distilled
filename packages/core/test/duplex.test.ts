@@ -69,6 +69,7 @@ const connectPeer = Effect.fn(function* (
     readonly handlers?: Duplex.Handlers;
     readonly eventBuffer?: number;
     readonly closeOnOverflow?: boolean;
+    readonly skipInvalidEvents?: boolean;
   } = {},
 ) {
   const sent = yield* Queue.unbounded<string>();
@@ -343,6 +344,26 @@ describe("failures are typed", () => {
         expect((yield* next).method).toBe("session/cancel");
       }),
     ));
+
+  test("an event that does not match its schema is logged and skipped when asked", async () => {
+    const logged: unknown[] = [];
+    const logger = Logger.make(({ message }) => logged.push(message));
+    await strict(
+      Effect.gen(function* () {
+        const { on, say, hangUp } = yield* connectPeer({ skipInvalidEvents: true });
+        yield* say({ method: "session/update", params: { text: "one" } });
+        yield* say({ method: "session/update", params: { text: 1234 } });
+        yield* say({ method: "session/update", params: { text: "two" } });
+        yield* hangUp;
+        expect(yield* on(Stream.runCollect(updates()))).toEqual([{ text: "one" }, { text: "two" }]);
+      }).pipe(Effect.provide(Logger.layer([logger]))),
+    );
+    expect(logged).toEqual([
+      ["Skipped a session/update message that does not match its schema", expect.any(Error)],
+    ]);
+    expect(String(logged)).toContain("[REDACTED]");
+    expect(String(logged)).not.toContain("1234");
+  });
 
   test("an unreadable frame fails the waiting requests and keeps the connection", () =>
     scoped(
