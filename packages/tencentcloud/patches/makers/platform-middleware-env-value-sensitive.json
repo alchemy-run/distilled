@@ -1,0 +1,10 @@
+{
+  "description": "`PlatformMiddlewareEnvItem.Value` carries the plaintext of a secret when `IsSecret` is true: Tencent describes `IsSecret` as \"是否加密存储\" (whether to store it encrypted) and says `Value` is required when an encrypted variable is created, in tccli/services/makers/v20261113/api.json. The converter's name rule does not match `Value`, so the mark is added here.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tencentcloud.makers#PlatformMiddlewareEnvItem/members/Value/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -75,6 +75,7 @@ export interface CreateAgentInstanceResponse {
 export interface Attachments {
   CosKey?: string | undefined;
   MimeType?: string | undefined;
+  FileName?: string | undefined;
 }
 export type AttachmentsList = Array<Attachments>;
 export interface CreateChatCompletionRequest {
@@ -1475,6 +1476,7 @@ function __c17(j: number): any {
         S.Struct({
           CosKey: S.optional(S.String),
           MimeType: S.optional(S.String),
+          FileName: S.optional(S.String),
         }),
       ).annotate({ identifier: "Attachments" });
     case 1:
