@@ -801,12 +801,18 @@ export interface GoogleCloudRetailV2ConversationalSearchResponse {
     | GoogleCloudRetailV2ConversationalSearchResponseConversationalFilteringResult
     | undefined;
 }
+export type GoogleCloudRetailV2ConversationalSearchResponseList =
+  Array<GoogleCloudRetailV2ConversationalSearchResponse>;
+export type ConversationalSearchProjectsLocationsCatalogsPlacementsResponse =
+  GoogleCloudRetailV2ConversationalSearchResponseList;
 export interface ConversationalSearchProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2ConversationalSearchRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The resource name of the search engine placement, such as `projects/*\/locations/global/catalogs/default_catalog/placements/default_search` or `projects/*\/locations/global/catalogs/default_catalog/servingConfigs/default_serving_config` This field is used to identify the serving config name and the set of models that will be used to make the search. */
   placement: string;
 }
+export type ConversationalSearchProjectsLocationsCatalogsServingConfigsResponse =
+  GoogleCloudRetailV2ConversationalSearchResponseList;
 export type GoogleCloudRetailV2ProductList = Array<GoogleCloudRetailV2Product>;
 /** An intended audience of the Product for whom it's sold. */
 export interface GoogleCloudRetailV2Audience {
@@ -2741,25 +2747,33 @@ export type ConversationalSearchProjectsLocationsCatalogsPlacementsError =
   | RetailDataUseTermsNotAccepted
   | GcpOpError;
 /** Performs a conversational search. This feature is only available for users who have Conversational Search enabled. */
-export const conversationalSearchProjectsLocationsCatalogsPlacements: API.OperationMethod<
+export const conversationalSearchProjectsLocationsCatalogsPlacements: API.StreamableOperationMethod<
   ConversationalSearchProjectsLocationsCatalogsPlacementsRequest,
-  GoogleCloudRetailV2ConversationalSearchResponse,
+  ConversationalSearchProjectsLocationsCatalogsPlacementsResponse,
   ConversationalSearchProjectsLocationsCatalogsPlacementsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRetailV2ConversationalSearchResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     64,
     __c2,
     0,
   ) as any as S.Schema<ConversationalSearchProjectsLocationsCatalogsPlacementsRequest>,
-  output: __S(106, __c3, 10) as any as S.Schema<GoogleCloudRetailV2ConversationalSearchResponse>,
+  output: __S(
+    108,
+    __c3,
+    12,
+  ) as any as S.Schema<ConversationalSearchProjectsLocationsCatalogsPlacementsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, RetailDataUseTermsNotAccepted],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(106, __c3, 10),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "ConversationalSearchProjectsLocationsCatalogsPlacements",
-}));
+})) as any;
 
 export type ConversationalSearchProjectsLocationsCatalogsServingConfigsError =
   | NotFound
@@ -2769,25 +2783,33 @@ export type ConversationalSearchProjectsLocationsCatalogsServingConfigsError =
   | RetailDataUseTermsNotAccepted
   | GcpOpError;
 /** Performs a conversational search. This feature is only available for users who have Conversational Search enabled. */
-export const conversationalSearchProjectsLocationsCatalogsServingConfigs: API.OperationMethod<
+export const conversationalSearchProjectsLocationsCatalogsServingConfigs: API.StreamableOperationMethod<
   ConversationalSearchProjectsLocationsCatalogsServingConfigsRequest,
-  GoogleCloudRetailV2ConversationalSearchResponse,
+  ConversationalSearchProjectsLocationsCatalogsServingConfigsResponse,
   ConversationalSearchProjectsLocationsCatalogsServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRetailV2ConversationalSearchResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     224,
     __c7,
     0,
   ) as any as S.Schema<ConversationalSearchProjectsLocationsCatalogsServingConfigsRequest>,
-  output: __S(106, __c3, 10) as any as S.Schema<GoogleCloudRetailV2ConversationalSearchResponse>,
+  output: __S(
+    108,
+    __c3,
+    12,
+  ) as any as S.Schema<ConversationalSearchProjectsLocationsCatalogsServingConfigsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, RetailDataUseTermsNotAccepted],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(106, __c3, 10),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "ConversationalSearchProjectsLocationsCatalogsServingConfigs",
-}));
+})) as any;
 
 export type CreateProjectsLocationsCatalogsBranchesProductsError =
   | NotFound
@@ -4621,6 +4643,12 @@ function __c3(j: number): any {
           conversationalFilteringResult: S.optional(__S(105, __c3, 9)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2ConversationalSearchResponse" });
+    case 11:
+      return S.Array(__S(106, __c3, 10));
+    case 12:
+      return S.suspend(() => __S(107, __c3, 11).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ConversationalSearchProjectsLocationsCatalogsPlacementsResponse",
+      });
   }
 }
 function __c4(j: number): any {

@@ -269,6 +269,8 @@ export interface BatchGetDocumentsResponse {
   /** The transaction that was started as part of this request. Will only be set in the first response, and only if BatchGetDocumentsRequest.new_transaction was set in the request. */
   transaction?: string | undefined;
 }
+export type BatchGetDocumentsResponseList = Array<BatchGetDocumentsResponse>;
+export type BatchGetProjectsDatabasesDocumentsResponse = BatchGetDocumentsResponseList;
 export type FieldTransformSetToServerValueEnum = "SERVER_VALUE_UNSPECIFIED" | "REQUEST_TIME";
 /** A transformation of a field of the document. */
 export interface FieldTransform {
@@ -1113,6 +1115,8 @@ export interface RunQueryResponse {
   /** The transaction that was started as part of this request. Can only be set in the first response, and only if RunQueryRequest.new_transaction was set in the request. If set, no other fields will be set in this response. */
   transaction?: string | undefined;
 }
+export type RunQueryResponseList = Array<RunQueryResponse>;
+export type RunQueryProjectsDatabasesDocumentsResponse = RunQueryResponseList;
 /** The request for Firestore.Write. The first request creates a stream, or resumes an existing one from a token. When creating a new stream, the server replies with a response containing only an ID and a token, to use in the next request. When resuming a stream, the server first streams any responses later than the given token, then a response containing only an up-to-date token, to use in the next request. */
 export interface WriteRequest {
   /** The writes to apply. Always executed atomically and in order. This must be empty on the first request. This may be empty on the last request. This must not be empty on all other requests. */
@@ -1150,21 +1154,25 @@ export type BatchGetProjectsDatabasesDocumentsError =
   | Conflict
   | GcpOpError;
 /** Gets multiple documents. Documents returned by this method are not guaranteed to be returned in the same order that they were requested. */
-export const batchGetProjectsDatabasesDocuments: API.OperationMethod<
+export const batchGetProjectsDatabasesDocuments: API.StreamableOperationMethod<
   BatchGetProjectsDatabasesDocumentsRequest,
-  BatchGetDocumentsResponse,
+  BatchGetProjectsDatabasesDocumentsResponse,
   BatchGetProjectsDatabasesDocumentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  BatchGetDocumentsResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(369, __c23, 1) as any as S.Schema<BatchGetProjectsDatabasesDocumentsRequest>,
-  output: __S(370, __c23, 2) as any as S.Schema<BatchGetDocumentsResponse>,
+  output: __S(372, __c23, 4) as any as S.Schema<BatchGetProjectsDatabasesDocumentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(370, __c23, 2),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "BatchGetProjectsDatabasesDocuments",
-}));
+})) as any;
 
 export type BatchWriteProjectsDatabasesDocumentsError =
   | NotFound
@@ -1644,21 +1652,25 @@ export type RunQueryProjectsDatabasesDocumentsError =
   | Conflict
   | GcpOpError;
 /** Runs a query. */
-export const runQueryProjectsDatabasesDocuments: API.OperationMethod<
+export const runQueryProjectsDatabasesDocuments: API.StreamableOperationMethod<
   RunQueryProjectsDatabasesDocumentsRequest,
-  RunQueryResponse,
+  RunQueryProjectsDatabasesDocumentsResponse,
   RunQueryProjectsDatabasesDocumentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  RunQueryResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(337, __c21, 1) as any as S.Schema<RunQueryProjectsDatabasesDocumentsRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<RunQueryResponse>,
+  output: __S(340, __c21, 4) as any as S.Schema<RunQueryProjectsDatabasesDocumentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(338, __c21, 2),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "RunQueryProjectsDatabasesDocuments",
-}));
+})) as any;
 
 export type WriteProjectsDatabasesDocumentsError =
   | NotFound
@@ -2462,6 +2474,12 @@ function __c21(j: number): any {
           transaction: S.optional(S.String),
         }),
       ).annotate({ identifier: "RunQueryResponse" });
+    case 3:
+      return S.Array(__S(338, __c21, 2));
+    case 4:
+      return S.suspend(() => __S(339, __c21, 3).pipe(T.RawResponseRoot())).annotate({
+        identifier: "RunQueryProjectsDatabasesDocumentsResponse",
+      });
   }
 }
 function __c22(j: number): any {
@@ -2541,6 +2559,12 @@ function __c23(j: number): any {
           transaction: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchGetDocumentsResponse" });
+    case 3:
+      return S.Array(__S(370, __c23, 2));
+    case 4:
+      return S.suspend(() => __S(371, __c23, 3).pipe(T.RawResponseRoot())).annotate({
+        identifier: "BatchGetProjectsDatabasesDocumentsResponse",
+      });
   }
 }
 function __c24(j: number): any {

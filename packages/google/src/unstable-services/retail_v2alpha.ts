@@ -894,12 +894,18 @@ export interface GoogleCloudRetailV2alphaConversationalSearchResponse {
   /** The types Retail classifies the search query as. Supported values are: - "ORDER_SUPPORT" - "SIMPLE_PRODUCT_SEARCH" - "INTENT_REFINEMENT" - "PRODUCT_DETAILS" - "PRODUCT_COMPARISON" - "DEALS_AND_COUPONS" - "STORE_RELEVANT" - "BLOCKLISTED" - "BEST_PRODUCT" - "RETAIL_SUPPORT" - "DISABLED" */
   userQueryTypes?: StringList | undefined;
 }
+export type GoogleCloudRetailV2alphaConversationalSearchResponseList =
+  Array<GoogleCloudRetailV2alphaConversationalSearchResponse>;
+export type ConversationalSearchProjectsLocationsCatalogsPlacementsResponse =
+  GoogleCloudRetailV2alphaConversationalSearchResponseList;
 export interface ConversationalSearchProjectsLocationsCatalogsServingConfigsRequest extends GoogleCloudRetailV2alphaConversationalSearchRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The resource name of the search engine placement, such as `projects/*\/locations/global/catalogs/default_catalog/placements/default_search` or `projects/*\/locations/global/catalogs/default_catalog/servingConfigs/default_serving_config` This field is used to identify the serving config name and the set of models that will be used to make the search. */
   placement: string;
 }
+export type ConversationalSearchProjectsLocationsCatalogsServingConfigsResponse =
+  GoogleCloudRetailV2alphaConversationalSearchResponseList;
 export type GoogleCloudRetailV2alphaProductAvailabilityEnum =
   | "AVAILABILITY_UNSPECIFIED"
   | "IN_STOCK"
@@ -3279,29 +3285,33 @@ export type ConversationalSearchProjectsLocationsCatalogsPlacementsError =
   | Conflict
   | GcpOpError;
 /** Performs a conversational search. This feature is only available for users who have Conversational Search enabled. */
-export const conversationalSearchProjectsLocationsCatalogsPlacements: API.OperationMethod<
+export const conversationalSearchProjectsLocationsCatalogsPlacements: API.StreamableOperationMethod<
   ConversationalSearchProjectsLocationsCatalogsPlacementsRequest,
-  GoogleCloudRetailV2alphaConversationalSearchResponse,
+  ConversationalSearchProjectsLocationsCatalogsPlacementsResponse,
   ConversationalSearchProjectsLocationsCatalogsPlacementsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRetailV2alphaConversationalSearchResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     192,
     __c6,
     0,
   ) as any as S.Schema<ConversationalSearchProjectsLocationsCatalogsPlacementsRequest>,
   output: __S(
-    234,
+    236,
     __c7,
-    10,
-  ) as any as S.Schema<GoogleCloudRetailV2alphaConversationalSearchResponse>,
+    12,
+  ) as any as S.Schema<ConversationalSearchProjectsLocationsCatalogsPlacementsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(234, __c7, 10),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "ConversationalSearchProjectsLocationsCatalogsPlacements",
-}));
+})) as any;
 
 export type ConversationalSearchProjectsLocationsCatalogsServingConfigsError =
   | NotFound
@@ -3310,29 +3320,33 @@ export type ConversationalSearchProjectsLocationsCatalogsServingConfigsError =
   | Conflict
   | GcpOpError;
 /** Performs a conversational search. This feature is only available for users who have Conversational Search enabled. */
-export const conversationalSearchProjectsLocationsCatalogsServingConfigs: API.OperationMethod<
+export const conversationalSearchProjectsLocationsCatalogsServingConfigs: API.StreamableOperationMethod<
   ConversationalSearchProjectsLocationsCatalogsServingConfigsRequest,
-  GoogleCloudRetailV2alphaConversationalSearchResponse,
+  ConversationalSearchProjectsLocationsCatalogsServingConfigsResponse,
   ConversationalSearchProjectsLocationsCatalogsServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRetailV2alphaConversationalSearchResponse
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(
     352,
     __c11,
     0,
   ) as any as S.Schema<ConversationalSearchProjectsLocationsCatalogsServingConfigsRequest>,
   output: __S(
-    234,
+    236,
     __c7,
-    10,
-  ) as any as S.Schema<GoogleCloudRetailV2alphaConversationalSearchResponse>,
+    12,
+  ) as any as S.Schema<ConversationalSearchProjectsLocationsCatalogsServingConfigsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
+  framing: T.jsonArray,
+  items: __S(234, __c7, 10),
+  streamInput: {},
   telemetry: TELEMETRY,
   span: "ConversationalSearchProjectsLocationsCatalogsServingConfigs",
-}));
+})) as any;
 
 export type CreateProjectsLocationsCatalogsBranchesProductsError =
   | NotFound
@@ -5515,6 +5529,12 @@ function __c7(j: number): any {
           userQueryTypes: S.optional(__S(2208, __c69, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudRetailV2alphaConversationalSearchResponse" });
+    case 11:
+      return S.Array(__S(234, __c7, 10));
+    case 12:
+      return S.suspend(() => __S(235, __c7, 11).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ConversationalSearchProjectsLocationsCatalogsPlacementsResponse",
+      });
   }
 }
 function __c8(j: number): any {

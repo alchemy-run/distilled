@@ -450,6 +450,7 @@ const start = (
       });
 
     yield* Messages.tunnelFrames().pipe(
+      Stream.mapEffect(Effect.fromResult),
       Stream.runForEach(onFrame),
       send,
       Effect.catch((error: DestinationTunnelError) =>

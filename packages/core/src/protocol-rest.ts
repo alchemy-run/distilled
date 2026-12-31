@@ -58,6 +58,7 @@ import {
   matchTypedError,
   responseErrorFields,
   responseHeaderMembers,
+  uriTemplate,
   withResponseHeaders,
   type InvalidInput,
   type ResponseHeaderMember,
@@ -853,8 +854,9 @@ export const restProtocolMethods = <
       return withCredentials(context, (creds) => {
         const client = Context.get(context, HttpClient.HttpClient);
         return Effect.flatMap(requestFor(creds, input, op.inputAst, accept), (request) =>
-          Effect.flatMap(Send.send(context, client, request), (response) =>
-            receive(context, response),
+          Effect.flatMap(
+            Send.send(context, client, request, undefined, uriTemplate(op.inputAst)),
+            (response) => receive(context, response),
           ),
         );
       });

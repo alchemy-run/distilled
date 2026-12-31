@@ -3,6 +3,7 @@
  * HttpClient answers the token endpoint and Graph.
  */
 
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
@@ -10,7 +11,12 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
-import { fromClientSecret, GRAPH_SCOPE } from "../src/credentials.ts";
+import {
+  Credentials,
+  CredentialsFromEnv,
+  fromClientSecret,
+  GRAPH_SCOPE,
+} from "../src/credentials.ts";
 import * as Retry from "../src/retry.ts";
 import { listApplication } from "../src/services/graph/applications.ts";
 
@@ -100,6 +106,55 @@ describe("MicrosoftGraphProtocol", () => {
       ).pipe(Retry.none, Effect.provide(Layer.merge(fresh, layer))) as Effect.Effect<unknown>,
     );
     expect(calls.filter((c) => c.url.toString() === LOGIN)).toHaveLength(1);
+  });
+
+  test("CredentialsFromEnv mints per service principal, and builds of one share a token", async () => {
+    const requests: string[] = [];
+    const http = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.sync(() => {
+          requests.push(url.pathname);
+          return HttpClientResponse.fromWeb(
+            request,
+            new Response(
+              JSON.stringify({
+                token_type: "Bearer",
+                expires_in: 3599,
+                access_token: `token-of-${url.pathname.split("/")[1]}`,
+              }),
+            ),
+          );
+        }),
+      ),
+    );
+    const tokenFor = (tenant: string) =>
+      Effect.runPromise(
+        Effect.flatten(Credentials).pipe(
+          Effect.map((config) => Redacted.value(config.bearerToken)),
+          Effect.provide(
+            Layer.merge(
+              Layer.provide(
+                CredentialsFromEnv,
+                ConfigProvider.layer(
+                  ConfigProvider.fromEnv({
+                    env: {
+                      AZURE_TENANT_ID: tenant,
+                      AZURE_CLIENT_ID: "client-1",
+                      AZURE_CLIENT_SECRET: "s3cret",
+                    },
+                  }),
+                ),
+              ),
+              http,
+            ),
+          ),
+        ) as Effect.Effect<string>,
+      );
+    expect(await tokenFor("tenant-a")).toBe("token-of-tenant-a");
+    expect(await tokenFor("tenant-b")).toBe("token-of-tenant-b");
+    expect(await tokenFor("tenant-b")).toBe("token-of-tenant-b");
+    expect(requests).toEqual(["/tenant-a/oauth2/v2.0/token", "/tenant-b/oauth2/v2.0/token"]);
   });
 
   test("a nextLink off the Graph origin fails with InvalidInput and is never requested", async () => {

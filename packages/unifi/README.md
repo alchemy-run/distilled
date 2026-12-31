@@ -163,8 +163,9 @@ is a layer, and its messages are a `Stream`:
 import * as NodeSocket from "@effect/platform-node/NodeSocket";
 import * as ProtectSubscriptions from "@distilled.cloud/unifi/ProtectSubscriptions";
 
-// subscribeEvents: () => Stream<SubscribeEventsMessage, ProtectSubscriptionError, SubscribeEventsConnection>
+// subscribeEvents: () => Stream<Result<SubscribeEventsMessage, ProtectSubscriptionError>, ProtectSubscriptionError, SubscribeEventsConnection>
 const program = ProtectSubscriptions.subscribeEvents().pipe(
+  Stream.mapEffect(Effect.fromResult), // or handle a malformed message and go on
   Stream.runForEach((message) => Effect.log(message.type, message.item.type)), // "add", "ring"
   Effect.provide(ProtectSubscriptions.connectEvents()),
   Effect.provide([Unifi.CredentialsFromEnv, NodeSocket.layerWebSocketConstructor]),

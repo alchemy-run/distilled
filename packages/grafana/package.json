@@ -51,6 +51,12 @@
       "worker": "./src/protocol.ts",
       "default": "./lib/protocol.js"
     },
+    "./Namespace": {
+      "types": "./lib/namespace.d.ts",
+      "bun": "./src/namespace.ts",
+      "worker": "./src/namespace.ts",
+      "default": "./lib/namespace.js"
+    },
     "./Retry": {
       "types": "./lib/retry.d.ts",
       "bun": "./src/retry.ts",
