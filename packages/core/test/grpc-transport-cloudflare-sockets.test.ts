@@ -7,6 +7,7 @@ import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as Tracer from "effect/Tracer";
@@ -26,9 +27,33 @@ import { grpcProtocol } from "../src/protocol-grpc.ts";
 import * as S from "../src/schema.ts";
 import * as T from "../src/trait.ts";
 
+/** The reads of the next socket; without them, it reaches a real server over TCP. */
+const scripted = vi.hoisted(() => ({
+  reads: undefined as Uint8Array[] | undefined,
+  closes: 0,
+}));
+
 // workerd's `cloudflare:sockets`, over a plain TCP socket.
 vi.mock("cloudflare:sockets", () => ({
   connect: (address: { hostname: string; port: number }) => {
+    const reads = scripted.reads;
+    if (reads !== undefined) {
+      scripted.reads = undefined;
+      return {
+        readable: new ReadableStream<Uint8Array>(
+          {
+            pull: (controller) => {
+              const next = reads.shift();
+              if (next === undefined) return new Promise<void>(() => undefined);
+              controller.enqueue(next);
+            },
+          },
+          { highWaterMark: 0 },
+        ),
+        writable: new WritableStream<Uint8Array>(),
+        close: async () => void scripted.closes++,
+      };
+    }
     const socket = net.connect(address.port, address.hostname);
     return {
       readable: Readable.toWeb(socket) as ReadableStream<Uint8Array>,
@@ -191,5 +216,52 @@ describe("gRPC over cloudflare:sockets", () => {
     expect(Array.from(result.success as Iterable<{ index: number }>).map((r) => r.index)).toEqual([
       1, 2, 3, 4,
     ]);
+  });
+
+  describe("a server that never ends what it sends", () => {
+    const LIMIT = 65_536;
+    const chunkedHead = "HTTP/1.1 200 OK\r\ntransfer-encoding: chunked\r\n\r\n";
+
+    /** The body and trailers of a reply that arrives in `reads` and then hangs. */
+    const read = async (...reads: ReadonlyArray<string>) => {
+      scripted.reads = reads.map((part) => new TextEncoder().encode(part));
+      scripted.closes = 0;
+      const result = await Effect.runPromise(
+        CloudflareSockets.client.execute(HttpClientRequest.get("http://grpc.test/")).pipe(
+          Effect.flatMap((response) => Effect.all([response.text, trailersOf(response)])),
+          Effect.provideService(Tracer.DisablePropagation, true),
+          Effect.result,
+        ),
+      );
+      expect(scripted.closes).toBe(1);
+      if (Result.isSuccess(result)) return result.success;
+      const { _tag, cause } = result.failure.reason as { _tag: string; cause?: unknown };
+      return [_tag, (cause as Error).message];
+    };
+
+    // Each part with its terminator, split after every octet of it.
+    test.each([
+      ["response head", "HTTP/1.1 200 OK\r\ncontent-length: 1\r\nx-a: ", "", "\r\n\r\n", "b"],
+      ["chunk-size line", "1;", chunkedHead, "\r\n", "b\r\n0\r\n\r\n"],
+      ["trailer section", "x-a: ", `${chunkedHead}1\r\nb\r\n0\r\n`, "\r\n\r\n", ""],
+    ])(
+      "a %s of 65 536 octets is read, and one more is refused",
+      async (what, start, before, terminator, after) => {
+        const longest = start + "v".repeat(LIMIT - start.length);
+        for (let at = 0; at <= terminator.length; at++) {
+          const [body] = await read(
+            before + longest + terminator.slice(0, at),
+            terminator.slice(at) + after,
+          );
+          expect(body).toBe("b");
+        }
+        const refusal = [
+          what === "response head" ? "TransportError" : "DecodeError",
+          `the ${what} exceeds ${LIMIT} octets`,
+        ];
+        expect(await read(`${before}${longest}v${terminator}${after}`)).toEqual(refusal);
+        expect(await read(before + longest, "v".repeat(terminator.length))).toEqual(refusal);
+      },
+    );
   });
 });
