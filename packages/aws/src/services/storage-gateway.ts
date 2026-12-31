@@ -710,9 +710,9 @@ export interface DescribeGatewayInformationInput {
 export type GatewayId = string;
 export type GatewayState = string;
 export interface NetworkInterface {
-  Ipv4Address?: string | undefined;
-  MacAddress?: string | undefined;
-  Ipv6Address?: string | undefined;
+  Ipv4Address?: redacted.Redacted<string> | undefined;
+  MacAddress?: redacted.Redacted<string> | undefined;
+  Ipv6Address?: redacted.Redacted<string> | undefined;
 }
 export type GatewayNetworkInterfaces = NetworkInterface[];
 export type NextUpdateAvailabilityDate = string;
@@ -5483,9 +5483,9 @@ function __c49(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Ipv4Address: S.optional(S.String),
-          MacAddress: S.optional(S.String),
-          Ipv6Address: S.optional(S.String),
+          Ipv4Address: S.optional(SensitiveString),
+          MacAddress: S.optional(SensitiveString),
+          Ipv6Address: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "NetworkInterface" });
     case 2:

@@ -11,7 +11,7 @@ generator reads:
   service plus the `namespace.stdlib` messages they share.
 
 The module's one dependency, `buf.build/namespace/bazel` (Bazel's own proto2
-build-event protos), is not mirrored: `buf export --exclude-imports` drops it,
+build-event protos), is not mirrored: the registry's module archive leaves it out,
 and the only file that imports it (`integrations/bazel/v1beta/invocation_report.proto`)
 defines no service.
 

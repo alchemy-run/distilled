@@ -169,7 +169,7 @@ export type AccountAssociationName = string;
 export type AccountAssociationDescription = string;
 export type TagKey = string;
 export type TagValue = string;
-export type TagsMap = { [key: string]: string | undefined };
+export type TagsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type AuthMaterialName = string;
 export interface GeneralAuthorizationName {
   AuthMaterialName?: string | undefined;
@@ -179,7 +179,7 @@ export interface CreateAccountAssociationRequest {
   ConnectorDestinationId: string;
   Name?: string | undefined;
   Description?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   GeneralAuthorization?: GeneralAuthorizationName | undefined;
 }
 export type OAuthAuthorizationUrlOutput = redacted.Redacted<string>;
@@ -271,7 +271,7 @@ export type CredentialLockerName = redacted.Redacted<string>;
 export interface CreateCredentialLockerRequest {
   Name?: redacted.Redacted<string> | undefined;
   ClientToken?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type CredentialLockerId = string;
 export type CredentialLockerArn = string;
@@ -293,7 +293,7 @@ export interface CreateDestinationRequest {
   RoleArn: string;
   ClientToken?: string | undefined;
   Description?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CreateDestinationResponse {
   Name?: string | undefined;
@@ -401,7 +401,7 @@ export interface CreateManagedThingRequest {
   Capabilities?: string | undefined;
   ClientToken?: string | undefined;
   Classification?: redacted.Redacted<string> | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   MetaData?: { [key: string]: string | undefined } | undefined;
 }
 export type ManagedThingId = string;
@@ -429,7 +429,7 @@ export interface CreateNotificationConfigurationRequest {
   EventType: EventType;
   DestinationName: string;
   ClientToken?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CreateNotificationConfigurationResponse {
   EventType?: EventType | undefined;
@@ -484,7 +484,7 @@ export interface CreateOtaTaskRequest {
   ClientToken?: string | undefined;
   OtaSchedulingConfig?: OtaTaskSchedulingConfig | undefined;
   OtaTaskExecutionRetryConfig?: OtaTaskExecutionRetryConfig | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type OtaTaskId = string;
 export type OtaTaskArn = string;
@@ -554,7 +554,7 @@ export interface CreateProvisioningProfileRequest {
   ClaimCertificate?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   ClientToken?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type ProvisioningProfileArn = string;
 export type ProvisioningProfileId = string;
@@ -638,7 +638,7 @@ export interface GetAccountAssociationResponse {
   Description?: string | undefined;
   Arn?: string | undefined;
   OAuthAuthorizationUrl: redacted.Redacted<string>;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   GeneralAuthorization?: GeneralAuthorizationName | undefined;
 }
 export interface GetCloudConnectorRequest {
@@ -675,7 +675,7 @@ export interface GetCredentialLockerResponse {
   Arn?: string | undefined;
   Name?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetCustomEndpointRequest {}
 export type EndpointAddress = string;
@@ -717,7 +717,7 @@ export interface GetDestinationResponse {
   RoleArn?: string | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type DeviceDiscoveryId = string;
 export interface GetDeviceDiscoveryRequest {
@@ -750,7 +750,7 @@ export interface GetDeviceDiscoveryResponse {
   ConnectorAssociationId?: string | undefined;
   AccountAssociationId?: string | undefined;
   FinishedAt?: Date | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetEventLogConfigurationRequest {
   Id: string;
@@ -818,7 +818,7 @@ export interface GetManagedThingResponse {
   ActivatedAt?: Date | undefined;
   HubNetworkMode?: HubNetworkMode | undefined;
   MetaData?: { [key: string]: string | undefined } | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   WiFiSimpleSetupConfiguration?: WiFiSimpleSetupConfiguration | undefined;
 }
 export interface GetManagedThingCapabilitiesRequest {
@@ -900,7 +900,7 @@ export interface GetNotificationConfigurationResponse {
   DestinationName?: string | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetOtaTaskRequest {
   Identifier: string;
@@ -941,7 +941,7 @@ export interface GetOtaTaskResponse {
   OtaSchedulingConfig?: OtaTaskSchedulingConfig | undefined;
   OtaTaskExecutionRetryConfig?: OtaTaskExecutionRetryConfig | undefined;
   Status?: OtaStatus | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetOtaTaskConfigurationRequest {
   Identifier: string;
@@ -963,7 +963,7 @@ export interface GetProvisioningProfileResponse {
   Id?: string | undefined;
   Status?: ProvisioningProfileStatus | undefined;
   ClaimCertificate?: redacted.Redacted<string> | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetRuntimeLogConfigurationRequest {
   ManagedThingId: string;
@@ -1350,7 +1350,7 @@ export interface ListTagsForResourceRequest {
   ResourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface PutDefaultEncryptionConfigurationRequest {
   encryptionType: EncryptionType;
@@ -1544,7 +1544,7 @@ export interface StartDeviceDiscoveryRequest {
   AuthenticationMaterial?: redacted.Redacted<string> | undefined;
   AuthenticationMaterialType?: DiscoveryAuthMaterialType | undefined;
   ClientToken?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ConnectorDeviceIdList?: redacted.Redacted<string>[] | undefined;
   Protocol?: ProtocolType | undefined;
   EndDeviceIdentifier?: string | undefined;
@@ -1555,7 +1555,7 @@ export interface StartDeviceDiscoveryResponse {
 }
 export interface TagResourceRequest {
   ResourceArn: string;
-  Tags: { [key: string]: string | undefined };
+  Tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
 export type TagKeyList = string[];
@@ -1912,8 +1912,8 @@ export const createNotificationConfiguration: API.OperationMethod<
   CreateNotificationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateNotificationConfigurationRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<CreateNotificationConfigurationResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<CreateNotificationConfigurationRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<CreateNotificationConfigurationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1947,8 +1947,8 @@ export const createOtaTask: API.OperationMethod<
   CreateOtaTaskError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<CreateOtaTaskRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<CreateOtaTaskResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<CreateOtaTaskRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<CreateOtaTaskResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1982,8 +1982,8 @@ export const createOtaTaskConfiguration: API.OperationMethod<
   CreateOtaTaskConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<CreateOtaTaskConfigurationRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<CreateOtaTaskConfigurationResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<CreateOtaTaskConfigurationRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<CreateOtaTaskConfigurationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2018,8 +2018,8 @@ export const createProvisioningProfile: API.OperationMethod<
   CreateProvisioningProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<CreateProvisioningProfileRequest>,
-  output: __S(369, __c23, 1) as any as S.Schema<CreateProvisioningProfileResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<CreateProvisioningProfileRequest>,
+  output: __S(385, __c24, 1) as any as S.Schema<CreateProvisioningProfileResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2057,8 +2057,8 @@ export const deleteAccountAssociation: API.OperationMethod<
   DeleteAccountAssociationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DeleteAccountAssociationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteAccountAssociationResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DeleteAccountAssociationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteAccountAssociationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2092,8 +2092,8 @@ export const deleteCloudConnector: API.OperationMethod<
   DeleteCloudConnectorError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteCloudConnectorRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteCloudConnectorResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DeleteCloudConnectorRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteCloudConnectorResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2128,8 +2128,8 @@ export const deleteConnectorDestination: API.OperationMethod<
   DeleteConnectorDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeleteConnectorDestinationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteConnectorDestinationResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<DeleteConnectorDestinationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteConnectorDestinationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2164,8 +2164,8 @@ export const deleteCredentialLocker: API.OperationMethod<
   DeleteCredentialLockerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DeleteCredentialLockerRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteCredentialLockerResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<DeleteCredentialLockerRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteCredentialLockerResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2198,8 +2198,8 @@ export const deleteDestination: API.OperationMethod<
   DeleteDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DeleteDestinationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteDestinationResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<DeleteDestinationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteDestinationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2231,8 +2231,8 @@ export const deleteEventLogConfiguration: API.OperationMethod<
   DeleteEventLogConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DeleteEventLogConfigurationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteEventLogConfigurationResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<DeleteEventLogConfigurationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteEventLogConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2267,8 +2267,8 @@ export const deleteManagedThing: API.OperationMethod<
   DeleteManagedThingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<DeleteManagedThingRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteManagedThingResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DeleteManagedThingRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteManagedThingResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2303,8 +2303,8 @@ export const deleteNotificationConfiguration: API.OperationMethod<
   DeleteNotificationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<DeleteNotificationConfigurationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteNotificationConfigurationResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<DeleteNotificationConfigurationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteNotificationConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2337,8 +2337,8 @@ export const deleteOtaTask: API.OperationMethod<
   DeleteOtaTaskError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<DeleteOtaTaskRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteOtaTaskResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<DeleteOtaTaskRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteOtaTaskResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2371,8 +2371,8 @@ export const deleteOtaTaskConfiguration: API.OperationMethod<
   DeleteOtaTaskConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<DeleteOtaTaskConfigurationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteOtaTaskConfigurationResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<DeleteOtaTaskConfigurationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteOtaTaskConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2407,8 +2407,8 @@ export const deleteProvisioningProfile: API.OperationMethod<
   DeleteProvisioningProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<DeleteProvisioningProfileRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeleteProvisioningProfileResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<DeleteProvisioningProfileRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteProvisioningProfileResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2444,8 +2444,8 @@ export const deregisterAccountAssociation: API.OperationMethod<
   DeregisterAccountAssociationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<DeregisterAccountAssociationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<DeregisterAccountAssociationResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DeregisterAccountAssociationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeregisterAccountAssociationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2479,8 +2479,8 @@ export const getAccountAssociation: API.OperationMethod<
   GetAccountAssociationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<GetAccountAssociationRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<GetAccountAssociationResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetAccountAssociationRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<GetAccountAssociationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2513,8 +2513,8 @@ export const getCloudConnector: API.OperationMethod<
   GetCloudConnectorError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetCloudConnectorRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<GetCloudConnectorResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<GetCloudConnectorRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<GetCloudConnectorResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2546,8 +2546,8 @@ export const getConnectorDestination: API.OperationMethod<
   GetConnectorDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetConnectorDestinationRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<GetConnectorDestinationResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetConnectorDestinationRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<GetConnectorDestinationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2580,8 +2580,8 @@ export const getCredentialLocker: API.OperationMethod<
   GetCredentialLockerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<GetCredentialLockerRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<GetCredentialLockerResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetCredentialLockerRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<GetCredentialLockerResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2616,8 +2616,8 @@ export const getCustomEndpoint: API.OperationMethod<
   GetCustomEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetCustomEndpointRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<GetCustomEndpointResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetCustomEndpointRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetCustomEndpointResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2653,8 +2653,8 @@ export const getDefaultEncryptionConfiguration: API.OperationMethod<
   GetDefaultEncryptionConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetDefaultEncryptionConfigurationRequest>,
-  output: __S(722, __c45, 2) as any as S.Schema<GetDefaultEncryptionConfigurationResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<GetDefaultEncryptionConfigurationRequest>,
+  output: __S(738, __c46, 2) as any as S.Schema<GetDefaultEncryptionConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalFailureException,
@@ -2688,8 +2688,8 @@ export const getDestination: API.OperationMethod<
   GetDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetDestinationRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<GetDestinationResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<GetDestinationRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<GetDestinationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2723,8 +2723,8 @@ export const getDeviceDiscovery: API.OperationMethod<
   GetDeviceDiscoveryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<GetDeviceDiscoveryRequest>,
-  output: __S(753, __c47, 1) as any as S.Schema<GetDeviceDiscoveryResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<GetDeviceDiscoveryRequest>,
+  output: __S(769, __c48, 1) as any as S.Schema<GetDeviceDiscoveryResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2758,8 +2758,8 @@ export const getEventLogConfiguration: API.OperationMethod<
   GetEventLogConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<GetEventLogConfigurationRequest>,
-  output: __S(784, __c49, 0) as any as S.Schema<GetEventLogConfigurationResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<GetEventLogConfigurationRequest>,
+  output: __S(800, __c50, 0) as any as S.Schema<GetEventLogConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2792,8 +2792,8 @@ export const getHubConfiguration: API.OperationMethod<
   GetHubConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetHubConfigurationRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<GetHubConfigurationResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<GetHubConfigurationRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<GetHubConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2828,8 +2828,8 @@ export const getManagedThing: API.OperationMethod<
   GetManagedThingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<GetManagedThingRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<GetManagedThingResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<GetManagedThingRequest>,
+  output: __S(833, __c52, 1) as any as S.Schema<GetManagedThingResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2865,8 +2865,8 @@ export const getManagedThingCapabilities: API.OperationMethod<
   GetManagedThingCapabilitiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<GetManagedThingCapabilitiesRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<GetManagedThingCapabilitiesResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<GetManagedThingCapabilitiesRequest>,
+  output: __S(849, __c53, 1) as any as S.Schema<GetManagedThingCapabilitiesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2902,8 +2902,8 @@ export const getManagedThingCertificate: API.OperationMethod<
   GetManagedThingCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<GetManagedThingCertificateRequest>,
-  output: __S(849, __c53, 1) as any as S.Schema<GetManagedThingCertificateResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<GetManagedThingCertificateRequest>,
+  output: __S(865, __c54, 1) as any as S.Schema<GetManagedThingCertificateResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2939,8 +2939,8 @@ export const getManagedThingConnectivityData: API.OperationMethod<
   GetManagedThingConnectivityDataError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<GetManagedThingConnectivityDataRequest>,
-  output: __S(865, __c54, 1) as any as S.Schema<GetManagedThingConnectivityDataResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<GetManagedThingConnectivityDataRequest>,
+  output: __S(881, __c55, 1) as any as S.Schema<GetManagedThingConnectivityDataResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2978,8 +2978,8 @@ export const getManagedThingMetaData: API.OperationMethod<
   GetManagedThingMetaDataError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<GetManagedThingMetaDataRequest>,
-  output: __S(881, __c55, 1) as any as S.Schema<GetManagedThingMetaDataResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<GetManagedThingMetaDataRequest>,
+  output: __S(897, __c56, 1) as any as S.Schema<GetManagedThingMetaDataResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3015,8 +3015,8 @@ export const getManagedThingState: API.OperationMethod<
   GetManagedThingStateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<GetManagedThingStateRequest>,
-  output: __S(901, __c56, 5) as any as S.Schema<GetManagedThingStateResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<GetManagedThingStateRequest>,
+  output: __S(917, __c57, 5) as any as S.Schema<GetManagedThingStateResponse>,
   errors: [
     AccessDeniedException,
     InternalFailureException,
@@ -3050,8 +3050,8 @@ export const getNotificationConfiguration: API.OperationMethod<
   GetNotificationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<GetNotificationConfigurationRequest>,
-  output: __S(913, __c57, 1) as any as S.Schema<GetNotificationConfigurationResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<GetNotificationConfigurationRequest>,
+  output: __S(929, __c58, 1) as any as S.Schema<GetNotificationConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3083,8 +3083,8 @@ export const getOtaTask: API.OperationMethod<
   GetOtaTaskError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<GetOtaTaskRequest>,
-  output: __S(930, __c58, 2) as any as S.Schema<GetOtaTaskResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<GetOtaTaskRequest>,
+  output: __S(946, __c59, 2) as any as S.Schema<GetOtaTaskResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3116,8 +3116,8 @@ export const getOtaTaskConfiguration: API.OperationMethod<
   GetOtaTaskConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<GetOtaTaskConfigurationRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<GetOtaTaskConfigurationResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<GetOtaTaskConfigurationRequest>,
+  output: __S(961, __c60, 1) as any as S.Schema<GetOtaTaskConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3151,8 +3151,8 @@ export const getProvisioningProfile: API.OperationMethod<
   GetProvisioningProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<GetProvisioningProfileRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<GetProvisioningProfileResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<GetProvisioningProfileRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<GetProvisioningProfileResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3186,8 +3186,8 @@ export const getRuntimeLogConfiguration: API.OperationMethod<
   GetRuntimeLogConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<GetRuntimeLogConfigurationRequest>,
-  output: __S(977, __c61, 1) as any as S.Schema<GetRuntimeLogConfigurationResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<GetRuntimeLogConfigurationRequest>,
+  output: __S(993, __c62, 1) as any as S.Schema<GetRuntimeLogConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3221,8 +3221,8 @@ export const getSchemaVersion: API.OperationMethod<
   GetSchemaVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<GetSchemaVersionRequest>,
-  output: __S(1009, __c63, 1) as any as S.Schema<GetSchemaVersionResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<GetSchemaVersionRequest>,
+  output: __S(1025, __c64, 1) as any as S.Schema<GetSchemaVersionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3257,8 +3257,8 @@ export const listAccountAssociations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AccountAssociationItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<ListAccountAssociationsRequest>,
-  output: __S(1027, __c64, 3) as any as S.Schema<ListAccountAssociationsResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<ListAccountAssociationsRequest>,
+  output: __S(1043, __c65, 3) as any as S.Schema<ListAccountAssociationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3296,8 +3296,8 @@ export const listCloudConnectors: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ConnectorItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<ListCloudConnectorsRequest>,
-  output: __S(1042, __c65, 2) as any as S.Schema<ListCloudConnectorsResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<ListCloudConnectorsRequest>,
+  output: __S(1058, __c66, 2) as any as S.Schema<ListCloudConnectorsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3334,8 +3334,8 @@ export const listConnectorDestinations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ConnectorDestinationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<ListConnectorDestinationsRequest>,
-  output: __S(1059, __c66, 3) as any as S.Schema<ListConnectorDestinationsResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<ListConnectorDestinationsRequest>,
+  output: __S(1075, __c67, 3) as any as S.Schema<ListConnectorDestinationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3373,8 +3373,8 @@ export const listCredentialLockers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CredentialLockerSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<ListCredentialLockersRequest>,
-  output: __S(1075, __c67, 3) as any as S.Schema<ListCredentialLockersResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<ListCredentialLockersRequest>,
+  output: __S(1091, __c68, 3) as any as S.Schema<ListCredentialLockersResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3412,8 +3412,8 @@ export const listDestinations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DestinationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<ListDestinationsRequest>,
-  output: __S(1091, __c68, 3) as any as S.Schema<ListDestinationsResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<ListDestinationsRequest>,
+  output: __S(1107, __c69, 3) as any as S.Schema<ListDestinationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3452,8 +3452,8 @@ export const listDeviceDiscoveries: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DeviceDiscoverySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<ListDeviceDiscoveriesRequest>,
-  output: __S(1107, __c69, 3) as any as S.Schema<ListDeviceDiscoveriesResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<ListDeviceDiscoveriesRequest>,
+  output: __S(1123, __c70, 3) as any as S.Schema<ListDeviceDiscoveriesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3495,8 +3495,8 @@ export const listDiscoveredDevices: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DiscoveredDeviceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<ListDiscoveredDevicesRequest>,
-  output: __S(1123, __c70, 3) as any as S.Schema<ListDiscoveredDevicesResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<ListDiscoveredDevicesRequest>,
+  output: __S(1139, __c71, 3) as any as S.Schema<ListDiscoveredDevicesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3536,8 +3536,8 @@ export const listEventLogConfigurations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   EventLogConfigurationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<ListEventLogConfigurationsRequest>,
-  output: __S(1138, __c71, 2) as any as S.Schema<ListEventLogConfigurationsResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<ListEventLogConfigurationsRequest>,
+  output: __S(1154, __c72, 2) as any as S.Schema<ListEventLogConfigurationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3574,8 +3574,8 @@ export const listManagedThingAccountAssociations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ManagedThingAssociation
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<ListManagedThingAccountAssociationsRequest>,
-  output: __S(1155, __c72, 3) as any as S.Schema<ListManagedThingAccountAssociationsResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<ListManagedThingAccountAssociationsRequest>,
+  output: __S(1171, __c73, 3) as any as S.Schema<ListManagedThingAccountAssociationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3614,8 +3614,8 @@ export const listManagedThings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ManagedThingSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<ListManagedThingsRequest>,
-  output: __S(1171, __c73, 3) as any as S.Schema<ListManagedThingsResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<ListManagedThingsRequest>,
+  output: __S(1187, __c74, 3) as any as S.Schema<ListManagedThingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3657,8 +3657,8 @@ export const listManagedThingSchemas: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ManagedThingSchemaListItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<ListManagedThingSchemasRequest>,
-  output: __S(1187, __c74, 3) as any as S.Schema<ListManagedThingSchemasResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<ListManagedThingSchemasRequest>,
+  output: __S(1203, __c75, 3) as any as S.Schema<ListManagedThingSchemasResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3698,8 +3698,8 @@ export const listNotificationConfigurations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   NotificationConfigurationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<ListNotificationConfigurationsRequest>,
-  output: __S(1203, __c75, 3) as any as S.Schema<ListNotificationConfigurationsResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<ListNotificationConfigurationsRequest>,
+  output: __S(1219, __c76, 3) as any as S.Schema<ListNotificationConfigurationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3736,8 +3736,8 @@ export const listOtaTaskConfigurations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   OtaTaskConfigurationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<ListOtaTaskConfigurationsRequest>,
-  output: __S(1219, __c76, 3) as any as S.Schema<ListOtaTaskConfigurationsResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<ListOtaTaskConfigurationsRequest>,
+  output: __S(1235, __c77, 3) as any as S.Schema<ListOtaTaskConfigurationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3775,8 +3775,8 @@ export const listOtaTaskExecutions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   OtaTaskExecutionSummaries
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<ListOtaTaskExecutionsRequest>,
-  output: __S(1236, __c77, 4) as any as S.Schema<ListOtaTaskExecutionsResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<ListOtaTaskExecutionsRequest>,
+  output: __S(1252, __c78, 4) as any as S.Schema<ListOtaTaskExecutionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3815,8 +3815,8 @@ export const listOtaTasks: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   OtaTaskSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<ListOtaTasksRequest>,
-  output: __S(1251, __c78, 3) as any as S.Schema<ListOtaTasksResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<ListOtaTasksRequest>,
+  output: __S(1267, __c79, 3) as any as S.Schema<ListOtaTasksResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3856,8 +3856,8 @@ export const listProvisioningProfiles: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ProvisioningProfileSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<ListProvisioningProfilesRequest>,
-  output: __S(1267, __c79, 3) as any as S.Schema<ListProvisioningProfilesResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<ListProvisioningProfilesRequest>,
+  output: __S(1283, __c80, 3) as any as S.Schema<ListProvisioningProfilesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3898,8 +3898,8 @@ export const listSchemaVersions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SchemaVersionListItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<ListSchemaVersionsRequest>,
-  output: __S(1283, __c80, 3) as any as S.Schema<ListSchemaVersionsResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<ListSchemaVersionsRequest>,
+  output: __S(1299, __c81, 3) as any as S.Schema<ListSchemaVersionsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3937,8 +3937,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(1297, __c81, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(1313, __c82, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     InvalidRequestException,
     ResourceNotFoundException,
@@ -3971,8 +3971,8 @@ export const putDefaultEncryptionConfiguration: API.OperationMethod<
   PutDefaultEncryptionConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<PutDefaultEncryptionConfigurationRequest>,
-  output: __S(722, __c45, 2) as any as S.Schema<PutDefaultEncryptionConfigurationResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<PutDefaultEncryptionConfigurationRequest>,
+  output: __S(738, __c46, 2) as any as S.Schema<PutDefaultEncryptionConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalFailureException,
@@ -4007,8 +4007,8 @@ export const putHubConfiguration: API.OperationMethod<
   PutHubConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<PutHubConfigurationRequest>,
-  output: __S(1329, __c83, 1) as any as S.Schema<PutHubConfigurationResponse>,
+  input: __S(1344, __c84, 0) as any as S.Schema<PutHubConfigurationRequest>,
+  output: __S(1345, __c84, 1) as any as S.Schema<PutHubConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4041,8 +4041,8 @@ export const putRuntimeLogConfiguration: API.OperationMethod<
   PutRuntimeLogConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<PutRuntimeLogConfigurationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<PutRuntimeLogConfigurationResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<PutRuntimeLogConfigurationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<PutRuntimeLogConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4075,8 +4075,8 @@ export const registerAccountAssociation: API.OperationMethod<
   RegisterAccountAssociationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<RegisterAccountAssociationRequest>,
-  output: __S(1361, __c85, 1) as any as S.Schema<RegisterAccountAssociationResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<RegisterAccountAssociationRequest>,
+  output: __S(1377, __c86, 1) as any as S.Schema<RegisterAccountAssociationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4111,8 +4111,8 @@ export const registerCustomEndpoint: API.OperationMethod<
   RegisterCustomEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<RegisterCustomEndpointRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<RegisterCustomEndpointResponse>,
+  input: __S(1392, __c87, 0) as any as S.Schema<RegisterCustomEndpointRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<RegisterCustomEndpointResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4146,8 +4146,8 @@ export const resetRuntimeLogConfiguration: API.OperationMethod<
   ResetRuntimeLogConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<ResetRuntimeLogConfigurationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<ResetRuntimeLogConfigurationResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<ResetRuntimeLogConfigurationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<ResetRuntimeLogConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4180,8 +4180,8 @@ export const sendConnectorEvent: API.OperationMethod<
   SendConnectorEventError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1421, __c88, 13) as any as S.Schema<SendConnectorEventRequest>,
-  output: __S(1422, __c88, 14) as any as S.Schema<SendConnectorEventResponse>,
+  input: __S(1437, __c89, 13) as any as S.Schema<SendConnectorEventRequest>,
+  output: __S(1438, __c89, 14) as any as S.Schema<SendConnectorEventResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4216,8 +4216,8 @@ export const sendManagedThingCommand: API.OperationMethod<
   SendManagedThingCommandError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1430, __c89, 6) as any as S.Schema<SendManagedThingCommandRequest>,
-  output: __S(1431, __c89, 7) as any as S.Schema<SendManagedThingCommandResponse>,
+  input: __S(1446, __c90, 6) as any as S.Schema<SendManagedThingCommandRequest>,
+  output: __S(1447, __c90, 7) as any as S.Schema<SendManagedThingCommandResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4253,8 +4253,8 @@ export const startAccountAssociationRefresh: API.OperationMethod<
   StartAccountAssociationRefreshError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<StartAccountAssociationRefreshRequest>,
-  output: __S(1441, __c90, 1) as any as S.Schema<StartAccountAssociationRefreshResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<StartAccountAssociationRefreshRequest>,
+  output: __S(1457, __c91, 1) as any as S.Schema<StartAccountAssociationRefreshResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4291,8 +4291,8 @@ export const startDeviceDiscovery: API.OperationMethod<
   StartDeviceDiscoveryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1457, __c91, 1) as any as S.Schema<StartDeviceDiscoveryRequest>,
-  output: __S(1458, __c91, 2) as any as S.Schema<StartDeviceDiscoveryResponse>,
+  input: __S(1473, __c92, 1) as any as S.Schema<StartDeviceDiscoveryRequest>,
+  output: __S(1474, __c92, 2) as any as S.Schema<StartDeviceDiscoveryResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4327,8 +4327,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     ConflictException,
     InvalidRequestException,
@@ -4360,8 +4360,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     ConflictException,
     InvalidRequestException,
@@ -4395,8 +4395,8 @@ export const updateAccountAssociation: API.OperationMethod<
   UpdateAccountAssociationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<UpdateAccountAssociationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateAccountAssociationResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<UpdateAccountAssociationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateAccountAssociationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4431,8 +4431,8 @@ export const updateCloudConnector: API.OperationMethod<
   UpdateCloudConnectorError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<UpdateCloudConnectorRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateCloudConnectorResponse>,
+  input: __S(1536, __c96, 0) as any as S.Schema<UpdateCloudConnectorRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateCloudConnectorResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4465,8 +4465,8 @@ export const updateConnectorDestination: API.OperationMethod<
   UpdateConnectorDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1539, __c96, 3) as any as S.Schema<UpdateConnectorDestinationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateConnectorDestinationResponse>,
+  input: __S(1555, __c97, 3) as any as S.Schema<UpdateConnectorDestinationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateConnectorDestinationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4498,8 +4498,8 @@ export const updateDestination: API.OperationMethod<
   UpdateDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<UpdateDestinationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateDestinationResponse>,
+  input: __S(1568, __c98, 0) as any as S.Schema<UpdateDestinationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateDestinationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4531,8 +4531,8 @@ export const updateEventLogConfiguration: API.OperationMethod<
   UpdateEventLogConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<UpdateEventLogConfigurationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateEventLogConfigurationResponse>,
+  input: __S(1584, __c99, 0) as any as S.Schema<UpdateEventLogConfigurationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateEventLogConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4567,8 +4567,8 @@ export const updateManagedThing: API.OperationMethod<
   UpdateManagedThingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<UpdateManagedThingRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateManagedThingResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<UpdateManagedThingRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateManagedThingResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4603,8 +4603,8 @@ export const updateNotificationConfiguration: API.OperationMethod<
   UpdateNotificationConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<UpdateNotificationConfigurationRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateNotificationConfigurationResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<UpdateNotificationConfigurationRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateNotificationConfigurationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4636,8 +4636,8 @@ export const updateOtaTask: API.OperationMethod<
   UpdateOtaTaskError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<UpdateOtaTaskRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<UpdateOtaTaskResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<UpdateOtaTaskRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdateOtaTaskResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4690,7 +4690,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c2(j: number): any {
@@ -4887,18 +4887,18 @@ function __c13(j: number): any {
           CredentialLockerId: S.optional(S.String),
           AuthenticationMaterial: SensitiveString,
           AuthenticationMaterialType: S.String,
-          WiFiSimpleSetupConfiguration: S.optional(__S(240, __c15, 0)),
+          WiFiSimpleSetupConfiguration: S.optional(__S(256, __c16, 0)),
           SerialNumber: S.optional(SensitiveString),
           Brand: S.optional(SensitiveString),
           Model: S.optional(SensitiveString),
           Name: S.optional(S.String),
-          CapabilityReport: S.optional(__S(260, __c16, 4)),
-          CapabilitySchemas: S.optional(__S(273, __c17, 1)),
+          CapabilityReport: S.optional(__S(276, __c17, 4)),
+          CapabilitySchemas: S.optional(__S(289, __c18, 1)),
           Capabilities: S.optional(S.String),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           Classification: S.optional(SensitiveString),
           Tags: S.optional(__S(16, __c1, 0)),
-          MetaData: S.optional(__S(16, __c1, 0)),
+          MetaData: S.optional(__S(240, __c15, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/managed-things" }), svc, auth, proto, ver, rules),
         ),
@@ -4914,6 +4914,12 @@ function __c14(j: number): any {
 function __c15(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           EnableAsProvisioner: S.optional(S.Boolean),
@@ -4923,7 +4929,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "WiFiSimpleSetupConfiguration" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4937,28 +4943,28 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "CapabilityReportCapability" });
     case 1:
-      return S.Array(__S(256, __c16, 0));
+      return S.Array(__S(272, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           deviceTypes: __S(224, __c14, 0),
-          capabilities: __S(257, __c16, 1),
+          capabilities: __S(273, __c17, 1),
         }),
       ).annotate({ identifier: "CapabilityReportEndpoint" });
     case 3:
-      return S.Array(__S(258, __c16, 2));
+      return S.Array(__S(274, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           version: S.String,
           nodeId: S.optional(S.String),
-          endpoints: __S(259, __c16, 3),
+          endpoints: __S(275, __c17, 3),
         }),
       ).annotate({ identifier: "CapabilityReport" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4971,10 +4977,10 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "CapabilitySchemaItem" });
     case 1:
-      return S.Array(__S(272, __c17, 0));
+      return S.Array(__S(288, __c18, 0));
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5000,7 +5006,7 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5014,8 +5020,8 @@ function __c19(j: number): any {
           OtaType: S.String,
           OtaTargetQueryString: S.optional(S.String),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          OtaSchedulingConfig: S.optional(__S(322, __c20, 2)),
-          OtaTaskExecutionRetryConfig: S.optional(__S(325, __c20, 5)),
+          OtaSchedulingConfig: S.optional(__S(338, __c21, 2)),
+          OtaTaskExecutionRetryConfig: S.optional(__S(341, __c21, 5)),
           Tags: S.optional(__S(16, __c1, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/ota-tasks" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateOtaTaskRequest" });
@@ -5029,20 +5035,20 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateOtaTaskResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ DurationInMinutes: S.optional(S.Number), StartTime: S.optional(S.String) }),
       ).annotate({ identifier: "ScheduleMaintenanceWindow" });
     case 1:
-      return S.Array(__S(320, __c20, 0));
+      return S.Array(__S(336, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           EndBehavior: S.optional(S.String),
           EndTime: S.optional(S.String),
-          MaintenanceWindows: S.optional(__S(321, __c20, 1)),
+          MaintenanceWindows: S.optional(__S(337, __c21, 1)),
           StartTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "OtaTaskSchedulingConfig" });
@@ -5051,21 +5057,21 @@ function __c20(j: number): any {
         S.Struct({ FailureType: S.optional(S.String), MinNumberOfRetries: S.optional(S.Number) }),
       ).annotate({ identifier: "RetryConfigCriteria" });
     case 4:
-      return S.Array(__S(323, __c20, 3));
+      return S.Array(__S(339, __c21, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ RetryConfigCriteria: S.optional(__S(324, __c20, 4)) }),
+        S.Struct({ RetryConfigCriteria: S.optional(__S(340, __c21, 4)) }),
       ).annotate({ identifier: "OtaTaskExecutionRetryConfig" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Description: S.optional(S.String),
           Name: S.optional(SensitiveString),
-          PushConfig: S.optional(__S(359, __c22, 7)),
+          PushConfig: S.optional(__S(375, __c23, 7)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -5084,7 +5090,7 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5096,10 +5102,10 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "AbortConfigCriteria" });
     case 1:
-      return S.Array(__S(352, __c22, 0));
+      return S.Array(__S(368, __c23, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ AbortConfigCriteriaList: S.optional(__S(353, __c22, 1)) }),
+        S.Struct({ AbortConfigCriteriaList: S.optional(__S(369, __c23, 1)) }),
       ).annotate({ identifier: "OtaTaskAbortConfig" });
     case 3:
       return S.suspend(() =>
@@ -5113,13 +5119,13 @@ function __c22(j: number): any {
         S.Struct({
           BaseRatePerMinute: S.optional(S.Number),
           IncrementFactor: S.optional(S.Number),
-          RateIncreaseCriteria: S.optional(__S(355, __c22, 3)),
+          RateIncreaseCriteria: S.optional(__S(371, __c23, 3)),
         }),
       ).annotate({ identifier: "ExponentialRolloutRate" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ExponentialRolloutRate: S.optional(__S(356, __c22, 4)),
+          ExponentialRolloutRate: S.optional(__S(372, __c23, 4)),
           MaximumPerMinute: S.optional(S.Number),
         }),
       ).annotate({ identifier: "OtaTaskExecutionRolloutConfig" });
@@ -5130,14 +5136,14 @@ function __c22(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          AbortConfig: S.optional(__S(354, __c22, 2)),
-          RolloutConfig: S.optional(__S(357, __c22, 5)),
-          TimeoutConfig: S.optional(__S(358, __c22, 6)),
+          AbortConfig: S.optional(__S(370, __c23, 2)),
+          RolloutConfig: S.optional(__S(373, __c23, 5)),
+          TimeoutConfig: S.optional(__S(374, __c23, 6)),
         }),
       ).annotate({ identifier: "PushConfig" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5173,7 +5179,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateProvisioningProfileResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5190,7 +5196,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteAccountAssociationRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -5198,7 +5204,7 @@ function __c25(j: number): any {
       });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5215,7 +5221,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteCloudConnectorRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5232,7 +5238,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteConnectorDestinationRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5249,7 +5255,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteCredentialLockerRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5266,7 +5272,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteDestinationRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5283,7 +5289,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteEventLogConfigurationRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5303,7 +5309,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteManagedThingRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5320,7 +5326,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteNotificationConfigurationRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5337,7 +5343,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteOtaTaskRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5354,7 +5360,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteOtaTaskConfigurationRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5371,7 +5377,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteProvisioningProfileRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5388,7 +5394,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeregisterAccountAssociationRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5420,7 +5426,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetAccountAssociationResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5437,7 +5443,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetCloudConnectorRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5452,7 +5458,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetCloudConnectorResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5482,7 +5488,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetConnectorDestinationResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5509,7 +5515,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetCredentialLockerResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5519,7 +5525,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetCustomEndpointRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ EndpointAddress: S.String })).annotate({
@@ -5527,7 +5533,7 @@ function __c43(j: number): any {
       });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5544,7 +5550,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetDefaultEncryptionConfigurationRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5552,19 +5558,19 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ConfigurationError" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ error: S.optional(__S(720, __c45, 0)), state: S.String }),
+        S.Struct({ error: S.optional(__S(736, __c46, 0)), state: S.String }),
       ).annotate({ identifier: "ConfigurationStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          configurationStatus: __S(721, __c45, 1),
+          configurationStatus: __S(737, __c46, 1),
           encryptionType: S.String,
           kmsKeyArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetDefaultEncryptionConfigurationResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5594,7 +5600,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetDestinationResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5626,7 +5632,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetDeviceDiscoveryResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5643,7 +5649,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetEventLogConfigurationRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5656,7 +5662,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetEventLogConfigurationResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5673,7 +5679,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetHubConfigurationResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5715,14 +5721,14 @@ function __c51(j: number): any {
           UpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ActivatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           HubNetworkMode: S.optional(S.String),
-          MetaData: S.optional(__S(16, __c1, 0)),
+          MetaData: S.optional(__S(240, __c15, 0)),
           Tags: S.optional(__S(16, __c1, 0)),
-          WiFiSimpleSetupConfiguration: S.optional(__S(240, __c15, 0)),
+          WiFiSimpleSetupConfiguration: S.optional(__S(256, __c16, 0)),
         }),
       ).annotate({ identifier: "GetManagedThingResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5742,12 +5748,12 @@ function __c52(j: number): any {
         S.Struct({
           ManagedThingId: S.optional(S.String),
           Capabilities: S.optional(S.String),
-          CapabilityReport: S.optional(__S(260, __c16, 4)),
+          CapabilityReport: S.optional(__S(276, __c17, 4)),
         }),
       ).annotate({ identifier: "GetManagedThingCapabilitiesResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5768,7 +5774,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetManagedThingCertificateResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5794,7 +5800,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetManagedThingConnectivityDataResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5811,11 +5817,14 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetManagedThingMetaDataRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ManagedThingId: S.optional(S.String), MetaData: S.optional(__S(16, __c1, 0)) }),
+        S.Struct({
+          ManagedThingId: S.optional(S.String),
+          MetaData: S.optional(__S(240, __c15, 0)),
+        }),
       ).annotate({ identifier: "GetManagedThingMetaDataResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5840,20 +5849,20 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "StateCapability" });
     case 2:
-      return S.Array(__S(897, __c56, 1));
+      return S.Array(__S(913, __c57, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ endpointId: S.String, capabilities: __S(898, __c56, 2) }),
+        S.Struct({ endpointId: S.String, capabilities: __S(914, __c57, 2) }),
       ).annotate({ identifier: "StateEndpoint" });
     case 4:
-      return S.Array(__S(899, __c56, 3));
+      return S.Array(__S(915, __c57, 3));
     case 5:
-      return S.suspend(() => S.Struct({ Endpoints: __S(900, __c56, 4) })).annotate({
+      return S.suspend(() => S.Struct({ Endpoints: __S(916, __c57, 4) })).annotate({
         identifier: "GetManagedThingStateResponse",
       });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5880,7 +5889,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetNotificationConfigurationResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5924,16 +5933,16 @@ function __c58(j: number): any {
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastUpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TaskConfigurationId: S.optional(S.String),
-          TaskProcessingDetails: S.optional(__S(929, __c58, 1)),
-          OtaSchedulingConfig: S.optional(__S(322, __c20, 2)),
-          OtaTaskExecutionRetryConfig: S.optional(__S(325, __c20, 5)),
+          TaskProcessingDetails: S.optional(__S(945, __c59, 1)),
+          OtaSchedulingConfig: S.optional(__S(338, __c21, 2)),
+          OtaTaskExecutionRetryConfig: S.optional(__S(341, __c21, 5)),
           Status: S.optional(S.String),
           Tags: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "GetOtaTaskResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5953,14 +5962,14 @@ function __c59(j: number): any {
         S.Struct({
           TaskConfigurationId: S.optional(S.String),
           Name: S.optional(SensitiveString),
-          PushConfig: S.optional(__S(359, __c22, 7)),
+          PushConfig: S.optional(__S(375, __c23, 7)),
           Description: S.optional(S.String),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "GetOtaTaskConfigurationResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5989,7 +5998,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetProvisioningProfileResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6008,12 +6017,12 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ManagedThingId: S.optional(S.String),
-          RuntimeLogConfigurations: S.optional(__S(992, __c62, 0)),
+          RuntimeLogConfigurations: S.optional(__S(1008, __c63, 0)),
         }),
       ).annotate({ identifier: "GetRuntimeLogConfigurationResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6030,7 +6039,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "RuntimeLogConfigurations" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6063,7 +6072,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetSchemaVersionResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6095,14 +6104,14 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "AccountAssociationItem" });
     case 2:
-      return S.Array(__S(1025, __c64, 1));
+      return S.Array(__S(1041, __c65, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1026, __c64, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1042, __c65, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAccountAssociationsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6116,14 +6125,14 @@ function __c65(j: number): any {
         ),
       ).annotate({ identifier: "ListCloudConnectorsRequest" });
     case 1:
-      return S.Array(__S(624, __c39, 0));
+      return S.Array(__S(640, __c40, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1041, __c65, 1)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1057, __c66, 1)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListCloudConnectorsResponse" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6152,17 +6161,17 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "ConnectorDestinationSummary" });
     case 2:
-      return S.Array(__S(1057, __c66, 1));
+      return S.Array(__S(1073, __c67, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ConnectorDestinationList: S.optional(__S(1058, __c66, 2)),
+          ConnectorDestinationList: S.optional(__S(1074, __c67, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConnectorDestinationsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6190,14 +6199,14 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "CredentialLockerSummary" });
     case 2:
-      return S.Array(__S(1073, __c67, 1));
+      return S.Array(__S(1089, __c68, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1074, __c67, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1090, __c68, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListCredentialLockersResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6219,17 +6228,17 @@ function __c68(j: number): any {
         }),
       ).annotate({ identifier: "DestinationSummary" });
     case 2:
-      return S.Array(__S(1089, __c68, 1));
+      return S.Array(__S(1105, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DestinationList: S.optional(__S(1090, __c68, 2)),
+          DestinationList: S.optional(__S(1106, __c69, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDestinationsResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6258,14 +6267,14 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "DeviceDiscoverySummary" });
     case 2:
-      return S.Array(__S(1105, __c69, 1));
+      return S.Array(__S(1121, __c70, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1106, __c69, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1122, __c70, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDeviceDiscoveriesResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6299,14 +6308,14 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "DiscoveredDeviceSummary" });
     case 2:
-      return S.Array(__S(1121, __c70, 1));
+      return S.Array(__S(1137, __c71, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1122, __c70, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1138, __c71, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDiscoveredDevicesResponse" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6325,17 +6334,17 @@ function __c71(j: number): any {
         ),
       ).annotate({ identifier: "ListEventLogConfigurationsRequest" });
     case 1:
-      return S.Array(__S(784, __c49, 0));
+      return S.Array(__S(800, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          EventLogConfigurationList: S.optional(__S(1137, __c71, 1)),
+          EventLogConfigurationList: S.optional(__S(1153, __c72, 1)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListEventLogConfigurationsResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6364,14 +6373,14 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "ManagedThingAssociation" });
     case 2:
-      return S.Array(__S(1153, __c72, 1));
+      return S.Array(__S(1169, __c73, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1154, __c72, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1170, __c73, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListManagedThingAccountAssociationsResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6426,14 +6435,14 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "ManagedThingSummary" });
     case 2:
-      return S.Array(__S(1169, __c73, 1));
+      return S.Array(__S(1185, __c74, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1170, __c73, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1186, __c74, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListManagedThingsResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6463,14 +6472,14 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "ManagedThingSchemaListItem" });
     case 2:
-      return S.Array(__S(1185, __c74, 1));
+      return S.Array(__S(1201, __c75, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1186, __c74, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1202, __c75, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListManagedThingSchemasResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6493,17 +6502,17 @@ function __c75(j: number): any {
         S.Struct({ EventType: S.optional(S.String), DestinationName: S.optional(S.String) }),
       ).annotate({ identifier: "NotificationConfigurationSummary" });
     case 2:
-      return S.Array(__S(1201, __c75, 1));
+      return S.Array(__S(1217, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          NotificationConfigurationList: S.optional(__S(1202, __c75, 2)),
+          NotificationConfigurationList: S.optional(__S(1218, __c76, 2)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListNotificationConfigurationsResponse" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6530,14 +6539,14 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "OtaTaskConfigurationSummary" });
     case 2:
-      return S.Array(__S(1217, __c76, 1));
+      return S.Array(__S(1233, __c77, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1218, __c76, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1234, __c77, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListOtaTaskConfigurationsResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6570,22 +6579,22 @@ function __c77(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          TaskExecutionSummary: S.optional(__S(1233, __c77, 1)),
+          TaskExecutionSummary: S.optional(__S(1249, __c78, 1)),
           ManagedThingId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OtaTaskExecutionSummaries" });
     case 3:
-      return S.Array(__S(1234, __c77, 2));
+      return S.Array(__S(1250, __c78, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ExecutionSummaries: S.optional(__S(1235, __c77, 3)),
+          ExecutionSummaries: S.optional(__S(1251, __c78, 3)),
           NextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOtaTaskExecutionsResponse" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6606,14 +6615,14 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "OtaTaskSummary" });
     case 2:
-      return S.Array(__S(1249, __c78, 1));
+      return S.Array(__S(1265, __c79, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Tasks: S.optional(__S(1250, __c78, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Tasks: S.optional(__S(1266, __c79, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListOtaTasksResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6642,14 +6651,14 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "ProvisioningProfileSummary" });
     case 2:
-      return S.Array(__S(1265, __c79, 1));
+      return S.Array(__S(1281, __c80, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1266, __c79, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1282, __c80, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListProvisioningProfilesResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6684,14 +6693,14 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "SchemaVersionListItem" });
     case 2:
-      return S.Array(__S(1281, __c80, 1));
+      return S.Array(__S(1297, __c81, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Items: S.optional(__S(1282, __c80, 2)), NextToken: S.optional(S.String) }),
+        S.Struct({ Items: S.optional(__S(1298, __c81, 2)), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSchemaVersionsResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6712,7 +6721,7 @@ function __c81(j: number): any {
       });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6729,7 +6738,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "PutDefaultEncryptionConfigurationRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6743,13 +6752,13 @@ function __c83(j: number): any {
       ).annotate({ identifier: "PutHubConfigurationResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ManagedThingId: S.String.pipe(T.HttpLabel("ManagedThingId")),
-          RuntimeLogConfigurations: __S(992, __c62, 0),
+          RuntimeLogConfigurations: __S(1008, __c63, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/runtime-log-configurations/{ManagedThingId}" }),
@@ -6763,7 +6772,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "PutRuntimeLogConfigurationRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6792,7 +6801,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "RegisterAccountAssociationResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6802,7 +6811,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "RegisterCustomEndpointRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6819,7 +6828,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "ResetRuntimeLogConfigurationRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6830,7 +6839,7 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "MatterCapabilityReportAttribute" });
     case 1:
-      return S.Array(__S(1408, __c88, 0));
+      return S.Array(__S(1424, __c89, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6839,7 +6848,7 @@ function __c88(j: number): any {
           publicId: S.optional(S.String),
           name: S.optional(S.String),
           specVersion: S.optional(S.String),
-          attributes: S.optional(__S(1409, __c88, 1)),
+          attributes: S.optional(__S(1425, __c89, 1)),
           commands: S.optional(__S(224, __c14, 0)),
           events: S.optional(__S(224, __c14, 0)),
           featureMap: S.optional(S.Number),
@@ -6848,26 +6857,26 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "MatterCapabilityReportCluster" });
     case 3:
-      return S.Array(__S(1410, __c88, 2));
+      return S.Array(__S(1426, __c89, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           deviceTypes: __S(224, __c14, 0),
-          clusters: __S(1411, __c88, 3),
+          clusters: __S(1427, __c89, 3),
           parts: S.optional(__S(224, __c14, 0)),
           semanticTags: S.optional(__S(224, __c14, 0)),
           clientClusters: S.optional(__S(224, __c14, 0)),
         }),
       ).annotate({ identifier: "MatterCapabilityReportEndpoint" });
     case 5:
-      return S.Array(__S(1412, __c88, 4));
+      return S.Array(__S(1428, __c89, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           version: S.String,
           nodeId: S.optional(S.String),
-          endpoints: __S(1413, __c88, 5),
+          endpoints: __S(1429, __c89, 5),
         }),
       ).annotate({ identifier: "MatterCapabilityReport" });
     case 7:
@@ -6875,13 +6884,13 @@ function __c88(j: number): any {
         S.Struct({
           ConnectorDeviceId: SensitiveString,
           ConnectorDeviceName: S.optional(S.String),
-          CapabilityReport: __S(1414, __c88, 6),
-          CapabilitySchemas: S.optional(__S(273, __c17, 1)),
+          CapabilityReport: __S(1430, __c89, 6),
+          CapabilitySchemas: S.optional(__S(289, __c18, 1)),
           DeviceMetadata: S.optional(S.Any),
         }),
       ).annotate({ identifier: "Device" });
     case 8:
-      return S.Array(__S(1415, __c88, 7));
+      return S.Array(__S(1431, __c89, 7));
     case 9:
       return S.Record(S.String, /*@__PURE__*/ S.Any.pipe(S.optional));
     case 10:
@@ -6889,15 +6898,15 @@ function __c88(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           attributes: S.optional(S.Any),
-          commands: S.optional(__S(1417, __c88, 9)),
-          events: S.optional(__S(1417, __c88, 9)),
+          commands: S.optional(__S(1433, __c89, 9)),
+          events: S.optional(__S(1433, __c89, 9)),
         }),
       ).annotate({ identifier: "MatterCluster" });
     case 11:
-      return S.Array(__S(1418, __c88, 10));
+      return S.Array(__S(1434, __c89, 10));
     case 12:
       return S.suspend(() =>
-        S.Struct({ id: S.optional(S.String), clusters: S.optional(__S(1419, __c88, 11)) }),
+        S.Struct({ id: S.optional(S.String), clusters: S.optional(__S(1435, __c89, 11)) }),
       ).annotate({ identifier: "MatterEndpoint" });
     case 13:
       return S.suspend(() =>
@@ -6911,8 +6920,8 @@ function __c88(j: number): any {
           DeviceDiscoveryId: S.optional(S.String),
           ConnectorDeviceId: S.optional(SensitiveString),
           TraceId: S.optional(S.String),
-          Devices: S.optional(__S(1416, __c88, 8)),
-          MatterEndpoint: S.optional(__S(1420, __c88, 12)),
+          Devices: S.optional(__S(1432, __c89, 8)),
+          MatterEndpoint: S.optional(__S(1436, __c89, 12)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/connector-event/{ConnectorId}" }),
@@ -6930,7 +6939,7 @@ function __c88(j: number): any {
       });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6942,24 +6951,24 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "CapabilityAction" });
     case 1:
-      return S.Array(__S(1424, __c89, 0));
+      return S.Array(__S(1440, __c90, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ id: S.String, name: S.String, version: S.String, actions: __S(1425, __c89, 1) }),
+        S.Struct({ id: S.String, name: S.String, version: S.String, actions: __S(1441, __c90, 1) }),
       ).annotate({ identifier: "CommandCapability" });
     case 3:
-      return S.Array(__S(1426, __c89, 2));
+      return S.Array(__S(1442, __c90, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ endpointId: S.String, capabilities: __S(1427, __c89, 3) }),
+        S.Struct({ endpointId: S.String, capabilities: __S(1443, __c90, 3) }),
       ).annotate({ identifier: "CommandEndpoint" });
     case 5:
-      return S.Array(__S(1428, __c89, 4));
+      return S.Array(__S(1444, __c90, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           ManagedThingId: S.String.pipe(T.HttpLabel("ManagedThingId")),
-          Endpoints: __S(1429, __c89, 5),
+          Endpoints: __S(1445, __c90, 5),
           ConnectorAssociationId: S.optional(S.String),
           AccountAssociationId: S.optional(S.String),
         }).pipe(
@@ -6979,7 +6988,7 @@ function __c89(j: number): any {
       });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7000,7 +7009,7 @@ function __c90(j: number): any {
       });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.Array(SensitiveString);
@@ -7008,7 +7017,7 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DiscoveryType: S.String,
-          CustomProtocolDetail: S.optional(__S(16, __c1, 0)),
+          CustomProtocolDetail: S.optional(__S(240, __c15, 0)),
           ControllerIdentifier: S.optional(S.String),
           ConnectorAssociationIdentifier: S.optional(S.String),
           AccountAssociationId: S.optional(S.String),
@@ -7016,7 +7025,7 @@ function __c91(j: number): any {
           AuthenticationMaterialType: S.optional(S.String),
           ClientToken: S.optional(S.String),
           Tags: S.optional(__S(16, __c1, 0)),
-          ConnectorDeviceIdList: S.optional(__S(1456, __c91, 0)),
+          ConnectorDeviceIdList: S.optional(__S(1472, __c92, 0)),
           Protocol: S.optional(S.String),
           EndDeviceIdentifier: S.optional(S.String),
         }).pipe(
@@ -7039,7 +7048,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "StartDeviceDiscoveryResponse" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7059,7 +7068,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7079,7 +7088,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7100,7 +7109,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UpdateAccountAssociationRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7121,7 +7130,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "UpdateCloudConnectorRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7140,8 +7149,8 @@ function __c96(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          oAuthUpdate: S.optional(__S(1536, __c96, 0)),
-          GeneralAuthorizationUpdate: S.optional(__S(1537, __c96, 1)),
+          oAuthUpdate: S.optional(__S(1552, __c97, 0)),
+          GeneralAuthorizationUpdate: S.optional(__S(1553, __c97, 1)),
         }),
       ).annotate({ identifier: "AuthConfigUpdate" });
     case 3:
@@ -7151,7 +7160,7 @@ function __c96(j: number): any {
           Description: S.optional(S.String),
           Name: S.optional(S.String),
           AuthType: S.optional(S.String),
-          AuthConfig: S.optional(__S(1538, __c96, 2)),
+          AuthConfig: S.optional(__S(1554, __c97, 2)),
           SecretsManager: S.optional(__S(129, __c8, 1)),
         }).pipe(
           T.all(
@@ -7166,7 +7175,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "UpdateConnectorDestinationRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7189,7 +7198,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UpdateDestinationRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7206,7 +7215,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpdateEventLogConfigurationRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7215,16 +7224,16 @@ function __c99(j: number): any {
           Owner: S.optional(SensitiveString),
           CredentialLockerId: S.optional(S.String),
           SerialNumber: S.optional(SensitiveString),
-          WiFiSimpleSetupConfiguration: S.optional(__S(240, __c15, 0)),
+          WiFiSimpleSetupConfiguration: S.optional(__S(256, __c16, 0)),
           Brand: S.optional(SensitiveString),
           Model: S.optional(SensitiveString),
           Name: S.optional(S.String),
-          CapabilityReport: S.optional(__S(260, __c16, 4)),
-          CapabilitySchemas: S.optional(__S(273, __c17, 1)),
+          CapabilityReport: S.optional(__S(276, __c17, 4)),
+          CapabilitySchemas: S.optional(__S(289, __c18, 1)),
           Capabilities: S.optional(S.String),
           Classification: S.optional(SensitiveString),
           HubNetworkMode: S.optional(S.String),
-          MetaData: S.optional(__S(16, __c1, 0)),
+          MetaData: S.optional(__S(240, __c15, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/managed-things/{Identifier}" }),
@@ -7238,7 +7247,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "UpdateManagedThingRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7258,7 +7267,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateNotificationConfigurationRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

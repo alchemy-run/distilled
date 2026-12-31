@@ -16,6 +16,9 @@ export class HpackError extends Error {}
 /** A header field: a lowercase name and its value. */
 export type HeaderField = readonly [name: string, value: string];
 
+/** The most octets a header list may decode to, counted as RFC 9113 section 6.5.2 does. */
+export const MAX_HEADER_LIST_SIZE = 65_536;
+
 /** RFC 7541 Appendix A. Index 1 is the first entry. */
 const STATIC_TABLE: ReadonlyArray<HeaderField> = [
   [":authority", ""],
@@ -207,7 +210,16 @@ export const makeDecoder = (maxTableSize = 4096): HpackDecoder => {
   return {
     decodeOrThrow(block) {
       const fields: HeaderField[] = [];
+      let listSize = 0;
       let at = 0;
+
+      const push = (name: string, value: string) => {
+        listSize += name.length + value.length + 32;
+        if (listSize > MAX_HEADER_LIST_SIZE) {
+          throw new HpackError(`the header list exceeds ${MAX_HEADER_LIST_SIZE} octets`);
+        }
+        fields.push([name, value]);
+      };
 
       const lookup = (index: number): { readonly name: string; readonly value: string } => {
         if (index >= 1 && index <= STATIC_TABLE.length) {
@@ -258,7 +270,7 @@ export const makeDecoder = (maxTableSize = 4096): HpackDecoder => {
           nameOctets = name.length;
         }
         const value = string();
-        fields.push([name, value.text]);
+        push(name, value.text);
         if (index) {
           const entry = { name, value: value.text, size: nameOctets + value.octets + 32 };
           dynamic.unshift(entry);
@@ -271,7 +283,7 @@ export const makeDecoder = (maxTableSize = 4096): HpackDecoder => {
         const first = block[at]!;
         if ((first & 0x80) !== 0) {
           const { name, value } = lookup(integer(7));
-          fields.push([name, value]);
+          push(name, value);
         } else if ((first & 0x40) !== 0) {
           literal(6, true);
         } else if ((first & 0x20) !== 0) {

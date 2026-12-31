@@ -803,7 +803,7 @@ export interface ListWritersResponse {
   cursor?: string | undefined;
 }
 /** The IDs (jti) of the revoked credentials. */
-export type NotifyCredentialsRevokedRequestCredentialsList = Array<string>;
+export type NotifyCredentialsRevokedRequestCredentialsList = Array<Redacted.Redacted<string>>;
 export interface NotifyCredentialsRevokedRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
@@ -1290,8 +1290,8 @@ export const listBlobs: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(92, __c23, 0) as any as S.Schema<ListBlobsRequest>,
-    output: __S(93, __c23, 1) as any as S.Schema<ListBlobsResponse>,
+    input: __S(93, __c23, 1) as any as S.Schema<ListBlobsRequest>,
+    output: __S(94, __c23, 2) as any as S.Schema<ListBlobsResponse>,
     errors: [SpaceNotFound, RepoNotFound, RepoTakendown, RepoSuspended, RepoDeactivated],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1326,8 +1326,8 @@ export const listRecords: API.PaginatedOperationMethod<
   ListRecordsRecord
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(100, __c25, 0) as any as S.Schema<ListRecordsRequest>,
-    output: __S(103, __c25, 3) as any as S.Schema<ListRecordsResponse>,
+    input: __S(96, __c24, 0) as any as S.Schema<ListRecordsRequest>,
+    output: __S(99, __c24, 3) as any as S.Schema<ListRecordsResponse>,
     errors: [
       SpaceNotFound,
       RepoNotFound,
@@ -1370,8 +1370,8 @@ export const listRepoOps: API.PaginatedOperationMethod<
   ListRepoOpsOpEntry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c26, 0) as any as S.Schema<ListRepoOpsRequest>,
-    output: __S(107, __c26, 3) as any as S.Schema<ListRepoOpsResponse>,
+    input: __S(100, __c25, 0) as any as S.Schema<ListRepoOpsRequest>,
+    output: __S(103, __c25, 3) as any as S.Schema<ListRepoOpsResponse>,
     errors: [
       InvalidSpaceMac,
       SpaceNotFound,
@@ -1407,8 +1407,8 @@ export const listSpaces: API.PaginatedOperationMethod<
   ListSpacesSpaceView
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(108, __c27, 0) as any as S.Schema<ListSpacesRequest>,
-    output: __S(111, __c27, 3) as any as S.Schema<ListSpacesResponse>,
+    input: __S(104, __c26, 0) as any as S.Schema<ListSpacesRequest>,
+    output: __S(107, __c26, 3) as any as S.Schema<ListSpacesResponse>,
     errors: [InvalidCursor],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1436,8 +1436,8 @@ export const listWriters: API.PaginatedOperationMethod<
   ListWritersResponseReposItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c28, 0) as any as S.Schema<ListWritersRequest>,
-    output: __S(114, __c28, 2) as any as S.Schema<ListWritersResponse>,
+    input: __S(108, __c27, 0) as any as S.Schema<ListWritersRequest>,
+    output: __S(110, __c27, 2) as any as S.Schema<ListWritersResponse>,
     errors: [SpaceNotFound, RepoTakendown, RepoDeactivated],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -1463,7 +1463,7 @@ export const notifyCredentialsRevoked: API.OperationMethod<
   NotifyCredentialsRevokedError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<NotifyCredentialsRevokedRequest>,
+  input: __S(113, __c28, 1) as any as S.Schema<NotifyCredentialsRevokedRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<NotifyCredentialsRevokedResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
@@ -1481,7 +1481,7 @@ export const notifyRepoUpdate: API.OperationMethod<
   NotifyRepoUpdateError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<NotifyRepoUpdateRequest>,
+  input: __S(116, __c29, 0) as any as S.Schema<NotifyRepoUpdateRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<NotifyRepoUpdateResponse>,
   errors: [SpaceNotFound, FutureRev],
   serviceErrors: BlueskyServiceErrors,
@@ -1499,7 +1499,7 @@ export const notifySpaceUpdate: API.OperationMethod<
   NotifySpaceUpdateError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<NotifySpaceUpdateRequest>,
+  input: __S(120, __c30, 0) as any as S.Schema<NotifySpaceUpdateRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<NotifySpaceUpdateResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
@@ -1517,7 +1517,7 @@ export const putRecord: API.OperationMethod<
   PutRecordError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<PutRecordRequest>,
+  input: __S(124, __c31, 0) as any as S.Schema<PutRecordRequest>,
   output: __S(24, __c6, 0) as any as S.Schema<PutRecordResponse>,
   errors: [SpaceNotFound],
   serviceErrors: BlueskyServiceErrors,
@@ -1535,7 +1535,7 @@ export const removeWriter: API.OperationMethod<
   RemoveWriterError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(132, __c33, 0) as any as S.Schema<RemoveWriterRequest>,
+  input: __S(128, __c32, 0) as any as S.Schema<RemoveWriterRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<RemoveWriterResponse>,
   errors: [SpaceNotFound, NotAuthorized],
   serviceErrors: BlueskyServiceErrors,
@@ -1553,7 +1553,7 @@ export const updateSpace: API.OperationMethod<
   UpdateSpaceError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c34, 0) as any as S.Schema<UpdateSpaceRequest>,
+  input: __S(132, __c33, 0) as any as S.Schema<UpdateSpaceRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<UpdateSpaceResponse>,
   errors: [SpaceNotFound, NotAuthorized, UnsupportedPolicy],
   serviceErrors: BlueskyServiceErrors,
@@ -1919,6 +1919,8 @@ function __c22(j: number): any {
 function __c23(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           space: S.String.pipe(T.Query()),
@@ -1928,22 +1930,16 @@ function __c23(j: number): any {
           atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
         }).pipe(T.Http({ method: "GET", uri: "/xrpc/com.atproto.space.listBlobs", code: 200 })),
       ).annotate({ identifier: "ListBlobsRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          cids: __S(96, __c24, 0),
+          cids: __S(92, __c23, 0),
         }),
       ).annotate({ identifier: "ListBlobsResponse" });
   }
 }
 function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1967,17 +1963,17 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "ListRecordsRecord" });
     case 2:
-      return S.Array(__S(101, __c25, 1));
+      return S.Array(__S(97, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          records: __S(102, __c25, 2),
+          records: __S(98, __c24, 2),
         }),
       ).annotate({ identifier: "ListRecordsResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2003,18 +1999,18 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "ListRepoOpsOpEntry" });
     case 2:
-      return S.Array(__S(105, __c26, 1));
+      return S.Array(__S(101, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ops: __S(106, __c26, 2),
+          ops: __S(102, __c25, 2),
           commit: __S(64, __c16, 0),
           cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRepoOpsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2036,17 +2032,17 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "ListSpacesSpaceView" });
     case 2:
-      return S.Array(__S(109, __c27, 1));
+      return S.Array(__S(105, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          spaces: __S(110, __c27, 2),
+          spaces: __S(106, __c26, 2),
         }),
       ).annotate({ identifier: "ListSpacesResponse" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2062,20 +2058,22 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repos: __S(113, __c28, 1),
+          repos: __S(109, __c27, 1),
           cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWritersResponse" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
           space: S.String,
-          credentials: __S(96, __c24, 0),
+          credentials: __S(112, __c28, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2086,7 +2084,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "NotifyCredentialsRevokedRequest" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2102,7 +2100,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "NotifyRepoUpdateRequest" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2117,7 +2115,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "NotifySpaceUpdateRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2133,7 +2131,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "PutRecordRequest" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2145,7 +2143,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "RemoveWriterRequest" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -4,13 +4,17 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaApisOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -110,7 +114,7 @@ export interface WhereNode {
 }
 export interface SearchPlaylistsRequest {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -173,13 +177,13 @@ export interface SearchResults {
   kind?: string | undefined;
   metadata: ResultsMetadata;
 }
-export type SearchPlaylistsError = GrafanaOpError;
+export type SearchPlaylistsError = GrafanaApisOpError;
 /** Search Playlist resources in a namespace. */
 export const searchPlaylists: API.PaginatedOperationMethod<
   SearchPlaylistsRequest,
   SearchResults,
   SearchPlaylistsError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -187,7 +191,7 @@ export const searchPlaylists: API.PaginatedOperationMethod<
     output: __S(23, __c0, 23) as any as S.Schema<SearchResults>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "SearchPlaylists",
@@ -293,7 +297,7 @@ function __c0(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),

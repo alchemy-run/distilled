@@ -1,5 +1,5 @@
 {
-  "description": "Mark credential, gift-card redemption code, and single-use account activation URL fields sensitive so output values come back as Redacted<string> and secret inputs require Redacted<string>. Unmark QueryRoot.appByKey(apiKey), which takes an app's public client ID rather than a secret.",
+  "description": "Mark credential, gift-card redemption code, and single-use account activation URL fields sensitive so output values come back as Redacted<string> and secret inputs require Redacted<string>. Unmark App.apiKey and QueryRoot.appByKey(apiKey), which hold an app's public client ID (\"A unique application API identifier.\") rather than a secret.",
   "patches": [
     {
       "op": "add",
@@ -34,6 +34,10 @@
     {
       "op": "remove",
       "path": "/types/QueryRoot/fields/appByKey/args/apiKey/sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/types/App/fields/apiKey/sensitive"
     }
   ]
 }

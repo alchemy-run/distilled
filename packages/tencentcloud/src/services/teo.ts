@@ -413,7 +413,7 @@ export interface CreateInferenceAPITokenRequest {
 }
 export interface CreateInferenceAPITokenResponse {
   TokenId?: string | undefined;
-  Content?: string | undefined;
+  Content?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateInferenceDomainRequest {
@@ -3058,7 +3058,7 @@ export interface DescribeInferenceAPITokensRequest {
 export interface InferenceAPIToken {
   TokenId?: string | undefined;
   Name?: string | undefined;
-  Content?: string | undefined;
+  Content?: Redacted.Redacted<string> | undefined;
   CreateTime?: string | undefined;
 }
 export type InferenceAPITokenList = Array<InferenceAPIToken>;
@@ -11099,7 +11099,7 @@ function __c33(j: number): any {
         S.Struct({
           TokenId: S.optional(S.String),
           Name: S.optional(S.String),
-          Content: S.optional(S.String),
+          Content: S.optional(S.String.pipe(T.SensitiveValue({}))),
           CreateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "InferenceAPIToken" });
@@ -15091,7 +15091,7 @@ function __c182(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TokenId: S.optional(S.String),
-          Content: S.optional(S.String),
+          Content: S.optional(S.String.pipe(T.SensitiveValue({}))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInferenceAPITokenResponse" });

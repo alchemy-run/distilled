@@ -1314,7 +1314,7 @@ export type RevealRequestStatus = "SUCCESS" | "PROCESSING" | "ERROR" | (string &
 export interface GetSensitiveDataOccurrencesResponse {
   error?: string | undefined;
   sensitiveDataOccurrences?:
-    | { [key: string]: (DetectedDataDetails & { value: __stringMin1Max128 })[] | undefined }
+    | { [key: string]: (DetectedDataDetails & { value: redacted.Redacted<string> })[] | undefined }
     | undefined;
   status?: RevealRequestStatus | undefined;
 }

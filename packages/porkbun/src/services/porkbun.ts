@@ -3172,7 +3172,7 @@ export interface HostingCreateWpCredentialsResponseCredentials {
   name?: string | undefined;
   restUrl?: string | undefined;
   /** Ready-to-use HTTP Basic header value. */
-  authorization?: string | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 export interface HostingCreateWpCredentialsResponse {
   status?: string | undefined;
@@ -9206,7 +9206,7 @@ function __c40(j: number): any {
           role: S.optional(S.String),
           name: S.optional(S.String),
           restUrl: S.optional(S.String),
-          authorization: S.optional(S.String),
+          authorization: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "HostingCreateWpCredentialsResponseCredentials" });
     case 2:

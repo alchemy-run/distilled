@@ -249,7 +249,7 @@ export interface PromptConfiguration {
 export type PromptConfigurations = PromptConfiguration[];
 export interface PromptOverrideConfiguration {
   promptConfigurations: PromptConfiguration[];
-  overrideLambda?: string | undefined;
+  overrideLambda?: redacted.Redacted<string> | undefined;
 }
 export type GuardrailIdentifier = string;
 export type GuardrailVersion = string;
@@ -888,7 +888,7 @@ export interface TextPromptTemplateConfiguration {
 }
 export type ConversationRole = "user" | "assistant" | (string & {});
 export type ContentBlock =
-  | { text: string; cachePoint?: undefined }
+  | { text: redacted.Redacted<string>; cachePoint?: undefined }
   | { text?: undefined; cachePoint: CachePointBlock };
 export type ContentBlocks = ContentBlock[];
 export interface Message {
@@ -898,7 +898,7 @@ export interface Message {
 export type Messages = Message[];
 export type NonEmptyString = string;
 export type SystemContentBlock =
-  | { text: string; cachePoint?: undefined }
+  | { text: redacted.Redacted<string>; cachePoint?: undefined }
   | { text?: undefined; cachePoint: CachePointBlock };
 export type SystemContentBlocks = SystemContentBlock[];
 export type ToolName = string;
@@ -1760,14 +1760,14 @@ export interface PromptMetadataEntry {
 }
 export type PromptMetadataList = PromptMetadataEntry[];
 export interface PromptAgentResource {
-  agentIdentifier: string;
+  agentIdentifier: redacted.Redacted<string>;
 }
 export type PromptGenAiResource = { agent: PromptAgentResource };
 export interface PromptVariant {
-  name: string;
+  name: redacted.Redacted<string>;
   templateType: PromptTemplateType;
   templateConfiguration: PromptTemplateConfiguration;
-  modelId?: string | undefined;
+  modelId?: redacted.Redacted<string> | undefined;
   inferenceConfiguration?: PromptInferenceConfiguration | undefined;
   metadata?: PromptMetadataEntry[] | undefined;
   additionalModelRequestFields?: any | undefined;
@@ -3676,7 +3676,7 @@ export interface CustomS3Location {
 export type AccessControlPrincipalType = "USER" | (string & {});
 export type AccessControlAccess = "ALLOW" | "DENY" | (string & {});
 export interface DocumentAccessControlEntry {
-  name: string;
+  name: redacted.Redacted<string>;
   type: AccessControlPrincipalType;
   access: AccessControlAccess;
 }
@@ -8038,7 +8038,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "TextPromptTemplateConfiguration" });
     case 6:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ text: S.String }),
+        /*@__PURE__*/ S.Struct({ text: SensitiveString }),
         /*@__PURE__*/ S.Struct({ cachePoint: __S(450, __c14, 2) }),
       ]);
     case 7:
@@ -8809,7 +8809,7 @@ function __c26(j: number): any {
     case 1:
       return S.Array(__S(832, __c26, 0));
     case 2:
-      return S.suspend(() => S.Struct({ agentIdentifier: S.String })).annotate({
+      return S.suspend(() => S.Struct({ agentIdentifier: SensitiveString })).annotate({
         identifier: "PromptAgentResource",
       });
     case 3:
@@ -8817,10 +8817,10 @@ function __c26(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
+          name: SensitiveString,
           templateType: S.String,
           templateConfiguration: __S(466, __c14, 18),
-          modelId: S.optional(S.String),
+          modelId: S.optional(SensitiveString),
           inferenceConfiguration: S.optional(__S(449, __c14, 1)),
           metadata: S.optional(__S(833, __c26, 1)),
           additionalModelRequestFields: S.optional(S.Any),
@@ -10051,7 +10051,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "CustomS3Location" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ name: S.String, type: S.String, access: S.String }),
+        S.Struct({ name: SensitiveString, type: S.String, access: S.String }),
       ).annotate({ identifier: "DocumentAccessControlEntry" });
     case 5:
       return S.Array(__S(2372, __c74, 4));
@@ -11382,7 +11382,7 @@ function __c119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           promptConfigurations: __S(3810, __c119, 2),
-          overrideLambda: S.optional(S.String),
+          overrideLambda: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "PromptOverrideConfiguration" });
     case 4:

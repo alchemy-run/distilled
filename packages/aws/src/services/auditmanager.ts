@@ -211,15 +211,15 @@ export type AssessmentName = redacted.Redacted<string>;
 export type DelegationStatus = "IN_PROGRESS" | "UNDER_REVIEW" | "COMPLETE" | (string & {});
 export type CreatedBy = redacted.Redacted<string>;
 export interface Delegation {
-  id?: string | undefined;
+  id?: redacted.Redacted<string> | undefined;
   assessmentName?: redacted.Redacted<string> | undefined;
-  assessmentId?: string | undefined;
+  assessmentId?: redacted.Redacted<string> | undefined;
   status?: DelegationStatus | undefined;
-  roleArn?: string | undefined;
+  roleArn?: redacted.Redacted<string> | undefined;
   roleType?: RoleType | undefined;
   creationTime?: Date | undefined;
   lastUpdated?: Date | undefined;
-  controlSetId?: string | undefined;
+  controlSetId?: redacted.Redacted<string> | undefined;
   comment?: redacted.Redacted<string> | undefined;
   createdBy?: redacted.Redacted<string> | undefined;
 }
@@ -286,7 +286,7 @@ export type AssessmentDescription = redacted.Redacted<string>;
 export type AssessmentReportDestinationType = "S3" | (string & {});
 export interface AssessmentReportsDestination {
   destinationType?: AssessmentReportDestinationType | undefined;
-  destination?: string | undefined;
+  destination?: redacted.Redacted<string> | undefined;
 }
 export type AccountId = string;
 export type EmailAddress = redacted.Redacted<string>;
@@ -386,8 +386,8 @@ export interface AssessmentControlSet {
 }
 export type AssessmentControlSets = AssessmentControlSet[];
 export interface AssessmentFramework {
-  id?: string | undefined;
-  arn?: string | undefined;
+  id?: redacted.Redacted<string> | undefined;
+  arn?: redacted.Redacted<string> | undefined;
   metadata?: FrameworkMetadata | undefined;
   controlSets?: AssessmentControlSet[] | undefined;
 }
@@ -734,8 +734,8 @@ export interface GetEvidenceFileUploadUrlRequest {
   fileName: redacted.Redacted<string>;
 }
 export interface GetEvidenceFileUploadUrlResponse {
-  evidenceFileName?: string | undefined;
-  uploadUrl?: string | undefined;
+  evidenceFileName?: redacted.Redacted<string> | undefined;
+  uploadUrl?: redacted.Redacted<string> | undefined;
 }
 export interface GetEvidenceFolderRequest {
   assessmentId: string;
@@ -2501,7 +2501,7 @@ export const getSettings: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(784, __c49, 0) as any as S.Schema<GetSettingsRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<GetSettingsResponse>,
+  output: __S(804, __c50, 4) as any as S.Schema<GetSettingsResponse>,
   errors: [AccessDeniedException, InternalServerException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3370,7 +3370,7 @@ export const updateSettings: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1264, __c79, 0) as any as S.Schema<UpdateSettingsRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<UpdateSettingsResponse>,
+  output: __S(804, __c50, 4) as any as S.Schema<UpdateSettingsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3567,7 +3567,10 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ destinationType: S.optional(S.String), destination: S.optional(S.String) }),
+        S.Struct({
+          destinationType: S.optional(S.String),
+          destination: S.optional(SensitiveString),
+        }),
       ).annotate({ identifier: "AssessmentReportsDestination" });
   }
 }
@@ -3673,8 +3676,8 @@ function __c10(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          arn: S.optional(S.String),
+          id: S.optional(SensitiveString),
+          arn: S.optional(SensitiveString),
           metadata: S.optional(__S(166, __c10, 6)),
           controlSets: S.optional(__S(167, __c10, 7)),
         }),
@@ -4339,7 +4342,10 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetEvidenceFileUploadUrlRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ evidenceFileName: S.optional(S.String), uploadUrl: S.optional(S.String) }),
+        S.Struct({
+          evidenceFileName: S.optional(SensitiveString),
+          uploadUrl: S.optional(SensitiveString),
+        }),
       ).annotate({ identifier: "GetEvidenceFileUploadUrlResponse" });
   }
 }
@@ -4600,6 +4606,10 @@ function __c50(j: number): any {
       });
     case 2:
       return S.suspend(() =>
+        S.Struct({ destinationType: S.optional(S.String), destination: S.optional(S.String) }),
+      ).annotate({ identifier: "DefaultExportDestination" });
+    case 3:
+      return S.suspend(() =>
         S.Struct({
           isAwsOrgEnabled: S.optional(S.Boolean),
           snsTopic: S.optional(SensitiveString),
@@ -4608,11 +4618,11 @@ function __c50(j: number): any {
           kmsKey: S.optional(S.String),
           evidenceFinderEnablement: S.optional(__S(800, __c50, 0)),
           deregistrationPolicy: S.optional(__S(801, __c50, 1)),
-          defaultExportDestination: S.optional(__S(112, __c7, 0)),
+          defaultExportDestination: S.optional(__S(802, __c50, 2)),
         }),
       ).annotate({ identifier: "Settings" });
-    case 3:
-      return S.suspend(() => S.Struct({ settings: S.optional(__S(802, __c50, 2)) })).annotate({
+    case 4:
+      return S.suspend(() => S.Struct({ settings: S.optional(__S(803, __c50, 3)) })).annotate({
         identifier: "GetSettingsResponse",
       });
   }
@@ -5348,7 +5358,7 @@ function __c79(j: number): any {
           kmsKey: S.optional(S.String),
           evidenceFinderEnabled: S.optional(S.Boolean),
           deregistrationPolicy: S.optional(__S(801, __c50, 1)),
-          defaultExportDestination: S.optional(__S(112, __c7, 0)),
+          defaultExportDestination: S.optional(__S(802, __c50, 2)),
         }).pipe(T.all(T.Http({ method: "PUT", uri: "/settings" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateSettingsRequest" });
   }
@@ -5515,15 +5525,15 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(SensitiveString),
           assessmentName: S.optional(SensitiveString),
-          assessmentId: S.optional(S.String),
+          assessmentId: S.optional(SensitiveString),
           status: S.optional(S.String),
-          roleArn: S.optional(S.String),
+          roleArn: S.optional(SensitiveString),
           roleType: S.optional(S.String),
           creationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastUpdated: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          controlSetId: S.optional(S.String),
+          controlSetId: S.optional(SensitiveString),
           comment: S.optional(SensitiveString),
           createdBy: S.optional(SensitiveString),
         }),

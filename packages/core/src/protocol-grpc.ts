@@ -528,7 +528,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
             : HttpClientRequest.setHeader(encoded, "grpc-timeout", grpcTimeout(ms));
         const client =
           Context.get(context, GrpcTransport) ?? Context.get(context, HttpClient.HttpClient);
-        return Send.send(context, client, request);
+        return Send.send(context, client, request, undefined, methodPath(request.url));
       },
     );
 

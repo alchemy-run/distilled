@@ -1372,7 +1372,7 @@ export interface ValidateUserMFAOTPRequest {
   one_time_password?: Redacted.Redacted<string> | undefined;
 }
 /** List of recovery codes usable for this OTP method. */
-export type ValidateUserMFAOTPResponseRecoveryCodesList = Array<string>;
+export type ValidateUserMFAOTPResponseRecoveryCodesList = Array<Redacted.Redacted<string>>;
 export interface ValidateUserMFAOTPResponse {
   /** List of recovery codes usable for this OTP method. */
   recovery_codes?: ValidateUserMFAOTPResponseRecoveryCodesList | undefined;
@@ -2886,7 +2886,7 @@ export const validateUserMFAOTP: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c92, 0) as any as S.Schema<ValidateUserMFAOTPRequest>,
-  output: __S(737, __c92, 1) as any as S.Schema<ValidateUserMFAOTPResponse>,
+  output: __S(738, __c92, 2) as any as S.Schema<ValidateUserMFAOTPResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -4880,9 +4880,11 @@ function __c92(j: number): any {
         ),
       ).annotate({ identifier: "ValidateUserMFAOTPRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          recovery_codes: S.optional(__S(8, __c1, 0)),
+          recovery_codes: S.optional(__S(737, __c92, 1)),
         }),
       ).annotate({ identifier: "ValidateUserMFAOTPResponse" });
   }

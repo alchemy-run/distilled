@@ -456,7 +456,7 @@ export interface CreateFromManifestResponse {
   installations_count?: number | undefined;
   client_secret: Redacted.Redacted<string>;
   webhook_secret: Redacted.Redacted<string> | null;
-  pem: string;
+  pem: Redacted.Redacted<string>;
 }
 /** List of repository names that the token should have access to */
 export type CreateInstallationAccessTokenRequestRepositoriesList = Array<string>;
@@ -3083,7 +3083,7 @@ function __c37(j: number): any {
           installations_count: S.optional(S.Number),
           client_secret: S.String.pipe(T.SensitiveValue({})),
           webhook_secret: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          pem: S.String,
+          pem: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateFromManifestResponse" });
   }

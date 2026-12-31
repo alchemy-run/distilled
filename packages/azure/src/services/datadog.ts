@@ -340,7 +340,7 @@ export interface DatadogApiKey {
   /** The name of the API key. */
   name?: string | undefined;
   /** The value of the API key. */
-  key: string;
+  key: Redacted.Redacted<string>;
   /** The time of creation of the API key. */
   created?: string | undefined;
 }
@@ -2889,7 +2889,7 @@ function __c40(j: number): any {
         S.Struct({
           createdBy: S.optional(S.String),
           name: S.optional(S.String),
-          key: S.String,
+          key: S.String.pipe(T.SensitiveValue({})),
           created: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatadogApiKey" });

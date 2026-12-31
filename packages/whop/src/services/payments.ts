@@ -680,7 +680,7 @@ export type CreateDirectPaymentRequestMetadataMap = { [key: string]: string | un
 /** The card's raw fields. Sent to the vault host and tokenized before it reaches Whop; Whop's servers never receive the number. */
 export interface CreateDirectPaymentRequestPaymentMethodCardDetails {
   /** The card security code. */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** The expiry month. */
   exp_month: number;
   /** The four-digit expiry year. */
@@ -4128,7 +4128,7 @@ function __c17(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cvc: S.optional(S.String),
+          cvc: S.optional(S.String.pipe(T.SensitiveValue({}))),
           exp_month: S.Number,
           exp_year: S.Number,
           number: S.String,

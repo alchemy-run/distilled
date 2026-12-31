@@ -1,0 +1,15 @@
+{
+  "description": "The `value` that POST /access/users/{userid}/token/{tokenid} returns, and that PUT returns with `regenerate`, is the API token's secret: the client sends it in `Authorization: PVEAPIToken=USER@REALM!TOKENID=UUID` (https://pve.proxmox.com/wiki/User_Management#pveum_tokens: \"The token value is only displayed/returned once when the token is generated. It cannot be retrieved again over the API at a later time!\"). The spec types it as a plain string with no description, and the generated result shapes are not named as a token, so the shared name rule skips a bare `value`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/proxmox.access#PostAccessUsersByUseridTokenByTokenidResult/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/proxmox.access#PutAccessUsersByUseridTokenByTokenidResult/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

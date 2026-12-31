@@ -203,7 +203,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "revenuecat" },
   { package: "rivet" },
   // RunReveal serves its OpenAPI document only to signed-in callers; the
-  // mirror saves what its official CLI's `runreveal openapi` writes.
+  // mirror reads the copy embedded in its official CLI.
   { package: "runreveal" },
   { package: "s2" },
   { package: "scaleway" },

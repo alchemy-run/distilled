@@ -8,6 +8,7 @@ import {
   HpackError,
   huffmanDecodeOrThrow,
   makeDecoder,
+  MAX_HEADER_LIST_SIZE,
 } from "../src/hpack.ts";
 import { HUFFMAN_CODES, STATIC_TABLE } from "./fixtures/rfc7541.ts";
 
@@ -454,6 +455,18 @@ describe("strings", () => {
       expect(makeDecoder().decodeOrThrow(without("x", text))).toEqual([["x", text]]);
       expect(makeDecoder().decodeOrThrow(without(text, text, true))).toEqual([[text, text]]);
     }
+  });
+
+  test("a header list over the limit is refused, by the octets it decodes to", () => {
+    const limit = "v".repeat(MAX_HEADER_LIST_SIZE - 33);
+    expect(makeDecoder().decodeOrThrow(without("x", limit))).toEqual([["x", limit]]);
+    const message = `the header list exceeds ${MAX_HEADER_LIST_SIZE} octets`;
+    expect(() => makeDecoder().decodeOrThrow(without("x", `${limit}v`))).toThrow(message);
+    // Each octet after the first field repeats its 4000-octet value.
+    const seed = incremental("x", "v".repeat(4000));
+    const repeats = (count: number) => cat(seed, new Uint8Array(count).fill(0xbe));
+    expect(makeDecoder().decodeOrThrow(repeats(15)).length).toBe(16);
+    expect(() => makeDecoder().decodeOrThrow(repeats(16))).toThrow(message);
   });
 
   test("a name and a value may be coded differently", () => {
@@ -905,7 +918,7 @@ describe("encoding", () => {
       [1337 + 96, "7f 9a 0a"],
       [16_510, "7f ff 7f"],
       [16_511, "7f 80 80 01"],
-      [100_000, "7f a1 8c 06"],
+      [60_000, "7f e1 d3 03"],
     ];
     for (const [length, prefix] of lengths) {
       const value = "v".repeat(length);

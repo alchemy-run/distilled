@@ -963,7 +963,7 @@ export interface GetRedisEnterpriseResponse {
   identity?: CreateRedisEnterpriseResponseIdentity | undefined;
 }
 /** SAS URIs for the target blobs to import from */
-export type ImportDatabaseRequestSasUrisList = Array<string>;
+export type ImportDatabaseRequestSasUrisList = Array<Redacted.Redacted<string>>;
 export interface ImportDatabaseRequest {
   /** The ID of the target subscription. The value must be an UUID. */
   subscriptionId: string;
@@ -1949,7 +1949,7 @@ export const ImportDatabase: API.OperationMethod<
   ImportDatabaseError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<ImportDatabaseRequest>,
+  input: __S(305, __c19, 1) as any as S.Schema<ImportDatabaseRequest>,
   output: __S(672, __c42, 0) as any as S.Schema<ImportDatabaseResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -2827,13 +2827,15 @@ function __c18(j: number): any {
 function __c19(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           databaseName: S.String.pipe(T.Label()),
-          sasUris: __S(368, __c23, 0),
+          sasUris: __S(304, __c19, 0),
         }).pipe(
           T.Http({
             method: "POST",

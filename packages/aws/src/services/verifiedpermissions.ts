@@ -539,7 +539,7 @@ export interface DeterminingPolicyItem {
 }
 export type DeterminingPolicyList = DeterminingPolicyItem[];
 export interface EvaluationErrorItem {
-  errorDescription: string;
+  errorDescription: redacted.Redacted<string>;
 }
 export type EvaluationErrorList = EvaluationErrorItem[];
 export interface BatchIsAuthorizedOutputItem {
@@ -2650,7 +2650,7 @@ function __c3(j: number): any {
     case 14:
       return S.Array(__S(109, __c3, 13));
     case 15:
-      return S.suspend(() => S.Struct({ errorDescription: S.String })).annotate({
+      return S.suspend(() => S.Struct({ errorDescription: SensitiveString })).annotate({
         identifier: "EvaluationErrorItem",
       });
     case 16:

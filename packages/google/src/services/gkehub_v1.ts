@@ -2402,7 +2402,7 @@ export interface GenerateConnectManifestProjectsLocationsMembershipsRequest {
   /** Optional. The Connect agent version to use. Defaults to the most current version. */
   version?: string | undefined;
   /** Optional. The image pull secret content for the registry, if not public. */
-  imagePullSecretContent?: string | undefined;
+  imagePullSecretContent?: Redacted.Redacted<string> | undefined;
   /** Optional. The registry to fetch the connect agent image from. Defaults to gcr.io/gkeconnect. */
   registry?: string | undefined;
 }
@@ -5302,7 +5302,7 @@ function __c22(j: number): any {
           name: S.String.pipe(T.Label()),
           proxy: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
-          imagePullSecretContent: S.optional(S.String.pipe(T.Query())),
+          imagePullSecretContent: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           registry: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
