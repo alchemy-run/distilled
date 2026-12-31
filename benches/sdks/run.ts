@@ -459,15 +459,11 @@ if (has("runtime")) {
 const servicesOf = (pkg: string): string[] => {
   const dir = join(PACKAGES, pkg, "lib", "services");
   if (!existsSync(dir)) return [];
-  return (
-    readdirSync(dir, { recursive: true, encoding: "utf8" })
-      // An index.js (where present) re-exports the others; <group>.lazy/ holds their stubs.
-      .filter(
-        (f) => f.endsWith(".js") && basename(f) !== "index.js" && !dirname(f).endsWith(".lazy"),
-      )
-      .map((f) => f.slice(0, -3))
-      .sort()
-  );
+  return readdirSync(dir, { recursive: true, encoding: "utf8" })
+    // An index.js (where present) re-exports the others; <group>.lazy/ holds their stubs.
+    .filter((f) => f.endsWith(".js") && basename(f) !== "index.js" && !dirname(f).endsWith(".lazy"))
+    .map((f) => f.slice(0, -3))
+    .sort();
 };
 const serviceImport = (pkg: string, service: string, alias = "Barrel") => ({
   alias,
