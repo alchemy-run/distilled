@@ -331,7 +331,7 @@ export interface IsolineTrafficOptions {
 export type IsolineTravelMode = "Car" | "Pedestrian" | "Scooter" | "Truck" | (string & {});
 export type IsolineEngineType = "Electric" | "InternalCombustion" | "PluginHybrid" | (string & {});
 export interface IsolineVehicleLicensePlate {
-  LastCharacter?: string | undefined;
+  LastCharacter?: redacted.Redacted<string> | undefined;
 }
 export type SpeedKilometersPerHour = number;
 export type SensitiveInteger = number;
@@ -550,7 +550,7 @@ export interface RouteMatrixTrafficOptions {
 }
 export type RouteMatrixTravelMode = "Car" | "Pedestrian" | "Scooter" | "Truck" | (string & {});
 export interface RouteMatrixVehicleLicensePlate {
-  LastCharacter?: string | undefined;
+  LastCharacter?: redacted.Redacted<string> | undefined;
 }
 export interface RouteMatrixCarOptions {
   LicensePlate?: RouteMatrixVehicleLicensePlate | undefined;
@@ -2473,8 +2473,8 @@ export const calculateIsolines: API.OperationMethod<
   CalculateIsolinesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(42, __c1, 10) as any as S.Schema<CalculateIsolinesRequest>,
-  output: __S(49, __c1, 17) as any as S.Schema<CalculateIsolinesResponse>,
+  input: __S(40, __c1, 8) as any as S.Schema<CalculateIsolinesRequest>,
+  output: __S(47, __c1, 15) as any as S.Schema<CalculateIsolinesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2539,8 +2539,8 @@ export const calculateRoutes: API.OperationMethod<
   CalculateRoutesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(409, __c12, 25) as any as S.Schema<CalculateRoutesRequest>,
-  output: __S(522, __c16, 10) as any as S.Schema<CalculateRoutesResponse>,
+  input: __S(406, __c12, 22) as any as S.Schema<CalculateRoutesRequest>,
+  output: __S(519, __c16, 7) as any as S.Schema<CalculateRoutesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2682,45 +2682,12 @@ function __c1(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          EngineType: S.optional(S.String),
-          LicensePlate: S.optional(__S(67, __c2, 3)),
-          MaxSpeed: S.optional(S.Number),
-          Occupancy: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "IsolineCarOptions" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          AxleCount: S.optional(S.Number),
-          EngineType: S.optional(S.String),
-          GrossWeight: S.optional(S.Number),
-          HazardousCargos: S.optional(__S(161, __c5, 1)),
-          Height: S.optional(S.Number),
-          HeightAboveFirstAxle: S.optional(S.Number),
-          KpraLength: S.optional(S.Number),
-          Length: S.optional(S.Number),
-          LicensePlate: S.optional(__S(67, __c2, 3)),
-          MaxSpeed: S.optional(S.Number),
-          Occupancy: S.optional(S.Number),
-          PayloadCapacity: S.optional(S.Number),
-          TireCount: S.optional(S.Number),
-          Trailer: S.optional(__S(226, __c7, 2)),
-          TruckType: S.optional(S.String),
-          TunnelRestrictionCode: S.optional(SensitiveString),
-          WeightPerAxle: S.optional(S.Number),
-          WeightPerAxleGroup: S.optional(__S(100, __c3, 4)),
-          Width: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "IsolineTruckOptions" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          Car: S.optional(__S(39, __c1, 7)),
-          Scooter: S.optional(__S(39, __c1, 7)),
-          Truck: S.optional(__S(40, __c1, 8)),
+          Car: S.optional(__S(226, __c7, 2)),
+          Scooter: S.optional(__S(226, __c7, 2)),
+          Truck: S.optional(__S(228, __c7, 4)),
         }),
       ).annotate({ identifier: "IsolineTravelModeOptions" });
-    case 10:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           Allow: S.optional(__S(96, __c3, 0)),
@@ -2740,12 +2707,12 @@ function __c1(j: number): any {
           Thresholds: __S(38, __c1, 6),
           Traffic: S.optional(__S(99, __c3, 3)),
           TravelMode: S.optional(S.String),
-          TravelModeOptions: S.optional(__S(41, __c1, 9)),
+          TravelModeOptions: S.optional(__S(39, __c1, 7)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/isolines" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CalculateIsolinesRequest" });
-    case 11:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           FromPolygonIndex: S.Number,
@@ -2753,35 +2720,35 @@ function __c1(j: number): any {
           ToPolygonIndex: S.Number,
         }),
       ).annotate({ identifier: "IsolineConnection" });
-    case 12:
-      return S.Array(__S(43, __c1, 11));
-    case 13:
+    case 10:
+      return S.Array(__S(41, __c1, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           Polygon: S.optional(__S(97, __c3, 1)),
           PolylinePolygon: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "IsolineShapeGeometry" });
+    case 12:
+      return S.Array(__S(43, __c1, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          Connections: __S(42, __c1, 10),
+          DistanceThreshold: S.optional(S.Number),
+          Geometries: __S(44, __c1, 12),
+          TimeThreshold: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Isoline" });
     case 14:
       return S.Array(__S(45, __c1, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          Connections: __S(44, __c1, 12),
-          DistanceThreshold: S.optional(S.Number),
-          Geometries: __S(46, __c1, 14),
-          TimeThreshold: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Isoline" });
-    case 16:
-      return S.Array(__S(47, __c1, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
           ArrivalTime: S.optional(SensitiveString),
           DepartureTime: S.optional(SensitiveString),
           IsolineGeometryFormat: S.String,
-          Isolines: __S(48, __c1, 16),
+          Isolines: __S(46, __c1, 14),
           PricingBucket: S.String.pipe(T.HttpHeader("x-amz-geo-pricing-bucket")),
           SnappedDestination: S.optional(__S(160, __c5, 0)),
           SnappedOrigin: S.optional(__S(160, __c5, 0)),
@@ -2806,10 +2773,6 @@ function __c2(j: number): any {
           SideOfStreet: S.optional(__S(129, __c4, 1)),
         }),
       ).annotate({ identifier: "IsolineDestinationOptions" });
-    case 3:
-      return S.suspend(() => S.Struct({ LastCharacter: S.optional(S.String) })).annotate({
-        identifier: "IsolineVehicleLicensePlate",
-      });
   }
 }
 function __c3(j: number): any {
@@ -2834,6 +2797,10 @@ function __c3(j: number): any {
         S.Struct({ FlowEventThresholdOverride: S.optional(S.Number), Usage: S.optional(S.String) }),
       ).annotate({ identifier: "IsolineTrafficOptions" });
     case 4:
+      return S.suspend(() => S.Struct({ LastCharacter: S.optional(SensitiveString) })).annotate({
+        identifier: "IsolineVehicleLicensePlate",
+      });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           Single: S.optional(S.Number),
@@ -2881,8 +2848,41 @@ function __c7(j: number): any {
       });
     case 2:
       return S.suspend(() =>
+        S.Struct({
+          EngineType: S.optional(S.String),
+          LicensePlate: S.optional(__S(100, __c3, 4)),
+          MaxSpeed: S.optional(S.Number),
+          Occupancy: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "IsolineCarOptions" });
+    case 3:
+      return S.suspend(() =>
         S.Struct({ AxleCount: S.optional(S.Number), TrailerCount: S.optional(S.Number) }),
       ).annotate({ identifier: "IsolineTrailerOptions" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          AxleCount: S.optional(S.Number),
+          EngineType: S.optional(S.String),
+          GrossWeight: S.optional(S.Number),
+          HazardousCargos: S.optional(__S(161, __c5, 1)),
+          Height: S.optional(S.Number),
+          HeightAboveFirstAxle: S.optional(S.Number),
+          KpraLength: S.optional(S.Number),
+          Length: S.optional(S.Number),
+          LicensePlate: S.optional(__S(100, __c3, 4)),
+          MaxSpeed: S.optional(S.Number),
+          Occupancy: S.optional(S.Number),
+          PayloadCapacity: S.optional(S.Number),
+          TireCount: S.optional(S.Number),
+          Trailer: S.optional(__S(227, __c7, 3)),
+          TruckType: S.optional(S.String),
+          TunnelRestrictionCode: S.optional(SensitiveString),
+          WeightPerAxle: S.optional(S.Number),
+          WeightPerAxleGroup: S.optional(__S(101, __c3, 5)),
+          Width: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "IsolineTruckOptions" });
   }
 }
 function __c8(j: number): any {
@@ -2958,7 +2958,7 @@ function __c9(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          LicensePlate: S.optional(__S(67, __c2, 3)),
+          LicensePlate: S.optional(__S(100, __c3, 4)),
           MaxSpeed: S.optional(S.Number),
           Occupancy: S.optional(S.Number),
         }),
@@ -2972,7 +2972,7 @@ function __c9(j: number): any {
           Height: S.optional(S.Number),
           KpraLength: S.optional(S.Number),
           Length: S.optional(S.Number),
-          LicensePlate: S.optional(__S(67, __c2, 3)),
+          LicensePlate: S.optional(__S(100, __c3, 4)),
           MaxSpeed: S.optional(S.Number),
           Occupancy: S.optional(S.Number),
           PayloadCapacity: S.optional(S.Number),
@@ -2980,7 +2980,7 @@ function __c9(j: number): any {
           TruckType: S.optional(S.String),
           TunnelRestrictionCode: S.optional(SensitiveString),
           WeightPerAxle: S.optional(S.Number),
-          WeightPerAxleGroup: S.optional(__S(100, __c3, 4)),
+          WeightPerAxleGroup: S.optional(__S(101, __c3, 5)),
           Width: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RouteMatrixTruckOptions" });
@@ -3138,47 +3138,10 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "RouteTollOptions" });
     case 15:
-      return S.suspend(() => S.Struct({ LastCharacter: S.optional(SensitiveString) })).annotate({
-        identifier: "RouteVehicleLicensePlate",
-      });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          EngineType: S.optional(S.String),
-          LicensePlate: S.optional(__S(399, __c12, 15)),
-          MaxSpeed: S.optional(S.Number),
-          Occupancy: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RouteCarOptions" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          AxleCount: S.optional(S.Number),
-          EngineType: S.optional(S.String),
-          GrossWeight: S.optional(S.Number),
-          HazardousCargos: S.optional(__S(161, __c5, 1)),
-          Height: S.optional(S.Number),
-          HeightAboveFirstAxle: S.optional(S.Number),
-          KpraLength: S.optional(S.Number),
-          Length: S.optional(S.Number),
-          LicensePlate: S.optional(__S(399, __c12, 15)),
-          MaxSpeed: S.optional(S.Number),
-          Occupancy: S.optional(S.Number),
-          PayloadCapacity: S.optional(S.Number),
-          TireCount: S.optional(S.Number),
-          Trailer: S.optional(__S(226, __c7, 2)),
-          TruckType: S.optional(S.String),
-          TunnelRestrictionCode: S.optional(SensitiveString),
-          WeightPerAxle: S.optional(S.Number),
-          WeightPerAxleGroup: S.optional(__S(100, __c3, 4)),
-          Width: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RouteTruckOptions" });
-    case 18:
       return S.suspend(() =>
         S.Struct({ MaxDistance: S.optional(S.Number), Speed: S.optional(S.Number) }),
       ).annotate({ identifier: "RouteIntermodalPedestrianOptions" });
-    case 19:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           AllowedModes: S.optional(__S(161, __c5, 1)),
@@ -3186,40 +3149,40 @@ function __c12(j: number): any {
           ExcludedModes: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "RouteIntermodalRentalOptions" });
-    case 20:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           AccessibilityAttributes: S.optional(__S(161, __c5, 1)),
           MaxTransfers: S.optional(S.Number),
-          Pedestrian: S.optional(__S(402, __c12, 18)),
-          Rental: S.optional(__S(403, __c12, 19)),
-          Taxi: S.optional(__S(403, __c12, 19)),
-          Transit: S.optional(__S(403, __c12, 19)),
-          Vehicle: S.optional(__S(403, __c12, 19)),
+          Pedestrian: S.optional(__S(399, __c12, 15)),
+          Rental: S.optional(__S(400, __c12, 16)),
+          Taxi: S.optional(__S(400, __c12, 16)),
+          Transit: S.optional(__S(400, __c12, 16)),
+          Vehicle: S.optional(__S(400, __c12, 16)),
         }),
       ).annotate({ identifier: "RouteIntermodalOptions" });
-    case 21:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           AccessibilityAttributes: S.optional(__S(161, __c5, 1)),
           AllowedModes: S.optional(__S(161, __c5, 1)),
           ExcludedModes: S.optional(__S(161, __c5, 1)),
           MaxTransfers: S.optional(S.Number),
-          Pedestrian: S.optional(__S(402, __c12, 18)),
+          Pedestrian: S.optional(__S(399, __c12, 15)),
         }),
       ).annotate({ identifier: "RouteTransitOptions" });
-    case 22:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          Car: S.optional(__S(400, __c12, 16)),
+          Car: S.optional(__S(226, __c7, 2)),
           Pedestrian: S.optional(__S(544, __c17, 0)),
-          Scooter: S.optional(__S(400, __c12, 16)),
-          Truck: S.optional(__S(401, __c12, 17)),
-          Intermodal: S.optional(__S(404, __c12, 20)),
-          Transit: S.optional(__S(405, __c12, 21)),
+          Scooter: S.optional(__S(226, __c7, 2)),
+          Truck: S.optional(__S(228, __c7, 4)),
+          Intermodal: S.optional(__S(401, __c12, 17)),
+          Transit: S.optional(__S(402, __c12, 18)),
         }),
       ).annotate({ identifier: "RouteTravelModeOptions" });
-    case 23:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           AvoidActionsForDistance: S.optional(S.Number),
@@ -3232,9 +3195,9 @@ function __c12(j: number): any {
           StopDuration: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RouteWaypoint" });
-    case 24:
-      return S.Array(__S(407, __c12, 23));
-    case 25:
+    case 21:
+      return S.Array(__S(404, __c12, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           Allow: S.optional(__S(96, __c3, 0)),
@@ -3259,24 +3222,24 @@ function __c12(j: number): any {
           Tolls: S.optional(__S(398, __c12, 14)),
           Traffic: S.optional(__S(99, __c3, 3)),
           TravelMode: S.optional(S.String),
-          TravelModeOptions: S.optional(__S(406, __c12, 22)),
+          TravelModeOptions: S.optional(__S(403, __c12, 19)),
           TravelStepType: S.optional(S.String),
-          Waypoints: S.optional(__S(408, __c12, 24)),
+          Waypoints: S.optional(__S(405, __c12, 21)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/v2/routes" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CalculateRoutesRequest" });
-    case 26:
+    case 23:
       return S.suspend(() => S.Struct({ Code: S.String, Impact: S.optional(S.String) })).annotate({
         identifier: "RouteResponseNotice",
       });
-    case 27:
-      return S.Array(__S(410, __c12, 26));
-    case 28:
+    case 24:
+      return S.Array(__S(407, __c12, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({ Duration: S.Number, Instruction: S.optional(SensitiveString), Type: S.String }),
       ).annotate({ identifier: "RouteFerryAfterTravelStep" });
-    case 29:
-      return S.Array(__S(412, __c12, 28));
-    case 30:
+    case 26:
+      return S.Array(__S(409, __c12, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(SensitiveString),
@@ -3285,15 +3248,11 @@ function __c12(j: number): any {
           WaypointIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RouteFerryPlace" });
-    case 31:
+    case 28:
       return S.suspend(() =>
-        S.Struct({ Place: __S(414, __c12, 30), Time: S.optional(SensitiveString) }),
+        S.Struct({ Place: __S(411, __c12, 27), Time: S.optional(SensitiveString) }),
       ).annotate({ identifier: "RouteFerryArrival" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           OriginalPosition: S.optional(__S(160, __c5, 0)),
@@ -3301,47 +3260,51 @@ function __c13(j: number): any {
           WaypointIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RoutePassThroughPlace" });
-    case 1:
+    case 30:
       return S.suspend(() =>
-        S.Struct({ GeometryOffset: S.optional(S.Number), Place: __S(416, __c13, 0) }),
+        S.Struct({ GeometryOffset: S.optional(S.Number), Place: __S(413, __c12, 29) }),
       ).annotate({ identifier: "RoutePassThroughWaypoint" });
-    case 2:
-      return S.Array(__S(417, __c13, 1));
-    case 3:
+    case 31:
+      return S.Array(__S(414, __c12, 30));
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({ Language: S.optional(S.String), Value: SensitiveString }),
       ).annotate({ identifier: "LocalizedString" });
-    case 4:
-      return S.Array(__S(419, __c13, 3));
-    case 5:
+    case 1:
+      return S.Array(__S(416, __c13, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           Country: S.optional(SensitiveString),
           Distance: S.optional(S.Number),
           Duration: S.optional(S.Number),
           GeometryOffset: S.optional(S.Number),
-          Names: S.optional(__S(420, __c13, 4)),
+          Names: S.optional(__S(417, __c13, 1)),
           Region: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "RouteFerrySpan" });
-    case 6:
-      return S.Array(__S(421, __c13, 5));
-    case 7:
+    case 3:
+      return S.Array(__S(418, __c13, 2));
+    case 4:
       return S.suspend(() => S.Struct({ Distance: S.Number, Duration: S.Number })).annotate({
         identifier: "RouteFerryOverviewSummary",
       });
-    case 8:
+    case 5:
       return S.suspend(() => S.Struct({ Duration: S.Number })).annotate({
         identifier: "RouteFerryTravelOnlySummary",
       });
-    case 9:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          Overview: S.optional(__S(423, __c13, 7)),
-          TravelOnly: S.optional(__S(424, __c13, 8)),
+          Overview: S.optional(__S(420, __c13, 4)),
+          TravelOnly: S.optional(__S(421, __c13, 5)),
         }),
       ).annotate({ identifier: "RouteFerrySummary" });
-    case 10:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           Distance: S.optional(S.Number),
@@ -3351,57 +3314,57 @@ function __c13(j: number): any {
           Type: S.String,
         }),
       ).annotate({ identifier: "RouteFerryTravelStep" });
-    case 11:
-      return S.Array(__S(426, __c13, 10));
-    case 12:
+    case 8:
+      return S.Array(__S(423, __c13, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          AfterTravelSteps: S.optional(__S(413, __c12, 29)),
-          Arrival: __S(415, __c12, 31),
-          BeforeTravelSteps: S.optional(__S(413, __c12, 29)),
-          Departure: __S(415, __c12, 31),
-          Notices: S.optional(__S(411, __c12, 27)),
-          PassThroughWaypoints: S.optional(__S(418, __c13, 2)),
+          AfterTravelSteps: S.optional(__S(410, __c12, 26)),
+          Arrival: __S(412, __c12, 28),
+          BeforeTravelSteps: S.optional(__S(410, __c12, 26)),
+          Departure: __S(412, __c12, 28),
+          Notices: S.optional(__S(408, __c12, 24)),
+          PassThroughWaypoints: S.optional(__S(415, __c12, 31)),
           RouteName: S.optional(SensitiveString),
-          Spans: S.optional(__S(422, __c13, 6)),
-          Summary: S.optional(__S(425, __c13, 9)),
-          TravelSteps: S.optional(__S(427, __c13, 11)),
+          Spans: S.optional(__S(419, __c13, 3)),
+          Summary: S.optional(__S(422, __c13, 6)),
+          TravelSteps: S.optional(__S(424, __c13, 8)),
         }),
       ).annotate({ identifier: "RouteFerryLegDetails" });
-    case 13:
+    case 10:
       return S.suspend(() => S.Struct({ Wheelchair: S.optional(S.String) })).annotate({
         identifier: "RouteAccessibilityAvailabilityDetails",
       });
-    case 14:
-      return S.suspend(() => S.Struct({ Accessibility: S.optional(__S(429, __c13, 13)) })).annotate(
+    case 11:
+      return S.suspend(() => S.Struct({ Accessibility: S.optional(__S(426, __c13, 10)) })).annotate(
         { identifier: "RouteAccessPointDetails" },
       );
-    case 15:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          Accessibility: S.optional(__S(429, __c13, 13)),
+          Accessibility: S.optional(__S(426, __c13, 10)),
           PlatformName: S.optional(SensitiveString),
           ShortName: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "RouteStationDetails" });
-    case 16:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          AccessPointDetails: S.optional(__S(430, __c13, 14)),
+          AccessPointDetails: S.optional(__S(427, __c13, 11)),
           Name: S.optional(SensitiveString),
           OriginalPosition: S.optional(__S(160, __c5, 0)),
           Position: __S(160, __c5, 0),
           SideOfStreet: S.optional(S.String),
-          StationDetails: S.optional(__S(431, __c13, 15)),
+          StationDetails: S.optional(__S(428, __c13, 12)),
           Type: S.optional(S.String),
           WaypointIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RoutePedestrianPlace" });
-    case 17:
+    case 14:
       return S.suspend(() =>
-        S.Struct({ Place: __S(432, __c13, 16), Time: S.optional(SensitiveString) }),
+        S.Struct({ Place: __S(429, __c13, 13), Time: S.optional(SensitiveString) }),
       ).annotate({ identifier: "RoutePedestrianArrival" });
-    case 18:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           BestCaseSpeed: S.optional(S.Number),
@@ -3409,7 +3372,7 @@ function __c13(j: number): any {
           TypicalSpeed: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RouteSpanDynamicSpeedDetails" });
-    case 19:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           Direction: S.optional(S.String),
@@ -3417,118 +3380,114 @@ function __c13(j: number): any {
           Value: SensitiveString,
         }),
       ).annotate({ identifier: "RouteNumber" });
-    case 20:
-      return S.Array(__S(435, __c13, 19));
-    case 21:
+    case 17:
+      return S.Array(__S(432, __c13, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({ MaxSpeed: S.optional(S.Number), Unlimited: S.optional(S.Boolean) }),
       ).annotate({ identifier: "RouteSpanSpeedLimitDetails" });
-    case 22:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           BestCaseDuration: S.optional(S.Number),
           Country: S.optional(SensitiveString),
           Distance: S.optional(S.Number),
           Duration: S.optional(S.Number),
-          DynamicSpeed: S.optional(__S(434, __c13, 18)),
+          DynamicSpeed: S.optional(__S(431, __c13, 15)),
           FunctionalClassification: S.optional(S.Number),
           GeometryOffset: S.optional(S.Number),
           Incidents: S.optional(__S(160, __c5, 0)),
-          Names: S.optional(__S(420, __c13, 4)),
+          Names: S.optional(__S(417, __c13, 1)),
           PedestrianAccess: S.optional(__S(161, __c5, 1)),
           Region: S.optional(SensitiveString),
           RoadAttributes: S.optional(__S(161, __c5, 1)),
-          RouteNumbers: S.optional(__S(436, __c13, 20)),
-          SpeedLimit: S.optional(__S(437, __c13, 21)),
+          RouteNumbers: S.optional(__S(433, __c13, 17)),
+          SpeedLimit: S.optional(__S(434, __c13, 18)),
           TypicalDuration: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RoutePedestrianSpan" });
-    case 23:
-      return S.Array(__S(438, __c13, 22));
-    case 24:
-      return S.suspend(() => S.Struct({ Intersection: __S(420, __c13, 4) })).annotate({
+    case 20:
+      return S.Array(__S(435, __c13, 19));
+    case 21:
+      return S.suspend(() => S.Struct({ Intersection: __S(417, __c13, 1) })).annotate({
         identifier: "RouteContinueStepDetails",
       });
-    case 25:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          RoadName: __S(420, __c13, 4),
-          RouteNumber: __S(436, __c13, 20),
-          Towards: __S(420, __c13, 4),
+          RoadName: __S(417, __c13, 1),
+          RouteNumber: __S(433, __c13, 17),
+          Towards: __S(417, __c13, 1),
           Type: S.optional(S.String),
         }),
       ).annotate({ identifier: "RouteRoad" });
-    case 26:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          Intersection: __S(420, __c13, 4),
+          Intersection: __S(417, __c13, 1),
           SteeringDirection: S.optional(S.String),
           TurnAngle: S.optional(S.Number),
           TurnIntensity: S.optional(S.String),
         }),
       ).annotate({ identifier: "RouteKeepStepDetails" });
-    case 27:
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          Intersection: __S(420, __c13, 4),
+          Intersection: __S(417, __c13, 1),
           RelativeExit: S.optional(S.Number),
           RoundaboutAngle: S.optional(S.Number),
           SteeringDirection: S.optional(S.String),
         }),
       ).annotate({ identifier: "RouteRoundaboutExitStepDetails" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          RouteNumber: S.optional(__S(432, __c13, 16)),
+          Text: S.optional(__S(416, __c13, 0)),
+        }),
+      ).annotate({ identifier: "RouteSignpostLabel" });
+    case 26:
+      return S.Array(__S(441, __c13, 25));
+    case 27:
+      return S.suspend(() => S.Struct({ Labels: __S(442, __c13, 26) })).annotate({
+        identifier: "RouteSignpost",
+      });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          RouteNumber: S.optional(__S(435, __c13, 19)),
-          Text: S.optional(__S(419, __c13, 3)),
-        }),
-      ).annotate({ identifier: "RouteSignpostLabel" });
-    case 29:
-      return S.Array(__S(444, __c13, 28));
-    case 30:
-      return S.suspend(() => S.Struct({ Labels: __S(445, __c13, 29) })).annotate({
-        identifier: "RouteSignpost",
-      });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          ContinueStepDetails: S.optional(__S(440, __c13, 24)),
-          CurrentRoad: S.optional(__S(441, __c13, 25)),
+          ContinueStepDetails: S.optional(__S(437, __c13, 21)),
+          CurrentRoad: S.optional(__S(438, __c13, 22)),
           Distance: S.optional(S.Number),
           Duration: S.Number,
-          ExitNumber: S.optional(__S(420, __c13, 4)),
+          ExitNumber: S.optional(__S(417, __c13, 1)),
           GeometryOffset: S.optional(S.Number),
           Instruction: S.optional(SensitiveString),
-          KeepStepDetails: S.optional(__S(442, __c13, 26)),
-          NextRoad: S.optional(__S(441, __c13, 25)),
-          RoundaboutEnterStepDetails: S.optional(__S(442, __c13, 26)),
-          RoundaboutExitStepDetails: S.optional(__S(443, __c13, 27)),
-          RoundaboutPassStepDetails: S.optional(__S(442, __c13, 26)),
-          Signpost: S.optional(__S(446, __c13, 30)),
-          TurnStepDetails: S.optional(__S(442, __c13, 26)),
+          KeepStepDetails: S.optional(__S(439, __c13, 23)),
+          NextRoad: S.optional(__S(438, __c13, 22)),
+          RoundaboutEnterStepDetails: S.optional(__S(439, __c13, 23)),
+          RoundaboutExitStepDetails: S.optional(__S(440, __c13, 24)),
+          RoundaboutPassStepDetails: S.optional(__S(439, __c13, 23)),
+          Signpost: S.optional(__S(443, __c13, 27)),
+          TurnStepDetails: S.optional(__S(439, __c13, 23)),
           Type: S.String,
         }),
       ).annotate({ identifier: "RoutePedestrianTravelStep" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(447, __c13, 31));
-    case 1:
+    case 29:
+      return S.Array(__S(444, __c13, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          AfterTravelSteps: S.optional(__S(413, __c12, 29)),
-          Arrival: __S(433, __c13, 17),
-          Departure: __S(433, __c13, 17),
-          Notices: S.optional(__S(411, __c12, 27)),
-          PassThroughWaypoints: S.optional(__S(418, __c13, 2)),
-          Spans: S.optional(__S(439, __c13, 23)),
-          Summary: S.optional(__S(425, __c13, 9)),
-          TravelSteps: S.optional(__S(448, __c14, 0)),
+          AfterTravelSteps: S.optional(__S(410, __c12, 26)),
+          Arrival: __S(430, __c13, 14),
+          Departure: __S(430, __c13, 14),
+          Notices: S.optional(__S(408, __c12, 24)),
+          PassThroughWaypoints: S.optional(__S(415, __c12, 31)),
+          Spans: S.optional(__S(436, __c13, 20)),
+          Summary: S.optional(__S(422, __c13, 6)),
+          TravelSteps: S.optional(__S(445, __c13, 29)),
         }),
       ).annotate({ identifier: "RoutePedestrianLegDetails" });
-    case 2:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           ArrivalCharge: S.optional(S.Number),
@@ -3536,18 +3495,22 @@ function __c14(j: number): any {
           DesiredCharge: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RouteChargeStepDetails" });
-    case 3:
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          ChargeStepDetails: S.optional(__S(450, __c14, 2)),
+          ChargeStepDetails: S.optional(__S(447, __c13, 31)),
           Duration: S.Number,
           Instruction: S.optional(SensitiveString),
           Type: S.String,
         }),
       ).annotate({ identifier: "RouteVehicleAfterTravelStep" });
-    case 4:
-      return S.Array(__S(451, __c14, 3));
-    case 5:
+    case 1:
+      return S.Array(__S(448, __c14, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(SensitiveString),
@@ -3555,16 +3518,16 @@ function __c14(j: number): any {
           Position: __S(160, __c5, 0),
           SideOfStreet: S.optional(S.String),
           WaypointIndex: S.optional(S.Number),
-          AccessPointDetails: S.optional(__S(430, __c13, 14)),
-          StationDetails: S.optional(__S(431, __c13, 15)),
+          AccessPointDetails: S.optional(__S(427, __c13, 11)),
+          StationDetails: S.optional(__S(428, __c13, 12)),
           Type: S.optional(S.String),
         }),
       ).annotate({ identifier: "RouteVehiclePlace" });
-    case 6:
+    case 3:
       return S.suspend(() =>
-        S.Struct({ Place: __S(453, __c14, 5), Time: S.optional(SensitiveString) }),
+        S.Struct({ Place: __S(450, __c14, 2), Time: S.optional(SensitiveString) }),
       ).annotate({ identifier: "RouteVehicleArrival" });
-    case 7:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           Description: S.optional(SensitiveString),
@@ -3574,56 +3537,56 @@ function __c14(j: number): any {
           Type: S.optional(S.String),
         }),
       ).annotate({ identifier: "RouteVehicleIncident" });
-    case 8:
-      return S.Array(__S(455, __c14, 7));
-    case 9:
+    case 5:
+      return S.Array(__S(452, __c14, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({ Min: S.optional(S.Number), Max: S.optional(S.Number) }),
       ).annotate({ identifier: "RouteNoticeDetailRange" });
-    case 10:
+    case 7:
       return S.suspend(() => S.Struct({ Type: S.String, Value: S.Number })).annotate({
         identifier: "RouteWeightConstraint",
       });
-    case 11:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           AllHazardsRestricted: S.optional(S.Boolean),
-          AxleCount: S.optional(__S(457, __c14, 9)),
+          AxleCount: S.optional(__S(454, __c14, 6)),
           HazardousCargos: __S(161, __c5, 1),
           MaxHeight: S.optional(S.Number),
           MaxKpraLength: S.optional(S.Number),
           MaxLength: S.optional(S.Number),
           MaxPayloadCapacity: S.optional(S.Number),
-          MaxWeight: S.optional(__S(458, __c14, 10)),
+          MaxWeight: S.optional(__S(455, __c14, 7)),
           MaxWeightPerAxle: S.optional(S.Number),
-          MaxWeightPerAxleGroup: S.optional(__S(100, __c3, 4)),
+          MaxWeightPerAxleGroup: S.optional(__S(101, __c3, 5)),
           MaxWidth: S.optional(S.Number),
-          Occupancy: S.optional(__S(457, __c14, 9)),
+          Occupancy: S.optional(__S(454, __c14, 6)),
           RestrictedTimes: S.optional(S.String),
           TimeDependent: S.optional(S.Boolean),
-          TrailerCount: S.optional(__S(457, __c14, 9)),
+          TrailerCount: S.optional(__S(454, __c14, 6)),
           TravelMode: S.optional(S.Boolean),
           TruckRoadType: S.optional(S.String),
           TruckType: S.optional(S.String),
           TunnelRestrictionCode: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "RouteViolatedConstraints" });
-    case 12:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           Title: S.optional(SensitiveString),
-          ViolatedConstraints: S.optional(__S(459, __c14, 11)),
+          ViolatedConstraints: S.optional(__S(456, __c14, 8)),
         }),
       ).annotate({ identifier: "RouteVehicleNoticeDetail" });
-    case 13:
-      return S.Array(__S(460, __c14, 12));
-    case 14:
+    case 10:
+      return S.Array(__S(457, __c14, 9));
+    case 11:
       return S.suspend(() =>
-        S.Struct({ Code: S.String, Details: __S(461, __c14, 13), Impact: S.optional(S.String) }),
+        S.Struct({ Code: S.String, Details: __S(458, __c14, 10), Impact: S.optional(S.String) }),
       ).annotate({ identifier: "RouteVehicleNotice" });
-    case 15:
-      return S.Array(__S(462, __c14, 14));
-    case 16:
+    case 12:
+      return S.Array(__S(459, __c14, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           BestCaseDuration: S.optional(S.Number),
@@ -3631,19 +3594,19 @@ function __c14(j: number): any {
           Country: S.optional(SensitiveString),
           Distance: S.optional(S.Number),
           Duration: S.optional(S.Number),
-          DynamicSpeed: S.optional(__S(434, __c13, 18)),
+          DynamicSpeed: S.optional(__S(431, __c13, 15)),
           FunctionalClassification: S.optional(S.Number),
           Gate: S.optional(S.String),
           GeometryOffset: S.optional(S.Number),
           Incidents: S.optional(__S(160, __c5, 0)),
-          Names: S.optional(__S(420, __c13, 4)),
+          Names: S.optional(__S(417, __c13, 1)),
           Notices: S.optional(__S(160, __c5, 0)),
           RailwayCrossing: S.optional(S.String),
           Region: S.optional(SensitiveString),
           RoadAttributes: S.optional(__S(161, __c5, 1)),
-          RouteNumbers: S.optional(__S(436, __c13, 20)),
+          RouteNumbers: S.optional(__S(433, __c13, 17)),
           ScooterAccess: S.optional(__S(161, __c5, 1)),
-          SpeedLimit: S.optional(__S(437, __c13, 21)),
+          SpeedLimit: S.optional(__S(434, __c13, 18)),
           TollSystems: S.optional(__S(160, __c5, 0)),
           TruckAccess: S.optional(__S(161, __c5, 1)),
           TruckRoadTypes: S.optional(__S(160, __c5, 0)),
@@ -3651,9 +3614,9 @@ function __c14(j: number): any {
           Zones: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "RouteVehicleSpan" });
-    case 17:
-      return S.Array(__S(464, __c14, 16));
-    case 18:
+    case 14:
+      return S.Array(__S(461, __c14, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           BestCaseDuration: S.optional(S.Number),
@@ -3662,7 +3625,7 @@ function __c14(j: number): any {
           TypicalDuration: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RouteVehicleOverviewSummary" });
-    case 19:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           BestCaseDuration: S.optional(S.Number),
@@ -3670,172 +3633,172 @@ function __c14(j: number): any {
           TypicalDuration: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RouteVehicleTravelOnlySummary" });
-    case 20:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          Overview: S.optional(__S(466, __c14, 18)),
-          TravelOnly: S.optional(__S(467, __c14, 19)),
+          Overview: S.optional(__S(463, __c14, 15)),
+          TravelOnly: S.optional(__S(464, __c14, 16)),
         }),
       ).annotate({ identifier: "RouteVehicleSummary" });
-    case 21:
+    case 18:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), Position: __S(160, __c5, 0) }),
       ).annotate({ identifier: "RouteTollPaymentSite" });
-    case 22:
-      return S.Array(__S(469, __c14, 21));
-    case 23:
+    case 19:
+      return S.Array(__S(466, __c14, 18));
+    case 20:
       return S.suspend(() => S.Struct({ Min: S.Number, Max: S.Number })).annotate({
         identifier: "RouteTollPriceValueRange",
       });
-    case 24:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           Currency: S.String,
           Estimate: S.Boolean,
           PerDuration: S.optional(S.Number),
           Range: S.Boolean,
-          RangeValue: S.optional(__S(471, __c14, 23)),
+          RangeValue: S.optional(__S(468, __c14, 20)),
           Value: S.Number,
         }),
       ).annotate({ identifier: "RouteTollPrice" });
-    case 25:
+    case 22:
       return S.suspend(() =>
         S.Struct({ Period: S.String, PeriodCount: S.optional(S.Number) }),
       ).annotate({ identifier: "RouteTollPassValidityPeriod" });
-    case 26:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           IncludesReturnTrip: S.optional(S.Boolean),
           SeniorPass: S.optional(S.Boolean),
           TransferCount: S.optional(S.Number),
           TripCount: S.optional(S.Number),
-          ValidityPeriod: S.optional(__S(473, __c14, 25)),
+          ValidityPeriod: S.optional(__S(470, __c14, 22)),
         }),
       ).annotate({ identifier: "RouteTollPass" });
-    case 27:
+    case 24:
       return S.suspend(() => S.Struct({ SystemName: S.optional(SensitiveString) })).annotate({
         identifier: "RouteTransponder",
       });
-    case 28:
-      return S.Array(__S(475, __c14, 27));
-    case 29:
+    case 25:
+      return S.Array(__S(472, __c14, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           ApplicableTimes: S.optional(SensitiveString),
-          ConvertedPrice: S.optional(__S(472, __c14, 24)),
+          ConvertedPrice: S.optional(__S(469, __c14, 21)),
           Id: SensitiveString,
-          LocalPrice: __S(472, __c14, 24),
+          LocalPrice: __S(469, __c14, 21),
           Name: SensitiveString,
-          Pass: S.optional(__S(474, __c14, 26)),
+          Pass: S.optional(__S(471, __c14, 23)),
           PaymentMethods: __S(161, __c5, 1),
-          Transponders: __S(476, __c14, 28),
+          Transponders: __S(473, __c14, 25),
         }),
       ).annotate({ identifier: "RouteTollRate" });
-    case 30:
-      return S.Array(__S(477, __c14, 29));
-    case 31:
+    case 27:
+      return S.Array(__S(474, __c14, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           Country: S.optional(SensitiveString),
-          PaymentSites: __S(470, __c14, 22),
-          Rates: __S(478, __c14, 30),
+          PaymentSites: __S(467, __c14, 19),
+          Rates: __S(475, __c14, 27),
           Systems: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "RouteToll" });
+    case 29:
+      return S.Array(__S(476, __c14, 28));
+    case 30:
+      return S.suspend(() => S.Struct({ Name: S.optional(SensitiveString) })).annotate({
+        identifier: "RouteTollSystem",
+      });
+    case 31:
+      return S.Array(__S(478, __c14, 30));
   }
 }
 function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(479, __c14, 31));
-    case 1:
-      return S.suspend(() => S.Struct({ Name: S.optional(SensitiveString) })).annotate({
-        identifier: "RouteTollSystem",
-      });
-    case 2:
-      return S.Array(__S(481, __c15, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          Intersection: __S(420, __c13, 4),
+          Intersection: __S(417, __c13, 1),
           RelativeExit: S.optional(S.Number),
           SteeringDirection: S.optional(S.String),
           TurnAngle: S.optional(S.Number),
           TurnIntensity: S.optional(S.String),
         }),
       ).annotate({ identifier: "RouteExitStepDetails" });
-    case 4:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          ContinueHighwayStepDetails: S.optional(__S(442, __c13, 26)),
-          ContinueStepDetails: S.optional(__S(440, __c13, 24)),
-          CurrentRoad: S.optional(__S(441, __c13, 25)),
+          ContinueHighwayStepDetails: S.optional(__S(439, __c13, 23)),
+          ContinueStepDetails: S.optional(__S(437, __c13, 21)),
+          CurrentRoad: S.optional(__S(438, __c13, 22)),
           Distance: S.optional(S.Number),
           Duration: S.Number,
-          EnterHighwayStepDetails: S.optional(__S(442, __c13, 26)),
-          ExitNumber: S.optional(__S(420, __c13, 4)),
-          ExitStepDetails: S.optional(__S(483, __c15, 3)),
+          EnterHighwayStepDetails: S.optional(__S(439, __c13, 23)),
+          ExitNumber: S.optional(__S(417, __c13, 1)),
+          ExitStepDetails: S.optional(__S(480, __c15, 0)),
           GeometryOffset: S.optional(S.Number),
           Instruction: S.optional(SensitiveString),
-          KeepStepDetails: S.optional(__S(442, __c13, 26)),
-          NextRoad: S.optional(__S(441, __c13, 25)),
-          RampStepDetails: S.optional(__S(442, __c13, 26)),
-          RoundaboutEnterStepDetails: S.optional(__S(442, __c13, 26)),
-          RoundaboutExitStepDetails: S.optional(__S(443, __c13, 27)),
-          RoundaboutPassStepDetails: S.optional(__S(442, __c13, 26)),
-          Signpost: S.optional(__S(446, __c13, 30)),
-          TurnStepDetails: S.optional(__S(442, __c13, 26)),
+          KeepStepDetails: S.optional(__S(439, __c13, 23)),
+          NextRoad: S.optional(__S(438, __c13, 22)),
+          RampStepDetails: S.optional(__S(439, __c13, 23)),
+          RoundaboutEnterStepDetails: S.optional(__S(439, __c13, 23)),
+          RoundaboutExitStepDetails: S.optional(__S(440, __c13, 24)),
+          RoundaboutPassStepDetails: S.optional(__S(439, __c13, 23)),
+          Signpost: S.optional(__S(443, __c13, 27)),
+          TurnStepDetails: S.optional(__S(439, __c13, 23)),
           Type: S.String,
-          UTurnStepDetails: S.optional(__S(442, __c13, 26)),
+          UTurnStepDetails: S.optional(__S(439, __c13, 23)),
         }),
       ).annotate({ identifier: "RouteVehicleTravelStep" });
-    case 5:
-      return S.Array(__S(484, __c15, 4));
-    case 6:
+    case 2:
+      return S.Array(__S(481, __c15, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({ Category: S.optional(S.String), Name: S.optional(SensitiveString) }),
       ).annotate({ identifier: "RouteZone" });
-    case 7:
-      return S.Array(__S(486, __c15, 6));
-    case 8:
+    case 4:
+      return S.Array(__S(483, __c15, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          AfterTravelSteps: S.optional(__S(452, __c14, 4)),
-          Arrival: __S(454, __c14, 6),
-          Departure: __S(454, __c14, 6),
-          Incidents: S.optional(__S(456, __c14, 8)),
-          Notices: S.optional(__S(463, __c14, 15)),
-          PassThroughWaypoints: S.optional(__S(418, __c13, 2)),
-          Spans: S.optional(__S(465, __c14, 17)),
-          Summary: S.optional(__S(468, __c14, 20)),
-          Tolls: S.optional(__S(480, __c15, 0)),
-          TollSystems: S.optional(__S(482, __c15, 2)),
-          TravelSteps: S.optional(__S(485, __c15, 5)),
+          AfterTravelSteps: S.optional(__S(449, __c14, 1)),
+          Arrival: __S(451, __c14, 3),
+          Departure: __S(451, __c14, 3),
+          Incidents: S.optional(__S(453, __c14, 5)),
+          Notices: S.optional(__S(460, __c14, 12)),
+          PassThroughWaypoints: S.optional(__S(415, __c12, 31)),
+          Spans: S.optional(__S(462, __c14, 14)),
+          Summary: S.optional(__S(465, __c14, 17)),
+          Tolls: S.optional(__S(477, __c14, 29)),
+          TollSystems: S.optional(__S(479, __c14, 31)),
+          TravelSteps: S.optional(__S(482, __c15, 2)),
           TruckRoadTypes: S.optional(__S(128, __c4, 0)),
-          Zones: S.optional(__S(487, __c15, 7)),
+          Zones: S.optional(__S(484, __c15, 4)),
         }),
       ).annotate({ identifier: "RouteVehicleLegDetails" });
-    case 9:
+    case 6:
       return S.suspend(() =>
         S.Struct({ Name: SensitiveString, Url: S.optional(SensitiveString) }),
       ).annotate({ identifier: "RouteRentalAgency" });
-    case 10:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          AccessPointDetails: S.optional(__S(430, __c13, 14)),
+          AccessPointDetails: S.optional(__S(427, __c13, 11)),
           Name: S.optional(SensitiveString),
           OriginalPosition: S.optional(__S(160, __c5, 0)),
           Position: __S(160, __c5, 0),
-          StationDetails: S.optional(__S(431, __c13, 15)),
+          StationDetails: S.optional(__S(428, __c13, 12)),
           Type: S.optional(S.String),
           WaypointIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RouteRentalPlace" });
-    case 11:
+    case 8:
       return S.suspend(() =>
-        S.Struct({ Place: __S(490, __c15, 10), Time: S.optional(SensitiveString) }),
+        S.Struct({ Place: __S(487, __c15, 7), Time: S.optional(SensitiveString) }),
       ).annotate({ identifier: "RouteRentalArrival" });
-    case 12:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           AnchorText: S.optional(SensitiveString),
@@ -3844,26 +3807,26 @@ function __c15(j: number): any {
           Url: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "RouteWebLink" });
-    case 13:
+    case 10:
       return S.suspend(() =>
-        S.Struct({ AttributionType: S.optional(S.String), WebLink: __S(492, __c15, 12) }),
+        S.Struct({ AttributionType: S.optional(S.String), WebLink: __S(489, __c15, 9) }),
       ).annotate({ identifier: "RouteAttribution" });
-    case 14:
-      return S.Array(__S(493, __c15, 13));
-    case 15:
-      return S.Array(__S(492, __c15, 12));
-    case 16:
+    case 11:
+      return S.Array(__S(490, __c15, 10));
+    case 12:
+      return S.Array(__S(489, __c15, 9));
+    case 13:
       return S.suspend(() => S.Struct({ Duration: S.Number, Distance: S.Number })).annotate({
         identifier: "RouteRentalOverviewSummary",
       });
-    case 17:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          Overview: S.optional(__S(496, __c15, 16)),
-          TravelOnly: S.optional(__S(424, __c13, 8)),
+          Overview: S.optional(__S(493, __c15, 13)),
+          TravelOnly: S.optional(__S(421, __c13, 5)),
         }),
       ).annotate({ identifier: "RouteRentalSummary" });
-    case 18:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           AvailableSeats: S.optional(S.Number),
@@ -3877,79 +3840,79 @@ function __c15(j: number): any {
           TextColor: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "RouteRentalTransportModeDetails" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          ContinueStepDetails: S.optional(__S(437, __c13, 21)),
+          Distance: S.optional(S.Number),
+          Duration: S.Number,
+          ExitStepDetails: S.optional(__S(480, __c15, 0)),
+          GeometryOffset: S.optional(S.Number),
+          Instruction: S.optional(SensitiveString),
+          KeepStepDetails: S.optional(__S(439, __c13, 23)),
+          RampStepDetails: S.optional(__S(439, __c13, 23)),
+          RoundaboutEnterStepDetails: S.optional(__S(439, __c13, 23)),
+          RoundaboutExitStepDetails: S.optional(__S(440, __c13, 24)),
+          RoundaboutPassStepDetails: S.optional(__S(439, __c13, 23)),
+          TurnStepDetails: S.optional(__S(439, __c13, 23)),
+          Type: S.String,
+          UTurnStepDetails: S.optional(__S(439, __c13, 23)),
+        }),
+      ).annotate({ identifier: "RouteRentalTravelStep" });
+    case 17:
+      return S.Array(__S(496, __c15, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          AfterTravelSteps: S.optional(__S(410, __c12, 26)),
+          Agency: __S(486, __c15, 6),
+          Arrival: __S(488, __c15, 8),
+          Attributions: S.optional(__S(491, __c15, 11)),
+          BeforeTravelSteps: S.optional(__S(410, __c12, 26)),
+          BookingWebLinks: S.optional(__S(492, __c15, 12)),
+          Departure: __S(488, __c15, 8),
+          Summary: S.optional(__S(494, __c15, 14)),
+          Transport: __S(495, __c15, 15),
+          TravelSteps: S.optional(__S(497, __c15, 17)),
+        }),
+      ).annotate({ identifier: "RouteRentalLegDetails" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          ContinueStepDetails: S.optional(__S(440, __c13, 24)),
-          Distance: S.optional(S.Number),
-          Duration: S.Number,
-          ExitStepDetails: S.optional(__S(483, __c15, 3)),
-          GeometryOffset: S.optional(S.Number),
-          Instruction: S.optional(SensitiveString),
-          KeepStepDetails: S.optional(__S(442, __c13, 26)),
-          RampStepDetails: S.optional(__S(442, __c13, 26)),
-          RoundaboutEnterStepDetails: S.optional(__S(442, __c13, 26)),
-          RoundaboutExitStepDetails: S.optional(__S(443, __c13, 27)),
-          RoundaboutPassStepDetails: S.optional(__S(442, __c13, 26)),
-          TurnStepDetails: S.optional(__S(442, __c13, 26)),
-          Type: S.String,
-          UTurnStepDetails: S.optional(__S(442, __c13, 26)),
-        }),
-      ).annotate({ identifier: "RouteRentalTravelStep" });
-    case 20:
-      return S.Array(__S(499, __c15, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          AfterTravelSteps: S.optional(__S(413, __c12, 29)),
-          Agency: __S(489, __c15, 9),
-          Arrival: __S(491, __c15, 11),
-          Attributions: S.optional(__S(494, __c15, 14)),
-          BeforeTravelSteps: S.optional(__S(413, __c12, 29)),
-          BookingWebLinks: S.optional(__S(495, __c15, 15)),
-          Departure: __S(491, __c15, 11),
-          Summary: S.optional(__S(497, __c15, 17)),
-          Transport: __S(498, __c15, 18),
-          TravelSteps: S.optional(__S(500, __c15, 20)),
-        }),
-      ).annotate({ identifier: "RouteRentalLegDetails" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          AfterTravelSteps: S.optional(__S(413, __c12, 29)),
-          Agency: __S(489, __c15, 9),
-          Arrival: __S(491, __c15, 11),
-          Attributions: S.optional(__S(494, __c15, 14)),
-          BeforeTravelSteps: S.optional(__S(413, __c12, 29)),
-          BookingWebLinks: S.optional(__S(495, __c15, 15)),
-          Departure: __S(491, __c15, 11),
-          Notices: S.optional(__S(411, __c12, 27)),
-          Summary: S.optional(__S(497, __c15, 17)),
-          Transport: __S(498, __c15, 18),
-          TravelSteps: S.optional(__S(500, __c15, 20)),
+          AfterTravelSteps: S.optional(__S(410, __c12, 26)),
+          Agency: __S(486, __c15, 6),
+          Arrival: __S(488, __c15, 8),
+          Attributions: S.optional(__S(491, __c15, 11)),
+          BeforeTravelSteps: S.optional(__S(410, __c12, 26)),
+          BookingWebLinks: S.optional(__S(492, __c15, 12)),
+          Departure: __S(488, __c15, 8),
+          Notices: S.optional(__S(408, __c12, 24)),
+          Summary: S.optional(__S(494, __c15, 14)),
+          Transport: __S(495, __c15, 15),
+          TravelSteps: S.optional(__S(497, __c15, 17)),
         }),
       ).annotate({ identifier: "RouteTaxiLegDetails" });
-    case 23:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(SensitiveString),
           OriginalPosition: S.optional(__S(160, __c5, 0)),
           Position: __S(160, __c5, 0),
-          StationDetails: S.optional(__S(431, __c13, 15)),
+          StationDetails: S.optional(__S(428, __c13, 12)),
           Type: S.optional(S.String),
           WaypointIndex: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RouteTransitPlace" });
-    case 24:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           Delay: S.optional(S.Number),
-          Place: __S(503, __c15, 23),
+          Place: __S(500, __c15, 20),
           Status: S.optional(S.String),
           Time: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "RouteTransitArrival" });
-    case 25:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           Description: S.optional(SensitiveString),
@@ -3960,12 +3923,12 @@ function __c15(j: number): any {
           Url: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "RouteTransitIncident" });
-    case 26:
-      return S.Array(__S(505, __c15, 25));
-    case 27:
+    case 23:
+      return S.Array(__S(502, __c15, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          Accessibility: S.optional(__S(429, __c13, 13)),
+          Accessibility: S.optional(__S(426, __c13, 10)),
           Color: S.optional(SensitiveString),
           Headsign: S.optional(SensitiveString),
           LongRouteName: S.optional(SensitiveString),
@@ -3975,28 +3938,66 @@ function __c15(j: number): any {
           TextColor: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "RouteTransitTransportModeDetails" });
-    case 28:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           Attributes: S.optional(__S(161, __c5, 1)),
-          Departure: __S(504, __c15, 24),
+          Departure: __S(501, __c15, 21),
           Duration: S.Number,
           GeometryOffset: S.optional(S.Number),
-          Transport: S.optional(__S(507, __c15, 27)),
+          Transport: S.optional(__S(504, __c15, 24)),
         }),
       ).annotate({ identifier: "RouteTransitIntermediateStop" });
-    case 29:
-      return S.Array(__S(508, __c15, 28));
-    case 30:
+    case 26:
+      return S.Array(__S(505, __c15, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           Delay: S.optional(S.Number),
           PlatformName: S.optional(SensitiveString),
           Status: S.optional(S.String),
           Time: SensitiveString,
-          Transport: S.optional(__S(507, __c15, 27)),
+          Transport: S.optional(__S(504, __c15, 24)),
         }),
       ).annotate({ identifier: "RouteTransitNextDeparture" });
+    case 28:
+      return S.Array(__S(507, __c15, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          AfterTravelSteps: S.optional(__S(410, __c12, 26)),
+          Agency: S.optional(__S(486, __c15, 6)),
+          Arrival: __S(501, __c15, 21),
+          Attributions: S.optional(__S(491, __c15, 11)),
+          BeforeTravelSteps: S.optional(__S(410, __c12, 26)),
+          BookingWebLinks: S.optional(__S(492, __c15, 12)),
+          Departure: __S(501, __c15, 21),
+          Incidents: S.optional(__S(503, __c15, 23)),
+          IntermediateStops: S.optional(__S(506, __c15, 26)),
+          NextDepartures: S.optional(__S(508, __c15, 28)),
+          Notices: S.optional(__S(408, __c12, 24)),
+          PassThroughWaypoints: S.optional(__S(415, __c12, 31)),
+          Spans: S.optional(__S(419, __c13, 3)),
+          Summary: S.optional(__S(422, __c13, 6)),
+          Transport: __S(504, __c15, 24),
+          TravelSteps: S.optional(__S(424, __c13, 8)),
+        }),
+      ).annotate({ identifier: "RouteTransitLegDetails" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          FerryLegDetails: S.optional(__S(425, __c13, 9)),
+          Geometry: __S(256, __c8, 0),
+          Language: S.optional(S.String),
+          PedestrianLegDetails: S.optional(__S(446, __c13, 30)),
+          TravelMode: S.String,
+          Type: S.String,
+          VehicleLegDetails: S.optional(__S(485, __c15, 5)),
+          RentalLegDetails: S.optional(__S(498, __c15, 18)),
+          TaxiLegDetails: S.optional(__S(499, __c15, 19)),
+          TransitLegDetails: S.optional(__S(509, __c15, 29)),
+        }),
+      ).annotate({ identifier: "RouteLeg" });
     case 31:
       return S.Array(__S(510, __c15, 30));
   }
@@ -4006,89 +4007,51 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AfterTravelSteps: S.optional(__S(413, __c12, 29)),
-          Agency: S.optional(__S(489, __c15, 9)),
-          Arrival: __S(504, __c15, 24),
-          Attributions: S.optional(__S(494, __c15, 14)),
-          BeforeTravelSteps: S.optional(__S(413, __c12, 29)),
-          BookingWebLinks: S.optional(__S(495, __c15, 15)),
-          Departure: __S(504, __c15, 24),
-          Incidents: S.optional(__S(506, __c15, 26)),
-          IntermediateStops: S.optional(__S(509, __c15, 29)),
-          NextDepartures: S.optional(__S(511, __c15, 31)),
-          Notices: S.optional(__S(411, __c12, 27)),
-          PassThroughWaypoints: S.optional(__S(418, __c13, 2)),
-          Spans: S.optional(__S(422, __c13, 6)),
-          Summary: S.optional(__S(425, __c13, 9)),
-          Transport: __S(507, __c15, 27),
-          TravelSteps: S.optional(__S(427, __c13, 11)),
-        }),
-      ).annotate({ identifier: "RouteTransitLegDetails" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FerryLegDetails: S.optional(__S(428, __c13, 12)),
-          Geometry: __S(256, __c8, 0),
-          Language: S.optional(S.String),
-          PedestrianLegDetails: S.optional(__S(449, __c14, 1)),
-          TravelMode: S.String,
-          Type: S.String,
-          VehicleLegDetails: S.optional(__S(488, __c15, 8)),
-          RentalLegDetails: S.optional(__S(501, __c15, 21)),
-          TaxiLegDetails: S.optional(__S(502, __c15, 22)),
-          TransitLegDetails: S.optional(__S(512, __c16, 0)),
-        }),
-      ).annotate({ identifier: "RouteLeg" });
-    case 2:
-      return S.Array(__S(513, __c16, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          RoadName: S.optional(__S(419, __c13, 3)),
-          RouteNumber: S.optional(__S(435, __c13, 19)),
+          RoadName: S.optional(__S(416, __c13, 0)),
+          RouteNumber: S.optional(__S(432, __c13, 16)),
         }),
       ).annotate({ identifier: "RouteMajorRoadLabel" });
-    case 4:
-      return S.Array(__S(515, __c16, 3));
-    case 5:
+    case 1:
+      return S.Array(__S(512, __c16, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           Currency: S.String,
           Estimate: S.Boolean,
           Range: S.Boolean,
-          RangeValue: S.optional(__S(471, __c14, 23)),
+          RangeValue: S.optional(__S(468, __c14, 20)),
           Value: S.Number,
         }),
       ).annotate({ identifier: "RouteTollPriceSummary" });
-    case 6:
-      return S.suspend(() => S.Struct({ Total: S.optional(__S(517, __c16, 5)) })).annotate({
+    case 3:
+      return S.suspend(() => S.Struct({ Total: S.optional(__S(514, __c16, 2)) })).annotate({
         identifier: "RouteTollSummary",
       });
-    case 7:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           Distance: S.optional(S.Number),
           Duration: S.optional(S.Number),
-          Tolls: S.optional(__S(518, __c16, 6)),
+          Tolls: S.optional(__S(515, __c16, 3)),
         }),
       ).annotate({ identifier: "RouteSummary" });
-    case 8:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          Legs: __S(514, __c16, 2),
-          MajorRoadLabels: __S(516, __c16, 4),
-          Summary: S.optional(__S(519, __c16, 7)),
+          Legs: __S(511, __c15, 31),
+          MajorRoadLabels: __S(513, __c16, 1),
+          Summary: S.optional(__S(516, __c16, 4)),
         }),
       ).annotate({ identifier: "Route" });
-    case 9:
-      return S.Array(__S(520, __c16, 8));
-    case 10:
+    case 6:
+      return S.Array(__S(517, __c16, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           LegGeometryFormat: S.String,
-          Notices: __S(411, __c12, 27),
+          Notices: __S(408, __c12, 24),
           PricingBucket: S.String.pipe(T.HttpHeader("x-amz-geo-pricing-bucket")),
-          Routes: __S(521, __c16, 9),
+          Routes: __S(518, __c16, 6),
         }),
       ).annotate({ identifier: "CalculateRoutesResponse" });
   }

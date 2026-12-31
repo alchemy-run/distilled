@@ -562,12 +562,12 @@ export type FileSystemLocationName = string;
 export type PathFormat = "windows" | "posix" | (string & {});
 export type OutputRelativeDirectoriesList = string[];
 export interface ManifestProperties {
-  fileSystemLocationName?: string | undefined;
-  rootPath: string;
+  fileSystemLocationName?: redacted.Redacted<string> | undefined;
+  rootPath: redacted.Redacted<string>;
   rootPathFormat: PathFormat;
-  outputRelativeDirectories?: string[] | undefined;
-  inputManifestPath?: string | undefined;
-  inputManifestHash?: string | undefined;
+  outputRelativeDirectories?: Array<redacted.Redacted<string>> | undefined;
+  inputManifestPath?: redacted.Redacted<string> | undefined;
+  inputManifestHash?: redacted.Redacted<string> | undefined;
 }
 export type ManifestPropertiesList = ManifestProperties[];
 export type JobAttachmentsFileSystem = "COPIED" | "VIRTUAL" | (string & {});
@@ -697,8 +697,8 @@ export type OpenjdExtensionName = string;
 export type OpenjdExtensionNameList = string[];
 export interface PathMappingRule {
   sourcePathFormat: PathFormat;
-  sourcePath: string;
-  destinationPath: string;
+  sourcePath: redacted.Redacted<string>;
+  destinationPath: redacted.Redacted<string>;
 }
 export type PathMappingRules = PathMappingRule[];
 export interface JobDetailsEntity {
@@ -952,11 +952,41 @@ export interface EnvironmentExitSessionActionDefinition {
 }
 export type TaskId = string;
 export type TaskParameterValue =
-  | { int: string; float?: undefined; string?: undefined; path?: undefined; chunkInt?: undefined }
-  | { int?: undefined; float: string; string?: undefined; path?: undefined; chunkInt?: undefined }
-  | { int?: undefined; float?: undefined; string: string; path?: undefined; chunkInt?: undefined }
-  | { int?: undefined; float?: undefined; string?: undefined; path: string; chunkInt?: undefined }
-  | { int?: undefined; float?: undefined; string?: undefined; path?: undefined; chunkInt: string };
+  | {
+      int: redacted.Redacted<string>;
+      float?: undefined;
+      string?: undefined;
+      path?: undefined;
+      chunkInt?: undefined;
+    }
+  | {
+      int?: undefined;
+      float: redacted.Redacted<string>;
+      string?: undefined;
+      path?: undefined;
+      chunkInt?: undefined;
+    }
+  | {
+      int?: undefined;
+      float?: undefined;
+      string: redacted.Redacted<string>;
+      path?: undefined;
+      chunkInt?: undefined;
+    }
+  | {
+      int?: undefined;
+      float?: undefined;
+      string?: undefined;
+      path: redacted.Redacted<string>;
+      chunkInt?: undefined;
+    }
+  | {
+      int?: undefined;
+      float?: undefined;
+      string?: undefined;
+      path?: undefined;
+      chunkInt: redacted.Redacted<string>;
+    };
 export type TaskParameters = { [key: string]: TaskParameterValue | undefined };
 export interface TaskRunSessionActionDefinition {
   taskId?: string | undefined;
@@ -1754,8 +1784,8 @@ export interface CreateQueueLimitAssociationResponse {}
 export type StorageProfileOperatingSystemFamily = "WINDOWS" | "LINUX" | "MACOS" | (string & {});
 export type FileSystemLocationType = "SHARED" | "LOCAL" | (string & {});
 export interface FileSystemLocation {
-  name: string;
-  path: string;
+  name: redacted.Redacted<string>;
+  path: redacted.Redacted<string>;
   type: FileSystemLocationType;
 }
 export type FileSystemLocationsList = FileSystemLocation[];
@@ -9875,12 +9905,12 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileSystemLocationName: S.optional(S.String),
-          rootPath: S.String,
+          fileSystemLocationName: S.optional(SensitiveString),
+          rootPath: SensitiveString,
           rootPathFormat: S.String,
-          outputRelativeDirectories: S.optional(__S(1632, __c51, 0)),
-          inputManifestPath: S.optional(S.String),
-          inputManifestHash: S.optional(S.String),
+          outputRelativeDirectories: S.optional(S.Array(SensitiveString)),
+          inputManifestPath: S.optional(SensitiveString),
+          inputManifestHash: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "ManifestProperties" });
     case 1:
@@ -9966,7 +9996,11 @@ function __c55(j: number): any {
       });
     case 6:
       return S.suspend(() =>
-        S.Struct({ sourcePathFormat: S.String, sourcePath: S.String, destinationPath: S.String }),
+        S.Struct({
+          sourcePathFormat: S.String,
+          sourcePath: SensitiveString,
+          destinationPath: SensitiveString,
+        }),
       ).annotate({ identifier: "PathMappingRule" });
     case 7:
       return S.Array(__S(1766, __c55, 6));
@@ -10256,11 +10290,11 @@ function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ int: S.String }),
-        /*@__PURE__*/ S.Struct({ float: S.String }),
-        /*@__PURE__*/ S.Struct({ string: S.String }),
-        /*@__PURE__*/ S.Struct({ path: S.String }),
-        /*@__PURE__*/ S.Struct({ chunkInt: S.String }),
+        /*@__PURE__*/ S.Struct({ int: SensitiveString }),
+        /*@__PURE__*/ S.Struct({ float: SensitiveString }),
+        /*@__PURE__*/ S.Struct({ string: SensitiveString }),
+        /*@__PURE__*/ S.Struct({ path: SensitiveString }),
+        /*@__PURE__*/ S.Struct({ chunkInt: SensitiveString }),
       ]);
     case 1:
       return S.Record(S.String, /*@__PURE__*/ __S(2048, __c64, 0).pipe(S.optional));
@@ -11330,9 +11364,9 @@ function __c97(j: number): any {
 function __c98(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ name: S.String, path: S.String, type: S.String })).annotate(
-        { identifier: "FileSystemLocation" },
-      );
+      return S.suspend(() =>
+        S.Struct({ name: SensitiveString, path: SensitiveString, type: S.String }),
+      ).annotate({ identifier: "FileSystemLocation" });
     case 1:
       return S.Array(__S(3136, __c98, 0));
   }

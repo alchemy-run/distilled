@@ -683,7 +683,7 @@ export type AuthFlowType =
   | "ADMIN_USER_PASSWORD_AUTH"
   | "USER_AUTH"
   | (string & {});
-export type AuthParametersType = { [key: string]: string | undefined };
+export type AuthParametersType = { [key: string]: redacted.Redacted<string> | undefined };
 export interface AnalyticsMetadataType {
   AnalyticsEndpointId?: string | undefined;
 }
@@ -704,7 +704,7 @@ export interface AdminInitiateAuthRequest {
   UserPoolId: string;
   ClientId: redacted.Redacted<string>;
   AuthFlow: AuthFlowType;
-  AuthParameters?: { [key: string]: string | undefined } | undefined;
+  AuthParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   ContextData?: ContextDataType | undefined;
@@ -897,12 +897,12 @@ export interface AdminResetUserPasswordRequest {
   MessageAction?: AdminResetUserPasswordMessageActionType | undefined;
 }
 export interface AdminResetUserPasswordResponse {}
-export type ChallengeResponsesType = { [key: string]: string | undefined };
+export type ChallengeResponsesType = { [key: string]: redacted.Redacted<string> | undefined };
 export interface AdminRespondToAuthChallengeRequest {
   UserPoolId: string;
   ClientId: redacted.Redacted<string>;
   ChallengeName: ChallengeNameType;
-  ChallengeResponses?: { [key: string]: string | undefined } | undefined;
+  ChallengeResponses?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Session?: redacted.Redacted<string> | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   ContextData?: ContextDataType | undefined;
@@ -1090,8 +1090,8 @@ export interface ConfirmDeviceResponse {
 export type SecretHashType = redacted.Redacted<string>;
 export type ConfirmationCodeType = string;
 export interface UserContextDataType {
-  IpAddress?: string | undefined;
-  EncodedData?: string | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
+  EncodedData?: redacted.Redacted<string> | undefined;
 }
 export interface ConfirmForgotPasswordRequest {
   ClientId: redacted.Redacted<string>;
@@ -2279,7 +2279,7 @@ export interface GlobalSignOutRequest {
 export interface GlobalSignOutResponse {}
 export interface InitiateAuthRequest {
   AuthFlow: AuthFlowType;
-  AuthParameters?: { [key: string]: string | undefined } | undefined;
+  AuthParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
   ClientId: redacted.Redacted<string>;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
@@ -2597,7 +2597,7 @@ export interface RespondToAuthChallengeRequest {
   ClientId: redacted.Redacted<string>;
   ChallengeName: ChallengeNameType;
   Session?: redacted.Redacted<string> | undefined;
-  ChallengeResponses?: { [key: string]: string | undefined } | undefined;
+  ChallengeResponses?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
@@ -3841,7 +3841,7 @@ export const adminInitiateAuth: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5632, __c176, 0) as any as S.Schema<AdminInitiateAuthRequest>,
-  output: __S(5728, __c179, 0) as any as S.Schema<AdminInitiateAuthResponse>,
+  output: __S(5729, __c179, 1) as any as S.Schema<AdminInitiateAuthResponse>,
   errors: [
     FeatureUnavailableInTierException,
     InternalErrorException,
@@ -4344,7 +4344,7 @@ export const adminRespondToAuthChallenge: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6144, __c192, 0) as any as S.Schema<AdminRespondToAuthChallengeRequest>,
-  output: __S(5728, __c179, 0) as any as S.Schema<AdminRespondToAuthChallengeResponse>,
+  output: __S(5729, __c179, 1) as any as S.Schema<AdminRespondToAuthChallengeResponse>,
   errors: [
     AliasExistsException,
     CodeMismatchException,
@@ -8499,7 +8499,7 @@ export const initiateAuth: API.OperationMethod<
   HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<InitiateAuthRequest>,
-  output: __S(5728, __c179, 0) as any as S.Schema<InitiateAuthResponse>,
+  output: __S(5729, __c179, 1) as any as S.Schema<InitiateAuthResponse>,
   errors: [
     FeatureUnavailableInTierException,
     ForbiddenException,
@@ -9840,7 +9840,7 @@ export const respondToAuthChallenge: API.OperationMethod<
   HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3616, __c113, 0) as any as S.Schema<RespondToAuthChallengeRequest>,
-  output: __S(5728, __c179, 0) as any as S.Schema<RespondToAuthChallengeResponse>,
+  output: __S(5729, __c179, 1) as any as S.Schema<RespondToAuthChallengeResponse>,
   errors: [
     AliasExistsException,
     CodeMismatchException,
@@ -13309,7 +13309,7 @@ function __c88(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AuthFlow: S.String,
-          AuthParameters: S.optional(__S(4960, __c155, 0)),
+          AuthParameters: S.optional(__S(5728, __c179, 0)),
           ClientMetadata: S.optional(__S(4960, __c155, 0)),
           ClientId: SensitiveString,
           AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
@@ -13843,7 +13843,7 @@ function __c113(j: number): any {
           ClientId: SensitiveString,
           ChallengeName: S.String,
           Session: S.optional(SensitiveString),
-          ChallengeResponses: S.optional(__S(4960, __c155, 0)),
+          ChallengeResponses: S.optional(__S(5728, __c179, 0)),
           AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
           UserContextData: S.optional(__S(6848, __c214, 0)),
           ClientMetadata: S.optional(__S(4960, __c155, 0)),
@@ -14698,7 +14698,7 @@ function __c176(j: number): any {
           UserPoolId: S.String,
           ClientId: SensitiveString,
           AuthFlow: S.String,
-          AuthParameters: S.optional(__S(4960, __c155, 0)),
+          AuthParameters: S.optional(__S(5728, __c179, 0)),
           ClientMetadata: S.optional(__S(4960, __c155, 0)),
           AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
           ContextData: S.optional(__S(5666, __c177, 2)),
@@ -14749,6 +14749,8 @@ function __c178(j: number): any {
 function __c179(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ChallengeName: S.optional(S.String),
@@ -14990,7 +14992,7 @@ function __c192(j: number): any {
           UserPoolId: S.String,
           ClientId: SensitiveString,
           ChallengeName: S.String,
-          ChallengeResponses: S.optional(__S(4960, __c155, 0)),
+          ChallengeResponses: S.optional(__S(5728, __c179, 0)),
           Session: S.optional(SensitiveString),
           AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
           ContextData: S.optional(__S(5666, __c177, 2)),
@@ -15302,7 +15304,10 @@ function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ IpAddress: S.optional(S.String), EncodedData: S.optional(S.String) }),
+        S.Struct({
+          IpAddress: S.optional(SensitiveString),
+          EncodedData: S.optional(SensitiveString),
+        }),
       ).annotate({ identifier: "UserContextDataType" });
   }
 }

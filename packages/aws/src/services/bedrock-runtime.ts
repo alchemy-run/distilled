@@ -571,7 +571,7 @@ export type ImageSource =
   | { bytes: Uint8Array; s3Location?: undefined }
   | { bytes?: undefined; s3Location: S3Location };
 export interface ErrorBlock {
-  message?: string | undefined;
+  message?: redacted.Redacted<string> | undefined;
 }
 export interface ImageBlock {
   format: ImageFormat;
@@ -756,8 +756,8 @@ export interface CachePointBlock {
   ttl?: CacheTTL | undefined;
 }
 export interface ReasoningTextBlock {
-  text: string;
-  signature?: string | undefined;
+  text: redacted.Redacted<string>;
+  signature?: redacted.Redacted<string> | undefined;
 }
 export type ReasoningContentBlock =
   | { reasoningText: ReasoningTextBlock; redactedContent?: undefined }
@@ -1130,7 +1130,7 @@ export type ProjectIdentifier = string;
 export type PromptVariableValues = { text: string };
 export type PromptVariableMap = { [key: string]: PromptVariableValues | undefined };
 export type AdditionalModelResponseFieldPaths = string[];
-export type RequestMetadata = { [key: string]: string | undefined };
+export type RequestMetadata = { [key: string]: redacted.Redacted<string> | undefined };
 export type PerformanceConfigLatency = "standard" | "optimized" | (string & {});
 export interface PerformanceConfiguration {
   latency?: PerformanceConfigLatency | undefined;
@@ -1165,7 +1165,7 @@ export interface ConverseRequest {
   additionalModelRequestFields?: any | undefined;
   promptVariables?: { [key: string]: PromptVariableValues | undefined } | undefined;
   additionalModelResponseFieldPaths?: string[] | undefined;
-  requestMetadata?: { [key: string]: string | undefined } | undefined;
+  requestMetadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   performanceConfig?: PerformanceConfiguration | undefined;
   serviceTier?: ServiceTier | undefined;
   outputConfig?: OutputConfig | undefined;
@@ -1243,7 +1243,7 @@ export interface ConverseStreamRequest {
   additionalModelRequestFields?: any | undefined;
   promptVariables?: { [key: string]: PromptVariableValues | undefined } | undefined;
   additionalModelResponseFieldPaths?: string[] | undefined;
-  requestMetadata?: { [key: string]: string | undefined } | undefined;
+  requestMetadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   performanceConfig?: PerformanceConfiguration | undefined;
   serviceTier?: ServiceTier | undefined;
   outputConfig?: OutputConfig | undefined;
@@ -1281,9 +1281,9 @@ export type ToolResultBlockDelta =
   | { text?: undefined; json: any };
 export type ToolResultBlocksDelta = ToolResultBlockDelta[];
 export type ReasoningContentBlockDelta =
-  | { text: string; redactedContent?: undefined; signature?: undefined }
+  | { text: redacted.Redacted<string>; redactedContent?: undefined; signature?: undefined }
   | { text?: undefined; redactedContent: Uint8Array; signature?: undefined }
-  | { text?: undefined; redactedContent?: undefined; signature: string };
+  | { text?: undefined; redactedContent?: undefined; signature: redacted.Redacted<string> };
 export interface CitationSourceContentDelta {
   text?: string | undefined;
 }
@@ -2924,7 +2924,7 @@ function __c6(j: number): any {
     case 2:
       return S.Record(S.String, /*@__PURE__*/ __S(228, __c7, 4).pipe(S.optional));
     case 3:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
     case 4:
       return S.suspend(() => S.Struct({ latency: S.optional(S.String) })).annotate({
         identifier: "PerformanceConfiguration",
@@ -3006,7 +3006,7 @@ function __c7(j: number): any {
         /*@__PURE__*/ S.Struct({ s3Location: __S(224, __c7, 0) }),
       ]);
     case 2:
-      return S.suspend(() => S.Struct({ message: S.optional(S.String) })).annotate({
+      return S.suspend(() => S.Struct({ message: S.optional(SensitiveString) })).annotate({
         identifier: "ErrorBlock",
       });
     case 3:
@@ -3091,7 +3091,7 @@ function __c7(j: number): any {
       });
     case 18:
       return S.suspend(() =>
-        S.Struct({ text: S.String, signature: S.optional(S.String) }),
+        S.Struct({ text: SensitiveString, signature: S.optional(SensitiveString) }),
       ).annotate({ identifier: "ReasoningTextBlock" });
     case 19:
       return S.Union([
@@ -3310,9 +3310,9 @@ function __c10(j: number): any {
       return S.Array(__S(329, __c10, 9));
     case 11:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ text: S.String }),
+        /*@__PURE__*/ S.Struct({ text: SensitiveString }),
         /*@__PURE__*/ S.Struct({ redactedContent: T.Blob }),
-        /*@__PURE__*/ S.Struct({ signature: S.String }),
+        /*@__PURE__*/ S.Struct({ signature: SensitiveString }),
       ]);
     case 12:
       return S.suspend(() =>

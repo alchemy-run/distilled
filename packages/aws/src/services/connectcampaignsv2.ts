@@ -673,10 +673,10 @@ export type ClientToken = string;
 export type DestinationPhoneNumber = redacted.Redacted<string>;
 export type AttributeName = string;
 export type AttributeValue = string;
-export type Attributes = { [key: string]: string | undefined };
+export type Attributes = { [key: string]: redacted.Redacted<string> | undefined };
 export interface TelephonyChannelSubtypeParameters {
   destinationPhoneNumber: redacted.Redacted<string>;
-  attributes: { [key: string]: string | undefined };
+  attributes: { [key: string]: redacted.Redacted<string> | undefined };
   connectSourcePhoneNumber?: string | undefined;
   answerMachineDetectionConfig?: AnswerMachineDetectionConfig | undefined;
   ringTimeout?: number | undefined;
@@ -685,19 +685,19 @@ export interface SmsChannelSubtypeParameters {
   destinationPhoneNumber: redacted.Redacted<string>;
   connectSourcePhoneNumberArn?: string | undefined;
   templateArn?: string | undefined;
-  templateParameters: { [key: string]: string | undefined };
+  templateParameters: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface EmailChannelSubtypeParameters {
   destinationEmailAddress: redacted.Redacted<string>;
   connectSourceEmailAddress?: redacted.Redacted<string> | undefined;
   templateArn?: string | undefined;
-  templateParameters: { [key: string]: string | undefined };
+  templateParameters: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface WhatsAppChannelSubtypeParameters {
   destinationPhoneNumber: redacted.Redacted<string>;
   connectSourcePhoneNumberArn?: string | undefined;
   templateArn?: string | undefined;
-  templateParameters: { [key: string]: string | undefined };
+  templateParameters: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export type TaskName = string;
 export type TaskDescription = string;
@@ -724,7 +724,7 @@ export interface TaskChannelSubtypeParameters {
   contactFlowId?: string | undefined;
   quickConnectId?: string | undefined;
   taskTemplateId?: string | undefined;
-  attributes?: { [key: string]: string | undefined } | undefined;
+  attributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   references?: { [key: string]: TaskReference | undefined } | undefined;
   scheduledTime?: Date | undefined;
   previousContactId?: string | undefined;
@@ -1631,7 +1631,7 @@ export const putOutboundRequestBatch: API.OperationMethod<
   PutOutboundRequestBatchError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(811, __c25, 11) as any as S.Schema<PutOutboundRequestBatchRequest>,
+  input: __S(812, __c25, 12) as any as S.Schema<PutOutboundRequestBatchRequest>,
   output: __S(836, __c26, 4) as any as S.Schema<PutOutboundRequestBatchResponse>,
   errors: [
     AccessDeniedException,
@@ -2725,57 +2725,59 @@ function __c24(j: number): any {
 function __c25(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           destinationPhoneNumber: SensitiveString,
-          attributes: __S(1536, __c48, 0),
+          attributes: __S(800, __c25, 0),
           connectSourcePhoneNumber: S.optional(S.String),
           answerMachineDetectionConfig: S.optional(__S(1568, __c49, 0)),
           ringTimeout: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TelephonyChannelSubtypeParameters" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           destinationPhoneNumber: SensitiveString,
           connectSourcePhoneNumberArn: S.optional(S.String),
           templateArn: S.optional(S.String),
-          templateParameters: __S(1536, __c48, 0),
+          templateParameters: __S(800, __c25, 0),
         }),
       ).annotate({ identifier: "SmsChannelSubtypeParameters" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           destinationEmailAddress: SensitiveString,
           connectSourceEmailAddress: S.optional(SensitiveString),
           templateArn: S.optional(S.String),
-          templateParameters: __S(1536, __c48, 0),
+          templateParameters: __S(800, __c25, 0),
         }),
       ).annotate({ identifier: "EmailChannelSubtypeParameters" });
-    case 3:
+    case 4:
       return S.suspend(() => S.Struct({ value: S.String, type: S.String })).annotate({
         identifier: "TaskReference",
       });
-    case 4:
-      return S.Record(S.String, /*@__PURE__*/ __S(803, __c25, 3).pipe(S.optional));
     case 5:
+      return S.Record(S.String, /*@__PURE__*/ __S(804, __c25, 4).pipe(S.optional));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           valueString: S.optional(S.String),
           valueInteger: S.optional(S.Number),
           valueMap: S.optional(
-            S.suspend(() => __S(806, __c25, 6)).annotate({ identifier: "SegmentAttributes" }),
+            S.suspend(() => __S(807, __c25, 7)).annotate({ identifier: "SegmentAttributes" }),
           ),
         }),
       ).annotate({ identifier: "SegmentAttributeValue" });
-    case 6:
+    case 7:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend((): S.Schema<SegmentAttributeValue> => __S(805, __c25, 5))
+        /*@__PURE__*/ S.suspend((): S.Schema<SegmentAttributeValue> => __S(806, __c25, 6))
           .annotate({ identifier: "SegmentAttributeValue" })
           .pipe(S.optional),
       );
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           taskName: S.String,
@@ -2783,37 +2785,37 @@ function __c25(j: number): any {
           contactFlowId: S.optional(S.String),
           quickConnectId: S.optional(S.String),
           taskTemplateId: S.optional(S.String),
-          attributes: S.optional(__S(1536, __c48, 0)),
-          references: S.optional(__S(804, __c25, 4)),
+          attributes: S.optional(__S(800, __c25, 0)),
+          references: S.optional(__S(805, __c25, 5)),
           scheduledTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           previousContactId: S.optional(S.String),
           relatedContactId: S.optional(S.String),
-          segmentAttributes: S.optional(__S(806, __c25, 6)),
+          segmentAttributes: S.optional(__S(807, __c25, 7)),
         }),
       ).annotate({ identifier: "TaskChannelSubtypeParameters" });
-    case 8:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ telephony: __S(800, __c25, 0) }),
-        /*@__PURE__*/ S.Struct({ sms: __S(801, __c25, 1) }),
-        /*@__PURE__*/ S.Struct({ email: __S(802, __c25, 2) }),
-        /*@__PURE__*/ S.Struct({ whatsApp: __S(801, __c25, 1) }),
-        /*@__PURE__*/ S.Struct({ task: __S(807, __c25, 7) }),
-      ]);
     case 9:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ telephony: __S(801, __c25, 1) }),
+        /*@__PURE__*/ S.Struct({ sms: __S(802, __c25, 2) }),
+        /*@__PURE__*/ S.Struct({ email: __S(803, __c25, 3) }),
+        /*@__PURE__*/ S.Struct({ whatsApp: __S(802, __c25, 2) }),
+        /*@__PURE__*/ S.Struct({ task: __S(808, __c25, 8) }),
+      ]);
+    case 10:
       return S.suspend(() =>
         S.Struct({
           clientToken: S.String,
           expirationTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          channelSubtypeParameters: __S(808, __c25, 8),
+          channelSubtypeParameters: __S(809, __c25, 9),
         }),
       ).annotate({ identifier: "OutboundRequest" });
-    case 10:
-      return S.Array(__S(809, __c25, 9));
     case 11:
+      return S.Array(__S(810, __c25, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.HttpLabel("id")),
-          outboundRequests: __S(810, __c25, 10),
+          outboundRequests: __S(811, __c25, 11),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/v2/campaigns/{id}/outbound-requests" }),

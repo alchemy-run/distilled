@@ -3589,11 +3589,11 @@ export interface TestConnectionFunctionRequest {
   Stage?: FunctionStage | undefined;
   ConnectionObject: redacted.Redacted<Uint8Array>;
 }
-export type FunctionExecutionLogList = string[];
+export type FunctionExecutionLogList = redacted.Redacted<string>[];
 export interface ConnectionFunctionTestResult {
   ConnectionFunctionSummary?: ConnectionFunctionSummary | undefined;
   ComputeUtilization?: string | undefined;
-  ConnectionFunctionExecutionLogs?: string[] | undefined;
+  ConnectionFunctionExecutionLogs?: redacted.Redacted<string>[] | undefined;
   ConnectionFunctionErrorMessage?: redacted.Redacted<string> | undefined;
   ConnectionFunctionOutput?: redacted.Redacted<string> | undefined;
 }
@@ -3609,7 +3609,7 @@ export interface TestFunctionRequest {
 export interface TestResult {
   FunctionSummary?: FunctionSummary | undefined;
   ComputeUtilization?: string | undefined;
-  FunctionExecutionLogs?: string[] | undefined;
+  FunctionExecutionLogs?: redacted.Redacted<string>[] | undefined;
   FunctionErrorMessage?: redacted.Redacted<string> | undefined;
   FunctionOutput?: redacted.Redacted<string> | undefined;
 }
@@ -15983,7 +15983,7 @@ function __c199(j: number): any {
 function __c200(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(SensitiveString);
   }
 }
 function __c201(j: number): any {
