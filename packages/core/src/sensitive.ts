@@ -27,9 +27,10 @@ export const sensitiveValueSymbol = /*@__PURE__*/ Symbol.for(
 /** What the plain form of a value that can hold a secret is shown as. */
 export const REDACTED = "[REDACTED]";
 
-/** Whether `ast` is marked sensitive (through optional, Suspend and encoding wrappers). */
+/** Whether `ast` is marked sensitive (through optional, nullable, Suspend and encoding wrappers). */
 export const isSensitive = (ast: AST.AST): boolean =>
-  getAnn(ast, sensitiveValueSymbol) !== undefined;
+  (getAnn(ast, sensitiveValueSymbol) ?? getAnn(resolveNode(ast), sensitiveValueSymbol)) !==
+  undefined;
 
 const holds = /*@__PURE__*/ new WeakMap<AST.AST, boolean>();
 
@@ -58,8 +59,9 @@ export const redactParsed = (ast: AST.AST, value: unknown): unknown =>
 
 /**
  * Walk a decoded (TS-named) value alongside its schema AST, wrapping values
- * marked sensitive (members, map values, list elements) in `Redacted`: a
- * string, or any non-null value of an untyped (`S.Unknown`) schema. A typed
+ * marked sensitive (members, map values, list and tuple elements, union arms)
+ * in `Redacted`: any non-null value, except one of the struct, list, number or
+ * boolean type its schema declares, which the SDK's types show plain. A typed
  * struct is walked so its own sensitive members are wrapped and its type
  * stays accurate. Keys the schema doesn't model pass through. A union
  * applies every arm in turn; a map arm skips keys a sibling arm names.
@@ -70,11 +72,34 @@ export const wrapSensitive = (
   siblingNames?: ReadonlySet<string>,
 ): unknown => wrap(ast, value, false, siblingNames);
 
+/** Whether `v` fits `type` as a type that generated SDKs show plain even when it is marked sensitive. */
+const hasPlainType = (type: AST.AST, v: unknown): boolean => {
+  const node = resolveNode(type);
+  if (node._tag === "Unknown") return false;
+  if (isOpaqueValue(v)) return true;
+  switch (node._tag) {
+    case "Union":
+      return node.types.some((arm) => hasPlainType(arm, v));
+    case "Arrays":
+      return Array.isArray(v);
+    case "Objects":
+      return typeof v === "object" && !Array.isArray(v);
+    case "Number":
+      return typeof v === "number";
+    case "Boolean":
+      return typeof v === "boolean";
+    case "BigInt":
+      return typeof v === "bigint";
+    case "Literal":
+      return typeof v !== "string" && typeof v === typeof node.literal;
+    default:
+      return false;
+  }
+};
+
 /** Whether `wrap` wraps `v`, a value of the sensitive type `type`. */
 const isSecretValue = (type: AST.AST, v: unknown, whole: boolean): boolean =>
-  whole
-    ? v !== null && v !== undefined
-    : typeof v === "string" || (v !== null && resolveNode(type)._tag === "Unknown");
+  v !== null && v !== undefined && (whole || !hasPlainType(type, v));
 
 /** The member names of a union's object arms, once per union. */
 const armNames = /*@__PURE__*/ new WeakMap<AST.AST, ReadonlySet<string>>();
@@ -114,9 +139,7 @@ const wrap = (
   // The value's own type is sensitive: a response whose whole body is the
   // secret (a bare-payload root).
   if (isSensitive(ast) && isSecretValue(ast, value, whole)) return Redacted.make(value);
-  if (value === null || typeof value !== "object" || isOpaqueValue(value)) {
-    return value;
-  }
+  if (value === null || value === undefined) return value;
   const node = resolveNode(ast);
   if (node._tag === "Union") {
     // Redact every possible sensitive member, including in partial responses.
@@ -130,21 +153,22 @@ const wrap = (
       );
       armNames.set(node, named);
     }
+    const plain = !whole && hasPlainType(node, value);
     return node.types.reduce<unknown>(
-      (redacted, arm) => wrapHolding(arm, redacted, whole, named),
+      (redacted, arm) =>
+        plain && isSensitive(arm) && !hasPlainType(arm, value)
+          ? redacted
+          : wrapHolding(arm, redacted, whole, named),
       value,
     );
   }
+  if (typeof value !== "object" || isOpaqueValue(value)) return value;
   if (node._tag === "Arrays") {
     if (!Array.isArray(value)) return value;
-    const elem = node.rest?.[0];
-    if (!elem) return value;
-    const sensitive = isSensitive(elem);
-    return value.map((v) =>
-      sensitive && isSecretValue(elem, v, whole) && !Redacted.isRedacted(v)
-        ? Redacted.make(v)
-        : wrapHolding(elem, v, whole),
-    );
+    return value.map((v, i) => {
+      const elem = node.elements?.[i] ?? node.rest?.[0];
+      return elem ? wrapHolding(elem, v, whole) : v;
+    });
   }
   if (node._tag === "Objects" && !Array.isArray(value)) {
     const props = getProps(node);

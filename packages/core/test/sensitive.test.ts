@@ -7,6 +7,7 @@ import {
   redactParsed,
   redactPlain,
   sensitiveValueSymbol,
+  wrapSensitive,
 } from "../src/sensitive.ts";
 import { makeAnnotation } from "../src/trait.ts";
 
@@ -101,5 +102,62 @@ describe("redactParsed", () => {
   test("returns a value with no secret type unchanged", () => {
     const value = { name: "db" };
     expect(redactParsed(S.Struct({ name: S.String }).ast, value)).toBe(value);
+  });
+});
+
+describe("wrapSensitive", () => {
+  const Key = S.String.pipe(Secret());
+  const Config = S.Struct({ id: S.String, secret: Key });
+  const wrapped = (schema: S.Schema<any>, value: unknown) =>
+    (wrapSensitive(S.Struct({ v: schema }).ast, { v: value }) as { v: any }).v;
+
+  test("wraps a value whose shape is not the one the schema declares", () => {
+    for (const value of [{ nested: "fixture" }, ["fixture"], 12345, true]) {
+      expect(Redacted.value(wrapped(Key, value))).toBe(value);
+      expect(Redacted.value(wrapped(S.Array(Key), [value])[0])).toBe(value);
+      expect(Redacted.value(wrapped(S.Record(S.String, Key), { k: value }).k)).toBe(value);
+    }
+    expect(Redacted.value(wrapped(Config.pipe(Secret()), ["fixture"]))).toEqual(["fixture"]);
+    expect(Redacted.value(wrapped(S.Boolean.pipe(Secret()), { a: "fixture" }))).toEqual({
+      a: "fixture",
+    });
+    expect(wrapped(Key, null)).toBe(null);
+  });
+
+  test("keeps a declared number, boolean, list or struct plain", () => {
+    expect(wrapped(S.Number.pipe(Secret()), 7)).toBe(7);
+    expect(wrapped(S.NullOr(S.Boolean).pipe(Secret()), true)).toBe(true);
+    expect(wrapped(S.Array(S.String).pipe(Secret()), ["a"])).toEqual(["a"]);
+    expect(wrapped(Config.pipe(Secret()), { id: "a", secret: "fixture" })).toEqual({
+      id: "a",
+      secret: Redacted.make("fixture"),
+    });
+  });
+
+  test("wraps a sensitive scalar in a union arm and keeps the other arms' values", () => {
+    const secret = Redacted.make("fixture");
+    expect(wrapped(S.NullOr(Key), "fixture")).toEqual(secret);
+    expect(wrapped(S.optional(S.NullOr(Key)), "fixture")).toEqual(secret);
+    expect(wrapped(S.NullOr(Key), null)).toBe(null);
+    const union = S.Union([Key, S.Number, Config]);
+    expect(wrapped(union, "fixture")).toEqual(secret);
+    expect(wrapped(union, 7)).toBe(7);
+    expect(wrapped(union, { id: "a", secret: "fixture" })).toEqual({ id: "a", secret });
+    expect(Redacted.isRedacted(wrapped(union, ["fixture"]))).toBe(true);
+  });
+
+  test("wraps a sensitive tuple element", () => {
+    expect(wrapped(S.Tuple([S.String, Key]), ["name", "fixture"])).toEqual([
+      "name",
+      Redacted.make("fixture"),
+    ]);
+  });
+
+  test("a log redacts a union arm and a tuple element", () => {
+    const schema = S.Struct({ a: S.NullOr(Key), b: S.Tuple([S.String, Key]) });
+    expect(redactParsed(schema.ast, { a: "fixture", b: ["name", "fixture"] })).toEqual({
+      a: Redacted.make("fixture"),
+      b: ["name", Redacted.make("fixture")],
+    });
   });
 });
