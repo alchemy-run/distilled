@@ -177,10 +177,10 @@ export interface GetWebResourceRequest {
   id: string;
 }
 export interface SiteVerificationWebResourceResourceSite {
-  /** The site type. Can be SITE or INET_DOMAIN (domain name). */
-  type?: string | undefined;
   /** The site identifier. If the type is set to SITE, the identifier is a URL. If the type is set to INET_DOMAIN, the site identifier is a domain name. */
   identifier?: string | undefined;
+  /** The site type. Can be SITE or INET_DOMAIN (domain name). */
+  type?: string | undefined;
 }
 export type StringList = Array<string>;
 export interface SiteVerificationWebResourceResource {
@@ -256,8 +256,8 @@ export const getTokenWebResource: API.OperationMethod<
   GetTokenWebResourceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13, __c3, 1) as any as S.Schema<GetTokenWebResourceRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<SiteVerificationWebResourceGettokenResponse>,
+  input: __S(14, __c3, 2) as any as S.Schema<GetTokenWebResourceRequest>,
+  output: __S(15, __c3, 3) as any as S.Schema<SiteVerificationWebResourceGettokenResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientAuthenticationScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -278,8 +278,8 @@ export const getWebResource: API.OperationMethod<
   GetWebResourceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetWebResourceRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<SiteVerificationWebResourceResource>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetWebResourceRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<SiteVerificationWebResourceResource>,
   errors: [NotFound, Forbidden, InsufficientAuthenticationScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -302,8 +302,8 @@ export const insertWebResource: API.OperationMethod<
   InsertWebResourceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<InsertWebResourceRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<SiteVerificationWebResourceResource>,
+  input: __S(24, __c6, 0) as any as S.Schema<InsertWebResourceRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<SiteVerificationWebResourceResource>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientAuthenticationScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -324,8 +324,8 @@ export const listWebResource: API.OperationMethod<
   ListWebResourceError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<ListWebResourceRequest>,
-  output: __S(34, __c8, 2) as any as S.Schema<SiteVerificationWebResourceListResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<ListWebResourceRequest>,
+  output: __S(30, __c7, 2) as any as S.Schema<SiteVerificationWebResourceListResponse>,
   errors: [NotFound, Forbidden, InsufficientAuthenticationScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -349,7 +349,7 @@ export const patchWebResource: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<PatchWebResourceRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<SiteVerificationWebResourceResource>,
+  output: __S(22, __c5, 2) as any as S.Schema<SiteVerificationWebResourceResource>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientAuthenticationScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -373,7 +373,7 @@ export const updateWebResource: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<UpdateWebResourceRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<SiteVerificationWebResourceResource>,
+  output: __S(22, __c5, 2) as any as S.Schema<SiteVerificationWebResourceResource>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientAuthenticationScopes],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -388,7 +388,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(25, __c6, 1),
+          __S(22, __c5, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
@@ -408,7 +408,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(25, __c6, 1),
+          __S(22, __c5, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             id: S.String.pipe(T.Label()),
@@ -447,14 +447,21 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          verificationMethod: S.optional(S.String),
-          site: S.optional(__S(16, __c4, 0)),
+          type: S.optional(S.String),
+          identifier: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SiteVerificationWebResourceGettokenRequest" });
+      ).annotate({ identifier: "SiteVerificationWebResourceGettokenRequestSite" });
     case 1:
       return S.suspend(() =>
+        S.Struct({
+          verificationMethod: S.optional(S.String),
+          site: S.optional(__S(12, __c3, 0)),
+        }),
+      ).annotate({ identifier: "SiteVerificationWebResourceGettokenRequest" });
+    case 2:
+      return S.suspend(() =>
         S.Extend(
-          __S(12, __c3, 0),
+          __S(13, __c3, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -466,7 +473,7 @@ function __c3(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetTokenWebResourceRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           method: S.optional(S.String),
@@ -476,17 +483,6 @@ function __c3(j: number): any {
   }
 }
 function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          identifier: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SiteVerificationWebResourceGettokenRequestSite" });
-  }
-}
-function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -503,26 +499,33 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetWebResourceRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          identifier: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SiteVerificationWebResourceResourceSite" });
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          site: S.optional(__S(16, __c4, 0)),
-          owners: S.optional(__S(24, __c6, 0)),
+          site: S.optional(__S(20, __c5, 0)),
+          owners: S.optional(__S(21, __c5, 1)),
         }),
       ).annotate({ identifier: "SiteVerificationWebResourceResource" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(25, __c6, 1),
+          __S(22, __c5, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             verificationMethod: S.String.pipe(T.Query()),
@@ -537,7 +540,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "InsertWebResourceRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -552,11 +555,11 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListWebResourceRequest" });
     case 1:
-      return S.Array(__S(25, __c6, 1));
+      return S.Array(__S(22, __c5, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(33, __c8, 1)),
+          items: S.optional(__S(29, __c7, 1)),
         }),
       ).annotate({ identifier: "SiteVerificationWebResourceListResponse" });
   }

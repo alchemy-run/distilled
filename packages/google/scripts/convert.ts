@@ -39,6 +39,10 @@
  *     properties, a second operation, `<fn>Metadata`, returns that JSON.
  *   • outputs reference the response schema directly (none → synthesized
  *     empty `<Op>Response`).
+ *   • a gRPC server-streaming method (./streaming.ts) answers a JSON array
+ *     of its response message: its output is `<Op>Response`, a list of that
+ *     message, and a `streamWhen` trait with the message as `items`, so
+ *     `.stream()` emits each one as it arrives.
  *   • pagination → `smithy.api#paginated { inputToken: "pageToken",
  *     outputToken: "nextPageToken", items?: "items" }` (token profile).
  *   • method-keyed default 4xx errors as error shapes
@@ -59,12 +63,14 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { RAW_RESPONSE_TRAIT, RETRY_POLICY_TRAIT } from "@distilled.cloud/dev/codegen/generator";
+import { STREAM_WHEN_TRAIT } from "@distilled.cloud/dev/codegen/members";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { isSensitiveMemberName } from "@distilled.cloud/dev/codegen/openapi";
 import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
 import { markUnstable } from "@distilled.cloud/dev/codegen/stability";
 import { loadRetryTraits, type RetryTrait } from "./retry-configs.ts";
+import { loadStreamingMethods, type StreamingLookup } from "./streaming.ts";
 
 // =============================================================================
 // Discovery document types (the subset the converter reads)
@@ -164,6 +170,8 @@ const ERROR_MATCHERS_TRAIT = "com.gcp.protocols#errorMatchers";
 const MEDIA_UPLOAD_TRAIT = "com.gcp.protocols#mediaUpload";
 const MEDIA_DOWNLOAD_TRAIT = "com.gcp.protocols#mediaDownload";
 const MEDIA_TRAIT = "com.gcp.protocols#media";
+// The member of a server-streaming method's output that holds its messages (generate.ts).
+const STREAMED_MESSAGES_TRAIT = "com.gcp.protocols#streamedMessages";
 const MEDIA_CONTENT_TYPE_TRAIT = "com.gcp.protocols#mediaContentType";
 
 /**
@@ -402,7 +410,11 @@ const SIMPLE_SHAPE_BY_TYPE: Record<string, string> = {
 
 type RetryLookup = (host: string, httpMethod: string, flatPath: string) => RetryTrait | undefined;
 
-const convertDoc = (doc: DiscoveryDoc, retryOf: RetryLookup): object => {
+const convertDoc = (
+  doc: DiscoveryDoc,
+  retryOf: RetryLookup,
+  streamsOf: StreamingLookup,
+): object => {
   const host = new URL(doc.rootUrl).host;
   const ns = `com.gcp.${ident(doc.name)}_${ident(doc.version)}`;
   const shapes: Record<string, any> = {};
@@ -790,13 +802,37 @@ const convertDoc = (doc: DiscoveryDoc, retryOf: RetryLookup): object => {
       };
     }
 
+    let streamId: string | undefined;
+    if (
+      op.responseRef !== undefined &&
+      renames.has(op.responseRef) &&
+      !op.mediaDownload &&
+      !isPaginated &&
+      streamsOf(host, op.httpMethod, op.flatPath ?? op.path)
+    ) {
+      const message = refTarget(op.responseRef);
+      streamId = `${ns}#${alloc(`${opBase}Response`)}`;
+      shapes[streamId] = {
+        type: "structure",
+        members: {
+          body: {
+            target: listFor(message),
+            traits: { [STREAMED_MESSAGES_TRAIT]: {}, "smithy.api#required": {} },
+          },
+        },
+      };
+      opTraits[STREAM_WHEN_TRAIT] = { input: {}, items: message };
+    }
+
     shapes[`${ns}#${opLocal}`] = {
       type: "operation",
       input: { target: inputId },
       ...(downloadId !== undefined ? { output: { target: downloadId } } : {}),
-      ...(op.responseRef && renames.has(op.responseRef)
-        ? { output: { target: refTarget(op.responseRef) } }
-        : {}),
+      ...(streamId !== undefined
+        ? { output: { target: streamId } }
+        : op.responseRef && renames.has(op.responseRef)
+          ? { output: { target: refTarget(op.responseRef) } }
+          : {}),
       ...(errorTargets.length ? { errors: errorTargets } : {}),
       traits: opTraits,
     };
@@ -867,6 +903,7 @@ if (!serviceFilter) {
 }
 
 const retryOf = loadRetryTraits(specsDir);
+const streamsOf = loadStreamingMethods(specsDir);
 
 let converted = 0;
 let failed = 0;
@@ -876,7 +913,7 @@ for (const entry of entries) {
     const doc: DiscoveryDoc = JSON.parse(
       fs.readFileSync(path.join(specsDir, entry.filename), "utf-8"),
     );
-    const model = convertDoc(doc, retryOf);
+    const model = convertDoc(doc, retryOf, streamsOf);
     const outName = `${ident(entry.name)}_${ident(entry.version)}.json`;
     writeModel(path.join(OUT_DIR, outName), model);
     written.add(outName.replace(/\.json$/, ""));

@@ -128,19 +128,160 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+/** Profile for connecting to a Cloud Storage destination. */
+export interface GcsProfile {
+  /** Required. The Cloud Storage bucket name. */
+  bucket?: string | undefined;
+  /** Optional. The root path inside the Cloud Storage bucket. */
+  rootPath?: string | undefined;
+}
+/** MySQL SSL configuration information. */
+export interface MysqlSslConfig {
+  /** Optional. Input only. PEM-encoded certificate that will be used by the replica to authenticate against the source database server. If this field is used then the 'client_key' and the 'ca_certificate' fields are mandatory. */
+  clientCertificate?: string | undefined;
+  /** Output only. Indicates whether the client_key field is set. */
+  clientKeySet?: boolean | undefined;
+  /** Input only. PEM-encoded certificate of the CA that signed the source database server's certificate. */
+  caCertificate?: string | undefined;
+  /** Optional. Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
+  clientKey?: Redacted.Redacted<string> | undefined;
+  /** Output only. Indicates whether the ca_certificate field is set. */
+  caCertificateSet?: boolean | undefined;
+  /** Output only. Indicates whether the client_certificate field is set. */
+  clientCertificateSet?: boolean | undefined;
+}
+/** Profile for connecting to a MySQL source. */
+export interface MysqlProfile {
+  /** Required. Username for the MySQL connection. */
+  username?: string | undefined;
+  /** Optional. Input only. Password for the MySQL connection. Mutually exclusive with the `secret_manager_stored_password` field. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Optional. A reference to a Secret Manager resource name storing the MySQL connection password. Mutually exclusive with the `password` field. */
+  secretManagerStoredPassword?: string | undefined;
+  /** Required. Hostname for the MySQL connection. */
+  hostname?: string | undefined;
+  /** Port for the MySQL connection, default value is 3306. */
+  port?: number | undefined;
+  /** SSL configuration for the MySQL connection. */
+  sslConfig?: MysqlSslConfig | undefined;
+}
+/** Forward SSH Tunnel connectivity. */
+export interface ForwardSshTunnelConnectivity {
+  /** Required. Username for the SSH tunnel. */
+  username?: string | undefined;
+  /** Port for the SSH tunnel, default value is 22. */
+  port?: number | undefined;
+  /** Input only. SSH password. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Input only. SSH private key. */
+  privateKey?: Redacted.Redacted<string> | undefined;
+  /** Required. Hostname for the SSH tunnel. */
+  hostname?: string | undefined;
+}
+export type StringMap = { [key: string]: string | undefined };
+/** Private Connectivity */
+export interface PrivateConnectivity {
+  /** Required. A reference to a private connection resource. Format: `projects/{project}/locations/{location}/privateConnections/{name}` */
+  privateConnection?: string | undefined;
+}
+/** A HostAddress represents a transport end point, which is the combination of an IP address or hostname and a port number. */
+export interface HostAddress {
+  /** Required. Hostname for the connection. */
+  hostname?: string | undefined;
+  /** Optional. Port for the connection. */
+  port?: number | undefined;
+}
+export type HostAddressList = Array<HostAddress>;
+/** MongoDB SSL configuration information. */
+export interface MongodbSslConfig {
+  /** Optional. Input only. PEM-encoded certificate that will be used by the replica to authenticate against the source database server. If this field is used then the 'client_key' and the 'ca_certificate' fields are mandatory. */
+  clientCertificate?: string | undefined;
+  /** Output only. Indicates whether the ca_certificate field is set. */
+  caCertificateSet?: boolean | undefined;
+  /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If not provided, the server certificate is verified against the configured host address. For multi-host or SRV clusters, this single value applies to all discovered members, which must present a shared or wildcard SAN. */
+  serverCertificateHostname?: string | undefined;
+  /** Optional. Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
+  clientKey?: Redacted.Redacted<string> | undefined;
+  /** Output only. Indicates whether the client_certificate field is set. */
+  clientCertificateSet?: boolean | undefined;
+  /** Optional. Input only. PEM-encoded certificate of the CA that signed the source database server's certificate. */
+  caCertificate?: string | undefined;
+  /** Optional. Input only. A reference to a Secret Manager resource name storing the PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. Mutually exclusive with the `client_key` field. */
+  secretManagerStoredClientKey?: string | undefined;
+  /** Output only. Indicates whether the client_key field is set. */
+  clientKeySet?: boolean | undefined;
+}
+/** Srv connection format. */
+export type SrvConnectionFormat = CancelOperationRequest;
+/** Standard connection format. */
+export interface StandardConnectionFormat {
+  /** Optional. Deprecated: Use the `additional_options` map to specify the `directConnection` parameter instead. For example: `additional_options = {"directConnection": "true"}`. Specifies whether the client connects directly to the host[:port] in the connection URI. */
+  directConnection?: boolean | undefined;
+}
+/** Profile for connecting to a MongoDB source. */
+export interface MongodbProfile {
+  /** Optional. Name of the replica set. Only needed for self hosted replica set type MongoDB cluster. For SRV connection format, this field must be empty. For Standard connection format, this field must be specified. */
+  replicaSet?: string | undefined;
+  /** Required. List of host addresses for a MongoDB cluster. For SRV connection format, this list must contain exactly one DNS host without a port. For Standard connection format, this list must contain all the required hosts in the cluster with their respective ports. */
+  hostAddresses?: HostAddressList | undefined;
+  /** Optional. A reference to a Secret Manager resource name storing the SQLServer connection password. Mutually exclusive with the `password` field. */
+  secretManagerStoredPassword?: string | undefined;
+  /** Optional. SSL configuration for the MongoDB connection. */
+  sslConfig?: MongodbSslConfig | undefined;
+  /** Srv connection format. */
+  srvConnectionFormat?: CancelOperationRequest | undefined;
+  /** Optional. Specifies additional options for the MongoDB connection. The options should be sent as key-value pairs, for example: `additional_options = {"serverSelectionTimeoutMS": "10000", "directConnection": "true"}`. Keys are case-sensitive and should match the official MongoDB connection string options: https://www.mongodb.com/docs/manual/reference/connection-string-options/ The server will not modify the values provided by the user. */
+  additionalOptions?: StringMap | undefined;
+  /** Optional. Password for the MongoDB connection. Mutually exclusive with the `secret_manager_stored_password` field. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Standard connection format. */
+  standardConnectionFormat?: StandardConnectionFormat | undefined;
+  /** Required. Username for the MongoDB connection. */
+  username?: string | undefined;
+}
+/** Message to represent the option where Datastream will enforce encryption without authenticating server identity. Server certificates will be trusted by default. */
+export type BasicEncryption = CancelOperationRequest;
+/** Message to represent the option where Datastream will enforce encryption and authenticate server identity. ca_certificate must be set if user selects this option. */
+export interface EncryptionAndServerValidation {
+  /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. This field is used for bypassing the hostname validation while verifying server certificate. This is required for scenarios where the host name that datastream connects to is different from the certificate's subject. This specifically happens for private connectivity. It could also happen when the customer provides a public IP in connection profile but the same is not present in the server certificate. */
+  serverCertificateHostname?: string | undefined;
+  /** Optional. Input only. PEM-encoded certificate of the CA that signed the source database server's certificate. */
+  caCertificate?: string | undefined;
+}
+/** Message to represent the option where encryption is not enforced. An empty message right now to allow future extensibility. */
+export type EncryptionNotEnforced = CancelOperationRequest;
+/** SQL Server SSL configuration information. */
+export interface SqlServerSslConfig {
+  /** If set, Datastream will enforce encryption without authenticating server identity. Server certificates will be trusted by default. */
+  basicEncryption?: CancelOperationRequest | undefined;
+  /** If set, Datastream will enforce encryption and authenticate server identity. */
+  encryptionAndServerValidation?: EncryptionAndServerValidation | undefined;
+  /** If set, Datastream will not enforce encryption. If the DB server mandates encryption, then connection will be encrypted but server identity will not be authenticated. */
+  encryptionNotEnforced?: CancelOperationRequest | undefined;
+}
+/** Profile for connecting to a SQLServer source. */
+export interface SqlServerProfile {
+  /** Required. Username for the SQLServer connection. */
+  username?: string | undefined;
+  /** Optional. A reference to a Secret Manager resource name storing the SQLServer connection password. Mutually exclusive with the `password` field. */
+  secretManagerStoredPassword?: string | undefined;
+  /** Required. Database for the SQLServer connection. */
+  database?: string | undefined;
+  /** Port for the SQLServer connection, default value is 1433. */
+  port?: number | undefined;
+  /** Optional. Password for the SQLServer connection. Mutually exclusive with the `secret_manager_stored_password` field. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Optional. SSL configuration for the SQLServer connection. */
+  sslConfig?: SqlServerSslConfig | undefined;
+  /** Required. Hostname for the SQLServer connection. */
+  hostname?: string | undefined;
+}
 /** A confidential piece of information where the actual value is either directly specified in the message as a raw string or stored in GCP secret manager. */
 export interface Secret {
   /** Optional. A Secret Manager resource name storing the actual value of the secret. Supported formats: * projects/{project}/locations/{location}/secrets/{secret}/versions/{version} * projects/{project}/secrets/{secret}/versions/{version} */
   secretVersion?: string | undefined;
   /** Optional. Input only. The actual raw value of the secret as plain text. */
   rawValue?: Redacted.Redacted<string> | undefined;
-}
-/** OAuth Client Credentials. */
-export interface OauthClientCredentials {
-  /** Required. Client secret for OAuth Client Credentials. */
-  clientSecret?: Secret | undefined;
-  /** Required. Client ID for OAuth Client Credentials. */
-  clientId?: string | undefined;
 }
 /** User-password credentials. */
 export interface UserPasswordCredentials {
@@ -149,14 +290,81 @@ export interface UserPasswordCredentials {
   /** Required. Password for the connection. */
   password?: Secret | undefined;
 }
+/** OAuth Client Credentials. */
+export interface OauthClientCredentials {
+  /** Required. Client secret for OAuth Client Credentials. */
+  clientSecret?: Secret | undefined;
+  /** Required. Client ID for OAuth Client Credentials. */
+  clientId?: string | undefined;
+}
 /** Profile for connecting to a ServiceNow source. */
 export interface ServiceNowProfile {
+  /** User-password authentication. */
+  userPasswordCredentials?: UserPasswordCredentials | undefined;
   /** Required. The instance of the ServiceNow account. This is the `` part of the URL `https://.service-now.com`. */
   instance?: string | undefined;
   /** Credentials for authenticating with the ServiceNow API. */
   oauthClientCredentials?: OauthClientCredentials | undefined;
-  /** User-password authentication. */
-  userPasswordCredentials?: UserPasswordCredentials | undefined;
+}
+/** Profile for connecting to a BigQuery destination. */
+export type BigQueryProfile = CancelOperationRequest;
+/** Oracle SSL configuration information. */
+export interface OracleSslConfig {
+  /** Input only. PEM-encoded certificate of the CA that signed the source database server's certificate. */
+  caCertificate?: string | undefined;
+  /** Optional. The distinguished name (DN) mentioned in the server certificate. This corresponds to SSL_SERVER_CERT_DN sqlnet parameter. Refer https://docs.oracle.com/en/database/oracle/oracle-database/19/netrf/local-naming-parameters-in-tns-ora-file.html#GUID-70AB0695-A9AA-4A94-B141-4C605236EEB7 If this field is not provided, the DN matching is not enforced. */
+  serverCertificateDistinguishedName?: string | undefined;
+  /** Output only. Indicates whether the ca_certificate field has been set for this Connection-Profile. */
+  caCertificateSet?: boolean | undefined;
+}
+/** Configuration for Oracle Automatic Storage Management (ASM) connection. */
+export interface OracleAsmConfig {
+  /** Optional. SSL configuration for the Oracle connection. */
+  oracleSslConfig?: OracleSslConfig | undefined;
+  /** Optional. Password for the Oracle ASM connection. Mutually exclusive with the `secret_manager_stored_password` field. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Optional. Connection string attributes */
+  connectionAttributes?: StringMap | undefined;
+  /** Required. Port for the Oracle ASM connection. */
+  port?: number | undefined;
+  /** Required. Hostname for the Oracle ASM connection. */
+  hostname?: string | undefined;
+  /** Required. ASM service name for the Oracle ASM connection. */
+  asmService?: string | undefined;
+  /** Optional. A reference to a Secret Manager resource name storing the Oracle ASM connection password. Mutually exclusive with the `password` field. */
+  secretManagerStoredPassword?: string | undefined;
+  /** Required. Username for the Oracle ASM connection. */
+  username?: string | undefined;
+}
+/** Profile for connecting to an Oracle source. */
+export interface OracleProfile {
+  /** Optional. A reference to a Secret Manager resource name storing the Oracle connection password. Mutually exclusive with the `password` field. */
+  secretManagerStoredPassword?: string | undefined;
+  /** Optional. Configuration for Oracle ASM connection. */
+  oracleAsmConfig?: OracleAsmConfig | undefined;
+  /** Port for the Oracle connection, default value is 1521. */
+  port?: number | undefined;
+  /** Required. Database for the Oracle connection. */
+  databaseService?: string | undefined;
+  /** Optional. SSL configuration for the Oracle connection. */
+  oracleSslConfig?: OracleSslConfig | undefined;
+  /** Required. Username for the Oracle connection. */
+  username?: string | undefined;
+  /** Required. Hostname for the Oracle connection. */
+  hostname?: string | undefined;
+  /** Optional. Password for the Oracle connection. Mutually exclusive with the `secret_manager_stored_password` field. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Connection string attributes */
+  connectionAttributes?: StringMap | undefined;
+}
+/** Profile for connecting to a Dataverse source. */
+export interface DataverseProfile {
+  /** Required. Environment URL of the Microsoft Dataverse instance. Example: `.crm.dynamics.com` */
+  environmentUrl?: string | undefined;
+  /** Required. Credentials for authenticating with the Dataverse API. */
+  oauthClientCredentials?: OauthClientCredentials | undefined;
+  /** Required. Tenant id of the Microsoft Dataverse instance. */
+  tenantId?: string | undefined;
 }
 /** Profile for connecting to a Spanner source. */
 export interface SpannerProfile {
@@ -165,235 +373,18 @@ export interface SpannerProfile {
   /** Optional. The Spanner endpoint to connect to. Defaults to the global endpoint (https://spanner.googleapis.com). Must be in the format: https://spanner.{region}.rep.googleapis.com. */
   host?: string | undefined;
 }
-/** Forward SSH Tunnel connectivity. */
-export interface ForwardSshTunnelConnectivity {
-  /** Required. Username for the SSH tunnel. */
-  username?: string | undefined;
-  /** Input only. SSH private key. */
-  privateKey?: Redacted.Redacted<string> | undefined;
-  /** Input only. SSH password. */
-  password?: Redacted.Redacted<string> | undefined;
-  /** Port for the SSH tunnel, default value is 22. */
-  port?: number | undefined;
-  /** Required. Hostname for the SSH tunnel. */
-  hostname?: string | undefined;
-}
-/** Private Connectivity */
-export interface PrivateConnectivity {
-  /** Required. A reference to a private connection resource. Format: `projects/{project}/locations/{location}/privateConnections/{name}` */
-  privateConnection?: string | undefined;
-}
-/** Profile for connecting to a BigQuery destination. */
-export type BigQueryProfile = CancelOperationRequest;
-/** Profile for connecting to a Cloud Storage destination. */
-export interface GcsProfile {
-  /** Optional. The root path inside the Cloud Storage bucket. */
-  rootPath?: string | undefined;
-  /** Required. The Cloud Storage bucket name. */
-  bucket?: string | undefined;
-}
-/** Message represents the option where Datastream will enforce the encryption and authenticate the server identity. ca_certificate must be set if user selects this option. */
-export interface ServerVerification {
-  /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If this field is not provided, the hostname in the server certificate is not validated. */
-  serverCertificateHostname?: string | undefined;
-  /** Required. Input only. PEM-encoded server root CA certificate. */
-  caCertificate?: string | undefined;
-}
-/** Message represents the option where Datastream will enforce the encryption and authenticate the server identity as well as the client identity. ca_certificate, client_certificate and client_key must be set if user selects this option. */
-export interface ServerAndClientVerification {
-  /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If this field is not provided, the hostname in the server certificate is not validated. */
-  serverCertificateHostname?: string | undefined;
-  /** Required. Input only. PEM-encoded certificate used by the source database to authenticate the client identity (i.e., the Datastream's identity). This certificate is signed by either a root certificate trusted by the server or one or more intermediate certificates (which is stored with the leaf certificate) to link the this certificate to the trusted root certificate. */
-  clientCertificate?: string | undefined;
-  /** Required. Input only. PEM-encoded server root CA certificate. */
-  caCertificate?: string | undefined;
-  /** Optional. Input only. PEM-encoded private key associated with the client certificate. This value will be used during the SSL/TLS handshake, allowing the PostgreSQL server to authenticate the client's identity, i.e. identity of the Datastream. */
-  clientKey?: Redacted.Redacted<string> | undefined;
-}
-/** PostgreSQL SSL configuration information. */
-export interface PostgresqlSslConfig {
-  /** If this field is set, the communication will be encrypted with TLS encryption and the server identity will be authenticated. */
-  serverVerification?: ServerVerification | undefined;
-  /** If this field is set, the communication will be encrypted with TLS encryption and both the server identity and the client identity will be authenticated. */
-  serverAndClientVerification?: ServerAndClientVerification | undefined;
-}
-/** Profile for connecting to a PostgreSQL source or destination. */
-export interface PostgresqlProfile {
-  /** Required. Hostname for the PostgreSQL connection. */
-  hostname?: string | undefined;
-  /** Required. Username for the PostgreSQL connection. */
-  username?: string | undefined;
-  /** Optional. A reference to a Secret Manager resource name storing the PostgreSQL connection password. Mutually exclusive with the `password` field. */
-  secretManagerStoredPassword?: string | undefined;
-  /** Optional. Password for the PostgreSQL connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: Redacted.Redacted<string> | undefined;
-  /** Required. Database for the PostgreSQL connection. */
-  database?: string | undefined;
-  /** Optional. SSL configuration for the PostgreSQL connection. In case PostgresqlSslConfig is not set, the connection will use the default SSL mode, which is `prefer` (i.e. this mode will only use encryption if enabled from database side, otherwise will use unencrypted communication) */
-  sslConfig?: PostgresqlSslConfig | undefined;
-  /** Port for the PostgreSQL connection, default value is 5432. */
-  port?: number | undefined;
-}
-/** OAuth Refresh Token Credentials. */
-export interface OauthRefreshTokenCredentials {
-  /** Required. Specifies the OAuth Refresh Token. */
-  refreshToken?: Secret | undefined;
-  /** Required. Specifies the OAuth Client Credentials. */
-  oauthClientCredentials?: OauthClientCredentials | undefined;
-}
-/** Profile for connecting to a Workday source. */
-export interface WorkdayProfile {
-  /** Required. Tenant for the Workday connection (e.g., `google12`). */
-  tenant?: string | undefined;
-  /** Required. Host for the Workday connection. Must be a valid hostname (e.g., `wd3-impl-services1.workday.com`). */
-  host?: string | undefined;
-  /** Required. Credentials for authenticating with the Workday API. OAuth Refresh Token credentials for authenticating with the Workday API. */
-  oauthRefreshTokenCredentials?: OauthRefreshTokenCredentials | undefined;
-}
-/** Standard connection format. */
-export interface StandardConnectionFormat {
-  /** Optional. Deprecated: Use the `additional_options` map to specify the `directConnection` parameter instead. For example: `additional_options = {"directConnection": "true"}`. Specifies whether the client connects directly to the host[:port] in the connection URI. */
-  directConnection?: boolean | undefined;
-}
-/** A HostAddress represents a transport end point, which is the combination of an IP address or hostname and a port number. */
-export interface HostAddress {
-  /** Optional. Port for the connection. */
-  port?: number | undefined;
-  /** Required. Hostname for the connection. */
-  hostname?: string | undefined;
-}
-export type HostAddressList = Array<HostAddress>;
-/** Srv connection format. */
-export type SrvConnectionFormat = CancelOperationRequest;
-export type StringMap = { [key: string]: string | undefined };
-/** MongoDB SSL configuration information. */
-export interface MongodbSslConfig {
-  /** Optional. Input only. A reference to a Secret Manager resource name storing the PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. Mutually exclusive with the `client_key` field. */
-  secretManagerStoredClientKey?: string | undefined;
-  /** Output only. Indicates whether the client_certificate field is set. */
-  clientCertificateSet?: boolean | undefined;
-  /** Optional. Input only. PEM-encoded certificate of the CA that signed the source database server's certificate. */
-  caCertificate?: string | undefined;
-  /** Output only. Indicates whether the client_key field is set. */
-  clientKeySet?: boolean | undefined;
-  /** Optional. Input only. PEM-encoded certificate that will be used by the replica to authenticate against the source database server. If this field is used then the 'client_key' and the 'ca_certificate' fields are mandatory. */
-  clientCertificate?: string | undefined;
-  /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If not provided, the server certificate is verified against the configured host address. For multi-host or SRV clusters, this single value applies to all discovered members, which must present a shared or wildcard SAN. */
-  serverCertificateHostname?: string | undefined;
-  /** Output only. Indicates whether the ca_certificate field is set. */
-  caCertificateSet?: boolean | undefined;
-  /** Optional. Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
-  clientKey?: Redacted.Redacted<string> | undefined;
-}
-/** Profile for connecting to a MongoDB source. */
-export interface MongodbProfile {
-  /** Standard connection format. */
-  standardConnectionFormat?: StandardConnectionFormat | undefined;
-  /** Required. Username for the MongoDB connection. */
-  username?: string | undefined;
-  /** Optional. A reference to a Secret Manager resource name storing the SQLServer connection password. Mutually exclusive with the `password` field. */
-  secretManagerStoredPassword?: string | undefined;
-  /** Required. List of host addresses for a MongoDB cluster. For SRV connection format, this list must contain exactly one DNS host without a port. For Standard connection format, this list must contain all the required hosts in the cluster with their respective ports. */
-  hostAddresses?: HostAddressList | undefined;
-  /** Srv connection format. */
-  srvConnectionFormat?: CancelOperationRequest | undefined;
-  /** Optional. Password for the MongoDB connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: Redacted.Redacted<string> | undefined;
-  /** Optional. Specifies additional options for the MongoDB connection. The options should be sent as key-value pairs, for example: `additional_options = {"serverSelectionTimeoutMS": "10000", "directConnection": "true"}`. Keys are case-sensitive and should match the official MongoDB connection string options: https://www.mongodb.com/docs/manual/reference/connection-string-options/ The server will not modify the values provided by the user. */
-  additionalOptions?: StringMap | undefined;
-  /** Optional. Name of the replica set. Only needed for self hosted replica set type MongoDB cluster. For SRV connection format, this field must be empty. For Standard connection format, this field must be specified. */
-  replicaSet?: string | undefined;
-  /** Optional. SSL configuration for the MongoDB connection. */
-  sslConfig?: MongodbSslConfig | undefined;
-}
-/** Profile for connecting to a Salesforce Marketing Cloud source. */
-export interface SalesforceMarketingCloudProfile {
-  /** Required. Subdomain for the Salesforce Marketing Cloud connection. Example: if your specific endpoint is `https://{your-specific-subdomain}.rest.marketingcloudapis.com/`, the subdomain is `{your-specific-subdomain}`. Must be 1-63 characters, start and end with an alphanumeric character, and contain only lowercase letters, numbers, and hyphens (-). */
-  subdomain?: string | undefined;
-  /** Required. Input only. Credentials for authenticating with the Salesforce Marketing Cloud API. */
-  oauthClientCredentials?: OauthClientCredentials | undefined;
-}
-/** Message to represent the option where Datastream will enforce encryption and authenticate server identity. ca_certificate must be set if user selects this option. */
-export interface EncryptionAndServerValidation {
-  /** Optional. Input only. PEM-encoded certificate of the CA that signed the source database server's certificate. */
-  caCertificate?: string | undefined;
-  /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. This field is used for bypassing the hostname validation while verifying server certificate. This is required for scenarios where the host name that datastream connects to is different from the certificate's subject. This specifically happens for private connectivity. It could also happen when the customer provides a public IP in connection profile but the same is not present in the server certificate. */
-  serverCertificateHostname?: string | undefined;
-}
-/** Message to represent the option where encryption is not enforced. An empty message right now to allow future extensibility. */
-export type EncryptionNotEnforced = CancelOperationRequest;
-/** Message to represent the option where Datastream will enforce encryption without authenticating server identity. Server certificates will be trusted by default. */
-export type BasicEncryption = CancelOperationRequest;
-/** SQL Server SSL configuration information. */
-export interface SqlServerSslConfig {
-  /** If set, Datastream will enforce encryption and authenticate server identity. */
-  encryptionAndServerValidation?: EncryptionAndServerValidation | undefined;
-  /** If set, Datastream will not enforce encryption. If the DB server mandates encryption, then connection will be encrypted but server identity will not be authenticated. */
-  encryptionNotEnforced?: CancelOperationRequest | undefined;
-  /** If set, Datastream will enforce encryption without authenticating server identity. Server certificates will be trusted by default. */
-  basicEncryption?: CancelOperationRequest | undefined;
-}
-/** Profile for connecting to a SQLServer source. */
-export interface SqlServerProfile {
-  /** Optional. SSL configuration for the SQLServer connection. */
-  sslConfig?: SqlServerSslConfig | undefined;
-  /** Required. Username for the SQLServer connection. */
-  username?: string | undefined;
-  /** Optional. A reference to a Secret Manager resource name storing the SQLServer connection password. Mutually exclusive with the `password` field. */
-  secretManagerStoredPassword?: string | undefined;
-  /** Optional. Password for the SQLServer connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: Redacted.Redacted<string> | undefined;
-  /** Required. Database for the SQLServer connection. */
-  database?: string | undefined;
-  /** Port for the SQLServer connection, default value is 1433. */
-  port?: number | undefined;
-  /** Required. Hostname for the SQLServer connection. */
-  hostname?: string | undefined;
-}
-/** MySQL SSL configuration information. */
-export interface MysqlSslConfig {
-  /** Output only. Indicates whether the ca_certificate field is set. */
-  caCertificateSet?: boolean | undefined;
-  /** Optional. Input only. PEM-encoded certificate that will be used by the replica to authenticate against the source database server. If this field is used then the 'client_key' and the 'ca_certificate' fields are mandatory. */
-  clientCertificate?: string | undefined;
-  /** Output only. Indicates whether the client_key field is set. */
-  clientKeySet?: boolean | undefined;
-  /** Optional. Input only. PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. */
-  clientKey?: Redacted.Redacted<string> | undefined;
-  /** Input only. PEM-encoded certificate of the CA that signed the source database server's certificate. */
-  caCertificate?: string | undefined;
-  /** Output only. Indicates whether the client_certificate field is set. */
-  clientCertificateSet?: boolean | undefined;
-}
-/** Profile for connecting to a MySQL source. */
-export interface MysqlProfile {
-  /** Required. Hostname for the MySQL connection. */
-  hostname?: string | undefined;
-  /** SSL configuration for the MySQL connection. */
-  sslConfig?: MysqlSslConfig | undefined;
-  /** Optional. A reference to a Secret Manager resource name storing the MySQL connection password. Mutually exclusive with the `password` field. */
-  secretManagerStoredPassword?: string | undefined;
-  /** Port for the MySQL connection, default value is 3306. */
-  port?: number | undefined;
-  /** Required. Username for the MySQL connection. */
-  username?: string | undefined;
-  /** Optional. Input only. Password for the MySQL connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: Redacted.Redacted<string> | undefined;
-}
-/** Static IP address connectivity. Used when the source database is configured to allow incoming connections from the Datastream public IP addresses for the region specified in the connection profile. */
-export type StaticServiceIpConnectivity = CancelOperationRequest;
 /** Deprecated: Salesforce is retiring Username-Password authentication. Use `Oauth2ClientCredentials` instead. */
 export interface UserCredentials {
-  /** Required. Username for the Salesforce connection. */
-  username?: string | undefined;
-  /** Optional. Password for the Salesforce connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: Redacted.Redacted<string> | undefined;
   /** Optional. A reference to a Secret Manager resource name storing the Salesforce connection's security token. Mutually exclusive with the `security_token` field. */
   secretManagerStoredSecurityToken?: string | undefined;
+  /** Optional. Password for the Salesforce connection. Mutually exclusive with the `secret_manager_stored_password` field. */
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional. A reference to a Secret Manager resource name storing the Salesforce connection's password. Mutually exclusive with the `password` field. */
   secretManagerStoredPassword?: string | undefined;
   /** Optional. Security token for the Salesforce connection. Mutually exclusive with the `secret_manager_stored_security_token` field. */
   securityToken?: Redacted.Redacted<string> | undefined;
+  /** Required. Username for the Salesforce connection. */
+  username?: string | undefined;
 }
 /** OAuth2 Client Credentials. */
 export interface Oauth2ClientCredentials {
@@ -413,158 +404,173 @@ export interface SalesforceProfile {
   /** Connected app authentication. */
   oauth2ClientCredentials?: Oauth2ClientCredentials | undefined;
 }
-/** Oracle SSL configuration information. */
-export interface OracleSslConfig {
-  /** Optional. The distinguished name (DN) mentioned in the server certificate. This corresponds to SSL_SERVER_CERT_DN sqlnet parameter. Refer https://docs.oracle.com/en/database/oracle/oracle-database/19/netrf/local-naming-parameters-in-tns-ora-file.html#GUID-70AB0695-A9AA-4A94-B141-4C605236EEB7 If this field is not provided, the DN matching is not enforced. */
-  serverCertificateDistinguishedName?: string | undefined;
-  /** Output only. Indicates whether the ca_certificate field has been set for this Connection-Profile. */
-  caCertificateSet?: boolean | undefined;
-  /** Input only. PEM-encoded certificate of the CA that signed the source database server's certificate. */
+/** Message represents the option where Datastream will enforce the encryption and authenticate the server identity as well as the client identity. ca_certificate, client_certificate and client_key must be set if user selects this option. */
+export interface ServerAndClientVerification {
+  /** Required. Input only. PEM-encoded certificate used by the source database to authenticate the client identity (i.e., the Datastream's identity). This certificate is signed by either a root certificate trusted by the server or one or more intermediate certificates (which is stored with the leaf certificate) to link the this certificate to the trusted root certificate. */
+  clientCertificate?: string | undefined;
+  /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If this field is not provided, the hostname in the server certificate is not validated. */
+  serverCertificateHostname?: string | undefined;
+  /** Required. Input only. PEM-encoded server root CA certificate. */
   caCertificate?: string | undefined;
+  /** Optional. Input only. PEM-encoded private key associated with the client certificate. This value will be used during the SSL/TLS handshake, allowing the PostgreSQL server to authenticate the client's identity, i.e. identity of the Datastream. */
+  clientKey?: Redacted.Redacted<string> | undefined;
 }
-/** Configuration for Oracle Automatic Storage Management (ASM) connection. */
-export interface OracleAsmConfig {
-  /** Optional. A reference to a Secret Manager resource name storing the Oracle ASM connection password. Mutually exclusive with the `password` field. */
-  secretManagerStoredPassword?: string | undefined;
-  /** Optional. Connection string attributes */
-  connectionAttributes?: StringMap | undefined;
-  /** Optional. Password for the Oracle ASM connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: Redacted.Redacted<string> | undefined;
-  /** Required. Username for the Oracle ASM connection. */
-  username?: string | undefined;
-  /** Optional. SSL configuration for the Oracle connection. */
-  oracleSslConfig?: OracleSslConfig | undefined;
-  /** Required. Hostname for the Oracle ASM connection. */
-  hostname?: string | undefined;
-  /** Required. Port for the Oracle ASM connection. */
+/** Message represents the option where Datastream will enforce the encryption and authenticate the server identity. ca_certificate must be set if user selects this option. */
+export interface ServerVerification {
+  /** Required. Input only. PEM-encoded server root CA certificate. */
+  caCertificate?: string | undefined;
+  /** Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If this field is not provided, the hostname in the server certificate is not validated. */
+  serverCertificateHostname?: string | undefined;
+}
+/** PostgreSQL SSL configuration information. */
+export interface PostgresqlSslConfig {
+  /** If this field is set, the communication will be encrypted with TLS encryption and both the server identity and the client identity will be authenticated. */
+  serverAndClientVerification?: ServerAndClientVerification | undefined;
+  /** If this field is set, the communication will be encrypted with TLS encryption and the server identity will be authenticated. */
+  serverVerification?: ServerVerification | undefined;
+}
+/** Profile for connecting to a PostgreSQL source or destination. */
+export interface PostgresqlProfile {
+  /** Port for the PostgreSQL connection, default value is 5432. */
   port?: number | undefined;
-  /** Required. ASM service name for the Oracle ASM connection. */
-  asmService?: string | undefined;
-}
-/** Profile for connecting to an Oracle source. */
-export interface OracleProfile {
-  /** Required. Hostname for the Oracle connection. */
-  hostname?: string | undefined;
-  /** Connection string attributes */
-  connectionAttributes?: StringMap | undefined;
-  /** Optional. SSL configuration for the Oracle connection. */
-  oracleSslConfig?: OracleSslConfig | undefined;
-  /** Required. Username for the Oracle connection. */
+  /** Optional. SSL configuration for the PostgreSQL connection. In case PostgresqlSslConfig is not set, the connection will use the default SSL mode, which is `prefer` (i.e. this mode will only use encryption if enabled from database side, otherwise will use unencrypted communication) */
+  sslConfig?: PostgresqlSslConfig | undefined;
+  /** Required. Username for the PostgreSQL connection. */
   username?: string | undefined;
-  /** Optional. Password for the Oracle connection. Mutually exclusive with the `secret_manager_stored_password` field. */
-  password?: Redacted.Redacted<string> | undefined;
-  /** Optional. A reference to a Secret Manager resource name storing the Oracle connection password. Mutually exclusive with the `password` field. */
+  /** Optional. A reference to a Secret Manager resource name storing the PostgreSQL connection password. Mutually exclusive with the `password` field. */
   secretManagerStoredPassword?: string | undefined;
-  /** Required. Database for the Oracle connection. */
-  databaseService?: string | undefined;
-  /** Optional. Configuration for Oracle ASM connection. */
-  oracleAsmConfig?: OracleAsmConfig | undefined;
-  /** Port for the Oracle connection, default value is 1521. */
-  port?: number | undefined;
+  /** Required. Database for the PostgreSQL connection. */
+  database?: string | undefined;
+  /** Optional. Password for the PostgreSQL connection. Mutually exclusive with the `secret_manager_stored_password` field. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Required. Hostname for the PostgreSQL connection. */
+  hostname?: string | undefined;
 }
-/** Profile for connecting to a Dataverse source. */
-export interface DataverseProfile {
-  /** Required. Tenant id of the Microsoft Dataverse instance. */
-  tenantId?: string | undefined;
-  /** Required. Credentials for authenticating with the Dataverse API. */
+/** Static IP address connectivity. Used when the source database is configured to allow incoming connections from the Datastream public IP addresses for the region specified in the connection profile. */
+export type StaticServiceIpConnectivity = CancelOperationRequest;
+/** OAuth Refresh Token Credentials. */
+export interface OauthRefreshTokenCredentials {
+  /** Required. Specifies the OAuth Refresh Token. */
+  refreshToken?: Secret | undefined;
+  /** Required. Specifies the OAuth Client Credentials. */
   oauthClientCredentials?: OauthClientCredentials | undefined;
-  /** Required. Environment URL of the Microsoft Dataverse instance. Example: `.crm.dynamics.com` */
-  environmentUrl?: string | undefined;
+}
+/** Profile for connecting to a Workday source. */
+export interface WorkdayProfile {
+  /** Required. Credentials for authenticating with the Workday API. OAuth Refresh Token credentials for authenticating with the Workday API. */
+  oauthRefreshTokenCredentials?: OauthRefreshTokenCredentials | undefined;
+  /** Required. Host for the Workday connection. Must be a valid hostname (e.g., `wd3-impl-services1.workday.com`). */
+  host?: string | undefined;
+  /** Required. Tenant for the Workday connection (e.g., `google12`). */
+  tenant?: string | undefined;
+}
+/** Profile for connecting to a Salesforce Marketing Cloud source. */
+export interface SalesforceMarketingCloudProfile {
+  /** Required. Input only. Credentials for authenticating with the Salesforce Marketing Cloud API. */
+  oauthClientCredentials?: OauthClientCredentials | undefined;
+  /** Required. Subdomain for the Salesforce Marketing Cloud connection. Example: if your specific endpoint is `https://{your-specific-subdomain}.rest.marketingcloudapis.com/`, the subdomain is `{your-specific-subdomain}`. Must be 1-63 characters, start and end with an alphanumeric character, and contain only lowercase letters, numbers, and hyphens (-). */
+  subdomain?: string | undefined;
 }
 /** A set of reusable connection configurations to be used as a source or destination for a stream. */
 export interface ConnectionProfile {
-  /** Profile for connecting to a ServiceNow source. */
-  serviceNowProfile?: ServiceNowProfile | undefined;
-  /** Profile for connecting to a Spanner source. */
-  spannerProfile?: SpannerProfile | undefined;
-  /** Forward SSH tunnel connectivity. */
-  forwardSshConnectivity?: ForwardSshTunnelConnectivity | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Private connectivity. */
-  privateConnectivity?: PrivateConnectivity | undefined;
-  /** Profile for connecting to a BigQuery destination. */
-  bigqueryProfile?: CancelOperationRequest | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
   /** Profile for connecting to a Cloud Storage destination. */
   gcsProfile?: GcsProfile | undefined;
-  /** Profile for connecting to a PostgreSQL source or destination. */
-  postgresqlProfile?: PostgresqlProfile | undefined;
-  /** Output only. Identifier. The resource's name. */
-  name?: string | undefined;
-  /** Output only. The create time of the resource. */
-  createTime?: string | undefined;
-  /** Output only. The update time of the resource. */
-  updateTime?: string | undefined;
-  /** Optional. Profile for connecting to a Workday source. */
-  workdayProfile?: WorkdayProfile | undefined;
-  /** Profile for connecting to a MongoDB source. */
-  mongodbProfile?: MongodbProfile | undefined;
-  /** Profile for connecting to a Salesforce Marketing Cloud source. */
-  salesforceMarketingCloudProfile?: SalesforceMarketingCloudProfile | undefined;
-  /** Profile for connecting to a SQLServer source. */
-  sqlServerProfile?: SqlServerProfile | undefined;
-  /** Profile for connecting to a MySQL source. */
-  mysqlProfile?: MysqlProfile | undefined;
-  /** Static Service IP connectivity. */
-  staticServiceIpConnectivity?: CancelOperationRequest | undefined;
-  /** Profile for connecting to a Salesforce source. */
-  salesforceProfile?: SalesforceProfile | undefined;
   /** Required. Display name. */
   displayName?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Profile for connecting to a MySQL source. */
+  mysqlProfile?: MysqlProfile | undefined;
+  /** Forward SSH tunnel connectivity. */
+  forwardSshConnectivity?: ForwardSshTunnelConnectivity | undefined;
+  /** Labels. */
+  labels?: StringMap | undefined;
+  /** Private connectivity. */
+  privateConnectivity?: PrivateConnectivity | undefined;
+  /** Profile for connecting to a MongoDB source. */
+  mongodbProfile?: MongodbProfile | undefined;
+  /** Profile for connecting to a SQLServer source. */
+  sqlServerProfile?: SqlServerProfile | undefined;
+  /** Profile for connecting to a ServiceNow source. */
+  serviceNowProfile?: ServiceNowProfile | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Profile for connecting to a BigQuery destination. */
+  bigqueryProfile?: CancelOperationRequest | undefined;
+  /** Output only. The update time of the resource. */
+  updateTime?: string | undefined;
   /** Profile for connecting to an Oracle source. */
   oracleProfile?: OracleProfile | undefined;
   /** Profile for connecting to a Dataverse source. */
   dataverseProfile?: DataverseProfile | undefined;
-  /** Labels. */
-  labels?: StringMap | undefined;
+  /** Profile for connecting to a Spanner source. */
+  spannerProfile?: SpannerProfile | undefined;
+  /** Output only. Identifier. The resource's name. */
+  name?: string | undefined;
+  /** Profile for connecting to a Salesforce source. */
+  salesforceProfile?: SalesforceProfile | undefined;
+  /** Output only. The create time of the resource. */
+  createTime?: string | undefined;
+  /** Profile for connecting to a PostgreSQL source or destination. */
+  postgresqlProfile?: PostgresqlProfile | undefined;
+  /** Static Service IP connectivity. */
+  staticServiceIpConnectivity?: CancelOperationRequest | undefined;
+  /** Optional. Profile for connecting to a Workday source. */
+  workdayProfile?: WorkdayProfile | undefined;
+  /** Profile for connecting to a Salesforce Marketing Cloud source. */
+  salesforceMarketingCloudProfile?: SalesforceMarketingCloudProfile | undefined;
 }
 export interface CreateProjectsLocationsConnectionProfilesRequest extends ConnectionProfile {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent that owns the collection of ConnectionProfiles. */
-  parent: string;
-  /** Optional. Only validate the connection profile, but don't create any resources. The default is false. */
-  validateOnly?: boolean | undefined;
-  /** Optional. Create the connection profile without validating it. */
-  force?: boolean | undefined;
   /** Required. The connection profile identifier. */
   connectionProfileId?: string | undefined;
+  /** Optional. Only validate the connection profile, but don't create any resources. The default is false. */
+  validateOnly?: boolean | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. Create the connection profile without validating it. */
+  force?: boolean | undefined;
+  /** Required. The parent that owns the collection of ConnectionProfiles. */
+  parent: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
 }
-export type PrivateConnectionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "CREATED"
-  | "FAILED"
-  | "DELETING"
-  | "FAILED_TO_DELETE";
+/** Represent a user-facing Error. */
+export interface Datastream_Error {
+  /** A title that explains the reason for the error. */
+  reason?: string | undefined;
+  /** A unique identifier for this specific error, allowing it to be traced throughout the system in logs and API responses. */
+  errorUuid?: string | undefined;
+  /** Additional information about the error. */
+  details?: StringMap | undefined;
+  /** A message containing more information about the error that occurred. */
+  message?: string | undefined;
+  /** The time when the error occurred. */
+  errorTime?: string | undefined;
+}
 /** The PSC Interface configuration is used to create PSC Interface between Datastream and the consumer's PSC. */
 export interface PscInterfaceConfig {
   /** Required. Fully qualified name of the Network Attachment that Datastream will connect to. Format: `projects/{project}/regions/{region}/networkAttachments/{name}` */
@@ -577,97 +583,461 @@ export interface VpcPeeringConfig {
   /** Required. Fully qualified name of the VPC that Datastream will peer to. Format: `projects/{project}/global/{networks}/{name}` */
   vpc?: string | undefined;
 }
-/** Represent a user-facing Error. */
-export interface Datastream_Error {
-  /** The time when the error occurred. */
-  errorTime?: string | undefined;
-  /** A message containing more information about the error that occurred. */
-  message?: string | undefined;
-  /** A title that explains the reason for the error. */
-  reason?: string | undefined;
-  /** Additional information about the error. */
-  details?: StringMap | undefined;
-  /** A unique identifier for this specific error, allowing it to be traced throughout the system in logs and API responses. */
-  errorUuid?: string | undefined;
-}
+export type PrivateConnectionStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "CREATED"
+  | "FAILED"
+  | "DELETING"
+  | "FAILED_TO_DELETE";
 /** The PrivateConnection resource is used to establish private connectivity between Datastream and a customer's network. */
 export interface PrivateConnection {
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
+  /** Output only. In case of error, the details of the error in a user-friendly format. */
+  error?: Datastream_Error | undefined;
+  /** Required. Display name. */
+  displayName?: string | undefined;
+  /** PSC Interface Config. */
+  pscInterfaceConfig?: PscInterfaceConfig | undefined;
   /** Output only. Identifier. The resource's name. */
   name?: string | undefined;
   /** Output only. The create time of the resource. */
   createTime?: string | undefined;
   /** Output only. The update time of the resource. */
   updateTime?: string | undefined;
-  /** Output only. The state of the Private Connection. */
-  state?: PrivateConnectionStateEnum | (string & {}) | undefined;
-  /** PSC Interface Config. */
-  pscInterfaceConfig?: PscInterfaceConfig | undefined;
   /** Labels. */
   labels?: StringMap | undefined;
   /** VPC Peering Config. */
   vpcPeeringConfig?: VpcPeeringConfig | undefined;
-  /** Output only. In case of error, the details of the error in a user-friendly format. */
-  error?: Datastream_Error | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzs?: boolean | undefined;
-  /** Required. Display name. */
-  displayName?: string | undefined;
+  /** Output only. The state of the Private Connection. */
+  state?: PrivateConnectionStateEnum | (string & {}) | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
 }
 export interface CreateProjectsLocationsPrivateConnectionsRequest extends PrivateConnection {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The private connectivity identifier. */
-  privateConnectionId?: string | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The parent that owns the collection of PrivateConnections. */
   parent: string;
+  /** Required. The private connectivity identifier. */
+  privateConnectionId?: string | undefined;
   /** Optional. If set to true, will skip validations. */
   force?: boolean | undefined;
   /** Optional. When supplied with PSC Interface config, will get/create the tenant project required for the customer to allow list and won't actually create the private connection. */
   validateOnly?: boolean | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 /** The route resource is the child of the private connection resource, used for defining a route for a private connection. */
 export interface Route {
-  /** Output only. Identifier. The resource's name. */
-  name?: string | undefined;
-  /** Required. Display name. */
-  displayName?: string | undefined;
-  /** Destination port for connection */
-  destinationPort?: number | undefined;
-  /** Labels. */
-  labels?: StringMap | undefined;
-  /** Required. Destination address for connection */
-  destinationAddress?: string | undefined;
-  /** Output only. The create time of the resource. */
-  createTime?: string | undefined;
   /** Output only. The update time of the resource. */
   updateTime?: string | undefined;
+  /** Output only. Identifier. The resource's name. */
+  name?: string | undefined;
+  /** Destination port for connection */
+  destinationPort?: number | undefined;
+  /** Required. Destination address for connection */
+  destinationAddress?: string | undefined;
+  /** Labels. */
+  labels?: StringMap | undefined;
+  /** Required. Display name. */
+  displayName?: string | undefined;
+  /** Output only. The create time of the resource. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsPrivateConnectionsRoutesRequest extends Route {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The Route identifier. */
-  routeId?: string | undefined;
   /** Required. The parent that owns the collection of Routes. */
   parent: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The Route identifier. */
+  routeId?: string | undefined;
 }
-/** Backfill strategy to disable automatic backfill for the Stream's objects. */
-export type BackfillNoneStrategy = CancelOperationRequest;
-export type StreamStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "NOT_STARTED"
-  | "RUNNING"
-  | "PAUSED"
-  | "MAINTENANCE"
-  | "FAILED"
-  | "FAILED_PERMANENTLY"
-  | "STARTING"
-  | "DRAINING";
+/** MongoDB data source object identifier. */
+export interface MongodbObjectIdentifier {
+  /** Required. The collection name. */
+  collection?: string | undefined;
+  /** Required. The database name. */
+  database?: string | undefined;
+}
+/** Salesforce data source object identifier. */
+export interface SalesforceObjectIdentifier {
+  /** Required. The object name. */
+  objectName?: string | undefined;
+}
+/** SQLServer data source object identifier. */
+export interface SqlServerObjectIdentifier {
+  /** Required. The schema name. */
+  schema?: string | undefined;
+  /** Required. The table name. */
+  table?: string | undefined;
+}
+/** Mysql data source object identifier. */
+export interface MysqlObjectIdentifier {
+  /** Required. The table name. */
+  table?: string | undefined;
+  /** Required. The database name. */
+  database?: string | undefined;
+}
+/** PostgreSQL data source object identifier. */
+export interface PostgresqlObjectIdentifier {
+  /** Required. The table name. */
+  table?: string | undefined;
+  /** Required. The schema name. */
+  schema?: string | undefined;
+}
+/** Oracle data source object identifier. */
+export type OracleObjectIdentifier = SqlServerObjectIdentifier;
+/** Spanner data source object identifier. */
+export interface SpannerObjectIdentifier {
+  /** Optional. The schema name. */
+  schema?: string | undefined;
+  /** Required. The table name. */
+  table?: string | undefined;
+}
+/** Represents an identifier of an object in the data source. */
+export interface SourceObjectIdentifier {
+  /** MongoDB data source object identifier. */
+  mongodbIdentifier?: MongodbObjectIdentifier | undefined;
+  /** Salesforce data source object identifier. */
+  salesforceIdentifier?: SalesforceObjectIdentifier | undefined;
+  /** SQLServer data source object identifier. */
+  sqlServerIdentifier?: SqlServerObjectIdentifier | undefined;
+  /** Mysql data source object identifier. */
+  mysqlIdentifier?: MysqlObjectIdentifier | undefined;
+  /** PostgreSQL data source object identifier. */
+  postgresqlIdentifier?: PostgresqlObjectIdentifier | undefined;
+  /** Oracle data source object identifier. */
+  oracleIdentifier?: SqlServerObjectIdentifier | undefined;
+  /** Spanner data source object identifier. */
+  spannerIdentifier?: SpannerObjectIdentifier | undefined;
+}
+/** Object filter to apply the rules to. */
+export interface ObjectFilter {
+  /** Specific source object identifier. */
+  sourceObjectIdentifier?: SourceObjectIdentifier | undefined;
+}
+export type IngestionTimePartitionPartitioningTimeGranularityEnum =
+  | "PARTITIONING_TIME_GRANULARITY_UNSPECIFIED"
+  | "PARTITIONING_TIME_GRANULARITY_HOUR"
+  | "PARTITIONING_TIME_GRANULARITY_DAY"
+  | "PARTITIONING_TIME_GRANULARITY_MONTH"
+  | "PARTITIONING_TIME_GRANULARITY_YEAR";
+/** Ingestion time partitioning. see https://cloud.google.com/bigquery/docs/partitioned-tables#ingestion_time */
+export interface IngestionTimePartition {
+  /** Optional. Partition granularity */
+  partitioningTimeGranularity?:
+    | IngestionTimePartitionPartitioningTimeGranularityEnum
+    | (string & {})
+    | undefined;
+}
+export type TimeUnitPartitionPartitioningTimeGranularityEnum =
+  | "PARTITIONING_TIME_GRANULARITY_UNSPECIFIED"
+  | "PARTITIONING_TIME_GRANULARITY_HOUR"
+  | "PARTITIONING_TIME_GRANULARITY_DAY"
+  | "PARTITIONING_TIME_GRANULARITY_MONTH"
+  | "PARTITIONING_TIME_GRANULARITY_YEAR";
+/** Time unit column partitioning. see https://cloud.google.com/bigquery/docs/partitioned-tables#date_timestamp_partitioned_tables */
+export interface TimeUnitPartition {
+  /** Optional. Partition granularity. */
+  partitioningTimeGranularity?:
+    | TimeUnitPartitionPartitioningTimeGranularityEnum
+    | (string & {})
+    | undefined;
+  /** Required. The partitioning column. */
+  column?: string | undefined;
+}
+/** Integer range partitioning. see https://cloud.google.com/bigquery/docs/partitioned-tables#integer_range */
+export interface IntegerRangePartition {
+  /** Required. The starting value for range partitioning (inclusive). */
+  start?: bigint | undefined;
+  /** Required. The ending value for range partitioning (exclusive). */
+  end?: bigint | undefined;
+  /** Required. The partitioning column. */
+  column?: string | undefined;
+  /** Required. The interval of each range within the partition. */
+  interval?: bigint | undefined;
+}
+/** BigQuery partitioning configuration. */
+export interface BigQueryPartitioning {
+  /** Ingestion time partitioning. */
+  ingestionTimePartition?: IngestionTimePartition | undefined;
+  /** Optional. If true, queries over the table require a partition filter. */
+  requirePartitionFilter?: boolean | undefined;
+  /** Time unit column partitioning. */
+  timeUnitPartition?: TimeUnitPartition | undefined;
+  /** Integer range partitioning. */
+  integerRangePartition?: IntegerRangePartition | undefined;
+}
+export type StringList = Array<string>;
+/** BigQuery clustering configuration. */
+export interface BigQueryClustering {
+  /** Required. Column names to set as clustering columns. */
+  columns?: StringList | undefined;
+}
+/** A customization rule to apply to a set of objects. */
+export interface CustomizationRule {
+  /** BigQuery partitioning rule. */
+  bigqueryPartitioning?: BigQueryPartitioning | undefined;
+  /** BigQuery clustering rule. */
+  bigqueryClustering?: BigQueryClustering | undefined;
+}
+export type CustomizationRuleList = Array<CustomizationRule>;
+/** A set of rules to apply to a set of objects. */
+export interface RuleSet {
+  /** Required. Object filter to apply the customization rules to. */
+  objectFilter?: ObjectFilter | undefined;
+  /** Required. List of customization rules to apply. */
+  customizationRules?: CustomizationRuleList | undefined;
+}
+export type RuleSetList = Array<RuleSet>;
+/** Source property. */
+export interface SourceProperty {
+  /** Optional. Whether or not the property is a primary key. */
+  primaryKey?: boolean | undefined;
+  /** Required. The property name. */
+  propertyName?: string | undefined;
+  /** Optional. Source properties. When specified, it means that the current property contains nested properties of its own. When unspecified as part of include objects, includes everything, when unspecified as part of exclude objects, excludes nothing. */
+  properties?: SourcePropertyList | undefined;
+}
+export type SourcePropertyList = Array<SourceProperty>;
+/** Source object. */
+export interface SourceObject {
+  /** Required. The object name. */
+  objectName?: string | undefined;
+  /** Optional. Source properties. When unspecified as part of include objects, includes everything, when unspecified as part of exclude objects, excludes nothing. */
+  properties?: SourcePropertyList | undefined;
+}
+export type SourceObjectList = Array<SourceObject>;
+/** Source catalog. */
+export interface SourceCatalog {
+  /** Optional. Source objects in the catalog. */
+  objects?: SourceObjectList | undefined;
+}
+/** Configuration for syncing data from a Workday source. */
+export interface WorkdaySourceConfig {
+  /** Optional. The objects to retrieve from the source. */
+  includeObjects?: SourceCatalog | undefined;
+  /** Optional. The objects to exclude from the stream. */
+  excludeObjects?: SourceCatalog | undefined;
+  /** Required. Incremental sync polling interval for all objects. If not set, a default value of `5 minutes` is used. The duration must be from `5 minutes` to `24 hours`, inclusive. */
+  pollingInterval?: string | undefined;
+}
+/** SQLServer Column. */
+export interface SqlServerColumn {
+  /** The ordinal position of the column in the table. */
+  ordinalPosition?: number | undefined;
+  /** Column precision. */
+  precision?: number | undefined;
+  /** Whether or not the column represents a primary key. */
+  primaryKey?: boolean | undefined;
+  /** The column name. */
+  column?: string | undefined;
+  /** Column scale. */
+  scale?: number | undefined;
+  /** The SQLServer data type. */
+  dataType?: string | undefined;
+  /** Whether or not the column can accept a null value. */
+  nullable?: boolean | undefined;
+  /** Column length. */
+  length?: number | undefined;
+}
+export type SqlServerColumnList = Array<SqlServerColumn>;
+/** SQLServer table. */
+export interface SqlServerTable {
+  /** The table name. */
+  table?: string | undefined;
+  /** SQLServer columns in the schema. When unspecified as part of include/exclude objects, includes/excludes everything. */
+  columns?: SqlServerColumnList | undefined;
+}
+export type SqlServerTableList = Array<SqlServerTable>;
+/** SQLServer schema. */
+export interface SqlServerSchema {
+  /** The schema name. */
+  schema?: string | undefined;
+  /** Tables in the schema. */
+  tables?: SqlServerTableList | undefined;
+}
+export type SqlServerSchemaList = Array<SqlServerSchema>;
+/** SQLServer database structure. */
+export interface SqlServerRdbms {
+  /** SQLServer schemas in the database server. */
+  schemas?: SqlServerSchemaList | undefined;
+}
+/** Configuration to use Transaction Logs CDC read method. */
+export type SqlServerTransactionLogs = CancelOperationRequest;
+/** DDL configuration for change tables. */
+export interface SqlServerDdlConfig {
+  /** Optional. If set to true, Datastream will automatically create a new capture instance when DDL is detected on a table.The customer will be responsible for deleting it so that the next set of DDLs can be handled. The default is false and it means that DDL's will not be handled . */
+  autoCreateNewCaptureInstanceOnDdl?: boolean | undefined;
+  /** Optional. If set to true, Datastream will automatically delete the old capture instance after creating a new one to support a DDL change. The default is false and means that the customer has to delete the old capture instance manually. */
+  autoDeleteOldCaptureInstance?: boolean | undefined;
+}
+/** Configuration to use Change Tables CDC read method. */
+export interface SqlServerChangeTables {
+  /** Optional. DDL configuration for change tables. */
+  ddlConfig?: SqlServerDdlConfig | undefined;
+}
+/** Configuration for syncing data from a SQLServer source. */
+export interface SqlServerSourceConfig {
+  /** The SQLServer objects to include in the stream. */
+  includeObjects?: SqlServerRdbms | undefined;
+  /** CDC reader reads from transaction logs. */
+  transactionLogs?: CancelOperationRequest | undefined;
+  /** The SQLServer objects to exclude from the stream. */
+  excludeObjects?: SqlServerRdbms | undefined;
+  /** CDC reader reads from change tables. */
+  changeTables?: SqlServerChangeTables | undefined;
+  /** Max concurrent CDC tasks. */
+  maxConcurrentCdcTasks?: number | undefined;
+  /** Max concurrent backfill tasks. */
+  maxConcurrentBackfillTasks?: number | undefined;
+}
+/** Configuration for syncing data from a Dataverse source. */
+export interface DataverseSourceConfig {
+  /** Required. Incremental sync polling interval for all objects. If not set, a default value of `5 minutes` is used. The duration must be from `5 minutes` to `24 hours`, inclusive. */
+  pollingInterval?: string | undefined;
+  /** Optional. The objects to retrieve from the source. */
+  includeObjects?: SourceCatalog | undefined;
+  /** Optional. The objects to exclude from the stream. */
+  excludeObjects?: SourceCatalog | undefined;
+}
+/** Salesforce field. */
+export interface SalesforceField {
+  /** The data type. */
+  dataType?: string | undefined;
+  /** Indicates whether the field can accept nil values. */
+  nillable?: boolean | undefined;
+  /** The field name. */
+  name?: string | undefined;
+}
+export type SalesforceFieldList = Array<SalesforceField>;
+/** Salesforce object. */
+export interface SalesforceObject {
+  /** The object name. */
+  objectName?: string | undefined;
+  /** Salesforce fields. When unspecified as part of include objects, includes everything, when unspecified as part of exclude objects, excludes nothing. */
+  fields?: SalesforceFieldList | undefined;
+}
+export type SalesforceObjectList = Array<SalesforceObject>;
+/** Salesforce organization structure. */
+export interface SalesforceOrg {
+  /** Salesforce objects in the database server. */
+  objects?: SalesforceObjectList | undefined;
+}
+/** Configuration for syncing data from a Salesforce source. */
+export interface SalesforceSourceConfig {
+  /** Required. Salesforce objects polling interval. The interval at which new changes will be polled for each object. The duration must be from `5 minutes` to `24 hours`, inclusive. */
+  pollingInterval?: string | undefined;
+  /** The Salesforce objects to retrieve from the source. */
+  includeObjects?: SalesforceOrg | undefined;
+  /** The Salesforce objects to exclude from the stream. */
+  excludeObjects?: SalesforceOrg | undefined;
+}
+/** Configuration for syncing data from a ServiceNow source. */
+export type ServiceNowSourceConfig = DataverseSourceConfig;
+/** Configuration to drop large object values. */
+export type DropLargeObjects = CancelOperationRequest;
+/** Configuration to use Oracle ASM to access the log files. */
+export type OracleAsmLogFileAccess = CancelOperationRequest;
+/** Configuration to specify the Oracle directories to access the log files. */
+export interface LogFileDirectories {
+  /** Required. Oracle directory for archived logs. */
+  archivedLogDirectory?: string | undefined;
+  /** Required. Oracle directory for online logs. */
+  onlineLogDirectory?: string | undefined;
+}
+/** Configuration to use Binary Log Parser CDC technique. */
+export interface BinaryLogParser {
+  /** Use Oracle ASM. */
+  oracleAsmLogFileAccess?: CancelOperationRequest | undefined;
+  /** Use Oracle directories. */
+  logFileDirectories?: LogFileDirectories | undefined;
+}
+/** Oracle Column. */
+export interface OracleColumn {
+  /** Column precision. */
+  precision?: number | undefined;
+  /** The ordinal position of the column in the table. */
+  ordinalPosition?: number | undefined;
+  /** Column scale. */
+  scale?: number | undefined;
+  /** The column name. */
+  column?: string | undefined;
+  /** Column length. */
+  length?: number | undefined;
+  /** The Oracle data type. */
+  dataType?: string | undefined;
+  /** Whether or not the column can accept a null value. */
+  nullable?: boolean | undefined;
+  /** Whether or not the column represents a primary key. */
+  primaryKey?: boolean | undefined;
+  /** Column encoding. */
+  encoding?: string | undefined;
+}
+export type OracleColumnList = Array<OracleColumn>;
+/** Oracle table. */
+export interface OracleTable {
+  /** Oracle columns in the schema. When unspecified as part of include/exclude objects, includes/excludes everything. */
+  oracleColumns?: OracleColumnList | undefined;
+  /** The table name. */
+  table?: string | undefined;
+}
+export type OracleTableList = Array<OracleTable>;
+/** Oracle schema. */
+export interface OracleSchema {
+  /** Tables in the schema. */
+  oracleTables?: OracleTableList | undefined;
+  /** The schema name. */
+  schema?: string | undefined;
+}
+export type OracleSchemaList = Array<OracleSchema>;
+/** Oracle database structure. */
+export interface OracleRdbms {
+  /** Oracle schemas/databases in the database server. */
+  oracleSchemas?: OracleSchemaList | undefined;
+}
+/** Configuration to stream large object values. */
+export type StreamLargeObjects = CancelOperationRequest;
+/** Configuration to use LogMiner CDC method. */
+export type LogMiner = CancelOperationRequest;
+/** Configuration for syncing data from an Oracle source. */
+export interface OracleSourceConfig {
+  /** Drop large object values. */
+  dropLargeObjects?: CancelOperationRequest | undefined;
+  /** Use Binary Log Parser. */
+  binaryLogParser?: BinaryLogParser | undefined;
+  /** The Oracle objects to include in the stream. */
+  includeObjects?: OracleRdbms | undefined;
+  /** Stream large object values. */
+  streamLargeObjects?: CancelOperationRequest | undefined;
+  /** Use LogMiner. */
+  logMiner?: CancelOperationRequest | undefined;
+  /** Maximum number of concurrent backfill tasks. The number should be non-negative. If not set (or set to 0), the system's default value is used. */
+  maxConcurrentBackfillTasks?: number | undefined;
+  /** Maximum number of concurrent CDC tasks. The number should be non-negative. If not set (or set to 0), the system's default value is used. */
+  maxConcurrentCdcTasks?: number | undefined;
+  /** The Oracle objects to exclude from the stream. */
+  excludeObjects?: OracleRdbms | undefined;
+}
+/** Configuration for syncing data from a Salesforce Marketing Cloud source. */
+export interface SalesforceMarketingCloudSourceConfig {
+  /** Required. Incremental sync polling interval for all objects. If not set, a default value of `5 minutes` is used. The duration must be from `5 minutes` to `24 hours`, inclusive. */
+  pollingInterval?: string | undefined;
+  /** Required. Specifies the polling interval for a full refresh of objects that do not support incremental sync. If not set, a default value of 24 hours is used. The duration must be between 1 and 24 hours, inclusive. */
+  fullRefreshPollingInterval?: string | undefined;
+  /** Optional. The objects to retrieve from the source. */
+  includeObjects?: SourceCatalog | undefined;
+  /** Optional. The objects to exclude from the stream. */
+  excludeObjects?: SourceCatalog | undefined;
+}
+export type MongodbSourceConfigJsonModeEnum =
+  | "MONGODB_JSON_MODE_UNSPECIFIED"
+  | "STRICT"
+  | "CANONICAL";
 /** MongoDB Field. */
 export interface MongodbField {
   /** The field name. */
@@ -695,141 +1065,49 @@ export interface MongodbCluster {
   /** MongoDB databases in the cluster. */
   databases?: MongodbDatabaseList | undefined;
 }
-/** SQLServer Column. */
-export interface SqlServerColumn {
-  /** The ordinal position of the column in the table. */
-  ordinalPosition?: number | undefined;
-  /** The SQLServer data type. */
-  dataType?: string | undefined;
-  /** The column name. */
-  column?: string | undefined;
-  /** Whether or not the column represents a primary key. */
-  primaryKey?: boolean | undefined;
-  /** Column length. */
-  length?: number | undefined;
-  /** Whether or not the column can accept a null value. */
-  nullable?: boolean | undefined;
-  /** Column precision. */
-  precision?: number | undefined;
-  /** Column scale. */
-  scale?: number | undefined;
+/** Configuration for syncing data from a MongoDB source. */
+export interface MongodbSourceConfig {
+  /** Optional. MongoDB JSON mode to use for the stream. */
+  jsonMode?: MongodbSourceConfigJsonModeEnum | (string & {}) | undefined;
+  /** The MongoDB collections to include in the stream. */
+  includeObjects?: MongodbCluster | undefined;
+  /** The MongoDB collections to exclude from the stream. */
+  excludeObjects?: MongodbCluster | undefined;
+  /** Optional. Maximum number of concurrent backfill tasks. The number should be non-negative and less than or equal to 50. If not set (or set to 0), the system's default value is used */
+  maxConcurrentBackfillTasks?: number | undefined;
 }
-export type SqlServerColumnList = Array<SqlServerColumn>;
-/** SQLServer table. */
-export interface SqlServerTable {
-  /** The table name. */
-  table?: string | undefined;
-  /** SQLServer columns in the schema. When unspecified as part of include/exclude objects, includes/excludes everything. */
-  columns?: SqlServerColumnList | undefined;
-}
-export type SqlServerTableList = Array<SqlServerTable>;
-/** SQLServer schema. */
-export interface SqlServerSchema {
-  /** The schema name. */
-  schema?: string | undefined;
-  /** Tables in the schema. */
-  tables?: SqlServerTableList | undefined;
-}
-export type SqlServerSchemaList = Array<SqlServerSchema>;
-/** SQLServer database structure. */
-export interface SqlServerRdbms {
-  /** SQLServer schemas in the database server. */
-  schemas?: SqlServerSchemaList | undefined;
-}
-/** Oracle Column. */
-export interface OracleColumn {
-  /** The ordinal position of the column in the table. */
-  ordinalPosition?: number | undefined;
-  /** Column length. */
-  length?: number | undefined;
-  /** The Oracle data type. */
-  dataType?: string | undefined;
-  /** Column encoding. */
-  encoding?: string | undefined;
-  /** Column scale. */
-  scale?: number | undefined;
-  /** Whether or not the column can accept a null value. */
-  nullable?: boolean | undefined;
-  /** Whether or not the column represents a primary key. */
-  primaryKey?: boolean | undefined;
-  /** Column precision. */
-  precision?: number | undefined;
-  /** The column name. */
-  column?: string | undefined;
-}
-export type OracleColumnList = Array<OracleColumn>;
-/** Oracle table. */
-export interface OracleTable {
-  /** Oracle columns in the schema. When unspecified as part of include/exclude objects, includes/excludes everything. */
-  oracleColumns?: OracleColumnList | undefined;
-  /** The table name. */
-  table?: string | undefined;
-}
-export type OracleTableList = Array<OracleTable>;
-/** Oracle schema. */
-export interface OracleSchema {
-  /** The schema name. */
-  schema?: string | undefined;
-  /** Tables in the schema. */
-  oracleTables?: OracleTableList | undefined;
-}
-export type OracleSchemaList = Array<OracleSchema>;
-/** Oracle database structure. */
-export interface OracleRdbms {
-  /** Oracle schemas/databases in the database server. */
-  oracleSchemas?: OracleSchemaList | undefined;
-}
-/** Salesforce field. */
-export interface SalesforceField {
-  /** The data type. */
-  dataType?: string | undefined;
-  /** The field name. */
-  name?: string | undefined;
-  /** Indicates whether the field can accept nil values. */
-  nillable?: boolean | undefined;
-}
-export type SalesforceFieldList = Array<SalesforceField>;
-/** Salesforce object. */
-export interface SalesforceObject {
-  /** Salesforce fields. When unspecified as part of include objects, includes everything, when unspecified as part of exclude objects, excludes nothing. */
-  fields?: SalesforceFieldList | undefined;
-  /** The object name. */
-  objectName?: string | undefined;
-}
-export type SalesforceObjectList = Array<SalesforceObject>;
-/** Salesforce organization structure. */
-export interface SalesforceOrg {
-  /** Salesforce objects in the database server. */
-  objects?: SalesforceObjectList | undefined;
-}
+/** Use Binary log position based replication. */
+export type BinaryLogPosition = CancelOperationRequest;
+/** Use GTID based replication. */
+export type Gtid = CancelOperationRequest;
 /** MySQL Column. */
 export interface MysqlColumn {
-  /** Whether or not the column can accept a null value. */
-  nullable?: boolean | undefined;
-  /** The column name. */
-  column?: string | undefined;
-  /** The ordinal position of the column in the table. */
-  ordinalPosition?: number | undefined;
-  /** Whether or not the column represents a primary key. */
-  primaryKey?: boolean | undefined;
-  /** Column collation. */
-  collation?: string | undefined;
-  /** Column length. */
-  length?: number | undefined;
-  /** Column precision. */
-  precision?: number | undefined;
   /** Column scale. */
   scale?: number | undefined;
   /** The MySQL data type. Full data types list can be found here: https://dev.mysql.com/doc/refman/8.0/en/data-types.html */
   dataType?: string | undefined;
+  /** Whether or not the column can accept a null value. */
+  nullable?: boolean | undefined;
+  /** Column collation. */
+  collation?: string | undefined;
+  /** Column precision. */
+  precision?: number | undefined;
+  /** The column name. */
+  column?: string | undefined;
+  /** Column length. */
+  length?: number | undefined;
+  /** Whether or not the column represents a primary key. */
+  primaryKey?: boolean | undefined;
+  /** The ordinal position of the column in the table. */
+  ordinalPosition?: number | undefined;
 }
 export type MysqlColumnList = Array<MysqlColumn>;
 /** MySQL table. */
 export interface MysqlTable {
-  /** The table name. */
-  table?: string | undefined;
   /** MySQL columns in the database. When unspecified as part of include/exclude objects, includes/excludes everything. */
   mysqlColumns?: MysqlColumnList | undefined;
+  /** The table name. */
+  table?: string | undefined;
 }
 export type MysqlTableList = Array<MysqlTable>;
 /** MySQL database. */
@@ -845,24 +1123,39 @@ export interface MysqlRdbms {
   /** Mysql databases on the server */
   mysqlDatabases?: MysqlDatabaseList | undefined;
 }
+/** Configuration for syncing data from a MySQL source. */
+export interface MysqlSourceConfig {
+  /** Use Binary log position based replication. */
+  binaryLogPosition?: CancelOperationRequest | undefined;
+  /** Use GTID based replication. */
+  gtid?: CancelOperationRequest | undefined;
+  /** The MySQL objects to exclude from the stream. */
+  excludeObjects?: MysqlRdbms | undefined;
+  /** The MySQL objects to retrieve from the source. */
+  includeObjects?: MysqlRdbms | undefined;
+  /** Maximum number of concurrent CDC tasks. The number should be non negative. If not set (or set to 0), the system's default value will be used. */
+  maxConcurrentCdcTasks?: number | undefined;
+  /** Maximum number of concurrent backfill tasks. The number should be non negative. If not set (or set to 0), the system's default value will be used. */
+  maxConcurrentBackfillTasks?: number | undefined;
+}
 /** Spanner column. */
 export interface SpannerColumn {
   /** Optional. Whether or not the column is a primary key. */
   isPrimaryKey?: boolean | undefined;
-  /** Optional. The ordinal position of the column in the table. */
-  ordinalPosition?: bigint | undefined;
   /** Optional. Spanner data type. */
   dataType?: string | undefined;
   /** Required. The column name. */
   column?: string | undefined;
+  /** Optional. The ordinal position of the column in the table. */
+  ordinalPosition?: bigint | undefined;
 }
 export type SpannerColumnList = Array<SpannerColumn>;
 /** Spanner table. */
 export interface SpannerTable {
-  /** Optional. Spanner columns in the table. */
-  columns?: SpannerColumnList | undefined;
   /** Required. The table name. */
   table?: string | undefined;
+  /** Optional. Spanner columns in the table. */
+  columns?: SpannerColumnList | undefined;
 }
 export type SpannerTableList = Array<SpannerTable>;
 /** Spanner schema. */
@@ -878,32 +1171,56 @@ export interface SpannerDatabase {
   /** Optional. Spanner schemas in the database. */
   schemas?: SpannerSchemaList | undefined;
 }
+export type SpannerSourceConfigSpannerRpcPriorityEnum =
+  | "SPANNER_RPC_PRIORITY_UNSPECIFIED"
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH";
+/** Configuration for syncing data from a Spanner source. */
+export interface SpannerSourceConfig {
+  /** Optional. Maximum number of concurrent backfill tasks. */
+  maxConcurrentBackfillTasks?: number | undefined;
+  /** Optional. The Spanner objects to retrieve from the data source. If some objects are both included and excluded, an error will be thrown. */
+  includeObjects?: SpannerDatabase | undefined;
+  /** Optional. The RPC priority to use for the stream. */
+  spannerRpcPriority?: SpannerSourceConfigSpannerRpcPriorityEnum | (string & {}) | undefined;
+  /** Optional. Maximum number of concurrent CDC tasks. */
+  maxConcurrentCdcTasks?: number | undefined;
+  /** Required. Immutable. The change stream name to use for the stream. */
+  changeStreamName?: string | undefined;
+  /** Optional. The FGAC role to use for the stream. */
+  fgacRole?: string | undefined;
+  /** Optional. Whether to use Data Boost for Spanner backfills. Defaults to false if not set. */
+  backfillDataBoostEnabled?: boolean | undefined;
+  /** Optional. The Spanner objects to avoid retrieving. If some objects are both included and excluded, an error will be thrown. */
+  excludeObjects?: SpannerDatabase | undefined;
+}
 /** PostgreSQL Column. */
 export interface PostgresqlColumn {
+  /** Whether or not the column represents a primary key. */
+  primaryKey?: boolean | undefined;
+  /** The ordinal position of the column in the table. */
+  ordinalPosition?: number | undefined;
+  /** Column precision. */
+  precision?: number | undefined;
+  /** The column name. */
+  column?: string | undefined;
+  /** Column scale. */
+  scale?: number | undefined;
   /** Column length. */
   length?: number | undefined;
   /** The PostgreSQL data type. */
   dataType?: string | undefined;
-  /** Whether or not the column represents a primary key. */
-  primaryKey?: boolean | undefined;
-  /** Column scale. */
-  scale?: number | undefined;
-  /** The ordinal position of the column in the table. */
-  ordinalPosition?: number | undefined;
   /** Whether or not the column can accept a null value. */
   nullable?: boolean | undefined;
-  /** The column name. */
-  column?: string | undefined;
-  /** Column precision. */
-  precision?: number | undefined;
 }
 export type PostgresqlColumnList = Array<PostgresqlColumn>;
 /** PostgreSQL table. */
 export interface PostgresqlTable {
-  /** PostgreSQL columns in the schema. When unspecified as part of include/exclude objects, includes/excludes everything. */
-  postgresqlColumns?: PostgresqlColumnList | undefined;
   /** The table name. */
   table?: string | undefined;
+  /** PostgreSQL columns in the schema. When unspecified as part of include/exclude objects, includes/excludes everything. */
+  postgresqlColumns?: PostgresqlColumnList | undefined;
 }
 export type PostgresqlTableList = Array<PostgresqlTable>;
 /** PostgreSQL schema. */
@@ -919,99 +1236,88 @@ export interface PostgresqlRdbms {
   /** PostgreSQL schemas in the database server. */
   postgresqlSchemas?: PostgresqlSchemaList | undefined;
 }
-/** Source property. */
-export interface SourceProperty {
-  /** Optional. Whether or not the property is a primary key. */
-  primaryKey?: boolean | undefined;
-  /** Optional. Source properties. When specified, it means that the current property contains nested properties of its own. When unspecified as part of include objects, includes everything, when unspecified as part of exclude objects, excludes nothing. */
-  properties?: SourcePropertyList | undefined;
-  /** Required. The property name. */
-  propertyName?: string | undefined;
+/** Configuration for syncing data from a PostgreSQL source. */
+export interface PostgresqlSourceConfig {
+  /** The PostgreSQL objects to exclude from the stream. */
+  excludeObjects?: PostgresqlRdbms | undefined;
+  /** Required. The name of the publication that includes the set of all tables that are defined in the stream's include_objects. */
+  publication?: string | undefined;
+  /** Maximum number of concurrent backfill tasks. The number should be non negative. If not set (or set to 0), the system's default value will be used. */
+  maxConcurrentBackfillTasks?: number | undefined;
+  /** Required. Immutable. The name of the logical replication slot that's configured with the pgoutput plugin. */
+  replicationSlot?: string | undefined;
+  /** The PostgreSQL objects to include in the stream. */
+  includeObjects?: PostgresqlRdbms | undefined;
 }
-export type SourcePropertyList = Array<SourceProperty>;
-/** Source object. */
-export interface SourceObject {
-  /** Required. The object name. */
-  objectName?: string | undefined;
-  /** Optional. Source properties. When unspecified as part of include objects, includes everything, when unspecified as part of exclude objects, excludes nothing. */
-  properties?: SourcePropertyList | undefined;
-}
-export type SourceObjectList = Array<SourceObject>;
-/** Source catalog. */
-export interface SourceCatalog {
-  /** Optional. Source objects in the catalog. */
-  objects?: SourceObjectList | undefined;
+/** The configuration of the stream source. */
+export interface SourceConfig {
+  /** Optional. Workday data source configuration. */
+  workdaySourceConfig?: WorkdaySourceConfig | undefined;
+  /** Required. Source connection profile resource. Format: `projects/{project}/locations/{location}/connectionProfiles/{name}` */
+  sourceConnectionProfile?: string | undefined;
+  /** SQLServer data source configuration. */
+  sqlServerSourceConfig?: SqlServerSourceConfig | undefined;
+  /** Dataverse data source configuration. */
+  dataverseSourceConfig?: DataverseSourceConfig | undefined;
+  /** Salesforce data source configuration. */
+  salesforceSourceConfig?: SalesforceSourceConfig | undefined;
+  /** ServiceNow data source configuration. */
+  serviceNowSourceConfig?: DataverseSourceConfig | undefined;
+  /** Oracle data source configuration. */
+  oracleSourceConfig?: OracleSourceConfig | undefined;
+  /** Salesforce Marketing Cloud data source configuration. */
+  salesforceMarketingCloudSourceConfig?: SalesforceMarketingCloudSourceConfig | undefined;
+  /** MongoDB data source configuration. */
+  mongodbSourceConfig?: MongodbSourceConfig | undefined;
+  /** MySQL data source configuration. */
+  mysqlSourceConfig?: MysqlSourceConfig | undefined;
+  /** Spanner data source configuration. */
+  spannerSourceConfig?: SpannerSourceConfig | undefined;
+  /** PostgreSQL data source configuration. */
+  postgresqlSourceConfig?: PostgresqlSourceConfig | undefined;
 }
 /** Backfill strategy to automatically backfill the Stream's objects. Specific objects can be excluded. */
 export interface BackfillAllStrategy {
-  /** MongoDB data source objects to avoid backfilling */
-  mongodbExcludedObjects?: MongodbCluster | undefined;
-  /** SQLServer data source objects to avoid backfilling */
-  sqlServerExcludedObjects?: SqlServerRdbms | undefined;
-  /** Oracle data source objects to avoid backfilling. */
-  oracleExcludedObjects?: OracleRdbms | undefined;
-  /** Salesforce data source objects to avoid backfilling */
-  salesforceExcludedObjects?: SalesforceOrg | undefined;
-  /** MySQL data source objects to avoid backfilling. */
-  mysqlExcludedObjects?: MysqlRdbms | undefined;
-  /** Spanner data source objects to avoid backfilling. */
-  spannerExcludedObjects?: SpannerDatabase | undefined;
   /** PostgreSQL data source objects to avoid backfilling. */
   postgresqlExcludedObjects?: PostgresqlRdbms | undefined;
   /** Source catalog data source objects to avoid backfilling. This is mainly used to represent SaaS applications objects. */
   saasExcludedObjects?: SourceCatalog | undefined;
+  /** Spanner data source objects to avoid backfilling. */
+  spannerExcludedObjects?: SpannerDatabase | undefined;
+  /** MySQL data source objects to avoid backfilling. */
+  mysqlExcludedObjects?: MysqlRdbms | undefined;
+  /** SQLServer data source objects to avoid backfilling */
+  sqlServerExcludedObjects?: SqlServerRdbms | undefined;
+  /** Oracle data source objects to avoid backfilling. */
+  oracleExcludedObjects?: OracleRdbms | undefined;
+  /** MongoDB data source objects to avoid backfilling */
+  mongodbExcludedObjects?: MongodbCluster | undefined;
+  /** Salesforce data source objects to avoid backfilling */
+  salesforceExcludedObjects?: SalesforceOrg | undefined;
 }
-/** AVRO file format configuration. */
-export type AvroFileFormat = CancelOperationRequest;
-export type JsonFileFormatCompressionEnum =
-  | "JSON_COMPRESSION_UNSPECIFIED"
-  | "NO_COMPRESSION"
-  | "GZIP";
-export type JsonFileFormatSchemaFileFormatEnum =
-  | "SCHEMA_FILE_FORMAT_UNSPECIFIED"
-  | "NO_SCHEMA_FILE"
-  | "AVRO_SCHEMA_FILE";
-/** JSON file format configuration. */
-export interface JsonFileFormat {
-  /** Compression of the loaded JSON file. */
-  compression?: JsonFileFormatCompressionEnum | (string & {}) | undefined;
-  /** The schema file format along JSON data files. */
-  schemaFileFormat?: JsonFileFormatSchemaFileFormatEnum | (string & {}) | undefined;
-}
-/** Google Cloud Storage destination configuration */
-export interface GcsDestinationConfig {
-  /** AVRO file format configuration. */
-  avroFileFormat?: CancelOperationRequest | undefined;
-  /** Path inside the Cloud Storage bucket to write data to. */
-  path?: string | undefined;
-  /** JSON file format configuration. */
-  jsonFileFormat?: JsonFileFormat | undefined;
-  /** The maximum file size to be saved in the bucket. */
-  fileRotationMb?: number | undefined;
-  /** The maximum duration for which new events are added before a file is closed and a new file is created. Values within the range of 15-60 seconds are allowed. */
-  fileRotationInterval?: string | undefined;
-}
-export type BlmtConfigTableFormatEnum = "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG";
+/** Backfill strategy to disable automatic backfill for the Stream's objects. */
+export type BackfillNoneStrategy = CancelOperationRequest;
 export type BlmtConfigFileFormatEnum = "FILE_FORMAT_UNSPECIFIED" | "PARQUET";
+export type BlmtConfigTableFormatEnum = "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG";
 /** The configuration for BLMT. */
 export interface BlmtConfig {
-  /** Required. The Cloud Storage bucket name. */
-  bucket?: string | undefined;
-  /** The root path inside the Cloud Storage bucket. */
-  rootPath?: string | undefined;
-  /** Required. The table format. */
-  tableFormat?: BlmtConfigTableFormatEnum | (string & {}) | undefined;
   /** Required. The bigquery connection. Format: `{project}.{location}.{name}` */
   connectionName?: string | undefined;
+  /** The root path inside the Cloud Storage bucket. */
+  rootPath?: string | undefined;
+  /** Required. The Cloud Storage bucket name. */
+  bucket?: string | undefined;
   /** Required. The file format. */
   fileFormat?: BlmtConfigFileFormatEnum | (string & {}) | undefined;
+  /** Required. The table format. */
+  tableFormat?: BlmtConfigTableFormatEnum | (string & {}) | undefined;
 }
 /** Dataset template used for dynamic dataset creation. */
 export interface DatasetTemplate {
-  /** Required. The geographic location where the dataset should reside. See https://cloud.google.com/bigquery/docs/locations for supported locations. */
-  location?: string | undefined;
   /** Describes the Cloud KMS encryption key that will be used to protect destination BigQuery table. The BigQuery Service Account associated with your project requires access to this encryption key. i.e. projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{cryptoKey}. See https://cloud.google.com/bigquery/docs/customer-managed-encryption for more information. */
   kmsKeyName?: string | undefined;
+  /** Required. The geographic location where the dataset should reside. See https://cloud.google.com/bigquery/docs/locations for supported locations. */
+  location?: string | undefined;
   /** If supplied, every created dataset will have its name prefixed by the provided value. The prefix and name will be separated by an underscore. i.e. _. */
   datasetIdPrefix?: string | undefined;
 }
@@ -1022,8 +1328,6 @@ export interface SourceHierarchyDatasets {
   /** The dataset template to use for dynamic dataset creation. */
   datasetTemplate?: DatasetTemplate | undefined;
 }
-/** Merge mode defines that all changes to a table will be merged at the destination table. */
-export type Merge = CancelOperationRequest;
 /** A single target dataset to which all data will be streamed. */
 export interface SingleTargetDataset {
   /** The dataset ID of the target dataset. DatasetIds allowed characters: https://cloud.google.com/bigquery/docs/reference/rest/v2/datasets#datasetreference. */
@@ -1031,432 +1335,121 @@ export interface SingleTargetDataset {
 }
 /** AppendOnly mode defines that all changes to a table will be written to the destination table. */
 export type AppendOnly = CancelOperationRequest;
+/** Merge mode defines that all changes to a table will be merged at the destination table. */
+export type Merge = CancelOperationRequest;
 /** BigQuery destination configuration */
 export interface BigQueryDestinationConfig {
   /** Optional. Big Lake Managed Tables (BLMT) configuration. */
   blmtConfig?: BlmtConfig | undefined;
   /** Source hierarchy datasets. */
   sourceHierarchyDatasets?: SourceHierarchyDatasets | undefined;
-  /** The standard mode */
-  merge?: CancelOperationRequest | undefined;
-  /** Single destination dataset. */
-  singleTargetDataset?: SingleTargetDataset | undefined;
   /** The guaranteed data freshness (in seconds) when querying tables created by the stream. Editing this field will only affect new tables created in the future, but existing tables will not be impacted. Lower values mean that queries will return fresher data, but may result in higher cost. */
   dataFreshness?: string | undefined;
+  /** Single destination dataset. */
+  singleTargetDataset?: SingleTargetDataset | undefined;
   /** Append only mode */
   appendOnly?: CancelOperationRequest | undefined;
+  /** The standard mode */
+  merge?: CancelOperationRequest | undefined;
+}
+/** AVRO file format configuration. */
+export type AvroFileFormat = CancelOperationRequest;
+export type JsonFileFormatSchemaFileFormatEnum =
+  | "SCHEMA_FILE_FORMAT_UNSPECIFIED"
+  | "NO_SCHEMA_FILE"
+  | "AVRO_SCHEMA_FILE";
+export type JsonFileFormatCompressionEnum =
+  | "JSON_COMPRESSION_UNSPECIFIED"
+  | "NO_COMPRESSION"
+  | "GZIP";
+/** JSON file format configuration. */
+export interface JsonFileFormat {
+  /** The schema file format along JSON data files. */
+  schemaFileFormat?: JsonFileFormatSchemaFileFormatEnum | (string & {}) | undefined;
+  /** Compression of the loaded JSON file. */
+  compression?: JsonFileFormatCompressionEnum | (string & {}) | undefined;
+}
+/** Google Cloud Storage destination configuration */
+export interface GcsDestinationConfig {
+  /** AVRO file format configuration. */
+  avroFileFormat?: CancelOperationRequest | undefined;
+  /** The maximum file size to be saved in the bucket. */
+  fileRotationMb?: number | undefined;
+  /** Path inside the Cloud Storage bucket to write data to. */
+  path?: string | undefined;
+  /** JSON file format configuration. */
+  jsonFileFormat?: JsonFileFormat | undefined;
+  /** The maximum duration for which new events are added before a file is closed and a new file is created. Values within the range of 15-60 seconds are allowed. */
+  fileRotationInterval?: string | undefined;
 }
 /** The configuration of the stream destination. */
 export interface DestinationConfig {
-  /** A configuration for how data should be loaded to Cloud Storage. */
-  gcsDestinationConfig?: GcsDestinationConfig | undefined;
   /** BigQuery destination configuration. */
   bigqueryDestinationConfig?: BigQueryDestinationConfig | undefined;
+  /** A configuration for how data should be loaded to Cloud Storage. */
+  gcsDestinationConfig?: GcsDestinationConfig | undefined;
   /** Required. Destination connection profile resource. Format: `projects/{project}/locations/{location}/connectionProfiles/{name}` */
   destinationConnectionProfile?: string | undefined;
 }
+export type StreamStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "NOT_STARTED"
+  | "RUNNING"
+  | "PAUSED"
+  | "MAINTENANCE"
+  | "FAILED"
+  | "FAILED_PERMANENTLY"
+  | "STARTING"
+  | "DRAINING";
 export type Datastream_ErrorList = Array<Datastream_Error>;
-/** Configuration for syncing data from a Dataverse source. */
-export interface DataverseSourceConfig {
-  /** Optional. The objects to retrieve from the source. */
-  includeObjects?: SourceCatalog | undefined;
-  /** Required. Incremental sync polling interval for all objects. If not set, a default value of `5 minutes` is used. The duration must be from `5 minutes` to `24 hours`, inclusive. */
-  pollingInterval?: string | undefined;
-  /** Optional. The objects to exclude from the stream. */
-  excludeObjects?: SourceCatalog | undefined;
-}
-/** Use GTID based replication. */
-export type Gtid = CancelOperationRequest;
-/** Use Binary log position based replication. */
-export type BinaryLogPosition = CancelOperationRequest;
-/** Configuration for syncing data from a MySQL source. */
-export interface MysqlSourceConfig {
-  /** Maximum number of concurrent backfill tasks. The number should be non negative. If not set (or set to 0), the system's default value will be used. */
-  maxConcurrentBackfillTasks?: number | undefined;
-  /** Maximum number of concurrent CDC tasks. The number should be non negative. If not set (or set to 0), the system's default value will be used. */
-  maxConcurrentCdcTasks?: number | undefined;
-  /** Use GTID based replication. */
-  gtid?: CancelOperationRequest | undefined;
-  /** The MySQL objects to retrieve from the source. */
-  includeObjects?: MysqlRdbms | undefined;
-  /** Use Binary log position based replication. */
-  binaryLogPosition?: CancelOperationRequest | undefined;
-  /** The MySQL objects to exclude from the stream. */
-  excludeObjects?: MysqlRdbms | undefined;
-}
-export type SpannerSourceConfigSpannerRpcPriorityEnum =
-  | "SPANNER_RPC_PRIORITY_UNSPECIFIED"
-  | "LOW"
-  | "MEDIUM"
-  | "HIGH";
-/** Configuration for syncing data from a Spanner source. */
-export interface SpannerSourceConfig {
-  /** Optional. The FGAC role to use for the stream. */
-  fgacRole?: string | undefined;
-  /** Required. Immutable. The change stream name to use for the stream. */
-  changeStreamName?: string | undefined;
-  /** Optional. Maximum number of concurrent backfill tasks. */
-  maxConcurrentBackfillTasks?: number | undefined;
-  /** Optional. The Spanner objects to avoid retrieving. If some objects are both included and excluded, an error will be thrown. */
-  excludeObjects?: SpannerDatabase | undefined;
-  /** Optional. Whether to use Data Boost for Spanner backfills. Defaults to false if not set. */
-  backfillDataBoostEnabled?: boolean | undefined;
-  /** Optional. The Spanner objects to retrieve from the data source. If some objects are both included and excluded, an error will be thrown. */
-  includeObjects?: SpannerDatabase | undefined;
-  /** Optional. The RPC priority to use for the stream. */
-  spannerRpcPriority?: SpannerSourceConfigSpannerRpcPriorityEnum | (string & {}) | undefined;
-  /** Optional. Maximum number of concurrent CDC tasks. */
-  maxConcurrentCdcTasks?: number | undefined;
-}
-/** Configuration to use Oracle ASM to access the log files. */
-export type OracleAsmLogFileAccess = CancelOperationRequest;
-/** Configuration to specify the Oracle directories to access the log files. */
-export interface LogFileDirectories {
-  /** Required. Oracle directory for archived logs. */
-  archivedLogDirectory?: string | undefined;
-  /** Required. Oracle directory for online logs. */
-  onlineLogDirectory?: string | undefined;
-}
-/** Configuration to use Binary Log Parser CDC technique. */
-export interface BinaryLogParser {
-  /** Use Oracle ASM. */
-  oracleAsmLogFileAccess?: CancelOperationRequest | undefined;
-  /** Use Oracle directories. */
-  logFileDirectories?: LogFileDirectories | undefined;
-}
-/** Configuration to drop large object values. */
-export type DropLargeObjects = CancelOperationRequest;
-/** Configuration to use LogMiner CDC method. */
-export type LogMiner = CancelOperationRequest;
-/** Configuration to stream large object values. */
-export type StreamLargeObjects = CancelOperationRequest;
-/** Configuration for syncing data from an Oracle source. */
-export interface OracleSourceConfig {
-  /** Use Binary Log Parser. */
-  binaryLogParser?: BinaryLogParser | undefined;
-  /** Drop large object values. */
-  dropLargeObjects?: CancelOperationRequest | undefined;
-  /** Maximum number of concurrent backfill tasks. The number should be non-negative. If not set (or set to 0), the system's default value is used. */
-  maxConcurrentBackfillTasks?: number | undefined;
-  /** Use LogMiner. */
-  logMiner?: CancelOperationRequest | undefined;
-  /** The Oracle objects to include in the stream. */
-  includeObjects?: OracleRdbms | undefined;
-  /** Maximum number of concurrent CDC tasks. The number should be non-negative. If not set (or set to 0), the system's default value is used. */
-  maxConcurrentCdcTasks?: number | undefined;
-  /** Stream large object values. */
-  streamLargeObjects?: CancelOperationRequest | undefined;
-  /** The Oracle objects to exclude from the stream. */
-  excludeObjects?: OracleRdbms | undefined;
-}
-/** Configuration for syncing data from a ServiceNow source. */
-export interface ServiceNowSourceConfig {
-  /** Required. Incremental sync polling interval for all objects. If not set, a default value of `5 minutes` is used. The duration must be from `5 minutes` to `24 hours`, inclusive. */
-  pollingInterval?: string | undefined;
-  /** Optional. The objects to exclude from the stream. */
-  excludeObjects?: SourceCatalog | undefined;
-  /** Optional. The objects to retrieve from the source. */
-  includeObjects?: SourceCatalog | undefined;
-}
-export type MongodbSourceConfigJsonModeEnum =
-  | "MONGODB_JSON_MODE_UNSPECIFIED"
-  | "STRICT"
-  | "CANONICAL";
-/** Configuration for syncing data from a MongoDB source. */
-export interface MongodbSourceConfig {
-  /** Optional. MongoDB JSON mode to use for the stream. */
-  jsonMode?: MongodbSourceConfigJsonModeEnum | (string & {}) | undefined;
-  /** The MongoDB collections to exclude from the stream. */
-  excludeObjects?: MongodbCluster | undefined;
-  /** The MongoDB collections to include in the stream. */
-  includeObjects?: MongodbCluster | undefined;
-  /** Optional. Maximum number of concurrent backfill tasks. The number should be non-negative and less than or equal to 50. If not set (or set to 0), the system's default value is used */
-  maxConcurrentBackfillTasks?: number | undefined;
-}
-/** Configuration for syncing data from a PostgreSQL source. */
-export interface PostgresqlSourceConfig {
-  /** Maximum number of concurrent backfill tasks. The number should be non negative. If not set (or set to 0), the system's default value will be used. */
-  maxConcurrentBackfillTasks?: number | undefined;
-  /** The PostgreSQL objects to include in the stream. */
-  includeObjects?: PostgresqlRdbms | undefined;
-  /** Required. Immutable. The name of the logical replication slot that's configured with the pgoutput plugin. */
-  replicationSlot?: string | undefined;
-  /** The PostgreSQL objects to exclude from the stream. */
-  excludeObjects?: PostgresqlRdbms | undefined;
-  /** Required. The name of the publication that includes the set of all tables that are defined in the stream's include_objects. */
-  publication?: string | undefined;
-}
-/** Configuration for syncing data from a Salesforce source. */
-export interface SalesforceSourceConfig {
-  /** Required. Salesforce objects polling interval. The interval at which new changes will be polled for each object. The duration must be from `5 minutes` to `24 hours`, inclusive. */
-  pollingInterval?: string | undefined;
-  /** The Salesforce objects to exclude from the stream. */
-  excludeObjects?: SalesforceOrg | undefined;
-  /** The Salesforce objects to retrieve from the source. */
-  includeObjects?: SalesforceOrg | undefined;
-}
-/** Configuration for syncing data from a Salesforce Marketing Cloud source. */
-export interface SalesforceMarketingCloudSourceConfig {
-  /** Optional. The objects to retrieve from the source. */
-  includeObjects?: SourceCatalog | undefined;
-  /** Required. Incremental sync polling interval for all objects. If not set, a default value of `5 minutes` is used. The duration must be from `5 minutes` to `24 hours`, inclusive. */
-  pollingInterval?: string | undefined;
-  /** Required. Specifies the polling interval for a full refresh of objects that do not support incremental sync. If not set, a default value of 24 hours is used. The duration must be between 1 and 24 hours, inclusive. */
-  fullRefreshPollingInterval?: string | undefined;
-  /** Optional. The objects to exclude from the stream. */
-  excludeObjects?: SourceCatalog | undefined;
-}
-/** DDL configuration for change tables. */
-export interface SqlServerDdlConfig {
-  /** Optional. If set to true, Datastream will automatically create a new capture instance when DDL is detected on a table.The customer will be responsible for deleting it so that the next set of DDLs can be handled. The default is false and it means that DDL's will not be handled . */
-  autoCreateNewCaptureInstanceOnDdl?: boolean | undefined;
-  /** Optional. If set to true, Datastream will automatically delete the old capture instance after creating a new one to support a DDL change. The default is false and means that the customer has to delete the old capture instance manually. */
-  autoDeleteOldCaptureInstance?: boolean | undefined;
-}
-/** Configuration to use Change Tables CDC read method. */
-export interface SqlServerChangeTables {
-  /** Optional. DDL configuration for change tables. */
-  ddlConfig?: SqlServerDdlConfig | undefined;
-}
-/** Configuration to use Transaction Logs CDC read method. */
-export type SqlServerTransactionLogs = CancelOperationRequest;
-/** Configuration for syncing data from a SQLServer source. */
-export interface SqlServerSourceConfig {
-  /** Max concurrent CDC tasks. */
-  maxConcurrentCdcTasks?: number | undefined;
-  /** CDC reader reads from change tables. */
-  changeTables?: SqlServerChangeTables | undefined;
-  /** The SQLServer objects to include in the stream. */
-  includeObjects?: SqlServerRdbms | undefined;
-  /** Max concurrent backfill tasks. */
-  maxConcurrentBackfillTasks?: number | undefined;
-  /** CDC reader reads from transaction logs. */
-  transactionLogs?: CancelOperationRequest | undefined;
-  /** The SQLServer objects to exclude from the stream. */
-  excludeObjects?: SqlServerRdbms | undefined;
-}
-/** Configuration for syncing data from a Workday source. */
-export interface WorkdaySourceConfig {
-  /** Optional. The objects to retrieve from the source. */
-  includeObjects?: SourceCatalog | undefined;
-  /** Optional. The objects to exclude from the stream. */
-  excludeObjects?: SourceCatalog | undefined;
-  /** Required. Incremental sync polling interval for all objects. If not set, a default value of `5 minutes` is used. The duration must be from `5 minutes` to `24 hours`, inclusive. */
-  pollingInterval?: string | undefined;
-}
-/** The configuration of the stream source. */
-export interface SourceConfig {
-  /** Dataverse data source configuration. */
-  dataverseSourceConfig?: DataverseSourceConfig | undefined;
-  /** Required. Source connection profile resource. Format: `projects/{project}/locations/{location}/connectionProfiles/{name}` */
-  sourceConnectionProfile?: string | undefined;
-  /** MySQL data source configuration. */
-  mysqlSourceConfig?: MysqlSourceConfig | undefined;
-  /** Spanner data source configuration. */
-  spannerSourceConfig?: SpannerSourceConfig | undefined;
-  /** Oracle data source configuration. */
-  oracleSourceConfig?: OracleSourceConfig | undefined;
-  /** ServiceNow data source configuration. */
-  serviceNowSourceConfig?: ServiceNowSourceConfig | undefined;
-  /** MongoDB data source configuration. */
-  mongodbSourceConfig?: MongodbSourceConfig | undefined;
-  /** PostgreSQL data source configuration. */
-  postgresqlSourceConfig?: PostgresqlSourceConfig | undefined;
-  /** Salesforce data source configuration. */
-  salesforceSourceConfig?: SalesforceSourceConfig | undefined;
-  /** Salesforce Marketing Cloud data source configuration. */
-  salesforceMarketingCloudSourceConfig?: SalesforceMarketingCloudSourceConfig | undefined;
-  /** SQLServer data source configuration. */
-  sqlServerSourceConfig?: SqlServerSourceConfig | undefined;
-  /** Optional. Workday data source configuration. */
-  workdaySourceConfig?: WorkdaySourceConfig | undefined;
-}
-/** Salesforce data source object identifier. */
-export interface SalesforceObjectIdentifier {
-  /** Required. The object name. */
-  objectName?: string | undefined;
-}
-/** PostgreSQL data source object identifier. */
-export interface PostgresqlObjectIdentifier {
-  /** Required. The table name. */
-  table?: string | undefined;
-  /** Required. The schema name. */
-  schema?: string | undefined;
-}
-/** Oracle data source object identifier. */
-export type OracleObjectIdentifier = PostgresqlObjectIdentifier;
-/** SQLServer data source object identifier. */
-export interface SqlServerObjectIdentifier {
-  /** Required. The schema name. */
-  schema?: string | undefined;
-  /** Required. The table name. */
-  table?: string | undefined;
-}
-/** Mysql data source object identifier. */
-export interface MysqlObjectIdentifier {
-  /** Required. The table name. */
-  table?: string | undefined;
-  /** Required. The database name. */
-  database?: string | undefined;
-}
-/** Spanner data source object identifier. */
-export interface SpannerObjectIdentifier {
-  /** Required. The table name. */
-  table?: string | undefined;
-  /** Optional. The schema name. */
-  schema?: string | undefined;
-}
-/** MongoDB data source object identifier. */
-export interface MongodbObjectIdentifier {
-  /** Required. The database name. */
-  database?: string | undefined;
-  /** Required. The collection name. */
-  collection?: string | undefined;
-}
-/** Represents an identifier of an object in the data source. */
-export interface SourceObjectIdentifier {
-  /** Salesforce data source object identifier. */
-  salesforceIdentifier?: SalesforceObjectIdentifier | undefined;
-  /** PostgreSQL data source object identifier. */
-  postgresqlIdentifier?: PostgresqlObjectIdentifier | undefined;
-  /** Oracle data source object identifier. */
-  oracleIdentifier?: PostgresqlObjectIdentifier | undefined;
-  /** SQLServer data source object identifier. */
-  sqlServerIdentifier?: SqlServerObjectIdentifier | undefined;
-  /** Mysql data source object identifier. */
-  mysqlIdentifier?: MysqlObjectIdentifier | undefined;
-  /** Spanner data source object identifier. */
-  spannerIdentifier?: SpannerObjectIdentifier | undefined;
-  /** MongoDB data source object identifier. */
-  mongodbIdentifier?: MongodbObjectIdentifier | undefined;
-}
-/** Object filter to apply the rules to. */
-export interface ObjectFilter {
-  /** Specific source object identifier. */
-  sourceObjectIdentifier?: SourceObjectIdentifier | undefined;
-}
-/** Integer range partitioning. see https://cloud.google.com/bigquery/docs/partitioned-tables#integer_range */
-export interface IntegerRangePartition {
-  /** Required. The interval of each range within the partition. */
-  interval?: bigint | undefined;
-  /** Required. The starting value for range partitioning (inclusive). */
-  start?: bigint | undefined;
-  /** Required. The partitioning column. */
-  column?: string | undefined;
-  /** Required. The ending value for range partitioning (exclusive). */
-  end?: bigint | undefined;
-}
-export type TimeUnitPartitionPartitioningTimeGranularityEnum =
-  | "PARTITIONING_TIME_GRANULARITY_UNSPECIFIED"
-  | "PARTITIONING_TIME_GRANULARITY_HOUR"
-  | "PARTITIONING_TIME_GRANULARITY_DAY"
-  | "PARTITIONING_TIME_GRANULARITY_MONTH"
-  | "PARTITIONING_TIME_GRANULARITY_YEAR";
-/** Time unit column partitioning. see https://cloud.google.com/bigquery/docs/partitioned-tables#date_timestamp_partitioned_tables */
-export interface TimeUnitPartition {
-  /** Required. The partitioning column. */
-  column?: string | undefined;
-  /** Optional. Partition granularity. */
-  partitioningTimeGranularity?:
-    | TimeUnitPartitionPartitioningTimeGranularityEnum
-    | (string & {})
-    | undefined;
-}
-export type IngestionTimePartitionPartitioningTimeGranularityEnum =
-  | "PARTITIONING_TIME_GRANULARITY_UNSPECIFIED"
-  | "PARTITIONING_TIME_GRANULARITY_HOUR"
-  | "PARTITIONING_TIME_GRANULARITY_DAY"
-  | "PARTITIONING_TIME_GRANULARITY_MONTH"
-  | "PARTITIONING_TIME_GRANULARITY_YEAR";
-/** Ingestion time partitioning. see https://cloud.google.com/bigquery/docs/partitioned-tables#ingestion_time */
-export interface IngestionTimePartition {
-  /** Optional. Partition granularity */
-  partitioningTimeGranularity?:
-    | IngestionTimePartitionPartitioningTimeGranularityEnum
-    | (string & {})
-    | undefined;
-}
-/** BigQuery partitioning configuration. */
-export interface BigQueryPartitioning {
-  /** Integer range partitioning. */
-  integerRangePartition?: IntegerRangePartition | undefined;
-  /** Time unit column partitioning. */
-  timeUnitPartition?: TimeUnitPartition | undefined;
-  /** Ingestion time partitioning. */
-  ingestionTimePartition?: IngestionTimePartition | undefined;
-  /** Optional. If true, queries over the table require a partition filter. */
-  requirePartitionFilter?: boolean | undefined;
-}
-export type StringList = Array<string>;
-/** BigQuery clustering configuration. */
-export interface BigQueryClustering {
-  /** Required. Column names to set as clustering columns. */
-  columns?: StringList | undefined;
-}
-/** A customization rule to apply to a set of objects. */
-export interface CustomizationRule {
-  /** BigQuery partitioning rule. */
-  bigqueryPartitioning?: BigQueryPartitioning | undefined;
-  /** BigQuery clustering rule. */
-  bigqueryClustering?: BigQueryClustering | undefined;
-}
-export type CustomizationRuleList = Array<CustomizationRule>;
-/** A set of rules to apply to a set of objects. */
-export interface RuleSet {
-  /** Required. Object filter to apply the customization rules to. */
-  objectFilter?: ObjectFilter | undefined;
-  /** Required. List of customization rules to apply. */
-  customizationRules?: CustomizationRuleList | undefined;
-}
-export type RuleSetList = Array<RuleSet>;
 /** A resource representing streaming data from a source to a destination. */
 export interface Stream {
-  /** Do not automatically backfill any objects. */
-  backfillNone?: CancelOperationRequest | undefined;
-  /** The state of the stream. */
-  state?: StreamStateEnum | (string & {}) | undefined;
-  /** Automatically backfill objects included in the stream source configuration. Specific objects can be excluded. */
-  backfillAll?: BackfillAllStrategy | undefined;
-  /** Required. Display name. */
-  displayName?: string | undefined;
-  /** Output only. Identifier. The stream's name. */
-  name?: string | undefined;
-  /** Required. Destination connection profile configuration. */
-  destinationConfig?: DestinationConfig | undefined;
-  /** Output only. If the stream was recovered, the time of the last recovery. Note: This field is currently experimental. */
-  lastRecoveryTime?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Immutable. A reference to a KMS encryption key. If provided, it will be used to encrypt the data. If left blank, data will be encrypted using an internal Stream-specific encryption key provisioned through KMS. */
-  customerManagedEncryptionKey?: string | undefined;
-  /** Labels. */
-  labels?: StringMap | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzi?: boolean | undefined;
-  /** Output only. Errors on the Stream. */
-  errors?: Datastream_ErrorList | undefined;
-  /** Output only. The creation time of the stream. */
-  createTime?: string | undefined;
   /** Output only. The last update time of the stream. */
   updateTime?: string | undefined;
-  /** Required. Source connection profile configuration. */
-  sourceConfig?: SourceConfig | undefined;
+  /** Output only. The creation time of the stream. */
+  createTime?: string | undefined;
+  /** Immutable. A reference to a KMS encryption key. If provided, it will be used to encrypt the data. If left blank, data will be encrypted using an internal Stream-specific encryption key provisioned through KMS. */
+  customerManagedEncryptionKey?: string | undefined;
   /** Optional. Rule sets to apply to the stream. */
   ruleSets?: RuleSetList | undefined;
+  /** Output only. If the stream was recovered, the time of the last recovery. Note: This field is currently experimental. */
+  lastRecoveryTime?: string | undefined;
+  /** Required. Source connection profile configuration. */
+  sourceConfig?: SourceConfig | undefined;
+  /** Automatically backfill objects included in the stream source configuration. Specific objects can be excluded. */
+  backfillAll?: BackfillAllStrategy | undefined;
+  /** Do not automatically backfill any objects. */
+  backfillNone?: CancelOperationRequest | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. Identifier. The stream's name. */
+  name?: string | undefined;
+  /** Required. Display name. */
+  displayName?: string | undefined;
+  /** Required. Destination connection profile configuration. */
+  destinationConfig?: DestinationConfig | undefined;
+  /** Labels. */
+  labels?: StringMap | undefined;
+  /** The state of the stream. */
+  state?: StreamStateEnum | (string & {}) | undefined;
+  /** Output only. Errors on the Stream. */
+  errors?: Datastream_ErrorList | undefined;
 }
 export interface CreateProjectsLocationsStreamsRequest extends Stream {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The stream identifier. */
-  streamId?: string | undefined;
+  /** Optional. Create the stream without validating it. */
+  force?: boolean | undefined;
   /** Optional. Only validate the stream, but don't create any resources. The default is false. */
   validateOnly?: boolean | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The parent that owns the collection of streams. */
   parent: string;
-  /** Optional. Create the stream without validating it. */
-  force?: boolean | undefined;
+  /** Required. The stream identifier. */
+  streamId?: string | undefined;
 }
 export interface DeleteProjectsLocationsConnectionProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1475,12 +1468,12 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsPrivateConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. If set to true, any child routes that belong to this PrivateConnection will also be deleted. */
+  force?: boolean | undefined;
   /** Required. The name of the private connectivity configuration to delete. */
   name: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Optional. If set to true, any child routes that belong to this PrivateConnection will also be deleted. */
-  force?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsPrivateConnectionsRoutesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1500,30 +1493,30 @@ export interface DeleteProjectsLocationsStreamsRequest {
 }
 /** Request message for 'discover' ConnectionProfile request. */
 export interface DiscoverConnectionProfileRequest {
-  /** Optional. Salesforce organization to enrich with child data objects and metadata. */
-  salesforceOrg?: SalesforceOrg | undefined;
-  /** Optional. Spanner database to enrich with child data objects and metadata. */
-  spannerDatabase?: SpannerDatabase | undefined;
-  /** Optional. The number of hierarchy levels below the current level to be retrieved. */
-  hierarchyDepth?: number | undefined;
-  /** Optional. Source catalog to enrich with child data objects and metadata. This is mainly used to represent SaaS sources databases. */
-  sourceCatalog?: SourceCatalog | undefined;
-  /** Optional. Oracle RDBMS to enrich with child data objects and metadata. */
-  oracleRdbms?: OracleRdbms | undefined;
-  /** Optional. Whether to retrieve the full hierarchy of data objects (TRUE) or only the current level (FALSE). */
-  fullHierarchy?: boolean | undefined;
   /** Optional. PostgreSQL RDBMS to enrich with child data objects and metadata. */
   postgresqlRdbms?: PostgresqlRdbms | undefined;
+  /** Optional. Whether to retrieve the full hierarchy of data objects (TRUE) or only the current level (FALSE). */
+  fullHierarchy?: boolean | undefined;
+  /** Optional. SQLServer RDBMS to enrich with child data objects and metadata. */
+  sqlServerRdbms?: SqlServerRdbms | undefined;
+  /** Optional. Source catalog to enrich with child data objects and metadata. This is mainly used to represent SaaS sources databases. */
+  sourceCatalog?: SourceCatalog | undefined;
+  /** Optional. The number of hierarchy levels below the current level to be retrieved. */
+  hierarchyDepth?: number | undefined;
+  /** Optional. MySQL RDBMS to enrich with child data objects and metadata. */
+  mysqlRdbms?: MysqlRdbms | undefined;
+  /** Optional. Spanner database to enrich with child data objects and metadata. */
+  spannerDatabase?: SpannerDatabase | undefined;
+  /** Optional. An ad-hoc connection profile configuration. */
+  connectionProfile?: ConnectionProfile | undefined;
   /** Optional. MongoDB cluster to enrich with child data objects and metadata. */
   mongodbCluster?: MongodbCluster | undefined;
   /** Optional. A reference to an existing connection profile. */
   connectionProfileName?: string | undefined;
-  /** Optional. SQLServer RDBMS to enrich with child data objects and metadata. */
-  sqlServerRdbms?: SqlServerRdbms | undefined;
-  /** Optional. MySQL RDBMS to enrich with child data objects and metadata. */
-  mysqlRdbms?: MysqlRdbms | undefined;
-  /** Optional. An ad-hoc connection profile configuration. */
-  connectionProfile?: ConnectionProfile | undefined;
+  /** Optional. Salesforce organization to enrich with child data objects and metadata. */
+  salesforceOrg?: SalesforceOrg | undefined;
+  /** Optional. Oracle RDBMS to enrich with child data objects and metadata. */
+  oracleRdbms?: OracleRdbms | undefined;
 }
 export interface DiscoverProjectsLocationsConnectionProfilesRequest extends DiscoverConnectionProfileRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1533,39 +1526,39 @@ export interface DiscoverProjectsLocationsConnectionProfilesRequest extends Disc
 }
 /** Response from a discover request. */
 export interface DiscoverConnectionProfileResponse {
+  /** Enriched SQLServer RDBMS object. */
+  sqlServerRdbms?: SqlServerRdbms | undefined;
   /** Enriched source catalog. This is mainly used to represent SaaS sources databases. */
   sourceCatalog?: SourceCatalog | undefined;
   /** Enriched Oracle RDBMS object. */
   oracleRdbms?: OracleRdbms | undefined;
-  /** Enriched Spanner database. */
-  spannerDatabase?: SpannerDatabase | undefined;
-  /** Enriched SQLServer RDBMS object. */
-  sqlServerRdbms?: SqlServerRdbms | undefined;
-  /** Enriched PostgreSQL RDBMS object. */
-  postgresqlRdbms?: PostgresqlRdbms | undefined;
   /** Enriched MongoDB cluster. */
   mongodbCluster?: MongodbCluster | undefined;
   /** Enriched MySQL RDBMS object. */
   mysqlRdbms?: MysqlRdbms | undefined;
   /** Enriched Salesforce organization. */
   salesforceOrg?: SalesforceOrg | undefined;
+  /** Enriched Spanner database. */
+  spannerDatabase?: SpannerDatabase | undefined;
+  /** Enriched PostgreSQL RDBMS object. */
+  postgresqlRdbms?: PostgresqlRdbms | undefined;
 }
 export interface FetchStaticIpsProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The resource name for the location for which static IPs should be returned. Must be in the format `projects/*\/locations/*`. */
+  name: string;
   /** Optional. A page token, received from a previous `ListStaticIps` call. will likely not be specified. */
   pageToken?: string | undefined;
   /** Optional. Maximum number of Ips to return, will likely not be specified. */
   pageSize?: number | undefined;
-  /** Required. The resource name for the location for which static IPs should be returned. Must be in the format `projects/*\/locations/*`. */
-  name: string;
 }
 /** Response message for a 'FetchStaticIps' response. */
 export interface FetchStaticIpsResponse {
-  /** list of static ips by account */
-  staticIps?: StringList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** list of static ips by account */
+  staticIps?: StringList | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1575,16 +1568,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsConnectionProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1622,11 +1615,6 @@ export interface GetProjectsLocationsStreamsObjectsRequest {
   /** Required. The name of the stream object resource to get. */
   name: string;
 }
-/** Represents a filter for included data on a stream object. */
-export interface EventFilter {
-  /** An SQL-query Where clause selecting which data should be included, not including the "WHERE" keyword. e.g., `t.key1 = 'value1' AND t.key2 = 'value2'` */
-  sqlWhereClause?: string | undefined;
-}
 export type BackfillJobTriggerEnum = "TRIGGER_UNSPECIFIED" | "AUTOMATIC" | "MANUAL";
 export type BackfillJobStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1637,51 +1625,56 @@ export type BackfillJobStateEnum =
   | "FAILED"
   | "COMPLETED"
   | "UNSUPPORTED";
+/** Represents a filter for included data on a stream object. */
+export interface EventFilter {
+  /** An SQL-query Where clause selecting which data should be included, not including the "WHERE" keyword. e.g., `t.key1 = 'value1' AND t.key2 = 'value2'` */
+  sqlWhereClause?: string | undefined;
+}
 /** Represents a backfill job on a specific stream object. */
 export interface BackfillJob {
   /** Output only. Backfill job's end time. */
   lastEndTime?: string | undefined;
-  /** Output only. The filter for performing a partial backfill. */
-  eventFilter?: EventFilter | undefined;
   /** Backfill job's triggering reason. */
   trigger?: BackfillJobTriggerEnum | undefined;
   /** Output only. Backfill job state. */
   state?: BackfillJobStateEnum | undefined;
   /** Output only. Errors which caused the backfill job to fail. */
   errors?: Datastream_ErrorList | undefined;
+  /** Output only. The filter for performing a partial backfill. */
+  eventFilter?: EventFilter | undefined;
   /** Output only. Backfill job's start time. */
   lastStartTime?: string | undefined;
 }
 /** A specific stream object (e.g a specific DB table). */
 export interface StreamObject {
-  /** Required. Display name. */
-  displayName?: string | undefined;
-  /** Output only. The customization rules for the object. These rules are derived from the parent Stream's `rule_sets` and represent the intended configuration for the object. */
-  customizationRules?: CustomizationRuleList | undefined;
-  /** The latest backfill job that was initiated for the stream object. */
-  backfillJob?: BackfillJob | undefined;
   /** The object identifier in the data source. */
   sourceObject?: SourceObjectIdentifier | undefined;
-  /** Output only. Active errors on the object. */
-  errors?: Datastream_ErrorList | undefined;
-  /** Output only. Identifier. The object resource's name. */
-  name?: string | undefined;
-  /** Output only. The creation time of the object. */
-  createTime?: string | undefined;
   /** Output only. The last update time of the object. */
   updateTime?: string | undefined;
+  /** Output only. Identifier. The object resource's name. */
+  name?: string | undefined;
+  /** Required. Display name. */
+  displayName?: string | undefined;
+  /** The latest backfill job that was initiated for the stream object. */
+  backfillJob?: BackfillJob | undefined;
+  /** Output only. The creation time of the object. */
+  createTime?: string | undefined;
+  /** Output only. The customization rules for the object. These rules are derived from the parent Stream's `rule_sets` and represent the intended configuration for the object. */
+  customizationRules?: CustomizationRuleList | undefined;
+  /** Output only. Active errors on the object. */
+  errors?: Datastream_ErrorList | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
 }
@@ -1696,14 +1689,14 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsConnectionProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Order by fields for the result. */
-  orderBy?: string | undefined;
-  /** Optional. Filter request. */
-  filter?: string | undefined;
-  /** Optional. Maximum number of connection profiles to return. If unspecified, at most 50 connection profiles will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent that owns the collection of connection profiles. */
   parent: string;
+  /** Optional. Order by fields for the result. */
+  orderBy?: string | undefined;
+  /** Optional. Maximum number of connection profiles to return. If unspecified, at most 50 connection profiles will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. Filter request. */
+  filter?: string | undefined;
   /** Optional. Page token received from a previous `ListConnectionProfiles` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListConnectionProfiles` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
@@ -1722,10 +1715,10 @@ export interface ListProjectsLocationsOperationsRequest {
   fields?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -1736,18 +1729,18 @@ export type OperationList = Array<Operation>;
 export interface ListOperationsResponse {
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsPrivateConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Maximum number of private connectivity configurations to return. If unspecified, at most 50 private connectivity configurations that will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent that owns the collection of private connectivity configurations. */
   parent: string;
+  /** Maximum number of private connectivity configurations to return. If unspecified, at most 50 private connectivity configurations that will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Optional. Page token received from a previous `ListPrivateConnections` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPrivateConnections` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Optional. Order by fields for the result. */
@@ -1760,24 +1753,24 @@ export type PrivateConnectionList = Array<PrivateConnection>;
 export interface ListPrivateConnectionsResponse {
   /** List of private connectivity configurations. */
   privateConnections?: PrivateConnectionList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsPrivateConnectionsRoutesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent that owns the collection of Routess. */
-  parent: string;
   /** Optional. Order by fields for the result. */
   orderBy?: string | undefined;
-  /** Optional. Maximum number of Routes to return. The service may return fewer than this value. If unspecified, at most 50 Routes will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
-  /** Optional. Page token received from a previous `ListRoutes` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRoutes` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. Filter request. */
   filter?: string | undefined;
+  /** Optional. Page token received from a previous `ListRoutes` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRoutes` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent that owns the collection of Routess. */
+  parent: string;
+  /** Optional. Maximum number of Routes to return. The service may return fewer than this value. If unspecified, at most 50 Routes will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
 }
 export type RouteList = Array<Route>;
 /** Route list response. */
@@ -1792,14 +1785,14 @@ export interface ListRoutesResponse {
 export interface ListProjectsLocationsStreamsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Maximum number of streams to return. If unspecified, at most 50 streams will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
   /** Required. The parent that owns the collection of streams. */
   parent: string;
   /** Optional. Order by fields for the result. */
   orderBy?: string | undefined;
   /** Optional. Page token received from a previous `ListStreams` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListStreams` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Maximum number of streams to return. If unspecified, at most 50 streams will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Optional. Filter request. */
   filter?: string | undefined;
 }
@@ -1808,20 +1801,20 @@ export type StreamList = Array<Stream>;
 export interface ListStreamsResponse {
   /** List of streams */
   streams?: StreamList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsStreamsObjectsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Maximum number of objects to return. Default is 50. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Optional. Page token received from a previous `ListStreamObjectsRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListStreamObjectsRequest` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Required. The parent stream that owns the collection of objects. */
   parent: string;
+  /** Optional. Page token received from a previous `ListStreamObjectsRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListStreamObjectsRequest` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type StreamObjectList = Array<StreamObject>;
 /** Response containing the objects for a stream. */
@@ -1848,97 +1841,97 @@ export interface PatchProjectsLocationsConnectionProfilesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Only validate the connection profile, but don't update any resources. The default is false. */
-  validateOnly?: boolean | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. Only validate the connection profile, but don't update any resources. The default is false. */
+  validateOnly?: boolean | undefined;
+  /** Optional. Field mask is used to specify the fields to be overwritten in the ConnectionProfile resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
   /** Optional. Update the connection profile without validating it. */
   force?: boolean | undefined;
   /** Output only. Identifier. The resource's name. */
   name: string;
-  /** Optional. Field mask is used to specify the fields to be overwritten in the ConnectionProfile resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsStreamsRequest extends Omit<Stream, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Only validate the stream with the changes, without actually updating it. The default is false. */
-  validateOnly?: boolean | undefined;
-  /** Optional. Update the stream without validating it. */
-  force?: boolean | undefined;
   /** Output only. Identifier. The stream's name. */
   name: string;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Optional. Update the stream without validating it. */
+  force?: boolean | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the stream resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
+  /** Optional. Only validate the stream with the changes, without actually updating it. The default is false. */
+  validateOnly?: boolean | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
-/** MySQL GTID position */
-export interface MysqlGtidPosition {
-  /** Required. The gtid set to start replication from. */
-  gtidSet?: string | undefined;
-}
-/** MySQL log position */
-export interface MysqlLogPosition {
-  /** Optional. The position within the binary log file. Default is head of file. */
-  logPosition?: number | undefined;
-  /** Required. The binary log file name. */
-  logFile?: string | undefined;
-}
-/** Represents a position in a Spanner change stream from which to start replicating. */
-export interface SpannerChangeStreamPosition {
-  /** Required. The timestamp to start change stream queries from. The timestamp must be a positive value. */
-  startTime?: string | undefined;
-}
-/** MongoDB change stream position */
-export interface MongodbChangeStreamPosition {
-  /** Required. The timestamp to start change stream from. */
-  startTime?: string | undefined;
+/** CDC strategy to start replicating from the most recent position in the source. */
+export type MostRecentStartPosition = CancelOperationRequest;
+/** Oracle SCN position */
+export interface OracleScnPosition {
+  /** Required. SCN number from where Logs will be read */
+  scn?: bigint | undefined;
 }
 /** SQL Server LSN position */
 export interface SqlServerLsnPosition {
   /** Required. Log sequence number (LSN) from where Logs will be read */
   lsn?: string | undefined;
 }
-/** Oracle SCN position */
-export interface OracleScnPosition {
-  /** Required. SCN number from where Logs will be read */
-  scn?: bigint | undefined;
+/** MySQL GTID position */
+export interface MysqlGtidPosition {
+  /** Required. The gtid set to start replication from. */
+  gtidSet?: string | undefined;
+}
+/** MongoDB change stream position */
+export interface MongodbChangeStreamPosition {
+  /** Required. The timestamp to start change stream from. */
+  startTime?: string | undefined;
+}
+/** MySQL log position */
+export interface MysqlLogPosition {
+  /** Required. The binary log file name. */
+  logFile?: string | undefined;
+  /** Optional. The position within the binary log file. Default is head of file. */
+  logPosition?: number | undefined;
+}
+/** Represents a position in a Spanner change stream from which to start replicating. */
+export interface SpannerChangeStreamPosition {
+  /** Required. The timestamp to start change stream queries from. The timestamp must be a positive value. */
+  startTime?: string | undefined;
 }
 /** CDC strategy to start replicating from a specific position in the source. */
 export interface SpecificStartPosition {
+  /** Oracle SCN to start replicating from. */
+  oracleScnPosition?: OracleScnPosition | undefined;
+  /** SqlServer LSN to start replicating from. */
+  sqlServerLsnPosition?: SqlServerLsnPosition | undefined;
   /** MySQL GTID set to start replicating from. */
   mysqlGtidPosition?: MysqlGtidPosition | undefined;
+  /** MongoDB change stream position to start replicating from. */
+  mongodbChangeStreamPosition?: MongodbChangeStreamPosition | undefined;
   /** MySQL specific log position to start replicating from. */
   mysqlLogPosition?: MysqlLogPosition | undefined;
   /** Optional. Spanner change stream position to start replicating from. */
   spannerChangeStreamPosition?: SpannerChangeStreamPosition | undefined;
-  /** MongoDB change stream position to start replicating from. */
-  mongodbChangeStreamPosition?: MongodbChangeStreamPosition | undefined;
-  /** SqlServer LSN to start replicating from. */
-  sqlServerLsnPosition?: SqlServerLsnPosition | undefined;
-  /** Oracle SCN to start replicating from. */
-  oracleScnPosition?: OracleScnPosition | undefined;
 }
-/** CDC strategy to start replicating from the most recent position in the source. */
-export type MostRecentStartPosition = CancelOperationRequest;
 /** CDC strategy to resume replication from the next available position in the source. */
 export type NextAvailableStartPosition = CancelOperationRequest;
 /** The strategy that the stream uses for CDC replication. */
 export interface CdcStrategy {
-  /** Optional. Start replicating from a specific position in the source. */
-  specificStartPosition?: SpecificStartPosition | undefined;
   /** Optional. Start replicating from the most recent position in the source. */
   mostRecentStartPosition?: CancelOperationRequest | undefined;
+  /** Optional. Start replicating from a specific position in the source. */
+  specificStartPosition?: SpecificStartPosition | undefined;
   /** Optional. Resume replication from the next available position in the source. */
   nextAvailableStartPosition?: CancelOperationRequest | undefined;
 }
 /** Request message for running a stream. */
 export interface RunStreamRequest {
-  /** Optional. Update the stream without validating it. */
-  force?: boolean | undefined;
   /** Optional. The CDC strategy of the stream. If not set, the system's default value will be used. */
   cdcStrategy?: CdcStrategy | undefined;
+  /** Optional. Update the stream without validating it. */
+  force?: boolean | undefined;
 }
 export interface RunProjectsLocationsStreamsRequest extends RunStreamRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2365,7 +2358,7 @@ export const getProjectsLocationsStreams: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetProjectsLocationsStreamsRequest>,
-  output: __S(1563, __c48, 27) as any as S.Schema<Stream>,
+  output: __S(1562, __c48, 26) as any as S.Schema<Stream>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2708,9 +2701,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          force: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
-          force: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2762,18 +2755,18 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          salesforceOrg: S.optional(__S(1401, __c43, 25)),
-          spannerDatabase: S.optional(__S(1415, __c44, 7)),
-          hierarchyDepth: S.optional(S.Number),
-          sourceCatalog: S.optional(__S(1427, __c44, 19)),
-          oracleRdbms: S.optional(__S(1396, __c43, 20)),
+          postgresqlRdbms: S.optional(__S(1427, __c44, 19)),
           fullHierarchy: S.optional(S.Boolean),
-          postgresqlRdbms: S.optional(__S(1422, __c44, 14)),
-          mongodbCluster: S.optional(__S(1382, __c43, 6)),
-          connectionProfileName: S.optional(S.String),
-          sqlServerRdbms: S.optional(__S(1389, __c43, 13)),
-          mysqlRdbms: S.optional(__S(1408, __c44, 0)),
+          sqlServerRdbms: S.optional(__S(1387, __c43, 11)),
+          sourceCatalog: S.optional(__S(1380, __c43, 4)),
+          hierarchyDepth: S.optional(S.Number),
+          mysqlRdbms: S.optional(__S(1413, __c44, 5)),
+          spannerDatabase: S.optional(__S(1420, __c44, 12)),
           connectionProfile: S.optional(__S(1056, __c33, 0)),
+          mongodbCluster: S.optional(__S(1406, __c43, 30)),
+          connectionProfileName: S.optional(S.String),
+          salesforceOrg: S.optional(__S(1392, __c43, 16)),
+          oracleRdbms: S.optional(__S(1399, __c43, 23)),
         }),
       ).annotate({ identifier: "DiscoverConnectionProfileRequest" });
     case 1:
@@ -2795,14 +2788,14 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sourceCatalog: S.optional(__S(1427, __c44, 19)),
-          oracleRdbms: S.optional(__S(1396, __c43, 20)),
-          spannerDatabase: S.optional(__S(1415, __c44, 7)),
-          sqlServerRdbms: S.optional(__S(1389, __c43, 13)),
-          postgresqlRdbms: S.optional(__S(1422, __c44, 14)),
-          mongodbCluster: S.optional(__S(1382, __c43, 6)),
-          mysqlRdbms: S.optional(__S(1408, __c44, 0)),
-          salesforceOrg: S.optional(__S(1401, __c43, 25)),
+          sqlServerRdbms: S.optional(__S(1387, __c43, 11)),
+          sourceCatalog: S.optional(__S(1380, __c43, 4)),
+          oracleRdbms: S.optional(__S(1399, __c43, 23)),
+          mongodbCluster: S.optional(__S(1406, __c43, 30)),
+          mysqlRdbms: S.optional(__S(1413, __c44, 5)),
+          salesforceOrg: S.optional(__S(1392, __c43, 16)),
+          spannerDatabase: S.optional(__S(1420, __c44, 12)),
+          postgresqlRdbms: S.optional(__S(1427, __c44, 19)),
         }),
       ).annotate({ identifier: "DiscoverConnectionProfileResponse" });
   }
@@ -2813,9 +2806,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2827,8 +2820,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          staticIps: S.optional(__S(1440, __c45, 0)),
           nextPageToken: S.optional(S.String),
+          staticIps: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "FetchStaticIpsResponse" });
   }
@@ -2855,11 +2848,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
           metadata: S.optional(__S(1120, __c35, 0)),
           locationId: S.optional(S.String),
-          displayName: S.optional(S.String),
-          labels: S.optional(__S(1088, __c34, 0)),
           name: S.optional(S.String),
+          labels: S.optional(__S(1088, __c34, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -2978,24 +2971,24 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lastEndTime: S.optional(S.String),
-          eventFilter: S.optional(__S(448, __c14, 0)),
           trigger: S.optional(S.String),
           state: S.optional(S.String),
-          errors: S.optional(__S(1472, __c46, 0)),
+          errors: S.optional(__S(1485, __c46, 13)),
+          eventFilter: S.optional(__S(448, __c14, 0)),
           lastStartTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackfillJob" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          customizationRules: S.optional(__S(1485, __c46, 13)),
-          backfillJob: S.optional(__S(449, __c14, 1)),
-          sourceObject: S.optional(__S(1478, __c46, 6)),
-          errors: S.optional(__S(1472, __c46, 0)),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
+          sourceObject: S.optional(__S(1477, __c46, 5)),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          backfillJob: S.optional(__S(449, __c14, 1)),
+          createTime: S.optional(S.String),
+          customizationRules: S.optional(__S(1484, __c46, 12)),
+          errors: S.optional(__S(1485, __c46, 13)),
         }),
       ).annotate({ identifier: "StreamObject" });
   }
@@ -3006,10 +2999,10 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           extraLocationTypes: S.optional(__S(1440, __c45, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3036,10 +3029,10 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3068,8 +3061,8 @@ function __c17(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3086,8 +3079,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1440, __c45, 0)),
           operations: S.optional(__S(545, __c17, 1)),
+          unreachable: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -3098,8 +3091,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -3117,8 +3110,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           privateConnections: S.optional(__S(577, __c18, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1440, __c45, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPrivateConnectionsResponse" });
   }
@@ -3129,11 +3122,11 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3160,10 +3153,10 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3174,13 +3167,13 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsStreamsRequest" });
     case 1:
-      return S.Array(__S(1563, __c48, 27));
+      return S.Array(__S(1562, __c48, 26));
     case 2:
       return S.suspend(() =>
         S.Struct({
           streams: S.optional(__S(641, __c20, 1)),
-          unreachable: S.optional(__S(1440, __c45, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "ListStreamsResponse" });
   }
@@ -3192,8 +3185,8 @@ function __c21(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3241,11 +3234,11 @@ function __c23(j: number): any {
           __S(1056, __c33, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3262,14 +3255,14 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1563, __c48, 27),
+          __S(1562, __c48, 26),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            force: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
+            force: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3286,58 +3279,58 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gtidSet: S.optional(S.String),
+          scn: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
-      ).annotate({ identifier: "MysqlGtidPosition" });
+      ).annotate({ identifier: "OracleScnPosition" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          logPosition: S.optional(S.Number),
-          logFile: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MysqlLogPosition" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SpannerChangeStreamPosition" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           lsn: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlServerLsnPosition" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          gtidSet: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MysqlGtidPosition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MongodbChangeStreamPosition" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          scn: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logFile: S.optional(S.String),
+          logPosition: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "OracleScnPosition" });
+      ).annotate({ identifier: "MysqlLogPosition" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          mysqlGtidPosition: S.optional(__S(800, __c25, 0)),
-          mysqlLogPosition: S.optional(__S(801, __c25, 1)),
-          spannerChangeStreamPosition: S.optional(__S(802, __c25, 2)),
-          mongodbChangeStreamPosition: S.optional(__S(802, __c25, 2)),
-          sqlServerLsnPosition: S.optional(__S(803, __c25, 3)),
-          oracleScnPosition: S.optional(__S(804, __c25, 4)),
+          oracleScnPosition: S.optional(__S(800, __c25, 0)),
+          sqlServerLsnPosition: S.optional(__S(801, __c25, 1)),
+          mysqlGtidPosition: S.optional(__S(802, __c25, 2)),
+          mongodbChangeStreamPosition: S.optional(__S(803, __c25, 3)),
+          mysqlLogPosition: S.optional(__S(804, __c25, 4)),
+          spannerChangeStreamPosition: S.optional(__S(803, __c25, 3)),
         }),
       ).annotate({ identifier: "SpecificStartPosition" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          specificStartPosition: S.optional(__S(805, __c25, 5)),
           mostRecentStartPosition: S.optional(__S(960, __c30, 0)),
+          specificStartPosition: S.optional(__S(805, __c25, 5)),
           nextAvailableStartPosition: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "CdcStrategy" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          force: S.optional(S.Boolean),
           cdcStrategy: S.optional(__S(806, __c25, 6)),
+          force: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RunStreamRequest" });
     case 8:
@@ -3444,11 +3437,11 @@ function __c31(j: number): any {
           __S(1056, __c33, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            force: S.optional(S.Boolean.pipe(T.Query())),
             connectionProfileId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            force: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3465,221 +3458,207 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          secretVersion: S.optional(S.String),
-          rawValue: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          bucket: S.optional(S.String),
+          rootPath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Secret" });
+      ).annotate({ identifier: "GcsProfile" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clientSecret: S.optional(__S(1024, __c32, 0)),
-          clientId: S.optional(S.String),
+          clientCertificate: S.optional(S.String),
+          clientKeySet: S.optional(S.Boolean),
+          caCertificate: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          caCertificateSet: S.optional(S.Boolean),
+          clientCertificateSet: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "OauthClientCredentials" });
+      ).annotate({ identifier: "MysqlSslConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
-          password: S.optional(__S(1024, __c32, 0)),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secretManagerStoredPassword: S.optional(S.String),
+          hostname: S.optional(S.String),
+          port: S.optional(S.Number),
+          sslConfig: S.optional(__S(1025, __c32, 1)),
         }),
-      ).annotate({ identifier: "UserPasswordCredentials" });
+      ).annotate({ identifier: "MysqlProfile" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          username: S.optional(S.String),
+          port: S.optional(S.Number),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          hostname: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ForwardSshTunnelConnectivity" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          privateConnection: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrivateConnectivity" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.optional(S.String),
+          port: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HostAddress" });
+    case 6:
+      return S.Array(__S(1029, __c32, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          clientCertificate: S.optional(S.String),
+          caCertificateSet: S.optional(S.Boolean),
+          serverCertificateHostname: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          clientCertificateSet: S.optional(S.Boolean),
+          caCertificate: S.optional(S.String),
+          secretManagerStoredClientKey: S.optional(S.String),
+          clientKeySet: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "MongodbSslConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          directConnection: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "StandardConnectionFormat" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          replicaSet: S.optional(S.String),
+          hostAddresses: S.optional(__S(1030, __c32, 6)),
+          secretManagerStoredPassword: S.optional(S.String),
+          sslConfig: S.optional(__S(1031, __c32, 7)),
+          srvConnectionFormat: S.optional(__S(960, __c30, 0)),
+          additionalOptions: S.optional(__S(1088, __c34, 0)),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          standardConnectionFormat: S.optional(__S(1032, __c32, 8)),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MongodbProfile" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          serverCertificateHostname: S.optional(S.String),
+          caCertificate: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EncryptionAndServerValidation" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          basicEncryption: S.optional(__S(960, __c30, 0)),
+          encryptionAndServerValidation: S.optional(__S(1034, __c32, 10)),
+          encryptionNotEnforced: S.optional(__S(960, __c30, 0)),
+        }),
+      ).annotate({ identifier: "SqlServerSslConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.optional(S.String),
+          secretManagerStoredPassword: S.optional(S.String),
+          database: S.optional(S.String),
+          port: S.optional(S.Number),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sslConfig: S.optional(__S(1035, __c32, 11)),
+          hostname: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SqlServerProfile" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          secretVersion: S.optional(S.String),
+          rawValue: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "Secret" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.optional(S.String),
+          password: S.optional(__S(1037, __c32, 13)),
+        }),
+      ).annotate({ identifier: "UserPasswordCredentials" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          clientSecret: S.optional(__S(1037, __c32, 13)),
+          clientId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OauthClientCredentials" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          userPasswordCredentials: S.optional(__S(1038, __c32, 14)),
           instance: S.optional(S.String),
-          oauthClientCredentials: S.optional(__S(1025, __c32, 1)),
-          userPasswordCredentials: S.optional(__S(1026, __c32, 2)),
+          oauthClientCredentials: S.optional(__S(1039, __c32, 15)),
         }),
       ).annotate({ identifier: "ServiceNowProfile" });
-    case 4:
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          caCertificate: S.optional(S.String),
+          serverCertificateDistinguishedName: S.optional(S.String),
+          caCertificateSet: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "OracleSslConfig" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          oracleSslConfig: S.optional(__S(1041, __c32, 17)),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          connectionAttributes: S.optional(__S(1088, __c34, 0)),
+          port: S.optional(S.Number),
+          hostname: S.optional(S.String),
+          asmService: S.optional(S.String),
+          secretManagerStoredPassword: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OracleAsmConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          secretManagerStoredPassword: S.optional(S.String),
+          oracleAsmConfig: S.optional(__S(1042, __c32, 18)),
+          port: S.optional(S.Number),
+          databaseService: S.optional(S.String),
+          oracleSslConfig: S.optional(__S(1041, __c32, 17)),
+          username: S.optional(S.String),
+          hostname: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          connectionAttributes: S.optional(__S(1088, __c34, 0)),
+        }),
+      ).annotate({ identifier: "OracleProfile" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          environmentUrl: S.optional(S.String),
+          oauthClientCredentials: S.optional(__S(1039, __c32, 15)),
+          tenantId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataverseProfile" });
+    case 21:
       return S.suspend(() =>
         S.Struct({
           database: S.optional(S.String),
           host: S.optional(S.String),
         }),
       ).annotate({ identifier: "SpannerProfile" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.optional(S.String),
-          privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          port: S.optional(S.Number),
-          hostname: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ForwardSshTunnelConnectivity" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          privateConnection: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PrivateConnectivity" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          rootPath: S.optional(S.String),
-          bucket: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GcsProfile" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          serverCertificateHostname: S.optional(S.String),
-          caCertificate: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServerVerification" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          serverCertificateHostname: S.optional(S.String),
-          clientCertificate: S.optional(S.String),
-          caCertificate: S.optional(S.String),
-          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "ServerAndClientVerification" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          serverVerification: S.optional(__S(1032, __c32, 8)),
-          serverAndClientVerification: S.optional(__S(1033, __c32, 9)),
-        }),
-      ).annotate({ identifier: "PostgresqlSslConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          hostname: S.optional(S.String),
-          username: S.optional(S.String),
-          secretManagerStoredPassword: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          database: S.optional(S.String),
-          sslConfig: S.optional(__S(1034, __c32, 10)),
-          port: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PostgresqlProfile" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          refreshToken: S.optional(__S(1024, __c32, 0)),
-          oauthClientCredentials: S.optional(__S(1025, __c32, 1)),
-        }),
-      ).annotate({ identifier: "OauthRefreshTokenCredentials" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          tenant: S.optional(S.String),
-          host: S.optional(S.String),
-          oauthRefreshTokenCredentials: S.optional(__S(1036, __c32, 12)),
-        }),
-      ).annotate({ identifier: "WorkdayProfile" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          directConnection: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "StandardConnectionFormat" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          port: S.optional(S.Number),
-          hostname: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HostAddress" });
-    case 16:
-      return S.Array(__S(1039, __c32, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          secretManagerStoredClientKey: S.optional(S.String),
-          clientCertificateSet: S.optional(S.Boolean),
-          caCertificate: S.optional(S.String),
-          clientKeySet: S.optional(S.Boolean),
-          clientCertificate: S.optional(S.String),
-          serverCertificateHostname: S.optional(S.String),
-          caCertificateSet: S.optional(S.Boolean),
-          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "MongodbSslConfig" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          standardConnectionFormat: S.optional(__S(1038, __c32, 14)),
-          username: S.optional(S.String),
-          secretManagerStoredPassword: S.optional(S.String),
-          hostAddresses: S.optional(__S(1040, __c32, 16)),
-          srvConnectionFormat: S.optional(__S(960, __c30, 0)),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          additionalOptions: S.optional(__S(1088, __c34, 0)),
-          replicaSet: S.optional(S.String),
-          sslConfig: S.optional(__S(1041, __c32, 17)),
-        }),
-      ).annotate({ identifier: "MongodbProfile" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          subdomain: S.optional(S.String),
-          oauthClientCredentials: S.optional(__S(1025, __c32, 1)),
-        }),
-      ).annotate({ identifier: "SalesforceMarketingCloudProfile" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          caCertificate: S.optional(S.String),
-          serverCertificateHostname: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EncryptionAndServerValidation" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          encryptionAndServerValidation: S.optional(__S(1044, __c32, 20)),
-          encryptionNotEnforced: S.optional(__S(960, __c30, 0)),
-          basicEncryption: S.optional(__S(960, __c30, 0)),
-        }),
-      ).annotate({ identifier: "SqlServerSslConfig" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          sslConfig: S.optional(__S(1045, __c32, 21)),
-          username: S.optional(S.String),
-          secretManagerStoredPassword: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          database: S.optional(S.String),
-          port: S.optional(S.Number),
-          hostname: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SqlServerProfile" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          caCertificateSet: S.optional(S.Boolean),
-          clientCertificate: S.optional(S.String),
-          clientKeySet: S.optional(S.Boolean),
-          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          caCertificate: S.optional(S.String),
-          clientCertificateSet: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MysqlSslConfig" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          hostname: S.optional(S.String),
-          sslConfig: S.optional(__S(1047, __c32, 23)),
-          secretManagerStoredPassword: S.optional(S.String),
-          port: S.optional(S.Number),
-          username: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "MysqlProfile" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           secretManagerStoredSecurityToken: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           secretManagerStoredPassword: S.optional(S.String),
           securityToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserCredentials" });
-    case 26:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           secretManagerStoredClientSecret: S.optional(S.String),
@@ -3687,57 +3666,71 @@ function __c32(j: number): any {
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "Oauth2ClientCredentials" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          userCredentials: S.optional(__S(1046, __c32, 22)),
+          domain: S.optional(S.String),
+          oauth2ClientCredentials: S.optional(__S(1047, __c32, 23)),
+        }),
+      ).annotate({ identifier: "SalesforceProfile" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          clientCertificate: S.optional(S.String),
+          serverCertificateHostname: S.optional(S.String),
+          caCertificate: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "ServerAndClientVerification" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          caCertificate: S.optional(S.String),
+          serverCertificateHostname: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServerVerification" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          userCredentials: S.optional(__S(1049, __c32, 25)),
-          domain: S.optional(S.String),
-          oauth2ClientCredentials: S.optional(__S(1050, __c32, 26)),
+          serverAndClientVerification: S.optional(__S(1049, __c32, 25)),
+          serverVerification: S.optional(__S(1050, __c32, 26)),
         }),
-      ).annotate({ identifier: "SalesforceProfile" });
+      ).annotate({ identifier: "PostgresqlSslConfig" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          serverCertificateDistinguishedName: S.optional(S.String),
-          caCertificateSet: S.optional(S.Boolean),
-          caCertificate: S.optional(S.String),
+          port: S.optional(S.Number),
+          sslConfig: S.optional(__S(1051, __c32, 27)),
+          username: S.optional(S.String),
+          secretManagerStoredPassword: S.optional(S.String),
+          database: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          hostname: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OracleSslConfig" });
+      ).annotate({ identifier: "PostgresqlProfile" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          secretManagerStoredPassword: S.optional(S.String),
-          connectionAttributes: S.optional(__S(1088, __c34, 0)),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          username: S.optional(S.String),
-          oracleSslConfig: S.optional(__S(1052, __c32, 28)),
-          hostname: S.optional(S.String),
-          port: S.optional(S.Number),
-          asmService: S.optional(S.String),
+          refreshToken: S.optional(__S(1037, __c32, 13)),
+          oauthClientCredentials: S.optional(__S(1039, __c32, 15)),
         }),
-      ).annotate({ identifier: "OracleAsmConfig" });
+      ).annotate({ identifier: "OauthRefreshTokenCredentials" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          hostname: S.optional(S.String),
-          connectionAttributes: S.optional(__S(1088, __c34, 0)),
-          oracleSslConfig: S.optional(__S(1052, __c32, 28)),
-          username: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          secretManagerStoredPassword: S.optional(S.String),
-          databaseService: S.optional(S.String),
-          oracleAsmConfig: S.optional(__S(1053, __c32, 29)),
-          port: S.optional(S.Number),
+          oauthRefreshTokenCredentials: S.optional(__S(1053, __c32, 29)),
+          host: S.optional(S.String),
+          tenant: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OracleProfile" });
+      ).annotate({ identifier: "WorkdayProfile" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          tenantId: S.optional(S.String),
-          oauthClientCredentials: S.optional(__S(1025, __c32, 1)),
-          environmentUrl: S.optional(S.String),
+          oauthClientCredentials: S.optional(__S(1039, __c32, 15)),
+          subdomain: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DataverseProfile" });
+      ).annotate({ identifier: "SalesforceMarketingCloudProfile" });
   }
 }
 function __c33(j: number): any {
@@ -3745,29 +3738,29 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceNowProfile: S.optional(__S(1027, __c32, 3)),
-          spannerProfile: S.optional(__S(1028, __c32, 4)),
-          forwardSshConnectivity: S.optional(__S(1029, __c32, 5)),
-          satisfiesPzs: S.optional(S.Boolean),
-          privateConnectivity: S.optional(__S(1030, __c32, 6)),
-          bigqueryProfile: S.optional(__S(960, __c30, 0)),
-          satisfiesPzi: S.optional(S.Boolean),
-          gcsProfile: S.optional(__S(1031, __c32, 7)),
-          postgresqlProfile: S.optional(__S(1035, __c32, 11)),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          workdayProfile: S.optional(__S(1037, __c32, 13)),
-          mongodbProfile: S.optional(__S(1042, __c32, 18)),
-          salesforceMarketingCloudProfile: S.optional(__S(1043, __c32, 19)),
-          sqlServerProfile: S.optional(__S(1046, __c32, 22)),
-          mysqlProfile: S.optional(__S(1048, __c32, 24)),
-          staticServiceIpConnectivity: S.optional(__S(960, __c30, 0)),
-          salesforceProfile: S.optional(__S(1051, __c32, 27)),
+          gcsProfile: S.optional(__S(1024, __c32, 0)),
           displayName: S.optional(S.String),
-          oracleProfile: S.optional(__S(1054, __c32, 30)),
-          dataverseProfile: S.optional(__S(1055, __c32, 31)),
+          satisfiesPzs: S.optional(S.Boolean),
+          mysqlProfile: S.optional(__S(1026, __c32, 2)),
+          forwardSshConnectivity: S.optional(__S(1027, __c32, 3)),
           labels: S.optional(__S(1088, __c34, 0)),
+          privateConnectivity: S.optional(__S(1028, __c32, 4)),
+          mongodbProfile: S.optional(__S(1033, __c32, 9)),
+          sqlServerProfile: S.optional(__S(1036, __c32, 12)),
+          serviceNowProfile: S.optional(__S(1040, __c32, 16)),
+          satisfiesPzi: S.optional(S.Boolean),
+          bigqueryProfile: S.optional(__S(960, __c30, 0)),
+          updateTime: S.optional(S.String),
+          oracleProfile: S.optional(__S(1043, __c32, 19)),
+          dataverseProfile: S.optional(__S(1044, __c32, 20)),
+          spannerProfile: S.optional(__S(1045, __c32, 21)),
+          name: S.optional(S.String),
+          salesforceProfile: S.optional(__S(1048, __c32, 24)),
+          createTime: S.optional(S.String),
+          postgresqlProfile: S.optional(__S(1052, __c32, 28)),
+          staticServiceIpConnectivity: S.optional(__S(960, __c30, 0)),
+          workdayProfile: S.optional(__S(1054, __c32, 30)),
+          salesforceMarketingCloudProfile: S.optional(__S(1055, __c32, 31)),
         }),
       ).annotate({ identifier: "ConnectionProfile" });
   }
@@ -3791,19 +3784,19 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
           details: S.optional(__S(1152, __c36, 0)),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          response: S.optional(__S(1120, __c35, 0)),
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(1120, __c35, 0)),
           name: S.optional(S.String),
           error: S.optional(__S(1153, __c36, 1)),
-          done: S.optional(S.Boolean),
-          response: S.optional(__S(1120, __c35, 0)),
-          metadata: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -3816,11 +3809,11 @@ function __c37(j: number): any {
           __S(1218, __c38, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            privateConnectionId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            privateConnectionId: S.optional(S.String.pipe(T.Query())),
             force: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3850,17 +3843,17 @@ function __c38(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          satisfiesPzi: S.optional(S.Boolean),
+          error: S.optional(__S(1248, __c39, 0)),
+          displayName: S.optional(S.String),
+          pscInterfaceConfig: S.optional(__S(1216, __c38, 0)),
           name: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          state: S.optional(S.String),
-          pscInterfaceConfig: S.optional(__S(1216, __c38, 0)),
           labels: S.optional(__S(1088, __c34, 0)),
           vpcPeeringConfig: S.optional(__S(1217, __c38, 1)),
-          error: S.optional(__S(1248, __c39, 0)),
           satisfiesPzs: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
+          state: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PrivateConnection" });
   }
@@ -3870,11 +3863,11 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errorTime: S.optional(S.String),
-          message: S.optional(S.String),
           reason: S.optional(S.String),
-          details: S.optional(__S(1088, __c34, 0)),
           errorUuid: S.optional(S.String),
+          details: S.optional(__S(1088, __c34, 0)),
+          message: S.optional(S.String),
+          errorTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Datastream_Error" });
   }
@@ -3887,9 +3880,9 @@ function __c40(j: number): any {
           __S(1312, __c41, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            routeId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            routeId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3906,13 +3899,13 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          destinationPort: S.optional(S.Number),
-          labels: S.optional(__S(1088, __c34, 0)),
-          destinationAddress: S.optional(S.String),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          destinationPort: S.optional(S.Number),
+          destinationAddress: S.optional(S.String),
+          labels: S.optional(__S(1088, __c34, 0)),
+          displayName: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Route" });
   }
@@ -3922,14 +3915,14 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1563, __c48, 27),
+          __S(1562, __c48, 26),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            streamId: S.optional(S.String.pipe(T.Query())),
+            force: S.optional(S.Boolean.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            force: S.optional(S.Boolean.pipe(T.Query())),
+            streamId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3946,282 +3939,282 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          field: S.optional(S.String),
+          primaryKey: S.optional(S.Boolean),
+          propertyName: S.optional(S.String),
+          properties: S.optional(S.suspend(() => __S(1377, __c43, 1))),
         }),
-      ).annotate({ identifier: "MongodbField" });
+      ).annotate({ identifier: "SourceProperty" });
     case 1:
       return S.Array(__S(1376, __c43, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          collection: S.optional(S.String),
-          fields: S.optional(__S(1377, __c43, 1)),
+          objectName: S.optional(S.String),
+          properties: S.optional(__S(1377, __c43, 1)),
         }),
-      ).annotate({ identifier: "MongodbCollection" });
+      ).annotate({ identifier: "SourceObject" });
     case 3:
       return S.Array(__S(1378, __c43, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          database: S.optional(S.String),
-          collections: S.optional(__S(1379, __c43, 3)),
+          objects: S.optional(__S(1379, __c43, 3)),
         }),
-      ).annotate({ identifier: "MongodbDatabase" });
+      ).annotate({ identifier: "SourceCatalog" });
     case 5:
-      return S.Array(__S(1380, __c43, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          databases: S.optional(__S(1381, __c43, 5)),
-        }),
-      ).annotate({ identifier: "MongodbCluster" });
-    case 7:
       return S.suspend(() =>
         S.Struct({
           ordinalPosition: S.optional(S.Number),
-          dataType: S.optional(S.String),
-          column: S.optional(S.String),
-          primaryKey: S.optional(S.Boolean),
-          length: S.optional(S.Number),
-          nullable: S.optional(S.Boolean),
           precision: S.optional(S.Number),
+          primaryKey: S.optional(S.Boolean),
+          column: S.optional(S.String),
           scale: S.optional(S.Number),
+          dataType: S.optional(S.String),
+          nullable: S.optional(S.Boolean),
+          length: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SqlServerColumn" });
+    case 6:
+      return S.Array(__S(1381, __c43, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          table: S.optional(S.String),
+          columns: S.optional(__S(1382, __c43, 6)),
+        }),
+      ).annotate({ identifier: "SqlServerTable" });
     case 8:
       return S.Array(__S(1383, __c43, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          table: S.optional(S.String),
-          columns: S.optional(__S(1384, __c43, 8)),
+          schema: S.optional(S.String),
+          tables: S.optional(__S(1384, __c43, 8)),
         }),
-      ).annotate({ identifier: "SqlServerTable" });
+      ).annotate({ identifier: "SqlServerSchema" });
     case 10:
       return S.Array(__S(1385, __c43, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          schema: S.optional(S.String),
-          tables: S.optional(__S(1386, __c43, 10)),
-        }),
-      ).annotate({ identifier: "SqlServerSchema" });
-    case 12:
-      return S.Array(__S(1387, __c43, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          schemas: S.optional(__S(1388, __c43, 12)),
+          schemas: S.optional(__S(1386, __c43, 10)),
         }),
       ).annotate({ identifier: "SqlServerRdbms" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          dataType: S.optional(S.String),
+          nillable: S.optional(S.Boolean),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SalesforceField" });
+    case 13:
+      return S.Array(__S(1388, __c43, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          ordinalPosition: S.optional(S.Number),
-          length: S.optional(S.Number),
-          dataType: S.optional(S.String),
-          encoding: S.optional(S.String),
-          scale: S.optional(S.Number),
-          nullable: S.optional(S.Boolean),
-          primaryKey: S.optional(S.Boolean),
-          precision: S.optional(S.Number),
-          column: S.optional(S.String),
+          objectName: S.optional(S.String),
+          fields: S.optional(__S(1389, __c43, 13)),
         }),
-      ).annotate({ identifier: "OracleColumn" });
+      ).annotate({ identifier: "SalesforceObject" });
     case 15:
       return S.Array(__S(1390, __c43, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          oracleColumns: S.optional(__S(1391, __c43, 15)),
+          objects: S.optional(__S(1391, __c43, 15)),
+        }),
+      ).annotate({ identifier: "SalesforceOrg" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          precision: S.optional(S.Number),
+          ordinalPosition: S.optional(S.Number),
+          scale: S.optional(S.Number),
+          column: S.optional(S.String),
+          length: S.optional(S.Number),
+          dataType: S.optional(S.String),
+          nullable: S.optional(S.Boolean),
+          primaryKey: S.optional(S.Boolean),
+          encoding: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OracleColumn" });
+    case 18:
+      return S.Array(__S(1393, __c43, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          oracleColumns: S.optional(__S(1394, __c43, 18)),
           table: S.optional(S.String),
         }),
       ).annotate({ identifier: "OracleTable" });
-    case 17:
-      return S.Array(__S(1392, __c43, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          schema: S.optional(S.String),
-          oracleTables: S.optional(__S(1393, __c43, 17)),
-        }),
-      ).annotate({ identifier: "OracleSchema" });
-    case 19:
-      return S.Array(__S(1394, __c43, 18));
     case 20:
-      return S.suspend(() =>
-        S.Struct({
-          oracleSchemas: S.optional(__S(1395, __c43, 19)),
-        }),
-      ).annotate({ identifier: "OracleRdbms" });
+      return S.Array(__S(1395, __c43, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          dataType: S.optional(S.String),
-          name: S.optional(S.String),
-          nillable: S.optional(S.Boolean),
+          oracleTables: S.optional(__S(1396, __c43, 20)),
+          schema: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SalesforceField" });
+      ).annotate({ identifier: "OracleSchema" });
     case 22:
       return S.Array(__S(1397, __c43, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(1398, __c43, 22)),
-          objectName: S.optional(S.String),
+          oracleSchemas: S.optional(__S(1398, __c43, 22)),
         }),
-      ).annotate({ identifier: "SalesforceObject" });
+      ).annotate({ identifier: "OracleRdbms" });
     case 24:
-      return S.Array(__S(1399, __c43, 23));
-    case 25:
       return S.suspend(() =>
         S.Struct({
-          objects: S.optional(__S(1400, __c43, 24)),
+          field: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SalesforceOrg" });
+      ).annotate({ identifier: "MongodbField" });
+    case 25:
+      return S.Array(__S(1400, __c43, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          nullable: S.optional(S.Boolean),
-          column: S.optional(S.String),
-          ordinalPosition: S.optional(S.Number),
-          primaryKey: S.optional(S.Boolean),
-          collation: S.optional(S.String),
-          length: S.optional(S.Number),
-          precision: S.optional(S.Number),
-          scale: S.optional(S.Number),
-          dataType: S.optional(S.String),
+          collection: S.optional(S.String),
+          fields: S.optional(__S(1401, __c43, 25)),
         }),
-      ).annotate({ identifier: "MysqlColumn" });
+      ).annotate({ identifier: "MongodbCollection" });
     case 27:
       return S.Array(__S(1402, __c43, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          table: S.optional(S.String),
-          mysqlColumns: S.optional(__S(1403, __c43, 27)),
+          database: S.optional(S.String),
+          collections: S.optional(__S(1403, __c43, 27)),
         }),
-      ).annotate({ identifier: "MysqlTable" });
+      ).annotate({ identifier: "MongodbDatabase" });
     case 29:
       return S.Array(__S(1404, __c43, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          database: S.optional(S.String),
-          mysqlTables: S.optional(__S(1405, __c43, 29)),
+          databases: S.optional(__S(1405, __c43, 29)),
         }),
-      ).annotate({ identifier: "MysqlDatabase" });
+      ).annotate({ identifier: "MongodbCluster" });
     case 31:
-      return S.Array(__S(1406, __c43, 30));
+      return S.suspend(() =>
+        S.Struct({
+          scale: S.optional(S.Number),
+          dataType: S.optional(S.String),
+          nullable: S.optional(S.Boolean),
+          collation: S.optional(S.String),
+          precision: S.optional(S.Number),
+          column: S.optional(S.String),
+          length: S.optional(S.Number),
+          primaryKey: S.optional(S.Boolean),
+          ordinalPosition: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MysqlColumn" });
   }
 }
 function __c44(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          mysqlDatabases: S.optional(__S(1407, __c43, 31)),
-        }),
-      ).annotate({ identifier: "MysqlRdbms" });
+      return S.Array(__S(1407, __c43, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          isPrimaryKey: S.optional(S.Boolean),
-          ordinalPosition: S.optional(S.BigInt.pipe(T.BigIntString())),
-          dataType: S.optional(S.String),
-          column: S.optional(S.String),
+          mysqlColumns: S.optional(__S(1408, __c44, 0)),
+          table: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SpannerColumn" });
+      ).annotate({ identifier: "MysqlTable" });
     case 2:
       return S.Array(__S(1409, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(1410, __c44, 2)),
-          table: S.optional(S.String),
+          database: S.optional(S.String),
+          mysqlTables: S.optional(__S(1410, __c44, 2)),
         }),
-      ).annotate({ identifier: "SpannerTable" });
+      ).annotate({ identifier: "MysqlDatabase" });
     case 4:
       return S.Array(__S(1411, __c44, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          schema: S.optional(S.String),
-          tables: S.optional(__S(1412, __c44, 4)),
+          mysqlDatabases: S.optional(__S(1412, __c44, 4)),
         }),
-      ).annotate({ identifier: "SpannerSchema" });
+      ).annotate({ identifier: "MysqlRdbms" });
     case 6:
-      return S.Array(__S(1413, __c44, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          schemas: S.optional(__S(1414, __c44, 6)),
+          isPrimaryKey: S.optional(S.Boolean),
+          dataType: S.optional(S.String),
+          column: S.optional(S.String),
+          ordinalPosition: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
-      ).annotate({ identifier: "SpannerDatabase" });
+      ).annotate({ identifier: "SpannerColumn" });
+    case 7:
+      return S.Array(__S(1414, __c44, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          length: S.optional(S.Number),
-          dataType: S.optional(S.String),
-          primaryKey: S.optional(S.Boolean),
-          scale: S.optional(S.Number),
-          ordinalPosition: S.optional(S.Number),
-          nullable: S.optional(S.Boolean),
-          column: S.optional(S.String),
-          precision: S.optional(S.Number),
+          table: S.optional(S.String),
+          columns: S.optional(__S(1415, __c44, 7)),
         }),
-      ).annotate({ identifier: "PostgresqlColumn" });
+      ).annotate({ identifier: "SpannerTable" });
     case 9:
       return S.Array(__S(1416, __c44, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          postgresqlColumns: S.optional(__S(1417, __c44, 9)),
-          table: S.optional(S.String),
+          schema: S.optional(S.String),
+          tables: S.optional(__S(1417, __c44, 9)),
         }),
-      ).annotate({ identifier: "PostgresqlTable" });
+      ).annotate({ identifier: "SpannerSchema" });
     case 11:
       return S.Array(__S(1418, __c44, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          schema: S.optional(S.String),
-          postgresqlTables: S.optional(__S(1419, __c44, 11)),
+          schemas: S.optional(__S(1419, __c44, 11)),
         }),
-      ).annotate({ identifier: "PostgresqlSchema" });
+      ).annotate({ identifier: "SpannerDatabase" });
     case 13:
-      return S.Array(__S(1420, __c44, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          postgresqlSchemas: S.optional(__S(1421, __c44, 13)),
-        }),
-      ).annotate({ identifier: "PostgresqlRdbms" });
-    case 15:
       return S.suspend(() =>
         S.Struct({
           primaryKey: S.optional(S.Boolean),
-          properties: S.optional(S.suspend(() => __S(1424, __c44, 16))),
-          propertyName: S.optional(S.String),
+          ordinalPosition: S.optional(S.Number),
+          precision: S.optional(S.Number),
+          column: S.optional(S.String),
+          scale: S.optional(S.Number),
+          length: S.optional(S.Number),
+          dataType: S.optional(S.String),
+          nullable: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "SourceProperty" });
+      ).annotate({ identifier: "PostgresqlColumn" });
+    case 14:
+      return S.Array(__S(1421, __c44, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          table: S.optional(S.String),
+          postgresqlColumns: S.optional(__S(1422, __c44, 14)),
+        }),
+      ).annotate({ identifier: "PostgresqlTable" });
     case 16:
       return S.Array(__S(1423, __c44, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          objectName: S.optional(S.String),
-          properties: S.optional(__S(1424, __c44, 16)),
+          schema: S.optional(S.String),
+          postgresqlTables: S.optional(__S(1424, __c44, 16)),
         }),
-      ).annotate({ identifier: "SourceObject" });
+      ).annotate({ identifier: "PostgresqlSchema" });
     case 18:
       return S.Array(__S(1425, __c44, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          objects: S.optional(__S(1426, __c44, 18)),
+          postgresqlSchemas: S.optional(__S(1426, __c44, 18)),
         }),
-      ).annotate({ identifier: "SourceCatalog" });
+      ).annotate({ identifier: "PostgresqlRdbms" });
   }
 }
 function __c45(j: number): any {
@@ -4233,7 +4226,12 @@ function __c45(j: number): any {
 function __c46(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1248, __c39, 0));
+      return S.suspend(() =>
+        S.Struct({
+          collection: S.optional(S.String),
+          database: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MongodbObjectIdentifier" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -4243,89 +4241,84 @@ function __c46(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          table: S.optional(S.String),
-          schema: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PostgresqlObjectIdentifier" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           schema: S.optional(S.String),
           table: S.optional(S.String),
         }),
       ).annotate({ identifier: "SqlServerObjectIdentifier" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           table: S.optional(S.String),
           database: S.optional(S.String),
         }),
       ).annotate({ identifier: "MysqlObjectIdentifier" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          table: S.optional(S.String),
+          schema: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PostgresqlObjectIdentifier" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          database: S.optional(S.String),
-          collection: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MongodbObjectIdentifier" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
+          mongodbIdentifier: S.optional(__S(1472, __c46, 0)),
           salesforceIdentifier: S.optional(__S(1473, __c46, 1)),
-          postgresqlIdentifier: S.optional(__S(1474, __c46, 2)),
+          sqlServerIdentifier: S.optional(__S(1474, __c46, 2)),
+          mysqlIdentifier: S.optional(__S(1475, __c46, 3)),
+          postgresqlIdentifier: S.optional(__S(1476, __c46, 4)),
           oracleIdentifier: S.optional(__S(1474, __c46, 2)),
-          sqlServerIdentifier: S.optional(__S(1475, __c46, 3)),
-          mysqlIdentifier: S.optional(__S(1476, __c46, 4)),
           spannerIdentifier: S.optional(__S(1474, __c46, 2)),
-          mongodbIdentifier: S.optional(__S(1477, __c46, 5)),
         }),
       ).annotate({ identifier: "SourceObjectIdentifier" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          interval: S.optional(S.BigInt.pipe(T.BigIntString())),
-          start: S.optional(S.BigInt.pipe(T.BigIntString())),
-          column: S.optional(S.String),
-          end: S.optional(S.BigInt.pipe(T.BigIntString())),
-        }),
-      ).annotate({ identifier: "IntegerRangePartition" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          column: S.optional(S.String),
-          partitioningTimeGranularity: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TimeUnitPartition" });
-    case 9:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           partitioningTimeGranularity: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngestionTimePartition" });
-    case 10:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          integerRangePartition: S.optional(__S(1479, __c46, 7)),
-          timeUnitPartition: S.optional(__S(1480, __c46, 8)),
-          ingestionTimePartition: S.optional(__S(1481, __c46, 9)),
+          partitioningTimeGranularity: S.optional(S.String),
+          column: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TimeUnitPartition" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.optional(S.BigInt.pipe(T.BigIntString())),
+          end: S.optional(S.BigInt.pipe(T.BigIntString())),
+          column: S.optional(S.String),
+          interval: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "IntegerRangePartition" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          ingestionTimePartition: S.optional(__S(1478, __c46, 6)),
           requirePartitionFilter: S.optional(S.Boolean),
+          timeUnitPartition: S.optional(__S(1479, __c46, 7)),
+          integerRangePartition: S.optional(__S(1480, __c46, 8)),
         }),
       ).annotate({ identifier: "BigQueryPartitioning" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           columns: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "BigQueryClustering" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          bigqueryPartitioning: S.optional(__S(1482, __c46, 10)),
-          bigqueryClustering: S.optional(__S(1483, __c46, 11)),
+          bigqueryPartitioning: S.optional(__S(1481, __c46, 9)),
+          bigqueryClustering: S.optional(__S(1482, __c46, 10)),
         }),
       ).annotate({ identifier: "CustomizationRule" });
+    case 12:
+      return S.Array(__S(1483, __c46, 11));
     case 13:
-      return S.Array(__S(1484, __c46, 12));
+      return S.Array(__S(1248, __c39, 0));
   }
 }
 function __c47(j: number): any {
@@ -4333,7 +4326,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sourceObjectIdentifier: S.optional(__S(1478, __c46, 6)),
+          sourceObjectIdentifier: S.optional(__S(1477, __c46, 5)),
         }),
       ).annotate({ identifier: "ObjectFilter" });
   }
@@ -4343,263 +4336,255 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mongodbExcludedObjects: S.optional(__S(1382, __c43, 6)),
-          sqlServerExcludedObjects: S.optional(__S(1389, __c43, 13)),
-          oracleExcludedObjects: S.optional(__S(1396, __c43, 20)),
-          salesforceExcludedObjects: S.optional(__S(1401, __c43, 25)),
-          mysqlExcludedObjects: S.optional(__S(1408, __c44, 0)),
-          spannerExcludedObjects: S.optional(__S(1415, __c44, 7)),
-          postgresqlExcludedObjects: S.optional(__S(1422, __c44, 14)),
-          saasExcludedObjects: S.optional(__S(1427, __c44, 19)),
+          objectFilter: S.optional(__S(1504, __c47, 0)),
+          customizationRules: S.optional(__S(1484, __c46, 12)),
         }),
-      ).annotate({ identifier: "BackfillAllStrategy" });
+      ).annotate({ identifier: "RuleSet" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          compression: S.optional(S.String),
-          schemaFileFormat: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "JsonFileFormat" });
+      return S.Array(__S(1536, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          avroFileFormat: S.optional(__S(960, __c30, 0)),
-          path: S.optional(S.String),
-          jsonFileFormat: S.optional(__S(1537, __c48, 1)),
-          fileRotationMb: S.optional(S.Number),
-          fileRotationInterval: S.optional(S.String),
+          includeObjects: S.optional(__S(1380, __c43, 4)),
+          excludeObjects: S.optional(__S(1380, __c43, 4)),
+          pollingInterval: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GcsDestinationConfig" });
+      ).annotate({ identifier: "WorkdaySourceConfig" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          bucket: S.optional(S.String),
-          rootPath: S.optional(S.String),
-          tableFormat: S.optional(S.String),
-          connectionName: S.optional(S.String),
-          fileFormat: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BlmtConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String),
-          kmsKeyName: S.optional(S.String),
-          datasetIdPrefix: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DatasetTemplate" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.optional(S.String),
-          datasetTemplate: S.optional(__S(1540, __c48, 4)),
-        }),
-      ).annotate({ identifier: "SourceHierarchyDatasets" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          datasetId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SingleTargetDataset" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          blmtConfig: S.optional(__S(1539, __c48, 3)),
-          sourceHierarchyDatasets: S.optional(__S(1541, __c48, 5)),
-          merge: S.optional(__S(960, __c30, 0)),
-          singleTargetDataset: S.optional(__S(1542, __c48, 6)),
-          dataFreshness: S.optional(S.String),
-          appendOnly: S.optional(__S(960, __c30, 0)),
-        }),
-      ).annotate({ identifier: "BigQueryDestinationConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          gcsDestinationConfig: S.optional(__S(1538, __c48, 2)),
-          bigqueryDestinationConfig: S.optional(__S(1543, __c48, 7)),
-          destinationConnectionProfile: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DestinationConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          includeObjects: S.optional(__S(1427, __c44, 19)),
-          pollingInterval: S.optional(S.String),
-          excludeObjects: S.optional(__S(1427, __c44, 19)),
-        }),
-      ).annotate({ identifier: "DataverseSourceConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          maxConcurrentBackfillTasks: S.optional(S.Number),
-          maxConcurrentCdcTasks: S.optional(S.Number),
-          gtid: S.optional(__S(960, __c30, 0)),
-          includeObjects: S.optional(__S(1408, __c44, 0)),
-          binaryLogPosition: S.optional(__S(960, __c30, 0)),
-          excludeObjects: S.optional(__S(1408, __c44, 0)),
-        }),
-      ).annotate({ identifier: "MysqlSourceConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          fgacRole: S.optional(S.String),
-          changeStreamName: S.optional(S.String),
-          maxConcurrentBackfillTasks: S.optional(S.Number),
-          excludeObjects: S.optional(__S(1415, __c44, 7)),
-          backfillDataBoostEnabled: S.optional(S.Boolean),
-          includeObjects: S.optional(__S(1415, __c44, 7)),
-          spannerRpcPriority: S.optional(S.String),
-          maxConcurrentCdcTasks: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SpannerSourceConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          archivedLogDirectory: S.optional(S.String),
-          onlineLogDirectory: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LogFileDirectories" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          oracleAsmLogFileAccess: S.optional(__S(960, __c30, 0)),
-          logFileDirectories: S.optional(__S(1548, __c48, 12)),
-        }),
-      ).annotate({ identifier: "BinaryLogParser" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          binaryLogParser: S.optional(__S(1549, __c48, 13)),
-          dropLargeObjects: S.optional(__S(960, __c30, 0)),
-          maxConcurrentBackfillTasks: S.optional(S.Number),
-          logMiner: S.optional(__S(960, __c30, 0)),
-          includeObjects: S.optional(__S(1396, __c43, 20)),
-          maxConcurrentCdcTasks: S.optional(S.Number),
-          streamLargeObjects: S.optional(__S(960, __c30, 0)),
-          excludeObjects: S.optional(__S(1396, __c43, 20)),
-        }),
-      ).annotate({ identifier: "OracleSourceConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          pollingInterval: S.optional(S.String),
-          excludeObjects: S.optional(__S(1427, __c44, 19)),
-          includeObjects: S.optional(__S(1427, __c44, 19)),
-        }),
-      ).annotate({ identifier: "ServiceNowSourceConfig" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          jsonMode: S.optional(S.String),
-          excludeObjects: S.optional(__S(1382, __c43, 6)),
-          includeObjects: S.optional(__S(1382, __c43, 6)),
-          maxConcurrentBackfillTasks: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "MongodbSourceConfig" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          maxConcurrentBackfillTasks: S.optional(S.Number),
-          includeObjects: S.optional(__S(1422, __c44, 14)),
-          replicationSlot: S.optional(S.String),
-          excludeObjects: S.optional(__S(1422, __c44, 14)),
-          publication: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PostgresqlSourceConfig" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          pollingInterval: S.optional(S.String),
-          excludeObjects: S.optional(__S(1401, __c43, 25)),
-          includeObjects: S.optional(__S(1401, __c43, 25)),
-        }),
-      ).annotate({ identifier: "SalesforceSourceConfig" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          includeObjects: S.optional(__S(1427, __c44, 19)),
-          pollingInterval: S.optional(S.String),
-          fullRefreshPollingInterval: S.optional(S.String),
-          excludeObjects: S.optional(__S(1427, __c44, 19)),
-        }),
-      ).annotate({ identifier: "SalesforceMarketingCloudSourceConfig" });
-    case 20:
       return S.suspend(() =>
         S.Struct({
           autoCreateNewCaptureInstanceOnDdl: S.optional(S.Boolean),
           autoDeleteOldCaptureInstance: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SqlServerDdlConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ddlConfig: S.optional(__S(1539, __c48, 3)),
+        }),
+      ).annotate({ identifier: "SqlServerChangeTables" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          includeObjects: S.optional(__S(1387, __c43, 11)),
+          transactionLogs: S.optional(__S(960, __c30, 0)),
+          excludeObjects: S.optional(__S(1387, __c43, 11)),
+          changeTables: S.optional(__S(1540, __c48, 4)),
+          maxConcurrentCdcTasks: S.optional(S.Number),
+          maxConcurrentBackfillTasks: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SqlServerSourceConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          pollingInterval: S.optional(S.String),
+          includeObjects: S.optional(__S(1380, __c43, 4)),
+          excludeObjects: S.optional(__S(1380, __c43, 4)),
+        }),
+      ).annotate({ identifier: "DataverseSourceConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          pollingInterval: S.optional(S.String),
+          includeObjects: S.optional(__S(1392, __c43, 16)),
+          excludeObjects: S.optional(__S(1392, __c43, 16)),
+        }),
+      ).annotate({ identifier: "SalesforceSourceConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          archivedLogDirectory: S.optional(S.String),
+          onlineLogDirectory: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LogFileDirectories" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          oracleAsmLogFileAccess: S.optional(__S(960, __c30, 0)),
+          logFileDirectories: S.optional(__S(1544, __c48, 8)),
+        }),
+      ).annotate({ identifier: "BinaryLogParser" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          dropLargeObjects: S.optional(__S(960, __c30, 0)),
+          binaryLogParser: S.optional(__S(1545, __c48, 9)),
+          includeObjects: S.optional(__S(1399, __c43, 23)),
+          streamLargeObjects: S.optional(__S(960, __c30, 0)),
+          logMiner: S.optional(__S(960, __c30, 0)),
+          maxConcurrentBackfillTasks: S.optional(S.Number),
+          maxConcurrentCdcTasks: S.optional(S.Number),
+          excludeObjects: S.optional(__S(1399, __c43, 23)),
+        }),
+      ).annotate({ identifier: "OracleSourceConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          pollingInterval: S.optional(S.String),
+          fullRefreshPollingInterval: S.optional(S.String),
+          includeObjects: S.optional(__S(1380, __c43, 4)),
+          excludeObjects: S.optional(__S(1380, __c43, 4)),
+        }),
+      ).annotate({ identifier: "SalesforceMarketingCloudSourceConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          jsonMode: S.optional(S.String),
+          includeObjects: S.optional(__S(1406, __c43, 30)),
+          excludeObjects: S.optional(__S(1406, __c43, 30)),
+          maxConcurrentBackfillTasks: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MongodbSourceConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          binaryLogPosition: S.optional(__S(960, __c30, 0)),
+          gtid: S.optional(__S(960, __c30, 0)),
+          excludeObjects: S.optional(__S(1413, __c44, 5)),
+          includeObjects: S.optional(__S(1413, __c44, 5)),
+          maxConcurrentCdcTasks: S.optional(S.Number),
+          maxConcurrentBackfillTasks: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MysqlSourceConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          maxConcurrentBackfillTasks: S.optional(S.Number),
+          includeObjects: S.optional(__S(1420, __c44, 12)),
+          spannerRpcPriority: S.optional(S.String),
+          maxConcurrentCdcTasks: S.optional(S.Number),
+          changeStreamName: S.optional(S.String),
+          fgacRole: S.optional(S.String),
+          backfillDataBoostEnabled: S.optional(S.Boolean),
+          excludeObjects: S.optional(__S(1420, __c44, 12)),
+        }),
+      ).annotate({ identifier: "SpannerSourceConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          excludeObjects: S.optional(__S(1427, __c44, 19)),
+          publication: S.optional(S.String),
+          maxConcurrentBackfillTasks: S.optional(S.Number),
+          replicationSlot: S.optional(S.String),
+          includeObjects: S.optional(__S(1427, __c44, 19)),
+        }),
+      ).annotate({ identifier: "PostgresqlSourceConfig" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          workdaySourceConfig: S.optional(__S(1538, __c48, 2)),
+          sourceConnectionProfile: S.optional(S.String),
+          sqlServerSourceConfig: S.optional(__S(1541, __c48, 5)),
+          dataverseSourceConfig: S.optional(__S(1542, __c48, 6)),
+          salesforceSourceConfig: S.optional(__S(1543, __c48, 7)),
+          serviceNowSourceConfig: S.optional(__S(1542, __c48, 6)),
+          oracleSourceConfig: S.optional(__S(1546, __c48, 10)),
+          salesforceMarketingCloudSourceConfig: S.optional(__S(1547, __c48, 11)),
+          mongodbSourceConfig: S.optional(__S(1548, __c48, 12)),
+          mysqlSourceConfig: S.optional(__S(1549, __c48, 13)),
+          spannerSourceConfig: S.optional(__S(1550, __c48, 14)),
+          postgresqlSourceConfig: S.optional(__S(1551, __c48, 15)),
+        }),
+      ).annotate({ identifier: "SourceConfig" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          postgresqlExcludedObjects: S.optional(__S(1427, __c44, 19)),
+          saasExcludedObjects: S.optional(__S(1380, __c43, 4)),
+          spannerExcludedObjects: S.optional(__S(1420, __c44, 12)),
+          mysqlExcludedObjects: S.optional(__S(1413, __c44, 5)),
+          sqlServerExcludedObjects: S.optional(__S(1387, __c43, 11)),
+          oracleExcludedObjects: S.optional(__S(1399, __c43, 23)),
+          mongodbExcludedObjects: S.optional(__S(1406, __c43, 30)),
+          salesforceExcludedObjects: S.optional(__S(1392, __c43, 16)),
+        }),
+      ).annotate({ identifier: "BackfillAllStrategy" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          connectionName: S.optional(S.String),
+          rootPath: S.optional(S.String),
+          bucket: S.optional(S.String),
+          fileFormat: S.optional(S.String),
+          tableFormat: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BlmtConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          kmsKeyName: S.optional(S.String),
+          location: S.optional(S.String),
+          datasetIdPrefix: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DatasetTemplate" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          datasetTemplate: S.optional(__S(1555, __c48, 19)),
+        }),
+      ).annotate({ identifier: "SourceHierarchyDatasets" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          ddlConfig: S.optional(__S(1556, __c48, 20)),
+          datasetId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SqlServerChangeTables" });
+      ).annotate({ identifier: "SingleTargetDataset" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          maxConcurrentCdcTasks: S.optional(S.Number),
-          changeTables: S.optional(__S(1557, __c48, 21)),
-          includeObjects: S.optional(__S(1389, __c43, 13)),
-          maxConcurrentBackfillTasks: S.optional(S.Number),
-          transactionLogs: S.optional(__S(960, __c30, 0)),
-          excludeObjects: S.optional(__S(1389, __c43, 13)),
+          blmtConfig: S.optional(__S(1554, __c48, 18)),
+          sourceHierarchyDatasets: S.optional(__S(1556, __c48, 20)),
+          dataFreshness: S.optional(S.String),
+          singleTargetDataset: S.optional(__S(1557, __c48, 21)),
+          appendOnly: S.optional(__S(960, __c30, 0)),
+          merge: S.optional(__S(960, __c30, 0)),
         }),
-      ).annotate({ identifier: "SqlServerSourceConfig" });
+      ).annotate({ identifier: "BigQueryDestinationConfig" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          includeObjects: S.optional(__S(1427, __c44, 19)),
-          excludeObjects: S.optional(__S(1427, __c44, 19)),
-          pollingInterval: S.optional(S.String),
+          schemaFileFormat: S.optional(S.String),
+          compression: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WorkdaySourceConfig" });
+      ).annotate({ identifier: "JsonFileFormat" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          dataverseSourceConfig: S.optional(__S(1545, __c48, 9)),
-          sourceConnectionProfile: S.optional(S.String),
-          mysqlSourceConfig: S.optional(__S(1546, __c48, 10)),
-          spannerSourceConfig: S.optional(__S(1547, __c48, 11)),
-          oracleSourceConfig: S.optional(__S(1550, __c48, 14)),
-          serviceNowSourceConfig: S.optional(__S(1551, __c48, 15)),
-          mongodbSourceConfig: S.optional(__S(1552, __c48, 16)),
-          postgresqlSourceConfig: S.optional(__S(1553, __c48, 17)),
-          salesforceSourceConfig: S.optional(__S(1554, __c48, 18)),
-          salesforceMarketingCloudSourceConfig: S.optional(__S(1555, __c48, 19)),
-          sqlServerSourceConfig: S.optional(__S(1558, __c48, 22)),
-          workdaySourceConfig: S.optional(__S(1559, __c48, 23)),
+          avroFileFormat: S.optional(__S(960, __c30, 0)),
+          fileRotationMb: S.optional(S.Number),
+          path: S.optional(S.String),
+          jsonFileFormat: S.optional(__S(1559, __c48, 23)),
+          fileRotationInterval: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SourceConfig" });
+      ).annotate({ identifier: "GcsDestinationConfig" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          objectFilter: S.optional(__S(1504, __c47, 0)),
-          customizationRules: S.optional(__S(1485, __c46, 13)),
+          bigqueryDestinationConfig: S.optional(__S(1558, __c48, 22)),
+          gcsDestinationConfig: S.optional(__S(1560, __c48, 24)),
+          destinationConnectionProfile: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RuleSet" });
+      ).annotate({ identifier: "DestinationConfig" });
     case 26:
-      return S.Array(__S(1561, __c48, 25));
-    case 27:
       return S.suspend(() =>
         S.Struct({
-          backfillNone: S.optional(__S(960, __c30, 0)),
-          state: S.optional(S.String),
-          backfillAll: S.optional(__S(1536, __c48, 0)),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          destinationConfig: S.optional(__S(1544, __c48, 8)),
-          lastRecoveryTime: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          customerManagedEncryptionKey: S.optional(S.String),
-          labels: S.optional(__S(1088, __c34, 0)),
           satisfiesPzi: S.optional(S.Boolean),
-          errors: S.optional(__S(1472, __c46, 0)),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          sourceConfig: S.optional(__S(1560, __c48, 24)),
-          ruleSets: S.optional(__S(1562, __c48, 26)),
+          createTime: S.optional(S.String),
+          customerManagedEncryptionKey: S.optional(S.String),
+          ruleSets: S.optional(__S(1537, __c48, 1)),
+          lastRecoveryTime: S.optional(S.String),
+          sourceConfig: S.optional(__S(1552, __c48, 16)),
+          backfillAll: S.optional(__S(1553, __c48, 17)),
+          backfillNone: S.optional(__S(960, __c30, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          destinationConfig: S.optional(__S(1561, __c48, 25)),
+          labels: S.optional(__S(1088, __c34, 0)),
+          state: S.optional(S.String),
+          errors: S.optional(__S(1485, __c46, 13)),
         }),
       ).annotate({ identifier: "Stream" });
   }
