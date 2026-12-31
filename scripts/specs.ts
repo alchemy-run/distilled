@@ -255,6 +255,45 @@ const linkMirror = (pkg: string, specRepo: SpecRepo) => {
 const QUOTE = "[\"'`]";
 const NOT_QUOTE = "[^\"'`]";
 
+/** `1.2.3` and `1.2.3-rc.4`: one version, with no range, tag or URL. */
+const EXACT_VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
+
+/**
+ * The dependencies of a mirror that are not one exact version. The mirror's
+ * run holds the key that files issues in alchemy-run/distilled, so a range
+ * or `latest` would let a new release of a dependency run beside that key.
+ */
+const unpinnedDependencies = (source: string): string[] => {
+  const file = join(STACK, "spec-repos", source, "package.json");
+  if (!existsSync(file)) return [];
+  const manifest: Record<string, unknown> = JSON.parse(readFileSync(file, "utf8"));
+  const errors: string[] = [];
+  for (const field of ["dependencies", "devDependencies", "optionalDependencies"]) {
+    for (const [name, version] of Object.entries(manifest[field] ?? {})) {
+      if (typeof version !== "string" || !EXACT_VERSION.test(version)) {
+        errors.push(
+          `spec-repos/${source}/package.json: ${name} is ${JSON.stringify(version)} — ` +
+            `name one exact version, for example "1.2.3"`,
+        );
+      }
+    }
+  }
+  return errors;
+};
+
+/** The actions of the mirror workflow that are not named by a commit. */
+const unpinnedActions = (): string[] => {
+  const workflow = readFileSync(join(STACK, "scaffold", "update-specs.yml"), "utf8");
+  return [...workflow.matchAll(/^\s*(?:- )?uses:\s*(\S+)/gm)]
+    .map(([, action]) => action!)
+    .filter((action) => !/@[0-9a-f]{40}$/.test(action))
+    .map(
+      (action) =>
+        `scaffold/update-specs.yml: ${action} is not named by a commit — ` +
+        `use the 40-character commit id, with the version in a comment`,
+    );
+};
+
 const check = () => {
   const errors: string[] = [];
   const covered = new Set(SPEC_REPOS.map((r) => r.package));
@@ -277,7 +316,9 @@ const check = () => {
         errors.push(`spec-repos/${sourceDir(specRepo)}/${from} is missing`);
       }
     }
+    errors.push(...unpinnedDependencies(sourceDir(specRepo)));
   }
+  errors.push(...unpinnedActions());
   for (const entry of readdirSync(join(STACK, "spec-repos")).sort()) {
     if (!sources.has(entry)) {
       errors.push(`spec-repos/${entry}/ has no SPEC_REPOS entry — the stack will not deploy it`);

@@ -3046,6 +3046,134 @@ export interface BetaMessage {
   /** Information about the container used in this request. This will be non-null if a container tool (e.g. code execution) was used. */
   container: BetaContainer | null;
 }
+export interface BetaMessageStartEvent {
+  message: BetaMessage;
+  type: string;
+}
+export interface BetaMessageDelta {
+  /** Information about the container used in this request. This will be non-null if a container tool (e.g. code execution) was used. */
+  container: BetaContainer | null;
+  /** Structured information about why model output stopped. This is `null` when the `stop_reason` has no additional detail to report. */
+  stop_details: BetaStopDetails | null;
+  stop_reason: BetaStopReason | null;
+  stop_sequence: string | null;
+}
+export type BetaMessageDeltaEventInputTransformationsList = Array<BetaInputTransformation>;
+export interface BetaMessageDeltaUsage {
+  /** The cumulative number of input tokens used to create the cache entry. */
+  cache_creation_input_tokens: number | null;
+  /** The cumulative number of input tokens read from the cache. */
+  cache_read_input_tokens: number | null;
+  /** Outcome of the `fallback_credit_token` presented on this request. Present on every response to a non-batch request that carried a `fallback_credit_token`, in either redemption mode; absent otherwise (batch items accept and ignore the token and carry no outcome object). */
+  fallback_credit: BetaFallbackCreditUsage | null;
+  /** The cumulative number of input tokens which were used. */
+  input_tokens: number | null;
+  iterations: BetaIterationsUsageList | null;
+  /** The cumulative number of output tokens which were used. */
+  output_tokens: number;
+  /** Breakdown of output tokens by category. `output_tokens` remains the inclusive, authoritative total used for billing. This object provides a read-only decomposition for observability -- for example, how many of the billed output tokens were spent on internal reasoning that may have been summarized before being returned to you. */
+  output_tokens_details: BetaOutputTokensDetails | null;
+  /** The number of server tool requests. */
+  server_tool_use: BetaServerToolUsage | null;
+}
+export interface BetaMessageDeltaEvent {
+  /** Information about context management strategies applied during the request */
+  context_management: BetaResponseContextManagement | null;
+  delta: BetaMessageDelta;
+  /** Changes the API made to the request's input before showing it to the model, and blocks that failed a binding check but were left unchanged: one entry per block, in request order. Two entry types today. `thinking_dropped` -- a `thinking`, `redacted_thinking` or `connector_text` block from the request's `messages` that was removed from the prompt instead of being shown to the model because it failed a binding check. `thinking_mismatch_allowed` -- a `thinking` or `redacted_thinking` block that failed the conversation check (the conversation before it differs from the one it was created in, or it carries no record of one on a model that requires it) and was shown to the model all the same, because that check is not enforced for this request. More entry types may be added over time; ignore types you do not recognize. Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present on every such response from a model that supports extended thinking, as `[]` when there is no entry to report; without the beta, blocks are removed or left in place all the same but nothing is reported. Removed blocks contribute nothing to `usage.input_tokens`; blocks left in place count as sent. When streaming, the array is final in `message_start`; the final `message_delta` event carries it only when a server-side model fallback happened mid-stream, in which case it holds the serving model's entries and replaces the one in `message_start`. */
+  input_transformations?: BetaMessageDeltaEventInputTransformationsList | null | undefined;
+  type: string;
+  /** Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For example, `output_tokens` will be non-zero, even for an empty string response from Claude. Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`. */
+  usage: BetaMessageDeltaUsage;
+}
+export type BetaMessageStopEvent = BetaAllThinkingTurns;
+export type BetaContentBlockStartEventContentBlock =
+  | BetaResponseTextBlock
+  | BetaResponseThinkingBlock
+  | BetaResponseRedactedThinkingBlock
+  | BetaResponseToolUseBlock
+  | BetaResponseServerToolUseBlock
+  | BetaResponseWebSearchToolResultBlock
+  | BetaResponseWebFetchToolResultBlock
+  | BetaResponseAdvisorToolResultBlock
+  | BetaResponseCodeExecutionToolResultBlock
+  | BetaResponseBashCodeExecutionToolResultBlock
+  | BetaResponseTextEditorCodeExecutionToolResultBlock
+  | BetaResponseToolSearchToolResultBlock
+  | BetaResponseMCPToolUseBlock
+  | BetaResponseMCPToolResultBlock
+  | BetaFileImageSource
+  | BetaResponseCompactionBlock
+  | BetaResponseFallbackBlock
+  | BetaResponseMCPToolListingBlock;
+export interface BetaContentBlockStartEvent {
+  content_block: BetaContentBlockStartEventContentBlock;
+  index: number;
+  type: string;
+}
+export interface BetaTextContentBlockDelta {
+  text: string;
+  type: string;
+}
+export interface BetaInputJsonContentBlockDelta {
+  partial_json: string;
+  type: string;
+}
+export type BetaCitationsDeltaCitation =
+  | BetaResponseCharLocationCitation
+  | BetaResponsePageLocationCitation
+  | BetaResponseContentBlockLocationCitation
+  | BetaRequestWebSearchResultLocationCitation
+  | BetaRequestSearchResultLocationCitation;
+export interface BetaCitationsDelta {
+  citation: BetaCitationsDeltaCitation;
+  type: string;
+}
+export interface BetaThinkingContentBlockDelta {
+  /** Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative. */
+  estimated_tokens: number | null;
+  /** The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive `thinking_delta` events to assemble the block's full `thinking` value. */
+  thinking: string;
+  type: string;
+}
+export interface BetaSignatureContentBlockDelta {
+  /** The `signature` for this thinking block: an opaque value used to verify that the block was generated by Claude when it is passed back to the API. Delivered in a `signature_delta` event just before the block's `content_block_stop` event. */
+  signature: string;
+  type: string;
+}
+export interface BetaCompactionContentBlockDelta {
+  content: string | null;
+  /** Opaque metadata from prior compaction, to be round-tripped verbatim */
+  encrypted_content: string | null;
+  type: string;
+}
+export type BetaContentBlockDeltaEventDelta =
+  | BetaTextContentBlockDelta
+  | BetaInputJsonContentBlockDelta
+  | BetaCitationsDelta
+  | BetaThinkingContentBlockDelta
+  | BetaSignatureContentBlockDelta
+  | BetaCompactionContentBlockDelta;
+export interface BetaContentBlockDeltaEvent {
+  delta: BetaContentBlockDeltaEventDelta;
+  index: number;
+  /** `true` when the response that returned the token already showed this output. */
+  replayed?: boolean | undefined;
+  type: string;
+}
+export interface BetaContentBlockStopEvent {
+  /** `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`. */
+  incomplete?: boolean | undefined;
+  index: number;
+  type: string;
+}
+export type BetaMessageStreamEvent =
+  | BetaMessageStartEvent
+  | BetaMessageDeltaEvent
+  | BetaAllThinkingTurns
+  | BetaContentBlockStartEvent
+  | BetaContentBlockDeltaEvent
+  | BetaContentBlockStopEvent;
 export type CreateMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your request will be combined into a single turn. Each input message must be an object with a `role` and `content`. You can specify a single `user`-role message, or you can include multiple `user` and `assistant` messages. If the final message uses the `assistant` role, the response content will continue immediately from the content in that message. This can be used to constrain part of the model's response. This is called prefill. On models that don't support prefill, creating a message that ends with a partial `assistant` response returns a 400 error. See [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported). Example with a single `user` message: ```json [{"role": "user", "content": "Hello, Claude"}] ``` Example with multiple conversational turns: ```json [ {"role": "user", "content": "Hello there."}, {"role": "assistant", "content": "Hi, I'm Claude. How can I help you?"}, {"role": "user", "content": "Can you explain LLMs in plain English?"}, ] ``` Example with a partially-filled response from Claude, for models that support prefill: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("}, ] ``` Each input message `content` may be either a single `string` or an array of content blocks, where each block has a specific `type`. Using a `string` for `content` is shorthand for an array of one content block of type `"text"`. The following input messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello, Claude"}]} ``` See [input examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). Note that if you want to include a [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role), you can use the top-level `system` parameter. There is a limit of 100,000 messages in a single request. */
 export type BetaCreateMessageParamsMessagesList = Array<BetaInputMessageUnion>;
@@ -3251,21 +3379,25 @@ export const countMessageTokens: API.OperationMethod<
 
 export type CreateMessageError = AnthropicOpError;
 /** Create a Message Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation. The Messages API can be used for either single queries or stateless multi-turn conversations. Learn more about the Messages API in our [user guide](https://platform.claude.com/docs/en/get-started) */
-export const createMessage: API.OperationMethod<
-  CreateMessageRequest,
+export const createMessage: API.StreamableOperationMethod<
+  Omit<CreateMessageRequest, "stream">,
   BetaMessage,
   CreateMessageError,
-  AnthropicOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  AnthropicOpContext,
+  BetaMessageStreamEvent
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<CreateMessageRequest>,
   output: __S(176, __c5, 16) as any as S.Schema<BetaMessage>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
+  framing: T.sse,
+  items: S.Unknown,
+  streamInput: { stream: true },
   telemetry: TELEMETRY,
   span: "CreateMessage",
-}));
+})) as any;
 
 export type CreateMessageBatchError = AnthropicOpError;
 /** Create a Message Batch Send a batch of Message creation requests. The Message Batches API can be used to process multiple Messages API requests at once. Once a Message Batch is created, it begins processing immediately. Batches can take up to 24 hours to complete. Learn more about the Message Batches API in our [user guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing) */

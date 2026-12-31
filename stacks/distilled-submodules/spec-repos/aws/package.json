@@ -11,12 +11,12 @@
     "check": "pnpm run tsc && pnpm run lint && pnpm run fmt:check"
   },
   "dependencies": {
-    "@distilled.cloud/aws": "^1.0.0-rc.18",
-    "@typescript/native-preview": "latest",
-    "effect": "^4.1.2"
+    "@distilled.cloud/aws": "1.0.0-rc.20",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "effect": "4.1.4"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "24.19.5",
     "oxfmt": "0.21.0",
     "oxlint": "1.36.0"
   },

@@ -1,0 +1,201 @@
+{
+  "description": "Creating and updating a credibility signal sends a JSON body, but the converted model has none: the docs show these bodies only in `curl` samples. Fields from the Microsoft Learn pages credibility-signal-v2 (Request Body Fields), activity-metrics (ActivityMetric Object) and articles (`offLinkedInDeliverables`, update only). The top-level fields stay optional: an update sends only what changes, and the pages disagree on whether `issuer` is required for `APP`. Not probed live.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2ActivityMetric",
+      "value": {
+        "type": "structure",
+        "members": {
+          "activityLabelKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "displayValue": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2ActivityMetricsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.linkedin#CredibilitySignalV2ActivityMetric"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2Article",
+      "value": {
+        "type": "structure",
+        "members": {
+          "articleUrl": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2OffLinkedInDeliverable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "article": {
+            "target": "com.linkedin#CredibilitySignalV2Article"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2OffLinkedInDeliverablesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.linkedin#CredibilitySignalV2OffLinkedInDeliverable"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateCredibilitySignalV2Request",
+      "value": {
+        "type": "structure",
+        "members": {
+          "entityType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The profile entity type. LinkedIn supports only `APP`."
+            }
+          },
+          "issuer": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The issuer value LinkedIn gave the partner."
+            }
+          },
+          "metadata": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A JSON-encoded string: `externalId` and `productVanityName`, and optionally `capabilityTemplateId`, `isTopUser` and `topUserPercentile`."
+            }
+          },
+          "activityMetrics": {
+            "target": "com.linkedin#CredibilitySignalV2ActivityMetricsList",
+            "traits": {
+              "smithy.api#documentation": "At most two metrics. On an update, the list replaces the stored one and an empty list clears it."
+            }
+          },
+          "username": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The member's username on the partner's platform. Needs `LinkedIn-Version` 202609 or later."
+            }
+          },
+          "userAccountUrl": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The URL of the member's account on the partner's platform. Needs `LinkedIn-Version` 202609 or later."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.linkedin#CreateCredibilitySignalV2/input/target",
+      "value": "com.linkedin#CreateCredibilitySignalV2Request"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/entityType",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The profile entity type. LinkedIn supports only `APP`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/issuer",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The issuer value LinkedIn gave the partner."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/metadata",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "A JSON-encoded string: `externalId` and `productVanityName`, and optionally `capabilityTemplateId`, `isTopUser` and `topUserPercentile`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/activityMetrics",
+      "value": {
+        "target": "com.linkedin#CredibilitySignalV2ActivityMetricsList",
+        "traits": {
+          "smithy.api#documentation": "At most two metrics. On an update, the list replaces the stored one and an empty list clears it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/username",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The member's username on the partner's platform. Needs `LinkedIn-Version` 202609 or later."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/userAccountUrl",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The URL of the member's account on the partner's platform. Needs `LinkedIn-Version` 202609 or later."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/offLinkedInDeliverables",
+      "value": {
+        "target": "com.linkedin#CredibilitySignalV2OffLinkedInDeliverablesList",
+        "traits": {
+          "smithy.api#documentation": "At most two articles, for approved partners. The list replaces the stored one and an empty list clears it. Needs `entityType` `APP` and `LinkedIn-Version` 202610 or 202611."
+        }
+      }
+    }
+  ]
+}
