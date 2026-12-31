@@ -16,12 +16,17 @@ import { messageEmission } from "@distilled.cloud/dev/codegen/messages";
 import { ERROR_MATCHERS_TRAIT, NULLABLE_TRAIT } from "@distilled.cloud/dev/codegen/openapi";
 import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
+const SENSITIVE_TRAIT = "smithy.api#sensitive";
+
 const spec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
   prelude: JSON_PRELUDE,
   tsPrelude: TS_JSON_PRELUDE,
   unionStyle: "untagged",
+  memberTraitPipes: {
+    [SENSITIVE_TRAIT]: "T.SensitiveValue",
+  },
   sourceNote:
     ".generated-specs (specs/spec-mirror-codex/specs/codex_app_server_protocol.schemas.json)",
   ...messageEmission({
