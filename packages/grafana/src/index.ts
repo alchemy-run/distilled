@@ -14,8 +14,15 @@
  */
 export * from "./credentials.ts";
 export * from "./errors.ts";
+export * as Namespace from "./namespace.ts";
 export * as T from "./traits.ts";
-export { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "./protocol.ts";
+export {
+  GrafanaApisProtocol,
+  GrafanaProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpError,
+  type GrafanaOpContext,
+} from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
 export * as Retry from "./retry.ts";
 export * as Services from "./services/index.ts";

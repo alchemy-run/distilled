@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -129,7 +133,7 @@ export interface TeamLBACRuleStatus {
 }
 export interface CreateTeamLBACRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -159,7 +163,7 @@ export interface TeamLBACRule {
 }
 export interface DeleteTeamLBACRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TeamLBACRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -275,7 +279,7 @@ export interface APIResourceList {
   resources: APIResourceListResourcesList;
 }
 export interface GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageRequest {
-  namespace: string;
+  namespace?: string | undefined;
 }
 export type GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageResponseCountsMap = {
   [key: string]: unknown | undefined;
@@ -286,7 +290,7 @@ export interface GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageResponse {
 export type GetDisplayMappingRequestKeyList = Array<string>;
 export interface GetDisplayMappingRequest {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** Display keys */
   key: GetDisplayMappingRequestKeyList;
 }
@@ -326,7 +330,7 @@ export interface DisplayList {
 }
 export interface GetTeamLBACRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TeamLBACRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -334,14 +338,14 @@ export interface GetTeamLBACRuleRequest {
 }
 export interface GetTeamLBACRuleForSubjectRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the GetTeamLBACRulesForSubjectRouteResponse */
   name: string;
 }
 export type GetTeamLBACRuleForSubjectResponse = string;
 export interface GetTeamLBACRuleForSubjectWithPathRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the GetTeamLBACRulesForSubjectRouteResponse */
   name: string;
   /** path to the resource */
@@ -457,7 +461,7 @@ export interface WhereNode {
 }
 export interface ListAuthInfoSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -525,7 +529,7 @@ export type ListExternalGroupMappingSearchV0alpha1RequestFieldsList = Array<stri
 export type ListExternalGroupMappingSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListExternalGroupMappingSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -549,7 +553,7 @@ export type ListGlobalRoleBindingSearchV0alpha1RequestFieldsList = Array<string>
 export type ListGlobalRoleBindingSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListGlobalRoleBindingSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -573,7 +577,7 @@ export type ListRoleBindingSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListRoleBindingSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListRoleBindingSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -597,7 +601,7 @@ export type ListRoleSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListRoleSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListRoleSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -621,7 +625,7 @@ export type ListServiceAccountSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListServiceAccountSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListServiceAccountSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -645,7 +649,7 @@ export type ListTeamBindingSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListTeamBindingSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListTeamBindingSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -666,7 +670,7 @@ export interface ListTeamBindingSearchV0alpha1Request {
 }
 export interface ListTeamLBACRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -698,7 +702,7 @@ export type ListTeamLBACRuleSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListTeamLBACRuleSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListTeamLBACRuleSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -722,7 +726,7 @@ export type ListTeamSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListTeamSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListTeamSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -746,7 +750,7 @@ export type ListUserSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListUserSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListUserSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -767,7 +771,7 @@ export interface ListUserSearchV0alpha1Request {
 }
 export interface ReplaceTeamLBACRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TeamLBACRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -789,7 +793,7 @@ export interface ReplaceTeamLBACRuleRequest {
 }
 export interface UpdateTeamLBACRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TeamLBACRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -803,7 +807,7 @@ export interface UpdateTeamLBACRuleRequest {
   /** Force is going to "force" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests. */
   force?: boolean | undefined;
 }
-export type CreateTeamLBACRuleError = GrafanaOpError;
+export type CreateTeamLBACRuleError = GrafanaApisOpError;
 /** create a TeamLBACRule */
 export const createTeamLBACRule: API.OperationMethod<
   CreateTeamLBACRuleRequest,
@@ -815,13 +819,13 @@ export const createTeamLBACRule: API.OperationMethod<
   output: __S(74, __c2, 10) as any as S.Schema<TeamLBACRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTeamLBACRule",
 }));
 
-export type DeleteTeamLBACRuleError = GrafanaOpError;
+export type DeleteTeamLBACRuleError = GrafanaApisOpError;
 /** delete a TeamLBACRule */
 export const deleteTeamLBACRule: API.OperationMethod<
   DeleteTeamLBACRuleRequest,
@@ -833,13 +837,13 @@ export const deleteTeamLBACRule: API.OperationMethod<
   output: __S(132, __c4, 4) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteTeamLBACRule",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
@@ -851,13 +855,13 @@ export const getAPIResources: API.OperationMethod<
   output: __S(515, __c16, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageError = GrafanaOpError;
+export type GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageError = GrafanaApisOpError;
 /** Service-only aggregate counts of stored TeamLBAC rules */
 export const getApisIamGrafanaAppV0alpha1NamespaceTeamlbacusage: API.OperationMethod<
   GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageRequest,
@@ -877,13 +881,13 @@ export const getApisIamGrafanaAppV0alpha1NamespaceTeamlbacusage: API.OperationMe
   ) as any as S.Schema<GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusage",
 }));
 
-export type GetDisplayMappingError = GrafanaOpError;
+export type GetDisplayMappingError = GrafanaApisOpError;
 /** Show user display information */
 export const getDisplayMapping: API.OperationMethod<
   GetDisplayMappingRequest,
@@ -895,13 +899,13 @@ export const getDisplayMapping: API.OperationMethod<
   output: __S(675, __c21, 3) as any as S.Schema<DisplayList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDisplayMapping",
 }));
 
-export type GetTeamLBACRuleError = GrafanaOpError;
+export type GetTeamLBACRuleError = GrafanaApisOpError;
 /** read the specified TeamLBACRule */
 export const getTeamLBACRule: API.OperationMethod<
   GetTeamLBACRuleRequest,
@@ -913,13 +917,13 @@ export const getTeamLBACRule: API.OperationMethod<
   output: __S(74, __c2, 10) as any as S.Schema<TeamLBACRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTeamLBACRule",
 }));
 
-export type GetTeamLBACRuleForSubjectError = GrafanaOpError;
+export type GetTeamLBACRuleForSubjectError = GrafanaApisOpError;
 /** connect GET requests to for-subject of TeamLBACRule */
 export const getTeamLBACRuleForSubject: API.OperationMethod<
   GetTeamLBACRuleForSubjectRequest,
@@ -931,13 +935,13 @@ export const getTeamLBACRuleForSubject: API.OperationMethod<
   output: __S(800, __c25, 0) as any as S.Schema<GetTeamLBACRuleForSubjectResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTeamLBACRuleForSubject",
 }));
 
-export type GetTeamLBACRuleForSubjectWithPathError = GrafanaOpError;
+export type GetTeamLBACRuleForSubjectWithPathError = GrafanaApisOpError;
 /** connect GET requests to for-subject of TeamLBACRule */
 export const getTeamLBACRuleForSubjectWithPath: API.OperationMethod<
   GetTeamLBACRuleForSubjectWithPathRequest,
@@ -949,13 +953,13 @@ export const getTeamLBACRuleForSubjectWithPath: API.OperationMethod<
   output: __S(800, __c25, 0) as any as S.Schema<GetTeamLBACRuleForSubjectWithPathResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTeamLBACRuleForSubjectWithPath",
 }));
 
-export type GetWhoAmIError = GrafanaOpError;
+export type GetWhoAmIError = GrafanaApisOpError;
 /** Show display information for the currently authenticated identity */
 export const getWhoAmI: API.OperationMethod<
   GetWhoAmIRequest,
@@ -967,13 +971,13 @@ export const getWhoAmI: API.OperationMethod<
   output: __S(865, __c27, 1) as any as S.Schema<CurrentUserInfo>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWhoAmI",
 }));
 
-export type ListAuthInfoSearchV0alpha1Error = GrafanaOpError;
+export type ListAuthInfoSearchV0alpha1Error = GrafanaApisOpError;
 /** Search AuthInfo resources in a namespace. */
 export const listAuthInfoSearchV0alpha1: API.OperationMethod<
   ListAuthInfoSearchV0alpha1Request,
@@ -985,13 +989,13 @@ export const listAuthInfoSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAuthInfoSearchV0alpha1",
 }));
 
-export type ListExternalGroupMappingSearchV0alpha1Error = GrafanaOpError;
+export type ListExternalGroupMappingSearchV0alpha1Error = GrafanaApisOpError;
 /** Search ExternalGroupMapping resources in a namespace. */
 export const listExternalGroupMappingSearchV0alpha1: API.OperationMethod<
   ListExternalGroupMappingSearchV0alpha1Request,
@@ -1003,13 +1007,13 @@ export const listExternalGroupMappingSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListExternalGroupMappingSearchV0alpha1",
 }));
 
-export type ListGlobalRoleBindingSearchV0alpha1Error = GrafanaOpError;
+export type ListGlobalRoleBindingSearchV0alpha1Error = GrafanaApisOpError;
 /** Search GlobalRoleBinding resources in a namespace. */
 export const listGlobalRoleBindingSearchV0alpha1: API.OperationMethod<
   ListGlobalRoleBindingSearchV0alpha1Request,
@@ -1021,13 +1025,13 @@ export const listGlobalRoleBindingSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListGlobalRoleBindingSearchV0alpha1",
 }));
 
-export type ListRoleBindingSearchV0alpha1Error = GrafanaOpError;
+export type ListRoleBindingSearchV0alpha1Error = GrafanaApisOpError;
 /** Search RoleBinding resources in a namespace. */
 export const listRoleBindingSearchV0alpha1: API.OperationMethod<
   ListRoleBindingSearchV0alpha1Request,
@@ -1039,13 +1043,13 @@ export const listRoleBindingSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRoleBindingSearchV0alpha1",
 }));
 
-export type ListRoleSearchV0alpha1Error = GrafanaOpError;
+export type ListRoleSearchV0alpha1Error = GrafanaApisOpError;
 /** Search Role resources in a namespace. */
 export const listRoleSearchV0alpha1: API.OperationMethod<
   ListRoleSearchV0alpha1Request,
@@ -1057,13 +1061,13 @@ export const listRoleSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRoleSearchV0alpha1",
 }));
 
-export type ListServiceAccountSearchV0alpha1Error = GrafanaOpError;
+export type ListServiceAccountSearchV0alpha1Error = GrafanaApisOpError;
 /** Search ServiceAccount resources in a namespace. */
 export const listServiceAccountSearchV0alpha1: API.OperationMethod<
   ListServiceAccountSearchV0alpha1Request,
@@ -1075,13 +1079,13 @@ export const listServiceAccountSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServiceAccountSearchV0alpha1",
 }));
 
-export type ListTeamBindingSearchV0alpha1Error = GrafanaOpError;
+export type ListTeamBindingSearchV0alpha1Error = GrafanaApisOpError;
 /** Search TeamBinding resources in a namespace. */
 export const listTeamBindingSearchV0alpha1: API.OperationMethod<
   ListTeamBindingSearchV0alpha1Request,
@@ -1093,13 +1097,13 @@ export const listTeamBindingSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTeamBindingSearchV0alpha1",
 }));
 
-export type ListTeamLBACRuleError = GrafanaOpError;
+export type ListTeamLBACRuleError = GrafanaApisOpError;
 /** list or watch objects of kind TeamLBACRule */
 export const listTeamLBACRule: API.OperationMethod<
   ListTeamLBACRuleRequest,
@@ -1111,13 +1115,13 @@ export const listTeamLBACRule: API.OperationMethod<
   output: __S(386, __c12, 2) as any as S.Schema<TeamLBACRuleList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTeamLBACRule",
 }));
 
-export type ListTeamLBACRuleSearchV0alpha1Error = GrafanaOpError;
+export type ListTeamLBACRuleSearchV0alpha1Error = GrafanaApisOpError;
 /** Search TeamLBACRule resources in a namespace. */
 export const listTeamLBACRuleSearchV0alpha1: API.OperationMethod<
   ListTeamLBACRuleSearchV0alpha1Request,
@@ -1129,13 +1133,13 @@ export const listTeamLBACRuleSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTeamLBACRuleSearchV0alpha1",
 }));
 
-export type ListTeamSearchV0alpha1Error = GrafanaOpError;
+export type ListTeamSearchV0alpha1Error = GrafanaApisOpError;
 /** Search Team resources in a namespace. */
 export const listTeamSearchV0alpha1: API.OperationMethod<
   ListTeamSearchV0alpha1Request,
@@ -1147,13 +1151,13 @@ export const listTeamSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTeamSearchV0alpha1",
 }));
 
-export type ListUserSearchV0alpha1Error = GrafanaOpError;
+export type ListUserSearchV0alpha1Error = GrafanaApisOpError;
 /** Search User resources in a namespace. */
 export const listUserSearchV0alpha1: API.OperationMethod<
   ListUserSearchV0alpha1Request,
@@ -1165,13 +1169,13 @@ export const listUserSearchV0alpha1: API.OperationMethod<
   output: __S(947, __c29, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUserSearchV0alpha1",
 }));
 
-export type ReplaceTeamLBACRuleError = GrafanaOpError;
+export type ReplaceTeamLBACRuleError = GrafanaApisOpError;
 /** replace the specified TeamLBACRule */
 export const replaceTeamLBACRule: API.OperationMethod<
   ReplaceTeamLBACRuleRequest,
@@ -1183,13 +1187,13 @@ export const replaceTeamLBACRule: API.OperationMethod<
   output: __S(74, __c2, 10) as any as S.Schema<TeamLBACRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceTeamLBACRule",
 }));
 
-export type UpdateTeamLBACRuleError = GrafanaOpError;
+export type UpdateTeamLBACRuleError = GrafanaApisOpError;
 /** partially update the specified TeamLBACRule */
 export const updateTeamLBACRule: API.OperationMethod<
   UpdateTeamLBACRuleRequest,
@@ -1201,7 +1205,7 @@ export const updateTeamLBACRule: API.OperationMethod<
   output: __S(74, __c2, 10) as any as S.Schema<TeamLBACRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateTeamLBACRule",
@@ -1213,7 +1217,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -1337,7 +1341,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1407,7 +1411,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1433,7 +1437,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1459,7 +1463,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1485,7 +1489,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1511,7 +1515,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1537,7 +1541,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1563,7 +1567,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -1598,7 +1602,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1624,7 +1628,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1650,7 +1654,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1712,7 +1716,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1738,7 +1742,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1760,7 +1764,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1788,7 +1792,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           key: __S(32, __c1, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
@@ -1838,7 +1842,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1856,7 +1860,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1881,7 +1885,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
         }).pipe(
@@ -1924,7 +1928,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),

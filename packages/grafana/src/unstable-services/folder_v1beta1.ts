@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -135,7 +139,7 @@ export interface FolderStatus {
 }
 export interface CreateFolderRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -165,7 +169,7 @@ export interface Folder {
 }
 export interface DeleteFolderRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Folder */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -282,7 +286,7 @@ export interface APIResourceList {
 }
 export interface GetFolderRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Folder */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -290,7 +294,7 @@ export interface GetFolderRequest {
 }
 export interface GetFolderAccessRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the FolderAccessInfo */
   name: string;
 }
@@ -311,7 +315,7 @@ export interface FolderAccessInfo {
 }
 export interface GetFolderChildrenRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the FolderList */
   name: string;
 }
@@ -326,7 +330,7 @@ export interface FolderList {
 }
 export interface GetFolderCountsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the DescendantCounts */
   name: string;
 }
@@ -345,7 +349,7 @@ export interface DescendantCounts {
 }
 export interface GetFolderParentsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the FolderInfoList */
   name: string;
 }
@@ -374,7 +378,7 @@ export interface FolderInfoList {
 }
 export interface GetFolderStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Folder */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -382,7 +386,7 @@ export interface GetFolderStatusRequest {
 }
 export interface ListFolderRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -420,7 +424,7 @@ export interface HybridSearchResource {
 export type ListFolderHybridSearchV1beta1RequestResourcesList = Array<HybridSearchResource>;
 export interface ListFolderHybridSearchV1beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Filters are ANDed together. Each field may appear once, with at most 1000 values across all filters. Embedding fields supply text only and do not make additional fields available for filtering. */
@@ -573,7 +577,7 @@ export interface WhereNode {
 }
 export interface ListFolderSearchV1beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -631,7 +635,7 @@ export interface SearchResults {
 }
 export interface ReplaceFolderRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Folder */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -653,7 +657,7 @@ export interface ReplaceFolderRequest {
 }
 export interface ReplaceFolderStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Folder */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -681,7 +685,7 @@ export type PatchType =
   | "application/apply-patch+yaml";
 export interface UpdateFolderRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Folder */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -709,7 +713,7 @@ export interface UpdateFolderRequest {
 }
 export interface UpdateFolderStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Folder */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -735,7 +739,7 @@ export interface UpdateFolderStatusRequest {
   spec?: T.MergePatch<FolderSpec> | undefined;
   status?: T.MergePatch<FolderStatus> | undefined;
 }
-export type CreateFolderError = GrafanaOpError;
+export type CreateFolderError = GrafanaApisOpError;
 /** create a Folder */
 export const createFolder: API.OperationMethod<
   CreateFolderRequest,
@@ -747,13 +751,13 @@ export const createFolder: API.OperationMethod<
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateFolder",
 }));
 
-export type DeleteFolderError = GrafanaOpError;
+export type DeleteFolderError = GrafanaApisOpError;
 /** delete a Folder */
 export const deleteFolder: API.OperationMethod<
   DeleteFolderRequest,
@@ -765,13 +769,13 @@ export const deleteFolder: API.OperationMethod<
   output: __S(132, __c4, 4) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteFolder",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
@@ -783,13 +787,13 @@ export const getAPIResources: API.OperationMethod<
   output: __S(419, __c13, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetFolderError = GrafanaOpError;
+export type GetFolderError = GrafanaApisOpError;
 /** read the specified Folder */
 export const getFolder: API.OperationMethod<
   GetFolderRequest,
@@ -801,13 +805,13 @@ export const getFolder: API.OperationMethod<
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFolder",
 }));
 
-export type GetFolderAccessError = GrafanaOpError;
+export type GetFolderAccessError = GrafanaApisOpError;
 /** connect GET requests to access of Folder */
 export const getFolderAccess: API.OperationMethod<
   GetFolderAccessRequest,
@@ -819,13 +823,13 @@ export const getFolderAccess: API.OperationMethod<
   output: __S(482, __c15, 2) as any as S.Schema<FolderAccessInfo>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFolderAccess",
 }));
 
-export type GetFolderChildrenError = GrafanaOpError;
+export type GetFolderChildrenError = GrafanaApisOpError;
 /** connect GET requests to children of Folder */
 export const getFolderChildren: API.OperationMethod<
   GetFolderChildrenRequest,
@@ -837,13 +841,13 @@ export const getFolderChildren: API.OperationMethod<
   output: __S(545, __c17, 1) as any as S.Schema<FolderList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFolderChildren",
 }));
 
-export type GetFolderCountsError = GrafanaOpError;
+export type GetFolderCountsError = GrafanaApisOpError;
 /** connect GET requests to counts of Folder */
 export const getFolderCounts: API.OperationMethod<
   GetFolderCountsRequest,
@@ -855,13 +859,13 @@ export const getFolderCounts: API.OperationMethod<
   output: __S(579, __c18, 3) as any as S.Schema<DescendantCounts>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFolderCounts",
 }));
 
-export type GetFolderParentsError = GrafanaOpError;
+export type GetFolderParentsError = GrafanaApisOpError;
 /** connect GET requests to parents of Folder */
 export const getFolderParents: API.OperationMethod<
   GetFolderParentsRequest,
@@ -873,13 +877,13 @@ export const getFolderParents: API.OperationMethod<
   output: __S(611, __c19, 3) as any as S.Schema<FolderInfoList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFolderParents",
 }));
 
-export type GetFolderStatusError = GrafanaOpError;
+export type GetFolderStatusError = GrafanaApisOpError;
 /** read status of the specified Folder */
 export const getFolderStatus: API.OperationMethod<
   GetFolderStatusRequest,
@@ -891,13 +895,13 @@ export const getFolderStatus: API.OperationMethod<
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFolderStatus",
 }));
 
-export type ListFolderError = GrafanaOpError;
+export type ListFolderError = GrafanaApisOpError;
 /** list objects of kind Folder */
 export const listFolder: API.OperationMethod<
   ListFolderRequest,
@@ -909,13 +913,13 @@ export const listFolder: API.OperationMethod<
   output: __S(545, __c17, 1) as any as S.Schema<FolderList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFolder",
 }));
 
-export type ListFolderHybridSearchV1beta1Error = GrafanaOpError;
+export type ListFolderHybridSearchV1beta1Error = GrafanaApisOpError;
 /** Hybrid lexical and semantic search for Folder resources in a namespace. Returns top-k results with opaque scores meaningful only for ordering within this response. No pagination, totals, sorting or facets. */
 export const listFolderHybridSearchV1beta1: API.OperationMethod<
   ListFolderHybridSearchV1beta1Request,
@@ -927,13 +931,13 @@ export const listFolderHybridSearchV1beta1: API.OperationMethod<
   output: __S(202, __c6, 10) as any as S.Schema<HybridSearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFolderHybridSearchV1beta1",
 }));
 
-export type ListFolderSearchV1beta1Error = GrafanaOpError;
+export type ListFolderSearchV1beta1Error = GrafanaApisOpError;
 /** Search Folder resources in a namespace. */
 export const listFolderSearchV1beta1: API.OperationMethod<
   ListFolderSearchV1beta1Request,
@@ -945,13 +949,13 @@ export const listFolderSearchV1beta1: API.OperationMethod<
   output: __S(276, __c8, 20) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFolderSearchV1beta1",
 }));
 
-export type ReplaceFolderError = GrafanaOpError;
+export type ReplaceFolderError = GrafanaApisOpError;
 /** replace the specified Folder */
 export const replaceFolder: API.OperationMethod<
   ReplaceFolderRequest,
@@ -963,13 +967,13 @@ export const replaceFolder: API.OperationMethod<
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceFolder",
 }));
 
-export type ReplaceFolderStatusError = GrafanaOpError;
+export type ReplaceFolderStatusError = GrafanaApisOpError;
 /** replace status of the specified Folder */
 export const replaceFolderStatus: API.OperationMethod<
   ReplaceFolderStatusRequest,
@@ -981,13 +985,13 @@ export const replaceFolderStatus: API.OperationMethod<
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceFolderStatus",
 }));
 
-export type UpdateFolderError = GrafanaOpError;
+export type UpdateFolderError = GrafanaApisOpError;
 /** partially update the specified Folder */
 export const updateFolder: API.OperationMethod<
   UpdateFolderRequest,
@@ -999,13 +1003,13 @@ export const updateFolder: API.OperationMethod<
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateFolder",
 }));
 
-export type UpdateFolderStatusError = GrafanaOpError;
+export type UpdateFolderStatusError = GrafanaApisOpError;
 /** partially update status of the specified Folder */
 export const updateFolderStatus: API.OperationMethod<
   UpdateFolderStatusRequest,
@@ -1017,7 +1021,7 @@ export const updateFolderStatus: API.OperationMethod<
   output: __S(105, __c3, 9) as any as S.Schema<Folder>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateFolderStatus",
@@ -1029,7 +1033,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -1160,7 +1164,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1248,7 +1252,7 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           filters: S.optional(__S(193, __c6, 1)),
           kind: S.optional(S.String),
@@ -1406,7 +1410,7 @@ function __c8(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1473,7 +1477,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1499,7 +1503,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1525,7 +1529,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1554,7 +1558,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1619,7 +1623,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1637,7 +1641,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1668,7 +1672,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1700,7 +1704,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1735,7 +1739,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1773,7 +1777,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1791,7 +1795,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),

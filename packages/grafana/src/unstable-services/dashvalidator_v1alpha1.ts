@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -26,7 +30,7 @@ const TELEMETRY = {
 
 export interface CreateCheckRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
 }
 export type CreateCheckResponseDatasourceResultsItemMissingMetricsList = Array<string>;
 export type CreateCheckResponseDatasourceResultsItemQueryBreakdownItemMissingMetricsList =
@@ -64,7 +68,7 @@ export interface CreateCheckResponse {
   /** Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds */
   kind: string;
 }
-export type CreateCheckError = GrafanaOpError;
+export type CreateCheckError = GrafanaApisOpError;
 export const createCheck: API.OperationMethod<
   CreateCheckRequest,
   CreateCheckResponse,
@@ -75,7 +79,7 @@ export const createCheck: API.OperationMethod<
   output: __S(6, __c0, 6) as any as S.Schema<CreateCheckResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCheck",
@@ -87,7 +91,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
         }).pipe(
           T.Http({
             method: "POST",

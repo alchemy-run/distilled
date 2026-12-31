@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -127,7 +131,7 @@ export interface PreferencesSpec {
 }
 export interface CreatePreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -155,7 +159,7 @@ export interface Preferences {
 }
 export interface DeletePreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Preferences */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -272,11 +276,11 @@ export interface APIResourceList {
 }
 export interface GetMergedPreferencesRequest {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
 }
 export interface GetPreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Preferences */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -284,7 +288,7 @@ export interface GetPreferencesRequest {
 }
 export interface ListPreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -313,7 +317,7 @@ export interface PreferencesList {
 }
 export interface ReplacePreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Preferences */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -340,7 +344,7 @@ export type PatchType =
   | "application/apply-patch+yaml";
 export interface UpdatePreferencesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Preferences */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -365,7 +369,7 @@ export interface UpdatePreferencesRequest {
   /** Spec is the spec of the Preferences */
   spec?: T.MergePatch<PreferencesSpec> | undefined;
 }
-export type CreatePreferencesError = GrafanaOpError;
+export type CreatePreferencesError = GrafanaApisOpError;
 /** create Preferences */
 export const createPreferences: API.OperationMethod<
   CreatePreferencesRequest,
@@ -377,13 +381,13 @@ export const createPreferences: API.OperationMethod<
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePreferences",
 }));
 
-export type DeletePreferencesError = GrafanaOpError;
+export type DeletePreferencesError = GrafanaApisOpError;
 /** delete Preferences */
 export const deletePreferences: API.OperationMethod<
   DeletePreferencesRequest,
@@ -395,13 +399,13 @@ export const deletePreferences: API.OperationMethod<
   output: __S(52, __c3, 4) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePreferences",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
@@ -413,13 +417,13 @@ export const getAPIResources: API.OperationMethod<
   output: __S(83, __c5, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetMergedPreferencesError = GrafanaOpError;
+export type GetMergedPreferencesError = GrafanaApisOpError;
 /** Get preferences for requester. This combines the user preferences with the team and global defaults */
 export const getMergedPreferences: API.OperationMethod<
   GetMergedPreferencesRequest,
@@ -431,13 +435,13 @@ export const getMergedPreferences: API.OperationMethod<
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMergedPreferences",
 }));
 
-export type GetPreferencesError = GrafanaOpError;
+export type GetPreferencesError = GrafanaApisOpError;
 /** read the specified Preferences */
 export const getPreferences: API.OperationMethod<
   GetPreferencesRequest,
@@ -449,13 +453,13 @@ export const getPreferences: API.OperationMethod<
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPreferences",
 }));
 
-export type ListPreferencesError = GrafanaOpError;
+export type ListPreferencesError = GrafanaApisOpError;
 /** list objects of kind Preferences */
 export const listPreferences: API.OperationMethod<
   ListPreferencesRequest,
@@ -467,13 +471,13 @@ export const listPreferences: API.OperationMethod<
   output: __S(130, __c8, 2) as any as S.Schema<PreferencesList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPreferences",
 }));
 
-export type ReplacePreferencesError = GrafanaOpError;
+export type ReplacePreferencesError = GrafanaApisOpError;
 /** replace the specified Preferences */
 export const replacePreferences: API.OperationMethod<
   ReplacePreferencesRequest,
@@ -485,13 +489,13 @@ export const replacePreferences: API.OperationMethod<
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplacePreferences",
 }));
 
-export type UpdatePreferencesError = GrafanaOpError;
+export type UpdatePreferencesError = GrafanaApisOpError;
 /** partially update the specified Preferences */
 export const updatePreferences: API.OperationMethod<
   UpdatePreferencesRequest,
@@ -503,7 +507,7 @@ export const updatePreferences: API.OperationMethod<
   output: __S(41, __c2, 9) as any as S.Schema<Preferences>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdatePreferences",
@@ -515,7 +519,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -632,7 +636,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -738,7 +742,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -754,7 +758,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -772,7 +776,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -807,7 +811,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -832,7 +836,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),

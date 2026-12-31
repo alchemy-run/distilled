@@ -4,13 +4,17 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -132,7 +136,7 @@ export interface PluginStatus {
 }
 export interface CreatePluginRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -160,7 +164,7 @@ export interface Plugin {
 }
 export interface DeletecollectionPluginRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -250,7 +254,7 @@ export interface Status {
 }
 export interface DeletePluginRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Plugin */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -311,7 +315,7 @@ export interface APIResourceList {
 }
 export interface GetMetaRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Meta */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -688,7 +692,7 @@ export interface Meta {
 }
 export interface GetMetaStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Meta */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -696,7 +700,7 @@ export interface GetMetaStatusRequest {
 }
 export interface GetPluginRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Plugin */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -704,7 +708,7 @@ export interface GetPluginRequest {
 }
 export interface GetPluginStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Plugin */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -712,7 +716,7 @@ export interface GetPluginStatusRequest {
 }
 export interface ListMetaRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** allowWatchBookmarks requests watch events with type "BOOKMARK". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored. */
   allowWatchBookmarks?: boolean | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -749,7 +753,7 @@ export interface MetaList {
 }
 export interface ListPluginRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -778,7 +782,7 @@ export interface PluginList {
 }
 export interface ReplaceMetaStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Meta */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -799,7 +803,7 @@ export interface ReplaceMetaStatusRequest {
 }
 export interface ReplacePluginRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Plugin */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -820,7 +824,7 @@ export interface ReplacePluginRequest {
 }
 export interface ReplacePluginStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Plugin */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -841,7 +845,7 @@ export interface ReplacePluginStatusRequest {
 }
 export interface UpdateMetaStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Meta */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -857,7 +861,7 @@ export interface UpdateMetaStatusRequest {
 }
 export interface UpdatePluginRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Plugin */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -873,7 +877,7 @@ export interface UpdatePluginRequest {
 }
 export interface UpdatePluginStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Plugin */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -887,7 +891,7 @@ export interface UpdatePluginStatusRequest {
   /** Force is going to "force" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests. */
   force?: boolean | undefined;
 }
-export type CreatePluginError = GrafanaOpError;
+export type CreatePluginError = GrafanaApisOpError;
 /** create a Plugin */
 export const createPlugin: API.OperationMethod<
   CreatePluginRequest,
@@ -899,13 +903,13 @@ export const createPlugin: API.OperationMethod<
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePlugin",
 }));
 
-export type DeletecollectionPluginError = GrafanaOpError;
+export type DeletecollectionPluginError = GrafanaApisOpError;
 /** delete collection of Plugin */
 export const deletecollectionPlugin: API.OperationMethod<
   DeletecollectionPluginRequest,
@@ -917,13 +921,13 @@ export const deletecollectionPlugin: API.OperationMethod<
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionPlugin",
 }));
 
-export type DeletePluginError = GrafanaOpError;
+export type DeletePluginError = GrafanaApisOpError;
 /** delete a Plugin */
 export const deletePlugin: API.OperationMethod<
   DeletePluginRequest,
@@ -935,13 +939,13 @@ export const deletePlugin: API.OperationMethod<
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePlugin",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
@@ -953,13 +957,13 @@ export const getAPIResources: API.OperationMethod<
   output: __S(451, __c14, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetMetaError = GrafanaOpError;
+export type GetMetaError = GrafanaApisOpError;
 /** read the specified Meta */
 export const getMeta: API.OperationMethod<GetMetaRequest, Meta, GetMetaError, GrafanaOpContext> =
   /*@__PURE__*/ API.make(() => ({
@@ -967,13 +971,13 @@ export const getMeta: API.OperationMethod<GetMetaRequest, Meta, GetMetaError, Gr
     output: __S(555, __c17, 11) as any as S.Schema<Meta>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetMeta",
   }));
 
-export type GetMetaStatusError = GrafanaOpError;
+export type GetMetaStatusError = GrafanaApisOpError;
 /** read status of the specified Meta */
 export const getMetaStatus: API.OperationMethod<
   GetMetaStatusRequest,
@@ -985,13 +989,13 @@ export const getMetaStatus: API.OperationMethod<
   output: __S(555, __c17, 11) as any as S.Schema<Meta>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMetaStatus",
 }));
 
-export type GetPluginError = GrafanaOpError;
+export type GetPluginError = GrafanaApisOpError;
 /** read the specified Plugin */
 export const getPlugin: API.OperationMethod<
   GetPluginRequest,
@@ -1003,13 +1007,13 @@ export const getPlugin: API.OperationMethod<
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPlugin",
 }));
 
-export type GetPluginStatusError = GrafanaOpError;
+export type GetPluginStatusError = GrafanaApisOpError;
 /** read status of the specified Plugin */
 export const getPluginStatus: API.OperationMethod<
   GetPluginStatusRequest,
@@ -1021,13 +1025,13 @@ export const getPluginStatus: API.OperationMethod<
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPluginStatus",
 }));
 
-export type ListMeta2Error = GrafanaOpError;
+export type ListMeta2Error = GrafanaApisOpError;
 /** list objects of kind Meta */
 export const listMeta2: API.OperationMethod<
   ListMetaRequest,
@@ -1039,13 +1043,13 @@ export const listMeta2: API.OperationMethod<
   output: __S(674, __c21, 2) as any as S.Schema<MetaList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMeta2",
 }));
 
-export type ListPluginError = GrafanaOpError;
+export type ListPluginError = GrafanaApisOpError;
 /** list or watch objects of kind Plugin */
 export const listPlugin: API.OperationMethod<
   ListPluginRequest,
@@ -1057,13 +1061,13 @@ export const listPlugin: API.OperationMethod<
   output: __S(706, __c22, 2) as any as S.Schema<PluginList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlugin",
 }));
 
-export type ReplaceMetaStatusError = GrafanaOpError;
+export type ReplaceMetaStatusError = GrafanaApisOpError;
 /** replace status of the specified Meta */
 export const replaceMetaStatus: API.OperationMethod<
   ReplaceMetaStatusRequest,
@@ -1075,13 +1079,13 @@ export const replaceMetaStatus: API.OperationMethod<
   output: __S(555, __c17, 11) as any as S.Schema<Meta>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceMetaStatus",
 }));
 
-export type ReplacePluginError = GrafanaOpError;
+export type ReplacePluginError = GrafanaApisOpError;
 /** replace the specified Plugin */
 export const replacePlugin: API.OperationMethod<
   ReplacePluginRequest,
@@ -1093,13 +1097,13 @@ export const replacePlugin: API.OperationMethod<
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplacePlugin",
 }));
 
-export type ReplacePluginStatusError = GrafanaOpError;
+export type ReplacePluginStatusError = GrafanaApisOpError;
 /** replace status of the specified Plugin */
 export const replacePluginStatus: API.OperationMethod<
   ReplacePluginStatusRequest,
@@ -1111,13 +1115,13 @@ export const replacePluginStatus: API.OperationMethod<
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplacePluginStatus",
 }));
 
-export type UpdateMetaStatusError = GrafanaOpError;
+export type UpdateMetaStatusError = GrafanaApisOpError;
 /** partially update status of the specified Meta */
 export const updateMetaStatus: API.OperationMethod<
   UpdateMetaStatusRequest,
@@ -1129,13 +1133,13 @@ export const updateMetaStatus: API.OperationMethod<
   output: __S(555, __c17, 11) as any as S.Schema<Meta>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateMetaStatus",
 }));
 
-export type UpdatePluginError = GrafanaOpError;
+export type UpdatePluginError = GrafanaApisOpError;
 /** partially update the specified Plugin */
 export const updatePlugin: API.OperationMethod<
   UpdatePluginRequest,
@@ -1147,13 +1151,13 @@ export const updatePlugin: API.OperationMethod<
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdatePlugin",
 }));
 
-export type UpdatePluginStatusError = GrafanaOpError;
+export type UpdatePluginStatusError = GrafanaApisOpError;
 /** partially update status of the specified Plugin */
 export const updatePluginStatus: API.OperationMethod<
   UpdatePluginStatusRequest,
@@ -1165,7 +1169,7 @@ export const updatePluginStatus: API.OperationMethod<
   output: __S(97, __c3, 1) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdatePluginStatus",
@@ -1177,7 +1181,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -1304,7 +1308,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1386,7 +1390,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1412,7 +1416,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1438,7 +1442,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1464,7 +1468,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1486,7 +1490,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1508,7 +1512,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1530,7 +1534,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1589,7 +1593,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1948,7 +1952,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1966,7 +1970,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1984,7 +1988,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2002,7 +2006,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           allowWatchBookmarks: S.optional(S.Boolean.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -2041,7 +2045,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),

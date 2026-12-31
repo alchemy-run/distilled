@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -129,7 +133,7 @@ export interface DummyStatus {
 }
 export interface CreateDummyRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -178,7 +182,7 @@ export type CreateNotificationqueryNotificationStatus = "firing" | "resolved";
 export type CreateNotificationqueryRequestType = "entries" | "counts" | "range_counts";
 export interface CreateNotificationqueryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** From is the starting timestamp for the query. */
   from?: string | undefined;
   /** GroupBy specifies how to aggregate counts queries. */
@@ -297,7 +301,7 @@ export interface CreateNotificationqueryResponse {
 }
 export interface CreateNotificationsqueryalertsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** From is the starting timestamp for the query. */
   from?: string | undefined;
   /** Limit is the maximum number of entries to return. */
@@ -331,7 +335,7 @@ export interface CreateNotificationsqueryalertsResponse {
 }
 export interface DeletecollectionDummyRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -421,7 +425,7 @@ export interface Status {
 }
 export interface DeleteDummyRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dummy */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -439,7 +443,7 @@ export interface DeleteDummyRequest {
 }
 export interface GetAlertstatehistoryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
 }
 export type GetAlertstatehistoryResponseBodyMap = { [key: string]: unknown | undefined };
 export interface GetAlertstatehistoryResponse {
@@ -490,7 +494,7 @@ export interface APIResourceList {
 }
 export interface GetDummyRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dummy */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -498,7 +502,7 @@ export interface GetDummyRequest {
 }
 export interface GetDummyStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dummy */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -506,7 +510,7 @@ export interface GetDummyStatusRequest {
 }
 export interface ListDummyRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -618,7 +622,7 @@ export interface WhereNode {
 }
 export interface ListDummySearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -683,7 +687,7 @@ export interface SearchResults {
 }
 export interface ReplaceDummyRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dummy */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -704,7 +708,7 @@ export interface ReplaceDummyRequest {
 }
 export interface ReplaceDummyStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dummy */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -731,7 +735,7 @@ export type PatchType =
   | "application/apply-patch+yaml";
 export interface UpdateDummyRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dummy */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -758,7 +762,7 @@ export interface UpdateDummyRequest {
 }
 export interface UpdateDummyStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Dummy */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -783,7 +787,7 @@ export interface UpdateDummyStatusRequest {
   spec?: T.MergePatch<DummySpec> | undefined;
   status?: T.MergePatch<DummyStatus> | undefined;
 }
-export type CreateDummyError = GrafanaOpError;
+export type CreateDummyError = GrafanaApisOpError;
 /** create a Dummy */
 export const createDummy: API.OperationMethod<
   CreateDummyRequest,
@@ -795,13 +799,13 @@ export const createDummy: API.OperationMethod<
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDummy",
 }));
 
-export type CreateNotificationqueryError = GrafanaOpError;
+export type CreateNotificationqueryError = GrafanaApisOpError;
 export const createNotificationquery: API.OperationMethod<
   CreateNotificationqueryRequest,
   CreateNotificationqueryResponse,
@@ -812,13 +816,13 @@ export const createNotificationquery: API.OperationMethod<
   output: __S(170, __c5, 10) as any as S.Schema<CreateNotificationqueryResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateNotificationquery",
 }));
 
-export type CreateNotificationsqueryalertsError = GrafanaOpError;
+export type CreateNotificationsqueryalertsError = GrafanaApisOpError;
 export const createNotificationsqueryalerts: API.OperationMethod<
   CreateNotificationsqueryalertsRequest,
   CreateNotificationsqueryalertsResponse,
@@ -829,13 +833,13 @@ export const createNotificationsqueryalerts: API.OperationMethod<
   output: __S(385, __c12, 1) as any as S.Schema<CreateNotificationsqueryalertsResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateNotificationsqueryalerts",
 }));
 
-export type DeletecollectionDummyError = GrafanaOpError;
+export type DeletecollectionDummyError = GrafanaApisOpError;
 /** delete collection of Dummy */
 export const deletecollectionDummy: API.OperationMethod<
   DeletecollectionDummyRequest,
@@ -847,13 +851,13 @@ export const deletecollectionDummy: API.OperationMethod<
   output: __S(451, __c14, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionDummy",
 }));
 
-export type DeleteDummyError = GrafanaOpError;
+export type DeleteDummyError = GrafanaApisOpError;
 /** delete a Dummy */
 export const deleteDummy: API.OperationMethod<
   DeleteDummyRequest,
@@ -865,13 +869,13 @@ export const deleteDummy: API.OperationMethod<
   output: __S(451, __c14, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDummy",
 }));
 
-export type GetAlertstatehistoryError = GrafanaOpError;
+export type GetAlertstatehistoryError = GrafanaApisOpError;
 export const getAlertstatehistory: API.OperationMethod<
   GetAlertstatehistoryRequest,
   GetAlertstatehistoryResponse,
@@ -882,13 +886,13 @@ export const getAlertstatehistory: API.OperationMethod<
   output: __S(545, __c17, 1) as any as S.Schema<GetAlertstatehistoryResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAlertstatehistory",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
@@ -900,13 +904,13 @@ export const getAPIResources: API.OperationMethod<
   output: __S(579, __c18, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetDummyError = GrafanaOpError;
+export type GetDummyError = GrafanaApisOpError;
 /** read the specified Dummy */
 export const getDummy: API.OperationMethod<
   GetDummyRequest,
@@ -918,13 +922,13 @@ export const getDummy: API.OperationMethod<
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDummy",
 }));
 
-export type GetDummyStatusError = GrafanaOpError;
+export type GetDummyStatusError = GrafanaApisOpError;
 /** read status of the specified Dummy */
 export const getDummyStatus: API.OperationMethod<
   GetDummyStatusRequest,
@@ -936,13 +940,13 @@ export const getDummyStatus: API.OperationMethod<
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDummyStatus",
 }));
 
-export type ListDummyError = GrafanaOpError;
+export type ListDummyError = GrafanaApisOpError;
 /** list or watch objects of kind Dummy */
 export const listDummy: API.OperationMethod<
   ListDummyRequest,
@@ -954,13 +958,13 @@ export const listDummy: API.OperationMethod<
   output: __S(674, __c21, 2) as any as S.Schema<DummyList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDummy",
 }));
 
-export type ListDummySearchV0alpha1Error = GrafanaOpError;
+export type ListDummySearchV0alpha1Error = GrafanaApisOpError;
 /** Search Dummy resources in a namespace. */
 export const listDummySearchV0alpha1: API.OperationMethod<
   ListDummySearchV0alpha1Request,
@@ -972,13 +976,13 @@ export const listDummySearchV0alpha1: API.OperationMethod<
   output: __S(244, __c7, 20) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDummySearchV0alpha1",
 }));
 
-export type ReplaceDummyError = GrafanaOpError;
+export type ReplaceDummyError = GrafanaApisOpError;
 /** replace the specified Dummy */
 export const replaceDummy: API.OperationMethod<
   ReplaceDummyRequest,
@@ -990,13 +994,13 @@ export const replaceDummy: API.OperationMethod<
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceDummy",
 }));
 
-export type ReplaceDummyStatusError = GrafanaOpError;
+export type ReplaceDummyStatusError = GrafanaApisOpError;
 /** replace status of the specified Dummy */
 export const replaceDummyStatus: API.OperationMethod<
   ReplaceDummyStatusRequest,
@@ -1008,13 +1012,13 @@ export const replaceDummyStatus: API.OperationMethod<
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceDummyStatus",
 }));
 
-export type UpdateDummyError = GrafanaOpError;
+export type UpdateDummyError = GrafanaApisOpError;
 /** partially update the specified Dummy */
 export const updateDummy: API.OperationMethod<
   UpdateDummyRequest,
@@ -1026,13 +1030,13 @@ export const updateDummy: API.OperationMethod<
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateDummy",
 }));
 
-export type UpdateDummyStatusError = GrafanaOpError;
+export type UpdateDummyStatusError = GrafanaApisOpError;
 /** partially update status of the specified Dummy */
 export const updateDummyStatus: API.OperationMethod<
   UpdateDummyStatusRequest,
@@ -1044,7 +1048,7 @@ export const updateDummyStatus: API.OperationMethod<
   output: __S(137, __c4, 9) as any as S.Schema<Dummy>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateDummyStatus",
@@ -1056,7 +1060,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -1206,7 +1210,7 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           from: S.optional(S.String),
           groupBy: S.optional(__S(160, __c5, 0)),
           groupLabels: S.optional(__S(162, __c5, 2)),
@@ -1387,7 +1391,7 @@ function __c7(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1461,7 +1465,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1487,7 +1491,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1513,7 +1517,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1542,7 +1546,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1571,7 +1575,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           from: S.optional(S.String),
           limit: S.optional(S.Number),
           to: S.optional(S.String),
@@ -1597,7 +1601,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1679,7 +1683,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1702,7 +1706,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1764,7 +1768,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1782,7 +1786,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1800,7 +1804,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),

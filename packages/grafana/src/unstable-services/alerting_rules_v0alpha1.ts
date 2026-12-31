@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -207,7 +211,7 @@ export interface AlertRuleStatus {
 }
 export interface CreateAlertRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -298,7 +302,7 @@ export interface ConfigStatus {
 }
 export interface CreateConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -386,7 +390,7 @@ export interface RecordingRuleStatus {
 }
 export interface CreateRecordingRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -451,7 +455,7 @@ export interface RuleSequenceStatus {
 }
 export interface CreateRuleSequenceRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -479,7 +483,7 @@ export interface RuleSequence {
 }
 export interface DeleteAlertRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the AlertRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -553,7 +557,7 @@ export interface Status {
 }
 export interface DeletecollectionAlertRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -587,7 +591,7 @@ export interface DeletecollectionAlertRuleRequest {
 }
 export interface DeletecollectionConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -621,7 +625,7 @@ export interface DeletecollectionConfigRequest {
 }
 export interface DeletecollectionRecordingRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -655,7 +659,7 @@ export interface DeletecollectionRecordingRuleRequest {
 }
 export interface DeletecollectionRuleSequenceRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -689,7 +693,7 @@ export interface DeletecollectionRuleSequenceRequest {
 }
 export interface DeleteConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -707,7 +711,7 @@ export interface DeleteConfigRequest {
 }
 export interface DeleteRecordingRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RecordingRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -725,7 +729,7 @@ export interface DeleteRecordingRuleRequest {
 }
 export interface DeleteRuleSequenceRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RuleSequence */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -743,7 +747,7 @@ export interface DeleteRuleSequenceRequest {
 }
 export interface GetAlertRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the AlertRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -751,7 +755,7 @@ export interface GetAlertRuleRequest {
 }
 export interface GetAlertRuleStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the AlertRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -802,7 +806,7 @@ export interface APIResourceList {
 }
 export interface GetConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -810,7 +814,7 @@ export interface GetConfigRequest {
 }
 export interface GetConfigStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -818,7 +822,7 @@ export interface GetConfigStatusRequest {
 }
 export interface GetHybridSearchAlertRulesRequest {
   /** namespace */
-  namespace: string;
+  namespace?: string | undefined;
   /** Filter by the stored folder UID */
   folder?: string | undefined;
   /** Maximum number of results (default 50) */
@@ -835,7 +839,7 @@ export interface GetHybridSearchAlertRulesRequest {
 export interface GetHybridSearchAlertRulesResponse {}
 export interface GetRecordingRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RecordingRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -843,7 +847,7 @@ export interface GetRecordingRuleRequest {
 }
 export interface GetRecordingRuleStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RecordingRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -851,7 +855,7 @@ export interface GetRecordingRuleStatusRequest {
 }
 export interface GetRuleSequenceRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RuleSequence */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -859,7 +863,7 @@ export interface GetRuleSequenceRequest {
 }
 export interface GetRuleSequenceStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RuleSequence */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -867,7 +871,7 @@ export interface GetRuleSequenceStatusRequest {
 }
 export interface ListAlertRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -981,7 +985,7 @@ export interface ListAlertRuleSearchRulesV0alpha1SearchWhereNode {
 }
 export interface ListAlertRuleSearchRulesV0alpha1Request {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   apiVersion?: string | undefined;
   /** Opaque token from the previous page. */
   continue?: string | undefined;
@@ -1124,7 +1128,7 @@ export interface WhereNode {
 }
 export interface ListAlertRuleSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1181,7 +1185,7 @@ export interface SearchResults {
 }
 export interface ListConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1213,7 +1217,7 @@ export type ListConfigSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListConfigSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListConfigSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1234,7 +1238,7 @@ export interface ListConfigSearchV0alpha1Request {
 }
 export interface ListRecordingRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1344,7 +1348,7 @@ export interface ListRecordingRuleSearchRulesV0alpha1SearchWhereNode {
 }
 export interface ListRecordingRuleSearchRulesV0alpha1Request {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   apiVersion?: string | undefined;
   /** Opaque token from the previous page. */
   continue?: string | undefined;
@@ -1408,7 +1412,7 @@ export type ListRecordingRuleSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListRecordingRuleSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListRecordingRuleSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1429,7 +1433,7 @@ export interface ListRecordingRuleSearchV0alpha1Request {
 }
 export interface ListRuleSequenceRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1461,7 +1465,7 @@ export type ListRuleSequenceSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListRuleSequenceSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListRuleSequenceSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1482,7 +1486,7 @@ export interface ListRuleSequenceSearchV0alpha1Request {
 }
 export interface ReplaceAlertRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the AlertRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1503,7 +1507,7 @@ export interface ReplaceAlertRuleRequest {
 }
 export interface ReplaceAlertRuleStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the AlertRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1524,7 +1528,7 @@ export interface ReplaceAlertRuleStatusRequest {
 }
 export interface ReplaceConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1545,7 +1549,7 @@ export interface ReplaceConfigRequest {
 }
 export interface ReplaceConfigStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1566,7 +1570,7 @@ export interface ReplaceConfigStatusRequest {
 }
 export interface ReplaceRecordingRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RecordingRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1587,7 +1591,7 @@ export interface ReplaceRecordingRuleRequest {
 }
 export interface ReplaceRecordingRuleStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RecordingRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1608,7 +1612,7 @@ export interface ReplaceRecordingRuleStatusRequest {
 }
 export interface ReplaceRuleSequenceRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RuleSequence */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1629,7 +1633,7 @@ export interface ReplaceRuleSequenceRequest {
 }
 export interface ReplaceRuleSequenceStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RuleSequence */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1656,7 +1660,7 @@ export type PatchType =
   | "application/apply-patch+yaml";
 export interface UpdateAlertRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the AlertRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1683,7 +1687,7 @@ export interface UpdateAlertRuleRequest {
 }
 export interface UpdateAlertRuleStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the AlertRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1710,7 +1714,7 @@ export interface UpdateAlertRuleStatusRequest {
 }
 export interface UpdateConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1737,7 +1741,7 @@ export interface UpdateConfigRequest {
 }
 export interface UpdateConfigStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1753,7 +1757,7 @@ export interface UpdateConfigStatusRequest {
 }
 export interface UpdateRecordingRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RecordingRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1780,7 +1784,7 @@ export interface UpdateRecordingRuleRequest {
 }
 export interface UpdateRecordingRuleStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RecordingRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1807,7 +1811,7 @@ export interface UpdateRecordingRuleStatusRequest {
 }
 export interface UpdateRuleSequenceRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RuleSequence */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1834,7 +1838,7 @@ export interface UpdateRuleSequenceRequest {
 }
 export interface UpdateRuleSequenceStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RuleSequence */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1859,7 +1863,7 @@ export interface UpdateRuleSequenceStatusRequest {
   spec?: T.MergePatch<RuleSequenceSpec> | undefined;
   status?: T.MergePatch<RuleSequenceStatus> | undefined;
 }
-export type CreateAlertRuleError = GrafanaOpError;
+export type CreateAlertRuleError = GrafanaApisOpError;
 /** create an AlertRule */
 export const createAlertRule: API.OperationMethod<
   CreateAlertRuleRequest,
@@ -1871,13 +1875,13 @@ export const createAlertRule: API.OperationMethod<
   output: __S(68, __c4, 4) as any as S.Schema<AlertRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAlertRule",
 }));
 
-export type CreateConfigError = GrafanaOpError;
+export type CreateConfigError = GrafanaApisOpError;
 /** create a Config */
 export const createConfig: API.OperationMethod<
   CreateConfigRequest,
@@ -1889,13 +1893,13 @@ export const createConfig: API.OperationMethod<
   output: __S(134, __c8, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateConfig",
 }));
 
-export type CreateRecordingRuleError = GrafanaOpError;
+export type CreateRecordingRuleError = GrafanaApisOpError;
 /** create a RecordingRule */
 export const createRecordingRule: API.OperationMethod<
   CreateRecordingRuleRequest,
@@ -1907,13 +1911,13 @@ export const createRecordingRule: API.OperationMethod<
   output: __S(322, __c20, 2) as any as S.Schema<RecordingRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRecordingRule",
 }));
 
-export type CreateRuleSequenceError = GrafanaOpError;
+export type CreateRuleSequenceError = GrafanaApisOpError;
 /** create a RuleSequence */
 export const createRuleSequence: API.OperationMethod<
   CreateRuleSequenceRequest,
@@ -1925,13 +1929,13 @@ export const createRuleSequence: API.OperationMethod<
   output: __S(564, __c35, 4) as any as S.Schema<RuleSequence>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRuleSequence",
 }));
 
-export type DeleteAlertRuleError = GrafanaOpError;
+export type DeleteAlertRuleError = GrafanaApisOpError;
 /** delete an AlertRule */
 export const deleteAlertRule: API.OperationMethod<
   DeleteAlertRuleRequest,
@@ -1943,13 +1947,13 @@ export const deleteAlertRule: API.OperationMethod<
   output: __S(755, __c47, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteAlertRule",
 }));
 
-export type DeletecollectionAlertRuleError = GrafanaOpError;
+export type DeletecollectionAlertRuleError = GrafanaApisOpError;
 /** delete collection of AlertRule */
 export const deletecollectionAlertRule: API.OperationMethod<
   DeletecollectionAlertRuleRequest,
@@ -1961,13 +1965,13 @@ export const deletecollectionAlertRule: API.OperationMethod<
   output: __S(755, __c47, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionAlertRule",
 }));
 
-export type DeletecollectionConfigError = GrafanaOpError;
+export type DeletecollectionConfigError = GrafanaApisOpError;
 /** delete collection of Config */
 export const deletecollectionConfig: API.OperationMethod<
   DeletecollectionConfigRequest,
@@ -1979,13 +1983,13 @@ export const deletecollectionConfig: API.OperationMethod<
   output: __S(755, __c47, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionConfig",
 }));
 
-export type DeletecollectionRecordingRuleError = GrafanaOpError;
+export type DeletecollectionRecordingRuleError = GrafanaApisOpError;
 /** delete collection of RecordingRule */
 export const deletecollectionRecordingRule: API.OperationMethod<
   DeletecollectionRecordingRuleRequest,
@@ -1997,13 +2001,13 @@ export const deletecollectionRecordingRule: API.OperationMethod<
   output: __S(755, __c47, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionRecordingRule",
 }));
 
-export type DeletecollectionRuleSequenceError = GrafanaOpError;
+export type DeletecollectionRuleSequenceError = GrafanaApisOpError;
 /** delete collection of RuleSequence */
 export const deletecollectionRuleSequence: API.OperationMethod<
   DeletecollectionRuleSequenceRequest,
@@ -2015,13 +2019,13 @@ export const deletecollectionRuleSequence: API.OperationMethod<
   output: __S(755, __c47, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionRuleSequence",
 }));
 
-export type DeleteConfigError = GrafanaOpError;
+export type DeleteConfigError = GrafanaApisOpError;
 /** delete a Config */
 export const deleteConfig: API.OperationMethod<
   DeleteConfigRequest,
@@ -2033,13 +2037,13 @@ export const deleteConfig: API.OperationMethod<
   output: __S(755, __c47, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteConfig",
 }));
 
-export type DeleteRecordingRuleError = GrafanaOpError;
+export type DeleteRecordingRuleError = GrafanaApisOpError;
 /** delete a RecordingRule */
 export const deleteRecordingRule: API.OperationMethod<
   DeleteRecordingRuleRequest,
@@ -2051,13 +2055,13 @@ export const deleteRecordingRule: API.OperationMethod<
   output: __S(755, __c47, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRecordingRule",
 }));
 
-export type DeleteRuleSequenceError = GrafanaOpError;
+export type DeleteRuleSequenceError = GrafanaApisOpError;
 /** delete a RuleSequence */
 export const deleteRuleSequence: API.OperationMethod<
   DeleteRuleSequenceRequest,
@@ -2069,13 +2073,13 @@ export const deleteRuleSequence: API.OperationMethod<
   output: __S(755, __c47, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRuleSequence",
 }));
 
-export type GetAlertRuleError = GrafanaOpError;
+export type GetAlertRuleError = GrafanaApisOpError;
 /** read the specified AlertRule */
 export const getAlertRule: API.OperationMethod<
   GetAlertRuleRequest,
@@ -2087,13 +2091,13 @@ export const getAlertRule: API.OperationMethod<
   output: __S(68, __c4, 4) as any as S.Schema<AlertRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAlertRule",
 }));
 
-export type GetAlertRuleStatusError = GrafanaOpError;
+export type GetAlertRuleStatusError = GrafanaApisOpError;
 /** read status of the specified AlertRule */
 export const getAlertRuleStatus: API.OperationMethod<
   GetAlertRuleStatusRequest,
@@ -2105,13 +2109,13 @@ export const getAlertRuleStatus: API.OperationMethod<
   output: __S(68, __c4, 4) as any as S.Schema<AlertRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAlertRuleStatus",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
@@ -2123,13 +2127,13 @@ export const getAPIResources: API.OperationMethod<
   output: __S(211, __c13, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetConfigError = GrafanaOpError;
+export type GetConfigError = GrafanaApisOpError;
 /** read the specified Config */
 export const getConfig: API.OperationMethod<
   GetConfigRequest,
@@ -2141,13 +2145,13 @@ export const getConfig: API.OperationMethod<
   output: __S(134, __c8, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetConfig",
 }));
 
-export type GetConfigStatusError = GrafanaOpError;
+export type GetConfigStatusError = GrafanaApisOpError;
 /** read status of the specified Config */
 export const getConfigStatus: API.OperationMethod<
   GetConfigStatusRequest,
@@ -2159,13 +2163,13 @@ export const getConfigStatus: API.OperationMethod<
   output: __S(134, __c8, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetConfigStatus",
 }));
 
-export type GetHybridSearchAlertRulesError = GrafanaOpError;
+export type GetHybridSearchAlertRulesError = GrafanaApisOpError;
 /** Experimental hybrid search for alert rules */
 export const getHybridSearchAlertRules: API.OperationMethod<
   GetHybridSearchAlertRulesRequest,
@@ -2177,13 +2181,13 @@ export const getHybridSearchAlertRules: API.OperationMethod<
   output: __S(257, __c16, 1) as any as S.Schema<GetHybridSearchAlertRulesResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHybridSearchAlertRules",
 }));
 
-export type GetRecordingRuleError = GrafanaOpError;
+export type GetRecordingRuleError = GrafanaApisOpError;
 /** read the specified RecordingRule */
 export const getRecordingRule: API.OperationMethod<
   GetRecordingRuleRequest,
@@ -2195,13 +2199,13 @@ export const getRecordingRule: API.OperationMethod<
   output: __S(322, __c20, 2) as any as S.Schema<RecordingRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRecordingRule",
 }));
 
-export type GetRecordingRuleStatusError = GrafanaOpError;
+export type GetRecordingRuleStatusError = GrafanaApisOpError;
 /** read status of the specified RecordingRule */
 export const getRecordingRuleStatus: API.OperationMethod<
   GetRecordingRuleStatusRequest,
@@ -2213,13 +2217,13 @@ export const getRecordingRuleStatus: API.OperationMethod<
   output: __S(322, __c20, 2) as any as S.Schema<RecordingRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRecordingRuleStatus",
 }));
 
-export type GetRuleSequenceError = GrafanaOpError;
+export type GetRuleSequenceError = GrafanaApisOpError;
 /** read the specified RuleSequence */
 export const getRuleSequence: API.OperationMethod<
   GetRuleSequenceRequest,
@@ -2231,13 +2235,13 @@ export const getRuleSequence: API.OperationMethod<
   output: __S(564, __c35, 4) as any as S.Schema<RuleSequence>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRuleSequence",
 }));
 
-export type GetRuleSequenceStatusError = GrafanaOpError;
+export type GetRuleSequenceStatusError = GrafanaApisOpError;
 /** read status of the specified RuleSequence */
 export const getRuleSequenceStatus: API.OperationMethod<
   GetRuleSequenceStatusRequest,
@@ -2249,13 +2253,13 @@ export const getRuleSequenceStatus: API.OperationMethod<
   output: __S(564, __c35, 4) as any as S.Schema<RuleSequence>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRuleSequenceStatus",
 }));
 
-export type ListAlertRuleError = GrafanaOpError;
+export type ListAlertRuleError = GrafanaApisOpError;
 /** list objects of kind AlertRule */
 export const listAlertRule: API.OperationMethod<
   ListAlertRuleRequest,
@@ -2267,13 +2271,13 @@ export const listAlertRule: API.OperationMethod<
   output: __S(370, __c23, 2) as any as S.Schema<AlertRuleList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAlertRule",
 }));
 
-export type ListAlertRuleSearchRulesV0alpha1Error = GrafanaOpError;
+export type ListAlertRuleSearchRulesV0alpha1Error = GrafanaApisOpError;
 export const listAlertRuleSearchRulesV0alpha1: API.OperationMethod<
   ListAlertRuleSearchRulesV0alpha1Request,
   ListAlertRuleSearchRulesV0alpha1Response,
@@ -2284,13 +2288,13 @@ export const listAlertRuleSearchRulesV0alpha1: API.OperationMethod<
   output: __S(422, __c26, 6) as any as S.Schema<ListAlertRuleSearchRulesV0alpha1Response>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAlertRuleSearchRulesV0alpha1",
 }));
 
-export type ListAlertRuleSearchV0alpha1Error = GrafanaOpError;
+export type ListAlertRuleSearchV0alpha1Error = GrafanaApisOpError;
 /** Search AlertRule resources in a namespace. */
 export const listAlertRuleSearchV0alpha1: API.OperationMethod<
   ListAlertRuleSearchV0alpha1Request,
@@ -2302,13 +2306,13 @@ export const listAlertRuleSearchV0alpha1: API.OperationMethod<
   output: __S(456, __c28, 8) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAlertRuleSearchV0alpha1",
 }));
 
-export type ListConfigError = GrafanaOpError;
+export type ListConfigError = GrafanaApisOpError;
 /** list or watch objects of kind Config */
 export const listConfig: API.OperationMethod<
   ListConfigRequest,
@@ -2320,13 +2324,13 @@ export const listConfig: API.OperationMethod<
   output: __S(466, __c29, 2) as any as S.Schema<ConfigList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConfig",
 }));
 
-export type ListConfigSearchV0alpha1Error = GrafanaOpError;
+export type ListConfigSearchV0alpha1Error = GrafanaApisOpError;
 /** Search Config resources in a namespace. */
 export const listConfigSearchV0alpha1: API.OperationMethod<
   ListConfigSearchV0alpha1Request,
@@ -2338,13 +2342,13 @@ export const listConfigSearchV0alpha1: API.OperationMethod<
   output: __S(456, __c28, 8) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConfigSearchV0alpha1",
 }));
 
-export type ListRecordingRuleError = GrafanaOpError;
+export type ListRecordingRuleError = GrafanaApisOpError;
 /** list objects of kind RecordingRule */
 export const listRecordingRule: API.OperationMethod<
   ListRecordingRuleRequest,
@@ -2356,13 +2360,13 @@ export const listRecordingRule: API.OperationMethod<
   output: __S(498, __c31, 2) as any as S.Schema<RecordingRuleList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRecordingRule",
 }));
 
-export type ListRecordingRuleSearchRulesV0alpha1Error = GrafanaOpError;
+export type ListRecordingRuleSearchRulesV0alpha1Error = GrafanaApisOpError;
 export const listRecordingRuleSearchRulesV0alpha1: API.OperationMethod<
   ListRecordingRuleSearchRulesV0alpha1Request,
   ListRecordingRuleSearchRulesV0alpha1Response,
@@ -2373,13 +2377,13 @@ export const listRecordingRuleSearchRulesV0alpha1: API.OperationMethod<
   output: __S(422, __c26, 6) as any as S.Schema<ListRecordingRuleSearchRulesV0alpha1Response>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRecordingRuleSearchRulesV0alpha1",
 }));
 
-export type ListRecordingRuleSearchV0alpha1Error = GrafanaOpError;
+export type ListRecordingRuleSearchV0alpha1Error = GrafanaApisOpError;
 /** Search RecordingRule resources in a namespace. */
 export const listRecordingRuleSearchV0alpha1: API.OperationMethod<
   ListRecordingRuleSearchV0alpha1Request,
@@ -2391,13 +2395,13 @@ export const listRecordingRuleSearchV0alpha1: API.OperationMethod<
   output: __S(456, __c28, 8) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRecordingRuleSearchV0alpha1",
 }));
 
-export type ListRuleSequenceError = GrafanaOpError;
+export type ListRuleSequenceError = GrafanaApisOpError;
 /** list or watch objects of kind RuleSequence */
 export const listRuleSequence: API.OperationMethod<
   ListRuleSequenceRequest,
@@ -2409,13 +2413,13 @@ export const listRuleSequence: API.OperationMethod<
   output: __S(578, __c36, 2) as any as S.Schema<RuleSequenceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRuleSequence",
 }));
 
-export type ListRuleSequenceSearchV0alpha1Error = GrafanaOpError;
+export type ListRuleSequenceSearchV0alpha1Error = GrafanaApisOpError;
 /** Search RuleSequence resources in a namespace. */
 export const listRuleSequenceSearchV0alpha1: API.OperationMethod<
   ListRuleSequenceSearchV0alpha1Request,
@@ -2427,13 +2431,13 @@ export const listRuleSequenceSearchV0alpha1: API.OperationMethod<
   output: __S(456, __c28, 8) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRuleSequenceSearchV0alpha1",
 }));
 
-export type ReplaceAlertRuleError = GrafanaOpError;
+export type ReplaceAlertRuleError = GrafanaApisOpError;
 /** replace the specified AlertRule */
 export const replaceAlertRule: API.OperationMethod<
   ReplaceAlertRuleRequest,
@@ -2445,13 +2449,13 @@ export const replaceAlertRule: API.OperationMethod<
   output: __S(68, __c4, 4) as any as S.Schema<AlertRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceAlertRule",
 }));
 
-export type ReplaceAlertRuleStatusError = GrafanaOpError;
+export type ReplaceAlertRuleStatusError = GrafanaApisOpError;
 /** replace status of the specified AlertRule */
 export const replaceAlertRuleStatus: API.OperationMethod<
   ReplaceAlertRuleStatusRequest,
@@ -2463,13 +2467,13 @@ export const replaceAlertRuleStatus: API.OperationMethod<
   output: __S(68, __c4, 4) as any as S.Schema<AlertRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceAlertRuleStatus",
 }));
 
-export type ReplaceConfigError = GrafanaOpError;
+export type ReplaceConfigError = GrafanaApisOpError;
 /** replace the specified Config */
 export const replaceConfig: API.OperationMethod<
   ReplaceConfigRequest,
@@ -2481,13 +2485,13 @@ export const replaceConfig: API.OperationMethod<
   output: __S(134, __c8, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceConfig",
 }));
 
-export type ReplaceConfigStatusError = GrafanaOpError;
+export type ReplaceConfigStatusError = GrafanaApisOpError;
 /** replace status of the specified Config */
 export const replaceConfigStatus: API.OperationMethod<
   ReplaceConfigStatusRequest,
@@ -2499,13 +2503,13 @@ export const replaceConfigStatus: API.OperationMethod<
   output: __S(134, __c8, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceConfigStatus",
 }));
 
-export type ReplaceRecordingRuleError = GrafanaOpError;
+export type ReplaceRecordingRuleError = GrafanaApisOpError;
 /** replace the specified RecordingRule */
 export const replaceRecordingRule: API.OperationMethod<
   ReplaceRecordingRuleRequest,
@@ -2517,13 +2521,13 @@ export const replaceRecordingRule: API.OperationMethod<
   output: __S(322, __c20, 2) as any as S.Schema<RecordingRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceRecordingRule",
 }));
 
-export type ReplaceRecordingRuleStatusError = GrafanaOpError;
+export type ReplaceRecordingRuleStatusError = GrafanaApisOpError;
 /** replace status of the specified RecordingRule */
 export const replaceRecordingRuleStatus: API.OperationMethod<
   ReplaceRecordingRuleStatusRequest,
@@ -2535,13 +2539,13 @@ export const replaceRecordingRuleStatus: API.OperationMethod<
   output: __S(322, __c20, 2) as any as S.Schema<RecordingRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceRecordingRuleStatus",
 }));
 
-export type ReplaceRuleSequenceError = GrafanaOpError;
+export type ReplaceRuleSequenceError = GrafanaApisOpError;
 /** replace the specified RuleSequence */
 export const replaceRuleSequence: API.OperationMethod<
   ReplaceRuleSequenceRequest,
@@ -2553,13 +2557,13 @@ export const replaceRuleSequence: API.OperationMethod<
   output: __S(564, __c35, 4) as any as S.Schema<RuleSequence>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceRuleSequence",
 }));
 
-export type ReplaceRuleSequenceStatusError = GrafanaOpError;
+export type ReplaceRuleSequenceStatusError = GrafanaApisOpError;
 /** replace status of the specified RuleSequence */
 export const replaceRuleSequenceStatus: API.OperationMethod<
   ReplaceRuleSequenceStatusRequest,
@@ -2571,13 +2575,13 @@ export const replaceRuleSequenceStatus: API.OperationMethod<
   output: __S(564, __c35, 4) as any as S.Schema<RuleSequence>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceRuleSequenceStatus",
 }));
 
-export type UpdateAlertRuleError = GrafanaOpError;
+export type UpdateAlertRuleError = GrafanaApisOpError;
 /** partially update the specified AlertRule */
 export const updateAlertRule: API.OperationMethod<
   UpdateAlertRuleRequest,
@@ -2589,13 +2593,13 @@ export const updateAlertRule: API.OperationMethod<
   output: __S(68, __c4, 4) as any as S.Schema<AlertRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateAlertRule",
 }));
 
-export type UpdateAlertRuleStatusError = GrafanaOpError;
+export type UpdateAlertRuleStatusError = GrafanaApisOpError;
 /** partially update status of the specified AlertRule */
 export const updateAlertRuleStatus: API.OperationMethod<
   UpdateAlertRuleStatusRequest,
@@ -2607,13 +2611,13 @@ export const updateAlertRuleStatus: API.OperationMethod<
   output: __S(68, __c4, 4) as any as S.Schema<AlertRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateAlertRuleStatus",
 }));
 
-export type UpdateConfigError = GrafanaOpError;
+export type UpdateConfigError = GrafanaApisOpError;
 /** partially update the specified Config */
 export const updateConfig: API.OperationMethod<
   UpdateConfigRequest,
@@ -2625,13 +2629,13 @@ export const updateConfig: API.OperationMethod<
   output: __S(134, __c8, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateConfig",
 }));
 
-export type UpdateConfigStatusError = GrafanaOpError;
+export type UpdateConfigStatusError = GrafanaApisOpError;
 /** partially update status of the specified Config */
 export const updateConfigStatus: API.OperationMethod<
   UpdateConfigStatusRequest,
@@ -2643,13 +2647,13 @@ export const updateConfigStatus: API.OperationMethod<
   output: __S(134, __c8, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateConfigStatus",
 }));
 
-export type UpdateRecordingRuleError = GrafanaOpError;
+export type UpdateRecordingRuleError = GrafanaApisOpError;
 /** partially update the specified RecordingRule */
 export const updateRecordingRule: API.OperationMethod<
   UpdateRecordingRuleRequest,
@@ -2661,13 +2665,13 @@ export const updateRecordingRule: API.OperationMethod<
   output: __S(322, __c20, 2) as any as S.Schema<RecordingRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateRecordingRule",
 }));
 
-export type UpdateRecordingRuleStatusError = GrafanaOpError;
+export type UpdateRecordingRuleStatusError = GrafanaApisOpError;
 /** partially update status of the specified RecordingRule */
 export const updateRecordingRuleStatus: API.OperationMethod<
   UpdateRecordingRuleStatusRequest,
@@ -2679,13 +2683,13 @@ export const updateRecordingRuleStatus: API.OperationMethod<
   output: __S(322, __c20, 2) as any as S.Schema<RecordingRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateRecordingRuleStatus",
 }));
 
-export type UpdateRuleSequenceError = GrafanaOpError;
+export type UpdateRuleSequenceError = GrafanaApisOpError;
 /** partially update the specified RuleSequence */
 export const updateRuleSequence: API.OperationMethod<
   UpdateRuleSequenceRequest,
@@ -2697,13 +2701,13 @@ export const updateRuleSequence: API.OperationMethod<
   output: __S(564, __c35, 4) as any as S.Schema<RuleSequence>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateRuleSequence",
 }));
 
-export type UpdateRuleSequenceStatusError = GrafanaOpError;
+export type UpdateRuleSequenceStatusError = GrafanaApisOpError;
 /** partially update status of the specified RuleSequence */
 export const updateRuleSequenceStatus: API.OperationMethod<
   UpdateRuleSequenceStatusRequest,
@@ -2715,7 +2719,7 @@ export const updateRuleSequenceStatus: API.OperationMethod<
   output: __S(564, __c35, 4) as any as S.Schema<RuleSequence>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateRuleSequenceStatus",
@@ -2727,7 +2731,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -2925,7 +2929,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -3009,7 +3013,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3032,7 +3036,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3055,7 +3059,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3073,7 +3077,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3127,7 +3131,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3145,7 +3149,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3163,7 +3167,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           folder: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           minRelevance: S.optional(S.String.pipe(T.Query())),
@@ -3189,7 +3193,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3207,7 +3211,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3225,7 +3229,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -3287,7 +3291,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3305,7 +3309,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3323,7 +3327,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3373,7 +3377,7 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3521,7 +3525,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3610,7 +3614,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3645,7 +3649,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3671,7 +3675,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3721,7 +3725,7 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3747,7 +3751,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3773,7 +3777,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -3835,7 +3839,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3870,7 +3874,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3896,7 +3900,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3922,7 +3926,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3948,7 +3952,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3974,7 +3978,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4000,7 +4004,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4026,7 +4030,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4052,7 +4056,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4078,7 +4082,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4104,7 +4108,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4178,7 +4182,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4207,7 +4211,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4236,7 +4240,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4265,7 +4269,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4287,7 +4291,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4316,7 +4320,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4345,7 +4349,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4374,7 +4378,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4403,7 +4407,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4434,7 +4438,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4465,7 +4469,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4496,7 +4500,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4527,7 +4531,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),

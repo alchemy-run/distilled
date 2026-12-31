@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -138,7 +142,7 @@ export interface ConfigStatus {
 }
 export interface CreateConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -186,7 +190,7 @@ export interface InhibitionRuleSpec {
 }
 export interface CreateInhibitionRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -227,7 +231,7 @@ export interface ReceiverSpec {
 }
 export interface CreateReceiverRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -253,7 +257,7 @@ export interface Receiver {
 }
 export interface CreateReceiverTestRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ResourceCallOptions */
   name: string;
 }
@@ -305,7 +309,7 @@ export interface RoutingTreeSpec {
 }
 export interface CreateRoutingTreeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -337,7 +341,7 @@ export interface TemplateGroupSpec {
 }
 export interface CreateTemplateGroupRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -385,7 +389,7 @@ export interface TimeIntervalSpec {
 }
 export interface CreateTimeIntervalRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -411,7 +415,7 @@ export interface TimeInterval {
 }
 export interface DeletecollectionConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -501,7 +505,7 @@ export interface Status {
 }
 export interface DeletecollectionInhibitionRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -535,7 +539,7 @@ export interface DeletecollectionInhibitionRuleRequest {
 }
 export interface DeletecollectionReceiverRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -569,7 +573,7 @@ export interface DeletecollectionReceiverRequest {
 }
 export interface DeletecollectionRoutingTreeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -603,7 +607,7 @@ export interface DeletecollectionRoutingTreeRequest {
 }
 export interface DeletecollectionTemplateGroupRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -637,7 +641,7 @@ export interface DeletecollectionTemplateGroupRequest {
 }
 export interface DeletecollectionTimeIntervalRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -671,7 +675,7 @@ export interface DeletecollectionTimeIntervalRequest {
 }
 export interface DeleteConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -689,7 +693,7 @@ export interface DeleteConfigRequest {
 }
 export interface DeleteInhibitionRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the InhibitionRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -707,7 +711,7 @@ export interface DeleteInhibitionRuleRequest {
 }
 export interface DeleteReceiverRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Receiver */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -725,7 +729,7 @@ export interface DeleteReceiverRequest {
 }
 export interface DeleteRoutingTreeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RoutingTree */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -743,7 +747,7 @@ export interface DeleteRoutingTreeRequest {
 }
 export interface DeleteTemplateGroupRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TemplateGroup */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -761,7 +765,7 @@ export interface DeleteTemplateGroupRequest {
 }
 export interface DeleteTimeIntervalRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TimeInterval */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -822,7 +826,7 @@ export interface APIResourceList {
 }
 export interface GetConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -830,7 +834,7 @@ export interface GetConfigRequest {
 }
 export interface GetConfigStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -838,7 +842,7 @@ export interface GetConfigStatusRequest {
 }
 export interface GetInhibitionRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the InhibitionRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -846,7 +850,7 @@ export interface GetInhibitionRuleRequest {
 }
 export interface GetIntegrationtypeschemasRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
 }
 export interface GetIntegrationtypeschemasIntegrationTypeSchemaResourceMetadata {
   name: string;
@@ -916,7 +920,7 @@ export interface GetIntegrationtypeschemasResponse {
 }
 export interface GetReceiverRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Receiver */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -924,7 +928,7 @@ export interface GetReceiverRequest {
 }
 export interface GetRoutingTreeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RoutingTree */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -932,7 +936,7 @@ export interface GetRoutingTreeRequest {
 }
 export interface GetTemplateGroupRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TemplateGroup */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -940,7 +944,7 @@ export interface GetTemplateGroupRequest {
 }
 export interface GetTimeIntervalRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TimeInterval */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -948,7 +952,7 @@ export interface GetTimeIntervalRequest {
 }
 export interface ListConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1060,7 +1064,7 @@ export interface WhereNode {
 }
 export interface ListConfigSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1125,7 +1129,7 @@ export interface SearchResults {
 }
 export interface ListInhibitionRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1157,7 +1161,7 @@ export type ListInhibitionRuleSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListInhibitionRuleSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListInhibitionRuleSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1178,7 +1182,7 @@ export interface ListInhibitionRuleSearchV0alpha1Request {
 }
 export interface ListReceiverRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1210,7 +1214,7 @@ export type ListReceiverSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListReceiverSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListReceiverSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1231,7 +1235,7 @@ export interface ListReceiverSearchV0alpha1Request {
 }
 export interface ListRoutingTreeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1263,7 +1267,7 @@ export type ListRoutingTreeSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListRoutingTreeSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListRoutingTreeSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1284,7 +1288,7 @@ export interface ListRoutingTreeSearchV0alpha1Request {
 }
 export interface ListTemplateGroupRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1316,7 +1320,7 @@ export type ListTemplateGroupSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListTemplateGroupSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListTemplateGroupSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1337,7 +1341,7 @@ export interface ListTemplateGroupSearchV0alpha1Request {
 }
 export interface ListTimeIntervalRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1369,7 +1373,7 @@ export type ListTimeIntervalSearchV0alpha1RequestFieldsList = Array<string>;
 export type ListTimeIntervalSearchV0alpha1RequestSortList = Array<SortField>;
 export interface ListTimeIntervalSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1390,7 +1394,7 @@ export interface ListTimeIntervalSearchV0alpha1Request {
 }
 export interface ReplaceConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1411,7 +1415,7 @@ export interface ReplaceConfigRequest {
 }
 export interface ReplaceConfigStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1432,7 +1436,7 @@ export interface ReplaceConfigStatusRequest {
 }
 export interface ReplaceInhibitionRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the InhibitionRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1452,7 +1456,7 @@ export interface ReplaceInhibitionRuleRequest {
 }
 export interface ReplaceReceiverRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Receiver */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1472,7 +1476,7 @@ export interface ReplaceReceiverRequest {
 }
 export interface ReplaceRoutingTreeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RoutingTree */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1492,7 +1496,7 @@ export interface ReplaceRoutingTreeRequest {
 }
 export interface ReplaceTemplateGroupRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TemplateGroup */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1512,7 +1516,7 @@ export interface ReplaceTemplateGroupRequest {
 }
 export interface ReplaceTimeIntervalRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TimeInterval */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1537,7 +1541,7 @@ export type PatchType =
   | "application/apply-patch+yaml";
 export interface UpdateConfigRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1564,7 +1568,7 @@ export interface UpdateConfigRequest {
 }
 export interface UpdateConfigStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Config */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1580,7 +1584,7 @@ export interface UpdateConfigStatusRequest {
 }
 export interface UpdateInhibitionRuleRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the InhibitionRule */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1606,7 +1610,7 @@ export interface UpdateInhibitionRuleRequest {
 }
 export interface UpdateReceiverRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Receiver */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1632,7 +1636,7 @@ export interface UpdateReceiverRequest {
 }
 export interface UpdateRoutingTreeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RoutingTree */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1658,7 +1662,7 @@ export interface UpdateRoutingTreeRequest {
 }
 export interface UpdateTemplateGroupRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TemplateGroup */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1684,7 +1688,7 @@ export interface UpdateTemplateGroupRequest {
 }
 export interface UpdateTimeIntervalRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the TimeInterval */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1708,7 +1712,7 @@ export interface UpdateTimeIntervalRequest {
   metadata?: T.MergePatch<ObjectMeta> | undefined;
   spec?: T.MergePatch<TimeIntervalSpec> | undefined;
 }
-export type CreateConfigError = GrafanaOpError;
+export type CreateConfigError = GrafanaApisOpError;
 /** create a Config */
 export const createConfig: API.OperationMethod<
   CreateConfigRequest,
@@ -1720,13 +1724,13 @@ export const createConfig: API.OperationMethod<
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateConfig",
 }));
 
-export type CreateInhibitionRuleError = GrafanaOpError;
+export type CreateInhibitionRuleError = GrafanaApisOpError;
 /** create an InhibitionRule */
 export const createInhibitionRule: API.OperationMethod<
   CreateInhibitionRuleRequest,
@@ -1738,13 +1742,13 @@ export const createInhibitionRule: API.OperationMethod<
   output: __S(193, __c6, 1) as any as S.Schema<InhibitionRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateInhibitionRule",
 }));
 
-export type CreateReceiverError = GrafanaOpError;
+export type CreateReceiverError = GrafanaApisOpError;
 /** create a Receiver */
 export const createReceiver: API.OperationMethod<
   CreateReceiverRequest,
@@ -1756,13 +1760,13 @@ export const createReceiver: API.OperationMethod<
   output: __S(644, __c20, 4) as any as S.Schema<Receiver>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateReceiver",
 }));
 
-export type CreateReceiverTestError = GrafanaOpError;
+export type CreateReceiverTestError = GrafanaApisOpError;
 /** connect POST requests to test of Receiver */
 export const createReceiverTest: API.OperationMethod<
   CreateReceiverTestRequest,
@@ -1774,13 +1778,13 @@ export const createReceiverTest: API.OperationMethod<
   output: __S(1025, __c32, 1) as any as S.Schema<CreateReceiverIntegrationTestResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateReceiverTest",
 }));
 
-export type CreateRoutingTreeError = GrafanaOpError;
+export type CreateRoutingTreeError = GrafanaApisOpError;
 /** create a RoutingTree */
 export const createRoutingTree: API.OperationMethod<
   CreateRoutingTreeRequest,
@@ -1792,13 +1796,13 @@ export const createRoutingTree: API.OperationMethod<
   output: __S(1413, __c44, 5) as any as S.Schema<RoutingTree>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRoutingTree",
 }));
 
-export type CreateTemplateGroupError = GrafanaOpError;
+export type CreateTemplateGroupError = GrafanaApisOpError;
 /** create a TemplateGroup */
 export const createTemplateGroup: API.OperationMethod<
   CreateTemplateGroupRequest,
@@ -1810,13 +1814,13 @@ export const createTemplateGroup: API.OperationMethod<
   output: __S(1793, __c56, 1) as any as S.Schema<TemplateGroup>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTemplateGroup",
 }));
 
-export type CreateTimeIntervalError = GrafanaOpError;
+export type CreateTimeIntervalError = GrafanaApisOpError;
 /** create a TimeInterval */
 export const createTimeInterval: API.OperationMethod<
   CreateTimeIntervalRequest,
@@ -1828,13 +1832,13 @@ export const createTimeInterval: API.OperationMethod<
   output: __S(1989, __c62, 5) as any as S.Schema<TimeInterval>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTimeInterval",
 }));
 
-export type DeletecollectionConfigError = GrafanaOpError;
+export type DeletecollectionConfigError = GrafanaApisOpError;
 /** delete collection of Config */
 export const deletecollectionConfig: API.OperationMethod<
   DeletecollectionConfigRequest,
@@ -1846,13 +1850,13 @@ export const deletecollectionConfig: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionConfig",
 }));
 
-export type DeletecollectionInhibitionRuleError = GrafanaOpError;
+export type DeletecollectionInhibitionRuleError = GrafanaApisOpError;
 /** delete collection of InhibitionRule */
 export const deletecollectionInhibitionRule: API.OperationMethod<
   DeletecollectionInhibitionRuleRequest,
@@ -1864,13 +1868,13 @@ export const deletecollectionInhibitionRule: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionInhibitionRule",
 }));
 
-export type DeletecollectionReceiverError = GrafanaOpError;
+export type DeletecollectionReceiverError = GrafanaApisOpError;
 /** delete collection of Receiver */
 export const deletecollectionReceiver: API.OperationMethod<
   DeletecollectionReceiverRequest,
@@ -1882,13 +1886,13 @@ export const deletecollectionReceiver: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionReceiver",
 }));
 
-export type DeletecollectionRoutingTreeError = GrafanaOpError;
+export type DeletecollectionRoutingTreeError = GrafanaApisOpError;
 /** delete collection of RoutingTree */
 export const deletecollectionRoutingTree: API.OperationMethod<
   DeletecollectionRoutingTreeRequest,
@@ -1900,13 +1904,13 @@ export const deletecollectionRoutingTree: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionRoutingTree",
 }));
 
-export type DeletecollectionTemplateGroupError = GrafanaOpError;
+export type DeletecollectionTemplateGroupError = GrafanaApisOpError;
 /** delete collection of TemplateGroup */
 export const deletecollectionTemplateGroup: API.OperationMethod<
   DeletecollectionTemplateGroupRequest,
@@ -1918,13 +1922,13 @@ export const deletecollectionTemplateGroup: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionTemplateGroup",
 }));
 
-export type DeletecollectionTimeIntervalError = GrafanaOpError;
+export type DeletecollectionTimeIntervalError = GrafanaApisOpError;
 /** delete collection of TimeInterval */
 export const deletecollectionTimeInterval: API.OperationMethod<
   DeletecollectionTimeIntervalRequest,
@@ -1936,13 +1940,13 @@ export const deletecollectionTimeInterval: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionTimeInterval",
 }));
 
-export type DeleteConfigError = GrafanaOpError;
+export type DeleteConfigError = GrafanaApisOpError;
 /** delete a Config */
 export const deleteConfig: API.OperationMethod<
   DeleteConfigRequest,
@@ -1954,13 +1958,13 @@ export const deleteConfig: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteConfig",
 }));
 
-export type DeleteInhibitionRuleError = GrafanaOpError;
+export type DeleteInhibitionRuleError = GrafanaApisOpError;
 /** delete an InhibitionRule */
 export const deleteInhibitionRule: API.OperationMethod<
   DeleteInhibitionRuleRequest,
@@ -1972,13 +1976,13 @@ export const deleteInhibitionRule: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteInhibitionRule",
 }));
 
-export type DeleteReceiverError = GrafanaOpError;
+export type DeleteReceiverError = GrafanaApisOpError;
 /** delete a Receiver */
 export const deleteReceiver: API.OperationMethod<
   DeleteReceiverRequest,
@@ -1990,13 +1994,13 @@ export const deleteReceiver: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteReceiver",
 }));
 
-export type DeleteRoutingTreeError = GrafanaOpError;
+export type DeleteRoutingTreeError = GrafanaApisOpError;
 /** delete a RoutingTree */
 export const deleteRoutingTree: API.OperationMethod<
   DeleteRoutingTreeRequest,
@@ -2008,13 +2012,13 @@ export const deleteRoutingTree: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRoutingTree",
 }));
 
-export type DeleteTemplateGroupError = GrafanaOpError;
+export type DeleteTemplateGroupError = GrafanaApisOpError;
 /** delete a TemplateGroup */
 export const deleteTemplateGroup: API.OperationMethod<
   DeleteTemplateGroupRequest,
@@ -2026,13 +2030,13 @@ export const deleteTemplateGroup: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteTemplateGroup",
 }));
 
-export type DeleteTimeIntervalError = GrafanaOpError;
+export type DeleteTimeIntervalError = GrafanaApisOpError;
 /** delete a TimeInterval */
 export const deleteTimeInterval: API.OperationMethod<
   DeleteTimeIntervalRequest,
@@ -2044,13 +2048,13 @@ export const deleteTimeInterval: API.OperationMethod<
   output: __S(2051, __c64, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteTimeInterval",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
@@ -2062,13 +2066,13 @@ export const getAPIResources: API.OperationMethod<
   output: __S(547, __c17, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetConfigError = GrafanaOpError;
+export type GetConfigError = GrafanaApisOpError;
 /** read the specified Config */
 export const getConfig: API.OperationMethod<
   GetConfigRequest,
@@ -2080,13 +2084,13 @@ export const getConfig: API.OperationMethod<
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetConfig",
 }));
 
-export type GetConfigStatusError = GrafanaOpError;
+export type GetConfigStatusError = GrafanaApisOpError;
 /** read status of the specified Config */
 export const getConfigStatus: API.OperationMethod<
   GetConfigStatusRequest,
@@ -2098,13 +2102,13 @@ export const getConfigStatus: API.OperationMethod<
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetConfigStatus",
 }));
 
-export type GetInhibitionRuleError = GrafanaOpError;
+export type GetInhibitionRuleError = GrafanaApisOpError;
 /** read the specified InhibitionRule */
 export const getInhibitionRule: API.OperationMethod<
   GetInhibitionRuleRequest,
@@ -2116,13 +2120,13 @@ export const getInhibitionRule: API.OperationMethod<
   output: __S(193, __c6, 1) as any as S.Schema<InhibitionRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInhibitionRule",
 }));
 
-export type GetIntegrationtypeschemasError = GrafanaOpError;
+export type GetIntegrationtypeschemasError = GrafanaApisOpError;
 export const getIntegrationtypeschemas: API.OperationMethod<
   GetIntegrationtypeschemasRequest,
   GetIntegrationtypeschemasResponse,
@@ -2133,13 +2137,13 @@ export const getIntegrationtypeschemas: API.OperationMethod<
   output: __S(781, __c24, 13) as any as S.Schema<GetIntegrationtypeschemasResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetIntegrationtypeschemas",
 }));
 
-export type GetReceiverError = GrafanaOpError;
+export type GetReceiverError = GrafanaApisOpError;
 /** read the specified Receiver */
 export const getReceiver: API.OperationMethod<
   GetReceiverRequest,
@@ -2151,13 +2155,13 @@ export const getReceiver: API.OperationMethod<
   output: __S(644, __c20, 4) as any as S.Schema<Receiver>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetReceiver",
 }));
 
-export type GetRoutingTreeError = GrafanaOpError;
+export type GetRoutingTreeError = GrafanaApisOpError;
 /** read the specified RoutingTree */
 export const getRoutingTree: API.OperationMethod<
   GetRoutingTreeRequest,
@@ -2169,13 +2173,13 @@ export const getRoutingTree: API.OperationMethod<
   output: __S(1413, __c44, 5) as any as S.Schema<RoutingTree>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRoutingTree",
 }));
 
-export type GetTemplateGroupError = GrafanaOpError;
+export type GetTemplateGroupError = GrafanaApisOpError;
 /** read the specified TemplateGroup */
 export const getTemplateGroup: API.OperationMethod<
   GetTemplateGroupRequest,
@@ -2187,13 +2191,13 @@ export const getTemplateGroup: API.OperationMethod<
   output: __S(1793, __c56, 1) as any as S.Schema<TemplateGroup>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTemplateGroup",
 }));
 
-export type GetTimeIntervalError = GrafanaOpError;
+export type GetTimeIntervalError = GrafanaApisOpError;
 /** read the specified TimeInterval */
 export const getTimeInterval: API.OperationMethod<
   GetTimeIntervalRequest,
@@ -2205,13 +2209,13 @@ export const getTimeInterval: API.OperationMethod<
   output: __S(1989, __c62, 5) as any as S.Schema<TimeInterval>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTimeInterval",
 }));
 
-export type ListConfigError = GrafanaOpError;
+export type ListConfigError = GrafanaApisOpError;
 /** list or watch objects of kind Config */
 export const listConfig: API.OperationMethod<
   ListConfigRequest,
@@ -2223,13 +2227,13 @@ export const listConfig: API.OperationMethod<
   output: __S(930, __c29, 2) as any as S.Schema<ConfigList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConfig",
 }));
 
-export type ListConfigSearchV0alpha1Error = GrafanaOpError;
+export type ListConfigSearchV0alpha1Error = GrafanaApisOpError;
 /** Search Config resources in a namespace. */
 export const listConfigSearchV0alpha1: API.OperationMethod<
   ListConfigSearchV0alpha1Request,
@@ -2241,13 +2245,13 @@ export const listConfigSearchV0alpha1: API.OperationMethod<
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConfigSearchV0alpha1",
 }));
 
-export type ListInhibitionRuleError = GrafanaOpError;
+export type ListInhibitionRuleError = GrafanaApisOpError;
 /** list objects of kind InhibitionRule */
 export const listInhibitionRule: API.OperationMethod<
   ListInhibitionRuleRequest,
@@ -2259,13 +2263,13 @@ export const listInhibitionRule: API.OperationMethod<
   output: __S(1058, __c33, 2) as any as S.Schema<InhibitionRuleList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListInhibitionRule",
 }));
 
-export type ListInhibitionRuleSearchV0alpha1Error = GrafanaOpError;
+export type ListInhibitionRuleSearchV0alpha1Error = GrafanaApisOpError;
 /** Search InhibitionRule resources in a namespace. */
 export const listInhibitionRuleSearchV0alpha1: API.OperationMethod<
   ListInhibitionRuleSearchV0alpha1Request,
@@ -2277,13 +2281,13 @@ export const listInhibitionRuleSearchV0alpha1: API.OperationMethod<
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListInhibitionRuleSearchV0alpha1",
 }));
 
-export type ListReceiverError = GrafanaOpError;
+export type ListReceiverError = GrafanaApisOpError;
 /** list objects of kind Receiver */
 export const listReceiver: API.OperationMethod<
   ListReceiverRequest,
@@ -2295,13 +2299,13 @@ export const listReceiver: API.OperationMethod<
   output: __S(1122, __c35, 2) as any as S.Schema<ReceiverList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListReceiver",
 }));
 
-export type ListReceiverSearchV0alpha1Error = GrafanaOpError;
+export type ListReceiverSearchV0alpha1Error = GrafanaApisOpError;
 /** Search Receiver resources in a namespace. */
 export const listReceiverSearchV0alpha1: API.OperationMethod<
   ListReceiverSearchV0alpha1Request,
@@ -2313,13 +2317,13 @@ export const listReceiverSearchV0alpha1: API.OperationMethod<
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListReceiverSearchV0alpha1",
 }));
 
-export type ListRoutingTreeError = GrafanaOpError;
+export type ListRoutingTreeError = GrafanaApisOpError;
 /** list objects of kind RoutingTree */
 export const listRoutingTree: API.OperationMethod<
   ListRoutingTreeRequest,
@@ -2331,13 +2335,13 @@ export const listRoutingTree: API.OperationMethod<
   output: __S(1186, __c37, 2) as any as S.Schema<RoutingTreeList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRoutingTree",
 }));
 
-export type ListRoutingTreeSearchV0alpha1Error = GrafanaOpError;
+export type ListRoutingTreeSearchV0alpha1Error = GrafanaApisOpError;
 /** Search RoutingTree resources in a namespace. */
 export const listRoutingTreeSearchV0alpha1: API.OperationMethod<
   ListRoutingTreeSearchV0alpha1Request,
@@ -2349,13 +2353,13 @@ export const listRoutingTreeSearchV0alpha1: API.OperationMethod<
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRoutingTreeSearchV0alpha1",
 }));
 
-export type ListTemplateGroupError = GrafanaOpError;
+export type ListTemplateGroupError = GrafanaApisOpError;
 /** list objects of kind TemplateGroup */
 export const listTemplateGroup: API.OperationMethod<
   ListTemplateGroupRequest,
@@ -2367,13 +2371,13 @@ export const listTemplateGroup: API.OperationMethod<
   output: __S(1250, __c39, 2) as any as S.Schema<TemplateGroupList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTemplateGroup",
 }));
 
-export type ListTemplateGroupSearchV0alpha1Error = GrafanaOpError;
+export type ListTemplateGroupSearchV0alpha1Error = GrafanaApisOpError;
 /** Search TemplateGroup resources in a namespace. */
 export const listTemplateGroupSearchV0alpha1: API.OperationMethod<
   ListTemplateGroupSearchV0alpha1Request,
@@ -2385,13 +2389,13 @@ export const listTemplateGroupSearchV0alpha1: API.OperationMethod<
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTemplateGroupSearchV0alpha1",
 }));
 
-export type ListTimeIntervalError = GrafanaOpError;
+export type ListTimeIntervalError = GrafanaApisOpError;
 /** list objects of kind TimeInterval */
 export const listTimeInterval: API.OperationMethod<
   ListTimeIntervalRequest,
@@ -2403,13 +2407,13 @@ export const listTimeInterval: API.OperationMethod<
   output: __S(1314, __c41, 2) as any as S.Schema<TimeIntervalList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTimeInterval",
 }));
 
-export type ListTimeIntervalSearchV0alpha1Error = GrafanaOpError;
+export type ListTimeIntervalSearchV0alpha1Error = GrafanaApisOpError;
 /** Search TimeInterval resources in a namespace. */
 export const listTimeIntervalSearchV0alpha1: API.OperationMethod<
   ListTimeIntervalSearchV0alpha1Request,
@@ -2421,13 +2425,13 @@ export const listTimeIntervalSearchV0alpha1: API.OperationMethod<
   output: __S(1011, __c31, 19) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTimeIntervalSearchV0alpha1",
 }));
 
-export type ReplaceConfigError = GrafanaOpError;
+export type ReplaceConfigError = GrafanaApisOpError;
 /** replace the specified Config */
 export const replaceConfig: API.OperationMethod<
   ReplaceConfigRequest,
@@ -2439,13 +2443,13 @@ export const replaceConfig: API.OperationMethod<
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceConfig",
 }));
 
-export type ReplaceConfigStatusError = GrafanaOpError;
+export type ReplaceConfigStatusError = GrafanaApisOpError;
 /** replace status of the specified Config */
 export const replaceConfigStatus: API.OperationMethod<
   ReplaceConfigStatusRequest,
@@ -2457,13 +2461,13 @@ export const replaceConfigStatus: API.OperationMethod<
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceConfigStatus",
 }));
 
-export type ReplaceInhibitionRuleError = GrafanaOpError;
+export type ReplaceInhibitionRuleError = GrafanaApisOpError;
 /** replace the specified InhibitionRule */
 export const replaceInhibitionRule: API.OperationMethod<
   ReplaceInhibitionRuleRequest,
@@ -2475,13 +2479,13 @@ export const replaceInhibitionRule: API.OperationMethod<
   output: __S(193, __c6, 1) as any as S.Schema<InhibitionRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceInhibitionRule",
 }));
 
-export type ReplaceReceiverError = GrafanaOpError;
+export type ReplaceReceiverError = GrafanaApisOpError;
 /** replace the specified Receiver */
 export const replaceReceiver: API.OperationMethod<
   ReplaceReceiverRequest,
@@ -2493,13 +2497,13 @@ export const replaceReceiver: API.OperationMethod<
   output: __S(644, __c20, 4) as any as S.Schema<Receiver>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceReceiver",
 }));
 
-export type ReplaceRoutingTreeError = GrafanaOpError;
+export type ReplaceRoutingTreeError = GrafanaApisOpError;
 /** replace the specified RoutingTree */
 export const replaceRoutingTree: API.OperationMethod<
   ReplaceRoutingTreeRequest,
@@ -2511,13 +2515,13 @@ export const replaceRoutingTree: API.OperationMethod<
   output: __S(1413, __c44, 5) as any as S.Schema<RoutingTree>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceRoutingTree",
 }));
 
-export type ReplaceTemplateGroupError = GrafanaOpError;
+export type ReplaceTemplateGroupError = GrafanaApisOpError;
 /** replace the specified TemplateGroup */
 export const replaceTemplateGroup: API.OperationMethod<
   ReplaceTemplateGroupRequest,
@@ -2529,13 +2533,13 @@ export const replaceTemplateGroup: API.OperationMethod<
   output: __S(1793, __c56, 1) as any as S.Schema<TemplateGroup>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceTemplateGroup",
 }));
 
-export type ReplaceTimeIntervalError = GrafanaOpError;
+export type ReplaceTimeIntervalError = GrafanaApisOpError;
 /** replace the specified TimeInterval */
 export const replaceTimeInterval: API.OperationMethod<
   ReplaceTimeIntervalRequest,
@@ -2547,13 +2551,13 @@ export const replaceTimeInterval: API.OperationMethod<
   output: __S(1989, __c62, 5) as any as S.Schema<TimeInterval>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceTimeInterval",
 }));
 
-export type UpdateConfigError = GrafanaOpError;
+export type UpdateConfigError = GrafanaApisOpError;
 /** partially update the specified Config */
 export const updateConfig: API.OperationMethod<
   UpdateConfigRequest,
@@ -2565,13 +2569,13 @@ export const updateConfig: API.OperationMethod<
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateConfig",
 }));
 
-export type UpdateConfigStatusError = GrafanaOpError;
+export type UpdateConfigStatusError = GrafanaApisOpError;
 /** partially update status of the specified Config */
 export const updateConfigStatus: API.OperationMethod<
   UpdateConfigStatusRequest,
@@ -2583,13 +2587,13 @@ export const updateConfigStatus: API.OperationMethod<
   output: __S(134, __c4, 6) as any as S.Schema<Config>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateConfigStatus",
 }));
 
-export type UpdateInhibitionRuleError = GrafanaOpError;
+export type UpdateInhibitionRuleError = GrafanaApisOpError;
 /** partially update the specified InhibitionRule */
 export const updateInhibitionRule: API.OperationMethod<
   UpdateInhibitionRuleRequest,
@@ -2601,13 +2605,13 @@ export const updateInhibitionRule: API.OperationMethod<
   output: __S(193, __c6, 1) as any as S.Schema<InhibitionRule>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateInhibitionRule",
 }));
 
-export type UpdateReceiverError = GrafanaOpError;
+export type UpdateReceiverError = GrafanaApisOpError;
 /** partially update the specified Receiver */
 export const updateReceiver: API.OperationMethod<
   UpdateReceiverRequest,
@@ -2619,13 +2623,13 @@ export const updateReceiver: API.OperationMethod<
   output: __S(644, __c20, 4) as any as S.Schema<Receiver>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateReceiver",
 }));
 
-export type UpdateRoutingTreeError = GrafanaOpError;
+export type UpdateRoutingTreeError = GrafanaApisOpError;
 /** partially update the specified RoutingTree */
 export const updateRoutingTree: API.OperationMethod<
   UpdateRoutingTreeRequest,
@@ -2637,13 +2641,13 @@ export const updateRoutingTree: API.OperationMethod<
   output: __S(1413, __c44, 5) as any as S.Schema<RoutingTree>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateRoutingTree",
 }));
 
-export type UpdateTemplateGroupError = GrafanaOpError;
+export type UpdateTemplateGroupError = GrafanaApisOpError;
 /** partially update the specified TemplateGroup */
 export const updateTemplateGroup: API.OperationMethod<
   UpdateTemplateGroupRequest,
@@ -2655,13 +2659,13 @@ export const updateTemplateGroup: API.OperationMethod<
   output: __S(1793, __c56, 1) as any as S.Schema<TemplateGroup>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateTemplateGroup",
 }));
 
-export type UpdateTimeIntervalError = GrafanaOpError;
+export type UpdateTimeIntervalError = GrafanaApisOpError;
 /** partially update the specified TimeInterval */
 export const updateTimeInterval: API.OperationMethod<
   UpdateTimeIntervalRequest,
@@ -2673,7 +2677,7 @@ export const updateTimeInterval: API.OperationMethod<
   output: __S(1989, __c62, 5) as any as S.Schema<TimeInterval>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateTimeInterval",
@@ -2685,7 +2689,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -2828,7 +2832,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -2887,7 +2891,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -2918,7 +2922,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -2949,7 +2953,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -2980,7 +2984,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3003,7 +3007,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3026,7 +3030,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3049,7 +3053,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3072,7 +3076,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3095,7 +3099,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3158,7 +3162,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -3223,7 +3227,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3241,7 +3245,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3259,7 +3263,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3277,7 +3281,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3381,7 +3385,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3399,7 +3403,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3417,7 +3421,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3435,7 +3439,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3453,7 +3457,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3488,7 +3492,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3647,7 +3651,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3674,7 +3678,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3709,7 +3713,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3735,7 +3739,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3770,7 +3774,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3796,7 +3800,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3831,7 +3835,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3857,7 +3861,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3892,7 +3896,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3918,7 +3922,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3953,7 +3957,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3979,7 +3983,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -4052,7 +4056,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4078,7 +4082,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4104,7 +4108,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4129,7 +4133,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4154,7 +4158,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4179,7 +4183,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4204,7 +4208,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4229,7 +4233,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4258,7 +4262,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4280,7 +4284,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4308,7 +4312,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -4353,7 +4357,7 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4381,7 +4385,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4409,7 +4413,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4437,7 +4441,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4465,7 +4469,7 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -4531,7 +4535,7 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4613,7 +4617,7 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -4644,7 +4648,7 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),

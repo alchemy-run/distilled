@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -26,7 +30,7 @@ const TELEMETRY = {
 
 export interface CheckDeletecollectionRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -256,7 +260,7 @@ export interface CheckStatus {
 }
 export interface CreateCheckRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -321,7 +325,7 @@ export interface CheckTypeStatus {
 }
 export interface CreateCheckTypeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -349,7 +353,7 @@ export interface CheckType {
 }
 export interface CreateRegisterRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
 }
 export interface CreateRegisterResponse {
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
@@ -360,7 +364,7 @@ export interface CreateRegisterResponse {
 }
 export interface DeleteCheckRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Check */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -378,7 +382,7 @@ export interface DeleteCheckRequest {
 }
 export interface DeleteCheckTypeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the CheckType */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -396,7 +400,7 @@ export interface DeleteCheckTypeRequest {
 }
 export interface DeletecollectionCheckTypeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -473,7 +477,7 @@ export interface APIResourceList {
 }
 export interface GetCheckRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Check */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -481,7 +485,7 @@ export interface GetCheckRequest {
 }
 export interface GetCheckStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Check */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -489,7 +493,7 @@ export interface GetCheckStatusRequest {
 }
 export interface GetCheckTypeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the CheckType */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -497,7 +501,7 @@ export interface GetCheckTypeRequest {
 }
 export interface GetCheckTypeStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the CheckType */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -505,7 +509,7 @@ export interface GetCheckTypeStatusRequest {
 }
 export interface GetTranslationsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** BCP 47 locale (e.g. "es-ES"). Defaults to "en-US" server-side if empty. */
   lang?: string | undefined;
 }
@@ -521,7 +525,7 @@ export interface GetTranslationsResponse {
 }
 export interface ListCheckRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -550,7 +554,7 @@ export interface CheckList {
 }
 export interface ListCheckTypeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -579,7 +583,7 @@ export interface CheckTypeList {
 }
 export interface ReplaceCheckRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Check */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -600,7 +604,7 @@ export interface ReplaceCheckRequest {
 }
 export interface ReplaceCheckStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Check */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -621,7 +625,7 @@ export interface ReplaceCheckStatusRequest {
 }
 export interface ReplaceCheckTypeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the CheckType */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -642,7 +646,7 @@ export interface ReplaceCheckTypeRequest {
 }
 export interface ReplaceCheckTypeStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the CheckType */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -669,7 +673,7 @@ export type PatchType =
   | "application/apply-patch+yaml";
 export interface UpdateCheckRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Check */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -696,7 +700,7 @@ export interface UpdateCheckRequest {
 }
 export interface UpdateCheckStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Check */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -712,7 +716,7 @@ export interface UpdateCheckStatusRequest {
 }
 export interface UpdateCheckTypeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the CheckType */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -739,7 +743,7 @@ export interface UpdateCheckTypeRequest {
 }
 export interface UpdateCheckTypeStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the CheckType */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -753,7 +757,7 @@ export interface UpdateCheckTypeStatusRequest {
   /** Force is going to "force" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests. */
   force?: boolean | undefined;
 }
-export type CheckDeletecollectionError = GrafanaOpError;
+export type CheckDeletecollectionError = GrafanaApisOpError;
 /** delete collection of Check */
 export const checkDeletecollection: API.OperationMethod<
   CheckDeletecollectionRequest,
@@ -765,13 +769,13 @@ export const checkDeletecollection: API.OperationMethod<
   output: __S(11, __c1, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CheckDeletecollection",
 }));
 
-export type CreateCheckError = GrafanaOpError;
+export type CreateCheckError = GrafanaApisOpError;
 /** create a Check */
 export const createCheck: API.OperationMethod<
   CreateCheckRequest,
@@ -783,13 +787,13 @@ export const createCheck: API.OperationMethod<
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCheck",
 }));
 
-export type CreateCheckTypeError = GrafanaOpError;
+export type CreateCheckTypeError = GrafanaApisOpError;
 /** create a CheckType */
 export const createCheckType: API.OperationMethod<
   CreateCheckTypeRequest,
@@ -801,13 +805,13 @@ export const createCheckType: API.OperationMethod<
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateCheckType",
 }));
 
-export type CreateRegisterError = GrafanaOpError;
+export type CreateRegisterError = GrafanaApisOpError;
 export const createRegister: API.OperationMethod<
   CreateRegisterRequest,
   CreateRegisterResponse,
@@ -818,13 +822,13 @@ export const createRegister: API.OperationMethod<
   output: __S(185, __c23, 1) as any as S.Schema<CreateRegisterResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRegister",
 }));
 
-export type DeleteCheckError = GrafanaOpError;
+export type DeleteCheckError = GrafanaApisOpError;
 /** delete a Check */
 export const deleteCheck: API.OperationMethod<
   DeleteCheckRequest,
@@ -836,13 +840,13 @@ export const deleteCheck: API.OperationMethod<
   output: __S(11, __c1, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCheck",
 }));
 
-export type DeleteCheckTypeError = GrafanaOpError;
+export type DeleteCheckTypeError = GrafanaApisOpError;
 /** delete a CheckType */
 export const deleteCheckType: API.OperationMethod<
   DeleteCheckTypeRequest,
@@ -854,13 +858,13 @@ export const deleteCheckType: API.OperationMethod<
   output: __S(11, __c1, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCheckType",
 }));
 
-export type DeletecollectionCheckTypeError = GrafanaOpError;
+export type DeletecollectionCheckTypeError = GrafanaApisOpError;
 /** delete collection of CheckType */
 export const deletecollectionCheckType: API.OperationMethod<
   DeletecollectionCheckTypeRequest,
@@ -872,13 +876,13 @@ export const deletecollectionCheckType: API.OperationMethod<
   output: __S(11, __c1, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionCheckType",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
@@ -890,13 +894,13 @@ export const getAPIResources: API.OperationMethod<
   output: __S(219, __c27, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetCheckError = GrafanaOpError;
+export type GetCheckError = GrafanaApisOpError;
 /** read the specified Check */
 export const getCheck: API.OperationMethod<
   GetCheckRequest,
@@ -908,13 +912,13 @@ export const getCheck: API.OperationMethod<
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCheck",
 }));
 
-export type GetCheckStatusError = GrafanaOpError;
+export type GetCheckStatusError = GrafanaApisOpError;
 /** read status of the specified Check */
 export const getCheckStatus: API.OperationMethod<
   GetCheckStatusRequest,
@@ -926,13 +930,13 @@ export const getCheckStatus: API.OperationMethod<
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCheckStatus",
 }));
 
-export type GetCheckTypeError = GrafanaOpError;
+export type GetCheckTypeError = GrafanaApisOpError;
 /** read the specified CheckType */
 export const getCheckType: API.OperationMethod<
   GetCheckTypeRequest,
@@ -944,13 +948,13 @@ export const getCheckType: API.OperationMethod<
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCheckType",
 }));
 
-export type GetCheckTypeStatusError = GrafanaOpError;
+export type GetCheckTypeStatusError = GrafanaApisOpError;
 /** read status of the specified CheckType */
 export const getCheckTypeStatus: API.OperationMethod<
   GetCheckTypeStatusRequest,
@@ -962,13 +966,13 @@ export const getCheckTypeStatus: API.OperationMethod<
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCheckTypeStatus",
 }));
 
-export type GetTranslationsError = GrafanaOpError;
+export type GetTranslationsError = GrafanaApisOpError;
 export const getTranslations: API.OperationMethod<
   GetTranslationsRequest,
   GetTranslationsResponse,
@@ -979,13 +983,13 @@ export const getTranslations: API.OperationMethod<
   output: __S(81, __c10, 1) as any as S.Schema<GetTranslationsResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTranslations",
 }));
 
-export type ListCheckError = GrafanaOpError;
+export type ListCheckError = GrafanaApisOpError;
 /** list or watch objects of kind Check */
 export const listCheck: API.OperationMethod<
   ListCheckRequest,
@@ -997,13 +1001,13 @@ export const listCheck: API.OperationMethod<
   output: __S(90, __c11, 2) as any as S.Schema<CheckList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCheck",
 }));
 
-export type ListCheckTypeError = GrafanaOpError;
+export type ListCheckTypeError = GrafanaApisOpError;
 /** list or watch objects of kind CheckType */
 export const listCheckType: API.OperationMethod<
   ListCheckTypeRequest,
@@ -1015,13 +1019,13 @@ export const listCheckType: API.OperationMethod<
   output: __S(98, __c12, 2) as any as S.Schema<CheckTypeList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCheckType",
 }));
 
-export type ReplaceCheckError = GrafanaOpError;
+export type ReplaceCheckError = GrafanaApisOpError;
 /** replace the specified Check */
 export const replaceCheck: API.OperationMethod<
   ReplaceCheckRequest,
@@ -1033,13 +1037,13 @@ export const replaceCheck: API.OperationMethod<
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceCheck",
 }));
 
-export type ReplaceCheckStatusError = GrafanaOpError;
+export type ReplaceCheckStatusError = GrafanaApisOpError;
 /** replace status of the specified Check */
 export const replaceCheckStatus: API.OperationMethod<
   ReplaceCheckStatusRequest,
@@ -1051,13 +1055,13 @@ export const replaceCheckStatus: API.OperationMethod<
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceCheckStatus",
 }));
 
-export type ReplaceCheckTypeError = GrafanaOpError;
+export type ReplaceCheckTypeError = GrafanaApisOpError;
 /** replace the specified CheckType */
 export const replaceCheckType: API.OperationMethod<
   ReplaceCheckTypeRequest,
@@ -1069,13 +1073,13 @@ export const replaceCheckType: API.OperationMethod<
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceCheckType",
 }));
 
-export type ReplaceCheckTypeStatusError = GrafanaOpError;
+export type ReplaceCheckTypeStatusError = GrafanaApisOpError;
 /** replace status of the specified CheckType */
 export const replaceCheckTypeStatus: API.OperationMethod<
   ReplaceCheckTypeStatusRequest,
@@ -1087,13 +1091,13 @@ export const replaceCheckTypeStatus: API.OperationMethod<
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceCheckTypeStatus",
 }));
 
-export type UpdateCheckError = GrafanaOpError;
+export type UpdateCheckError = GrafanaApisOpError;
 /** partially update the specified Check */
 export const updateCheck: API.OperationMethod<
   UpdateCheckRequest,
@@ -1105,13 +1109,13 @@ export const updateCheck: API.OperationMethod<
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateCheck",
 }));
 
-export type UpdateCheckStatusError = GrafanaOpError;
+export type UpdateCheckStatusError = GrafanaApisOpError;
 /** partially update status of the specified Check */
 export const updateCheckStatus: API.OperationMethod<
   UpdateCheckStatusRequest,
@@ -1123,13 +1127,13 @@ export const updateCheckStatus: API.OperationMethod<
   output: __S(63, __c7, 7) as any as S.Schema<Check>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateCheckStatus",
 }));
 
-export type UpdateCheckTypeError = GrafanaOpError;
+export type UpdateCheckTypeError = GrafanaApisOpError;
 /** partially update the specified CheckType */
 export const updateCheckType: API.OperationMethod<
   UpdateCheckTypeRequest,
@@ -1141,13 +1145,13 @@ export const updateCheckType: API.OperationMethod<
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateCheckType",
 }));
 
-export type UpdateCheckTypeStatusError = GrafanaOpError;
+export type UpdateCheckTypeStatusError = GrafanaApisOpError;
 /** partially update status of the specified CheckType */
 export const updateCheckTypeStatus: API.OperationMethod<
   UpdateCheckTypeStatusRequest,
@@ -1159,7 +1163,7 @@ export const updateCheckTypeStatus: API.OperationMethod<
   output: __S(156, __c19, 4) as any as S.Schema<CheckType>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateCheckTypeStatus",
@@ -1171,7 +1175,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1253,7 +1257,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -1412,7 +1416,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1430,7 +1434,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1448,7 +1452,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           lang: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1473,7 +1477,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -1508,7 +1512,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -1543,7 +1547,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1569,7 +1573,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1595,7 +1599,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1621,7 +1625,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1647,7 +1651,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1676,7 +1680,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -1740,7 +1744,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1762,7 +1766,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1791,7 +1795,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1813,7 +1817,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1837,7 +1841,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1860,7 +1864,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1883,7 +1887,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1950,7 +1954,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1968,7 +1972,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(

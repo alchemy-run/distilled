@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -26,7 +30,7 @@ const TELEMETRY = {
 
 export interface CreateConnectionRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -57,7 +61,7 @@ export interface Connection {
 }
 export interface CreateConnectionAuthorizeRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ConnectionAuthorizeRequest */
   name: string;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
@@ -80,7 +84,7 @@ export interface ConnectionAuthorizeRequest {
 }
 export interface CreateJobRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -109,7 +113,7 @@ export interface Job {
 }
 export interface CreateRepositoryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -141,7 +145,7 @@ export interface Repository {
 export type CreateRepositoryFilesWithPathRequestBodyMap = { [key: string]: unknown | undefined };
 export interface CreateRepositoryFilesWithPathRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ResourceWrapper */
   name: string;
   /** path to the resource */
@@ -195,7 +199,7 @@ export type CreateRepositoryJobsRequestAction =
   | "test";
 export interface CreateRepositoryJobsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** Possible enum values: - `"delete"` deletes files in the remote repository - `"deleteResources"` deletes all resources managed by a repository that no longer exists or is stuck in Terminating state. This action has inverted validation: it is only allowed when the repository does not exist or has a DeletionTimestamp set. - `"fixFolderMetadata"` is a placeholder job that will eventually regenerate folder metadata files. Currently a no-op to unblock frontend development. - `"migrate"` acts like JobActionExport, then JobActionPull. It also tries to preserve the history. - `"move"` moves files in the remote repository - `"pr"` adds additional useful information to a PR, such as comments with preview links and rendered images. - `"pull"` replicates the remote branch in the local copy of the repository. - `"push"` replicates the local copy of the repository in the remote branch. - `"releaseResources"` removes ownership annotations from all resources managed by a repository that no longer exists or is stuck in Terminating state. Resources remain in Grafana but become unmanaged. This action has inverted validation: it is only allowed when the repository does not exist or has a DeletionTimestamp set. - `"test"` is a synthetic job that does no real work: it simply sleeps for a configurable duration and then completes successfully. It exists only to generate controlled load on the job queue and controllers for performance testing, and is gated behind the provisioning.performance feature flag. */
@@ -223,7 +227,7 @@ export interface CreateRepositoryJobsRequest {
 }
 export interface CreateRepositoryWebhookRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the WebhookResponse */
   name: string;
 }
@@ -241,7 +245,7 @@ export interface WebhookResponse {
 }
 export interface DeletecollectionConnectionRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -331,7 +335,7 @@ export interface Status {
 }
 export interface DeletecollectionJobRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -365,7 +369,7 @@ export interface DeletecollectionJobRequest {
 }
 export interface DeletecollectionRepositoryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -399,7 +403,7 @@ export interface DeletecollectionRepositoryRequest {
 }
 export interface DeleteConnectionRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Connection */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -417,7 +421,7 @@ export interface DeleteConnectionRequest {
 }
 export interface DeleteJobRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Job */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -435,7 +439,7 @@ export interface DeleteJobRequest {
 }
 export interface DeleteRepositoryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -453,7 +457,7 @@ export interface DeleteRepositoryRequest {
 }
 export interface DeleteRepositoryFilesWithPathRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ResourceWrapper */
   name: string;
   /** path to the resource */
@@ -512,7 +516,7 @@ export interface APIResourceList {
 }
 export interface GetConnectionRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Connection */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -520,7 +524,7 @@ export interface GetConnectionRequest {
 }
 export interface GetConnectionRepositoriesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ExternalRepositoryList */
   name: string;
 }
@@ -535,7 +539,7 @@ export interface GetConnectionRepositoriesResponse {
 }
 export interface GetConnectionStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Connection */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -543,7 +547,7 @@ export interface GetConnectionStatusRequest {
 }
 export interface GetFrontendSettingsRequest {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
 }
 export type RepositoryViewListAllowedTargetsItem = "folder" | "folderless" | "instance";
 /** The valid targets (can disable instance or folder types) */
@@ -678,7 +682,7 @@ export interface RepositoryViewList {
 }
 export interface GetJobRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Job */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -686,7 +690,7 @@ export interface GetJobRequest {
 }
 export interface GetRepositoryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -694,7 +698,7 @@ export interface GetRepositoryRequest {
 }
 export interface GetRepositoryFilesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ResourceWrapper */
   name: string;
   /** branch or commit hash */
@@ -711,7 +715,7 @@ export interface GetRepositoryFilesResponse {
 }
 export interface GetRepositoryFilesWithPathRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ResourceWrapper */
   name: string;
   /** path to the resource */
@@ -721,7 +725,7 @@ export interface GetRepositoryFilesWithPathRequest {
 }
 export interface GetRepositoryHistoryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the HistoryList */
   name: string;
   /** branch or commit hash */
@@ -730,7 +734,7 @@ export interface GetRepositoryHistoryRequest {
 export type GetRepositoryHistoryResponse = string;
 export interface GetRepositoryHistoryWithPathRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the HistoryList */
   name: string;
   /** path to the resource */
@@ -741,7 +745,7 @@ export interface GetRepositoryHistoryWithPathRequest {
 export type GetRepositoryHistoryWithPathResponse = string;
 export interface GetRepositoryJobsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
 }
@@ -756,7 +760,7 @@ export interface JobList {
 }
 export interface GetRepositoryJobsWithPathRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** Original Job UID */
@@ -764,7 +768,7 @@ export interface GetRepositoryJobsWithPathRequest {
 }
 export interface GetRepositoryRefsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the RefList */
   name: string;
 }
@@ -779,7 +783,7 @@ export interface GetRepositoryRefsResponse {
 }
 export interface GetRepositoryRenderWithPathRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** Image GUID */
@@ -788,7 +792,7 @@ export interface GetRepositoryRenderWithPathRequest {
 export interface GetRepositoryRenderWithPathResponse {}
 export interface GetRepositoryResourcesRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ResourceList */
   name: string;
   /** maximum number of items to return; omit for all of them */
@@ -808,7 +812,7 @@ export interface ResourceList {
 }
 export interface GetRepositoryStatsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ResourceCountList */
   name: string;
 }
@@ -829,7 +833,7 @@ export interface ResourceCountList {
 }
 export interface GetRepositoryStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -837,7 +841,7 @@ export interface GetRepositoryStatusRequest {
 }
 export interface GetResourceStatsRequest {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
 }
 /** Stats across all unified storage When legacy storage is still used, this will offer a shim */
 export type ResourceStatsInstanceList = Array<ResourceCount>;
@@ -871,7 +875,7 @@ export interface ResourceStats {
 }
 export interface ListConnectionRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -983,7 +987,7 @@ export interface WhereNode {
 }
 export interface ListConnectionSearchV1beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1048,7 +1052,7 @@ export interface SearchResults {
 }
 export interface ListJobRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1071,7 +1075,7 @@ export type ListJobSearchV1beta1RequestFieldsList = Array<string>;
 export type ListJobSearchV1beta1RequestSortList = Array<SortField>;
 export interface ListJobSearchV1beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1092,7 +1096,7 @@ export interface ListJobSearchV1beta1Request {
 }
 export interface ListRepositoryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -1124,7 +1128,7 @@ export type ListRepositorySearchV1beta1RequestFieldsList = Array<string>;
 export type ListRepositorySearchV1beta1RequestSortList = Array<SortField>;
 export interface ListRepositorySearchV1beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -1145,7 +1149,7 @@ export interface ListRepositorySearchV1beta1Request {
 }
 export interface ReplaceConnectionRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Connection */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1167,7 +1171,7 @@ export interface ReplaceConnectionRequest {
 }
 export interface ReplaceConnectionStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Connection */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1189,7 +1193,7 @@ export interface ReplaceConnectionStatusRequest {
 }
 export interface ReplaceJobRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Job */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1210,7 +1214,7 @@ export interface ReplaceJobRequest {
 }
 export interface ReplaceRepositoryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1233,7 +1237,7 @@ export interface ReplaceRepositoryRequest {
 export type ReplaceRepositoryFilesWithPathRequestBodyMap = { [key: string]: unknown | undefined };
 export interface ReplaceRepositoryFilesWithPathRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ResourceWrapper */
   name: string;
   /** path to the resource */
@@ -1250,7 +1254,7 @@ export interface ReplaceRepositoryFilesWithPathRequest {
 }
 export interface ReplaceRepositoryStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1278,7 +1282,7 @@ export type PatchType =
   | "application/apply-patch+yaml";
 export interface UpdateConnectionRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Connection */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1306,7 +1310,7 @@ export interface UpdateConnectionRequest {
 }
 export interface UpdateConnectionStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Connection */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1334,7 +1338,7 @@ export interface UpdateConnectionStatusRequest {
 }
 export interface UpdateJobRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Job */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1361,7 +1365,7 @@ export interface UpdateJobRequest {
 }
 export interface UpdateRepositoryRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1389,7 +1393,7 @@ export interface UpdateRepositoryRequest {
 }
 export interface UpdateRepositoryStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Repository */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -1415,7 +1419,7 @@ export interface UpdateRepositoryStatusRequest {
   spec?: unknown | undefined;
   status?: unknown | undefined;
 }
-export type CreateConnectionError = GrafanaOpError;
+export type CreateConnectionError = GrafanaApisOpError;
 /** create a Connection */
 export const createConnection: API.OperationMethod<
   CreateConnectionRequest,
@@ -1427,13 +1431,13 @@ export const createConnection: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Connection>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateConnection",
 }));
 
-export type CreateConnectionAuthorizeError = GrafanaOpError;
+export type CreateConnectionAuthorizeError = GrafanaApisOpError;
 /** Complete the OAuth authorization of this connection by exchanging an authorization code */
 export const createConnectionAuthorize: API.OperationMethod<
   CreateConnectionAuthorizeRequest,
@@ -1445,13 +1449,13 @@ export const createConnectionAuthorize: API.OperationMethod<
   output: __S(65, __c2, 1) as any as S.Schema<ConnectionAuthorizeRequest>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateConnectionAuthorize",
 }));
 
-export type CreateJobError = GrafanaOpError;
+export type CreateJobError = GrafanaApisOpError;
 /** create a Job */
 export const createJob: API.OperationMethod<
   CreateJobRequest,
@@ -1463,13 +1467,13 @@ export const createJob: API.OperationMethod<
   output: __S(480, __c15, 0) as any as S.Schema<Job>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateJob",
 }));
 
-export type CreateRepositoryError = GrafanaOpError;
+export type CreateRepositoryError = GrafanaApisOpError;
 /** create a Repository */
 export const createRepository: API.OperationMethod<
   CreateRepositoryRequest,
@@ -1481,13 +1485,13 @@ export const createRepository: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Repository>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRepository",
 }));
 
-export type CreateRepositoryFilesWithPathError = GrafanaOpError;
+export type CreateRepositoryFilesWithPathError = GrafanaApisOpError;
 /** connect POST requests to files of Repository */
 export const createRepositoryFilesWithPath: API.OperationMethod<
   CreateRepositoryFilesWithPathRequest,
@@ -1499,13 +1503,13 @@ export const createRepositoryFilesWithPath: API.OperationMethod<
   output: __S(1344, __c42, 0) as any as S.Schema<ResourceWrapper>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRepositoryFilesWithPath",
 }));
 
-export type CreateRepositoryJobsError = GrafanaOpError;
+export type CreateRepositoryJobsError = GrafanaApisOpError;
 /** Register a job for this repository */
 export const createRepositoryJobs: API.OperationMethod<
   CreateRepositoryJobsRequest,
@@ -1517,13 +1521,13 @@ export const createRepositoryJobs: API.OperationMethod<
   output: __S(480, __c15, 0) as any as S.Schema<Job>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRepositoryJobs",
 }));
 
-export type CreateRepositoryWebhookError = GrafanaOpError;
+export type CreateRepositoryWebhookError = GrafanaApisOpError;
 /** Currently only supports github webhooks */
 export const createRepositoryWebhook: API.OperationMethod<
   CreateRepositoryWebhookRequest,
@@ -1535,13 +1539,13 @@ export const createRepositoryWebhook: API.OperationMethod<
   output: __S(1761, __c55, 1) as any as S.Schema<WebhookResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRepositoryWebhook",
 }));
 
-export type DeletecollectionConnectionError = GrafanaOpError;
+export type DeletecollectionConnectionError = GrafanaApisOpError;
 /** delete collection of Connection */
 export const deletecollectionConnection: API.OperationMethod<
   DeletecollectionConnectionRequest,
@@ -1553,13 +1557,13 @@ export const deletecollectionConnection: API.OperationMethod<
   output: __S(1828, __c57, 4) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionConnection",
 }));
 
-export type DeletecollectionJobError = GrafanaOpError;
+export type DeletecollectionJobError = GrafanaApisOpError;
 /** delete collection of Job */
 export const deletecollectionJob: API.OperationMethod<
   DeletecollectionJobRequest,
@@ -1571,13 +1575,13 @@ export const deletecollectionJob: API.OperationMethod<
   output: __S(1828, __c57, 4) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionJob",
 }));
 
-export type DeletecollectionRepositoryError = GrafanaOpError;
+export type DeletecollectionRepositoryError = GrafanaApisOpError;
 /** delete collection of Repository */
 export const deletecollectionRepository: API.OperationMethod<
   DeletecollectionRepositoryRequest,
@@ -1589,13 +1593,13 @@ export const deletecollectionRepository: API.OperationMethod<
   output: __S(1828, __c57, 4) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionRepository",
 }));
 
-export type DeleteConnectionError = GrafanaOpError;
+export type DeleteConnectionError = GrafanaApisOpError;
 /** delete a Connection */
 export const deleteConnection: API.OperationMethod<
   DeleteConnectionRequest,
@@ -1607,13 +1611,13 @@ export const deleteConnection: API.OperationMethod<
   output: __S(1828, __c57, 4) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteConnection",
 }));
 
-export type DeleteJobError = GrafanaOpError;
+export type DeleteJobError = GrafanaApisOpError;
 /** delete a Job */
 export const deleteJob: API.OperationMethod<
   DeleteJobRequest,
@@ -1625,13 +1629,13 @@ export const deleteJob: API.OperationMethod<
   output: __S(1828, __c57, 4) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteJob",
 }));
 
-export type DeleteRepositoryError = GrafanaOpError;
+export type DeleteRepositoryError = GrafanaApisOpError;
 /** delete a Repository */
 export const deleteRepository: API.OperationMethod<
   DeleteRepositoryRequest,
@@ -1643,13 +1647,13 @@ export const deleteRepository: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Repository>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRepository",
 }));
 
-export type DeleteRepositoryFilesWithPathError = GrafanaOpError;
+export type DeleteRepositoryFilesWithPathError = GrafanaApisOpError;
 /** connect DELETE requests to files of Repository */
 export const deleteRepositoryFilesWithPath: API.OperationMethod<
   DeleteRepositoryFilesWithPathRequest,
@@ -1661,13 +1665,13 @@ export const deleteRepositoryFilesWithPath: API.OperationMethod<
   output: __S(1344, __c42, 0) as any as S.Schema<ResourceWrapper>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRepositoryFilesWithPath",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
@@ -1679,13 +1683,13 @@ export const getAPIResources: API.OperationMethod<
   output: __S(227, __c7, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetConnectionError = GrafanaOpError;
+export type GetConnectionError = GrafanaApisOpError;
 /** read the specified Connection */
 export const getConnection: API.OperationMethod<
   GetConnectionRequest,
@@ -1697,13 +1701,13 @@ export const getConnection: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Connection>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetConnection",
 }));
 
-export type GetConnectionRepositoriesError = GrafanaOpError;
+export type GetConnectionRepositoriesError = GrafanaApisOpError;
 /** List external repositories List repositories available from the external git provider through this connection. Returns 501 Not Implemented for connection types that cannot list repositories */
 export const getConnectionRepositories: API.OperationMethod<
   GetConnectionRepositoriesRequest,
@@ -1715,13 +1719,13 @@ export const getConnectionRepositories: API.OperationMethod<
   output: __S(321, __c10, 1) as any as S.Schema<GetConnectionRepositoriesResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetConnectionRepositories",
 }));
 
-export type GetConnectionStatusError = GrafanaOpError;
+export type GetConnectionStatusError = GrafanaApisOpError;
 /** read status of the specified Connection */
 export const getConnectionStatus: API.OperationMethod<
   GetConnectionStatusRequest,
@@ -1733,13 +1737,13 @@ export const getConnectionStatus: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Connection>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetConnectionStatus",
 }));
 
-export type GetFrontendSettingsError = GrafanaOpError;
+export type GetFrontendSettingsError = GrafanaApisOpError;
 /** Get the frontend settings for this namespace */
 export const getFrontendSettings: API.OperationMethod<
   GetFrontendSettingsRequest,
@@ -1751,13 +1755,13 @@ export const getFrontendSettings: API.OperationMethod<
   output: __S(393, __c12, 9) as any as S.Schema<RepositoryViewList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFrontendSettings",
 }));
 
-export type GetJobError = GrafanaOpError;
+export type GetJobError = GrafanaApisOpError;
 /** read the specified Job */
 export const getJob: API.OperationMethod<GetJobRequest, Job, GetJobError, GrafanaOpContext> =
   /*@__PURE__*/ API.make(() => ({
@@ -1765,13 +1769,13 @@ export const getJob: API.OperationMethod<GetJobRequest, Job, GetJobError, Grafan
     output: __S(480, __c15, 0) as any as S.Schema<Job>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "GetJob",
   }));
 
-export type GetRepositoryError = GrafanaOpError;
+export type GetRepositoryError = GrafanaApisOpError;
 /** read the specified Repository */
 export const getRepository: API.OperationMethod<
   GetRepositoryRequest,
@@ -1783,13 +1787,13 @@ export const getRepository: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Repository>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepository",
 }));
 
-export type GetRepositoryFilesError = GrafanaOpError;
+export type GetRepositoryFilesError = GrafanaApisOpError;
 /** File listing Get the files and content hash */
 export const getRepositoryFiles: API.OperationMethod<
   GetRepositoryFilesRequest,
@@ -1801,13 +1805,13 @@ export const getRepositoryFiles: API.OperationMethod<
   output: __S(321, __c10, 1) as any as S.Schema<GetRepositoryFilesResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryFiles",
 }));
 
-export type GetRepositoryFilesWithPathError = GrafanaOpError;
+export type GetRepositoryFilesWithPathError = GrafanaApisOpError;
 /** Read value from upstream repository */
 export const getRepositoryFilesWithPath: API.OperationMethod<
   GetRepositoryFilesWithPathRequest,
@@ -1819,13 +1823,13 @@ export const getRepositoryFilesWithPath: API.OperationMethod<
   output: __S(1344, __c42, 0) as any as S.Schema<ResourceWrapper>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryFilesWithPath",
 }));
 
-export type GetRepositoryHistoryError = GrafanaOpError;
+export type GetRepositoryHistoryError = GrafanaApisOpError;
 /** Get the history of the repository */
 export const getRepositoryHistory: API.OperationMethod<
   GetRepositoryHistoryRequest,
@@ -1837,13 +1841,13 @@ export const getRepositoryHistory: API.OperationMethod<
   output: __S(640, __c20, 0) as any as S.Schema<GetRepositoryHistoryResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryHistory",
 }));
 
-export type GetRepositoryHistoryWithPathError = GrafanaOpError;
+export type GetRepositoryHistoryWithPathError = GrafanaApisOpError;
 /** Get the history of a path */
 export const getRepositoryHistoryWithPath: API.OperationMethod<
   GetRepositoryHistoryWithPathRequest,
@@ -1855,13 +1859,13 @@ export const getRepositoryHistoryWithPath: API.OperationMethod<
   output: __S(640, __c20, 0) as any as S.Schema<GetRepositoryHistoryWithPathResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryHistoryWithPath",
 }));
 
-export type GetRepositoryJobsError = GrafanaOpError;
+export type GetRepositoryJobsError = GrafanaApisOpError;
 /** List recent jobs */
 export const getRepositoryJobs: API.OperationMethod<
   GetRepositoryJobsRequest,
@@ -1873,13 +1877,13 @@ export const getRepositoryJobs: API.OperationMethod<
   output: __S(321, __c10, 1) as any as S.Schema<JobList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryJobs",
 }));
 
-export type GetRepositoryJobsWithPathError = GrafanaOpError;
+export type GetRepositoryJobsWithPathError = GrafanaApisOpError;
 /** Get job by UID */
 export const getRepositoryJobsWithPath: API.OperationMethod<
   GetRepositoryJobsWithPathRequest,
@@ -1891,13 +1895,13 @@ export const getRepositoryJobsWithPath: API.OperationMethod<
   output: __S(480, __c15, 0) as any as S.Schema<Job>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryJobsWithPath",
 }));
 
-export type GetRepositoryRefsError = GrafanaOpError;
+export type GetRepositoryRefsError = GrafanaApisOpError;
 /** Repository refs listing Get the repository references */
 export const getRepositoryRefs: API.OperationMethod<
   GetRepositoryRefsRequest,
@@ -1909,13 +1913,13 @@ export const getRepositoryRefs: API.OperationMethod<
   output: __S(321, __c10, 1) as any as S.Schema<GetRepositoryRefsResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryRefs",
 }));
 
-export type GetRepositoryRenderWithPathError = GrafanaOpError;
+export type GetRepositoryRenderWithPathError = GrafanaApisOpError;
 /** get a rendered preview image */
 export const getRepositoryRenderWithPath: API.OperationMethod<
   GetRepositoryRenderWithPathRequest,
@@ -1927,13 +1931,13 @@ export const getRepositoryRenderWithPath: API.OperationMethod<
   output: __S(801, __c25, 1) as any as S.Schema<GetRepositoryRenderWithPathResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryRenderWithPath",
 }));
 
-export type GetRepositoryResourcesError = GrafanaOpError;
+export type GetRepositoryResourcesError = GrafanaApisOpError;
 /** Get the resources this repository manages */
 export const getRepositoryResources: API.OperationMethod<
   GetRepositoryResourcesRequest,
@@ -1945,13 +1949,13 @@ export const getRepositoryResources: API.OperationMethod<
   output: __S(321, __c10, 1) as any as S.Schema<ResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryResources",
 }));
 
-export type GetRepositoryStatsError = GrafanaOpError;
+export type GetRepositoryStatsError = GrafanaApisOpError;
 /** Repository resource stats Count the resources this repository manages */
 export const getRepositoryStats: API.OperationMethod<
   GetRepositoryStatsRequest,
@@ -1963,13 +1967,13 @@ export const getRepositoryStats: API.OperationMethod<
   output: __S(897, __c28, 1) as any as S.Schema<ResourceCountList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryStats",
 }));
 
-export type GetRepositoryStatusError = GrafanaOpError;
+export type GetRepositoryStatusError = GrafanaApisOpError;
 /** read status of the specified Repository */
 export const getRepositoryStatus: API.OperationMethod<
   GetRepositoryStatusRequest,
@@ -1981,13 +1985,13 @@ export const getRepositoryStatus: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Repository>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryStatus",
 }));
 
-export type GetResourceStatsError = GrafanaOpError;
+export type GetResourceStatsError = GrafanaApisOpError;
 /** Get resource stats for this namespace */
 export const getResourceStats: API.OperationMethod<
   GetResourceStatsRequest,
@@ -1999,13 +2003,13 @@ export const getResourceStats: API.OperationMethod<
   output: __S(995, __c31, 3) as any as S.Schema<ResourceStats>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetResourceStats",
 }));
 
-export type ListConnectionError = GrafanaOpError;
+export type ListConnectionError = GrafanaApisOpError;
 /** list or watch objects of kind Connection */
 export const listConnection: API.OperationMethod<
   ListConnectionRequest,
@@ -2017,13 +2021,13 @@ export const listConnection: API.OperationMethod<
   output: __S(321, __c10, 1) as any as S.Schema<ConnectionList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConnection",
 }));
 
-export type ListConnectionSearchV1beta1Error = GrafanaOpError;
+export type ListConnectionSearchV1beta1Error = GrafanaApisOpError;
 /** Search Connection resources in a namespace. */
 export const listConnectionSearchV1beta1: API.OperationMethod<
   ListConnectionSearchV1beta1Request,
@@ -2035,13 +2039,13 @@ export const listConnectionSearchV1beta1: API.OperationMethod<
   output: __S(1108, __c34, 20) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConnectionSearchV1beta1",
 }));
 
-export type ListJobError = GrafanaOpError;
+export type ListJobError = GrafanaApisOpError;
 /** list or watch objects of kind Job */
 export const listJob: API.OperationMethod<ListJobRequest, JobList, ListJobError, GrafanaOpContext> =
   /*@__PURE__*/ API.make(() => ({
@@ -2049,13 +2053,13 @@ export const listJob: API.OperationMethod<ListJobRequest, JobList, ListJobError,
     output: __S(321, __c10, 1) as any as S.Schema<JobList>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListJob",
   }));
 
-export type ListJobSearchV1beta1Error = GrafanaOpError;
+export type ListJobSearchV1beta1Error = GrafanaApisOpError;
 /** Search Job resources in a namespace. */
 export const listJobSearchV1beta1: API.OperationMethod<
   ListJobSearchV1beta1Request,
@@ -2067,13 +2071,13 @@ export const listJobSearchV1beta1: API.OperationMethod<
   output: __S(1108, __c34, 20) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListJobSearchV1beta1",
 }));
 
-export type ListRepositoryError = GrafanaOpError;
+export type ListRepositoryError = GrafanaApisOpError;
 /** list or watch objects of kind Repository */
 export const listRepository: API.OperationMethod<
   ListRepositoryRequest,
@@ -2085,13 +2089,13 @@ export const listRepository: API.OperationMethod<
   output: __S(321, __c10, 1) as any as S.Schema<RepositoryList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRepository",
 }));
 
-export type ListRepositorySearchV1beta1Error = GrafanaOpError;
+export type ListRepositorySearchV1beta1Error = GrafanaApisOpError;
 /** Search Repository resources in a namespace. */
 export const listRepositorySearchV1beta1: API.OperationMethod<
   ListRepositorySearchV1beta1Request,
@@ -2103,13 +2107,13 @@ export const listRepositorySearchV1beta1: API.OperationMethod<
   output: __S(1108, __c34, 20) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRepositorySearchV1beta1",
 }));
 
-export type ReplaceConnectionError = GrafanaOpError;
+export type ReplaceConnectionError = GrafanaApisOpError;
 /** replace the specified Connection */
 export const replaceConnection: API.OperationMethod<
   ReplaceConnectionRequest,
@@ -2121,13 +2125,13 @@ export const replaceConnection: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Connection>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceConnection",
 }));
 
-export type ReplaceConnectionStatusError = GrafanaOpError;
+export type ReplaceConnectionStatusError = GrafanaApisOpError;
 /** replace status of the specified Connection */
 export const replaceConnectionStatus: API.OperationMethod<
   ReplaceConnectionStatusRequest,
@@ -2139,13 +2143,13 @@ export const replaceConnectionStatus: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Connection>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceConnectionStatus",
 }));
 
-export type ReplaceJobError = GrafanaOpError;
+export type ReplaceJobError = GrafanaApisOpError;
 /** replace the specified Job */
 export const replaceJob: API.OperationMethod<
   ReplaceJobRequest,
@@ -2157,13 +2161,13 @@ export const replaceJob: API.OperationMethod<
   output: __S(480, __c15, 0) as any as S.Schema<Job>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceJob",
 }));
 
-export type ReplaceRepositoryError = GrafanaOpError;
+export type ReplaceRepositoryError = GrafanaApisOpError;
 /** replace the specified Repository */
 export const replaceRepository: API.OperationMethod<
   ReplaceRepositoryRequest,
@@ -2175,13 +2179,13 @@ export const replaceRepository: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Repository>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceRepository",
 }));
 
-export type ReplaceRepositoryFilesWithPathError = GrafanaOpError;
+export type ReplaceRepositoryFilesWithPathError = GrafanaApisOpError;
 /** connect PUT requests to files of Repository */
 export const replaceRepositoryFilesWithPath: API.OperationMethod<
   ReplaceRepositoryFilesWithPathRequest,
@@ -2193,13 +2197,13 @@ export const replaceRepositoryFilesWithPath: API.OperationMethod<
   output: __S(1344, __c42, 0) as any as S.Schema<ResourceWrapper>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceRepositoryFilesWithPath",
 }));
 
-export type ReplaceRepositoryStatusError = GrafanaOpError;
+export type ReplaceRepositoryStatusError = GrafanaApisOpError;
 /** replace status of the specified Repository */
 export const replaceRepositoryStatus: API.OperationMethod<
   ReplaceRepositoryStatusRequest,
@@ -2211,13 +2215,13 @@ export const replaceRepositoryStatus: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Repository>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceRepositoryStatus",
 }));
 
-export type UpdateConnectionError = GrafanaOpError;
+export type UpdateConnectionError = GrafanaApisOpError;
 /** partially update the specified Connection */
 export const updateConnection: API.OperationMethod<
   UpdateConnectionRequest,
@@ -2229,13 +2233,13 @@ export const updateConnection: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Connection>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateConnection",
 }));
 
-export type UpdateConnectionStatusError = GrafanaOpError;
+export type UpdateConnectionStatusError = GrafanaApisOpError;
 /** partially update status of the specified Connection */
 export const updateConnectionStatus: API.OperationMethod<
   UpdateConnectionStatusRequest,
@@ -2247,13 +2251,13 @@ export const updateConnectionStatus: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Connection>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateConnectionStatus",
 }));
 
-export type UpdateJobError = GrafanaOpError;
+export type UpdateJobError = GrafanaApisOpError;
 /** partially update the specified Job */
 export const updateJob: API.OperationMethod<
   UpdateJobRequest,
@@ -2265,13 +2269,13 @@ export const updateJob: API.OperationMethod<
   output: __S(480, __c15, 0) as any as S.Schema<Job>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateJob",
 }));
 
-export type UpdateRepositoryError = GrafanaOpError;
+export type UpdateRepositoryError = GrafanaApisOpError;
 /** partially update the specified Repository */
 export const updateRepository: API.OperationMethod<
   UpdateRepositoryRequest,
@@ -2283,13 +2287,13 @@ export const updateRepository: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Repository>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateRepository",
 }));
 
-export type UpdateRepositoryStatusError = GrafanaOpError;
+export type UpdateRepositoryStatusError = GrafanaApisOpError;
 /** partially update status of the specified Repository */
 export const updateRepositoryStatus: API.OperationMethod<
   UpdateRepositoryStatusRequest,
@@ -2301,7 +2305,7 @@ export const updateRepositoryStatus: API.OperationMethod<
   output: __S(32, __c1, 0) as any as S.Schema<Repository>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateRepositoryStatus",
@@ -2313,7 +2317,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -2354,7 +2358,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           apiVersion: S.optional(S.String),
           kind: S.optional(S.String),
@@ -2386,7 +2390,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -2409,7 +2413,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -2432,7 +2436,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -2455,7 +2459,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
           ref: S.optional(S.String.pipe(T.Query())),
@@ -2513,7 +2517,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2531,7 +2535,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2563,7 +2567,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2581,7 +2585,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2671,7 +2675,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2689,7 +2693,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -2728,7 +2732,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2746,7 +2750,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           ref: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2764,7 +2768,7 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
           ref: S.optional(S.String.pipe(T.Query())),
@@ -2783,7 +2787,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           ref: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2809,7 +2813,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
           ref: S.optional(S.String.pipe(T.Query())),
@@ -2828,7 +2832,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2845,7 +2849,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           uid: S.String.pipe(T.Label()),
         }).pipe(
@@ -2863,7 +2867,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2880,7 +2884,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           guid: S.String.pipe(T.Label()),
         }).pipe(
@@ -2902,7 +2906,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
@@ -2921,7 +2925,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -2947,7 +2951,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2987,7 +2991,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -3005,7 +3009,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3042,7 +3046,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3066,7 +3070,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3227,7 +3231,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3251,7 +3255,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3277,7 +3281,7 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -3301,7 +3305,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -3327,7 +3331,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3354,7 +3358,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
           ref: S.optional(S.String.pipe(T.Query())),
@@ -3408,7 +3412,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3435,7 +3439,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3461,7 +3465,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3488,7 +3492,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           path: S.String.pipe(T.Label()),
           ref: S.optional(S.String.pipe(T.Query())),
@@ -3511,7 +3515,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3538,7 +3542,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3568,7 +3572,7 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3598,7 +3602,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3627,7 +3631,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3657,7 +3661,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3687,7 +3691,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           action: S.String,
           delete: S.optional(S.Unknown),
@@ -3715,7 +3719,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3742,7 +3746,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3820,7 +3824,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -3851,7 +3855,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
