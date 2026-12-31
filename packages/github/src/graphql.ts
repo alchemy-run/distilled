@@ -15927,7 +15927,7 @@ export interface Repository {
   readonly stargazers: ReadonlyArray<User>;
   readonly submodules: ReadonlyArray<Submodule>;
   readonly suggestedActors: ReadonlyArray<Actor>;
-  readonly tempCloneToken: string | null;
+  readonly tempCloneToken: Redacted.Redacted<string> | null;
   readonly templateRepository: Repository | null;
   readonly updatedAt: string;
   readonly url: string;
@@ -37398,7 +37398,7 @@ const RepositoryFields: TypeMeta["fields"] = {
     },
     "ActorConnection!",
   ),
-  tempCloneToken: scalarField("tempCloneToken", { type: "String" }),
+  tempCloneToken: scalarField("tempCloneToken", { sensitive: true, type: "String" }),
   templateRepository: objectField("templateRepository", Repository, undefined, "Repository"),
   updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
   url: scalarField("url", { type: "URI!", check: "string" }),

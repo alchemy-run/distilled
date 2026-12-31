@@ -47355,10 +47355,10 @@ export interface Order {
   readonly capturable: boolean;
   readonly cartDiscountAmount: string | null;
   readonly cartDiscountAmountSet: MoneyBag | null;
-  readonly cartToken: string | null;
+  readonly cartToken: Redacted.Redacted<string> | null;
   readonly channel: Channel | null;
   readonly channelInformation: ChannelInformation | null;
-  readonly checkoutToken: string | null;
+  readonly checkoutToken: Redacted.Redacted<string> | null;
   readonly clientIp: string | null;
   readonly closed: boolean;
   readonly closedAt: string | null;
@@ -53662,7 +53662,7 @@ export interface Shop {
   readonly allProductCategories: ReadonlyArray<ProductCategory>;
   readonly allProductCategoriesList: ReadonlyArray<TaxonomyCategory>;
   readonly analyticsAnnotations: ReadonlyArray<AnalyticsAnnotation>;
-  readonly analyticsToken: string;
+  readonly analyticsToken: Redacted.Redacted<string>;
   readonly assignedFulfillmentOrders: ReadonlyArray<FulfillmentOrder>;
   readonly availableChannelApps: ReadonlyArray<App>;
   readonly billingAddress: ShopAddress;
@@ -55064,7 +55064,7 @@ export interface ShopPayPaymentRequestReceipt {
   readonly paymentRequest: ShopPayPaymentRequest;
   readonly processingStatus: ShopPayPaymentRequestReceiptProcessingStatus;
   readonly sourceIdentifier: string;
-  readonly token: string;
+  readonly token: Redacted.Redacted<string>;
 }
 
 /** An auto-generated type for paginating through multiple ShopPayPaymentRequestReceipts. */
@@ -90234,7 +90234,7 @@ const OrderFields: TypeMeta["fields"] = {
   capturable: scalarField("capturable", { type: "Boolean!" }),
   cartDiscountAmount: scalarField("cartDiscountAmount", { type: "Money", check: "string" }),
   cartDiscountAmountSet: objectField("cartDiscountAmountSet", MoneyBag, undefined, "MoneyBag"),
-  cartToken: scalarField("cartToken", { type: "String" }),
+  cartToken: scalarField("cartToken", { sensitive: true, type: "String" }),
   channel: objectField("channel", Channel, undefined, "Channel"),
   channelInformation: objectField(
     "channelInformation",
@@ -90242,7 +90242,7 @@ const OrderFields: TypeMeta["fields"] = {
     undefined,
     "ChannelInformation",
   ),
-  checkoutToken: scalarField("checkoutToken", { type: "String" }),
+  checkoutToken: scalarField("checkoutToken", { sensitive: true, type: "String" }),
   clientIp: scalarField("clientIp", { type: "String" }),
   closed: scalarField("closed", { type: "Boolean!" }),
   closedAt: scalarField("closedAt", { type: "DateTime", check: "string" }),
@@ -96098,7 +96098,7 @@ const ShopFields: TypeMeta["fields"] = {
     },
     "AnalyticsAnnotationConnection!",
   ),
-  analyticsToken: scalarField("analyticsToken", { type: "String!" }),
+  analyticsToken: scalarField("analyticsToken", { sensitive: true, type: "String!" }),
   assignedFulfillmentOrders: connectionField(
     "assignedFulfillmentOrders",
     FulfillmentOrder,
@@ -96682,7 +96682,7 @@ const ShopPayPaymentRequestReceiptFields: TypeMeta["fields"] = {
     "ShopPayPaymentRequestReceiptProcessingStatus!",
   ),
   sourceIdentifier: scalarField("sourceIdentifier", { type: "String!" }),
-  token: scalarField("token", { type: "String!" }),
+  token: scalarField("token", { sensitive: true, type: "String!" }),
 };
 
 const ShopPayPaymentRequestReceiptConnectionFields: TypeMeta["fields"] = {
