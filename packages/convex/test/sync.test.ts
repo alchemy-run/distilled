@@ -1,6 +1,7 @@
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as Redacted from "effect/Redacted";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
@@ -61,13 +62,13 @@ describe("Convex sync session", () => {
       });
     }
   });
-  test("does not include credentials or server messages in failures", async () => {
+  test("rejects malformed server errors without printing the frame", async () => {
     for (const type of ["AuthError", "FatalError"]) {
-      const result = await Effect.runPromise(
-        Effect.flip(syncWire().decode(JSON.stringify({ type, error: "private value" }))),
-      );
-      expect(result).toMatchObject({ _tag: "SyncError", reason: type });
-      expect(String(result)).not.toContain("private value");
+      const frame = JSON.stringify({ type, error: { value: "raw frame" } });
+      const failure = await Effect.runPromise(Effect.flip(syncWire().decode(frame)));
+      expect(failure.reason).toBe("InvalidMessage");
+      expect(failure.message).toContain(type);
+      expect(String(failure)).not.toContain("raw frame");
     }
   });
 });
@@ -78,9 +79,9 @@ class Peer extends EventTarget implements Socket.WebSocketLike {
   receive(data: unknown) {
     this.dispatchEvent(new MessageEvent("message", { data: JSON.stringify(data) }));
   }
-  close(code = 1000) {
+  close(code = 1000, reason = "") {
     this.readyState = 3;
-    this.dispatchEvent(Object.assign(new Event("close"), { code, reason: "private value" }));
+    this.dispatchEvent(Object.assign(new Event("close"), { code, reason }));
   }
 }
 
@@ -113,6 +114,27 @@ test("an unread transition stream fails only that reader, not pending or later c
   );
 });
 
+test("invalid replies identify the field without printing its value", async () => {
+  const peer = new Peer();
+  peer.send = (frame) => {
+    const { requestId, type } = JSON.parse(String(frame));
+    if (type === "Action")
+      peer.receive({
+        type: "ActionResponse",
+        requestId,
+        success: true,
+        result: null,
+        logLines: "private",
+      });
+  };
+  const error = await Effect.runPromise(
+    session(peer, Effect.flip(Sync.action({ udfPath: "todos:export", args: [] }))),
+  );
+  expect(error.reason).toBe("InvalidMessage");
+  expect(error.message).toContain("logLines");
+  expect(error.message).not.toContain("private");
+});
+
 test("a ping restarts the idle timer and silence fails a pending call", async () => {
   const peer = new Peer();
   const program = Effect.gen(function* () {
@@ -130,14 +152,51 @@ test("a ping restarts the idle timer and silence fails a pending call", async ()
   await Effect.runPromise(session(peer, program).pipe(Effect.provide(TestClock.layer())));
 });
 
-test("a peer close preserves its code but omits the server's reason", async () => {
+test.each([
+  ["AuthError", "JWT expired"],
+  ["FatalError", "Deployment is disabled"],
+])("%s preserves the server message without attaching the request", async (type, message) => {
   const peer = new Peer();
   peer.send = (frame) => {
-    if (JSON.parse(String(frame)).type === "Action") peer.close(4040);
+    if (JSON.parse(String(frame)).type === "Authenticate") {
+      peer.receive({ type, error: message, baseVersion: 0, authUpdateAttempted: true });
+    }
+  };
+  const error = await Effect.runPromise(
+    session(
+      peer,
+      Effect.gen(function* () {
+        yield* Sync.authenticate({ tokenType: "User", value: Redacted.make("test-credential") });
+        yield* Stream.runDrain(Sync.transitions());
+      }).pipe(Effect.flip),
+    ),
+  );
+  expect(error).toMatchObject({ _tag: "SyncError", reason: type, message });
+  expect(JSON.stringify(error)).not.toContain("test-credential");
+});
+
+test("an open failure preserves the transport diagnostic", async () => {
+  const error = await Effect.runPromise(
+    Effect.void.pipe(
+      Effect.provide(Sync.connect({ url: "https://test.convex.cloud" })),
+      Effect.provideService(Socket.WebSocketConstructor, () => {
+        throw new Error("WebSocket transport unavailable");
+      }),
+      Effect.flip,
+    ),
+  );
+  expect(error).toMatchObject({ _tag: "SyncError", reason: "OpenFailed" });
+  expect(error.message).toContain("WebSocket transport unavailable");
+});
+
+test("a peer close preserves the code and the server's reason", async () => {
+  const peer = new Peer();
+  peer.send = (frame) => {
+    if (JSON.parse(String(frame)).type === "Action") peer.close(4040, "Deployment paused");
   };
   const error = await Effect.runPromise(
     session(peer, Effect.flip(Sync.action({ udfPath: "todos:export", args: [] }))),
   );
   expect(error).toMatchObject({ _tag: "SyncError", reason: "Closed", closeCode: 4040 });
-  expect(String(error)).not.toContain("private value");
+  expect(error.message).toContain("Deployment paused");
 });

@@ -164,10 +164,14 @@ Open a new session to resume a subscription after missing updates.
 
 The scope closes the socket. A disconnect or 60 seconds without a message
 (including pings) fails pending calls. Check `SyncError.reason` for
-`Timeout`, `Closed`, `OpenFailed`, `AuthError` or `FatalError`. When the peer
-sent a close code, `closeCode` preserves it. To resume a read, open a new
-session, authenticate and subscribe again. A missing write reply leaves the
-outcome unknown. The SDK never replays mutations or actions.
+`Timeout`, `Closed`, `OpenFailed`, `AuthError` or `FatalError`. For authentication and fatal
+errors, `message` carries Convex's explanation. A peer close includes the
+code in `closeCode` and the reason, if supplied, in `message`. Treat text
+from the peer as application data when logging.
+
+To resume a read, open a new session, authenticate and subscribe again.
+A missing write reply leaves the outcome unknown. The SDK never replays
+mutations or actions.
 
 ## Code push
 

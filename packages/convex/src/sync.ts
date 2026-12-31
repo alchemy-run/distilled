@@ -2,10 +2,12 @@
 
 import * as Duplex from "@distilled.cloud/core/duplex";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { SchemaMismatch, withholdActual } from "@distilled.cloud/core/response-validation";
 import { closeOf, openWebSocket, toWebSocketUrl } from "@distilled.cloud/core/websocket";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import type * as Socket from "effect/socket/Socket";
 import { Credentials } from "./credentials.ts";
 import {
@@ -26,6 +28,19 @@ type Session<R = never> = Layer.Layer<
   Socket.WebSocketConstructor | R
 >;
 
+const socketFailure = (reason: "OpenFailed" | "Closed") => (error: Socket.SocketError) => {
+  const cause = "cause" in error.reason ? error.reason.cause : undefined;
+  const detail =
+    Predicate.hasProperty(cause, "message") && typeof cause.message === "string"
+      ? cause.message
+      : undefined;
+  return syncError(
+    reason,
+    detail ? `${error.message}: ${detail}` : error.message,
+    closeOf(error)?.code,
+  );
+};
+
 /** Open a fresh session. Passing the deployment URL directly needs no credentials. */
 export function connect(options: { readonly url: string }): Session;
 export function connect(options?: { readonly url?: string }): Session<Credentials>;
@@ -44,13 +59,8 @@ export function connect(options?: { readonly url?: string }) {
           new ConfigError({ message: "Convex sync requires an HTTP or HTTPS deployment URL" }),
         );
       const url = toWebSocketUrl(deploymentUrl.replace(/\/+$/, "")) + "/api/1.52.0/sync";
-      const closed = (error?: Socket.SocketError) =>
-        syncError("Closed", "Convex sync connection closed", error && closeOf(error)?.code);
-      const socket = yield* openWebSocket(url).pipe(
-        Effect.mapError((error) =>
-          syncError("OpenFailed", "Could not open Convex sync connection", closeOf(error)?.code),
-        ),
-      );
+      const closed = socketFailure("Closed");
+      const socket = yield* openWebSocket(url).pipe(Effect.mapError(socketFailure("OpenFailed")));
       const clientTs = yield* Clock.currentTimeMillis;
       const hello = yield* Effect.try({
         try: () =>
@@ -61,7 +71,10 @@ export function connect(options?: { readonly url?: string }) {
             lastCloseReason: null,
             clientTs,
           }),
-        catch: invalidMessage,
+        catch: (cause) =>
+          invalidMessage(
+            cause instanceof Error ? cause.message : "Cannot create the Convex Connect message",
+          ),
       });
       yield* socket.write(hello).pipe(Effect.mapError(closed));
       return yield* Duplex.open<SyncError>({
@@ -81,8 +94,13 @@ export function connect(options?: { readonly url?: string }) {
           // The session has already ended. A failed close must not mask the original error.
           close: Effect.ignore(socket.close),
         },
-        onInvalid: invalidMessage,
-        onClosed: closed,
+        onInvalid: ({ type, cause }) =>
+          invalidMessage(
+            cause instanceof SchemaMismatch
+              ? `Invalid Convex ${type}: ${withholdActual(cause).message}`
+              : `Invalid Convex ${type} payload`,
+          ),
+        onClosed: () => syncError("Closed", "Convex sync connection closed"),
         onOverflow: () => syncError("Overflow", "Convex transition reader fell behind"),
       });
     }),
