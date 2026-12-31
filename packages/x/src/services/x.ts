@@ -5456,7 +5456,7 @@ export interface GetChatGroupInviteRequest {
   /** The ID of the group conversation, starting with `g`. */
   id: string;
   /** The 10-character invite token from the group's invite link. */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** A comma separated list of ChatGroupInvite fields to display. */
   chat_group_invite_fields?: GetChatGroupInviteRequestChatGroupInviteFieldsList | undefined;
 }
@@ -18928,7 +18928,7 @@ export const getChatGroupInvite: API.OperationMethod<
   protocol: XProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetChatGroupInvite",
+  span: { op: "GetChatGroupInvite", input: { token: [] } },
 }));
 
 export type GetChatMessageRequestError = XOpError;
@@ -23404,7 +23404,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           chat_group_invite_fields: S.optional(
             __S(128, __c4, 0).pipe(T.Query("chat_group_invite.fields"), T.CommaDelimited()),
           ),

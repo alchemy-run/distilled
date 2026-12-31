@@ -392,7 +392,7 @@ export type GetAgentTraceResponseConversationIds = Array<string>;
 export interface GetAgentTraceResponse {
   /** Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data. */
   cachedInputTokens?: number | null | undefined;
-  /** Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents. */
+  /** Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents. An MCP request made by a tool is not counted. */
   errorCount: number;
   /** Error messages encountered during the trace, if any. */
   errors?: GetAgentTraceResponseErrors | null | undefined;
@@ -416,9 +416,9 @@ export interface GetAgentTraceResponse {
   services: GetAgentTraceResponseServices;
   /** Total number of spans in the trace. */
   spans: number;
-  /** Recorded execute_tool spans in the authorized Trace window. Custom-named approval spans are not counted. */
+  /** Recorded execute_tool spans in the authorized Trace window, including tool approvals. An MCP request made by a tool is part of that tool's call, and is not counted. */
   toolCallCount: number;
-  /** Recorded execute_tool spans with a nonempty error or ERROR status. */
+  /** Tool calls counted in toolCallCount with a nonempty error or ERROR status. */
   toolErrorCount: number;
   /** Input plus output tokens; null if either direction is unreported. Does not add cache or reasoning breakdowns. */
   totalTokens: number | null;
@@ -1284,7 +1284,7 @@ export type AgentTraceSummaryConversationIds = Array<string>;
 export interface AgentTraceSummary {
   /** Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data. */
   cachedInputTokens?: number | null | undefined;
-  /** Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents. */
+  /** Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents. An MCP request made by a tool is not counted. */
   errorCount: number;
   /** Error messages encountered during the trace, if any. */
   errors?: AgentTraceSummaryErrors | null | undefined;
@@ -1308,9 +1308,9 @@ export interface AgentTraceSummary {
   services: AgentTraceSummaryServices;
   /** Total number of spans in the trace. */
   spans: number;
-  /** Recorded execute_tool spans in the authorized Trace window. Custom-named approval spans are not counted. */
+  /** Recorded execute_tool spans in the authorized Trace window, including tool approvals. An MCP request made by a tool is part of that tool's call, and is not counted. */
   toolCallCount: number;
-  /** Recorded execute_tool spans with a nonempty error or ERROR status. */
+  /** Tool calls counted in toolCallCount with a nonempty error or ERROR status. */
   toolErrorCount: number;
   /** Input plus output tokens; null if either direction is unreported. Does not add cache or reasoning breakdowns. */
   totalTokens: number | null;

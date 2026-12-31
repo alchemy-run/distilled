@@ -7,7 +7,7 @@
  *         specs/spec-mirror-grafana/specs/apis/<group>-<version>.json  (the
  *         `/apis` groups, one document per group version)
  *         patches/<model>/*.patch.json  (RFC-6902 patches to the models)
- * Output: .generated-specs/grafana.json
+ * Output: .generated-specs/legacy.json
  *         .generated-specs/<module>[_<version>].json  (`folder`,
  *         `dashboard_v1`, `alerting_rules_v1beta1`)
  *
@@ -32,6 +32,9 @@
  *      keep their package (`ProvisioningResourceRef`, `SearchResourceRef`).
  *   3. A response declared as `*\/*` becomes `application/json`, which is what
  *      Grafana sends for it (`folders/{name}/counts`, `dashboards/{name}/dto`).
+ *
+ * After the conversion, the `namespace` path label becomes optional
+ * ({@link relaxNamespace}).
  */
 
 import * as fs from "node:fs";
@@ -271,8 +274,12 @@ await runOpenApiConvert({
   root,
   specs: [
     {
-      name: "grafana",
+      name: "legacy",
       specPath: "specs/spec-mirror-grafana/specs/openapi3.json",
+      // The Prometheus rule import routes take their data source, folder and
+      // pause flags as `X-Grafana-Alerting-*` headers, which are per-call
+      // inputs. No other route that convert keeps declares a header.
+      options: { headerParams: true },
     },
     ...APIS.map((api) => ({
       name: api.name,
@@ -294,11 +301,26 @@ await runOpenApiConvert({
   },
 });
 
-for (const api of APIS.filter((api) => PREVIEW_VERSION.test(api.version))) {
+/** The `namespace` path label → an optional member, as packages/scaleway's `relaxLocality` does. */
+const relaxNamespace = (model: any, inputShape: string | undefined): number => {
+  const member = inputShape ? model.shapes[inputShape]?.members?.namespace : undefined;
+  if (member?.traits?.["smithy.api#httpLabel"] === undefined) return 0;
+  if (member.traits["smithy.api#required"] === undefined) return 0;
+  delete member.traits["smithy.api#required"];
+  return 1;
+};
+
+let relaxedLabels = 0;
+for (const api of APIS) {
   const modelPath = path.join(root, ".generated-specs", `${api.name}.json`);
   const model = readModel(modelPath);
-  markUnstable(model);
+  for (const shape of Object.values<any>(model.shapes)) {
+    if (shape.type !== "operation") continue;
+    relaxedLabels += relaxNamespace(model, shape.input?.target);
+  }
+  if (PREVIEW_VERSION.test(api.version)) markUnstable(model);
   writeModel(modelPath, model);
 }
+console.log(`🔗 ${relaxedLabels} namespace label(s) made optional`);
 
 await finalizeConvert({ root });

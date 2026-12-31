@@ -485,7 +485,7 @@ export type ApikeyRequestRequestScopesItem =
   | "purchase"
   | "funding"
   | "account";
-/** Optional permissions for the new key; `read` is always included. Shown to the account holder on the approval page, and the key gets exactly these. Leave out for a full-access key. Ask for the least you need, e.g. ["dns"] for a DNS updater. The account holder may grant less than you ask for (never more), so check `/ping` (`scopes`) once you have the key. Sandbox keys (`sandbox: true`) get exactly the scopes asked for, echoed in the response as `scopes`, so you can test a restricted key before asking for a real one. */
+/** Optional permissions for the new key; `read` is always included. Shown to the account holder on the approval page, and the key gets exactly these. Leave out for a full-access key; an empty list is refused (`INVALID_INPUT`), so send ["read"] for read only. Ask for the least you need, e.g. ["dns"] for a DNS updater. The account holder may grant less than you ask for (never more), so check `/ping` (`scopes`) once you have the key. Sandbox keys (`sandbox: true`) get exactly the scopes asked for, echoed in the response as `scopes`, so you can test a restricted key before asking for a real one. */
 export type ApikeyRequestRequestScopesList = Array<ApikeyRequestRequestScopesItem | (string & {})>;
 /** Optional domains to limit the new key to, the same restriction as a key's domain list on the website. The key can only read or change these domains and gets `DOMAIN_NOT_ALLOWED` for any other; `/domain/listAll` lists only these. Leave out for a key that can use every domain. Shown to the account holder on the approval page, who can drop any of them (never add) and is refused domains that are not in their account; if you leave it out they can still choose to limit the key to domains they pick. So check `domains` on `/apikey/retrieve` or `/ping` once you have the key. A comma or space separated string is also accepted. Domains in the account still need API access turned on (individually or with Opt In All Domains); the approval page offers to turn it on for the domains being granted. */
 export type ApikeyRequestRequestDomainsList = Array<string>;
@@ -500,7 +500,7 @@ export interface ApikeyRequestRequest {
   sandbox?: boolean | undefined;
   /** Optional app-return redirect for native/mobile apps. Requires codeChallenge (PKCE). Must be an HTTPS URL your app claims as a Universal Link / App Link (custom URI schemes are rejected -- another app could hijack them). After the account holder approves in the system browser, Porkbun redirects here with `?status=approved&requestToken=<token>` (or `status=denied`) so control returns to your app; it then calls /apikey/retrieve with its codeVerifier to receive the keys. The key is NEVER placed in the redirect -- only the request token and status. */
   returnUrl?: string | undefined;
-  /** Optional permissions for the new key; `read` is always included. Shown to the account holder on the approval page, and the key gets exactly these. Leave out for a full-access key. Ask for the least you need, e.g. ["dns"] for a DNS updater. The account holder may grant less than you ask for (never more), so check `/ping` (`scopes`) once you have the key. Sandbox keys (`sandbox: true`) get exactly the scopes asked for, echoed in the response as `scopes`, so you can test a restricted key before asking for a real one. */
+  /** Optional permissions for the new key; `read` is always included. Shown to the account holder on the approval page, and the key gets exactly these. Leave out for a full-access key; an empty list is refused (`INVALID_INPUT`), so send ["read"] for read only. Ask for the least you need, e.g. ["dns"] for a DNS updater. The account holder may grant less than you ask for (never more), so check `/ping` (`scopes`) once you have the key. Sandbox keys (`sandbox: true`) get exactly the scopes asked for, echoed in the response as `scopes`, so you can test a restricted key before asking for a real one. */
   scopes?: ApikeyRequestRequestScopesList | undefined;
   /** Optional domains to limit the new key to, the same restriction as a key's domain list on the website. The key can only read or change these domains and gets `DOMAIN_NOT_ALLOWED` for any other; `/domain/listAll` lists only these. Leave out for a key that can use every domain. Shown to the account holder on the approval page, who can drop any of them (never add) and is refused domains that are not in their account; if you leave it out they can still choose to limit the key to domains they pick. So check `domains` on `/apikey/retrieve` or `/ping` once you have the key. A comma or space separated string is also accepted. Domains in the account still need API access turned on (individually or with Opt In All Domains); the approval page offers to turn it on for the domains being granted. */
   domains?: ApikeyRequestRequestDomainsList | undefined;
@@ -3172,7 +3172,7 @@ export interface HostingCreateWpCredentialsResponseCredentials {
   name?: string | undefined;
   restUrl?: string | undefined;
   /** Ready-to-use HTTP Basic header value. */
-  authorization?: string | undefined;
+  authorization?: Redacted.Redacted<string> | undefined;
 }
 export interface HostingCreateWpCredentialsResponse {
   status?: string | undefined;
@@ -9206,7 +9206,7 @@ function __c40(j: number): any {
           role: S.optional(S.String),
           name: S.optional(S.String),
           restUrl: S.optional(S.String),
-          authorization: S.optional(S.String),
+          authorization: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "HostingCreateWpCredentialsResponseCredentials" });
     case 2:

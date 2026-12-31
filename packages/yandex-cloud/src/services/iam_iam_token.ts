@@ -43,7 +43,7 @@ export interface CreateIamTokenRequest {
   /** OAuth token for a Yandex account. For more information, see [OAuth token](/docs/iam/concepts/authorization/oauth-token). */
   yandexPassportOauthToken?: Redacted.Redacted<string> | undefined;
   /** JSON Web Token (JWT) for a service account. For more information, see [Get IAM token for a service account](/docs/iam/operations/iam-token/create-for-sa). */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateIamTokenResponse {
   /** IAM token for the specified identity. You should pass the token in the `Authorization` header for any further API requests. For example, `Authorization: Bearer [iam_token]`. */
@@ -146,7 +146,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           yandexPassportOauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",

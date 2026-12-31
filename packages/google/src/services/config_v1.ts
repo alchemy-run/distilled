@@ -127,17 +127,6 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type StringList = Array<string>;
-/** A DeploymentUnit is a container for a deployment and its dependencies. An existing deployment can be provided directly in the unit, or the unit can act as a placeholder to define the DAG, with the deployment specs supplied in a `provisionDeploymentRequest`. */
-export interface DeploymentUnit {
-  /** The id of the deployment unit. Must be unique within the deployment group. */
-  id?: string | undefined;
-  /** Required. The IDs of the deployment units within the deployment group that this unit depends on. */
-  dependencies?: StringList | undefined;
-  /** Optional. The name of the deployment to be provisioned. Format: 'projects/{project_id}/locations/{location}/deployments/{deployment}'. */
-  deployment?: string | undefined;
-}
-export type DeploymentUnitList = Array<DeploymentUnit>;
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
@@ -149,15 +138,6 @@ export interface Status {
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
-export type DeploymentGroupProvisioningStateEnum =
-  | "PROVISIONING_STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "PROVISIONED"
-  | "FAILED_TO_PROVISION"
-  | "DEPROVISIONING"
-  | "DEPROVISIONED"
-  | "FAILED_TO_DEPROVISION";
 export type DeploymentGroupStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -167,53 +147,105 @@ export type DeploymentGroupStateEnum =
   | "FAILED"
   | "SUSPENDED"
   | "DELETED";
+export type StringMap = { [key: string]: string | undefined };
+export type DeploymentGroupProvisioningStateEnum =
+  | "PROVISIONING_STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "PROVISIONED"
+  | "FAILED_TO_PROVISION"
+  | "DEPROVISIONING"
+  | "DEPROVISIONED"
+  | "FAILED_TO_DEPROVISION";
+export type StringList = Array<string>;
+/** A DeploymentUnit is a container for a deployment and its dependencies. An existing deployment can be provided directly in the unit, or the unit can act as a placeholder to define the DAG, with the deployment specs supplied in a `provisionDeploymentRequest`. */
+export interface DeploymentUnit {
+  /** The id of the deployment unit. Must be unique within the deployment group. */
+  id?: string | undefined;
+  /** Required. The IDs of the deployment units within the deployment group that this unit depends on. */
+  dependencies?: StringList | undefined;
+  /** Optional. The name of the deployment to be provisioned. Format: 'projects/{project_id}/locations/{location}/deployments/{deployment}'. */
+  deployment?: string | undefined;
+}
+export type DeploymentUnitList = Array<DeploymentUnit>;
 /** A DeploymentGroup is a collection of DeploymentUnits that in a DAG-like structure. */
 export interface DeploymentGroup {
-  /** Identifier. The name of the deployment group. Format: 'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'. */
-  name?: string | undefined;
-  /** Output only. Additional information regarding the current provisioning state. */
-  provisioningStateDescription?: string | undefined;
-  /** The deployment units of the deployment group in a DAG like structure. When a deployment group is being provisioned, the deployment units are deployed in a DAG order. The provided units must be in a DAG order, otherwise an error will be returned. */
-  deploymentUnits?: DeploymentUnitList | undefined;
   /** Output only. The error status of the deployment group provisioning or deprovisioning. */
   provisioningError?: Status | undefined;
-  /** Optional. Arbitrary key-value metadata storage e.g. to help client tools identify deployment group during automation. See https://google.aip.dev/148#annotations for details on format and size limitations. */
-  annotations?: StringMap | undefined;
-  /** Output only. Time when the deployment group was created. */
-  createTime?: string | undefined;
-  /** Output only. The provisioning state of the deployment group. */
-  provisioningState?: DeploymentGroupProvisioningStateEnum | (string & {}) | undefined;
-  /** Optional. User-defined metadata for the deployment group. */
-  labels?: StringMap | undefined;
-  /** Output only. Additional information regarding the current state. */
-  stateDescription?: string | undefined;
-  /** Output only. Time when the deployment group was last updated. */
-  updateTime?: string | undefined;
   /** Output only. Current state of the deployment group. */
   state?: DeploymentGroupStateEnum | (string & {}) | undefined;
+  /** Output only. Additional information regarding the current provisioning state. */
+  provisioningStateDescription?: string | undefined;
+  /** Identifier. The name of the deployment group. Format: 'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'. */
+  name?: string | undefined;
+  /** Optional. Arbitrary key-value metadata storage e.g. to help client tools identify deployment group during automation. See https://google.aip.dev/148#annotations for details on format and size limitations. */
+  annotations?: StringMap | undefined;
+  /** Output only. Additional information regarding the current state. */
+  stateDescription?: string | undefined;
+  /** Optional. User-defined metadata for the deployment group. */
+  labels?: StringMap | undefined;
+  /** Output only. Time when the deployment group was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. The provisioning state of the deployment group. */
+  provisioningState?: DeploymentGroupProvisioningStateEnum | (string & {}) | undefined;
+  /** Output only. Time when the deployment group was created. */
+  createTime?: string | undefined;
+  /** The deployment units of the deployment group in a DAG like structure. When a deployment group is being provisioned, the deployment units are deployed in a DAG order. The provided units must be in a DAG order, otherwise an error will be returned. */
+  deploymentUnits?: DeploymentUnitList | undefined;
 }
 export interface CreateProjectsLocationsDeploymentGroupsRequest extends DeploymentGroup {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The deployment group ID. */
-  deploymentGroupId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The parent in whose context the Deployment Group is created. The parent value is in the format: 'projects/{project_id}/locations/{location}' */
   parent: string;
+  /** Required. The deployment group ID. */
+  deploymentGroupId?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+}
+export type DeploymentQuotaValidationEnum = "QUOTA_VALIDATION_UNSPECIFIED" | "ENABLED" | "ENFORCED";
+/** Describes a Terraform output. */
+export interface TerraformOutput {
+  /** Identifies whether Terraform has set this output as a potential sensitive value. */
+  sensitive?: boolean | undefined;
+  /** Value of output. */
+  value?: unknown | undefined;
+}
+export type TerraformOutputMap = { [key: string]: TerraformOutput | undefined };
+/** Outputs and artifacts from applying a deployment. */
+export interface ApplyResults {
+  /** Location of artifacts (e.g. logs) in Google Cloud Storage. Format: `gs://{bucket}/{object}` */
+  artifacts?: string | undefined;
+  /** Map of output name to output info. */
+  outputs?: TerraformOutputMap | undefined;
+  /** Location of a blueprint copy and other manifests in Google Cloud Storage. Format: `gs://{bucket}/{object}` */
+  content?: string | undefined;
+}
+export type DeploymentLockStateEnum =
+  | "LOCK_STATE_UNSPECIFIED"
+  | "LOCKED"
+  | "UNLOCKED"
+  | "LOCKING"
+  | "UNLOCKING"
+  | "LOCK_FAILED"
+  | "UNLOCK_FAILED";
+export type ProviderConfigSourceTypeEnum = "PROVIDER_SOURCE_UNSPECIFIED" | "SERVICE_MAINTAINED";
+/** ProviderConfig contains the provider configurations. */
+export interface ProviderConfig {
+  /** Optional. ProviderSource specifies the source type of the provider. */
+  sourceType?: ProviderConfigSourceTypeEnum | (string & {}) | undefined;
 }
 export type DeploymentErrorCodeEnum =
   | "ERROR_CODE_UNSPECIFIED"
@@ -224,6 +256,27 @@ export type DeploymentErrorCodeEnum =
   | "BUCKET_CREATION_PERMISSION_DENIED"
   | "BUCKET_CREATION_FAILED"
   | "EXTERNAL_VALUE_SOURCE_IMPORT_FAILED";
+export type DeploymentStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "DELETING"
+  | "FAILED"
+  | "SUSPENDED"
+  | "DELETED";
+/** Errors encountered during actuation using Terraform. */
+export interface TerraformError {
+  /** Address of the resource associated with the error, e.g. `google_compute_network.vpc_network`. */
+  resourceAddress?: string | undefined;
+  /** HTTP response code returned from Google Cloud Platform APIs when Terraform fails to provision the resource. If unset or 0, no HTTP response code was returned by Terraform. */
+  httpResponseCode?: number | undefined;
+  /** Output only. Original error response from underlying Google API, if available. */
+  error?: Status | undefined;
+  /** A human-readable error description. */
+  errorDescription?: string | undefined;
+}
+export type TerraformErrorList = Array<TerraformError>;
 /** A Terraform input variable. */
 export interface TerraformVariable {
   /** Optional. Input variable value. */
@@ -234,10 +287,10 @@ export type TerraformVariableMap = { [key: string]: TerraformVariable | undefine
 export interface GitSource {
   /** Repository URL. Example: 'https://github.com/kubernetes/examples.git' */
   repo?: string | undefined;
-  /** Git reference (e.g. branch or tag). */
-  ref?: string | undefined;
   /** Subdirectory inside the repository. Example: 'staging/my-package' */
   directory?: string | undefined;
+  /** Git reference (e.g. branch or tag). */
+  ref?: string | undefined;
 }
 /** Configuration for a value sourced from a Deployment. */
 export interface DeploymentSource {
@@ -263,129 +316,67 @@ export interface TerraformBlueprint {
   /** Optional. Map of input variable names in this blueprint to configurations for importing values from external sources. */
   externalValues?: ExternalValueSourceMap | undefined;
 }
-export type DeploymentQuotaValidationEnum = "QUOTA_VALIDATION_UNSPECIFIED" | "ENABLED" | "ENFORCED";
-export type DeploymentStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "DELETING"
-  | "FAILED"
-  | "SUSPENDED"
-  | "DELETED";
-export type DeploymentLockStateEnum =
-  | "LOCK_STATE_UNSPECIFIED"
-  | "LOCKED"
-  | "UNLOCKED"
-  | "LOCKING"
-  | "UNLOCKING"
-  | "LOCK_FAILED"
-  | "UNLOCK_FAILED";
-/** Describes a Terraform output. */
-export interface TerraformOutput {
-  /** Value of output. */
-  value?: unknown | undefined;
-  /** Identifies whether Terraform has set this output as a potential sensitive value. */
-  sensitive?: boolean | undefined;
-}
-export type TerraformOutputMap = { [key: string]: TerraformOutput | undefined };
-/** Outputs and artifacts from applying a deployment. */
-export interface ApplyResults {
-  /** Location of a blueprint copy and other manifests in Google Cloud Storage. Format: `gs://{bucket}/{object}` */
-  content?: string | undefined;
-  /** Location of artifacts (e.g. logs) in Google Cloud Storage. Format: `gs://{bucket}/{object}` */
-  artifacts?: string | undefined;
-  /** Map of output name to output info. */
-  outputs?: TerraformOutputMap | undefined;
-}
-export type ProviderConfigSourceTypeEnum = "PROVIDER_SOURCE_UNSPECIFIED" | "SERVICE_MAINTAINED";
-/** ProviderConfig contains the provider configurations. */
-export interface ProviderConfig {
-  /** Optional. ProviderSource specifies the source type of the provider. */
-  sourceType?: ProviderConfigSourceTypeEnum | (string & {}) | undefined;
-}
-/** Errors encountered during actuation using Terraform. */
-export interface TerraformError {
-  /** Address of the resource associated with the error, e.g. `google_compute_network.vpc_network`. */
-  resourceAddress?: string | undefined;
-  /** HTTP response code returned from Google Cloud Platform APIs when Terraform fails to provision the resource. If unset or 0, no HTTP response code was returned by Terraform. */
-  httpResponseCode?: number | undefined;
-  /** Output only. Original error response from underlying Google API, if available. */
-  error?: Status | undefined;
-  /** A human-readable error description. */
-  errorDescription?: string | undefined;
-}
-export type TerraformErrorList = Array<TerraformError>;
 /** A Deployment is a group of resources and configs managed and provisioned by Infra Manager. */
 export interface Deployment {
-  /** Output only. Error code describing errors that may have occurred. */
-  errorCode?: DeploymentErrorCodeEnum | (string & {}) | undefined;
-  /** The user-specified Cloud Build worker pool resource in which the Cloud Build job will execute. Format: `projects/{project}/locations/{location}/workerPools/{workerPoolId}`. If this field is unspecified, the default Cloud Build worker pool will be used. */
-  workerPool?: string | undefined;
-  /** User-defined location of Cloud Build logs and artifacts in Google Cloud Storage. Format: `gs://{bucket}/{folder}` A default bucket will be bootstrapped if the field is not set or empty. Default bucket format: `gs://--blueprint-config` Constraints: - The bucket needs to be in the same project as the deployment - The path cannot be within the path of `gcs_source` - The field cannot be updated, including changing its presence */
-  artifactsGcsBucket?: string | undefined;
-  /** Output only. Location of Cloud Build logs in Google Cloud Storage, populated when deleting this deployment. Format: `gs://{bucket}/{object}`. */
-  deleteLogs?: string | undefined;
-  /** Output only. Additional information regarding the current state. */
-  stateDetail?: string | undefined;
-  /** A blueprint described using Terraform's HashiCorp Configuration Language as a root module. */
-  terraformBlueprint?: TerraformBlueprint | undefined;
   /** Optional. Input to control quota checks for resources in configuration files. There are limited resources on which quota validation applies. */
   quotaValidation?: DeploymentQuotaValidationEnum | (string & {}) | undefined;
-  /** Output only. Revision name that was most recently applied. Format: `projects/{project}/locations/{location}/deployments/{deployment}/ revisions/{revision}` */
-  latestRevision?: string | undefined;
-  /** Required. User-specified Service Account (SA) credentials to be used when actuating resources. Format: `projects/{projectID}/serviceAccounts/{serviceAccount}` */
-  serviceAccount?: string | undefined;
-  /** Output only. Current state of the deployment. */
-  state?: DeploymentStateEnum | (string & {}) | undefined;
-  /** The user-specified Terraform version constraint. Example: "=1.3.10". */
-  tfVersionConstraint?: string | undefined;
-  /** Output only. Current lock state of the deployment. */
-  lockState?: DeploymentLockStateEnum | (string & {}) | undefined;
-  /** Optional. Arbitrary key-value metadata storage e.g. to help client tools identify deployments during automation. See https://google.aip.dev/148#annotations for details on format and size limitations. */
-  annotations?: StringMap | undefined;
-  /** Output only. Location of actuation engine error logs in Google Cloud Storage. Format: `gs://{bucket}/{object}`. */
-  errorLogs?: string | undefined;
+  /** Optional. User-defined metadata for the deployment. */
+  labels?: StringMap | undefined;
+  /** Output only. Location of Cloud Build logs in Google Cloud Storage, populated when deleting this deployment. Format: `gs://{bucket}/{object}`. */
+  deleteLogs?: string | undefined;
   /** Output only. Location of artifacts from a DeleteDeployment operation. */
   deleteResults?: ApplyResults | undefined;
-  /** Output only. Time when the deployment was created. */
-  createTime?: string | undefined;
-  /** Identifier. Resource name of the deployment. Format: `projects/{project}/locations/{location}/deployments/{deployment}` */
-  name?: string | undefined;
   /** Output only. The current Terraform version set on the deployment. It is in the format of "Major.Minor.Patch", for example, "1.3.10". */
   tfVersion?: string | undefined;
+  /** Required. User-specified Service Account (SA) credentials to be used when actuating resources. Format: `projects/{projectID}/serviceAccounts/{serviceAccount}` */
+  serviceAccount?: string | undefined;
+  /** Output only. Current lock state of the deployment. */
+  lockState?: DeploymentLockStateEnum | (string & {}) | undefined;
+  /** Output only. Time when the deployment was created. */
+  createTime?: string | undefined;
+  /** Output only. Location of actuation engine error logs in Google Cloud Storage. Format: `gs://{bucket}/{object}`. */
+  errorLogs?: string | undefined;
+  /** Output only. Time when the deployment was last modified. */
+  updateTime?: string | undefined;
+  /** Output only. Revision name that was most recently applied. Format: `projects/{project}/locations/{location}/deployments/{deployment}/ revisions/{revision}` */
+  latestRevision?: string | undefined;
   /** By default, Infra Manager will return a failure when the actuation engine encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation. */
   importExistingResources?: boolean | undefined;
   /** Optional. This field specifies the provider configurations. */
   providerConfig?: ProviderConfig | undefined;
-  /** Output only. Time when the deployment was last modified. */
-  updateTime?: string | undefined;
+  /** Output only. Error code describing errors that may have occurred. */
+  errorCode?: DeploymentErrorCodeEnum | (string & {}) | undefined;
+  /** The user-specified Terraform version constraint. Example: "=1.3.10". */
+  tfVersionConstraint?: string | undefined;
+  /** Output only. Current state of the deployment. */
+  state?: DeploymentStateEnum | (string & {}) | undefined;
+  /** Identifier. Resource name of the deployment. Format: `projects/{project}/locations/{location}/deployments/{deployment}` */
+  name?: string | undefined;
+  /** The user-specified Cloud Build worker pool resource in which the Cloud Build job will execute. Format: `projects/{project}/locations/{location}/workerPools/{workerPoolId}`. If this field is unspecified, the default Cloud Build worker pool will be used. */
+  workerPool?: string | undefined;
   /** Output only. Errors encountered when deleting this deployment. Errors are truncated to 10 entries, see `delete_results` and `error_logs` for full details. */
   tfErrors?: TerraformErrorList | undefined;
   /** Output only. Cloud Build instance UUID associated with deleting this deployment. */
   deleteBuild?: string | undefined;
-  /** Optional. User-defined metadata for the deployment. */
-  labels?: StringMap | undefined;
+  /** A blueprint described using Terraform's HashiCorp Configuration Language as a root module. */
+  terraformBlueprint?: TerraformBlueprint | undefined;
+  /** User-defined location of Cloud Build logs and artifacts in Google Cloud Storage. Format: `gs://{bucket}/{folder}` A default bucket will be bootstrapped if the field is not set or empty. Default bucket format: `gs://--blueprint-config` Constraints: - The bucket needs to be in the same project as the deployment - The path cannot be within the path of `gcs_source` - The field cannot be updated, including changing its presence */
+  artifactsGcsBucket?: string | undefined;
+  /** Output only. Additional information regarding the current state. */
+  stateDetail?: string | undefined;
+  /** Optional. Arbitrary key-value metadata storage e.g. to help client tools identify deployments during automation. See https://google.aip.dev/148#annotations for details on format and size limitations. */
+  annotations?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsDeploymentsRequest extends Deployment {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The parent in whose context the Deployment is created. The parent value is in the format: 'projects/{project_id}/locations/{location}'. */
   parent: string;
-  /** Required. The Deployment ID. */
-  deploymentId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The Deployment ID. */
+  deploymentId?: string | undefined;
 }
-export type PreviewStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "SUCCEEDED"
-  | "APPLYING"
-  | "STALE"
-  | "DELETING"
-  | "FAILED"
-  | "DELETED";
 export type PreviewErrorCodeEnum =
   | "ERROR_CODE_UNSPECIFIED"
   | "CLOUD_BUILD_PERMISSION_DENIED"
@@ -397,66 +388,75 @@ export type PreviewErrorCodeEnum =
   | "EXTERNAL_VALUE_SOURCE_IMPORT_FAILED";
 /** Artifacts created by preview. */
 export interface PreviewArtifacts {
-  /** Output only. Location of artifacts in Google Cloud Storage. Format: `gs://{bucket}/{object}` */
-  artifacts?: string | undefined;
   /** Output only. Location of a blueprint copy and other content in Google Cloud Storage. Format: `gs://{bucket}/{object}` */
   content?: string | undefined;
+  /** Output only. Location of artifacts in Google Cloud Storage. Format: `gs://{bucket}/{object}` */
+  artifacts?: string | undefined;
 }
+export type PreviewStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "SUCCEEDED"
+  | "APPLYING"
+  | "STALE"
+  | "DELETING"
+  | "FAILED"
+  | "DELETED";
 export type PreviewPreviewModeEnum = "PREVIEW_MODE_UNSPECIFIED" | "DEFAULT" | "DELETE";
 /** A preview represents a set of actions Infra Manager would perform to move the resources towards the desired state as specified in the configuration. */
 export interface Preview {
-  /** Output only. Link to the error log file, which contains the full list of the errors encountered during a preview. Format: `gs://{bucket}/{object}`. */
-  errorLogs?: string | undefined;
   /** Output only. Cloud Build instance UUID associated with this preview. */
   build?: string | undefined;
-  /** Output only. Location of preview logs in `gs://{bucket}/{object}` format. */
-  logs?: string | undefined;
+  /** User-defined location of Cloud Build logs, artifacts, and in Google Cloud Storage. Format: `gs://{bucket}/{folder}` A default bucket will be bootstrapped if the field is not set or empty Default Bucket Format: `gs://--blueprint-config` Constraints: - The bucket needs to be in the same project as the deployment - The path cannot be within the path of `gcs_source` If omitted and deployment resource ref provided has artifacts_gcs_bucket defined, that artifact bucket is used. */
+  artifactsGcsBucket?: string | undefined;
+  /** The terraform blueprint to preview. */
+  terraformBlueprint?: TerraformBlueprint | undefined;
   /** Optional. This field specifies the provider configurations. */
   providerConfig?: ProviderConfig | undefined;
+  /** Output only. Code describing any errors that may have occurred. */
+  errorCode?: PreviewErrorCodeEnum | (string & {}) | undefined;
+  /** The user-specified Terraform version constraint. Example: "=1.3.10". */
+  tfVersionConstraint?: string | undefined;
+  /** Output only. Artifacts from preview. */
+  previewArtifacts?: PreviewArtifacts | undefined;
+  /** Output only. Time the preview was created. */
+  createTime?: string | undefined;
+  /** Output only. Summary of errors encountered during Terraform preview. It has a size limit of 10, i.e. only top 10 errors will be summarized here. */
+  tfErrors?: TerraformErrorList | undefined;
+  /** Output only. Current state of the preview. */
+  state?: PreviewStateEnum | (string & {}) | undefined;
+  /** Optional. Arbitrary key-value metadata storage e.g. to help client tools identify preview during automation. See https://google.aip.dev/148#annotations for details on format and size limitations. */
+  annotations?: StringMap | undefined;
+  /** Optional. User-defined labels for the preview. */
+  labels?: StringMap | undefined;
+  /** Output only. Location of preview logs in `gs://{bucket}/{object}` format. */
+  logs?: string | undefined;
   /** Optional. Deployment reference. If specified, the preview will be performed using the provided deployment's current state and use any relevant fields from the deployment unless explicitly specified in the preview create request. */
   deployment?: string | undefined;
   /** Output only. The current Terraform version set on the preview. It is in the format of "Major.Minor.Patch", for example, "1.3.10". */
   tfVersion?: string | undefined;
-  /** Output only. Time the preview was created. */
-  createTime?: string | undefined;
+  /** The user-specified Worker Pool resource in which the Cloud Build job will execute. Format projects/{project}/locations/{location}/workerPools/{workerPoolId} If this field is unspecified, the default Cloud Build worker pool will be used. If omitted and deployment resource ref provided has worker_pool defined, that worker pool is used. */
+  workerPool?: string | undefined;
   /** Identifier. Resource name of the preview. Resource name can be user provided or server generated ID if unspecified. Format: `projects/{project}/locations/{location}/previews/{preview}` */
   name?: string | undefined;
-  /** Output only. Current state of the preview. */
-  state?: PreviewStateEnum | (string & {}) | undefined;
-  /** Output only. Code describing any errors that may have occurred. */
-  errorCode?: PreviewErrorCodeEnum | (string & {}) | undefined;
-  /** Output only. Summary of errors encountered during Terraform preview. It has a size limit of 10, i.e. only top 10 errors will be summarized here. */
-  tfErrors?: TerraformErrorList | undefined;
-  /** Optional. Arbitrary key-value metadata storage e.g. to help client tools identify preview during automation. See https://google.aip.dev/148#annotations for details on format and size limitations. */
-  annotations?: StringMap | undefined;
-  /** Output only. Artifacts from preview. */
-  previewArtifacts?: PreviewArtifacts | undefined;
-  /** User-defined location of Cloud Build logs, artifacts, and in Google Cloud Storage. Format: `gs://{bucket}/{folder}` A default bucket will be bootstrapped if the field is not set or empty Default Bucket Format: `gs://--blueprint-config` Constraints: - The bucket needs to be in the same project as the deployment - The path cannot be within the path of `gcs_source` If omitted and deployment resource ref provided has artifacts_gcs_bucket defined, that artifact bucket is used. */
-  artifactsGcsBucket?: string | undefined;
   /** Required. User-specified Service Account (SA) credentials to be used when previewing resources. Format: `projects/{projectID}/serviceAccounts/{serviceAccount}` */
   serviceAccount?: string | undefined;
   /** Output only. Additional information regarding the current state. */
   errorStatus?: Status | undefined;
-  /** The user-specified Terraform version constraint. Example: "=1.3.10". */
-  tfVersionConstraint?: string | undefined;
+  /** Output only. Link to the error log file, which contains the full list of the errors encountered during a preview. Format: `gs://{bucket}/{object}`. */
+  errorLogs?: string | undefined;
   /** Optional. Current mode of preview. */
   previewMode?: PreviewPreviewModeEnum | (string & {}) | undefined;
-  /** The user-specified Worker Pool resource in which the Cloud Build job will execute. Format projects/{project}/locations/{location}/workerPools/{workerPoolId} If this field is unspecified, the default Cloud Build worker pool will be used. If omitted and deployment resource ref provided has worker_pool defined, that worker pool is used. */
-  workerPool?: string | undefined;
-  /** The terraform blueprint to preview. */
-  terraformBlueprint?: TerraformBlueprint | undefined;
-  /** Optional. User-defined labels for the preview. */
-  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsPreviewsRequest extends Preview {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The parent in whose context the Preview is created. The parent value is in the format: 'projects/{project_id}/locations/{location}'. */
+  parent: string;
   /** Optional. The preview ID. */
   previewId?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. The parent in whose context the Preview is created. The parent value is in the format: 'projects/{project_id}/locations/{location}'. */
-  parent: string;
 }
 export type DeleteProjectsLocationsDeploymentGroupsDeploymentReferencePolicyEnum =
   | "DEPLOYMENT_REFERENCE_POLICY_UNSPECIFIED"
@@ -468,8 +468,6 @@ export interface DeleteProjectsLocationsDeploymentGroupsRequest {
   fields?: string | undefined;
   /** Optional. If set to true, any revisions for this deployment group will also be deleted. (Otherwise, the request will only work if the deployment group has no revisions.) */
   force?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The name of DeploymentGroup in the format projects/{project_id}/locations/{location_id}/deploymentGroups/{deploymentGroup} */
   name: string;
   /** Optional. Policy on how to handle referenced deployments when deleting the DeploymentGroup. If unspecified, the default behavior is to fail the deletion if any deployments currently referenced in the `deployment_units` of the DeploymentGroup or in the latest revision are not deleted. */
@@ -477,6 +475,8 @@ export interface DeleteProjectsLocationsDeploymentGroupsRequest {
     | DeleteProjectsLocationsDeploymentGroupsDeploymentReferencePolicyEnum
     | (string & {})
     | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type DeleteProjectsLocationsDeploymentsDeletePolicyEnum =
   | "DELETE_POLICY_UNSPECIFIED"
@@ -485,14 +485,14 @@ export type DeleteProjectsLocationsDeploymentsDeletePolicyEnum =
 export interface DeleteProjectsLocationsDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the Deployment in the format: 'projects/{project_id}/locations/{location}/deployments/{deployment}'. */
-  name: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. Policy on how resources actuated by the deployment should be deleted. If unspecified, the default behavior is to delete the underlying resources. */
   deletePolicy?: DeleteProjectsLocationsDeploymentsDeletePolicyEnum | (string & {}) | undefined;
   /** Optional. If set to true, any revisions for this deployment will also be deleted. (Otherwise, the request will only work if the deployment has no revisions.) */
   force?: boolean | undefined;
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Required. The name of the Deployment in the format: 'projects/{project_id}/locations/{location}/deployments/{deployment}'. */
+  name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -503,10 +503,10 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface DeleteProjectsLocationsPreviewsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the Preview in the format: 'projects/{project_id}/locations/{location}/previews/{preview}'. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The name of the Preview in the format: 'projects/{project_id}/locations/{location}/previews/{preview}'. */
+  name: string;
 }
 /** A request to delete a state file passed to a 'DeleteStatefile' call. */
 export interface DeleteStatefileRequest {
@@ -525,10 +525,10 @@ export type DeprovisionDeploymentGroupRequestDeletePolicyEnum =
   | "ABANDON";
 /** The request message for the DeprovisionDeploymentGroup method. */
 export interface DeprovisionDeploymentGroupRequest {
-  /** Optional. If set to true, this option is propagated to the deletion of each deployment in the group. This corresponds to the 'force' field in DeleteDeploymentRequest. */
-  force?: boolean | undefined;
   /** Optional. Policy on how resources within each deployment should be handled during deletion. This policy is applied globally to the deletion of all deployments in this group. This corresponds to the 'delete_policy' field in DeleteDeploymentRequest. */
   deletePolicy?: DeprovisionDeploymentGroupRequestDeletePolicyEnum | (string & {}) | undefined;
+  /** Optional. If set to true, this option is propagated to the deletion of each deployment in the group. This corresponds to the 'force' field in DeleteDeploymentRequest. */
+  force?: boolean | undefined;
 }
 export interface DeprovisionProjectsLocationsDeploymentGroupsRequest extends DeprovisionDeploymentGroupRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -544,18 +544,18 @@ export interface ExportLockProjectsLocationsDeploymentsRequest {
 }
 /** Details about the lock which locked the deployment. */
 export interface LockInfo {
-  /** user@hostname when available */
-  who?: string | undefined;
-  /** Actuation engine version */
-  version?: string | undefined;
   /** Time that the lock was taken. */
   createTime?: string | undefined;
-  /** Unique ID for the lock to be overridden with generation ID in the backend. */
-  lockId?: bigint | undefined;
-  /** Actuation engine operation, provided by the caller. */
-  operation?: string | undefined;
   /** Extra information to store with the lock, provided by the caller. */
   info?: string | undefined;
+  /** Actuation engine version */
+  version?: string | undefined;
+  /** Actuation engine operation, provided by the caller. */
+  operation?: string | undefined;
+  /** user@hostname when available */
+  who?: string | undefined;
+  /** Unique ID for the lock to be overridden with generation ID in the backend. */
+  lockId?: bigint | undefined;
 }
 /** A request to export preview results. */
 export type ExportPreviewResultRequest = CancelOperationRequest;
@@ -569,10 +569,10 @@ export interface ExportProjectsLocationsPreviewsRequest {
 }
 /** Contains a signed Cloud Storage URLs. */
 export interface PreviewResult {
-  /** Output only. Plan binary signed URL */
-  binarySignedUri?: string | undefined;
   /** Output only. Plan JSON signed URL */
   jsonSignedUri?: string | undefined;
+  /** Output only. Plan binary signed URL */
+  binarySignedUri?: string | undefined;
 }
 /** A response to `ExportPreviewResult` call. Contains preview results. */
 export interface ExportPreviewResultResponse {
@@ -613,10 +613,10 @@ export interface GetAutoMigrationConfigProjectsLocationsRequest {
 }
 /** AutoMigrationConfig contains the automigration configuration for a project. */
 export interface AutoMigrationConfig {
-  /** Identifier. The name of the AutoMigrationConfig. Format: 'projects/{project_id}/locations/{location}/AutoMigrationConfig'. */
-  name?: string | undefined;
   /** Optional. Whether the auto migration is enabled for the project. */
   autoMigrationEnabled?: boolean | undefined;
+  /** Identifier. The name of the AutoMigrationConfig. Format: 'projects/{project_id}/locations/{location}/AutoMigrationConfig'. */
+  name?: string | undefined;
   /** Output only. Time the AutoMigrationConfig was last updated. */
   updateTime?: string | undefined;
 }
@@ -651,33 +651,33 @@ export interface AuditConfig {
 export type AuditConfigList = Array<AuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
 }
 export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
 }
@@ -689,12 +689,12 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
@@ -714,14 +714,14 @@ export interface GetProjectsLocationsDeploymentGroupsRevisionsRequest {
 }
 /** A DeploymentGroupRevision represents a snapshot of a DeploymentGroup at a given point in time, created when a DeploymentGroup is provisioned or deprovisioned. */
 export interface DeploymentGroupRevision {
-  /** Output only. Time when the deployment group revision was created. */
-  createTime?: string | undefined;
-  /** Output only. The snapshot of the deployment group at this revision. */
-  snapshot?: DeploymentGroup | undefined;
   /** Output only. The alternative IDs of the deployment group revision. */
   alternativeIds?: StringList | undefined;
+  /** Output only. Time when the deployment group revision was created. */
+  createTime?: string | undefined;
   /** Identifier. The name of the deployment group revision. Format: 'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}/revisions/{revision}'. */
   name?: string | undefined;
+  /** Output only. The snapshot of the deployment group at this revision. */
+  snapshot?: DeploymentGroup | undefined;
 }
 export interface GetProjectsLocationsDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -735,9 +735,8 @@ export interface GetProjectsLocationsDeploymentsRevisionsRequest {
   /** Required. The name of the Revision in the format: 'projects/{project_id}/locations/{location}/deployments/{deployment}/revisions/{revision}'. */
   name: string;
 }
-export type RevisionQuotaValidationEnum = "QUOTA_VALIDATION_UNSPECIFIED" | "ENABLED" | "ENFORCED";
-export type RevisionActionEnum = "ACTION_UNSPECIFIED" | "CREATE" | "UPDATE" | "DELETE";
 export type RevisionStateEnum = "STATE_UNSPECIFIED" | "APPLYING" | "APPLIED" | "FAILED";
+export type RevisionActionEnum = "ACTION_UNSPECIFIED" | "CREATE" | "UPDATE" | "DELETE";
 export type RevisionErrorCodeEnum =
   | "ERROR_CODE_UNSPECIFIED"
   | "CLOUD_BUILD_PERMISSION_DENIED"
@@ -745,50 +744,51 @@ export type RevisionErrorCodeEnum =
   | "APPLY_BUILD_RUN_FAILED"
   | "QUOTA_VALIDATION_FAILED"
   | "EXTERNAL_VALUE_SOURCE_IMPORT_FAILED";
+export type RevisionQuotaValidationEnum = "QUOTA_VALIDATION_UNSPECIFIED" | "ENABLED" | "ENFORCED";
 /** A child resource of a Deployment generated by a 'CreateDeployment' or 'UpdateDeployment' call. Each Revision contains metadata pertaining to a snapshot of a particular Deployment. */
 export interface Revision {
-  /** Output only. Additional info regarding the current state. */
-  stateDetail?: string | undefined;
-  /** Output only. Location of Revision operation logs in `gs://{bucket}/{object}` format. */
-  logs?: string | undefined;
-  /** Output only. The user-specified Cloud Build worker pool resource in which the Cloud Build job will execute. Format: `projects/{project}/locations/{location}/workerPools/{workerPoolId}`. If this field is unspecified, the default Cloud Build worker pool will be used. */
-  workerPool?: string | undefined;
-  /** Output only. The version of Terraform used to create the Revision. It is in the format of "Major.Minor.Patch", for example, "1.3.10". */
-  tfVersion?: string | undefined;
-  /** Output only. By default, Infra Manager will return a failure when the actuation engine encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation. */
-  importExistingResources?: boolean | undefined;
-  /** Output only. User-specified Service Account (SA) to be used as credential to manage resources. Format: `projects/{projectID}/serviceAccounts/{serviceAccount}` */
-  serviceAccount?: string | undefined;
-  /** Optional. Input to control quota checks for resources in configuration files. There are limited resources on which quota validation applies. */
-  quotaValidation?: RevisionQuotaValidationEnum | undefined;
-  /** Revision name. Format: `projects/{project}/locations/{location}/deployments/{deployment}/ revisions/{revision}` */
-  name?: string | undefined;
   /** Output only. Location of actuation engine error logs in Google Cloud Storage. Format: `gs://{bucket}/{object}`. */
   errorLogs?: string | undefined;
+  /** Output only. The version of Terraform used to create the Revision. It is in the format of "Major.Minor.Patch", for example, "1.3.10". */
+  tfVersion?: string | undefined;
+  /** Output only. Errors encountered when creating or updating this deployment. Errors are truncated to 10 entries, see `apply_results` and `error_logs` for full details. */
+  tfErrors?: TerraformErrorList | undefined;
   /** Output only. A blueprint described using Terraform's HashiCorp Configuration Language as a root module. */
   terraformBlueprint?: TerraformBlueprint | undefined;
-  /** Output only. Time when the revision was created. */
-  createTime?: string | undefined;
-  /** Output only. The user-specified Terraform version constraint. Example: "=1.3.10". */
-  tfVersionConstraint?: string | undefined;
-  /** Output only. Cloud Build instance UUID associated with this revision. */
-  build?: string | undefined;
+  /** Output only. Additional info regarding the current state. */
+  stateDetail?: string | undefined;
   /** Output only. This field specifies the provider configurations. */
   providerConfig?: ProviderConfig | undefined;
-  /** Output only. Time when the revision was last modified. */
-  updateTime?: string | undefined;
-  /** Output only. The action which created this revision */
-  action?: RevisionActionEnum | undefined;
+  /** Output only. The user-specified Cloud Build worker pool resource in which the Cloud Build job will execute. Format: `projects/{project}/locations/{location}/workerPools/{workerPoolId}`. If this field is unspecified, the default Cloud Build worker pool will be used. */
+  workerPool?: string | undefined;
+  /** Output only. The user-specified Terraform version constraint. Example: "=1.3.10". */
+  tfVersionConstraint?: string | undefined;
   /** Output only. Current state of the revision. */
   state?: RevisionStateEnum | undefined;
   /** Output only. Cloud Storage path containing quota validation results. This field is set when a user sets Deployment.quota_validation field to ENABLED or ENFORCED. Format: `gs://{bucket}/{object}`. */
   quotaValidationResults?: string | undefined;
+  /** Output only. User-specified Service Account (SA) to be used as credential to manage resources. Format: `projects/{projectID}/serviceAccounts/{serviceAccount}` */
+  serviceAccount?: string | undefined;
   /** Output only. Outputs and artifacts from applying a deployment. */
   applyResults?: ApplyResults | undefined;
+  /** Output only. The action which created this revision */
+  action?: RevisionActionEnum | undefined;
+  /** Revision name. Format: `projects/{project}/locations/{location}/deployments/{deployment}/ revisions/{revision}` */
+  name?: string | undefined;
   /** Output only. Code describing any errors that may have occurred. */
   errorCode?: RevisionErrorCodeEnum | undefined;
-  /** Output only. Errors encountered when creating or updating this deployment. Errors are truncated to 10 entries, see `apply_results` and `error_logs` for full details. */
-  tfErrors?: TerraformErrorList | undefined;
+  /** Output only. Location of Revision operation logs in `gs://{bucket}/{object}` format. */
+  logs?: string | undefined;
+  /** Output only. Time when the revision was last modified. */
+  updateTime?: string | undefined;
+  /** Output only. Time when the revision was created. */
+  createTime?: string | undefined;
+  /** Optional. Input to control quota checks for resources in configuration files. There are limited resources on which quota validation applies. */
+  quotaValidation?: RevisionQuotaValidationEnum | undefined;
+  /** Output only. By default, Infra Manager will return a failure when the actuation engine encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation. */
+  importExistingResources?: boolean | undefined;
+  /** Output only. Cloud Build instance UUID associated with this revision. */
+  build?: string | undefined;
 }
 export interface GetProjectsLocationsDeploymentsRevisionsResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -796,27 +796,27 @@ export interface GetProjectsLocationsDeploymentsRevisionsResourcesRequest {
   /** Required. The name of the Resource in the format: 'projects/{project_id}/locations/{location}/deployments/{deployment}/revisions/{revision}/resource/{resource}'. */
   name: string;
 }
-/** Terraform info of a Resource. */
-export interface ResourceTerraformInfo {
-  /** TF resource address that uniquely identifies this resource within this deployment. */
-  address?: string | undefined;
-  /** TF resource type */
-  type?: string | undefined;
-  /** ID attribute of the TF resource */
-  id?: string | undefined;
-}
-/** CAI info of a Resource. */
-export interface ResourceCAIInfo {
-  /** CAI resource name in the format following https://cloud.google.com/apis/design/resource_names#full_resource_name */
-  fullResourceName?: string | undefined;
-}
-export type ResourceCAIInfoMap = { [key: string]: ResourceCAIInfo | undefined };
 export type ResourceStateEnum =
   | "STATE_UNSPECIFIED"
   | "PLANNED"
   | "IN_PROGRESS"
   | "RECONCILED"
   | "FAILED";
+/** CAI info of a Resource. */
+export interface ResourceCAIInfo {
+  /** CAI resource name in the format following https://cloud.google.com/apis/design/resource_names#full_resource_name */
+  fullResourceName?: string | undefined;
+}
+export type ResourceCAIInfoMap = { [key: string]: ResourceCAIInfo | undefined };
+/** Terraform info of a Resource. */
+export interface ResourceTerraformInfo {
+  /** TF resource address that uniquely identifies this resource within this deployment. */
+  address?: string | undefined;
+  /** ID attribute of the TF resource */
+  id?: string | undefined;
+  /** TF resource type */
+  type?: string | undefined;
+}
 export type ResourceIntentEnum =
   | "INTENT_UNSPECIFIED"
   | "CREATE"
@@ -826,16 +826,16 @@ export type ResourceIntentEnum =
   | "UNCHANGED";
 /** Resource represents a Google Cloud Platform resource actuated by IM. Resources are child resources of Revisions. */
 export interface Resource {
-  /** Output only. Terraform-specific info if this resource was created using Terraform. */
-  terraformInfo?: ResourceTerraformInfo | undefined;
-  /** Output only. Map of Cloud Asset Inventory (CAI) type to CAI info (e.g. CAI ID). CAI type format follows https://cloud.google.com/asset-inventory/docs/supported-asset-types */
-  caiAssets?: ResourceCAIInfoMap | undefined;
-  /** Output only. Current state of the resource. */
-  state?: ResourceStateEnum | undefined;
-  /** Output only. Intent of the resource. */
-  intent?: ResourceIntentEnum | undefined;
   /** Output only. Resource name. Format: `projects/{project}/locations/{location}/deployments/{deployment}/revisions/{revision}/resources/{resource}` */
   name?: string | undefined;
+  /** Output only. Current state of the resource. */
+  state?: ResourceStateEnum | undefined;
+  /** Output only. Map of Cloud Asset Inventory (CAI) type to CAI info (e.g. CAI ID). CAI type format follows https://cloud.google.com/asset-inventory/docs/supported-asset-types */
+  caiAssets?: ResourceCAIInfoMap | undefined;
+  /** Output only. Terraform-specific info if this resource was created using Terraform. */
+  terraformInfo?: ResourceTerraformInfo | undefined;
+  /** Output only. Intent of the resource. */
+  intent?: ResourceIntentEnum | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -857,17 +857,31 @@ export interface GetProjectsLocationsPreviewsResourceChangesRequest {
 }
 /** Terraform info of a ResourceChange. */
 export interface ResourceChangeTerraformInfo {
+  /** Output only. TF resource name. */
+  resourceName?: string | undefined;
+  /** Output only. TF resource type. */
+  type?: string | undefined;
+  /** Output only. TF resource provider. */
+  provider?: string | undefined;
   /** Output only. TF resource address that uniquely identifies the resource. */
   address?: string | undefined;
   /** Output only. TF resource actions. */
   actions?: StringList | undefined;
-  /** Output only. TF resource provider. */
-  provider?: string | undefined;
-  /** Output only. TF resource type. */
-  type?: string | undefined;
-  /** Output only. TF resource name. */
-  resourceName?: string | undefined;
 }
+/** A property change represents a change to a property in the state file. */
+export interface PropertyChange {
+  /** Output only. Representations of the object value after the actions. */
+  after?: unknown | undefined;
+  /** Output only. Representations of the object value before the actions. */
+  before?: unknown | undefined;
+  /** Output only. The path of the property change. */
+  path?: string | undefined;
+  /** Output only. The paths of sensitive fields in `after`. Paths are relative to `path`. */
+  afterSensitivePaths?: StringList | undefined;
+  /** Output only. The paths of sensitive fields in `before`. Paths are relative to `path`. */
+  beforeSensitivePaths?: StringList | undefined;
+}
+export type PropertyChangeList = Array<PropertyChange>;
 export type ResourceChangeIntentEnum =
   | "INTENT_UNSPECIFIED"
   | "CREATE"
@@ -875,28 +889,14 @@ export type ResourceChangeIntentEnum =
   | "DELETE"
   | "RECREATE"
   | "UNCHANGED";
-/** A property change represents a change to a property in the state file. */
-export interface PropertyChange {
-  /** Output only. Representations of the object value after the actions. */
-  after?: unknown | undefined;
-  /** Output only. Representations of the object value before the actions. */
-  before?: unknown | undefined;
-  /** Output only. The paths of sensitive fields in `before`. Paths are relative to `path`. */
-  beforeSensitivePaths?: StringList | undefined;
-  /** Output only. The paths of sensitive fields in `after`. Paths are relative to `path`. */
-  afterSensitivePaths?: StringList | undefined;
-  /** Output only. The path of the property change. */
-  path?: string | undefined;
-}
-export type PropertyChangeList = Array<PropertyChange>;
 /** A resource change represents a change to a resource in the state file. */
 export interface ResourceChange {
   /** Output only. Terraform info of the resource change. */
   terraformInfo?: ResourceChangeTerraformInfo | undefined;
-  /** Output only. The intent of the resource change. */
-  intent?: ResourceChangeIntentEnum | undefined;
   /** Output only. The property changes of the resource change. */
   propertyChanges?: PropertyChangeList | undefined;
+  /** Output only. The intent of the resource change. */
+  intent?: ResourceChangeIntentEnum | undefined;
   /** Identifier. The name of the resource change. Format: 'projects/{project_id}/locations/{location}/previews/{preview}/resourceChanges/{resource_change}'. */
   name?: string | undefined;
 }
@@ -908,16 +908,16 @@ export interface GetProjectsLocationsPreviewsResourceDriftsRequest {
 }
 /** A property drift represents a drift to a property in the state file. */
 export interface PropertyDrift {
-  /** Output only. The paths of sensitive fields in `before`. Paths are relative to `path`. */
-  beforeSensitivePaths?: StringList | undefined;
-  /** Output only. Representations of the object value after the actions. */
-  after?: unknown | undefined;
-  /** Output only. Representations of the object value before the actions. */
-  before?: unknown | undefined;
   /** Output only. The path of the property drift. */
   path?: string | undefined;
+  /** Output only. Representations of the object value after the actions. */
+  after?: unknown | undefined;
   /** Output only. The paths of sensitive fields in `after`. Paths are relative to `path`. */
   afterSensitivePaths?: StringList | undefined;
+  /** Output only. Representations of the object value before the actions. */
+  before?: unknown | undefined;
+  /** Output only. The paths of sensitive fields in `before`. Paths are relative to `path`. */
+  beforeSensitivePaths?: StringList | undefined;
 }
 export type PropertyDriftList = Array<PropertyDrift>;
 /** Terraform info of a ResourceChange. */
@@ -933,12 +933,12 @@ export interface ResourceDriftTerraformInfo {
 }
 /** A resource drift represents a drift to a resource in the state file. */
 export interface ResourceDrift {
-  /** Identifier. The name of the resource drift. Format: 'projects/{project_id}/locations/{location}/previews/{preview}/resourceDrifts/{resource_drift}'. */
-  name?: string | undefined;
   /** Output only. The property drifts of the resource drift. */
   propertyDrifts?: PropertyDriftList | undefined;
   /** Output only. Terraform info of the resource drift. */
   terraformInfo?: ResourceDriftTerraformInfo | undefined;
+  /** Identifier. The name of the resource drift. Format: 'projects/{project_id}/locations/{location}/previews/{preview}/resourceDrifts/{resource_drift}'. */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsTerraformVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -949,16 +949,16 @@ export interface GetProjectsLocationsTerraformVersionsRequest {
 export type TerraformVersionStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DEPRECATED" | "OBSOLETE";
 /** A TerraformVersion represents the support state the corresponding Terraform version. */
 export interface TerraformVersion {
-  /** Output only. The state of the version, ACTIVE, DEPRECATED or OBSOLETE. */
-  state?: TerraformVersionStateEnum | undefined;
-  /** Output only. When the version is supported. */
-  supportTime?: string | undefined;
-  /** Identifier. The version name is in the format: 'projects/{project_id}/locations/{location}/terraformVersions/{terraform_version}'. */
-  name?: string | undefined;
   /** Output only. When the version is deprecated. */
   deprecateTime?: string | undefined;
   /** Output only. When the version is obsolete. */
   obsoleteTime?: string | undefined;
+  /** Output only. When the version is supported. */
+  supportTime?: string | undefined;
+  /** Identifier. The version name is in the format: 'projects/{project_id}/locations/{location}/terraformVersions/{terraform_version}'. */
+  name?: string | undefined;
+  /** Output only. The state of the version, ACTIVE, DEPRECATED or OBSOLETE. */
+  state?: TerraformVersionStateEnum | undefined;
 }
 /** A request to import a state file passed to a 'ImportStatefile' call. */
 export interface ImportStatefileRequest {
@@ -974,14 +974,14 @@ export interface ImportStateProjectsLocationsDeploymentsRequest extends ImportSt
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
 }
@@ -996,131 +996,131 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsDeploymentGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Field to use to sort the list. */
-  orderBy?: string | undefined;
-  /** Optional. Token returned by previous call to 'ListDeploymentGroups' which specifies the position in the list from where to continue listing the deployment groups. */
-  pageToken?: string | undefined;
-  /** Optional. Lists the DeploymentGroups that match the filter expression. A filter expression filters the deployment groups listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/deploymentGroups/bar" - Filter by labels: - Resources that have a key called 'foo' labels.foo:* - Resources that have a key called 'foo' whose value is 'bar' labels.foo = bar - Filter by state: - DeploymentGroups in CREATING state. state=CREATING */
-  filter?: string | undefined;
   /** Optional. When requesting a page of resources, 'page_size' specifies number of resources to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
   pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of deployment groups. Format: 'projects/{project_id}/locations/{location}'. */
   parent: string;
+  /** Optional. Token returned by previous call to 'ListDeploymentGroups' which specifies the position in the list from where to continue listing the deployment groups. */
+  pageToken?: string | undefined;
+  /** Optional. Field to use to sort the list. */
+  orderBy?: string | undefined;
+  /** Optional. Lists the DeploymentGroups that match the filter expression. A filter expression filters the deployment groups listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/deploymentGroups/bar" - Filter by labels: - Resources that have a key called 'foo' labels.foo:* - Resources that have a key called 'foo' whose value is 'bar' labels.foo = bar - Filter by state: - DeploymentGroups in CREATING state. state=CREATING */
+  filter?: string | undefined;
 }
 export type DeploymentGroupList = Array<DeploymentGroup>;
 /** The response message for the ListDeploymentGroups method. */
 export interface ListDeploymentGroupsResponse {
-  /** The deployment groups from the specified collection. */
-  deploymentGroups?: DeploymentGroupList | undefined;
   /** Token to be supplied to the next ListDeploymentGroups request via `page_token` to obtain the next set of results. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** The deployment groups from the specified collection. */
+  deploymentGroups?: DeploymentGroupList | undefined;
 }
 export interface ListProjectsLocationsDeploymentGroupsRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The parent, which owns this collection of deployment group revisions. Format: 'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'. */
   parent: string;
-  /** Optional. Token returned by previous call to 'ListDeploymentGroupRevisions' which specifies the position in the list from where to continue listing the deployment group revisions. All other parameters provided to `ListDeploymentGroupRevisions` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. When requesting a page of resources, 'page_size' specifies number of resources to return. If unspecified, a sensible default will be used by the server. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Optional. Token returned by previous call to 'ListDeploymentGroupRevisions' which specifies the position in the list from where to continue listing the deployment group revisions. All other parameters provided to `ListDeploymentGroupRevisions` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type DeploymentGroupRevisionList = Array<DeploymentGroupRevision>;
 /** The response message for the ListDeploymentGroupRevisions method. */
 export interface ListDeploymentGroupRevisionsResponse {
-  /** Unordered list. Locations that could not be reached. */
-  unreachable?: StringList | undefined;
-  /** The deployment group revisions from the specified collection. */
-  deploymentGroupRevisions?: DeploymentGroupRevisionList | undefined;
   /** Token to be supplied to the next ListDeploymentGroupRevisions request via `page_token` to obtain the next set of results. */
   nextPageToken?: string | undefined;
+  /** The deployment group revisions from the specified collection. */
+  deploymentGroupRevisions?: DeploymentGroupRevisionList | undefined;
+  /** Unordered list. Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsDeploymentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Field to use to sort the list. */
-  orderBy?: string | undefined;
-  /** Required. The parent in whose context the Deployments are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}'. */
-  parent: string;
   /** When requesting a page of resources, 'page_size' specifies number of resources to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
   pageSize?: number | undefined;
   /** Token returned by previous call to 'ListDeployments' which specifies the position in the list from where to continue listing the resources. */
   pageToken?: string | undefined;
   /** Lists the Deployments that match the filter expression. A filter expression filters the resources listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/deployments/bar - Filter by labels: - Resources that have a key called 'foo' labels.foo:* - Resources that have a key called 'foo' whose value is 'bar' labels.foo = bar - Filter by state: - Deployments in CREATING state. state=CREATING */
   filter?: string | undefined;
+  /** Field to use to sort the list. */
+  orderBy?: string | undefined;
+  /** Required. The parent in whose context the Deployments are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}'. */
+  parent: string;
 }
 export type DeploymentList = Array<Deployment>;
 export interface ListDeploymentsResponse {
+  /** Token to be supplied to the next ListDeployments request via `page_token` to obtain the next set of results. */
+  nextPageToken?: string | undefined;
   /** List of Deployments. */
   deployments?: DeploymentList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** Token to be supplied to the next ListDeployments request via `page_token` to obtain the next set of results. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDeploymentsRevisionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The parent in whose context the Revisions are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}/deployments/{deployment}'. */
   parent: string;
-  /** Field to use to sort the list. */
-  orderBy?: string | undefined;
-  /** When requesting a page of resources, `page_size` specifies number of resources to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
-  pageSize?: number | undefined;
   /** Token returned by previous call to 'ListRevisions' which specifies the position in the list from where to continue listing the resources. */
   pageToken?: string | undefined;
+  /** Field to use to sort the list. */
+  orderBy?: string | undefined;
   /** Lists the Revisions that match the filter expression. A filter expression filters the resources listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/deployments/dep/revisions/bar - Filter by labels: - Resources that have a key called 'foo' labels.foo:* - Resources that have a key called 'foo' whose value is 'bar' labels.foo = bar - Filter by state: - Revisions in CREATING state. state=CREATING */
   filter?: string | undefined;
+  /** When requesting a page of resources, `page_size` specifies number of resources to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
+  pageSize?: number | undefined;
 }
 export type RevisionList = Array<Revision>;
 /** A response to a 'ListRevisions' call. Contains a list of Revisions. */
 export interface ListRevisionsResponse {
+  /** A token to request the next page of resources from the 'ListRevisions' method. The value of an empty string means that there are no more resources to return. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
   /** List of Revisions. */
   revisions?: RevisionList | undefined;
-  /** A token to request the next page of resources from the 'ListRevisions' method. The value of an empty string means that there are no more resources to return. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDeploymentsRevisionsResourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Token returned by previous call to 'ListResources' which specifies the position in the list from where to continue listing the resources. */
-  pageToken?: string | undefined;
   /** Lists the Resources that match the filter expression. A filter expression filters the resources listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/deployments/dep/revisions/bar/resources/baz */
   filter?: string | undefined;
+  /** Token returned by previous call to 'ListResources' which specifies the position in the list from where to continue listing the resources. */
+  pageToken?: string | undefined;
+  /** Required. The parent in whose context the Resources are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}/deployments/{deployment}/revisions/{revision}'. */
+  parent: string;
   /** Field to use to sort the list. */
   orderBy?: string | undefined;
   /** When requesting a page of resources, 'page_size' specifies number of resources to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
   pageSize?: number | undefined;
-  /** Required. The parent in whose context the Resources are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}/deployments/{deployment}/revisions/{revision}'. */
-  parent: string;
 }
 export type ResourceList = Array<Resource>;
 /** A response to a 'ListResources' call. Contains a list of Resources. */
 export interface ListResourcesResponse {
   /** List of Resources. */
   resources?: ResourceList | undefined;
-  /** A token to request the next page of resources from the 'ListResources' method. The value of an empty string means that there are no more resources to return. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A token to request the next page of resources from the 'ListResources' method. The value of an empty string means that there are no more resources to return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -1135,78 +1135,80 @@ export interface ListOperationsResponse {
 export interface ListProjectsLocationsPreviewsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. When requesting a page of resources, 'page_size' specifies number of resources to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
-  pageSize?: number | undefined;
-  /** Required. The parent in whose context the Previews are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}'. */
-  parent: string;
   /** Optional. Token returned by previous call to 'ListDeployments' which specifies the position in the list from where to continue listing the resources. */
   pageToken?: string | undefined;
-  /** Optional. Lists the Deployments that match the filter expression. A filter expression filters the resources listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/deployments/bar - Filter by labels: - Resources that have a key called 'foo' labels.foo:* - Resources that have a key called 'foo' whose value is 'bar' labels.foo = bar - Filter by state: - Deployments in CREATING state. state=CREATING */
-  filter?: string | undefined;
+  /** Required. The parent in whose context the Previews are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}'. */
+  parent: string;
   /** Optional. Field to use to sort the list. */
   orderBy?: string | undefined;
+  /** Optional. When requesting a page of resources, 'page_size' specifies number of resources to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
+  pageSize?: number | undefined;
+  /** Optional. Lists the Deployments that match the filter expression. A filter expression filters the resources listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/deployments/bar - Filter by labels: - Resources that have a key called 'foo' labels.foo:* - Resources that have a key called 'foo' whose value is 'bar' labels.foo = bar - Filter by state: - Deployments in CREATING state. state=CREATING */
+  filter?: string | undefined;
 }
 export type PreviewList = Array<Preview>;
 /** A response to a `ListPreviews` call. Contains a list of Previews. */
 export interface ListPreviewsResponse {
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
   /** Token to be supplied to the next ListPreviews request via `page_token` to obtain the next set of results. */
   nextPageToken?: string | undefined;
   /** List of Previews. */
   previews?: PreviewList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsPreviewsResourceChangesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Lists the resource changes that match the filter expression. A filter expression filters the resource changes listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/previews/dep/resourceChanges/baz */
   filter?: string | undefined;
-  /** Optional. Field to use to sort the list. */
-  orderBy?: string | undefined;
-  /** Optional. Token returned by previous call to 'ListResourceChanges' which specifies the position in the list from where to continue listing the resource changes. */
-  pageToken?: string | undefined;
-  /** Required. The parent in whose context the ResourceChanges are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}/previews/{preview}'. */
-  parent: string;
   /** Optional. When requesting a page of resource changes, 'page_size' specifies number of resource changes to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
   pageSize?: number | undefined;
+  /** Optional. Field to use to sort the list. */
+  orderBy?: string | undefined;
+  /** Required. The parent in whose context the ResourceChanges are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}/previews/{preview}'. */
+  parent: string;
+  /** Optional. Token returned by previous call to 'ListResourceChanges' which specifies the position in the list from where to continue listing the resource changes. */
+  pageToken?: string | undefined;
 }
 export type ResourceChangeList = Array<ResourceChange>;
 /** A response to a 'ListResourceChanges' call. Contains a list of ResourceChanges. */
 export interface ListResourceChangesResponse {
-  /** A token to request the next page of resources from the 'ListResourceChanges' method. The value of an empty string means that there are no more resources to return. */
-  nextPageToken?: string | undefined;
   /** Unreachable resources, if any. */
   unreachable?: StringList | undefined;
   /** List of ResourceChanges. */
   resourceChanges?: ResourceChangeList | undefined;
+  /** A token to request the next page of resources from the 'ListResourceChanges' method. The value of an empty string means that there are no more resources to return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsPreviewsResourceDriftsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Token returned by previous call to 'ListResourceDrifts' which specifies the position in the list from where to continue listing the resource drifts. */
-  pageToken?: string | undefined;
-  /** Optional. When requesting a page of resource drifts, 'page_size' specifies number of resource drifts to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
-  pageSize?: number | undefined;
-  /** Optional. Lists the resource drifts that match the filter expression. A filter expression filters the resource drifts listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/previews/dep/resourceDrifts/baz */
-  filter?: string | undefined;
-  /** Optional. Field to use to sort the list. */
-  orderBy?: string | undefined;
   /** Required. The parent in whose context the ResourceDrifts are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}/previews/{preview}'. */
   parent: string;
+  /** Optional. When requesting a page of resource drifts, 'page_size' specifies number of resource drifts to return. If unspecified, at most 500 will be returned. The maximum value is 1000. */
+  pageSize?: number | undefined;
+  /** Optional. Field to use to sort the list. */
+  orderBy?: string | undefined;
+  /** Optional. Token returned by previous call to 'ListResourceDrifts' which specifies the position in the list from where to continue listing the resource drifts. */
+  pageToken?: string | undefined;
+  /** Optional. Lists the resource drifts that match the filter expression. A filter expression filters the resource drifts listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/foo/locations/us-central1/previews/dep/resourceDrifts/baz */
+  filter?: string | undefined;
 }
 export type ResourceDriftList = Array<ResourceDrift>;
 /** A response to a 'ListResourceDrifts' call. Contains a list of ResourceDrifts. */
 export interface ListResourceDriftsResponse {
   /** Unreachable resources, if any. */
   unreachable?: StringList | undefined;
-  /** A token to request the next page of resources from the 'ListResourceDrifts' method. The value of an empty string means that there are no more resources to return. */
-  nextPageToken?: string | undefined;
   /** List of ResourceDrifts. */
   resourceDrifts?: ResourceDriftList | undefined;
+  /** A token to request the next page of resources from the 'ListResourceDrifts' method. The value of an empty string means that there are no more resources to return. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsTerraformVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. Token returned by previous call to 'ListTerraformVersions' which specifies the position in the list from where to continue listing the terraform versions. */
+  pageToken?: string | undefined;
   /** Optional. Field to use to sort the list. */
   orderBy?: string | undefined;
   /** Optional. Lists the TerraformVersions that match the filter expression. A filter expression filters the resources listed in the response. The expression must be of the form '{field} {operator} {value}' where operators: '<', '>', '<=', '>=', '!=', '=', ':' are supported (colon ':' represents a HAS operator which is roughly synonymous with equality). {field} can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. */
@@ -1215,16 +1217,14 @@ export interface ListProjectsLocationsTerraformVersionsRequest {
   pageSize?: number | undefined;
   /** Required. The parent in whose context the TerraformVersions are listed. The parent value is in the format: 'projects/{project_id}/locations/{location}'. */
   parent: string;
-  /** Optional. Token returned by previous call to 'ListTerraformVersions' which specifies the position in the list from where to continue listing the terraform versions. */
-  pageToken?: string | undefined;
 }
 export type TerraformVersionList = Array<TerraformVersion>;
 /** The response message for the `ListTerraformVersions` method. */
 export interface ListTerraformVersionsResponse {
-  /** Unreachable resources, if any. */
-  unreachable?: StringList | undefined;
   /** List of TerraformVersions. */
   terraformVersions?: TerraformVersionList | undefined;
+  /** Unreachable resources, if any. */
+  unreachable?: StringList | undefined;
   /** Token to be supplied to the next ListTerraformVersions request via `page_token` to obtain the next set of results. */
   nextPageToken?: string | undefined;
 }
@@ -1244,10 +1244,10 @@ export interface PatchProjectsLocationsDeploymentGroupsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. The name of the deployment group. Format: 'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'. */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Identifier. The name of the deployment group. Format: 'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'. */
+  name: string;
   /** Optional. Field mask used to specify the fields to be overwritten in the Deployment Group resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
 }
@@ -1256,17 +1256,17 @@ export interface PatchProjectsLocationsDeploymentsRequest extends Omit<Deploymen
   fields?: string | undefined;
   /** Optional. Field mask used to specify the fields to be overwritten in the Deployment resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
-  /** Identifier. Resource name of the deployment. Format: `projects/{project}/locations/{location}/deployments/{deployment}` */
-  name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Identifier. Resource name of the deployment. Format: `projects/{project}/locations/{location}/deployments/{deployment}` */
+  name: string;
 }
 /** Spec for a deployment to be created. */
 export interface DeploymentSpec {
-  /** Required. The id of the deployment to be created which doesn't include the project id and location. */
-  deploymentId?: string | undefined;
   /** Required. The deployment to be created. */
   deployment?: Deployment | undefined;
+  /** Required. The id of the deployment to be created which doesn't include the project id and location. */
+  deploymentId?: string | undefined;
 }
 export type DeploymentSpecMap = { [key: string]: DeploymentSpec | undefined };
 /** The request message for the ProvisionDeploymentGroup method. */
@@ -2363,8 +2363,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2410,8 +2410,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          force: S.optional(S.Boolean),
           deletePolicy: S.optional(S.String),
+          force: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DeprovisionDeploymentGroupRequest" });
     case 1:
@@ -2450,12 +2450,12 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          who: S.optional(S.String),
-          version: S.optional(S.String),
           createTime: S.optional(S.String),
-          lockId: S.optional(S.BigInt.pipe(T.BigIntString())),
-          operation: S.optional(S.String),
           info: S.optional(S.String),
+          version: S.optional(S.String),
+          operation: S.optional(S.String),
+          who: S.optional(S.String),
+          lockId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "LockInfo" });
   }
@@ -2479,8 +2479,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          binarySignedUri: S.optional(S.String),
           jsonSignedUri: S.optional(S.String),
+          binarySignedUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "PreviewResult" });
     case 2:
@@ -2563,8 +2563,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           autoMigrationEnabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutoMigrationConfig" });
@@ -2611,18 +2611,18 @@ function __c13(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
+          expression: S.optional(S.String),
           description: S.optional(S.String),
           title: S.optional(S.String),
-          expression: S.optional(S.String),
+          location: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          role: S.optional(S.String),
           members: S.optional(__S(864, __c54, 0)),
           condition: S.optional(__S(212, __c13, 4)),
-          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "Binding" });
     case 6:
@@ -2630,9 +2630,9 @@ function __c13(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
-          version: S.optional(S.Number),
           auditConfigs: S.optional(__S(211, __c13, 3)),
+          version: S.optional(S.Number),
+          etag: S.optional(S.String),
           bindings: S.optional(__S(214, __c13, 6)),
         }),
       ).annotate({ identifier: "Policy" });
@@ -2656,9 +2656,9 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(896, __c56, 0)),
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          labels: S.optional(__S(896, __c56, 0)),
           metadata: S.optional(__S(912, __c57, 0)),
           locationId: S.optional(S.String),
         }),
@@ -2696,10 +2696,10 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          snapshot: S.optional(__S(882, __c55, 2)),
           alternativeIds: S.optional(__S(864, __c54, 0)),
+          createTime: S.optional(S.String),
           name: S.optional(S.String),
+          snapshot: S.optional(__S(882, __c55, 2)),
         }),
       ).annotate({ identifier: "DeploymentGroupRevision" });
   }
@@ -2735,27 +2735,27 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stateDetail: S.optional(S.String),
-          logs: S.optional(S.String),
-          workerPool: S.optional(S.String),
-          tfVersion: S.optional(S.String),
-          importExistingResources: S.optional(S.Boolean),
-          serviceAccount: S.optional(S.String),
-          quotaValidation: S.optional(S.String),
-          name: S.optional(S.String),
           errorLogs: S.optional(S.String),
-          terraformBlueprint: S.optional(__S(1030, __c64, 6)),
-          createTime: S.optional(S.String),
+          tfVersion: S.optional(S.String),
+          tfErrors: S.optional(__S(1026, __c64, 2)),
+          terraformBlueprint: S.optional(__S(1033, __c64, 9)),
+          stateDetail: S.optional(S.String),
+          providerConfig: S.optional(__S(1024, __c64, 0)),
+          workerPool: S.optional(S.String),
           tfVersionConstraint: S.optional(S.String),
-          build: S.optional(S.String),
-          providerConfig: S.optional(__S(1031, __c64, 7)),
-          updateTime: S.optional(S.String),
-          action: S.optional(S.String),
           state: S.optional(S.String),
           quotaValidationResults: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
           applyResults: S.optional(__S(994, __c62, 2)),
+          action: S.optional(S.String),
+          name: S.optional(S.String),
           errorCode: S.optional(S.String),
-          tfErrors: S.optional(__S(1033, __c64, 9)),
+          logs: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          quotaValidation: S.optional(S.String),
+          importExistingResources: S.optional(S.Boolean),
+          build: S.optional(S.String),
         }),
       ).annotate({ identifier: "Revision" });
   }
@@ -2778,27 +2778,27 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(S.String),
-          type: S.optional(S.String),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ResourceTerraformInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           fullResourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceCAIInfo" });
+    case 1:
+      return S.Record(S.String, __S(368, __c23, 0));
     case 2:
-      return S.Record(S.String, __S(369, __c23, 1));
+      return S.suspend(() =>
+        S.Struct({
+          address: S.optional(S.String),
+          id: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResourceTerraformInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          terraformInfo: S.optional(__S(368, __c23, 0)),
-          caiAssets: S.optional(__S(370, __c23, 2)),
-          state: S.optional(S.String),
-          intent: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
+          caiAssets: S.optional(__S(369, __c23, 1)),
+          terraformInfo: S.optional(__S(370, __c23, 2)),
+          intent: S.optional(S.String),
         }),
       ).annotate({ identifier: "Resource" });
   }
@@ -2847,11 +2847,11 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          resourceName: S.optional(S.String),
+          type: S.optional(S.String),
+          provider: S.optional(S.String),
           address: S.optional(S.String),
           actions: S.optional(__S(864, __c54, 0)),
-          provider: S.optional(S.String),
-          type: S.optional(S.String),
-          resourceName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceChangeTerraformInfo" });
     case 1:
@@ -2859,9 +2859,9 @@ function __c27(j: number): any {
         S.Struct({
           after: S.optional(S.Unknown),
           before: S.optional(S.Unknown),
-          beforeSensitivePaths: S.optional(__S(864, __c54, 0)),
-          afterSensitivePaths: S.optional(__S(864, __c54, 0)),
           path: S.optional(S.String),
+          afterSensitivePaths: S.optional(__S(864, __c54, 0)),
+          beforeSensitivePaths: S.optional(__S(864, __c54, 0)),
         }),
       ).annotate({ identifier: "PropertyChange" });
     case 2:
@@ -2870,8 +2870,8 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           terraformInfo: S.optional(__S(432, __c27, 0)),
-          intent: S.optional(S.String),
           propertyChanges: S.optional(__S(434, __c27, 2)),
+          intent: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceChange" });
@@ -2895,11 +2895,11 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          beforeSensitivePaths: S.optional(__S(864, __c54, 0)),
-          after: S.optional(S.Unknown),
-          before: S.optional(S.Unknown),
           path: S.optional(S.String),
+          after: S.optional(S.Unknown),
           afterSensitivePaths: S.optional(__S(864, __c54, 0)),
+          before: S.optional(S.Unknown),
+          beforeSensitivePaths: S.optional(__S(864, __c54, 0)),
         }),
       ).annotate({ identifier: "PropertyDrift" });
     case 1:
@@ -2916,9 +2916,9 @@ function __c29(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           propertyDrifts: S.optional(__S(465, __c29, 1)),
           terraformInfo: S.optional(__S(466, __c29, 2)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourceDrift" });
   }
@@ -2941,11 +2941,11 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          supportTime: S.optional(S.String),
-          name: S.optional(S.String),
           deprecateTime: S.optional(S.String),
           obsoleteTime: S.optional(S.String),
+          supportTime: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "TerraformVersion" });
   }
@@ -2976,10 +2976,10 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(864, __c54, 0).pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3006,11 +3006,11 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3024,9 +3024,9 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          deploymentGroups: S.optional(__S(545, __c34, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(864, __c54, 0)),
+          deploymentGroups: S.optional(__S(545, __c34, 1)),
         }),
       ).annotate({ identifier: "ListDeploymentGroupsResponse" });
   }
@@ -3038,8 +3038,8 @@ function __c35(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3053,9 +3053,9 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(864, __c54, 0)),
-          deploymentGroupRevisions: S.optional(__S(561, __c35, 1)),
           nextPageToken: S.optional(S.String),
+          deploymentGroupRevisions: S.optional(__S(561, __c35, 1)),
+          unreachable: S.optional(__S(864, __c54, 0)),
         }),
       ).annotate({ identifier: "ListDeploymentGroupRevisionsResponse" });
   }
@@ -3066,11 +3066,11 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3084,9 +3084,9 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           deployments: S.optional(__S(577, __c36, 1)),
           unreachable: S.optional(__S(864, __c54, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDeploymentsResponse" });
   }
@@ -3098,10 +3098,10 @@ function __c37(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3115,9 +3115,9 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(864, __c54, 0)),
           revisions: S.optional(__S(593, __c37, 1)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRevisionsResponse" });
   }
@@ -3128,11 +3128,11 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3147,8 +3147,8 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resources: S.optional(__S(609, __c38, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(864, __c54, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListResourcesResponse" });
   }
@@ -3159,11 +3159,11 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3190,11 +3190,11 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3208,9 +3208,9 @@ function __c40(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(864, __c54, 0)),
           nextPageToken: S.optional(S.String),
           previews: S.optional(__S(641, __c40, 1)),
-          unreachable: S.optional(__S(864, __c54, 0)),
         }),
       ).annotate({ identifier: "ListPreviewsResponse" });
   }
@@ -3246,10 +3246,10 @@ function __c43(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3263,9 +3263,9 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(864, __c54, 0)),
           resourceChanges: S.optional(__S(689, __c43, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListResourceChangesResponse" });
   }
@@ -3276,11 +3276,11 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3295,8 +3295,8 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachable: S.optional(__S(864, __c54, 0)),
-          nextPageToken: S.optional(S.String),
           resourceDrifts: S.optional(__S(705, __c44, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListResourceDriftsResponse" });
   }
@@ -3307,11 +3307,11 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3325,8 +3325,8 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(864, __c54, 0)),
           terraformVersions: S.optional(__S(721, __c45, 1)),
+          unreachable: S.optional(__S(864, __c54, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTerraformVersionsResponse" });
@@ -3358,8 +3358,8 @@ function __c47(j: number): any {
           __S(882, __c55, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -3377,8 +3377,8 @@ function __c48(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://config.googleapis.com/" }),
@@ -3391,8 +3391,8 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deploymentId: S.optional(S.String),
           deployment: S.optional(__S(1008, __c63, 0)),
+          deploymentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeploymentSpec" });
     case 1:
@@ -3502,9 +3502,9 @@ function __c53(j: number): any {
           __S(882, __c55, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            deploymentGroupId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            deploymentGroupId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3537,17 +3537,17 @@ function __c55(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          provisioningStateDescription: S.optional(S.String),
-          deploymentUnits: S.optional(__S(881, __c55, 1)),
           provisioningError: S.optional(__S(929, __c58, 1)),
-          annotations: S.optional(__S(896, __c56, 0)),
-          createTime: S.optional(S.String),
-          provisioningState: S.optional(S.String),
-          labels: S.optional(__S(896, __c56, 0)),
-          stateDescription: S.optional(S.String),
-          updateTime: S.optional(S.String),
           state: S.optional(S.String),
+          provisioningStateDescription: S.optional(S.String),
+          name: S.optional(S.String),
+          annotations: S.optional(__S(896, __c56, 0)),
+          stateDescription: S.optional(S.String),
+          labels: S.optional(__S(896, __c56, 0)),
+          updateTime: S.optional(S.String),
+          provisioningState: S.optional(S.String),
+          createTime: S.optional(S.String),
+          deploymentUnits: S.optional(__S(881, __c55, 1)),
         }),
       ).annotate({ identifier: "DeploymentGroup" });
   }
@@ -3583,11 +3583,11 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          response: S.optional(__S(912, __c57, 0)),
-          name: S.optional(S.String),
-          metadata: S.optional(__S(912, __c57, 0)),
           error: S.optional(__S(929, __c58, 1)),
+          metadata: S.optional(__S(912, __c57, 0)),
+          name: S.optional(S.String),
+          response: S.optional(__S(912, __c57, 0)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -3618,8 +3618,8 @@ function __c61(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            deploymentId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            deploymentId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3636,8 +3636,8 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.Unknown),
           sensitive: S.optional(S.Boolean),
+          value: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "TerraformOutput" });
     case 1:
@@ -3645,9 +3645,9 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
           artifacts: S.optional(S.String),
           outputs: S.optional(__S(993, __c62, 1)),
+          content: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApplyResults" });
   }
@@ -3657,30 +3657,30 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errorCode: S.optional(S.String),
-          workerPool: S.optional(S.String),
-          artifactsGcsBucket: S.optional(S.String),
-          deleteLogs: S.optional(S.String),
-          stateDetail: S.optional(S.String),
-          terraformBlueprint: S.optional(__S(1030, __c64, 6)),
           quotaValidation: S.optional(S.String),
-          latestRevision: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          state: S.optional(S.String),
-          tfVersionConstraint: S.optional(S.String),
-          lockState: S.optional(S.String),
-          annotations: S.optional(__S(896, __c56, 0)),
-          errorLogs: S.optional(S.String),
-          deleteResults: S.optional(__S(994, __c62, 2)),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          tfVersion: S.optional(S.String),
-          importExistingResources: S.optional(S.Boolean),
-          providerConfig: S.optional(__S(1031, __c64, 7)),
-          updateTime: S.optional(S.String),
-          tfErrors: S.optional(__S(1033, __c64, 9)),
-          deleteBuild: S.optional(S.String),
           labels: S.optional(__S(896, __c56, 0)),
+          deleteLogs: S.optional(S.String),
+          deleteResults: S.optional(__S(994, __c62, 2)),
+          tfVersion: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+          lockState: S.optional(S.String),
+          createTime: S.optional(S.String),
+          errorLogs: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          latestRevision: S.optional(S.String),
+          importExistingResources: S.optional(S.Boolean),
+          providerConfig: S.optional(__S(1024, __c64, 0)),
+          errorCode: S.optional(S.String),
+          tfVersionConstraint: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          workerPool: S.optional(S.String),
+          tfErrors: S.optional(__S(1026, __c64, 2)),
+          deleteBuild: S.optional(S.String),
+          terraformBlueprint: S.optional(__S(1033, __c64, 9)),
+          artifactsGcsBucket: S.optional(S.String),
+          stateDetail: S.optional(S.String),
+          annotations: S.optional(__S(896, __c56, 0)),
         }),
       ).annotate({ identifier: "Deployment" });
   }
@@ -3690,50 +3690,10 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inputValue: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "TerraformVariable" });
-    case 1:
-      return S.Record(S.String, __S(1024, __c64, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          repo: S.optional(S.String),
-          ref: S.optional(S.String),
-          directory: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GitSource" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          outputName: S.optional(S.String),
-          deployment: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeploymentSource" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentSource: S.optional(__S(1027, __c64, 3)),
-        }),
-      ).annotate({ identifier: "ExternalValueSource" });
-    case 5:
-      return S.Record(S.String, __S(1028, __c64, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          inputValues: S.optional(__S(1025, __c64, 1)),
-          gcsSource: S.optional(S.String),
-          gitSource: S.optional(__S(1026, __c64, 2)),
-          externalValues: S.optional(__S(1029, __c64, 5)),
-        }),
-      ).annotate({ identifier: "TerraformBlueprint" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
           sourceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProviderConfig" });
-    case 8:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           resourceAddress: S.optional(S.String),
@@ -3742,8 +3702,48 @@ function __c64(j: number): any {
           errorDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "TerraformError" });
+    case 2:
+      return S.Array(__S(1025, __c64, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          inputValue: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "TerraformVariable" });
+    case 4:
+      return S.Record(S.String, __S(1027, __c64, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          repo: S.optional(S.String),
+          directory: S.optional(S.String),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GitSource" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          outputName: S.optional(S.String),
+          deployment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeploymentSource" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentSource: S.optional(__S(1030, __c64, 6)),
+        }),
+      ).annotate({ identifier: "ExternalValueSource" });
+    case 8:
+      return S.Record(S.String, __S(1031, __c64, 7));
     case 9:
-      return S.Array(__S(1032, __c64, 8));
+      return S.suspend(() =>
+        S.Struct({
+          inputValues: S.optional(__S(1028, __c64, 4)),
+          gcsSource: S.optional(S.String),
+          gitSource: S.optional(__S(1029, __c64, 5)),
+          externalValues: S.optional(__S(1032, __c64, 8)),
+        }),
+      ).annotate({ identifier: "TerraformBlueprint" });
   }
 }
 function __c65(j: number): any {
@@ -3754,9 +3754,9 @@ function __c65(j: number): any {
           __S(1057, __c66, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             previewId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3773,34 +3773,34 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          artifacts: S.optional(S.String),
           content: S.optional(S.String),
+          artifacts: S.optional(S.String),
         }),
       ).annotate({ identifier: "PreviewArtifacts" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          errorLogs: S.optional(S.String),
           build: S.optional(S.String),
+          artifactsGcsBucket: S.optional(S.String),
+          terraformBlueprint: S.optional(__S(1033, __c64, 9)),
+          providerConfig: S.optional(__S(1024, __c64, 0)),
+          errorCode: S.optional(S.String),
+          tfVersionConstraint: S.optional(S.String),
+          previewArtifacts: S.optional(__S(1056, __c66, 0)),
+          createTime: S.optional(S.String),
+          tfErrors: S.optional(__S(1026, __c64, 2)),
+          state: S.optional(S.String),
+          annotations: S.optional(__S(896, __c56, 0)),
+          labels: S.optional(__S(896, __c56, 0)),
           logs: S.optional(S.String),
-          providerConfig: S.optional(__S(1031, __c64, 7)),
           deployment: S.optional(S.String),
           tfVersion: S.optional(S.String),
-          createTime: S.optional(S.String),
+          workerPool: S.optional(S.String),
           name: S.optional(S.String),
-          state: S.optional(S.String),
-          errorCode: S.optional(S.String),
-          tfErrors: S.optional(__S(1033, __c64, 9)),
-          annotations: S.optional(__S(896, __c56, 0)),
-          previewArtifacts: S.optional(__S(1056, __c66, 0)),
-          artifactsGcsBucket: S.optional(S.String),
           serviceAccount: S.optional(S.String),
           errorStatus: S.optional(__S(929, __c58, 1)),
-          tfVersionConstraint: S.optional(S.String),
+          errorLogs: S.optional(S.String),
           previewMode: S.optional(S.String),
-          workerPool: S.optional(S.String),
-          terraformBlueprint: S.optional(__S(1030, __c64, 6)),
-          labels: S.optional(__S(896, __c56, 0)),
         }),
       ).annotate({ identifier: "Preview" });
   }
@@ -3812,9 +3812,9 @@ function __c67(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           deploymentReferencePolicy: S.optional(S.String.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -3831,10 +3831,10 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
           deletePolicy: S.optional(S.String.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",

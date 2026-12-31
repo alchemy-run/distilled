@@ -1,0 +1,87 @@
+{
+  "description": "POST /run_test_function is missing from public-deployment-openapi.json. Convex CLI src/cli/lib/runTestFunction.ts and get-convex/convex-backend crates/local_backend/src/dashboard.rs (RunTestFunctionArgs, run_test_function) pass a ModuleJson and the admin key in the body. The handler checks RunTestQuery and returns the same UdfResponse as /query, including for a thrown query. On convex-local-backend precompiled-2026-11-30, observed 2026-12-13, an inline query without an Authorization header returned 200 with status success and value 42, a thrown query returned 200 with status error, and a wrong key returned 401 BadAdminKey.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#RunTestFunctionRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "bundle": {
+            "target": "com.convex.functions#ModuleConfig",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "args": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "format": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "componentId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "ID of a mounted component, not its path. Omit for the root app."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.convex.functions#PublicQueryPostResponse",
+      "path": "/shapes/com.convex.functions#RunTestFunctionResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#RunTestFunction",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.functions#RunTestFunctionRequest"
+        },
+        "output": {
+          "target": "com.convex.functions#RunTestFunctionResponse"
+        },
+        "errors": [
+          {
+            "target": "com.convex.functions#BadAdminKey"
+          }
+        ],
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/run_test_function",
+            "code": 200
+          },
+          "smithy.api#documentation": "Run a standalone query module without deploying it. Requires deployment:functions:runTestQuery. Check status even on HTTP 200.",
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#ConvexFunctions/operations/-",
+      "value": {
+        "target": "com.convex.functions#RunTestFunction"
+      }
+    }
+  ]
+}

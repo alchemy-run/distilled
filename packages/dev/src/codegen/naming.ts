@@ -14,6 +14,11 @@ export const isPrelude = (id: string): boolean => id.startsWith("smithy.api#");
 
 const IDENT = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 
+export const identifierOrThrow = (name: string, what: string): string => {
+  if (!IDENT.test(name)) throw new Error(`${what} ${q(name)} is not a valid identifier`);
+  return name;
+};
+
 /** Emit a TS object key: bare when a valid identifier, quoted otherwise. */
 export const tsKey = (s: string): string => (IDENT.test(s) ? s : q(s));
 

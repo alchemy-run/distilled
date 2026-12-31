@@ -5,7 +5,7 @@
  * protocol is one `restProtocol` call from `core/protocol-rest`:
  *
  *   request:  credentials -> optional `Authorization: Bearer <apiKey>` +
- *             base URL (default http://localhost/v1.56), resolved from the
+ *             base URL (default http://localhost/v1.57), resolved from the
  *             calling fiber on every request
  *
  *   response: 2xx JSON is the payload (sensitive members delivered as

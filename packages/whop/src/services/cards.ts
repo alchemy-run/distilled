@@ -349,13 +349,38 @@ export interface GetCardTransactionRequest {
   /** The user that owns the transaction, prefixed `user_`. Provide this or `account_id`. Only that user can read it. */
   user_id?: string | undefined;
 }
+/** How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods. */
+export type CardTransactionAuthorizationMethod =
+  | "ecommerce"
+  | "presentment"
+  | "moto"
+  | "unattended_terminal"
+  | "verification";
+export interface Money {
+  /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
+  amount: string;
+  /** Three-letter ISO 4217 currency code, lowercase. */
+  currency: string;
+  /** How many decimal places the amount carries. This is the precision the charge itself runs at. */
+  decimals: number;
+  /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
+  display_decimals: number;
+}
 /** Current status of the transaction. */
 export type CardTransactionStatus = "pending" | "completed" | "reversed" | "declined";
 /** The kind of card transaction. Always `spend` today. */
 export type CardTransactionTransactionType = "spend";
 export interface CardTransaction {
+  /** How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods. */
+  authorization_method: CardTransactionAuthorizationMethod | null;
+  /** Amount the card network authorized, in USD. It can differ from `usd_amount`, which is the amount that settled. Null when the network sent no authorized amount. */
+  authorized_amount: Money | null;
   /** The card this transaction was charged to, prefixed `icrd_`. */
   card_id: string;
+  /** Last four digits of the card this transaction was charged to. */
+  card_last4: string | null;
+  /** Name of the card this transaction was charged to. Null when the card has no name. */
+  card_name: string | null;
   /** The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder. */
   cardholder_id: string | null;
   /** Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet. */
@@ -378,18 +403,28 @@ export interface CardTransaction {
   merchant_category: string | null;
   /** Four-digit ISO 18245 merchant category code (MCC). */
   merchant_category_code: string | null;
+  /** City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place. */
+  merchant_city: string | null;
+  /** Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country. */
+  merchant_country: string | null;
+  /** The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none. */
+  merchant_external_id: string | null;
   /** URL of the enriched merchant logo. Null when no logo was matched. */
   merchant_icon_url: string | null;
   /** Merchant name, enriched where available and otherwise as the card network reported it. */
   merchant_name: string | null;
   /** When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles. */
   posted_at: string | null;
+  /** Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text. */
+  statement_descriptor: string | null;
   /** Current status of the transaction. */
   status: CardTransactionStatus;
   /** The kind of card transaction. Always `spend` today. */
   transaction_type: CardTransactionTransactionType;
   /** Amount charged in USD. Negative when the merchant refunded the card. */
   usd_amount: number | null;
+  /** Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet. */
+  wallet_name: string | null;
 }
 export interface ListCardsRequest {
   /** The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id. */
@@ -489,6 +524,8 @@ export interface ListCardTransactionsRequest {
   created_after?: string | undefined;
   /** Return only transactions authorized at or before this ISO 8601 timestamp. */
   created_before?: string | undefined;
+  /** Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart. */
+  merchant_external_id?: string | undefined;
   /** The field to sort by. Defaults to `created_at`. */
   order?: ListCardTransactionsRequestOrder | (string & {}) | undefined;
   /** The sort direction. Defaults to `desc`. */
@@ -707,7 +744,7 @@ export const getCardTransaction: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<GetCardTransactionRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<CardTransaction>,
+  output: __S(65, __c8, 1) as any as S.Schema<CardTransaction>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -977,7 +1014,20 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          amount: S.String,
+          currency: S.String,
+          decimals: S.Number,
+          display_decimals: S.Number,
+        }),
+      ).annotate({ identifier: "Money" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          authorization_method: S.NullOr(S.String),
+          authorized_amount: S.NullOr(__S(64, __c8, 0)),
           card_id: S.String,
+          card_last4: S.NullOr(S.String),
+          card_name: S.NullOr(S.String),
           cardholder_id: S.NullOr(S.String),
           cashback_usd_amount: S.NullOr(S.Number),
           created_at: S.String,
@@ -989,12 +1039,17 @@ function __c8(j: number): any {
           local_amount: S.NullOr(S.Number),
           merchant_category: S.NullOr(S.String),
           merchant_category_code: S.NullOr(S.String),
+          merchant_city: S.NullOr(S.String),
+          merchant_country: S.NullOr(S.String),
+          merchant_external_id: S.NullOr(S.String),
           merchant_icon_url: S.NullOr(S.String),
           merchant_name: S.NullOr(S.String),
           posted_at: S.NullOr(S.String),
+          statement_descriptor: S.NullOr(S.String),
           status: S.String,
           transaction_type: S.String,
           usd_amount: S.NullOr(S.Number),
+          wallet_name: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CardTransaction" });
   }
@@ -1033,6 +1088,7 @@ function __c10(j: number): any {
           status: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
+          merchant_external_id: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
@@ -1042,7 +1098,7 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/card_transactions", code: 200 })),
       ).annotate({ identifier: "ListCardTransactionsRequest" });
     case 2:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(65, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({

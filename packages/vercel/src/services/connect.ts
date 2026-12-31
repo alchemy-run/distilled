@@ -323,7 +323,9 @@ export interface ConnectConnectorCreateDataCase0ClientCredentials {
   scopes?: ConnectConnectorCreateDataCase0ClientCredentialsScopesList | undefined;
 }
 /** ID token claim names that Connect can expose. */
-export type ConnectConnectorCreateDataCase0ForwardedClaimsIdTokenList = Array<string>;
+export type ConnectConnectorCreateDataCase0ForwardedClaimsIdTokenList = Array<
+  Redacted.Redacted<string>
+>;
 /** Allow-list of extra claims to propagate, keyed by source (idToken). Only claims named here and present in that source are exposed. */
 export interface ConnectConnectorCreateDataCase0ForwardedClaims {
   /** ID token claim names that Connect can expose. */
@@ -469,7 +471,7 @@ export interface ConnectConnectorCreateDataCase2 {
   /** GitHub App OAuth client secret. */
   clientSecret?: Redacted.Redacted<string> | undefined;
   /** GitHub App private key in PEM format. */
-  privateKeyPem?: string | undefined;
+  privateKeyPem?: Redacted.Redacted<string> | undefined;
   /** GitHub App webhook secret. */
   webhookSecret?: Redacted.Redacted<string> | undefined;
   /** Additional provider metadata stored with the connector. */
@@ -1899,7 +1901,9 @@ export interface ConnectConnectorUpdateDataCase0ClientCredentials {
   scopes?: ConnectConnectorUpdateDataCase0ClientCredentialsScopesList | undefined;
 }
 /** ID token claim names that Connect can expose. */
-export type ConnectConnectorUpdateDataCase0ForwardedClaimsIdTokenList = Array<string>;
+export type ConnectConnectorUpdateDataCase0ForwardedClaimsIdTokenList = Array<
+  Redacted.Redacted<string>
+>;
 /** Allow-list of extra claims to propagate, keyed by source (idToken). Only claims named here and present in that source are exposed. */
 export interface ConnectConnectorUpdateDataCase0ForwardedClaims {
   /** ID token claim names that Connect can expose. */
@@ -2051,7 +2055,7 @@ export interface ConnectConnectorUpdateDataCase2 {
   /** GitHub App OAuth client secret. */
   clientSecret?: Redacted.Redacted<string> | undefined;
   /** GitHub App private key in PEM format. */
-  privateKeyPem?: string | undefined;
+  privateKeyPem?: Redacted.Redacted<string> | undefined;
   /** GitHub App webhook secret. */
   webhookSecret?: Redacted.Redacted<string> | undefined;
   /** Additional provider metadata stored with the connector. */

@@ -4,7 +4,9 @@
  *
  * Input:  specs/spec-mirror-archil/specs/openapi.json  (spec submodule)
  *         patches/*.patch.json  (RFC-6902 patches to the OpenAPI document)
- * Output: .generated-specs/archil.json
+ *         manual-specs/process.messages.json  (the sandbox process socket)
+ *         patches/process/*.json  (its patches)
+ * Output: .generated-specs/{archil,process}.json
  *
  * The OpenAPI→Smithy converter lives in
  * `@distilled.cloud/dev/codegen/openapi`; this script is Archil's pipeline
@@ -13,7 +15,10 @@
 
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
+import { convertMessagesToSmithy } from "@distilled.cloud/dev/codegen/messages";
+import { writeModel } from "@distilled.cloud/dev/codegen/models";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
+import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -57,3 +62,12 @@ await runOpenApiConvert({
     successStatuses: ["200", "201", "202", "204"],
   },
 });
+
+writeModel(
+  path.join(root, ".generated-specs/process.json"),
+  convertMessagesToSmithy(
+    JSON.parse(await fs.readFile(path.join(root, "manual-specs/process.messages.json"), "utf8")),
+    { namespace: "com.archil.process", serviceName: "ArchilProcess" },
+  ),
+);
+await finalizeConvert({ root, include: (resource) => resource === "process" });

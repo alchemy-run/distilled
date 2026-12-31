@@ -1369,9 +1369,9 @@ export interface AccessKeys {
   /** Secondary connection string of the alias if GEO DR is enabled */
   aliasSecondaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** A base64-encoded 256-bit primary key for signing and validating the SAS token. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** A base64-encoded 256-bit primary key for signing and validating the SAS token. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** A string that describes the authorization rule. */
   keyName?: string | undefined;
 }
@@ -5114,8 +5114,8 @@ function __c50(j: number): any {
           secondaryConnectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
           aliasPrimaryConnectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
           aliasSecondaryConnectionString: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           keyName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessKeys" });

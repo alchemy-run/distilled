@@ -1,0 +1,70 @@
+{
+  "description": "Grafana OSS does not serve data source permissions. On Grafana 13.4.0 (OSS, 2026-12-18), every `/api/access-control/datasources/...` request (`GET .../description`, `GET` and `POST .../{uid}`, `POST .../{uid}/builtInRoles/{role}`, `.../users/{id}`, `.../teams/{id}`) answers the router's 404 `{\"message\":\"Not found\"}`, for a data source that exists. A missing resource answers otherwise: `GET /api/access-control/folders/nope` answers 404 `{\"statusCode\":404,\"messageId\":\"folder.notFound\",\"message\":\"NotFound\"}`, `.../dashboards/nope` 500 `{\"message\":\"Failed to get permissions\"}`, and `.../teams/999` 200 `[]`. So `ResourcePermissionsNotServed` matches the router's exact message. Only Grafana OSS was tested; Grafana's docs list data source permissions as available in Grafana Enterprise and Grafana Cloud (https://grafana.com/docs/grafana/latest/administration/data-source-management/#data-source-permissions).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#ResourcePermissionsNotServed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "This Grafana does not serve permissions for this resource type. Grafana OSS answers this for data source permissions, which Grafana Enterprise and Grafana Cloud serve.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "Not found"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#GetResourceDescription/errors/-",
+      "value": {
+        "target": "com.grafana.api#ResourcePermissionsNotServed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#GetResourcePermissions/errors/-",
+      "value": {
+        "target": "com.grafana.api#ResourcePermissionsNotServed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#SetResourcePermissions/errors/-",
+      "value": {
+        "target": "com.grafana.api#ResourcePermissionsNotServed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#SetResourcePermissionsForBuiltInRole/errors/-",
+      "value": {
+        "target": "com.grafana.api#ResourcePermissionsNotServed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#SetResourcePermissionsForTeam/errors/-",
+      "value": {
+        "target": "com.grafana.api#ResourcePermissionsNotServed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#SetResourcePermissionsForUser/errors/-",
+      "value": {
+        "target": "com.grafana.api#ResourcePermissionsNotServed"
+      }
+    }
+  ]
+}

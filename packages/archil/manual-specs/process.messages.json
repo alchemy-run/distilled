@@ -1,0 +1,199 @@
+{
+  "description": "The messages of the WebSocket that `createSandboxConnection` opens. Archil's document describes the call and not the messages. Taken from this SDK's earlier hand-written `src/process.ts`, which followed the official `disk` SDK.",
+  "schemas": {
+    "TerminalSize": {
+      "type": "object",
+      "properties": {
+        "cols": {
+          "type": "number"
+        },
+        "rows": {
+          "type": "number"
+        }
+      },
+      "required": ["cols", "rows"]
+    },
+    "ProcessOutput": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["output"]
+        },
+        "stream": {
+          "type": "string",
+          "enum": ["stdout", "stderr"]
+        },
+        "offset": {
+          "type": "number",
+          "description": "Where `data` starts in the process's combined output."
+        },
+        "data": {
+          "type": "string",
+          "format": "binary"
+        }
+      },
+      "required": ["type", "stream", "offset", "data"],
+      "description": "A binary frame: one byte for the stream, eight for the offset, then the output."
+    },
+    "ProcessExited": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["exit"]
+        },
+        "status": {
+          "type": "string"
+        },
+        "exit_code": {
+          "type": ["number", "null"]
+        },
+        "exit_reason": {
+          "type": ["string", "null"]
+        },
+        "cursor": {
+          "type": "number",
+          "description": "Where the output ended, for a later attach."
+        }
+      },
+      "required": ["type", "status", "cursor"]
+    },
+    "ProcessFrame": {
+      "oneOf": [
+        {
+          "$ref": "#/schemas/ProcessOutput"
+        },
+        {
+          "$ref": "#/schemas/ProcessExited"
+        }
+      ]
+    }
+  },
+  "messages": [
+    {
+      "name": "StartProcess",
+      "kind": "request",
+      "type": "start",
+      "description": "Starts a command and attaches to it. The first message on a new socket.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "env": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "terminal": {
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/schemas/TerminalSize"
+              }
+            ]
+          },
+          "timeout_seconds": {
+            "type": "number"
+          }
+        },
+        "required": ["command"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "process_id": {
+            "type": "string"
+          }
+        },
+        "required": ["process_id"]
+      }
+    },
+    {
+      "name": "AttachProcess",
+      "kind": "request",
+      "type": "attach",
+      "description": "Attaches to a running process, with its output from `offset` on. The first message on a new socket.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "process_id": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "number"
+          }
+        },
+        "required": ["process_id", "offset"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "process_id": {
+            "type": "string"
+          }
+        },
+        "required": ["process_id"]
+      }
+    },
+    {
+      "name": "KillProcess",
+      "kind": "request",
+      "type": "kill",
+      "description": "Kills a process. The first message on a new socket.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "process_id": {
+            "type": "string"
+          }
+        },
+        "required": ["process_id"]
+      }
+    },
+    {
+      "name": "ResizeProcess",
+      "kind": "request",
+      "type": "resize",
+      "description": "Resizes a process's pseudo-terminal. The first message on a new socket.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "process_id": {
+            "type": "string"
+          },
+          "cols": {
+            "type": "number"
+          },
+          "rows": {
+            "type": "number"
+          }
+        },
+        "required": ["process_id", "cols", "rows"]
+      }
+    },
+    {
+      "name": "CloseProcessStdin",
+      "kind": "notification",
+      "type": "close_stdin",
+      "description": "Closes the attached process's stdin."
+    },
+    {
+      "name": "ProcessFrames",
+      "kind": "event",
+      "type": "frame",
+      "description": "The attached process's output, then its exit.",
+      "input": {
+        "$ref": "#/schemas/ProcessFrame"
+      }
+    }
+  ]
+}

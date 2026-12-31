@@ -323,6 +323,10 @@
     },
     {
       "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPluginGuiBundle/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
       "path": "/shapes/com.opencode.api#ExperimentalPushDeviceRegister/traits/smithy.api#auth"
     },
     {

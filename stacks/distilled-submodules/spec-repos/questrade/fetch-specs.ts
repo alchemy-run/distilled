@@ -27,13 +27,21 @@
  * `../specs/_manifest.json` lists every page in sidebar order with its
  * sidebar group and label (`Account calls`, `GET accounts/:id/orders`).
  *
- * The site sits behind a bot filter that refuses a user agent without a
- * `Mozilla/5.0 (compatible; …)` prefix with a 403, so the script sends one
- * that still names the mirror.
+ * Since 2026-12 the site's Cloudflare bot filter answers 403 to Node's fetch
+ * and plain curl from GitHub-hosted runners, whatever the headers. Requests
+ * pass when they carry Chrome's TLS handshake, so the script fetches through a
+ * pinned curl-impersonate build, retries the 403s it still gets now and then,
+ * and keeps a user agent that names the mirror.
  */
 
-import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
+import { rmSync } from "node:fs";
+import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
+import { promisify } from "node:util";
 
 const ORIGIN = "https://www.questrade.com";
 const DOCS_PREFIX = "/api/documentation/";
@@ -45,18 +53,90 @@ const USER_AGENT =
 /** A sidebar that lists fewer operation pages than this is a broken page. */
 const MIN_OPERATION_PAGES = 15;
 
+const CURL_IMPERSONATE_VERSION = "v2.5.0";
+const CURL_IMPERSONATE_TARGET = "chrome154";
+/** Release assets of github.com/lexiforest/curl-impersonate, by `${platform}-${arch}`. */
+const CURL_IMPERSONATE_BUILDS: Record<string, { asset: string; sha256: string }> = {
+  "linux-x64": {
+    asset: "x86_64-linux-gnu",
+    sha256: "8fa7e93ce7a32a4bd72b990a699dafe691224dc11f29ddc7bc3b4d4ffe05c02f",
+  },
+  "linux-arm64": {
+    asset: "aarch64-linux-gnu",
+    sha256: "2ffacc4661292bdb159df92a5d0f0ed8123d9e13e996f73172b4af1f8a86e0f3",
+  },
+  "darwin-arm64": {
+    asset: "arm64-macos",
+    sha256: "c7b2eea7c8e3063395f6f662e0b9904bd1888c1774ae17b5b62d2944dcb4b1fd",
+  },
+  "darwin-x64": {
+    asset: "x86_64-macos",
+    sha256: "51f9ca0421d1a96cf12ca8ed7a1896a33723765e4281300d5da618ff7d50702e",
+  },
+};
+const MAX_ATTEMPTS = 8;
+
 // ---------------------------------------------------------------------------
 // HTTP
 // ---------------------------------------------------------------------------
 
-const fetchHtml = async (url: string): Promise<string> => {
-  const response = await fetch(url, {
-    headers: { "user-agent": USER_AGENT, accept: "text/html" },
-  });
+const run = promisify(execFile);
+
+const installCurlImpersonate = async (dir: string): Promise<string> => {
+  const key = `${process.platform}-${process.arch}`;
+  const build = CURL_IMPERSONATE_BUILDS[key];
+  if (build === undefined) {
+    throw new Error(`curl-impersonate ${CURL_IMPERSONATE_VERSION}: no build listed for ${key}`);
+  }
+  const name = `curl-impersonate-${CURL_IMPERSONATE_VERSION}.${build.asset}.tar.gz`;
+  const url = `https://github.com/lexiforest/curl-impersonate/releases/download/${CURL_IMPERSONATE_VERSION}/${name}`;
+  const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`${url}: ${response.status} ${response.statusText}`);
   }
-  return response.text();
+  const archive = Buffer.from(await response.arrayBuffer());
+  const digest = createHash("sha256").update(archive).digest("hex");
+  if (digest !== build.sha256) {
+    throw new Error(`${url}: sha256 ${digest}, expected ${build.sha256}`);
+  }
+  const file = join(dir, name);
+  await writeFile(file, archive);
+  await run("tar", ["-xzf", file, "-C", dir]);
+  return join(dir, "curl-impersonate");
+};
+
+const tools = await mkdtemp(join(tmpdir(), "spec-mirror-questrade-"));
+process.on("exit", () => rmSync(tools, { recursive: true, force: true }));
+const curl = await installCurlImpersonate(tools);
+
+const fetchHtml = async (url: string): Promise<string> => {
+  for (let attempt = 1; ; attempt++) {
+    const { stdout, stderr } = await run(
+      curl,
+      [
+        "--impersonate",
+        CURL_IMPERSONATE_TARGET,
+        "--compressed",
+        "--silent",
+        "--show-error",
+        "--user-agent",
+        USER_AGENT,
+        "--output",
+        "-",
+        "--write-out",
+        "%{stderr}%{http_code}",
+        url,
+      ],
+      { maxBuffer: 64 * 1024 * 1024 },
+    );
+    const status = Number(stderr.trim());
+    if (status === 200) return stdout;
+    if (status !== 403 || attempt === MAX_ATTEMPTS) {
+      throw new Error(`${url}: ${status} after ${attempt} attempt(s)`);
+    }
+    console.log(`  ${url}: 403, retrying (${attempt}/${MAX_ATTEMPTS})`);
+    await sleep(attempt * 2000);
+  }
 };
 
 // ---------------------------------------------------------------------------

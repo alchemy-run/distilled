@@ -16,7 +16,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
-export const DEFAULT_API_BASE_URL = "http://localhost/v1.56";
+export const DEFAULT_API_BASE_URL = "http://localhost/v1.57";
 
 export interface Config {
   readonly apiKey?: Redacted.Redacted<string>;

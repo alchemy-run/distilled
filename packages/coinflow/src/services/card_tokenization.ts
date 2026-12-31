@@ -28,7 +28,7 @@ export interface AssociateCvvRequest {
   /** The token to associate the CVV with. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
   token: Redacted.Redacted<string>;
   /** The value of the CVV you wish to associate with the token. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
-  cvv?: string | undefined;
+  cvv?: Redacted.Redacted<string> | undefined;
 }
 export interface ServerToServerTokenizationResponse {
   token: Redacted.Redacted<string>;
@@ -47,7 +47,7 @@ export interface TokenizeRequest {
   /** The data to be tokenized. This is the PAN of the card. Example: 4111111111111111 Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
   data?: string | undefined;
   /** The value of the CVV you want to associate with the token. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
-  cvv?: string | undefined;
+  cvv?: Redacted.Redacted<string> | undefined;
 }
 export type AssociateCvvError = CoinflowOpError;
 /** Associate CVV Tokenize Card PAN & Optionally CVV in a server to server integration. In order to gain access to this endpoint your company must have PCI-DSS certification, and provide that to your Coinflow Integrations Representative. */
@@ -110,7 +110,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
-          cvv: S.optional(S.String),
+          cvv: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/tokenize/associate-cvv", code: 200 })),
       ).annotate({ identifier: "AssociateCvvRequest" });
   }
@@ -147,7 +147,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.String),
-          cvv: S.optional(S.String),
+          cvv: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/tokenize", code: 200 })),
       ).annotate({ identifier: "TokenizeRequest" });
   }

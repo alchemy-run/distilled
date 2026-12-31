@@ -626,6 +626,7 @@ export interface AgentVersionItem {
   CreatedTime?: string | null | undefined;
   ModifiedTime?: string | null | undefined;
   Description?: string | null | undefined;
+  Operator?: string | null | undefined;
 }
 export type AgentVersionItemList = Array<AgentVersionItem>;
 export interface DescribeAgentVersionListResponse {
@@ -2748,6 +2749,7 @@ function __c18(j: number): any {
           CreatedTime: S.optional(S.NullOr(S.String)),
           ModifiedTime: S.optional(S.NullOr(S.String)),
           Description: S.optional(S.NullOr(S.String)),
+          Operator: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AgentVersionItem" });
     case 2:

@@ -26,4 +26,4 @@ export * as Retry from "./retry.ts";
 // same-named shared ones from ./errors.ts -- the ops actually raise the
 // service-local classes.
 export * from "./services/clowder.ts";
-export { BadRequest, Conflict, NotFound } from "./services/clowder.ts";
+export { BadRequest, Conflict, Forbidden, NotFound } from "./services/clowder.ts";

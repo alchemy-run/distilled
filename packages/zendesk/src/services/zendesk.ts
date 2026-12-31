@@ -8812,7 +8812,7 @@ export interface DeleteTriggerCategoryRequest {
 export interface DeleteTriggerCategoryResponse {}
 export interface DeleteUploadRequest {
   /** The token of the uploaded attachment */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface DeleteUploadResponse {}
 export interface DeleteUserRequest {
@@ -23145,7 +23145,7 @@ export const deleteUpload: API.OperationMethod<
   protocol: ZendeskProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteUpload",
+  span: { op: "DeleteUpload", input: { token: [] } },
 }));
 
 export type DeleteUserError = ZendeskOpError;
@@ -36498,7 +36498,7 @@ function __c204(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/v2/uploads/{token}", code: 200 })),
       ).annotate({ identifier: "DeleteUploadRequest" });
   }

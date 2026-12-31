@@ -1,5 +1,7 @@
 /**
- * Daytona sandbox events -- hand-written.
+ * Daytona sandbox events. The frames and the operations that send and read
+ * them are generated from the protocol file below and the patches in
+ * `patches/v2/sandbox_events/`; the connection is hand-written.
  *
  * A WebSocket that pushes sandbox state changes, per
  * `sandbox-events-protocol.json` (protocol version 1, subprotocol
@@ -13,9 +15,10 @@
  *   3. send `subscribe` / `unsubscribe` frames, and read a `snapshot` per
  *      subscribed id, then `event`s, and `error`s.
  *
- * {@link connect} is the socket, as a layer; {@link sandboxEvents},
- * {@link subscribe}, {@link unsubscribe} and {@link ping} are operations on
- * it. The connection answers the server's `ping`s with `pong` itself, and
+ * {@link connect} is the socket, as a layer; `sandboxEvents`, `subscribe`,
+ * `unsubscribe` and `ping` are operations on it. A `subscribe` of more ids
+ * than one frame holds is split over several, and an id's `known` defaults to
+ * whether this connection applied a snapshot or event for it. The connection answers the server's `ping`s with `pong` itself, and
  * applies the protocol's version rule: a `snapshot` or `event` whose
  * `version` is below the one held for its id is dropped.
  *
@@ -24,6 +27,7 @@
  * import * as Events from "@distilled.cloud/daytona/v2/Events";
  *
  * const program = Events.sandboxEvents().pipe(
+ *   Stream.mapEffect(Effect.fromResult), // or handle a malformed frame and go on
  *   Stream.takeUntil((f) => f.type === "event" && f.status === "running"),
  *   Stream.runDrain,
  *   Effect.provide(Events.connect({ initialSubscriptions: [{ id: sandbox.id }] })),
@@ -31,46 +35,32 @@
  * ```
  */
 
-import * as Category from "@distilled.cloud/core/category";
 import * as Duplex from "@distilled.cloud/core/duplex";
 import type { ConfigError } from "@distilled.cloud/core/errors";
 import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
-import * as Lite from "@distilled.cloud/core/schema-lite-typed";
 import { closeOf, openWebSocket, toWebSocketUrl } from "@distilled.cloud/core/websocket";
 import * as Cause from "effect/Cause";
-import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
-import * as Option from "effect/Option";
-import * as Rpc from "effect/rpc/Rpc";
-import * as RpcGroup from "effect/rpc/RpcGroup";
-import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import type * as Socket from "effect/socket/Socket";
-import * as Stream from "effect/Stream";
 import { Credentials } from "./credentials.ts";
 import type { TokenRequestFailed } from "./errors.ts";
+import { SandboxEventsConnection, SandboxEventsError } from "./events-protocol.ts";
+import {
+  ASKS,
+  EVENTS,
+  type Handlers,
+  type ServerFrame,
+  type SubscribeRequest,
+  type UnsubscribeRequest,
+} from "./services/sandbox_events.ts";
 import { mintSandboxEventTicket, type MintSandboxEventTicketError } from "./services/sandboxes.ts";
 
-//#region Errors
-
-/**
- * The sandbox events socket failed: the handshake was refused, the socket
- * closed with a code other than 1000 (`closeCode`: 1001 going away, 1008
- * policy, 1009 too big, 1013 try again later, 4401 credential no longer
- * valid), a frame could not be read or sent, or an argument was out of the
- * protocol's range (`code`).
- */
-export class SandboxEventsError
-  extends /*@__PURE__*/ Lite.TaggedError<SandboxEventsError>()("SandboxEventsError", {
-    message: Lite.String,
-    code: /*@__PURE__*/ Lite.optional(Lite.String),
-    closeCode: /*@__PURE__*/ Lite.optional(Lite.Number),
-  }).pipe(Category.withServerError) {}
-
-//#endregion
+export * from "./services/sandbox_events.ts";
+export { SandboxEventsConnection, SandboxEventsError };
 
 //#region Protocol constants
 
@@ -90,7 +80,7 @@ export const MAX_IDS_PER_FRAME = 1000;
 export const MAX_FRAME_BYTES = 65_536;
 
 /**
- * Frames {@link sandboxEvents} holds before its reader catches up; one more
+ * Frames `sandboxEvents` holds before its reader catches up; one more
  * fails the stream with `BUFFER_OVERFLOW` and closes the socket.
  */
 export const EVENTS_BUFFER_SIZE = 1024;
@@ -192,213 +182,6 @@ export const extractRegionFromSandboxId = (sandboxId: string): string => {
 
 //#endregion
 
-//#region Client frames
-
-/** One id of a `subscribe` frame. */
-export interface SubscribeId {
-  readonly id: string;
-  /** The client has received a real snapshot or event for this id before. @default false */
-  readonly known?: boolean;
-}
-
-export const SubscribeId: Schema.Codec<SubscribeId> = /*@__PURE__*/ Schema.Struct({
-  id: Schema.String,
-  known: /*@__PURE__*/ Schema.optionalKey(Schema.Boolean),
-});
-
-/** Register interest: a `snapshot` (or `error`) per id, then `event`s. Re-subscribing re-snapshots. */
-export interface SubscribeFrame {
-  readonly type: "subscribe";
-  readonly ids: ReadonlyArray<SubscribeId>;
-}
-
-export const SubscribeFrame: Schema.Codec<SubscribeFrame> = /*@__PURE__*/ Schema.Struct({
-  type: /*@__PURE__*/ Schema.Literal("subscribe"),
-  ids: /*@__PURE__*/ Schema.Array(SubscribeId),
-});
-
-/** Drop interest; no reply. */
-export interface UnsubscribeFrame {
-  readonly type: "unsubscribe";
-  readonly ids: ReadonlyArray<string>;
-}
-
-export const UnsubscribeFrame: Schema.Codec<UnsubscribeFrame> = /*@__PURE__*/ Schema.Struct({
-  type: /*@__PURE__*/ Schema.Literal("unsubscribe"),
-  ids: /*@__PURE__*/ Schema.Array(Schema.String),
-});
-
-/** A liveness ping, from either side; answered with `pong`. */
-export interface PingFrame {
-  readonly type: "ping";
-}
-
-export const PingFrame: Schema.Codec<PingFrame> = /*@__PURE__*/ Schema.Struct({
-  type: /*@__PURE__*/ Schema.Literal("ping"),
-});
-
-/** The answer to a `ping`, from either side. */
-export interface PongFrame {
-  readonly type: "pong";
-}
-
-export const PongFrame: Schema.Codec<PongFrame> = /*@__PURE__*/ Schema.Struct({
-  type: /*@__PURE__*/ Schema.Literal("pong"),
-});
-
-export type ClientFrame = SubscribeFrame | UnsubscribeFrame | PingFrame | PongFrame;
-
-export const ClientFrame: Schema.Codec<ClientFrame> = /*@__PURE__*/ Schema.Union([
-  SubscribeFrame,
-  UnsubscribeFrame,
-  PingFrame,
-  PongFrame,
-]);
-
-//#endregion
-
-//#region Server frames
-
-/**
- * A sandbox's state. `status` is a {@link WireSandboxState}, or one newer
- * than this SDK ({@link toSdkState} reads it as `unknown`). `error` carries
- * the sandbox's error message when it has one.
- */
-interface StateFrameFields {
-  /** The id exactly as the client spelled it. */
-  readonly id: string;
-  readonly status: WireSandboxState | (string & {});
-  /** Apply a frame whose version is at least the one held for its id. */
-  readonly version: number;
-  readonly error: string | null;
-}
-
-/** The state after a subscription is registered: one per accepted id per `subscribe`. */
-export interface SnapshotFrame extends StateFrameFields {
-  readonly type: "snapshot";
-}
-
-/** An updated state; intermediate states may be skipped for the latest. */
-export interface EventFrame extends StateFrameFields {
-  readonly type: "event";
-}
-
-const stateFields = {
-  id: Schema.String,
-  status: Schema.String,
-  version: Schema.Number,
-  error: /*@__PURE__*/ Schema.NullOr(Schema.String),
-};
-
-export const SnapshotFrame: Schema.Codec<SnapshotFrame> = /*@__PURE__*/ Schema.Struct({
-  type: /*@__PURE__*/ Schema.Literal("snapshot"),
-  ...stateFields,
-});
-
-export const EventFrame: Schema.Codec<EventFrame> = /*@__PURE__*/ Schema.Struct({
-  type: /*@__PURE__*/ Schema.Literal("event"),
-  ...stateFields,
-});
-
-export type ErrorCode = (typeof ERROR_CODES)[number];
-
-/**
- * A refusal. With an `id`: that id got no snapshot (`NOT_FOUND`: unknown to
- * the caller, and `was_known` echoes the client's `known`; `LIMIT`: retry
- * it later; `MALFORMED`: not a sandbox id). With `id: null`: the whole frame
- * or socket (`LIMIT`: the inbound frame rate; `MALFORMED`: the frame was
- * rejected, and three in a row close the socket with 1008).
- */
-export interface ErrorFrame {
-  readonly type: "error";
-  readonly id: string | null;
-  readonly code: ErrorCode | (string & {});
-  readonly message?: string;
-  readonly was_known?: boolean;
-}
-
-export const ErrorFrame: Schema.Codec<ErrorFrame> = /*@__PURE__*/ Schema.Struct({
-  type: /*@__PURE__*/ Schema.Literal("error"),
-  id: /*@__PURE__*/ Schema.NullOr(Schema.String),
-  code: Schema.String,
-  message: /*@__PURE__*/ Schema.optionalKey(Schema.String),
-  was_known: /*@__PURE__*/ Schema.optionalKey(Schema.Boolean),
-});
-
-export type ServerFrame = SnapshotFrame | EventFrame | ErrorFrame | PingFrame | PongFrame;
-
-export const ServerFrame: Schema.Codec<ServerFrame> = /*@__PURE__*/ Schema.Union([
-  SnapshotFrame,
-  EventFrame,
-  ErrorFrame,
-  PingFrame,
-  PongFrame,
-]);
-
-const SERVER_FRAME_TYPES: ReadonlySet<string> = /*@__PURE__*/ new Set([
-  "snapshot",
-  "event",
-  "error",
-  "ping",
-  "pong",
-]);
-
-const FrameType = /*@__PURE__*/ Schema.fromJsonString(
-  /*@__PURE__*/ Schema.Struct({ type: Schema.String }),
-);
-
-const decodeFrameType = /*@__PURE__*/ Schema.decodeUnknownOption(FrameType);
-const decodeServerFrameJson = /*@__PURE__*/ Schema.decodeUnknownEffect(
-  /*@__PURE__*/ Schema.fromJsonString(ServerFrame),
-);
-
-/**
- * A server frame's text as a {@link ServerFrame}; `Option.none()` for a
- * frame type this SDK does not know (the protocol may add some). A known
- * frame that does not match its schema, or text that is not a JSON object
- * with a string `type`, fails.
- */
-export const decodeServerFrame = (
-  text: string,
-): Effect.Effect<Option.Option<ServerFrame>, SandboxEventsError> => {
-  const type = decodeFrameType(text);
-  if (Option.isNone(type)) {
-    return Effect.fail(
-      new SandboxEventsError({
-        message: "Daytona sent a sandbox events frame that is not a JSON object with a `type`",
-      }),
-    );
-  }
-  if (!SERVER_FRAME_TYPES.has(type.value.type)) return Effect.succeed(Option.none());
-  return decodeServerFrameJson(text).pipe(
-    Effect.map(Option.some),
-    Effect.mapError(
-      (cause) =>
-        new SandboxEventsError({
-          message: `Daytona sent a malformed \`${type.value.type}\` frame: ${cause.message}`,
-        }),
-    ),
-  );
-};
-
-const encodeClientFrameJson = /*@__PURE__*/ Schema.encodeEffect(
-  /*@__PURE__*/ Schema.fromJsonString(ClientFrame),
-);
-
-/** A client frame as the text the socket sends. */
-export const encodeClientFrame = (frame: ClientFrame): Effect.Effect<string, SandboxEventsError> =>
-  encodeClientFrameJson(frame).pipe(
-    Effect.mapError(
-      (cause) =>
-        new SandboxEventsError({
-          message: `Cannot encode a \`${frame.type}\` frame: ${cause.message}`,
-          code: "INVALID_FRAME",
-        }),
-    ),
-  );
-
-//#endregion
-
 //#region Version rule
 
 /**
@@ -439,7 +222,7 @@ export interface ConnectSandboxEventsOptions {
    */
   readonly region?: string;
   /** Ids to subscribe to as soon as the socket opens. */
-  readonly initialSubscriptions?: ReadonlyArray<SubscribeId>;
+  readonly initialSubscriptions?: SubscribeIds;
 }
 
 export type ConnectSandboxEventsError =
@@ -448,7 +231,6 @@ export type ConnectSandboxEventsError =
   | ConfigError
   | TokenRequestFailed;
 
-const textDecoder = /*@__PURE__*/ new TextDecoder();
 const textEncoder = /*@__PURE__*/ new TextEncoder();
 
 const socketFailure = (error: Socket.SocketError): SandboxEventsError => {
@@ -463,28 +245,31 @@ const socketFailure = (error: Socket.SocketError): SandboxEventsError => {
   });
 };
 
-const frameBytes = (frame: ClientFrame): number =>
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- a frame holds its type and the caller's ids: strings and a boolean by their types (`SubscribeId`), which always serialize
-  textEncoder.encode(JSON.stringify(frame)).byteLength;
+type SubscribeIds = SubscribeRequest["ids"];
+
+/** The bytes of a frame that carries `ids`. */
+const frameBytes = (type: string, ids: ReadonlyArray<unknown>): number =>
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- a frame holds its type and the caller's ids: strings and a boolean by their types (`SubscribeRequest`), which always serialize
+  textEncoder.encode(JSON.stringify({ ids, type })).byteLength;
 
 /**
- * `items` as the frames `frameOf` makes of them, each with at most
+ * `items` split over frames of `type`, each with at most
  * {@link MAX_IDS_PER_FRAME} ids and at most {@link MAX_FRAME_BYTES} bytes of
  * UTF-8 JSON. An item too large for a frame of its own fails with
  * `FRAME_TOO_LARGE`.
  */
 const batches = <A>(
+  type: string,
   items: ReadonlyArray<A>,
-  frameOf: (batch: ReadonlyArray<A>) => ClientFrame,
 ): Effect.Effect<Array<Array<A>>, SandboxEventsError> =>
   Effect.suspend(() => {
     const out: Array<Array<A>> = [];
     let batch: Array<A> = [];
     // The frame's bytes without ids, then each id's bytes and a comma.
-    const empty = frameBytes(frameOf([]));
+    const empty = frameBytes(type, []);
     let size = empty;
     for (const item of items) {
-      const itemBytes = frameBytes(frameOf([item])) - empty;
+      const itemBytes = frameBytes(type, [item]) - empty;
       if (empty + itemBytes > MAX_FRAME_BYTES) {
         return Effect.fail(
           new SandboxEventsError({
@@ -519,56 +304,54 @@ const hasControl = (value: string): boolean => {
   return false;
 };
 
-const protocol = {
-  notifications: /*@__PURE__*/ RpcGroup.make(
-    Rpc.make("subscribe", { payload: SubscribeFrame }),
-    Rpc.make("unsubscribe", { payload: UnsubscribeFrame }),
-    Rpc.make("ping", { payload: PingFrame }),
-  ),
-  events: /*@__PURE__*/ RpcGroup.make(Rpc.make("frame", { payload: ServerFrame })),
-  asks: /*@__PURE__*/ RpcGroup.make(Rpc.make("ping")),
-};
-
 /** `accept` drops a frame that is older than one already seen. */
 const wire = (accept: (frame: ServerFrame) => boolean): Duplex.Wire<SandboxEventsError> => {
   let pings = 0;
-  return {
-    encode: (message) =>
-      encodeClientFrame(
-        message._tag === "Notification" ? (message.payload as ClientFrame) : { type: "pong" },
-      ),
-    decode: (message) =>
-      Effect.map(
-        decodeServerFrame(typeof message === "string" ? message : textDecoder.decode(message)),
-        (decoded) => {
-          if (Option.isNone(decoded)) return [];
-          const frame = decoded.value;
-          if (frame.type === "ping") {
-            pings += 1;
-            return [{ _tag: "Request", id: pings, method: "ping", payload: null }];
+  return Duplex.typedJson({
+    onUnreadable: ({ body, cause }) =>
+      body === undefined
+        ? new SandboxEventsError({
+            message: `Cannot encode a sandbox events frame: ${String(cause)}`,
+            code: "INVALID_FRAME",
+          })
+        : new SandboxEventsError({
+            message: "Daytona sent a sandbox events frame that is not a JSON object with a `type`",
+          }),
+    write: (message) => (message._tag === "Answer" ? { type: "pong" } : undefined),
+    read: (frame) => {
+      switch (frame.type) {
+        case "ping":
+          pings += 1;
+          return Effect.succeed([
+            { _tag: "Request", id: pings, method: "ping", payload: null } as const,
+          ]);
+        case "snapshot":
+        case "event":
+          // The version rule reads these two, whatever the `ResponseValidation` mode.
+          if (typeof frame.id !== "string" || typeof frame.version !== "number") {
+            return Effect.fail(
+              new SandboxEventsError({
+                message: `Daytona sent a malformed \`${frame.type}\` frame: no \`id\` or \`version\``,
+              }),
+            );
           }
-          return accept(frame) ? [{ _tag: "Notification", method: "frame", payload: frame }] : [];
-        },
-      ),
-  };
+          break;
+        case "error":
+        case "pong":
+          break;
+        default:
+          return Effect.succeed([]);
+      }
+      return Effect.succeed(
+        accept(frame as unknown as ServerFrame)
+          ? [{ _tag: "Notification", method: "frame", payload: frame } as const]
+          : [],
+      );
+    },
+  });
 };
 
-/** An open sandbox events socket; {@link connect} opens it. */
-export class SandboxEventsConnection
-  extends /*@__PURE__*/ Context.Service<
-    SandboxEventsConnection,
-    {
-      /** The region tag the socket was opened with. */
-      readonly region: string;
-      readonly events: Stream.Stream<ServerFrame, SandboxEventsError>;
-      readonly subscribe: (
-        ids: ReadonlyArray<string | SubscribeId>,
-      ) => Effect.Effect<void, SandboxEventsError>;
-      readonly unsubscribe: (ids: ReadonlyArray<string>) => Effect.Effect<void, SandboxEventsError>;
-      readonly ping: Effect.Effect<void, SandboxEventsError>;
-      readonly close: Effect.Effect<void, SandboxEventsError>;
-    }
-  >()("DaytonaSandboxEventsConnection") {}
+const PONG = { onServerPing: () => Effect.void } satisfies Handlers;
 
 const openSandboxEvents = (
   options: ConnectSandboxEventsOptions,
@@ -598,8 +381,9 @@ const openSandboxEvents = (
       protocols: [ticket.subprotocol, `${TICKET_SUBPROTOCOL_PREFIX}${ticketValue}`],
     }).pipe(Effect.mapError(socketFailure));
     const filter = makeVersionFilter();
-    const connection = yield* Duplex.open({
-      protocol,
+    const connection = yield* Duplex.open<SandboxEventsError>({
+      events: EVENTS(),
+      asks: ASKS(),
       wire: wire(filter.accept),
       transport: {
         pull: Effect.mapError(socket.pull, (error) =>
@@ -608,12 +392,12 @@ const openSandboxEvents = (
         write: (frame) => Effect.mapError(socket.write(frame), socketFailure),
         close: Effect.ignore(socket.close, { log: "Debug" }),
       },
-      handlers: { ping: () => Effect.void },
+      handlers: PONG,
       eventBuffer: EVENTS_BUFFER_SIZE,
       closeOnOverflow: true,
-      onInvalid: ({ method, cause }) =>
+      onInvalid: ({ type, cause }) =>
         new SandboxEventsError({
-          message: `A sandbox events \`${method}\` frame does not match its schema: ${String(cause)}`,
+          message: `A sandbox events \`${type}\` frame does not match its schema: ${String(cause)}`,
           code: "INVALID_FRAME",
         }),
       onClosed: () =>
@@ -625,37 +409,27 @@ const openSandboxEvents = (
         }),
     });
 
-    const subscribe = (ids: ReadonlyArray<string | SubscribeId>) =>
+    const subscribe = (ids: SubscribeIds) =>
       Effect.flatMap(
         batches(
-          ids.map((entry) => {
-            const id = typeof entry === "string" ? entry : entry.id;
-            const known = typeof entry === "string" ? undefined : entry.known;
-            return { id, known: known ?? filter.known(id) };
-          }),
-          (batch) => ({ type: "subscribe", ids: batch }),
+          "subscribe",
+          ids.map(({ id, known }) => ({ id, known: known ?? filter.known(id) })),
         ),
-        (frames) =>
-          Effect.forEach(
-            frames,
-            (frame) => connection.notify("subscribe", { type: "subscribe", ids: frame }),
-            { discard: true },
-          ),
+        Effect.forEach((batch) => connection.notify("subscribe", { ids: batch }), {
+          discard: true,
+        }),
       );
 
     const unsubscribe = (ids: ReadonlyArray<string>) =>
       Effect.flatMap(
-        batches(ids, (batch) => ({ type: "unsubscribe", ids: batch })),
-        (frames) =>
-          Effect.forEach(
-            frames,
-            (frame) =>
-              Effect.tap(
-                connection.notify("unsubscribe", { type: "unsubscribe", ids: frame }),
-                () => Effect.sync(() => frame.forEach(filter.forget)),
-              ),
-            { discard: true },
-          ),
+        batches("unsubscribe", ids),
+        Effect.forEach(
+          (batch) =>
+            Effect.tap(connection.notify("unsubscribe", { ids: batch }), () =>
+              Effect.sync(() => batch.forEach(filter.forget)),
+            ),
+          { discard: true },
+        ),
       );
 
     if (options.initialSubscriptions !== undefined && options.initialSubscriptions.length > 0) {
@@ -663,11 +437,14 @@ const openSandboxEvents = (
     }
 
     return {
+      ...connection,
       region,
-      events: connection.events("frame"),
-      subscribe,
-      unsubscribe,
-      ping: connection.notify("ping", { type: "ping" }),
+      notify: (type, payload) =>
+        type === "subscribe"
+          ? subscribe((payload as SubscribeRequest).ids)
+          : type === "unsubscribe"
+            ? unsubscribe((payload as UnsubscribeRequest).ids)
+            : connection.notify(type, payload),
       close: Effect.mapError(socket.close, socketFailure),
     };
   });
@@ -687,43 +464,6 @@ export const connect = (
 > => Layer.effect(SandboxEventsConnection, openSandboxEvents(options));
 
 //#endregion
-
-//#region Operations
-
-/**
- * `snapshot`, `event`, `error` and `pong` frames, in arrival order, with
- * stale versions dropped; server `ping`s are answered as they arrive,
- * read or not, and not emitted. Up to {@link EVENTS_BUFFER_SIZE} frames
- * wait for a reader; one more fails it with `BUFFER_OVERFLOW`. It ends on
- * a 1000 close (or {@link close}) and fails with {@link SandboxEventsError}
- * on any other. Consume it once.
- */
-export const sandboxEvents = (): Stream.Stream<
-  ServerFrame,
-  SandboxEventsError,
-  SandboxEventsConnection
-> => Stream.unwrap(SandboxEventsConnection.use((connection) => Effect.succeed(connection.events)));
-
-/**
- * Subscribe to `ids`, in frames of at most {@link MAX_IDS_PER_FRAME} ids
- * and {@link MAX_FRAME_BYTES} bytes (`FRAME_TOO_LARGE` for an id that fits
- * no frame). An id's `known` defaults to whether this connection applied a
- * snapshot or event for it.
- */
-export const subscribe = (input: {
-  readonly ids: ReadonlyArray<string | SubscribeId>;
-}): Effect.Effect<void, SandboxEventsError, SandboxEventsConnection> =>
-  SandboxEventsConnection.use((connection) => connection.subscribe(input.ids));
-
-/** Unsubscribe from `ids`, batched as {@link subscribe} does; no reply. */
-export const unsubscribe = (input: {
-  readonly ids: ReadonlyArray<string>;
-}): Effect.Effect<void, SandboxEventsError, SandboxEventsConnection> =>
-  SandboxEventsConnection.use((connection) => connection.unsubscribe(input.ids));
-
-/** Send a `ping`; the server answers `pong`. */
-export const ping = (): Effect.Effect<void, SandboxEventsError, SandboxEventsConnection> =>
-  SandboxEventsConnection.use((connection) => connection.ping);
 
 /** Close the socket (1000) now, before the layer's scope does. */
 export const close = (): Effect.Effect<void, SandboxEventsError, SandboxEventsConnection> =>

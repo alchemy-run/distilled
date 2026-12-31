@@ -1055,13 +1055,13 @@
       "pkg": "grafana",
       "imports": {
         "Credentials": "pkg:credentials",
-        "Op": "pkg:services/grafana"
+        "Op": "pkg:services/legacy"
       },
       "auth": "Credentials.CredentialsFromEnv",
       "call": "Op.listRoles({})",
       "label": "grafana.listRoles",
       "env": {
-        "GRAFANA_ORG_ID": "bench-id",
+        "GRAFANA_ORG_ID": "1",
         "GRAFANA_TOKEN": "bench-secret",
         "GRAFANA_URL": "https://bench.example.com"
       },
@@ -1080,6 +1080,36 @@
           "content-type": "application/json"
         },
         "body": "[]"
+      }
+    },
+    "GrafanaApisProtocol": {
+      "pkg": "grafana",
+      "imports": {
+        "Credentials": "pkg:credentials",
+        "Op": "pkg:services/folder"
+      },
+      "auth": "Credentials.CredentialsFromEnv",
+      "call": "Op.listFolders({\"namespace\":\"default\"})",
+      "label": "grafana.listFolders",
+      "env": {
+        "GRAFANA_ORG_ID": "1",
+        "GRAFANA_TOKEN": "bench-secret",
+        "GRAFANA_URL": "https://bench.example.com"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{}"
+      },
+      "protocol": "GrafanaApisProtocol",
+      "strictResponse": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"items\":[],\"metadata\":{}}"
       }
     }
   },

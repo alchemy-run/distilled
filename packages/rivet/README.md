@@ -1,7 +1,7 @@
 # @distilled.cloud/rivet
 
 Effect-native SDK for the [Rivet](https://rivet.dev) engine API, generated from the engine's
-[OpenAPI description](https://github.com/rivet-dev/rivet/blob/v3.0.0-preview.4/engine/artifacts/openapi.json).
+[OpenAPI description](https://github.com/rivet-dev/rivet/blob/v3.1.7/engine/artifacts/openapi.json).
 The same API serves Rivet Cloud and every self-hosted control plane.
 
 ## Installation
@@ -48,9 +48,14 @@ typed per operation:
 | Tag | Code | Raised by |
 | --- | --- | --- |
 | `PoolNotFound` | `pool.not_found` | `getPool`, `deletePool`, `listPoolNodes` |
-| `NamespaceNotFound` | `namespace.not_found` | the `pools` operations, `createAuthToken` |
+| `NamespaceNotFound` | `namespace.not_found` | the `pools` operations, `createAuthToken`, `archiveNamespace` |
 | `PoolNodesConnected` | `pool.nodes_connected` | `deletePool`, while nodes are still connected |
 | `NamespaceAlreadyExists` | `namespace.name_not_unique` | `createNamespace` |
+| `NamespaceProtected` | `namespace.protected` | `archiveNamespace`, for the `default` namespace |
+| `NamespaceHasNodes`, `NamespaceHasForks` | `namespace.has_nodes`, `namespace.has_forks` | `archiveNamespace`, while nodes are connected or a fork is not archived |
+| `NamespacePending`, `NamespaceFailed` | `namespace.pending`, `namespace.failed` | `archiveNamespace`, when the namespace's fork has not finished or failed |
+| `NamespaceBackfillPending`, `NamespaceBackfillSkipped` | `namespace.backfill_pending`, `namespace.backfill_skipped` | `archiveNamespace`, for a namespace upgraded from an earlier release |
+| `ActorForkPending` | `actor.fork_pending` | `forkActor`, when the copy outlasts the request; do not fork again |
 
 Everything else surfaces as the shared HTTP status classes or `UnknownRivetError`, whose `code`
 is the `<group>.<code>` pair.

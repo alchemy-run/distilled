@@ -1,5 +1,5 @@
 {
-  "description": "Two-step verification for runs. `SetRunVerification` and `ReleaseHeldRuns` read the second factor from the `X-Second-Factor` header, as JSON: the client adds it with `secondFactorHeader(proof)` (packages/core/api/client.ts), which the reader does not read. Without it the server answers 403 `second_factor_required`: always for `SetRunVerification`, and for `ReleaseHeldRuns` when a machine has no valid verification (`requireSecondFactor` and `machineGrants` in server/internal/handler/run_verification.go in multica-ai/multica@13f45c9). It can carry a one-time code, so it is sensitive. `ReleaseHeldRuns` returns `released_task_ids` (`ReleaseHeldRunsResponse` in the same file); the client drops the response.",
+  "description": "Two-step verification for runs. `SetRunVerification`, `ReleaseHeldRuns` and `ConfirmInstructionChange` read the second factor from the `X-Second-Factor` header, as JSON. For the first two the client adds it with `secondFactorHeader(proof)` (packages/core/api/client.ts), which the reader does not read; for the third the client sends no header. Without it the server answers 403 `second_factor_required`: always for `SetRunVerification`, and for `ReleaseHeldRuns` when a machine has no valid verification (`requireSecondFactor` and `machineGrants` in server/internal/handler/run_verification.go in multica-ai/multica@13f45c9). `ConfirmInstructionChange` reads the same header through `requireMachineGrant` when the agent's machine has no valid verification (server/internal/handler/instruction_change.go in multica-ai/multica@b00ff0c). It can carry a one-time code, so it is sensitive. `ReleaseHeldRuns` returns `released_task_ids` (`ReleaseHeldRunsResponse` in the same file); the client drops the response.",
   "patches": [
     {
       "op": "add",
@@ -22,6 +22,18 @@
           "smithy.api#httpHeader": "X-Second-Factor",
           "smithy.api#sensitive": {},
           "smithy.api#documentation": "The second factor, when a machine the runs wait on has no valid verification: JSON of `{ \"method\": \"totp\", \"code\": \"…\" }` or `{ \"method\": \"passkey\", \"ceremony\": \"…\", \"credential\": … }`. A recovery code is refused."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#ConfirmInstructionChangeRequest/members/xSecondFactor",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "X-Second-Factor",
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "The second factor, when the agent's machine has no valid verification: JSON of `{ \"method\": \"totp\", \"code\": \"…\" }` or `{ \"method\": \"passkey\", \"ceremony\": \"…\", \"credential\": … }`. A recovery code is refused."
         }
       }
     },

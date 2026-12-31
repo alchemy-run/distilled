@@ -40,7 +40,7 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 | --- | --- | --- | --- |
 | `@distilled.cloud/convex/management` | Management | `https://api.convex.dev/v1` | `Authorization: Bearer <team token>` |
 | `@distilled.cloud/convex/deployment` | Deployment | `<deployment url>/api/v1` | `Authorization: Convex <token>` |
-| `@distilled.cloud/convex/functions` | Public HTTP | `<deployment url>/api` | none |
+| `@distilled.cloud/convex/functions` | Public HTTP | `<deployment url>/api` | Explicit per call, anonymous by default |
 
 `deployment` and `functions` run against one deployment, so give them its URL
 with `fromDeployment`:
@@ -76,6 +76,40 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
 
 A function that throws still answers 200, so check `status` on the result.
+
+## Authenticated function calls
+
+The functions client never forwards the token from `fromDeployment`. Pass
+the complete `authorization` header as a `Redacted` string on the call. Use
+`Bearer <user JWT>` for a signed-in user. Use `Convex <admin key>` only in a
+trusted process, such as a deployment tool.
+
+`runFunction` requires admin authorization and accepts a component mount
+path. `runFunctionByPath` calls a root function through its URL path.
+
+```ts
+import * as Redacted from "effect/Redacted";
+import * as Functions from "@distilled.cloud/convex/functions";
+
+const read = (key: Redacted.Redacted<string>) =>
+  Functions.runFunction({
+    authorization: Redacted.make(`Convex ${Redacted.value(key)}`),
+    componentPath: "counter",
+    path: "test:read",
+    args: { n: 41 },
+    format: "convex_encoded_json",
+  });
+```
+
+For the CLI's inline queries, `runTestFunction` in
+`@distilled.cloud/convex/unstable/functions` takes a bundled query module,
+`args`, `format` and a redacted `adminKey` in the body. It needs
+`deployment:functions:runTestQuery`. To query a component, pass its
+`componentId`. The CLI resolves that ID through a WebSocket subscription to
+`_system/frontend/components:list`. To read the same list over HTTP, call
+`query` with admin authorization, `path: "_system/frontend/components:list"`
+and `args: [{}]`. Match the component's mount path to its ID in the result.
+Check `status` even on HTTP 200.
 
 ## Code push
 

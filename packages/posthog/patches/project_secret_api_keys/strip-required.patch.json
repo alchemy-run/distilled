@@ -19,7 +19,7 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.project_secret_api_keys#ProjectSecretAPIKey/members/value/traits"
+      "path": "/shapes/com.posthog.project_secret_api_keys#ProjectSecretAPIKey/members/value/traits/smithy.api#required"
     },
     {
       "op": "remove",

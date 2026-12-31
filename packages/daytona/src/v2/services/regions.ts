@@ -663,6 +663,8 @@ export interface OrganizationRunnerPage {
   runners: OrganizationRunnerPageRunnersList;
 }
 export interface ListRegionsRequest {}
+/** Sandbox classes (`linux`, `windows`, `gpu`, `macos`) a create naming this region can run, as the deployment's configuration declares them, sorted. For a region containing other regions, the union over the regions inside it that accept automatic placement. Describes configuration, not live capacity. Absent when the classes are not declared: do not filter such a region out for any class. More values may be added. */
+export type RegionClassesList = Array<string>;
 /** IDs of the containing regions, outermost first; the last is the direct parent. Empty for `earth`. All IDs appear in this response. A create that names one of these regions is placed here only if this region accepts automatic placement, and membership does not guarantee capacity. */
 export type RegionParentRegionIdsList = Array<string>;
 /** A region that can be named in a create. */
@@ -671,6 +673,8 @@ export interface Region {
   api_base_url?: string | null | undefined;
   /** Whether this region can be requested when creating a sandbox. For a region containing other regions, at least one must accept new sandboxes. This is not a health or capacity guarantee. */
   available: boolean;
+  /** Sandbox classes (`linux`, `windows`, `gpu`, `macos`) a create naming this region can run, as the deployment's configuration declares them, sorted. For a region containing other regions, the union over the regions inside it that accept automatic placement. Describes configuration, not live capacity. Absent when the classes are not declared: do not filter such a region out for any class. More values may be added. */
+  classes?: RegionClassesList | null | undefined;
   /** Region ID, the value a create request names in `region_id`. */
   id: string;
   /** Display name. */
@@ -789,6 +793,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -1908,6 +1913,7 @@ function __c21(j: number): any {
         S.Struct({
           api_base_url: S.optional(S.NullOr(S.String)),
           available: S.Boolean,
+          classes: S.optional(S.NullOr(__S(169, __c21, 1))),
           id: S.String,
           name: S.String,
           parent_region_ids: __S(169, __c21, 1),

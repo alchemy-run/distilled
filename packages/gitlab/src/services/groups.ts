@@ -1273,7 +1273,7 @@ export interface DeleteGroupUploadByFilenameRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
   /** 32-character secret of the upload. */
-  secret: string;
+  secret: Redacted.Redacted<string>;
   /** Filename of the upload. */
   filename: string;
 }
@@ -2293,7 +2293,7 @@ export interface GetGroupUploadByFilenameRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
   /** 32-character secret of the upload. */
-  secret: string;
+  secret: Redacted.Redacted<string>;
   /** Filename of the upload. */
   filename: string;
 }
@@ -3036,7 +3036,7 @@ export const deleteGroupUploadByFilename: API.OperationMethod<
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteGroupUploadByFilename",
+  span: { op: "DeleteGroupUploadByFilename", input: { secret: [] } },
 }));
 
 export type GetGroupError = GitLabOpError;
@@ -3438,7 +3438,7 @@ export const getGroupUploadByFilename: API.OperationMethod<
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetGroupUploadByFilename",
+  span: { op: "GetGroupUploadByFilename", input: { secret: [] } },
 }));
 
 export type GetGroupUploadsError = GitLabOpError;
@@ -4302,7 +4302,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          secret: S.String.pipe(T.Label()),
+          secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
           filename: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5078,7 +5078,7 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          secret: S.String.pipe(T.Label()),
+          secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
           filename: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

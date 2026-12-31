@@ -1,0 +1,30 @@
+{
+  "description": "The AWS API reference documents AuthCode, MasterUserPassword, PreSharedKey as a credential, a key or a one-time code, and the model does not mark them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.securityhub#AwsEc2VpnConnectionOptionsTunnelOptionsDetails/members/PreSharedKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.securityhub#AwsOpenSearchServiceDomainMasterUserOptionsDetails/members/MasterUserPassword/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.securityhub#AwsRdsDbPendingModifiedValues/members/MasterUserPassword/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.securityhub#AwsRedshiftClusterPendingModifiedValues/members/MasterUserPassword/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.securityhub#RegisterConnectorV2Request/members/AuthCode/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

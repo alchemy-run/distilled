@@ -54,6 +54,8 @@ const OPERATION_NAMES: Record<string, string> = {
   "PUT /actors": "getOrCreateActor",
   "POST /actors/{actor_id}/reschedule": "rescheduleActor",
   "POST /actors/{actor_id}/sleep": "sleepActor",
+  "GET /actors/lost": "listLostActors",
+  "POST /actors/lost/wake": "wakeLostActors",
   "GET /auth/tokens/inspect": "inspectAuthToken",
 };
 

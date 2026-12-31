@@ -11,8 +11,9 @@
  * `@distilled.cloud/dev/codegen`; this script is GCP's provider spec: the
  * per-service base URL baked into each op's `T.Http` trait, the GCP error
  * envelope fields on the standard 4xx error classes, simple-shape aliases
- * (discovery primitive/any schemas), the token pagination profile, and the
- * protocol/retry names.
+ * (discovery primitive/any schemas), the token pagination profile, the
+ * JSON array framing of server-streaming methods, and the protocol/retry
+ * names.
  */
 
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -21,7 +22,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { PURE } from "@distilled.cloud/dev/codegen/emit";
 import { flattenStructurePayloads } from "@distilled.cloud/dev/codegen/flatten-payload";
 import { formatGenerated } from "@distilled.cloud/dev/codegen/format";
-import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { RAW_RESPONSE_TRAIT, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamsOutput } from "@distilled.cloud/dev/codegen/members";
 import { lowerFirst } from "@distilled.cloud/dev/codegen/naming";
 import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 import * as Effect from "effect/Effect";
@@ -31,8 +33,11 @@ const SENSITIVE_TRAIT = "smithy.api#sensitive";
 // Media upload (see scripts/convert.ts): the op trait goes into `T.Http`,
 // the two members it adds bind to `T.Media()` and `T.MediaContentType()`.
 const MEDIA_UPLOAD_TRAIT = "com.gcp.protocols#mediaUpload";
+const MEDIA_DOWNLOAD_TRAIT = "com.gcp.protocols#mediaDownload";
 const MEDIA_TRAIT = "com.gcp.protocols#media";
 const MEDIA_CONTENT_TYPE_TRAIT = "com.gcp.protocols#mediaContentType";
+// The member of a server-streaming method's output that holds its messages.
+const STREAMED_MESSAGES_TRAIT = "com.gcp.protocols#streamedMessages";
 // An operation's own host, for a patched-in operation outside its document's rootUrl.
 const BASE_URL_TRAIT = "com.gcp.protocols#baseUrl";
 
@@ -63,6 +68,7 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
   // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
+    [RAW_RESPONSE_TRAIT]: "T.RawResponse",
   },
   // Sensitive member types reference Redacted; pull the import in when used.
   postProcess: (code) =>
@@ -76,6 +82,14 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
   // A media upload's file is core's `RawBody` (bytes, a string, a Blob or a
   // stream), and its content type a plain string; GcpProtocol reads both.
   extraBindings: [
+    // The sole member of a server-streaming method's `<Op>Response` (see
+    // scripts/convert.ts): the response IS its array of messages.
+    {
+      trait: STREAMED_MESSAGES_TRAIT,
+      binding: "rawResponse",
+      pipe: "T.RawResponse()",
+      rootPipe: "T.RawResponseRoot()",
+    },
     { trait: MEDIA_TRAIT, binding: "media", pipe: "T.Media()", tsType: "RawBody" },
     { trait: MEDIA_CONTENT_TYPE_TRAIT, binding: "mediaContentType", pipe: "T.MediaContentType()" },
   ],
@@ -93,6 +107,7 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
             ...(opTraits?.[MEDIA_UPLOAD_TRAIT] !== undefined
               ? { media: opTraits[MEDIA_UPLOAD_TRAIT] }
               : {}),
+            ...(opTraits?.[MEDIA_DOWNLOAD_TRAIT] !== undefined ? { download: true } : {}),
           })})`,
         ]
       : [],
@@ -130,7 +145,11 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
     },
   },
 
+  // A server-streaming method answers a JSON array of its messages;
+  // GcpProtocol streams it with core `jsonArray`.
+  streams: true,
   operationDecl: {
+    extraConfig: (ctx) => (streamsOutput(ctx.op.def.traits) ? ["framing: T.jsonArray"] : []),
     contextType: "GcpOpContext",
     commonErrorType: "GcpOpError",
     serviceErrors: "GcpServiceErrors",

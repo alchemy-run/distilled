@@ -120,7 +120,7 @@ export type ProjectSecretAPIKeyScopesList = Array<string>;
 export interface ProjectSecretAPIKey {
   id?: string | undefined;
   label?: string | undefined;
-  value?: string | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   mask_value?: string | null | undefined;
   created_at?: string | undefined;
   created_by?: UserBasic | undefined;
@@ -356,7 +356,7 @@ function __c1(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           label: S.optional(S.String),
-          value: S.optional(S.String),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
           mask_value: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
           created_by: S.optional(__S(6, __c1, 2)),

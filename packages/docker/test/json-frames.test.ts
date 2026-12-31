@@ -1,5 +1,6 @@
 import { Buffer } from "node:buffer";
 import * as API from "@distilled.cloud/core/api";
+import { DEFAULT_MAX_MESSAGE_BYTES } from "@distilled.cloud/core/max-message-bytes";
 import type { StreamFraming } from "@distilled.cloud/core/protocol-rest";
 import { lenient, strict } from "@distilled.cloud/core/response-validation";
 import * as S from "@distilled.cloud/core/schema";
@@ -129,18 +130,20 @@ describe("Docker progress framing", () => {
     expect(failure._tag).toBe("TooManyRequests");
   });
 
-  test("treats a bodyless 204 as empty without hiding a missing 200 body", async () => {
+  test("treats only a bodyless 204 as empty", async () => {
     const items = await Effect.runPromise(
       progress({}).pipe(Stream.runCollect, Effect.provide(respond(null, 204))),
     );
     expect(items).toEqual([]);
-    const failure = await Effect.runPromise(
-      progress({}).pipe(Stream.runDrain, Effect.provide(respond(null)), Effect.flip),
-    );
-    expect(failure).toMatchObject({
-      _tag: "HttpClientError",
-      reason: { _tag: "EmptyBodyError" },
-    });
+    for (const status of [200, 205]) {
+      const failure = await Effect.runPromise(
+        progress({}).pipe(Stream.runDrain, Effect.provide(respond(null, status)), Effect.flip),
+      );
+      expect(failure).toMatchObject({
+        _tag: "HttpClientError",
+        reason: { _tag: "EmptyBodyError", response: { status } },
+      });
+    }
   });
 });
 
@@ -149,7 +152,7 @@ describe("plain Docker JSON framing", () => {
     "accepts split UTF-8, CRLF and a last record without LF without interpreting progress fields",
     async (framing) => {
       const bytes = new TextEncoder().encode(
-        '{"id":"café"}\r\n{"error":"data","errorDetail":{"code":429}}',
+        '\uFEFF{"id":"café"}\r\n \t\r\n{"error":"data","errorDetail":{"code":429}}',
       );
       const split = bytes.indexOf(0xc3) + 1;
       const body = new ReadableStream<Uint8Array>({
@@ -226,5 +229,124 @@ describe("plain Docker JSON framing", () => {
       expect(failure).toMatchObject({ _tag: "DockerParseError", body: "[REDACTED]" });
       expect(JSON.stringify(failure)).not.toContain("private");
     }
+  });
+
+  test("malformed UTF-8 is fatal after the valid prefix", async () => {
+    const encoder = new TextEncoder();
+    const bytes = new Uint8Array([
+      ...encoder.encode('{"id":"first"}\n{"id":"private'),
+      0xc3,
+      0x28,
+      ...encoder.encode('"}\n'),
+    ]);
+    const seen: unknown[] = [];
+    const failure = await Effect.runPromise(
+      records(eventsFrames)({}).pipe(
+        Stream.runForEach((event) => Effect.sync(() => seen.push(event))),
+        Effect.provide(respond(bytes)),
+        Effect.flip,
+      ),
+    );
+    expect(seen).toEqual([{ id: "first" }]);
+    expect(failure).toMatchObject({ _tag: "DockerParseError", body: "[REDACTED]" });
+    expect(JSON.stringify(failure)).not.toContain("private");
+  });
+
+  test("accepts the exact byte limit and rejects a too-large line without pulling again", async () => {
+    const encoder = new TextEncoder();
+    const prefix = encoder.encode('{"id":"');
+    const suffix = encoder.encode('"}');
+    const line = new Uint8Array(DEFAULT_MAX_MESSAGE_BYTES).fill(0x78);
+    line.set(prefix);
+    line.set(suffix, line.length - suffix.length);
+    const plain = records(eventsFrames);
+    const items = await Effect.runPromise(
+      plain({}).pipe(Stream.runCollect, Effect.provide(respond(line))),
+    );
+    expect(items).toHaveLength(1);
+    expect(items[0]?.id?.length).toBe(line.length - prefix.length - suffix.length);
+
+    let pulls = 0;
+    let canceled = 0;
+    const body = new ReadableStream<Uint8Array>(
+      {
+        pull(controller) {
+          pulls++;
+          if (pulls === 1) controller.enqueue(encoder.encode('{"id":"first"}\n'));
+          else if (pulls === 2) controller.enqueue(line);
+          else if (pulls === 3) controller.enqueue(Uint8Array.of(0x78));
+          else controller.error(new Error("read beyond the refused line"));
+        },
+        cancel() {
+          canceled++;
+        },
+      },
+      { highWaterMark: 0 },
+    );
+    const seen: unknown[] = [];
+    const failure = await Effect.runPromise(
+      plain({}).pipe(
+        Stream.runForEach((event) => Effect.sync(() => seen.push(event))),
+        Effect.provide(respond(body)),
+        Effect.flip,
+      ),
+    );
+    expect(seen).toEqual([{ id: "first" }]);
+    expect(failure).toMatchObject({ _tag: "DockerParseError", body: "[REDACTED]" });
+    expect(pulls).toBe(3);
+    expect(canceled).toBe(1);
+  });
+
+  test("an upstream failure is not clean EOF, and its partial line is not emitted", async () => {
+    const upstream = new Error("source failed");
+    const body = Stream.concat(
+      Stream.make(new TextEncoder().encode('{"id":"first"}\n{"id":"partial"}')),
+      Stream.fail(upstream),
+    );
+    const seen: unknown[] = [];
+    const failure = await Effect.runPromise(
+      eventsFrames
+        .stream(
+          Effect.succeed({
+            body,
+            item: (json) => Effect.succeed(json),
+            invalid: () => new Error("invalid JSON"),
+            error: () => new Error("progress"),
+          }),
+        )
+        .pipe(
+          Stream.runForEach((event) => Effect.sync(() => seen.push(event))),
+          Effect.flip,
+        ),
+    );
+    expect(seen).toEqual([{ id: "first" }]);
+    expect(failure).toBe(upstream);
+  });
+
+  test("early consumption closes the response without reading the next chunk", async () => {
+    let pulls = 0;
+    let canceled = 0;
+    const body = new ReadableStream<Uint8Array>(
+      {
+        pull(controller) {
+          pulls++;
+          controller.enqueue(new TextEncoder().encode('{"id":"first"}\n'));
+        },
+        cancel() {
+          canceled++;
+        },
+      },
+      { highWaterMark: 0 },
+    );
+    const items = await Effect.runPromise(
+      records(eventsFrames)({}).pipe(
+        Stream.take(1),
+        Stream.runCollect,
+        Effect.provide(respond(body)),
+      ),
+    );
+    expect(items).toEqual([{ id: "first" }]);
+    expect(pulls).toBe(1);
+    expect(canceled).toBe(1);
   });
 });

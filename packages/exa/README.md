@@ -40,8 +40,9 @@ One module per API, each imported from its own subpath:
 
 - `@distilled.cloud/exa/api`: search, contents, answer, search monitors, Agent runs and Websets.
   Its calls go through `Exa.ExaProtocol`.
-- `@distilled.cloud/exa/unstable/api`: batches (`createBatch`, `listBatches`, …), which Exa marks
-  beta (`x-exa-lifecycle: beta`). Same protocol and key as `api`.
+- `@distilled.cloud/exa/unstable/api`: batches (`createBatch`, `listBatches`, …) and the Admin API
+  (`createApiKey`, `getUsage`, `getCosts`, `getBalance`, …), which Exa marks beta. Same protocol as
+  `api`. The Admin API needs an Exa admin key as `EXA_API_KEY`.
 - `@distilled.cloud/exa/team_management`: API keys and team credits. Its calls go through
   `Exa.ExaTeamManagementProtocol`.
 
@@ -67,4 +68,6 @@ layer from `Redacted` values.
   `accept: "text/event-stream"` on `createAgentRun` and `listAgentRunEvents`, return an event
   stream that the REST protocol cannot decode. Leave them unset to get JSON.
 - The batch operations (`@distilled.cloud/exa/unstable/api`) need Exa's beta header: pass
-  `exaBeta: "batches-2026-06-06"`.
+  `exaBeta: "batches-2026-06-06"`. The Admin API operations need `exaBeta: "admin-api-2026-12-09"`.
+- `getCosts` returns `{ status: "running" }` while Exa computes the costs. Call it again until
+  `status` is absent, then pass `nextCursor` as `cursor` for the next page.

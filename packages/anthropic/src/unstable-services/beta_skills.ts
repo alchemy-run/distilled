@@ -107,6 +107,8 @@ export interface BetaSkillSource {
   /** Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin */
   type: BetaSkillSourceType;
 }
+/** Object type. For Skills, this is always `"skill"`. */
+export type BetaSkillType = "skill";
 export interface BetaSkill {
   /** ISO 8601 timestamp of when the skill was created. */
   created_at: string;
@@ -119,7 +121,7 @@ export interface BetaSkill {
   /** Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin */
   source: BetaSkillSource;
   /** Object type. For Skills, this is always `"skill"`. */
-  type: string;
+  type: BetaSkillType;
   /** ISO 8601 timestamp of when the skill was last updated. */
   updated_at: string;
 }
@@ -138,6 +140,8 @@ export interface CreateSkillVersionRequest {
   /** Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory. */
   files: CreateSkillVersionRequestFilesList;
 }
+/** Object type. For Skill Versions, this is always `"skill_version"`. */
+export type BetaSkillVersionType = "skill_version";
 export interface BetaSkillVersion {
   /** ISO 8601 timestamp of when the skill was created. */
   created_at: string;
@@ -150,7 +154,7 @@ export interface BetaSkillVersion {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
   skill_id: string;
   /** Object type. For Skill Versions, this is always `"skill_version"`. */
-  type: string;
+  type: BetaSkillVersionType;
 }
 export type DeleteSkillRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteSkillRequest {
@@ -163,13 +167,15 @@ export interface DeleteSkillRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Deleted object type. For Skills, this is always `"skill_deleted"`. */
+export type BetaDeletedSkillType = "skill_deleted";
 export interface BetaDeletedSkill {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
   id: string;
   /** ID of the deleted Skill. */
   skill_id: string;
   /** Deleted object type. For Skills, this is always `"skill_deleted"`. */
-  type: string;
+  type: BetaDeletedSkillType;
 }
 export type DeleteSkillVersionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteSkillVersionRequest {
@@ -184,13 +190,15 @@ export interface DeleteSkillVersionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
+export type BetaDeletedSkillVersionType = "skill_version_deleted";
 export interface BetaDeletedSkillVersion {
   /** Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references. */
   id: string;
   /** ID of the deleted Skill Version. */
   skill_version_id: string;
   /** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
-  type: string;
+  type: BetaDeletedSkillVersionType;
 }
 export type DownloadSkillVersionContentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DownloadSkillVersionContentRequest {

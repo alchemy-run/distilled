@@ -1051,6 +1051,10 @@ export const originFromConfig = (
  * Fails with {@link SdkError} when the input schema is missing the `Http()`
  * trait (a codegen bug the generator refuses).
  */
+/** The operation's `T.Http` uri, with its `{label}` names: the `template` of `Send.send`. */
+export const uriTemplate = (inputAst: AST.AST): string | undefined =>
+  (getAnn(inputAst, httpSymbol) as HttpTrait | undefined)?.uri;
+
 export const buildRequest = (
   options: BuildRequestOptions,
 ): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> =>
@@ -1248,9 +1252,25 @@ const requestOrThrow = (
         form.append(key, new Blob([bytes]), key);
       }
     };
+    const appendBracketed = (key: string, value: unknown): void => {
+      if (value === undefined || value === null) return;
+      if (isBinary(value)) {
+        appendBinary(key, value);
+      } else if (Array.isArray(value)) {
+        for (const element of value) appendBracketed(`${key}[]`, element);
+      } else if (typeof value === "object") {
+        for (const [name, field] of Object.entries(value)) {
+          appendBracketed(`${key}[${name}]`, field);
+        }
+      } else {
+        form.append(key, String(value));
+      }
+    };
     for (const [key, value] of Object.entries(parts)) {
       if (value === undefined || value === null) continue;
-      if (isBinary(value)) {
+      if (http.formStyle === "brackets") {
+        appendBracketed(key, value);
+      } else if (isBinary(value)) {
         appendBinary(key, value);
       } else if (Array.isArray(value) && value.length > 0 && value.every(isBinary)) {
         for (const element of value) appendBinary(key, element);

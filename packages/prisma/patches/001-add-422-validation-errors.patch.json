@@ -3,35 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.prisma#PostV1Connections/errors/-",
-      "value": {
-        "target": "com.prisma#UnprocessableEntity"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.prisma#GetV1ConnectionsById/errors/-",
-      "value": {
-        "target": "com.prisma#UnprocessableEntity"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.prisma#DeleteV1ConnectionsById/errors/-",
-      "value": {
-        "target": "com.prisma#UnprocessableEntity"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.prisma#GetV1DatabasesByDatabaseId/errors/-",
-      "value": {
-        "target": "com.prisma#UnprocessableEntity"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.prisma#PatchV1DatabasesByDatabaseId/errors/-",
       "value": {
         "target": "com.prisma#UnprocessableEntity"
       }
@@ -45,13 +17,6 @@
           "target": "com.prisma#UnprocessableEntity"
         }
       ]
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.prisma#PostV1DatabasesByDatabaseIdConnections/errors/-",
-      "value": {
-        "target": "com.prisma#UnprocessableEntity"
-      }
     },
     {
       "op": "add",

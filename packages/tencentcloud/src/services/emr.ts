@@ -608,7 +608,6 @@ export interface AirflowDagSourceInput {
   Git?: AirflowGitSource | undefined;
 }
 export interface AirflowGitCredentialInput {
-  Username?: string | undefined;
   Token?: Redacted.Redacted<string> | undefined;
   UserName?: string | undefined;
 }
@@ -621,6 +620,7 @@ export interface CreateCloudInstanceRequest {
   EksClusterId?: string | undefined;
   ProductId?: number | undefined;
   ClientToken?: string | undefined;
+  TCLakeApplicationRole?: string | undefined;
   VPCSettings?: VPCSettings | undefined;
   CloudResources?: CloudResourceList | undefined;
   SgId?: string | undefined;
@@ -641,6 +641,9 @@ export interface CreateCloudInstanceRequest {
   AirflowDagSource?: AirflowDagSourceInput | undefined;
   AirflowGitCredential?: AirflowGitCredentialInput | undefined;
   SgIds?: StringList | undefined;
+  PrometheusInstanceId?: string | undefined;
+  MetricsCollectionServices?: StringList | undefined;
+  LogCollectionServices?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -9065,6 +9068,7 @@ function __c86(j: number): any {
           EksClusterId: S.optional(S.String),
           ProductId: S.optional(S.Number),
           ClientToken: S.optional(S.String),
+          TCLakeApplicationRole: S.optional(S.String),
           VPCSettings: S.optional(__S(2784, __c87, 0)),
           CloudResources: S.optional(__S(3097, __c96, 25)),
           SgId: S.optional(S.String),
@@ -9085,6 +9089,9 @@ function __c86(j: number): any {
           AirflowDagSource: S.optional(__S(2850, __c89, 2)),
           AirflowGitCredential: S.optional(__S(3104, __c97, 0)),
           SgIds: S.optional(__S(128, __c4, 0)),
+          PrometheusInstanceId: S.optional(S.String),
+          MetricsCollectionServices: S.optional(__S(128, __c4, 0)),
+          LogCollectionServices: S.optional(__S(128, __c4, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "emr", version: "2019-01-03", action: "CreateCloudInstance" })),
       ).annotate({ identifier: "CreateCloudInstanceRequest" });
@@ -9403,7 +9410,6 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Username: S.optional(S.String),
           Token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           UserName: S.optional(S.String),
         }),

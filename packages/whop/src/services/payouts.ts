@@ -259,7 +259,7 @@ export interface CancelPayoutResponse {
   /** Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters. */
   notes: string | null;
   object: CancelPayoutResponseObject;
-  /** Name of the entity processing the payout. */
+  /** Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed. */
   payer_name: string | null;
   /** The saved payout method used. Requires payout:destination:read; null without it. */
   payout_method: CancelPayoutResponsePayoutMethod | null;
@@ -280,7 +280,7 @@ export interface CancelPayoutResponse {
 }
 /** Key-value data to attach to the payout, echoed on every read and in webhook payloads. At most 50 keys, key names up to 40 characters, string values up to 500 characters. Never store secrets or regulated personal data here -- webhook bodies are retained for delivery inspection. */
 export type CreatePayoutRequestMetadataMap = { [key: string]: string | undefined };
-/** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected. */
+/** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support. */
 export type CreatePayoutRequestSpeed = "standard" | "instant";
 export interface CreatePayoutRequest {
   /** Account to pay out from, prefixed `biz_`. Provide exactly one of `account_id` or `user_id`. */
@@ -303,7 +303,7 @@ export interface CreatePayoutRequest {
   platform_covers_fees?: boolean | undefined;
   /** Required server-signed token from POST /payouts/quotes, matching this payout's owner, method, amount, currency and speed. Submit before expiry. For an uncertain payout, retry with the original token and Idempotency-Key to recover the existing payout. */
   quote_token: Redacted.Redacted<string>;
-  /** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected. */
+  /** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support. */
   speed?: CreatePayoutRequestSpeed | (string & {}) | undefined;
   /** Payment description sent with the payout, such as an invoice number or what it pays for. Must be 5-80 printable ASCII characters (letters, digits, spaces and punctuation); Whop sends it in upper case. Not all countries and banks show it on the recipient's statement, and it is not the sender name. Set this value when creating the quote; the payout request may omit it but cannot add or change it. */
   statement_descriptor?: string | null | undefined;
@@ -421,7 +421,7 @@ export interface CreatePayoutResponse {
   /** Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters. */
   notes: string | null;
   object: CreatePayoutResponseObject;
-  /** Name of the entity processing the payout. Null until the payout settles. */
+  /** Display name of the payout rail this payout used, such as `ACH Bank Deposit`. Null until the payout settles. */
   payer_name: string | null;
   /** The saved payout method used. Requires payout:destination:read; null without it. */
   payout_method: CreatePayoutResponsePayoutMethod | null;
@@ -497,7 +497,7 @@ export type CreatePayoutMethodResponseBankVerificationState =
   | "no_data"
   | "warning"
   | "broken";
-/** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+/** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
 export type CreatePayoutMethodResponseInstantUnavailableReason =
   | "minimum_crypto_sales_not_met"
   | "new_payout_method_hold";
@@ -552,7 +552,7 @@ export interface CreatePayoutMethodResponse {
   fee_structure: unknown | null;
   /** Payout method ID, usable as payout_method_id on POST /payouts. */
   id: string;
-  /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+  /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
   instant_unavailable_reason?:
     | CreatePayoutMethodResponseInstantUnavailableReason
     | null
@@ -585,7 +585,7 @@ export interface CreatePayoutMethodResponse {
   /** Why this method is unavailable: `destination_retired` means the payout provider stopped offering the destination. Whop may automatically remap an eligible method that was not linked through Plaid to a compatible replacement; otherwise, the account owner must re-add it. `null` means no unavailability reason is known. */
   unavailable_reason: CreatePayoutMethodResponseUnavailableReason | null;
 }
-/** How fast the funds should arrive. */
+/** How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support. */
 export type CreatePayoutQuoteRequestSpeed = "standard" | "instant";
 export interface CreatePayoutQuoteRequest {
   /** Account to pay out from, prefixed `biz_`. Provide exactly one of `account_id` or `user_id`. */
@@ -602,7 +602,7 @@ export interface CreatePayoutQuoteRequest {
   platform_covers_fees?: boolean | undefined;
   /** The amount the recipient should receive, with fees added on top. When the payout method pays out in `currency`, the quote's `destination_amount` covers it; otherwise its `net_amount` does. With `payment_method_id`, the card charge is set so the quote's `net_amount` is exactly this amount, or the quote is refused. Provide exactly one of `amount` or `recipient_amount`. */
   recipient_amount?: number | undefined;
-  /** How fast the funds should arrive. */
+  /** How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support. */
   speed?: CreatePayoutQuoteRequestSpeed | (string & {}) | undefined;
   /** Payment description sent with the payout, such as an invoice number or what it pays for. Must be 5-80 printable ASCII characters (letters, digits, spaces and punctuation); Whop sends it in upper case. Not all countries and banks show it on the recipient's statement, and it is not the sender name. Omit or pass `null` to use the default descriptor. */
   statement_descriptor?: string | null | undefined;
@@ -850,7 +850,7 @@ export interface GetPayoutResponse {
   /** Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters. */
   notes: string | null;
   object: GetPayoutResponseObject;
-  /** Name of the entity processing the payout. */
+  /** Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed. */
   payer_name: string | null;
   /** Payout method display details. The nickname requires payout:destination:read on the owning ledger; otherwise it is null. */
   payout_method: GetPayoutResponsePayoutMethod | null;
@@ -923,7 +923,7 @@ export interface ListPayoutMethodsResponseDataItemFeeStructure {
   /** Percentage of the payout amount charged as a fee. */
   percentage: number;
 }
-/** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+/** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
 export type ListPayoutMethodsResponseDataItemInstantUnavailableReason =
   | "minimum_crypto_sales_not_met"
   | "new_payout_method_hold";
@@ -935,7 +935,7 @@ export interface ListPayoutMethodsResponseDataItemQuoteInstant {
   /** Amount remaining after fees, in the payout currency. */
   total_received: number;
 }
-/** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+/** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
 export type ListPayoutMethodsResponseDataItemQuoteInstantUnavailableReason =
   | "minimum_crypto_sales_not_met"
   | "new_payout_method_hold";
@@ -952,7 +952,7 @@ export interface ListPayoutMethodsResponseDataItemQuote {
   exchange_rate: number;
   /** Instant-delivery estimate. Null if the method does not support instant delivery, instant delivery is unavailable for the account, or the amount does not cover the fee. */
   instant: ListPayoutMethodsResponseDataItemQuoteInstant | null;
-  /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+  /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
   instant_unavailable_reason: ListPayoutMethodsResponseDataItemQuoteInstantUnavailableReason | null;
   /** Maximum payout amount for this method, in the payout currency. */
   max_limit: number | null;
@@ -1010,7 +1010,7 @@ export interface ListPayoutMethodsResponseDataItem {
   fee_structure: ListPayoutMethodsResponseDataItemFeeStructure | null;
   /** Payout method ID. */
   id: string;
-  /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+  /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
   instant_unavailable_reason: ListPayoutMethodsResponseDataItemInstantUnavailableReason | null;
   /** Name of the bank or institution receiving payouts. */
   institution_name: string | null;
@@ -1276,7 +1276,7 @@ export interface ListPayoutsResponseDataItem {
   /** Free-form notes attached by the payout creator, or `null` when none were provided. Maximum 255 characters. */
   notes: string | null;
   object: ListPayoutsResponseDataItemObject;
-  /** Name of the entity processing the payout. */
+  /** Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed. */
   payer_name: string | null;
   /** The saved payout method used. Requires payout:destination:read; null without it. */
   payout_method: ListPayoutsResponseDataItemPayoutMethod | null;
@@ -1476,7 +1476,7 @@ export type UpdatePayoutMethodResponseBankVerificationState =
   | "no_data"
   | "warning"
   | "broken";
-/** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+/** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
 export type UpdatePayoutMethodResponseInstantUnavailableReason =
   | "minimum_crypto_sales_not_met"
   | "new_payout_method_hold";
@@ -1525,7 +1525,7 @@ export interface UpdatePayoutMethodResponse {
   fee_structure: unknown | null;
   /** Payout method ID, prefixed `potk_`. */
   id: string;
-  /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
+  /** Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies. */
   instant_unavailable_reason: UpdatePayoutMethodResponseInstantUnavailableReason | null;
   institution_name: string | null;
   /** Whether this method is a copy of one saved on another of the payer's accounts. */

@@ -323,13 +323,13 @@ export type ServerFilesystemBackupConsistency =
 export type StringMax256 = string;
 export type ServerFilesystemBackupScriptPath = redacted.Redacted<string>;
 export interface ServerFilesystemPostBackupScript {
-  ScriptParams?: string | undefined;
+  ScriptParams?: redacted.Redacted<string> | undefined;
   ScriptPath: redacted.Redacted<string>;
   TimeoutInMinutes?: number | undefined;
 }
 export interface ServerFilesystemPreBackupScript {
   ContinueBackupOnScriptFailure: boolean;
-  ScriptParams?: string | undefined;
+  ScriptParams?: redacted.Redacted<string> | undefined;
   ScriptPath: redacted.Redacted<string>;
   TimeoutInMinutes?: number | undefined;
 }
@@ -3389,7 +3389,7 @@ function __c36(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ScriptParams: S.optional(S.String),
+          ScriptParams: S.optional(SensitiveString),
           ScriptPath: SensitiveString,
           TimeoutInMinutes: S.optional(S.Number),
         }),
@@ -3398,7 +3398,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ContinueBackupOnScriptFailure: S.Boolean,
-          ScriptParams: S.optional(S.String),
+          ScriptParams: S.optional(SensitiveString),
           ScriptPath: SensitiveString,
           TimeoutInMinutes: S.optional(S.Number),
         }),

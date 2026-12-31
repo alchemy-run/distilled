@@ -88,6 +88,7 @@ import {
   getAwsApiService,
   getAwsAuthSigv2,
   getAwsAuthSigv4,
+  getHttpTrait,
   getProtocol,
   hasHttpPayload,
   hasNoAuth,
@@ -811,12 +812,14 @@ const call = (op: ProtocolOperation, input: unknown) =>
     const run = (plan: Plan) => {
       const client = Context.get(context, HttpClient.HttpClient);
       return encodeWith(prepared, plan, fiber as unknown as Fiber, input, (request, oneShot) =>
-        Effect.flatMap(Send.send(context, client, request, oneShot), (response) =>
-          Telemetry.phase(
-            context,
-            "aws.deserialize",
-            decodeWith(prepared, plan, context, response, op.errors),
-          ),
+        Effect.flatMap(
+          Send.send(context, client, request, oneShot, getHttpTrait(prepared.op.input.ast)?.uri),
+          (response) =>
+            Telemetry.phase(
+              context,
+              "aws.deserialize",
+              decodeWith(prepared, plan, context, response, op.errors),
+            ),
         ),
       );
     };

@@ -53,6 +53,7 @@ import {
   mapKeys,
   mapsVerbatim,
   matchTypedError,
+  uriTemplate,
 } from "@distilled.cloud/core/protocol-http";
 import {
   checkSuccess,
@@ -399,8 +400,9 @@ const call = (op: Operation, input: unknown) =>
     return withCredentials(context, (creds) => {
       const client = Context.get(context, HttpClient.HttpClient);
       return Effect.flatMap(requestFor(creds, context, input, op.inputAst), (request) =>
-        Effect.flatMap(Send.send(context, client, request), (response) =>
-          decodeResponse(context, response, op.outputAst, op.errors),
+        Effect.flatMap(
+          Send.send(context, client, request, undefined, uriTemplate(op.inputAst)),
+          (response) => decodeResponse(context, response, op.outputAst, op.errors),
         ),
       );
     });

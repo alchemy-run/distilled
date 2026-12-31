@@ -151,6 +151,8 @@ export interface GitSnapshotRepositoryStatus {
   /** Normalized HTTPS repository URL matching an entry in configuration.repositories. */
   repositoryUrl: string;
   status: GitSnapshotRepositoryStatusStatus;
+  /** Size in bytes of the latest cached mirror blob, when status is STATUS_CACHED. */
+  sizeBytes: bigint;
 }
 export type GitSnapshotRepositoryStatusList = Array<GitSnapshotRepositoryStatus>;
 export interface GetGitSnapshotsConfigurationResponse {
@@ -264,6 +266,7 @@ function __c1(j: number): any {
         S.Struct({
           repositoryUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          sizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GitSnapshotRepositoryStatus" });
     case 3:

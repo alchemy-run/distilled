@@ -855,6 +855,22 @@ export interface DescribePlatformMiddlewareResponse {
   Scripts?: MiddlewareScriptList | undefined;
   RequestId?: string | undefined;
 }
+export interface DescribePlatformMiddlewareEnvsRequest {
+  ZoneId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DescribePlatformMiddlewareEnvsResponse {
+  RequestId?: string | undefined;
+}
+export interface DescribePlatformMiddlewareKvBindsRequest {
+  ZoneId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DescribePlatformMiddlewareKvBindsResponse {
+  RequestId?: string | undefined;
+}
 export interface DescribePlatformMiddlewareTokenRequest {
   ZoneId: string;
   FileName: string;
@@ -1238,6 +1254,47 @@ export interface ModifyPlatformMiddlewareResponse {
   Published?: boolean | undefined;
   RequestId?: string | undefined;
 }
+export interface PlatformMiddlewareEnvItem {
+  Key?: string | undefined;
+  Value?: Redacted.Redacted<string> | undefined;
+  IsSecret?: boolean | undefined;
+  SourceKey?: string | undefined;
+}
+export type PlatformMiddlewareEnvItemList = Array<PlatformMiddlewareEnvItem>;
+export interface ModifyPlatformMiddlewareEnvsRequest {
+  ZoneId: string;
+  Envs: PlatformMiddlewareEnvItemList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ModifyPlatformMiddlewareEnvsResponse {
+  RequestId?: string | undefined;
+}
+export interface PlatformMiddlewareKvBindItem {
+  NamespaceId?: string | undefined;
+  VarName?: string | undefined;
+}
+export type PlatformMiddlewareKvBindItemList = Array<PlatformMiddlewareKvBindItem>;
+export interface ModifyPlatformMiddlewareKvBindsRequest {
+  ZoneId: string;
+  Binds: PlatformMiddlewareKvBindItemList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface PlatformMiddlewareKvBind {
+  Id?: string | undefined;
+  ZoneId?: string | undefined;
+  NamespaceId?: string | undefined;
+  VarName?: string | undefined;
+  Namespace?: string | undefined;
+  CreatedOn?: string | undefined;
+  ModifiedOn?: string | undefined;
+}
+export type PlatformMiddlewareKvBindList = Array<PlatformMiddlewareKvBind>;
+export interface ModifyPlatformMiddlewareKvBindsResponse {
+  Binds?: PlatformMiddlewareKvBindList | undefined;
+  RequestId?: string | undefined;
+}
 export interface ModifyProjectRequest {
   ZoneId: string;
   ProjectId: string;
@@ -1444,7 +1501,7 @@ export const createDeployment: API.OperationMethod<
   CreateDeploymentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<CreateDeploymentRequest>,
+  input: __S(1664, __c52, 0) as any as S.Schema<CreateDeploymentRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<CreateDeploymentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1478,8 +1535,8 @@ export const createEventSubscriptions: API.OperationMethod<
   CreateEventSubscriptionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<CreateEventSubscriptionsRequest>,
-  output: __S(2305, __c72, 1) as any as S.Schema<CreateEventSubscriptionsResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<CreateEventSubscriptionsRequest>,
+  output: __S(2433, __c76, 1) as any as S.Schema<CreateEventSubscriptionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1495,8 +1552,8 @@ export const createKVNamespace: API.OperationMethod<
   CreateKVNamespaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<CreateKVNamespaceRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<CreateKVNamespaceResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<CreateKVNamespaceRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<CreateKVNamespaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1512,8 +1569,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(2369, __c74, 1) as any as S.Schema<CreateProjectResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(2497, __c78, 1) as any as S.Schema<CreateProjectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2049,6 +2106,40 @@ export const describePlatformMiddleware: API.OperationMethod<
   span: "DescribePlatformMiddleware",
 }));
 
+export type DescribePlatformMiddlewareEnvsError = TencentCloudOpError;
+export const describePlatformMiddlewareEnvs: API.OperationMethod<
+  DescribePlatformMiddlewareEnvsRequest,
+  DescribePlatformMiddlewareEnvsResponse,
+  DescribePlatformMiddlewareEnvsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1248, __c39, 0) as any as S.Schema<DescribePlatformMiddlewareEnvsRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<DescribePlatformMiddlewareEnvsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribePlatformMiddlewareEnvs",
+}));
+
+export type DescribePlatformMiddlewareKvBindsError = TencentCloudOpError;
+export const describePlatformMiddlewareKvBinds: API.OperationMethod<
+  DescribePlatformMiddlewareKvBindsRequest,
+  DescribePlatformMiddlewareKvBindsResponse,
+  DescribePlatformMiddlewareKvBindsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1280, __c40, 0) as any as S.Schema<DescribePlatformMiddlewareKvBindsRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<DescribePlatformMiddlewareKvBindsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribePlatformMiddlewareKvBinds",
+}));
+
 export type DescribePlatformMiddlewareTokenError = TencentCloudOpError;
 export const describePlatformMiddlewareToken: API.OperationMethod<
   DescribePlatformMiddlewareTokenRequest,
@@ -2056,8 +2147,8 @@ export const describePlatformMiddlewareToken: API.OperationMethod<
   DescribePlatformMiddlewareTokenError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DescribePlatformMiddlewareTokenRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<DescribePlatformMiddlewareTokenResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DescribePlatformMiddlewareTokenRequest>,
+  output: __S(1313, __c41, 1) as any as S.Schema<DescribePlatformMiddlewareTokenResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2073,8 +2164,8 @@ export const describeProjectDatabases: API.OperationMethod<
   DescribeProjectDatabasesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DescribeProjectDatabasesRequest>,
-  output: __S(1283, __c40, 3) as any as S.Schema<DescribeProjectDatabasesResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<DescribeProjectDatabasesRequest>,
+  output: __S(1347, __c42, 3) as any as S.Schema<DescribeProjectDatabasesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2090,8 +2181,8 @@ export const describeProjectEnvs: API.OperationMethod<
   DescribeProjectEnvsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DescribeProjectEnvsRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<DescribeProjectEnvsResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DescribeProjectEnvsRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<DescribeProjectEnvsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2107,8 +2198,8 @@ export const describeProjects: API.OperationMethod<
   DescribeProjectsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<DescribeProjectsRequest>,
-  output: __S(1353, __c42, 9) as any as S.Schema<DescribeProjectsResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<DescribeProjectsRequest>,
+  output: __S(1417, __c44, 9) as any as S.Schema<DescribeProjectsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2124,8 +2215,8 @@ export const describeTimingFunctionAnalysisData: API.OperationMethod<
   DescribeTimingFunctionAnalysisDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<DescribeTimingFunctionAnalysisDataRequest>,
-  output: __S(1474, __c46, 2) as any as S.Schema<DescribeTimingFunctionAnalysisDataResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DescribeTimingFunctionAnalysisDataRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<DescribeTimingFunctionAnalysisDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2141,8 +2232,8 @@ export const describeTimingFunctionRequestCountData: API.OperationMethod<
   DescribeTimingFunctionRequestCountDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<DescribeTimingFunctionRequestCountDataRequest>,
-  output: __S(1538, __c48, 2) as any as S.Schema<DescribeTimingFunctionRequestCountDataResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<DescribeTimingFunctionRequestCountDataRequest>,
+  output: __S(1602, __c50, 2) as any as S.Schema<DescribeTimingFunctionRequestCountDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2158,8 +2249,8 @@ export const describeTimingL7StatusCategoryData: API.OperationMethod<
   DescribeTimingL7StatusCategoryDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<DescribeTimingL7StatusCategoryDataRequest>,
-  output: __S(1538, __c48, 2) as any as S.Schema<DescribeTimingL7StatusCategoryDataResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DescribeTimingL7StatusCategoryDataRequest>,
+  output: __S(1602, __c50, 2) as any as S.Schema<DescribeTimingL7StatusCategoryDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2175,8 +2266,8 @@ export const describeZoneCustomDomains: API.OperationMethod<
   DescribeZoneCustomDomainsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1602, __c50, 2) as any as S.Schema<DescribeZoneCustomDomainsRequest>,
-  output: __S(1609, __c50, 9) as any as S.Schema<DescribeZoneCustomDomainsResponse>,
+  input: __S(1698, __c53, 2) as any as S.Schema<DescribeZoneCustomDomainsRequest>,
+  output: __S(1705, __c53, 9) as any as S.Schema<DescribeZoneCustomDomainsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2192,8 +2283,8 @@ export const describeZoneL7AnalysisData: API.OperationMethod<
   DescribeZoneL7AnalysisDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<DescribeZoneL7AnalysisDataRequest>,
-  output: __S(1474, __c46, 2) as any as S.Schema<DescribeZoneL7AnalysisDataResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<DescribeZoneL7AnalysisDataRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<DescribeZoneL7AnalysisDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2209,8 +2300,8 @@ export const executeDatabaseStatement: API.OperationMethod<
   ExecuteDatabaseStatementError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<ExecuteDatabaseStatementRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<ExecuteDatabaseStatementResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<ExecuteDatabaseStatementRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<ExecuteDatabaseStatementResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2226,8 +2317,8 @@ export const modifyDatabaseBinding: API.OperationMethod<
   ModifyDatabaseBindingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ModifyDatabaseBindingRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<ModifyDatabaseBindingResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<ModifyDatabaseBindingRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<ModifyDatabaseBindingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2243,7 +2334,7 @@ export const modifyDomainHttpConfig: API.OperationMethod<
   ModifyDomainHttpConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ModifyDomainHttpConfigRequest>,
+  input: __S(1856, __c58, 0) as any as S.Schema<ModifyDomainHttpConfigRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyDomainHttpConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2260,7 +2351,7 @@ export const modifyEnvironment: API.OperationMethod<
   ModifyEnvironmentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ModifyEnvironmentRequest>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ModifyEnvironmentRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyEnvironmentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2277,8 +2368,8 @@ export const modifyEventSubscriptions: API.OperationMethod<
   ModifyEventSubscriptionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ModifyEventSubscriptionsRequest>,
-  output: __S(1857, __c58, 1) as any as S.Schema<ModifyEventSubscriptionsResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ModifyEventSubscriptionsRequest>,
+  output: __S(1921, __c60, 1) as any as S.Schema<ModifyEventSubscriptionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2294,14 +2385,48 @@ export const modifyPlatformMiddleware: API.OperationMethod<
   ModifyPlatformMiddlewareError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ModifyPlatformMiddlewareRequest>,
-  output: __S(1889, __c59, 1) as any as S.Schema<ModifyPlatformMiddlewareResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ModifyPlatformMiddlewareRequest>,
+  output: __S(1953, __c61, 1) as any as S.Schema<ModifyPlatformMiddlewareResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ModifyPlatformMiddleware",
+}));
+
+export type ModifyPlatformMiddlewareEnvsError = TencentCloudOpError;
+export const modifyPlatformMiddlewareEnvs: API.OperationMethod<
+  ModifyPlatformMiddlewareEnvsRequest,
+  ModifyPlatformMiddlewareEnvsResponse,
+  ModifyPlatformMiddlewareEnvsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1986, __c62, 2) as any as S.Schema<ModifyPlatformMiddlewareEnvsRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<ModifyPlatformMiddlewareEnvsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyPlatformMiddlewareEnvs",
+}));
+
+export type ModifyPlatformMiddlewareKvBindsError = TencentCloudOpError;
+export const modifyPlatformMiddlewareKvBinds: API.OperationMethod<
+  ModifyPlatformMiddlewareKvBindsRequest,
+  ModifyPlatformMiddlewareKvBindsResponse,
+  ModifyPlatformMiddlewareKvBindsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2018, __c63, 2) as any as S.Schema<ModifyPlatformMiddlewareKvBindsRequest>,
+  output: __S(2021, __c63, 5) as any as S.Schema<ModifyPlatformMiddlewareKvBindsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyPlatformMiddlewareKvBinds",
 }));
 
 export type ModifyProjectError = TencentCloudOpError;
@@ -2311,7 +2436,7 @@ export const modifyProject: API.OperationMethod<
   ModifyProjectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<ModifyProjectRequest>,
+  input: __S(2144, __c67, 0) as any as S.Schema<ModifyProjectRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyProjectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2328,7 +2453,7 @@ export const modifyProjectEnvs: API.OperationMethod<
   ModifyProjectEnvsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ModifyProjectEnvsRequest>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ModifyProjectEnvsRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<ModifyProjectEnvsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2345,8 +2470,8 @@ export const modifyZoneCustomDomainEnv: API.OperationMethod<
   ModifyZoneCustomDomainEnvError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<ModifyZoneCustomDomainEnvRequest>,
-  output: __S(1985, __c62, 1) as any as S.Schema<ModifyZoneCustomDomainEnvResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ModifyZoneCustomDomainEnvRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<ModifyZoneCustomDomainEnvResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2362,7 +2487,7 @@ export const putKVRecord: API.OperationMethod<
   PutKVRecordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<PutKVRecordRequest>,
+  input: __S(2240, __c70, 0) as any as S.Schema<PutKVRecordRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<PutKVRecordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2379,8 +2504,8 @@ export const revealDatabaseCredential: API.OperationMethod<
   RevealDatabaseCredentialError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<RevealDatabaseCredentialRequest>,
-  output: __S(2145, __c67, 1) as any as S.Schema<RevealDatabaseCredentialResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<RevealDatabaseCredentialRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<RevealDatabaseCredentialResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2396,7 +2521,7 @@ export const revertDeployment: API.OperationMethod<
   RevertDeploymentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<RevertDeploymentRequest>,
+  input: __S(2304, __c72, 0) as any as S.Schema<RevertDeploymentRequest>,
   output: __S(800, __c25, 0) as any as S.Schema<RevertDeploymentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2413,8 +2538,8 @@ export const rotateDatabaseCredential: API.OperationMethod<
   RotateDatabaseCredentialError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<RotateDatabaseCredentialRequest>,
-  output: __S(2209, __c69, 1) as any as S.Schema<RotateDatabaseCredentialResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<RotateDatabaseCredentialRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<RotateDatabaseCredentialResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2430,8 +2555,8 @@ export const unbindDatabase: API.OperationMethod<
   UnbindDatabaseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<UnbindDatabaseRequest>,
-  output: __S(2241, __c70, 1) as any as S.Schema<UnbindDatabaseResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<UnbindDatabaseRequest>,
+  output: __S(2369, __c74, 1) as any as S.Schema<UnbindDatabaseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2447,7 +2572,7 @@ export const unbindKVNamespaceFromProject: API.OperationMethod<
   UnbindKVNamespaceFromProjectError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<UnbindKVNamespaceFromProjectRequest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<UnbindKVNamespaceFromProjectRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<UnbindKVNamespaceFromProjectResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2731,7 +2856,7 @@ function __c14(j: number): any {
         S.Struct({
           ZoneId: S.String,
           ProjectId: S.String,
-          EnvVars: __S(2401, __c75, 1),
+          EnvVars: __S(2529, __c79, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "makers", version: "2026-11-13", action: "DeleteProjectEnvs" }),
@@ -3683,6 +3808,40 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "makers",
+            version: "2026-11-13",
+            action: "DescribePlatformMiddlewareEnvs",
+          }),
+        ),
+      ).annotate({ identifier: "DescribePlatformMiddlewareEnvsRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "makers",
+            version: "2026-11-13",
+            action: "DescribePlatformMiddlewareKvBinds",
+          }),
+        ),
+      ).annotate({ identifier: "DescribePlatformMiddlewareKvBindsRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
           FileName: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -3709,7 +3868,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DescribePlatformMiddlewareTokenResponse" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3739,18 +3898,18 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "ProjectDatabase" });
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.Array(__S(1345, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Databases: S.optional(S.NullOr(__S(1282, __c40, 2))),
+          Databases: S.optional(S.NullOr(__S(1346, __c42, 2))),
           TotalCount: S.optional(S.NullOr(S.Number)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProjectDatabasesResponse" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3766,13 +3925,13 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          EnvVars: S.optional(S.NullOr(__S(2401, __c75, 1))),
+          EnvVars: S.optional(S.NullOr(__S(2529, __c79, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProjectEnvsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3804,7 +3963,7 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "ProjectEnvVar" });
     case 3:
-      return S.Array(__S(1346, __c42, 2));
+      return S.Array(__S(1410, __c44, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3812,7 +3971,7 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "CustomDomainItem" });
     case 5:
-      return S.Array(__S(1348, __c42, 4));
+      return S.Array(__S(1412, __c44, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3855,10 +4014,10 @@ function __c42(j: number): any {
           RepoName: S.optional(S.NullOr(S.String)),
           RepoBranch: S.optional(S.NullOr(S.String)),
           RepoPreBranches: S.optional(S.NullOr(__S(2112, __c66, 0))),
-          Regions: S.optional(S.NullOr(__S(1345, __c42, 1))),
-          EnvVars: S.optional(S.NullOr(__S(1347, __c42, 3))),
-          CustomDomains: S.optional(S.NullOr(__S(1349, __c42, 5))),
-          Deployment: S.optional(S.NullOr(__S(1350, __c42, 6))),
+          Regions: S.optional(S.NullOr(__S(1409, __c44, 1))),
+          EnvVars: S.optional(S.NullOr(__S(1411, __c44, 3))),
+          CustomDomains: S.optional(S.NullOr(__S(1413, __c44, 5))),
+          Deployment: S.optional(S.NullOr(__S(1414, __c44, 6))),
           IsAgent: S.optional(S.NullOr(S.Number)),
           AgentFramework: S.optional(S.NullOr(S.String)),
           IsTld: S.optional(S.NullOr(S.Number)),
@@ -3868,18 +4027,18 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "Project" });
     case 8:
-      return S.Array(__S(1351, __c42, 7));
+      return S.Array(__S(1415, __c44, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.NullOr(S.Number)),
-          Projects: S.optional(S.NullOr(__S(1352, __c42, 8))),
+          Projects: S.optional(S.NullOr(__S(1416, __c44, 8))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProjectsResponse" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3889,7 +4048,7 @@ function __c43(j: number): any {
           EndTime: S.String,
           Interval: S.String,
           MetricNames: __S(2112, __c66, 0),
-          Filters: S.optional(__S(1441, __c45, 1)),
+          Filters: S.optional(__S(1505, __c47, 1)),
           Area: S.optional(S.String),
           ProjectId: S.optional(S.String),
           Env: S.optional(S.String),
@@ -3905,7 +4064,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DescribeTimingFunctionAnalysisDataRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3915,7 +4074,7 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "TimingDetail" });
     case 1:
-      return S.Array(__S(1408, __c44, 0));
+      return S.Array(__S(1472, __c46, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3923,14 +4082,14 @@ function __c44(j: number): any {
           Sum: S.optional(S.NullOr(S.Number)),
           Max: S.optional(S.NullOr(S.Number)),
           Avg: S.optional(S.NullOr(S.Number)),
-          Detail: S.optional(S.NullOr(__S(1409, __c44, 1))),
+          Detail: S.optional(S.NullOr(__S(1473, __c46, 1))),
         }),
       ).annotate({ identifier: "MetricTypeValue" });
     case 3:
-      return S.Array(__S(1410, __c44, 2));
+      return S.Array(__S(1474, __c46, 2));
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3941,29 +4100,29 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "AnalysisFilter" });
     case 1:
-      return S.Array(__S(1440, __c45, 0));
+      return S.Array(__S(1504, __c47, 0));
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          TypeValue: S.optional(S.NullOr(__S(1411, __c44, 3))),
+          TypeValue: S.optional(S.NullOr(__S(1475, __c46, 3))),
         }),
       ).annotate({ identifier: "L7AnalysisDataItem" });
     case 1:
-      return S.Array(__S(1472, __c46, 0));
+      return S.Array(__S(1536, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(1473, __c46, 1))),
+          Data: S.optional(S.NullOr(__S(1537, __c48, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTimingFunctionAnalysisDataResponse" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3987,28 +4146,28 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DescribeTimingFunctionRequestCountDataRequest" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.NullOr(S.String)),
           Legend: S.optional(S.NullOr(S.String)),
-          TypeValue: S.optional(S.NullOr(__S(1411, __c44, 3))),
+          TypeValue: S.optional(S.NullOr(__S(1475, __c46, 3))),
         }),
       ).annotate({ identifier: "GroupedTypeValueItem" });
     case 1:
-      return S.Array(__S(1536, __c48, 0));
+      return S.Array(__S(1600, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Data: S.optional(S.NullOr(__S(1537, __c48, 1))),
+          Data: S.optional(S.NullOr(__S(1601, __c50, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTimingFunctionRequestCountDataResponse" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4017,7 +4176,7 @@ function __c49(j: number): any {
           StartTime: S.String,
           EndTime: S.String,
           Interval: S.String,
-          Filters: S.optional(__S(1441, __c45, 1)),
+          Filters: S.optional(__S(1505, __c47, 1)),
           Area: S.optional(S.String),
           ProjectId: S.optional(S.String),
           Env: S.optional(S.String),
@@ -4033,7 +4192,30 @@ function __c49(j: number): any {
       ).annotate({ identifier: "DescribeTimingL7StatusCategoryDataRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          ProjectId: S.String,
+          ViaMeta: S.String,
+          Env: S.String,
+          Provider: S.String,
+          DistType: S.optional(S.String),
+          TempBucketPath: S.optional(S.String),
+          RepoBranch: S.optional(S.String),
+          RepoCommitHash: S.optional(S.String),
+          RepoCommitMsg: S.optional(S.String),
+          BuildFrom: S.optional(S.String),
+          TemplateId: S.optional(S.String),
+          CiSpec: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "CreateDeployment" })),
+      ).annotate({ identifier: "CreateDeploymentRequest" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4045,13 +4227,13 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "CustomDomainInput" });
     case 1:
-      return S.Array(__S(1600, __c50, 0));
+      return S.Array(__S(1696, __c53, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
           ProjectId: S.String,
-          CustomDomains: S.optional(__S(1601, __c50, 1)),
+          CustomDomains: S.optional(__S(1697, __c53, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -4085,9 +4267,9 @@ function __c50(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          DnsVerification: S.optional(S.NullOr(__S(1603, __c50, 3))),
-          FileVerification: S.optional(S.NullOr(__S(1604, __c50, 4))),
-          NsVerification: S.optional(S.NullOr(__S(1605, __c50, 5))),
+          DnsVerification: S.optional(S.NullOr(__S(1699, __c53, 3))),
+          FileVerification: S.optional(S.NullOr(__S(1700, __c53, 4))),
+          NsVerification: S.optional(S.NullOr(__S(1701, __c53, 5))),
         }),
       ).annotate({ identifier: "OwnershipVerification" });
     case 7:
@@ -4101,27 +4283,27 @@ function __c50(j: number): any {
           Area: S.optional(S.NullOr(S.String)),
           Cname: S.optional(S.NullOr(S.String)),
           MainDomain: S.optional(S.NullOr(S.String)),
-          Ipv6: S.optional(S.NullOr(__S(1632, __c51, 0))),
-          Http2: S.optional(S.NullOr(__S(1632, __c51, 0))),
-          OcspStapling: S.optional(S.NullOr(__S(1632, __c51, 0))),
-          ForceRedirect: S.optional(S.NullOr(__S(1633, __c51, 1))),
-          Hsts: S.optional(S.NullOr(__S(1634, __c51, 2))),
-          OwnershipVerification: S.optional(S.NullOr(__S(1606, __c50, 6))),
+          Ipv6: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          Http2: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          OcspStapling: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          ForceRedirect: S.optional(S.NullOr(__S(1729, __c54, 1))),
+          Hsts: S.optional(S.NullOr(__S(1730, __c54, 2))),
+          OwnershipVerification: S.optional(S.NullOr(__S(1702, __c53, 6))),
         }),
       ).annotate({ identifier: "ZoneDomain" });
     case 8:
-      return S.Array(__S(1607, __c50, 7));
+      return S.Array(__S(1703, __c53, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.NullOr(S.Number)),
-          PagesDomains: S.optional(S.NullOr(__S(1608, __c50, 8))),
+          PagesDomains: S.optional(S.NullOr(__S(1704, __c53, 8))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeZoneCustomDomainsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4147,7 +4329,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "HstsConfig" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4168,30 +4350,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "DescribeZoneL7AnalysisDataRequest" });
   }
 }
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ZoneId: S.String,
-          ProjectId: S.String,
-          ViaMeta: S.String,
-          Env: S.String,
-          Provider: S.String,
-          DistType: S.optional(S.String),
-          TempBucketPath: S.optional(S.String),
-          RepoBranch: S.optional(S.String),
-          RepoCommitHash: S.optional(S.String),
-          RepoCommitMsg: S.optional(S.String),
-          BuildFrom: S.optional(S.String),
-          TemplateId: S.optional(S.String),
-          CiSpec: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "CreateDeployment" })),
-      ).annotate({ identifier: "CreateDeploymentRequest" });
-  }
-}
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4225,7 +4384,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ExecuteDatabaseStatementResponse" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4251,18 +4410,18 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ModifyDatabaseBindingResponse" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
           Domain: S.String,
-          Ipv6: S.optional(__S(1632, __c51, 0)),
-          Http2: S.optional(__S(1632, __c51, 0)),
-          OcspStapling: S.optional(__S(1632, __c51, 0)),
-          ForceRedirect: S.optional(__S(1633, __c51, 1)),
-          Hsts: S.optional(__S(1634, __c51, 2)),
+          Ipv6: S.optional(__S(1728, __c54, 0)),
+          Http2: S.optional(__S(1728, __c54, 0)),
+          OcspStapling: S.optional(__S(1728, __c54, 0)),
+          ForceRedirect: S.optional(__S(1729, __c54, 1)),
+          Hsts: S.optional(__S(1730, __c54, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "makers", version: "2026-11-13", action: "ModifyDomainHttpConfig" }),
@@ -4270,7 +4429,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ModifyDomainHttpConfigRequest" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4289,7 +4448,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ModifyEnvironmentRequest" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4319,7 +4478,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ModifyEventSubscriptionsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4349,68 +4508,33 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ModifyPlatformMiddlewareResponse" });
   }
 }
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ZoneId: S.String,
-          ProjectId: S.String,
-          Name: S.optional(S.String),
-          RootDir: S.optional(S.String),
-          OutputDir: S.optional(S.String),
-          BuildCmd: S.optional(S.String),
-          InstallCmd: S.optional(S.String),
-          Framework: S.optional(S.String),
-          CoverUrl: S.optional(S.String),
-          NodeJsVersion: S.optional(S.String),
-          BuildMachine: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "ModifyProject" })),
-      ).annotate({ identifier: "ModifyProjectRequest" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ZoneId: S.String,
-          ProjectId: S.String,
-          EnvVars: __S(2401, __c75, 1),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "makers", version: "2026-11-13", action: "ModifyProjectEnvs" }),
-        ),
-      ).annotate({ identifier: "ModifyProjectEnvsRequest" });
-  }
-}
 function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Key: S.optional(S.String),
+          Value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          IsSecret: S.optional(S.Boolean),
+          SourceKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlatformMiddlewareEnvItem" });
+    case 1:
+      return S.Array(__S(1984, __c62, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           ZoneId: S.String,
-          ProjectId: S.String,
-          Domain: S.String,
-          Env: S.String,
+          Envs: __S(1985, __c62, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
             service: "makers",
             version: "2026-11-13",
-            action: "ModifyZoneCustomDomainEnv",
+            action: "ModifyPlatformMiddlewareEnvs",
           }),
         ),
-      ).annotate({ identifier: "ModifyZoneCustomDomainEnvRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Domain: S.optional(S.NullOr(S.String)),
-          Env: S.optional(S.NullOr(S.String)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ModifyZoneCustomDomainEnvResponse" });
+      ).annotate({ identifier: "ModifyPlatformMiddlewareEnvsRequest" });
   }
 }
 function __c63(j: number): any {
@@ -4418,13 +4542,47 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          NamespaceId: S.optional(S.String),
+          VarName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlatformMiddlewareKvBindItem" });
+    case 1:
+      return S.Array(__S(2016, __c63, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           ZoneId: S.String,
-          NamespaceId: S.String,
-          Key: S.String,
-          Value: S.String,
+          Binds: __S(2017, __c63, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "PutKVRecord" })),
-      ).annotate({ identifier: "PutKVRecordRequest" });
+        }).pipe(
+          T.Action({
+            service: "makers",
+            version: "2026-11-13",
+            action: "ModifyPlatformMiddlewareKvBinds",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyPlatformMiddlewareKvBindsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(S.String),
+          ZoneId: S.optional(S.String),
+          NamespaceId: S.optional(S.String),
+          VarName: S.optional(S.String),
+          Namespace: S.optional(S.String),
+          CreatedOn: S.optional(S.String),
+          ModifiedOn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlatformMiddlewareKvBind" });
+    case 4:
+      return S.Array(__S(2019, __c63, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Binds: S.optional(__S(2020, __c63, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyPlatformMiddlewareKvBindsResponse" });
   }
 }
 function __c64(j: number): any {
@@ -4480,6 +4638,84 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ZoneId: S.String,
+          ProjectId: S.String,
+          Name: S.optional(S.String),
+          RootDir: S.optional(S.String),
+          OutputDir: S.optional(S.String),
+          BuildCmd: S.optional(S.String),
+          InstallCmd: S.optional(S.String),
+          Framework: S.optional(S.String),
+          CoverUrl: S.optional(S.String),
+          NodeJsVersion: S.optional(S.String),
+          BuildMachine: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "ModifyProject" })),
+      ).annotate({ identifier: "ModifyProjectRequest" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          ProjectId: S.String,
+          EnvVars: __S(2529, __c79, 1),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "makers", version: "2026-11-13", action: "ModifyProjectEnvs" }),
+        ),
+      ).annotate({ identifier: "ModifyProjectEnvsRequest" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          ProjectId: S.String,
+          Domain: S.String,
+          Env: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "makers",
+            version: "2026-11-13",
+            action: "ModifyZoneCustomDomainEnv",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyZoneCustomDomainEnvRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Domain: S.optional(S.NullOr(S.String)),
+          Env: S.optional(S.NullOr(S.String)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyZoneCustomDomainEnvResponse" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          NamespaceId: S.String,
+          Key: S.String,
+          Value: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "makers", version: "2026-11-13", action: "PutKVRecord" })),
+      ).annotate({ identifier: "PutKVRecordRequest" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
           DatabaseId: S.String,
           Scope: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -4505,7 +4741,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "RevealDatabaseCredentialResponse" });
   }
 }
-function __c68(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4518,7 +4754,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "RevertDeploymentRequest" });
   }
 }
-function __c69(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4545,7 +4781,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "RotateDatabaseCredentialResponse" });
   }
 }
-function __c70(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4567,7 +4803,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "UnbindDatabaseResponse" });
   }
 }
-function __c71(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4586,7 +4822,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UnbindKVNamespaceFromProjectRequest" });
   }
 }
-function __c72(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4617,7 +4853,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CreateEventSubscriptionsResponse" });
   }
 }
-function __c73(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4638,7 +4874,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "CreateKVNamespaceResponse" });
   }
 }
-function __c74(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4660,7 +4896,7 @@ function __c74(j: number): any {
           RepoOwner: S.optional(S.String),
           RepoName: S.optional(S.String),
           RepoBranch: S.optional(S.String),
-          EnvVars: S.optional(__S(2401, __c75, 1)),
+          EnvVars: S.optional(__S(2529, __c79, 1)),
           Namespace: S.optional(S.String),
           CodingProjectId: S.optional(S.Number),
           BuildMachine: S.optional(S.String),
@@ -4676,7 +4912,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
-function __c75(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4689,7 +4925,7 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "EnvVar" });
     case 1:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(2528, __c79, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

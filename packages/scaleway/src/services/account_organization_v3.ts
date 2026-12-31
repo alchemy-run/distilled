@@ -157,7 +157,8 @@ export type OrganizationWarningReason =
   | "validate_phone"
   | "e_invoicing_info_missing"
   | "e_invoicing_info_invalid"
-  | "compliance_issue";
+  | "compliance_issue"
+  | "compliance_concerns";
 export interface OrganizationWarning {
   /** (UUID format) */
   id?: string | undefined;

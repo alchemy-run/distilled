@@ -5535,7 +5535,7 @@ export interface FullAPIKeyAttributes {
   /** Date the API Key was last used */
   date_last_used?: string | null | undefined;
   /** The API key. */
-  key?: string | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   /** The last four characters of the API key. */
   last4?: string | undefined;
   /** Date the API key was last modified. */
@@ -16920,7 +16920,7 @@ export interface FullPersonalAccessTokenAttributes {
   /** Expiration date of the access token. */
   expires_at?: string | null | undefined;
   /** The access token key. Only returned upon creation. */
-  key?: string | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   /** Name of the access token. */
   name?: string | undefined;
   /** The public portion of the access token. */
@@ -23874,7 +23874,7 @@ export interface FullServiceAccessTokenAttributes {
   /** Expiration date of the access token. */
   expires_at?: string | null | undefined;
   /** The access token key. Only returned upon creation. */
-  key?: string | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   /** Name of the access token. */
   name?: string | undefined;
   /** The public portion of the access token. */
@@ -51354,7 +51354,7 @@ export type CaseSortableField = "created_at" | "priority" | "status";
 export interface SearchCasesRequest {
   /** Number of items to return per page. The maximum allowed value is 100. */
   page_size_?: number | undefined;
-  /** Specific page number to return. */
+  /** Page number to return, starting at 1. */
   page_number_?: number | undefined;
   /** Specify which field to sort */
   sort_field_?: CaseSortableField | (string & {}) | undefined;
@@ -97712,7 +97712,7 @@ function __c547(j: number): any {
         S.Struct({
           created_at: S.optional(S.String),
           expires_at: S.optional(S.NullOr(S.String)),
-          key: S.optional(S.String),
+          key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
           public_portion: S.optional(S.String),
           scopes: S.optional(__S(0, __c0, 0)),
@@ -118907,7 +118907,7 @@ function __c1407(j: number): any {
           category: S.optional(S.String),
           created_at: S.optional(S.String),
           date_last_used: S.optional(S.NullOr(S.String)),
-          key: S.optional(S.String),
+          key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           last4: S.optional(S.String),
           modified_at: S.optional(S.String),
           name: S.optional(S.NullOr(S.String)),

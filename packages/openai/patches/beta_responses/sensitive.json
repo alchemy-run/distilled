@@ -1,0 +1,22 @@
+{
+  "description": "The beta twins of the secrets in patches/openai/sensitive.json, with the same words in the spec (https://github.com/openai/openai-openapi/blob/main/openapi.json): `BetaMCPTool.authorization` (\"An OAuth access token that can be used with a remote MCP server\") and `headers`, and `BetaContainerNetworkPolicyDomainSecretParam.value` (\"The secret value to inject for the domain.\").",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.beta_responses#BetaMCPTool/members/authorization/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.beta_responses#BetaMCPToolHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.beta_responses#BetaContainerNetworkPolicyDomainSecretParam/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

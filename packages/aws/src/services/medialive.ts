@@ -1428,7 +1428,7 @@ export interface HlsAkamaiSettings {
   NumRetries?: number | undefined;
   RestartDelay?: number | undefined;
   Salt?: string | undefined;
-  Token?: string | undefined;
+  Token?: redacted.Redacted<string> | undefined;
 }
 export interface HlsBasicPutSettings {
   ConnectionRetryInterval?: number | undefined;
@@ -3066,7 +3066,7 @@ export interface CreateChannelResponse {
                 })[];
                 KeyProviderSettings: KeyProviderSettings & {
                   StaticKeySettings: StaticKeySettings & {
-                    StaticKeyValue: __stringMin32Max32;
+                    StaticKeyValue: redacted.Redacted<string>;
                     KeyProviderServer: InputLocation & { Uri: __stringMax2048 };
                   };
                 };
@@ -4365,7 +4365,7 @@ export interface DeleteChannelResponse {
               })[];
               KeyProviderSettings: KeyProviderSettings & {
                 StaticKeySettings: StaticKeySettings & {
-                  StaticKeyValue: __stringMin32Max32;
+                  StaticKeyValue: redacted.Redacted<string>;
                   KeyProviderServer: InputLocation & { Uri: __stringMax2048 };
                 };
               };
@@ -4959,7 +4959,7 @@ export interface DescribeChannelResponse {
               })[];
               KeyProviderSettings: KeyProviderSettings & {
                 StaticKeySettings: StaticKeySettings & {
-                  StaticKeyValue: __stringMin32Max32;
+                  StaticKeyValue: redacted.Redacted<string>;
                   KeyProviderServer: InputLocation & { Uri: __stringMax2048 };
                 };
               };
@@ -6528,7 +6528,7 @@ export interface RestartChannelPipelinesResponse {
               })[];
               KeyProviderSettings: KeyProviderSettings & {
                 StaticKeySettings: StaticKeySettings & {
-                  StaticKeyValue: __stringMin32Max32;
+                  StaticKeyValue: redacted.Redacted<string>;
                   KeyProviderServer: InputLocation & { Uri: __stringMax2048 };
                 };
               };
@@ -6912,7 +6912,7 @@ export interface StartChannelResponse {
               })[];
               KeyProviderSettings: KeyProviderSettings & {
                 StaticKeySettings: StaticKeySettings & {
-                  StaticKeyValue: __stringMin32Max32;
+                  StaticKeyValue: redacted.Redacted<string>;
                   KeyProviderServer: InputLocation & { Uri: __stringMax2048 };
                 };
               };
@@ -7474,7 +7474,7 @@ export interface StopChannelResponse {
               })[];
               KeyProviderSettings: KeyProviderSettings & {
                 StaticKeySettings: StaticKeySettings & {
-                  StaticKeyValue: __stringMin32Max32;
+                  StaticKeyValue: redacted.Redacted<string>;
                   KeyProviderServer: InputLocation & { Uri: __stringMax2048 };
                 };
               };
@@ -7915,7 +7915,7 @@ export interface UpdateChannelResponse {
                 })[];
                 KeyProviderSettings: KeyProviderSettings & {
                   StaticKeySettings: StaticKeySettings & {
-                    StaticKeyValue: __stringMin32Max32;
+                    StaticKeyValue: redacted.Redacted<string>;
                     KeyProviderServer: InputLocation & { Uri: __stringMax2048 };
                   };
                 };
@@ -8280,7 +8280,7 @@ export interface UpdateChannelClassResponse {
                 })[];
                 KeyProviderSettings: KeyProviderSettings & {
                   StaticKeySettings: StaticKeySettings & {
-                    StaticKeyValue: __stringMin32Max32;
+                    StaticKeyValue: redacted.Redacted<string>;
                     KeyProviderServer: InputLocation & { Uri: __stringMax2048 };
                   };
                 };
@@ -16097,7 +16097,7 @@ function __c51(j: number): any {
           NumRetries: S.optional(S.Number),
           RestartDelay: S.optional(S.Number),
           Salt: S.optional(S.String),
-          Token: S.optional(S.String),
+          Token: S.optional(SensitiveString),
         }).pipe(
           S.encodeKeys({
             ConnectionRetryInterval: "connectionRetryInterval",

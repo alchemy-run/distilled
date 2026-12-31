@@ -1,0 +1,10 @@
+{
+  "description": "The new key in the response of `createAdminApiKey`: \"The value of the API key. Only shown on create.\" (https://github.com/openai/openai-openapi/blob/main/openapi.json)",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.admin#AdminApiKeysCreateResponse/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

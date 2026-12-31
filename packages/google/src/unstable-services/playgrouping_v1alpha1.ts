@@ -119,10 +119,10 @@ export class NotFound
 export interface Tag {
   /** A time value of the tag. */
   timeValue?: string | undefined;
-  /** A boolean value of the tag. */
-  booleanValue?: boolean | undefined;
   /** A string value of the tag. */
   stringValue?: string | undefined;
+  /** A boolean value of the tag. */
+  booleanValue?: boolean | undefined;
   /** Required. Key for the tag. */
   key?: string | undefined;
   /** A signed 64-bit integer value of the tag. */
@@ -155,10 +155,10 @@ export interface VerifyTokenRequest {
 export interface VerifyAppsTokensRequest extends VerifyTokenRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. App the token belongs to. Format: apps/{package_name} */
-  appPackage: string;
   /** Required. The token to be verified. Format: tokens/{token} */
   token: string;
+  /** Required. App the token belongs to. Format: apps/{package_name} */
+  appPackage: string;
 }
 /** Response message for VerifyToken. */
 export interface VerifyTokenResponse {}
@@ -210,8 +210,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timeValue: S.optional(S.String),
-          booleanValue: S.optional(S.Boolean),
           stringValue: S.optional(S.String),
+          booleanValue: S.optional(S.Boolean),
           key: S.optional(S.String),
           int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
@@ -257,8 +257,8 @@ function __c1(j: number): any {
           __S(4, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            appPackage: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
+            appPackage: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

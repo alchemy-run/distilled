@@ -226,10 +226,8 @@ const resolveAssumeRoleCredentials = (
     };
     if (profile.mfa_serial) {
       params.SerialNumber = profile.mfa_serial;
-      params.TokenCode = yield* mfaCode(
-        profile.mfa_serial,
-        `Profile ${profileName}`,
-        options.mfaCodeProvider,
+      params.TokenCode = Redacted.make(
+        yield* mfaCode(profile.mfa_serial, `Profile ${profileName}`, options.mfaCodeProvider),
       );
     }
     const sourceCredentials = yield* source;

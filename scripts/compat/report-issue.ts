@@ -18,6 +18,7 @@
 import { execFileSync } from "node:child_process";
 
 const TITLE = "Nightly compatibility run failed";
+const AUTHOR = "app/github-actions";
 
 const env = (name: string) => {
   const value = process.env[name];
@@ -32,7 +33,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 const gh = (...args: string[]) => execFileSync("gh", args, { encoding: "utf8" });
 
-/** The open issue, else the newest closed one. */
+/** The workflow's open issue, else its newest closed one. */
 const issue = (
   JSON.parse(
     gh(
@@ -41,13 +42,19 @@ const issue = (
       "--state",
       "all",
       "--search",
-      `"${TITLE}" in:title`,
+      `"${TITLE}" in:title author:${AUTHOR}`,
       "--json",
-      "number,title,body,state",
+      "number,title,body,state,author",
     ),
-  ) as Array<{ number: number; title: string; body: string; state: string }>
+  ) as Array<{
+    number: number;
+    title: string;
+    body: string;
+    state: string;
+    author: { login: string };
+  }>
 )
-  .filter((i) => i.title === TITLE)
+  .filter((i) => i.title === TITLE && i.author.login === AUTHOR)
   .sort(
     (a, b) => Number(b.state === "OPEN") - Number(a.state === "OPEN") || b.number - a.number,
   )[0];

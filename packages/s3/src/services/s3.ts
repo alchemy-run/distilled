@@ -2677,91 +2677,165 @@ const TELEMETRY = {
 export class AccessDenied
   extends /*@__PURE__*/ S.TaggedError<AccessDenied>()(
     "AccessDenied",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(403),
   ).pipe(C.withAuthError) {}
 export class AnnotationLimitExceeded
   extends /*@__PURE__*/ S.TaggedError<AnnotationLimitExceeded>()(
     "AnnotationLimitExceeded",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError, C.withThrottlingError) {}
 export class AnnotationNameTooLong
   extends /*@__PURE__*/ S.TaggedError<AnnotationNameTooLong>()(
     "AnnotationNameTooLong",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export class BucketAlreadyExists
   extends /*@__PURE__*/ S.TaggedError<BucketAlreadyExists>()(
     "BucketAlreadyExists",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(409),
   ).pipe(C.withConflictError, C.withAlreadyExistsError) {}
 export class BucketAlreadyOwnedByYou
   extends /*@__PURE__*/ S.TaggedError<BucketAlreadyOwnedByYou>()(
     "BucketAlreadyOwnedByYou",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(409),
   ).pipe(C.withConflictError, C.withAlreadyExistsError) {}
 export class BucketHasAccessPointsAttached
   extends /*@__PURE__*/ S.TaggedError<BucketHasAccessPointsAttached>()(
     "BucketHasAccessPointsAttached",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
   ).pipe(C.withConflictError) {}
 export class BucketNotEmpty
   extends /*@__PURE__*/ S.TaggedError<BucketNotEmpty>()("BucketNotEmpty", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withConflictError) {}
 export class ConditionalRequestConflict
   extends /*@__PURE__*/ S.TaggedError<ConditionalRequestConflict>()("ConditionalRequestConflict", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withConflictError, C.withRetryableError) {}
 export class EncryptionTypeMismatch
   extends /*@__PURE__*/ S.TaggedError<EncryptionTypeMismatch>()(
     "EncryptionTypeMismatch",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export class IdempotencyParameterMismatch
   extends /*@__PURE__*/ S.TaggedError<IdempotencyParameterMismatch>()(
     "IdempotencyParameterMismatch",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export class IllegalLocationConstraintException
   extends /*@__PURE__*/ S.TaggedError<IllegalLocationConstraintException>()(
     "IllegalLocationConstraintException",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
   ).pipe(C.withBadRequestError) {}
 export class InvalidAccessKeyId
   extends /*@__PURE__*/ S.TaggedError<InvalidAccessKeyId>()("InvalidAccessKeyId", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withAuthError) {}
 export class InvalidAnnotationName
   extends /*@__PURE__*/ S.TaggedError<InvalidAnnotationName>()(
     "InvalidAnnotationName",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export class InvalidArgument
   extends /*@__PURE__*/ S.TaggedError<InvalidArgument>()("InvalidArgument", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withBadRequestError) {}
 export class InvalidBucketName
   extends /*@__PURE__*/ S.TaggedError<InvalidBucketName>()("InvalidBucketName", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withBadRequestError) {}
 export class InvalidBucketState
   extends /*@__PURE__*/ S.TaggedError<InvalidBucketState>()("InvalidBucketState", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withConflictError) {}
 export class InvalidDigest
   extends /*@__PURE__*/ S.TaggedError<InvalidDigest>()("InvalidDigest", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withBadRequestError) {}
 export class InvalidLocationConstraint
   extends /*@__PURE__*/ S.TaggedError<InvalidLocationConstraint>()("InvalidLocationConstraint", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withBadRequestError) {}
 export class InvalidObjectState
@@ -2776,6 +2850,9 @@ export class InvalidObjectState
           identifier: "IntelligentTieringAccessTier",
         }),
       ),
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(403),
@@ -2783,27 +2860,48 @@ export class InvalidObjectState
 export class InvalidPrefix
   extends /*@__PURE__*/ S.TaggedError<InvalidPrefix>()(
     "InvalidPrefix",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export class InvalidRequest
   extends /*@__PURE__*/ S.TaggedError<InvalidRequest>()(
     "InvalidRequest",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export class InvalidWriteOffset
   extends /*@__PURE__*/ S.TaggedError<InvalidWriteOffset>()(
     "InvalidWriteOffset",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export class MalformedPolicy
   extends /*@__PURE__*/ S.TaggedError<MalformedPolicy>()("MalformedPolicy", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withBadRequestError) {}
 export class MalformedXML
   extends /*@__PURE__*/ S.TaggedError<MalformedXML>()("MalformedXML", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withBadRequestError) {}
 export class MethodNotAllowed
@@ -2817,11 +2915,19 @@ export class MethodNotAllowed
     LastModified: /*@__PURE__*/ S.optional(S.String).pipe(
       /*@__PURE__*/ T.HttpHeader("last-modified"),
     ),
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
   }) {}
 export class NoSuchAnnotation
   extends /*@__PURE__*/ S.TaggedError<NoSuchAnnotation>()(
     "NoSuchAnnotation",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(404),
   ).pipe(C.withNotFoundError) {}
 export class NoSuchBucket
@@ -2830,51 +2936,91 @@ export class NoSuchBucket
     {
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
       BucketName: /*@__PURE__*/ S.optional(S.String),
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
     },
     /*@__PURE__*/ T.HttpError(404),
   ).pipe(C.withNotFoundError) {}
 export class NoSuchBucketPolicy
   extends /*@__PURE__*/ S.TaggedError<NoSuchBucketPolicy>()("NoSuchBucketPolicy", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export class NoSuchConfiguration
   extends /*@__PURE__*/ S.TaggedError<NoSuchConfiguration>()("NoSuchConfiguration", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export class NoSuchCORSConfiguration
   extends /*@__PURE__*/ S.TaggedError<NoSuchCORSConfiguration>()("NoSuchCORSConfiguration", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export class NoSuchKey
   extends /*@__PURE__*/ S.TaggedError<NoSuchKey>()(
     "NoSuchKey",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(404),
   ).pipe(C.withNotFoundError) {}
 export class NoSuchLifecycleConfiguration
   extends /*@__PURE__*/ S.TaggedError<NoSuchLifecycleConfiguration>()(
     "NoSuchLifecycleConfiguration",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
   ) {}
 export class NoSuchPart
   extends /*@__PURE__*/ S.TaggedError<NoSuchPart>()(
     "NoSuchPart",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(404),
   ).pipe(C.withNotFoundError) {}
 export class NoSuchPublicAccessBlockConfiguration
   extends /*@__PURE__*/ S.TaggedError<NoSuchPublicAccessBlockConfiguration>()(
     "NoSuchPublicAccessBlockConfiguration",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
   ) {}
 export class NoSuchTagSet
   extends /*@__PURE__*/ S.TaggedError<NoSuchTagSet>()("NoSuchTagSet", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export class NoSuchUpload
   extends /*@__PURE__*/ S.TaggedError<NoSuchUpload>()(
     "NoSuchUpload",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(404),
   ).pipe(C.withNotFoundError) {}
 export class NoSuchVersion
@@ -2882,39 +3028,71 @@ export class NoSuchVersion
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     Key: /*@__PURE__*/ S.optional(S.String),
     VersionId: /*@__PURE__*/ S.optional(S.String),
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
   }) {}
 export class NoSuchWebsiteConfiguration
   extends /*@__PURE__*/ S.TaggedError<NoSuchWebsiteConfiguration>()("NoSuchWebsiteConfiguration", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export class NotFound
   extends /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export class ObjectAlreadyInActiveTierError
   extends /*@__PURE__*/ S.TaggedError<ObjectAlreadyInActiveTierError>()(
     "ObjectAlreadyInActiveTierError",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(403),
   ).pipe(C.withAuthError) {}
 export class ObjectLockConfigurationNotFoundError
   extends /*@__PURE__*/ S.TaggedError<ObjectLockConfigurationNotFoundError>()(
     "ObjectLockConfigurationNotFoundError",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
   ) {}
 export class ObjectNotInActiveTierError
   extends /*@__PURE__*/ S.TaggedError<ObjectNotInActiveTierError>()(
     "ObjectNotInActiveTierError",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(403),
   ).pipe(C.withAuthError) {}
 export class OwnershipControlsNotFoundError
   extends /*@__PURE__*/ S.TaggedError<OwnershipControlsNotFoundError>()(
     "OwnershipControlsNotFoundError",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
   ) {}
 export class ParseError
   extends /*@__PURE__*/ S.TaggedError<ParseError>()("ParseError", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export class PermanentRedirect
@@ -2925,42 +3103,75 @@ export class PermanentRedirect
     Endpoint: /*@__PURE__*/ S.optional(S.String),
     Bucket: /*@__PURE__*/ S.optional(S.String),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
   }) {}
 export class PreconditionFailed
   extends /*@__PURE__*/ S.TaggedError<PreconditionFailed>()("PreconditionFailed", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withConflictError) {}
 export class ReplicationConfigurationNotFoundError
   extends /*@__PURE__*/ S.TaggedError<ReplicationConfigurationNotFoundError>()(
     "ReplicationConfigurationNotFoundError",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
   ) {}
 export class RequestError
   extends /*@__PURE__*/ S.TaggedError<RequestError>()("RequestError", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }) {}
 export class RequestLimitExceeded
   extends /*@__PURE__*/ S.TaggedError<RequestLimitExceeded>()("RequestLimitExceeded", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withThrottlingError, C.withRetryableError) {}
 export class SignatureDoesNotMatch
   extends /*@__PURE__*/ S.TaggedError<SignatureDoesNotMatch>()("SignatureDoesNotMatch", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withAuthError) {}
 export class SlowDown
   extends /*@__PURE__*/ S.TaggedError<SlowDown>()("SlowDown", {
+    requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+      /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+    ),
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
   }).pipe(C.withThrottlingError, C.withRetryableError) {}
 export class TooManyParts
   extends /*@__PURE__*/ S.TaggedError<TooManyParts>()(
     "TooManyParts",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export class UnsupportedMediaType
   extends /*@__PURE__*/ S.TaggedError<UnsupportedMediaType>()(
     "UnsupportedMediaType",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      requestId: /*@__PURE__*/ S.optional(S.String).pipe(
+        /*@__PURE__*/ T.HttpHeader("x-amz-request-id"),
+      ),
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+    },
     /*@__PURE__*/ T.HttpError(415),
   ).pipe(C.withBadRequestError) {}
 export type BucketName = string;
@@ -3554,7 +3765,7 @@ export type IfMatchSize = number;
 export interface DeleteObjectRequest {
   Bucket: string;
   Key: string;
-  MFA?: string | undefined;
+  MFA?: redacted.Redacted<string> | undefined;
   VersionId?: string | undefined;
   RequestPayer?: RequestPayer | undefined;
   BypassGovernanceRetention?: boolean | undefined;
@@ -3602,7 +3813,7 @@ export interface Delete {
 export interface DeleteObjectsRequest {
   Bucket: string;
   Delete: Delete;
-  MFA?: string | undefined;
+  MFA?: redacted.Redacted<string> | undefined;
   RequestPayer?: RequestPayer | undefined;
   BypassGovernanceRetention?: boolean | undefined;
   ExpectedBucketOwner?: string | undefined;
@@ -5374,7 +5585,7 @@ export interface PutBucketVersioningRequest {
   Bucket: string;
   ContentMD5?: string | undefined;
   ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
-  MFA?: string | undefined;
+  MFA?: redacted.Redacted<string> | undefined;
   VersioningConfiguration: VersioningConfiguration;
   ExpectedBucketOwner?: string | undefined;
 }
@@ -17314,7 +17525,7 @@ function __c63(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          MFA: S.optional(S.String).pipe(T.HttpHeader("x-amz-mfa")),
+          MFA: S.optional(SensitiveString).pipe(T.HttpHeader("x-amz-mfa")),
           VersioningConfiguration: __S(2016, __c63, 0)
             .pipe(T.HttpPayload(), T.XmlName("VersioningConfiguration"))
             .annotate({ identifier: "VersioningConfiguration" }),
@@ -19810,7 +20021,7 @@ function __c112(j: number): any {
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Key: S.String.pipe(T.HttpLabel("Key"), T.ContextParam("Key")),
-          MFA: S.optional(S.String).pipe(T.HttpHeader("x-amz-mfa")),
+          MFA: S.optional(SensitiveString).pipe(T.HttpHeader("x-amz-mfa")),
           VersionId: S.optional(S.String).pipe(T.HttpQuery("versionId")),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
           BypassGovernanceRetention: S.optional(S.Boolean).pipe(
@@ -19909,7 +20120,7 @@ function __c114(j: number): any {
           Delete: __S(3650, __c114, 2)
             .pipe(T.HttpPayload(), T.XmlName("Delete"))
             .annotate({ identifier: "Delete" }),
-          MFA: S.optional(S.String).pipe(T.HttpHeader("x-amz-mfa")),
+          MFA: S.optional(SensitiveString).pipe(T.HttpHeader("x-amz-mfa")),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
           BypassGovernanceRetention: S.optional(S.Boolean).pipe(
             T.HttpHeader("x-amz-bypass-governance-retention"),

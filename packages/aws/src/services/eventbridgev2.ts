@@ -497,10 +497,10 @@ export type SubscriberName = string;
 export type InvocationType = "EVENT" | "REQUEST_RESPONSE" | (string & {});
 export interface LambdaParameters {
   InvocationType?: InvocationType | undefined;
-  Qualifier?: string | undefined;
-  DurableExecutionName?: string | undefined;
-  TenantId?: string | undefined;
-  InvocationTimeoutSeconds?: string | undefined;
+  Qualifier?: redacted.Redacted<string> | undefined;
+  DurableExecutionName?: redacted.Redacted<string> | undefined;
+  TenantId?: redacted.Redacted<string> | undefined;
+  InvocationTimeoutSeconds?: redacted.Redacted<string> | undefined;
 }
 export type MessageAttributeName = string;
 export interface SqsMessageAttributeValue {
@@ -510,9 +510,9 @@ export interface SqsMessageAttributeValue {
 }
 export type SqsMessageAttributeMap = { [key: string]: SqsMessageAttributeValue | undefined };
 export interface SqsParameters {
-  MessageGroupId?: string | undefined;
-  MessageDeduplicationId?: string | undefined;
-  DelaySeconds?: string | undefined;
+  MessageGroupId?: redacted.Redacted<string> | undefined;
+  MessageDeduplicationId?: redacted.Redacted<string> | undefined;
+  DelaySeconds?: redacted.Redacted<string> | undefined;
   MessageAttributes?: { [key: string]: SqsMessageAttributeValue | undefined } | undefined;
   MessageSystemAttributes?: { [key: string]: SqsMessageAttributeValue | undefined } | undefined;
 }
@@ -523,21 +523,21 @@ export interface SnsMessageAttributeValue {
 }
 export type SnsMessageAttributeMap = { [key: string]: SnsMessageAttributeValue | undefined };
 export interface SnsParameters {
-  MessageGroupId?: string | undefined;
-  MessageDeduplicationId?: string | undefined;
-  Subject?: string | undefined;
-  MessageStructure?: string | undefined;
+  MessageGroupId?: redacted.Redacted<string> | undefined;
+  MessageDeduplicationId?: redacted.Redacted<string> | undefined;
+  Subject?: redacted.Redacted<string> | undefined;
+  MessageStructure?: redacted.Redacted<string> | undefined;
   MessageAttributes?: { [key: string]: SnsMessageAttributeValue | undefined } | undefined;
 }
 export interface KinesisParameters {
-  PartitionKey?: string | undefined;
-  ExplicitHashKey?: string | undefined;
+  PartitionKey?: redacted.Redacted<string> | undefined;
+  ExplicitHashKey?: redacted.Redacted<string> | undefined;
 }
 export interface StepFunctionsParameters {
   InvocationType?: InvocationType | undefined;
-  Name?: string | undefined;
-  TraceHeader?: string | undefined;
-  InvocationTimeoutSeconds?: string | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  TraceHeader?: redacted.Redacted<string> | undefined;
+  InvocationTimeoutSeconds?: redacted.Redacted<string> | undefined;
 }
 export type PathParameter = string;
 export type PathParameterList = string[];
@@ -548,15 +548,15 @@ export type QueryStringKey = string;
 export type QueryStringValue = string;
 export type QueryStringParametersMap = { [key: string]: string | undefined };
 export interface HttpParameters {
-  PathParameterValues?: string[] | undefined;
+  PathParameterValues?: Array<redacted.Redacted<string>> | undefined;
   HeaderParameters?: { [key: string]: string | undefined } | undefined;
   QueryStringParameters?: { [key: string]: string | undefined } | undefined;
-  InvocationTimeoutSeconds?: string | undefined;
+  InvocationTimeoutSeconds?: redacted.Redacted<string> | undefined;
 }
 export type UniversalTargetInput = string;
 export interface UniversalTargetParameters {
-  Input: string;
-  InvocationTimeoutSeconds?: string | undefined;
+  Input: redacted.Redacted<string>;
+  InvocationTimeoutSeconds?: redacted.Redacted<string> | undefined;
 }
 export type EventBusV2MetadataMap = { [key: string]: string | undefined };
 export interface EventBusV2SystemMetadata {
@@ -583,12 +583,12 @@ export type MskHeaderList = MskHeader[];
 export type MskClientId = string;
 export type MskConnectivity = "PUBLIC" | "PRIVATE" | (string & {});
 export interface MskParameters {
-  TopicName: string;
+  TopicName: redacted.Redacted<string>;
   Compression?: MskCompression | undefined;
   Acks?: MskAcks | undefined;
-  PartitionKey?: string | undefined;
+  PartitionKey?: redacted.Redacted<string> | undefined;
   Headers?: MskHeader[] | undefined;
-  ClientId?: string | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   Connectivity: MskConnectivity;
 }
 export type TargetResourceArn = string;
@@ -630,7 +630,7 @@ export interface BatchConfiguration {
 }
 export type TransformerType = "RAW" | "WITH_METADATA" | "JSONATA" | (string & {});
 export interface JsonataConfiguration {
-  Expression: string;
+  Expression: redacted.Redacted<string>;
 }
 export interface Transformer {
   Type?: TransformerType | undefined;
@@ -2133,7 +2133,7 @@ function __c4(j: number): any {
           Name: S.optional(S.String),
           EventBusArn: S.optional(S.String),
           State: S.optional(S.String),
-          EventSourceDetails: S.optional(__S(257, __c8, 1)),
+          EventSourceDetails: S.optional(__S(225, __c7, 1)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }).pipe(ns),
       ).annotate({ identifier: "CreateEventSourceResponse" });
@@ -2150,12 +2150,6 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() => S.Struct({ Arn: S.optional(S.String) })).annotate({
         identifier: "OnFailureConfiguration",
       });
@@ -2165,16 +2159,22 @@ function __c7(j: number): any {
       ).annotate({ identifier: "LogConfiguration" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ WebhookUrl: S.optional(SensitiveString), SecretArn: S.optional(S.String) }),
       ).annotate({ identifier: "WebhookDetails" });
     case 1:
-      return S.suspend(() => S.Struct({ WebhookDetails: S.optional(__S(256, __c8, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ WebhookDetails: S.optional(__S(224, __c7, 0)) })).annotate({
         identifier: "EventSourceDetails",
       });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c9(j: number): any {
@@ -2184,7 +2184,7 @@ function __c9(j: number): any {
         S.Struct({
           AwsService: S.String,
           Pattern: S.optional(SensitiveString),
-          OnFailureConfiguration: S.optional(__S(224, __c7, 0)),
+          OnFailureConfiguration: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "AwsServiceEventsSourceConfiguration" });
     case 1:
@@ -2193,7 +2193,7 @@ function __c9(j: number): any {
           PartnerEventSourceArn: S.String,
           Pattern: S.optional(SensitiveString),
           PartnerBusKmsKeyIdentifier: S.optional(S.String),
-          OnFailureConfiguration: S.optional(__S(224, __c7, 0)),
+          OnFailureConfiguration: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "PartnerEventsSourceConfiguration" });
     case 2:
@@ -2233,9 +2233,9 @@ function __c9(j: number): any {
           AuthConfiguration: __S(293, __c9, 5),
           KmsKeyIdentifier: S.optional(S.String),
           RoleArn: S.String,
-          MetadataHttpHeaders: S.optional(__S(192, __c6, 0)),
+          MetadataHttpHeaders: S.optional(__S(256, __c8, 0)),
           DeduplicationConfiguration: S.optional(__S(160, __c5, 0)),
-          LogConfiguration: S.optional(__S(225, __c7, 1)),
+          LogConfiguration: S.optional(__S(193, __c6, 1)),
         }),
       ).annotate({ identifier: "WebhookEventsSourceConfiguration" });
     case 7:
@@ -2262,8 +2262,8 @@ function __c10(j: number): any {
           BatchConfiguration: S.optional(__S(433, __c13, 17)),
           Transformer: S.optional(__S(435, __c13, 19)),
           RetryPolicy: S.optional(__S(436, __c13, 20)),
-          OnFailureConfiguration: S.optional(__S(224, __c7, 0)),
-          LogConfiguration: S.optional(__S(225, __c7, 1)),
+          OnFailureConfiguration: S.optional(__S(192, __c6, 0)),
+          LogConfiguration: S.optional(__S(193, __c6, 1)),
           State: S.optional(S.String),
           Tags: S.optional(__S(32, __c1, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -2319,10 +2319,10 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InvocationType: S.optional(S.String),
-          Qualifier: S.optional(S.String),
-          DurableExecutionName: S.optional(S.String),
-          TenantId: S.optional(S.String),
-          InvocationTimeoutSeconds: S.optional(S.String),
+          Qualifier: S.optional(SensitiveString),
+          DurableExecutionName: S.optional(SensitiveString),
+          TenantId: S.optional(SensitiveString),
+          InvocationTimeoutSeconds: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "LambdaParameters" });
     case 1:
@@ -2338,9 +2338,9 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MessageGroupId: S.optional(S.String),
-          MessageDeduplicationId: S.optional(S.String),
-          DelaySeconds: S.optional(S.String),
+          MessageGroupId: S.optional(SensitiveString),
+          MessageDeduplicationId: S.optional(SensitiveString),
+          DelaySeconds: S.optional(SensitiveString),
           MessageAttributes: S.optional(__S(418, __c13, 2)),
           MessageSystemAttributes: S.optional(__S(418, __c13, 2)),
         }),
@@ -2348,38 +2348,41 @@ function __c13(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          MessageGroupId: S.optional(S.String),
-          MessageDeduplicationId: S.optional(S.String),
-          Subject: S.optional(S.String),
-          MessageStructure: S.optional(S.String),
+          MessageGroupId: S.optional(SensitiveString),
+          MessageDeduplicationId: S.optional(SensitiveString),
+          Subject: S.optional(SensitiveString),
+          MessageStructure: S.optional(SensitiveString),
           MessageAttributes: S.optional(__S(418, __c13, 2)),
         }),
       ).annotate({ identifier: "SnsParameters" });
     case 5:
       return S.suspend(() =>
-        S.Struct({ PartitionKey: S.optional(S.String), ExplicitHashKey: S.optional(S.String) }),
+        S.Struct({
+          PartitionKey: S.optional(SensitiveString),
+          ExplicitHashKey: S.optional(SensitiveString),
+        }),
       ).annotate({ identifier: "KinesisParameters" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           InvocationType: S.optional(S.String),
-          Name: S.optional(S.String),
-          TraceHeader: S.optional(S.String),
-          InvocationTimeoutSeconds: S.optional(S.String),
+          Name: S.optional(SensitiveString),
+          TraceHeader: S.optional(SensitiveString),
+          InvocationTimeoutSeconds: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "StepFunctionsParameters" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          PathParameterValues: S.optional(__S(192, __c6, 0)),
+          PathParameterValues: S.optional(S.Array(SensitiveString)),
           HeaderParameters: S.optional(__S(32, __c1, 0)),
           QueryStringParameters: S.optional(__S(32, __c1, 0)),
-          InvocationTimeoutSeconds: S.optional(S.String),
+          InvocationTimeoutSeconds: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "HttpParameters" });
     case 8:
       return S.suspend(() =>
-        S.Struct({ Input: S.String, InvocationTimeoutSeconds: S.optional(S.String) }),
+        S.Struct({ Input: SensitiveString, InvocationTimeoutSeconds: S.optional(SensitiveString) }),
       ).annotate({ identifier: "UniversalTargetParameters" });
     case 9:
       return S.suspend(() =>
@@ -2398,12 +2401,12 @@ function __c13(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          TopicName: S.String,
+          TopicName: SensitiveString,
           Compression: S.optional(S.String),
           Acks: S.optional(S.String),
-          PartitionKey: S.optional(S.String),
+          PartitionKey: S.optional(SensitiveString),
           Headers: S.optional(__S(427, __c13, 11)),
-          ClientId: S.optional(S.String),
+          ClientId: S.optional(SensitiveString),
           Connectivity: S.String,
         }),
       ).annotate({ identifier: "MskParameters" });
@@ -2433,7 +2436,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "BatchConfiguration" });
     case 18:
-      return S.suspend(() => S.Struct({ Expression: S.String })).annotate({
+      return S.suspend(() => S.Struct({ Expression: SensitiveString })).annotate({
         identifier: "JsonataConfiguration",
       });
     case 19:
@@ -2561,7 +2564,7 @@ function __c20(j: number): any {
           Description: S.optional(S.String),
           State: S.optional(S.String),
           Revoked: S.optional(S.Boolean),
-          EventSourceDetails: S.optional(__S(257, __c8, 1)),
+          EventSourceDetails: S.optional(__S(225, __c7, 1)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }).pipe(ns),
@@ -2591,8 +2594,8 @@ function __c21(j: number): any {
           BatchConfiguration: S.optional(__S(433, __c13, 17)),
           Transformer: S.optional(__S(435, __c13, 19)),
           RetryPolicy: S.optional(__S(436, __c13, 20)),
-          OnFailureConfiguration: S.optional(__S(224, __c7, 0)),
-          LogConfiguration: S.optional(__S(225, __c7, 1)),
+          OnFailureConfiguration: S.optional(__S(192, __c6, 0)),
+          LogConfiguration: S.optional(__S(193, __c6, 1)),
           State: S.optional(S.String),
           Revoked: S.optional(S.Boolean),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -2777,7 +2780,7 @@ function __c28(j: number): any {
           Source: S.String,
           DetailType: S.String,
           Detail: S.optional(SensitiveString),
-          Resources: S.optional(__S(192, __c6, 0)),
+          Resources: S.optional(__S(256, __c8, 0)),
           Time: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           SystemMetadata: S.optional(__S(384, __c12, 0)),
         }),
@@ -2932,7 +2935,7 @@ function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceArn: S.String, TagKeys: __S(192, __c6, 0) }).pipe(
+        S.Struct({ ResourceArn: S.String, TagKeys: __S(256, __c8, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagResourceRequest" });
@@ -3015,8 +3018,8 @@ function __c38(j: number): any {
           BatchConfiguration: S.optional(__S(433, __c13, 17)),
           Transformer: S.optional(__S(435, __c13, 19)),
           RetryPolicy: S.optional(__S(436, __c13, 20)),
-          OnFailureConfiguration: S.optional(__S(224, __c7, 0)),
-          LogConfiguration: S.optional(__S(225, __c7, 1)),
+          OnFailureConfiguration: S.optional(__S(192, __c6, 0)),
+          LogConfiguration: S.optional(__S(193, __c6, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateSubscriberRequest" });
     case 2:

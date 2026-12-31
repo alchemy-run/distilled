@@ -157,14 +157,14 @@ export interface MetricAttribution {
   eventAttributionSource: string;
 }
 export interface Event {
-  eventId?: string | undefined;
-  eventType: string;
+  eventId?: redacted.Redacted<string> | undefined;
+  eventType: redacted.Redacted<string>;
   eventValue?: number | undefined;
   itemId?: redacted.Redacted<string> | undefined;
   properties?: redacted.Redacted<string> | undefined;
   sentAt: Date;
-  recommendationId?: string | undefined;
-  impression?: redacted.Redacted<string>[] | undefined;
+  recommendationId?: redacted.Redacted<string> | undefined;
+  impression?: Array<redacted.Redacted<string>> | undefined;
   metricAttribution?: MetricAttribution | undefined;
 }
 export type EventList = Event[];
@@ -216,7 +216,7 @@ export const putActionInteractions: API.OperationMethod<
   PutActionInteractionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2, __c0, 2) as any as S.Schema<PutActionInteractionsRequest>,
+  input: __S(3, __c0, 3) as any as S.Schema<PutActionInteractionsRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<PutActionInteractionsResponse>,
   errors: [InvalidInputException, ResourceInUseException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -242,7 +242,7 @@ export const putActions: API.OperationMethod<
   PutActionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14, __c3, 2) as any as S.Schema<PutActionsRequest>,
+  input: __S(10, __c2, 2) as any as S.Schema<PutActionsRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<PutActionsResponse>,
   errors: [InvalidInputException, ResourceInUseException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -264,7 +264,7 @@ export const putEvents: API.OperationMethod<
   PutEventsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19, __c4, 3) as any as S.Schema<PutEventsRequest>,
+  input: __S(15, __c3, 3) as any as S.Schema<PutEventsRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<PutEventsResponse>,
   errors: [InvalidInputException],
   serviceErrors: AwsServiceErrors,
@@ -290,7 +290,7 @@ export const putItems: API.OperationMethod<
   PutItemsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22, __c5, 2) as any as S.Schema<PutItemsRequest>,
+  input: __S(18, __c4, 2) as any as S.Schema<PutItemsRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<PutItemsResponse>,
   errors: [InvalidInputException, ResourceInUseException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -316,7 +316,7 @@ export const putUsers: API.OperationMethod<
   PutUsersError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26, __c6, 2) as any as S.Schema<PutUsersRequest>,
+  input: __S(22, __c5, 2) as any as S.Schema<PutUsersRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<PutUsersResponse>,
   errors: [InvalidInputException, ResourceInUseException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -331,6 +331,8 @@ export const putUsers: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           actionId: SensitiveString,
@@ -340,15 +342,15 @@ function __c0(j: number): any {
           eventType: S.String,
           eventId: S.optional(S.String),
           recommendationId: S.optional(S.String),
-          impression: S.optional(__S(8, __c2, 0)),
+          impression: S.optional(__S(0, __c0, 0)),
           properties: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "ActionInteraction" });
-    case 1:
-      return S.Array(__S(0, __c0, 0));
     case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
       return S.suspend(() =>
-        S.Struct({ trackingId: S.String, actionInteractions: __S(1, __c0, 1) }).pipe(
+        S.Struct({ trackingId: S.String, actionInteractions: __S(2, __c0, 2) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/action-interactions" }),
             svc,
@@ -372,26 +374,20 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(SensitiveString);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({ actionId: S.String, properties: S.optional(SensitiveString) }),
       ).annotate({ identifier: "Action" });
     case 1:
-      return S.Array(__S(12, __c3, 0));
+      return S.Array(__S(8, __c2, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ datasetArn: S.String, actions: __S(13, __c3, 1) }).pipe(
+        S.Struct({ datasetArn: S.String, actions: __S(9, __c2, 1) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/actions" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "PutActionsRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ eventAttributionSource: S.String })).annotate({
@@ -400,57 +396,57 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          eventId: S.optional(S.String),
-          eventType: S.String,
+          eventId: S.optional(SensitiveString),
+          eventType: SensitiveString,
           eventValue: S.optional(S.Number),
           itemId: S.optional(SensitiveString),
           properties: S.optional(SensitiveString),
           sentAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          recommendationId: S.optional(S.String),
-          impression: S.optional(__S(8, __c2, 0)),
-          metricAttribution: S.optional(__S(16, __c4, 0)),
+          recommendationId: S.optional(SensitiveString),
+          impression: S.optional(S.Array(SensitiveString)),
+          metricAttribution: S.optional(__S(12, __c3, 0)),
         }),
       ).annotate({ identifier: "Event" });
     case 2:
-      return S.Array(__S(17, __c4, 1));
+      return S.Array(__S(13, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           trackingId: S.String,
           userId: S.optional(SensitiveString),
           sessionId: S.String,
-          eventList: __S(18, __c4, 2),
+          eventList: __S(14, __c3, 2),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/events" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "PutEventsRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ itemId: S.String, properties: S.optional(SensitiveString) }),
       ).annotate({ identifier: "Item" });
     case 1:
-      return S.Array(__S(20, __c5, 0));
+      return S.Array(__S(16, __c4, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ datasetArn: S.String, items: __S(21, __c5, 1) }).pipe(
+        S.Struct({ datasetArn: S.String, items: __S(17, __c4, 1) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/items" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "PutItemsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ userId: S.String, properties: S.optional(SensitiveString) }),
       ).annotate({ identifier: "User" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
+      return S.Array(__S(20, __c5, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ datasetArn: S.String, users: __S(25, __c6, 1) }).pipe(
+        S.Struct({ datasetArn: S.String, users: __S(21, __c5, 1) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/users" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "PutUsersRequest" });

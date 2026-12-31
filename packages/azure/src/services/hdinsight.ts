@@ -1096,7 +1096,7 @@ export interface CreateExtensionRequest {
   /** The workspace ID for the cluster monitoring extension. */
   workspaceId?: string | undefined;
   /** The certificate for the cluster monitoring extensions. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateExtensionResponse {}
 export interface DeleteApplicationRequest {
@@ -1200,7 +1200,7 @@ export interface EnableExtensionAzureMonitorRequest {
   /** The Log Analytics workspace ID. */
   workspaceId?: string | undefined;
   /** The Log Analytics workspace key. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The selected configurations. */
   selectedConfigurations?: AzureMonitorSelectedConfigurations | undefined;
 }
@@ -1215,7 +1215,7 @@ export interface EnableExtensionMonitoringRequest {
   /** The cluster monitor workspace ID. */
   workspaceId?: string | undefined;
   /** The cluster monitor workspace key. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
 }
 export interface EnableExtensionMonitoringResponse {}
 /** The list of roles where script will be executed. */
@@ -4236,7 +4236,7 @@ function __c15(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           workspaceId: S.optional(S.String),
-          primaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           selectedConfigurations: S.optional(__S(258, __c16, 2)),
         }).pipe(
           T.Http({
@@ -4278,7 +4278,7 @@ function __c17(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           workspaceId: S.optional(S.String),
-          primaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -5075,7 +5075,7 @@ function __c45(j: number): any {
           clusterName: S.String.pipe(T.Label()),
           extensionName: S.String.pipe(T.Label()),
           workspaceId: S.optional(S.String),
-          primaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "PUT",

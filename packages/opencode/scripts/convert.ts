@@ -41,6 +41,7 @@ await runOpenApiConvert({
     skipDeprecated: true,
     // `GET /api/event` and the session log answer `text/event-stream`.
     serverStreaming: true,
+    binaryTypes: true,
     unstableOperation: isExperimental,
     operationNames: {
       // `provider.auth` would emit a `ProviderAuthError` union alias that

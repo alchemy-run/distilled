@@ -2315,7 +2315,7 @@ export interface CreateHsmConfigurationMessage {
   Description?: string | undefined;
   HsmIpAddress?: string | undefined;
   HsmPartitionName?: string | undefined;
-  HsmPartitionPassword?: string | undefined;
+  HsmPartitionPassword?: redacted.Redacted<string> | undefined;
   HsmServerPublicCertificate?: string | undefined;
   Tags?: Tag[] | undefined;
 }
@@ -10277,7 +10277,7 @@ function __c52(j: number): any {
           Description: S.optional(S.String),
           HsmIpAddress: S.optional(S.String),
           HsmPartitionName: S.optional(S.String),
-          HsmPartitionPassword: S.optional(S.String),
+          HsmPartitionPassword: S.optional(SensitiveString),
           HsmServerPublicCertificate: S.optional(S.String),
           Tags: S.optional(__S(320, __c10, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),

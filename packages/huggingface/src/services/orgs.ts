@@ -749,7 +749,8 @@ export type ListOrganizationRepositoriesResponseBodyItemType =
 export type ListOrganizationRepositoriesResponseBodyItemVisibility =
   | "public"
   | "private"
-  | "protected";
+  | "protected"
+  | "protected-listed";
 export interface ListOrganizationRepositoriesResponseBodyItem {
   id: string;
   type: ListOrganizationRepositoriesResponseBodyItemType;

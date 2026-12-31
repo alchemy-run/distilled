@@ -24,6 +24,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { MESSAGE_TRAIT, messageEmission } from "@distilled.cloud/dev/codegen/messages";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -229,6 +230,27 @@ const specs: Record<string, SdkSpec> = {
   "com.ui.sitemanager": cloud,
 };
 
+/** A subscription model's message; its protocol and connection are named after it. */
+const messageOf = (model: any): string | undefined =>
+  Object.entries<any>(model?.shapes ?? {})
+    .find(([, shape]) => shape?.traits?.[MESSAGE_TRAIT] !== undefined)?.[0]
+    .split("#")[1];
+
+const subscriptionSpec = (message: string): SdkSpec => {
+  const emission = messageEmission({
+    protocol: `${message}Protocol`,
+    connection: `${message}Connection`,
+    commonErrorType: "ProtectSubscriptionError",
+    from: "../protect-subscriptions-protocol.ts",
+    sourceNote: ".generated-specs (specs/spec-mirror-unifi/specs/protect.json)",
+  });
+  return {
+    ...base,
+    ...emission,
+    postProcess: (code) => emission.postProcess(base.postProcess!(code)),
+  };
+};
+
 runGeneratorCli({
   description: "Generate the UniFi Effect SDK from the Smithy models",
   convert: () => import("./convert.ts"),
@@ -237,10 +259,12 @@ runGeneratorCli({
   patchesDir: false,
   barrelExportName: camel,
   transformModel: (model) =>
-    CONSOLE_NAMESPACES[namespaceOf(model)]
+    messageOf(model) === undefined && CONSOLE_NAMESPACES[namespaceOf(model)]
       ? `${stampPagination(model)}; ${addConsoleMember(model)}`
       : stampPagination(model),
   spec: (model) => {
+    const message = messageOf(model);
+    if (message !== undefined) return subscriptionSpec(message);
     const spec = specs[namespaceOf(model)];
     if (spec === undefined) throw new Error(`no UniFi spec for ${namespaceOf(model)}`);
     return spec;

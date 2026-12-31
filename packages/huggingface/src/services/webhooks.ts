@@ -145,6 +145,7 @@ export interface CreateWebhookRequestJobCase0 {
   network?: CreateWebhookRequestJobCase0Network | undefined;
   resourceGroupId?: string | undefined;
 }
+export type CreateWebhookRequestJobCase1SpaceId = "" | (string & {});
 export type CreateWebhookRequestJobCase1ArgumentsList = Array<string>;
 export type CreateWebhookRequestJobCase1CommandList = Array<string>;
 export type CreateWebhookRequestJobCase1EnvironmentMap = { [key: string]: string | undefined };
@@ -220,7 +221,7 @@ export interface CreateWebhookRequestJobCase1Network {
   aliases?: CreateWebhookRequestJobCase1NetworkAliasesList | undefined;
 }
 export interface CreateWebhookRequestJobCase1 {
-  spaceId?: string | undefined;
+  spaceId?: CreateWebhookRequestJobCase1SpaceId | undefined;
   dockerImage: unknown;
   arguments?: CreateWebhookRequestJobCase1ArgumentsList | undefined;
   command?: CreateWebhookRequestJobCase1CommandList | undefined;
@@ -302,7 +303,6 @@ export type CreateWebhookResponseWebhookJobCase0LabelsMap = { [key: string]: str
 export type CreateWebhookResponseWebhookJobCase0SecretsList = Array<string>;
 export interface CreateWebhookResponseWebhookJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: CreateWebhookResponseWebhookJobCase0EnvironmentMap;
   arguments?: CreateWebhookResponseWebhookJobCase0ArgumentsList | undefined;
   command?: CreateWebhookResponseWebhookJobCase0CommandList | undefined;
@@ -312,6 +312,7 @@ export interface CreateWebhookResponseWebhookJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookResponseWebhookJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: CreateWebhookResponseWebhookJobCase0SecretsList | undefined;
 }
 export type CreateWebhookResponseWebhookJobCase1EnvironmentMap = {
@@ -354,7 +355,6 @@ export type CreateWebhookResponseWebhookJobCase1LabelsMap = { [key: string]: str
 export type CreateWebhookResponseWebhookJobCase1SecretsList = Array<string>;
 export interface CreateWebhookResponseWebhookJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: CreateWebhookResponseWebhookJobCase1EnvironmentMap;
   arguments?: CreateWebhookResponseWebhookJobCase1ArgumentsList | undefined;
   command?: CreateWebhookResponseWebhookJobCase1CommandList | undefined;
@@ -364,6 +364,7 @@ export interface CreateWebhookResponseWebhookJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: CreateWebhookResponseWebhookJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: CreateWebhookResponseWebhookJobCase1SecretsList | undefined;
 }
 export type CreateWebhookResponseWebhookJob =
@@ -456,7 +457,6 @@ export type EnableDisableWebhookResponseWebhookJobCase0LabelsMap = {
 export type EnableDisableWebhookResponseWebhookJobCase0SecretsList = Array<string>;
 export interface EnableDisableWebhookResponseWebhookJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: EnableDisableWebhookResponseWebhookJobCase0EnvironmentMap;
   arguments?: EnableDisableWebhookResponseWebhookJobCase0ArgumentsList | undefined;
   command?: EnableDisableWebhookResponseWebhookJobCase0CommandList | undefined;
@@ -466,6 +466,7 @@ export interface EnableDisableWebhookResponseWebhookJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: EnableDisableWebhookResponseWebhookJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: EnableDisableWebhookResponseWebhookJobCase0SecretsList | undefined;
 }
 export type EnableDisableWebhookResponseWebhookJobCase1EnvironmentMap = {
@@ -510,7 +511,6 @@ export type EnableDisableWebhookResponseWebhookJobCase1LabelsMap = {
 export type EnableDisableWebhookResponseWebhookJobCase1SecretsList = Array<string>;
 export interface EnableDisableWebhookResponseWebhookJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: EnableDisableWebhookResponseWebhookJobCase1EnvironmentMap;
   arguments?: EnableDisableWebhookResponseWebhookJobCase1ArgumentsList | undefined;
   command?: EnableDisableWebhookResponseWebhookJobCase1CommandList | undefined;
@@ -520,6 +520,7 @@ export interface EnableDisableWebhookResponseWebhookJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: EnableDisableWebhookResponseWebhookJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: EnableDisableWebhookResponseWebhookJobCase1SecretsList | undefined;
 }
 export type EnableDisableWebhookResponseWebhookJob =
@@ -604,7 +605,6 @@ export type GetWebhookResponseWebhookJobCase0LabelsMap = { [key: string]: string
 export type GetWebhookResponseWebhookJobCase0SecretsList = Array<string>;
 export interface GetWebhookResponseWebhookJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: GetWebhookResponseWebhookJobCase0EnvironmentMap;
   arguments?: GetWebhookResponseWebhookJobCase0ArgumentsList | undefined;
   command?: GetWebhookResponseWebhookJobCase0CommandList | undefined;
@@ -614,6 +614,7 @@ export interface GetWebhookResponseWebhookJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: GetWebhookResponseWebhookJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: GetWebhookResponseWebhookJobCase0SecretsList | undefined;
 }
 export type GetWebhookResponseWebhookJobCase1EnvironmentMap = { [key: string]: string | undefined };
@@ -654,7 +655,6 @@ export type GetWebhookResponseWebhookJobCase1LabelsMap = { [key: string]: string
 export type GetWebhookResponseWebhookJobCase1SecretsList = Array<string>;
 export interface GetWebhookResponseWebhookJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: GetWebhookResponseWebhookJobCase1EnvironmentMap;
   arguments?: GetWebhookResponseWebhookJobCase1ArgumentsList | undefined;
   command?: GetWebhookResponseWebhookJobCase1CommandList | undefined;
@@ -664,6 +664,7 @@ export interface GetWebhookResponseWebhookJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: GetWebhookResponseWebhookJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: GetWebhookResponseWebhookJobCase1SecretsList | undefined;
 }
 export type GetWebhookResponseWebhookJob =
@@ -746,7 +747,6 @@ export type ListWebhooksResponseBodyItemJobCase0LabelsMap = { [key: string]: str
 export type ListWebhooksResponseBodyItemJobCase0SecretsList = Array<string>;
 export interface ListWebhooksResponseBodyItemJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: ListWebhooksResponseBodyItemJobCase0EnvironmentMap;
   arguments?: ListWebhooksResponseBodyItemJobCase0ArgumentsList | undefined;
   command?: ListWebhooksResponseBodyItemJobCase0CommandList | undefined;
@@ -756,6 +756,7 @@ export interface ListWebhooksResponseBodyItemJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: ListWebhooksResponseBodyItemJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: ListWebhooksResponseBodyItemJobCase0SecretsList | undefined;
 }
 export type ListWebhooksResponseBodyItemJobCase1EnvironmentMap = {
@@ -798,7 +799,6 @@ export type ListWebhooksResponseBodyItemJobCase1LabelsMap = { [key: string]: str
 export type ListWebhooksResponseBodyItemJobCase1SecretsList = Array<string>;
 export interface ListWebhooksResponseBodyItemJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: ListWebhooksResponseBodyItemJobCase1EnvironmentMap;
   arguments?: ListWebhooksResponseBodyItemJobCase1ArgumentsList | undefined;
   command?: ListWebhooksResponseBodyItemJobCase1CommandList | undefined;
@@ -808,6 +808,7 @@ export interface ListWebhooksResponseBodyItemJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: ListWebhooksResponseBodyItemJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: ListWebhooksResponseBodyItemJobCase1SecretsList | undefined;
 }
 export type ListWebhooksResponseBodyItemJob =
@@ -970,6 +971,7 @@ export interface UpdateWebhookRequestJobCase0 {
   network?: UpdateWebhookRequestJobCase0Network | undefined;
   resourceGroupId?: string | undefined;
 }
+export type UpdateWebhookRequestJobCase1SpaceId = "" | (string & {});
 export type UpdateWebhookRequestJobCase1ArgumentsList = Array<string>;
 export type UpdateWebhookRequestJobCase1CommandList = Array<string>;
 export type UpdateWebhookRequestJobCase1EnvironmentMap = { [key: string]: string | undefined };
@@ -1045,7 +1047,7 @@ export interface UpdateWebhookRequestJobCase1Network {
   aliases?: UpdateWebhookRequestJobCase1NetworkAliasesList | undefined;
 }
 export interface UpdateWebhookRequestJobCase1 {
-  spaceId?: string | undefined;
+  spaceId?: UpdateWebhookRequestJobCase1SpaceId | undefined;
   dockerImage: unknown;
   arguments?: UpdateWebhookRequestJobCase1ArgumentsList | undefined;
   command?: UpdateWebhookRequestJobCase1CommandList | undefined;
@@ -1128,7 +1130,6 @@ export type UpdateWebhookResponseWebhookJobCase0LabelsMap = { [key: string]: str
 export type UpdateWebhookResponseWebhookJobCase0SecretsList = Array<string>;
 export interface UpdateWebhookResponseWebhookJobCase0 {
   dockerImage?: string | undefined;
-  spaceId: unknown;
   environment: UpdateWebhookResponseWebhookJobCase0EnvironmentMap;
   arguments?: UpdateWebhookResponseWebhookJobCase0ArgumentsList | undefined;
   command?: UpdateWebhookResponseWebhookJobCase0CommandList | undefined;
@@ -1138,6 +1139,7 @@ export interface UpdateWebhookResponseWebhookJobCase0 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookResponseWebhookJobCase0LabelsMap | undefined;
+  spaceId: unknown;
   secrets?: UpdateWebhookResponseWebhookJobCase0SecretsList | undefined;
 }
 export type UpdateWebhookResponseWebhookJobCase1EnvironmentMap = {
@@ -1180,7 +1182,6 @@ export type UpdateWebhookResponseWebhookJobCase1LabelsMap = { [key: string]: str
 export type UpdateWebhookResponseWebhookJobCase1SecretsList = Array<string>;
 export interface UpdateWebhookResponseWebhookJobCase1 {
   dockerImage: unknown;
-  spaceId?: string | undefined;
   environment: UpdateWebhookResponseWebhookJobCase1EnvironmentMap;
   arguments?: UpdateWebhookResponseWebhookJobCase1ArgumentsList | undefined;
   command?: UpdateWebhookResponseWebhookJobCase1CommandList | undefined;
@@ -1190,6 +1191,7 @@ export interface UpdateWebhookResponseWebhookJobCase1 {
   schedulingTimeoutSeconds?: number | undefined;
   /** Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores. */
   labels?: UpdateWebhookResponseWebhookJobCase1LabelsMap | undefined;
+  spaceId?: string | undefined;
   secrets?: UpdateWebhookResponseWebhookJobCase1SecretsList | undefined;
 }
 export type UpdateWebhookResponseWebhookJob =

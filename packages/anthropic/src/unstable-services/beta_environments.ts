@@ -131,17 +131,21 @@ export interface AcknowledgeWorkRequest {
   anthropicVersion?: string | undefined;
   authorization?: Redacted.Redacted<string> | undefined;
 }
+/** Type of work data */
+export type BetaSessionWorkDataType = "session";
 /** Work data for session work items. This resource type is used when work represents a session that needs to be executed in a self-hosted environment. */
 export interface BetaSessionWorkData {
   /** Session identifier (e.g., 'session_...') */
   id: string;
   /** Type of work data */
-  type: string;
+  type: BetaSessionWorkDataType;
 }
 /** User-provided metadata key-value pairs associated with this work item */
 export type BetaSelfHostedWorkMetadataMap = { [key: string]: string | undefined };
 /** Current state of the work item */
 export type BetaSelfHostedWorkState = "queued" | "starting" | "active" | "stopping" | "stopped";
+/** The type of object (always 'work') */
+export type BetaSelfHostedWorkType = "work";
 /** Work resource representing a unit of work in a self-hosted environment. Work items are queued when sessions are created or when long-dormant sessions receive new messages. The environment worker polls for work to execute in a self-hosted sandbox. */
 export interface BetaSelfHostedWork {
   /** RFC 3339 timestamp when the work item was acknowledged and assigned to a self-hosted sandbox */
@@ -169,7 +173,7 @@ export interface BetaSelfHostedWork {
   /** RFC 3339 timestamp when work execution stopped */
   stopped_at: string | null;
   /** The type of object (always 'work') */
-  type: string;
+  type: BetaSelfHostedWorkType;
 }
 export type ArchiveEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveEnvironmentRequest {
@@ -181,13 +185,17 @@ export interface ArchiveEnvironmentRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Network policy type */
+export type BetaUnrestrictedNetworkType = "unrestricted";
 /** Unrestricted network access. */
 export interface BetaUnrestrictedNetwork {
   /** Network policy type */
-  type: string;
+  type: BetaUnrestrictedNetworkType;
 }
 /** Specifies domains the container can reach. */
 export type BetaLimitedNetworkAllowedHostsList = Array<string>;
+/** Network policy type */
+export type BetaLimitedNetworkType = "limited";
 /** Limited network access. */
 export interface BetaLimitedNetwork {
   /** Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. */
@@ -197,7 +205,7 @@ export interface BetaLimitedNetwork {
   /** Specifies domains the container can reach. */
   allowed_hosts: BetaLimitedNetworkAllowedHostsList;
   /** Network policy type */
-  type: string;
+  type: BetaLimitedNetworkType;
 }
 /** Network configuration policy. */
 export type BetaCloudConfigNetworking = BetaUnrestrictedNetwork | BetaLimitedNetwork;
@@ -213,6 +221,8 @@ export type BetaPackagesGoList = Array<string>;
 export type BetaPackagesNpmList = Array<string>;
 /** Python packages to install */
 export type BetaPackagesPipList = Array<string>;
+/** Package configuration type */
+export type BetaPackagesType = "packages";
 /** Packages (and their versions) available in this environment. */
 export interface BetaPackages {
   /** Ubuntu/Debian packages to install */
@@ -228,8 +238,10 @@ export interface BetaPackages {
   /** Python packages to install */
   pip: BetaPackagesPipList;
   /** Package configuration type */
-  type?: string | undefined;
+  type?: BetaPackagesType | undefined;
 }
+/** Environment type */
+export type BetaCloudConfigType = "cloud";
 /** `cloud` environment configuration. */
 export interface BetaCloudConfig {
   /** Network configuration policy. */
@@ -237,12 +249,14 @@ export interface BetaCloudConfig {
   /** Package manager configuration. */
   packages: BetaPackages;
   /** Environment type */
-  type: string;
+  type: BetaCloudConfigType;
 }
+/** Environment type */
+export type BetaSelfHostedConfigType = "self_hosted";
 /** Configuration for self-hosted environments. */
 export interface BetaSelfHostedConfig {
   /** Environment type */
-  type: string;
+  type: BetaSelfHostedConfigType;
 }
 /** Environment configuration (either Anthropic Cloud or self-hosted) */
 export type BetaEnvironmentConfig = BetaCloudConfig | BetaSelfHostedConfig;
@@ -250,6 +264,8 @@ export type BetaEnvironmentConfig = BetaCloudConfig | BetaSelfHostedConfig;
 export type BetaEnvironmentMetadataMap = { [key: string]: string | undefined };
 /** The visibility scope for this environment. 'organization' means visible to all accounts. 'account' means visible only to the owning account. */
 export type BetaEnvironmentScope = "organization" | "account";
+/** The type of object (always 'environment') */
+export type BetaEnvironmentType = "environment";
 /** Unified Environment resource for both cloud and self-hosted environments. */
 export interface BetaEnvironment {
   /** RFC 3339 timestamp when environment was archived, or null if not archived */
@@ -269,12 +285,14 @@ export interface BetaEnvironment {
   /** The visibility scope for this environment. 'organization' means visible to all accounts. 'account' means visible only to the owning account. */
   scope?: BetaEnvironmentScope | undefined;
   /** The type of object (always 'environment') */
-  type: string;
+  type: BetaEnvironmentType;
   /** RFC 3339 timestamp when environment was last updated */
   updated_at: string;
 }
 export type CreateEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type BetaLimitedNetworkParamsAllowedHostsList = Array<string>;
+/** Network policy type */
+export type BetaLimitedNetworkParamsType = "limited";
 /** Limited network request params. Fields default to null; on update, omitted fields preserve the existing value. */
 export interface BetaLimitedNetworkParams {
   /** Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`. */
@@ -284,7 +302,7 @@ export interface BetaLimitedNetworkParams {
   /** Specifies domains the container can reach. */
   allowed_hosts?: BetaLimitedNetworkParamsAllowedHostsList | null | undefined;
   /** Network policy type */
-  type: string;
+  type: BetaLimitedNetworkParamsType;
 }
 export type BetaCloudConfigParamsNetworking = BetaUnrestrictedNetwork | BetaLimitedNetworkParams;
 export type BetaPackagesParamsAptList = Array<string>;
@@ -293,6 +311,8 @@ export type BetaPackagesParamsGemList = Array<string>;
 export type BetaPackagesParamsGoList = Array<string>;
 export type BetaPackagesParamsNpmList = Array<string>;
 export type BetaPackagesParamsPipList = Array<string>;
+/** Package configuration type */
+export type BetaPackagesParamsType = "packages";
 /** Specify packages (and optionally their versions) available in this environment. When versioning, use the version semantics relevant for the package manager, e.g. for `pip` use `package==1.0.0`. You are responsible for validating the package and version exist. Unversioned installs the latest. Under `limited` networking, requires `networking.allow_package_managers` to be `true`. */
 export interface BetaPackagesParams {
   /** Ubuntu/Debian packages to install */
@@ -308,8 +328,10 @@ export interface BetaPackagesParams {
   /** Python packages to install */
   pip?: BetaPackagesParamsPipList | null | undefined;
   /** Package configuration type */
-  type?: string | undefined;
+  type?: BetaPackagesParamsType | (string & {}) | undefined;
 }
+/** Environment type */
+export type BetaCloudConfigParamsType = "cloud";
 /** Request params for `cloud` environment configuration. Fields default to null; on update, omitted fields preserve the existing value. */
 export interface BetaCloudConfigParams {
   /** Network configuration policy. Omit on update to preserve the existing value. */
@@ -317,11 +339,16 @@ export interface BetaCloudConfigParams {
   /** Package manager configuration. Under `limited` networking, requires `networking.allow_package_managers` to be `true`. Omit on update to preserve the existing value. */
   packages?: BetaPackagesParams | null | undefined;
   /** Environment type */
-  type: string;
+  type: BetaCloudConfigParamsType;
 }
+/** Environment type */
+export type BetaSelfHostedConfigParamsType = "self_hosted";
 /** Request params for `self_hosted` environment configuration. */
-export type BetaSelfHostedConfigParams = BetaSelfHostedConfig;
-export type CreateEnvironmentRequestConfig = BetaCloudConfigParams | BetaSelfHostedConfig;
+export interface BetaSelfHostedConfigParams {
+  /** Environment type */
+  type: BetaSelfHostedConfigParamsType;
+}
+export type CreateEnvironmentRequestConfig = BetaCloudConfigParams | BetaSelfHostedConfigParams;
 /** User-provided metadata key-value pairs */
 export type CreateEnvironmentRequestMetadataMap = { [key: string]: string | undefined };
 export type CreateEnvironmentRequestScope = "organization" | "account";
@@ -355,6 +382,8 @@ export interface DeleteEnvironmentRequest {
   /** Delete a self-hosted environment whose work queue is not empty, discarding all of its work. */
   force?: boolean | undefined;
 }
+/** The type of response */
+export type BetaEnvironmentDeleteResponseType = "environment_deleted";
 /** Response after deleting an environment. */
 export interface BetaEnvironmentDeleteResponse {
   /** Environment identifier */
@@ -362,7 +391,7 @@ export interface BetaEnvironmentDeleteResponse {
   /** Environment identifier */
   id: string;
   /** The type of response */
-  type: string;
+  type: BetaEnvironmentDeleteResponseType;
 }
 export type GetEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetEnvironmentRequest {
@@ -385,6 +414,8 @@ export interface GetEnvironmentStatsRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** The type of object */
+export type BetaSelfHostedWorkQueueStatsType = "work_queue_stats";
 /** Statistics about the work queue for an environment. */
 export interface BetaSelfHostedWorkQueueStats {
   /** Number of work items waiting to be picked up */
@@ -394,7 +425,7 @@ export interface BetaSelfHostedWorkQueueStats {
   /** Number of work items being processed (polled but not acknowledged) */
   pending: number;
   /** The type of object */
-  type: string;
+  type: BetaSelfHostedWorkQueueStatsType;
   /** Number of workers that have polled for work in the last 30 seconds. Requires worker_id to be sent with poll requests. */
   workers_polling: number | null;
 }
@@ -492,6 +523,8 @@ export type BetaSelfHostedWorkHeartbeatResponseState =
   | "active"
   | "stopping"
   | "stopped";
+/** The type of response */
+export type BetaSelfHostedWorkHeartbeatResponseType = "work_heartbeat";
 /** Response after recording a heartbeat for a work item. */
 export interface BetaSelfHostedWorkHeartbeatResponse {
   /** RFC 3339 timestamp of the most recent heartbeat recorded for this work item, or an empty string if none has been recorded */
@@ -503,7 +536,7 @@ export interface BetaSelfHostedWorkHeartbeatResponse {
   /** Effective TTL applied to the lease */
   ttl_seconds: number;
   /** The type of response */
-  type: string;
+  type: BetaSelfHostedWorkHeartbeatResponseType;
 }
 export type StopWorkRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface StopWorkRequest {
@@ -520,7 +553,7 @@ export interface StopWorkRequest {
   force?: boolean | undefined;
 }
 export type UpdateEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
-export type UpdateEnvironmentRequestConfig = BetaCloudConfigParams | BetaSelfHostedConfig;
+export type UpdateEnvironmentRequestConfig = BetaCloudConfigParams | BetaSelfHostedConfigParams;
 /** User-provided metadata key-value pairs. Set a value to null or empty string to delete the key. */
 export type UpdateEnvironmentRequestMetadataMap = { [key: string]: string | null | undefined };
 export type UpdateEnvironmentRequestScope = "organization" | "account";
@@ -558,34 +591,93 @@ export interface UpdateWorkRequest {
   /** Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve existing metadata. */
   metadata: UpdateWorkRequestMetadataMap;
 }
+/** The broad category of the error. */
+export type BetaInvalidRequestErrorType = "invalid_request_error";
 export interface BetaInvalidRequestError {
   /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
   message: string;
   /** The broad category of the error. */
-  type: string;
+  type: BetaInvalidRequestErrorType;
 }
-export type BetaAuthenticationError = BetaInvalidRequestError;
-export type BetaBillingError = BetaInvalidRequestError;
-export type BetaPermissionError = BetaInvalidRequestError;
-export type BetaNotFoundError = BetaInvalidRequestError;
-export type BetaRateLimitError = BetaInvalidRequestError;
-export type BetaGatewayTimeoutError = BetaInvalidRequestError;
-export type BetaAPIError = BetaInvalidRequestError;
-export type BetaOverloadedError = BetaInvalidRequestError;
+/** The broad category of the error. */
+export type BetaAuthenticationErrorType = "authentication_error";
+export interface BetaAuthenticationError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaAuthenticationErrorType;
+}
+/** The broad category of the error. */
+export type BetaBillingErrorType = "billing_error";
+export interface BetaBillingError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaBillingErrorType;
+}
+/** The broad category of the error. */
+export type BetaPermissionErrorType = "permission_error";
+export interface BetaPermissionError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaPermissionErrorType;
+}
+/** The broad category of the error. */
+export type BetaNotFoundErrorType = "not_found_error";
+export interface BetaNotFoundError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaNotFoundErrorType;
+}
+/** The broad category of the error. */
+export type BetaRateLimitErrorType = "rate_limit_error";
+export interface BetaRateLimitError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaRateLimitErrorType;
+}
+/** The broad category of the error. */
+export type BetaGatewayTimeoutErrorType = "timeout_error";
+export interface BetaGatewayTimeoutError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaGatewayTimeoutErrorType;
+}
+/** The broad category of the error. */
+export type BetaAPIErrorType = "api_error";
+export interface BetaAPIError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaAPIErrorType;
+}
+/** The broad category of the error. */
+export type BetaOverloadedErrorType = "overloaded_error";
+export interface BetaOverloadedError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaOverloadedErrorType;
+}
 export type BetaErrorResponseError =
   | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError;
+  | BetaAuthenticationError
+  | BetaBillingError
+  | BetaPermissionError
+  | BetaNotFoundError
+  | BetaRateLimitError
+  | BetaGatewayTimeoutError
+  | BetaAPIError
+  | BetaOverloadedError;
+export type BetaErrorResponseType = "error";
 export interface BetaErrorResponse {
   error: BetaErrorResponseError;
   request_id: string | null;
-  type: string;
+  type: BetaErrorResponseType;
 }
 export type AcknowledgeWorkError = EnvironmentKeyRequired | AnthropicOpError;
 /** Acknowledge Work Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly. Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting' and removing it from the queue. */

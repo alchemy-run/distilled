@@ -1,0 +1,65 @@
+{
+  "description": "The AWS API reference documents ConnectionToken, ParticipantToken as a credential, a key or a one-time code, and the model does not mark them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#CancelParticipantAuthenticationRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#CompleteAttachmentUploadRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#ConnectionCredentials/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#CreateParticipantConnectionRequest/members/ParticipantToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#DescribeViewRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#DisconnectParticipantRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#GetAttachmentRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#GetAuthenticationUrlRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#GetTranscriptRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#SendEventRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#SendMessageRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connectparticipant#StartAttachmentUploadRequest/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

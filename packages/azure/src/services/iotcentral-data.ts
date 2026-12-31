@@ -113,9 +113,9 @@ export type SymmetricKeyAttestationType = "symmetricKey";
 /** The symmetric key definition. */
 export interface SymmetricKey {
   /** The primary key for this credential. */
-  primaryKey: string;
+  primaryKey: Redacted.Redacted<string>;
   /** The secondary key for this credential. */
-  secondaryKey: string;
+  secondaryKey: Redacted.Redacted<string>;
 }
 /** The symmetric key attestation definition. */
 export interface SymmetricKeyAttestation {
@@ -4261,8 +4261,8 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primaryKey: S.String,
-          secondaryKey: S.String,
+          primaryKey: S.String.pipe(T.SensitiveValue({})),
+          secondaryKey: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "SymmetricKey" });
   }
