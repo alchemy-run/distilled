@@ -1578,7 +1578,7 @@ export interface GetProviderSettingsResponse {
   source?: string | undefined;
 }
 export interface GetPublicAnnotationsRequest {
-  accessToken: string;
+  accessToken: Redacted.Redacted<string>;
 }
 /** Ref to a DataSource instance */
 export interface DataSourceRef {
@@ -2657,7 +2657,7 @@ export interface QueryDataResponse {
   results?: Responses | undefined;
 }
 export interface QueryPublicDashboardRequest {
-  accessToken: string;
+  accessToken: Redacted.Redacted<string>;
   panelId: number;
 }
 export interface RefreshLicenseStatsRequest {}
@@ -3687,7 +3687,7 @@ export interface UserSetUsingOrgRequest {
   org_id: number;
 }
 export interface ViewPublicDashboardRequest {
-  accessToken: string;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface ErrorResponseBody {
   /** Error An optional detailed description of the actual error. Only included if running in developer mode. */
@@ -5541,7 +5541,7 @@ export const getPublicAnnotations: API.OperationMethod<
   protocol: GrafanaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPublicAnnotations",
+  span: { op: "GetPublicAnnotations", input: { accessToken: [] } },
 }));
 
 export type GetPublicDashboardError = BadRequest | Forbidden | NotFound | GrafanaOpError;
@@ -6693,7 +6693,7 @@ export const queryPublicDashboard: API.OperationMethod<
   protocol: GrafanaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "QueryPublicDashboard",
+  span: { op: "QueryPublicDashboard", input: { accessToken: [] } },
 }));
 
 export type RefreshLicenseStatsError = GrafanaOpError;
@@ -8377,7 +8377,7 @@ export const viewPublicDashboard: API.OperationMethod<
   protocol: GrafanaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ViewPublicDashboard",
+  span: { op: "ViewPublicDashboard", input: { accessToken: [] } },
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -8712,7 +8712,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.String.pipe(T.Label()),
+          accessToken: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({ method: "GET", uri: "/public/dashboards/{accessToken}/annotations", code: 200 }),
         ),
@@ -10385,7 +10385,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.String.pipe(T.Label()),
+          accessToken: S.String.pipe(T.Label(), T.SensitiveValue({})),
           panelId: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -12366,7 +12366,7 @@ function __c216(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessToken: S.String.pipe(T.Label()),
+          accessToken: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/public/dashboards/{accessToken}", code: 200 })),
       ).annotate({ identifier: "ViewPublicDashboardRequest" });
   }

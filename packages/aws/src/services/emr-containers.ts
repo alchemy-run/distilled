@@ -167,10 +167,10 @@ export type ClientToken = string;
 export type ParametricIAMRoleArn = string;
 export type ParametricReleaseLabel = string;
 export type String1024 = string;
-export type SensitivePropertiesMap = { [key: string]: string | undefined };
+export type SensitivePropertiesMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface Configuration {
   classification: string;
-  properties?: { [key: string]: string | undefined } | undefined;
+  properties?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   configurations?: Configuration[] | undefined;
 }
 export type ConfigurationList = Configuration[];
@@ -533,7 +533,7 @@ export interface Endpoint {
   failureReason?: FailureReason | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
-const Endpoint = /*@__PURE__*/ __L.at(__c39, 11) as any as S.Schema<Endpoint>;
+const Endpoint = /*@__PURE__*/ __L.at(__c39, 12) as any as S.Schema<Endpoint>;
 export interface DescribeManagedEndpointResponse {
   endpoint?: Endpoint | undefined;
 }
@@ -1539,9 +1539,9 @@ function __c0(j: number): any {
           releaseLabel: S.String,
           executionRoleArn: S.String,
           certificateArn: S.optional(S.String),
-          configurationOverrides: S.optional(__S(632, __c39, 8)),
+          configurationOverrides: S.optional(__S(633, __c39, 9)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          tags: S.optional(__S(624, __c39, 0)),
+          tags: S.optional(__S(628, __c39, 4)),
           sessionIdleTimeoutInMinutes: S.optional(S.Number),
         }).pipe(
           T.all(
@@ -1578,7 +1578,7 @@ function __c2(j: number): any {
           name: S.String,
           containerProvider: S.optional(__S(66, __c4, 2)),
           securityConfigurationData: __S(89, __c5, 9),
-          tags: S.optional(__S(624, __c39, 0)),
+          tags: S.optional(__S(628, __c39, 4)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/securityconfigurations" }),
@@ -1692,7 +1692,7 @@ function __c6(j: number): any {
           name: S.String,
           containerProvider: __S(66, __c4, 2),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          tags: S.optional(__S(624, __c39, 0)),
+          tags: S.optional(__S(628, __c39, 4)),
           securityConfigurationId: S.optional(S.String),
           sessionEnabled: S.optional(S.Boolean),
           schedulerConfiguration: S.optional(__S(112, __c7, 0)),
@@ -1833,14 +1833,14 @@ function __c14(j: number): any {
           clientToken: S.optional(S.String),
           executionRoleArn: S.optional(S.String),
           releaseLabel: S.optional(S.String),
-          configurationOverrides: S.optional(__S(632, __c39, 8)),
+          configurationOverrides: S.optional(__S(633, __c39, 9)),
           jobDriver: S.optional(__S(659, __c41, 3)),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           createdBy: S.optional(S.String),
           finishedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           stateDetails: S.optional(S.String),
           failureReason: S.optional(S.String),
-          tags: S.optional(__S(624, __c39, 0)),
+          tags: S.optional(__S(628, __c39, 4)),
           retryPolicyConfiguration: S.optional(__S(240, __c15, 0)),
           retryPolicyExecution: S.optional(__S(224, __c14, 0)),
         }),
@@ -1879,7 +1879,7 @@ function __c17(j: number): any {
           arn: S.optional(S.String),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           createdBy: S.optional(S.String),
-          tags: S.optional(__S(624, __c39, 0)),
+          tags: S.optional(__S(628, __c39, 4)),
           jobTemplateData: __S(678, __c42, 6),
           kmsKeyArn: S.optional(S.String),
           decryptionError: S.optional(S.String),
@@ -1943,7 +1943,7 @@ function __c20(j: number): any {
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           createdBy: S.optional(S.String),
           securityConfigurationData: S.optional(__S(89, __c5, 9)),
-          tags: S.optional(__S(624, __c39, 0)),
+          tags: S.optional(__S(628, __c39, 4)),
         }),
       ).annotate({ identifier: "SecurityConfiguration" });
   }
@@ -1983,7 +1983,7 @@ function __c22(j: number): any {
           state: S.optional(S.String),
           containerProvider: S.optional(__S(66, __c4, 2)),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          tags: S.optional(__S(624, __c39, 0)),
+          tags: S.optional(__S(628, __c39, 4)),
           securityConfigurationId: S.optional(S.String),
           sessionEnabled: S.optional(S.Boolean),
           schedulerConfiguration: S.optional(__S(112, __c7, 0)),
@@ -2119,7 +2119,7 @@ function __c28(j: number): any {
           createdAfter: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))).pipe(
             T.HttpQuery("createdAfter"),
           ),
-          types: S.optional(__S(634, __c39, 10)).pipe(T.HttpQuery("types")),
+          types: S.optional(__S(635, __c39, 11)).pipe(T.HttpQuery("types")),
           states: S.optional(__S(416, __c26, 0)).pipe(T.HttpQuery("states")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
@@ -2193,7 +2193,7 @@ function __c30(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(624, __c39, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(628, __c39, 4)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
@@ -2243,10 +2243,10 @@ function __c32(j: number): any {
           executionRoleArn: S.optional(S.String),
           releaseLabel: S.optional(S.String),
           jobDriver: S.optional(__S(659, __c41, 3)),
-          configurationOverrides: S.optional(__S(632, __c39, 8)),
-          tags: S.optional(__S(624, __c39, 0)),
+          configurationOverrides: S.optional(__S(633, __c39, 9)),
+          tags: S.optional(__S(628, __c39, 4)),
           jobTemplateId: S.optional(S.String),
-          jobTemplateParameters: S.optional(__S(624, __c39, 0)),
+          jobTemplateParameters: S.optional(__S(628, __c39, 4)),
           retryPolicyConfiguration: S.optional(__S(240, __c15, 0)),
         }).pipe(
           T.all(
@@ -2267,7 +2267,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(624, __c39, 0),
+          tags: __S(628, __c39, 4),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags/{resourceArn}" }),
@@ -2293,7 +2293,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(634, __c39, 10).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(635, __c39, 11).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn}" }),
@@ -2359,7 +2359,7 @@ function __c38(j: number): any {
 function __c39(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2384,41 +2384,43 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "ManagedLogs" });
     case 4:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+    case 5:
       return S.suspend(() =>
         S.Struct({ logGroupName: S.String, logStreamNamePrefix: S.optional(S.String) }),
       ).annotate({ identifier: "CloudWatchMonitoringConfiguration" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({ logUri: S.String, encryptionKeyArn: S.optional(S.String) }),
       ).annotate({ identifier: "S3MonitoringConfiguration" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({ rotationSize: S.String, maxFilesToKeep: S.Number }),
       ).annotate({ identifier: "ContainerLogRotationConfiguration" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           managedLogs: S.optional(__S(627, __c39, 3)),
           persistentAppUI: S.optional(S.String),
-          cloudWatchMonitoringConfiguration: S.optional(__S(628, __c39, 4)),
-          s3MonitoringConfiguration: S.optional(__S(629, __c39, 5)),
-          containerLogRotationConfiguration: S.optional(__S(630, __c39, 6)),
+          cloudWatchMonitoringConfiguration: S.optional(__S(629, __c39, 5)),
+          s3MonitoringConfiguration: S.optional(__S(630, __c39, 6)),
+          containerLogRotationConfiguration: S.optional(__S(631, __c39, 7)),
         }),
       ).annotate({ identifier: "MonitoringConfiguration" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           applicationConfiguration: S.optional(__S(626, __c39, 2)),
-          monitoringConfiguration: S.optional(__S(631, __c39, 7)),
+          monitoringConfiguration: S.optional(__S(632, __c39, 8)),
         }),
       ).annotate({ identifier: "ConfigurationOverrides" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({ certificateArn: S.optional(S.String), certificateData: S.optional(S.String) }),
       ).annotate({ identifier: "Certificate" });
-    case 10:
-      return S.Array(S.String);
     case 11:
+      return S.Array(S.String);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -2430,16 +2432,16 @@ function __c39(j: number): any {
           releaseLabel: S.optional(S.String),
           executionRoleArn: S.optional(S.String),
           certificateArn: S.optional(S.String),
-          certificateAuthority: S.optional(__S(633, __c39, 9)),
-          configurationOverrides: S.optional(__S(632, __c39, 8)),
+          certificateAuthority: S.optional(__S(634, __c39, 10)),
+          configurationOverrides: S.optional(__S(633, __c39, 9)),
           serverUrl: S.optional(S.String),
           authProxyUrl: S.optional(S.String),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           securityGroup: S.optional(S.String),
-          subnetIds: S.optional(__S(634, __c39, 10)),
+          subnetIds: S.optional(__S(635, __c39, 11)),
           stateDetails: S.optional(S.String),
           failureReason: S.optional(S.String),
-          tags: S.optional(__S(624, __c39, 0)),
+          tags: S.optional(__S(628, __c39, 4)),
         }),
       ).annotate({ identifier: "Endpoint" });
   }
@@ -2452,7 +2454,7 @@ function __c40(j: number): any {
           name: S.String,
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           jobTemplateData: __S(678, __c42, 6),
-          tags: S.optional(__S(624, __c39, 0)),
+          tags: S.optional(__S(628, __c39, 4)),
           kmsKeyArn: S.optional(S.String),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/jobtemplates" }), svc, auth, proto, ver, rules),
@@ -2537,7 +2539,7 @@ function __c42(j: number): any {
           configurationOverrides: S.optional(__S(675, __c42, 3)),
           jobDriver: __S(659, __c41, 3),
           parameterConfiguration: S.optional(__S(677, __c42, 5)),
-          jobTags: S.optional(__S(624, __c39, 0)),
+          jobTags: S.optional(__S(628, __c39, 4)),
         }),
       ).annotate({ identifier: "JobTemplateData" });
   }

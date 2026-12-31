@@ -473,7 +473,7 @@ export interface CreateOAuth2TokenRequest {
   tokenInput: CreateOAuth2TokenRequestBody;
 }
 export interface AccessToken {
-  accessKeyId: string;
+  accessKeyId: redacted.Redacted<string>;
   secretAccessKey: redacted.Redacted<string>;
   sessionToken: redacted.Redacted<string>;
 }
@@ -1366,7 +1366,7 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.String,
+          accessKeyId: SensitiveString,
           secretAccessKey: SensitiveString,
           sessionToken: SensitiveString,
         }),

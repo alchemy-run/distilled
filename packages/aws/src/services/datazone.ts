@@ -768,10 +768,10 @@ export interface BatchGetAttributesMetadataOutput {
 export type FormTypeIdentifier = string;
 export type RevisionInput = string;
 export interface FormInput {
-  formName: string;
-  typeIdentifier?: string | undefined;
-  typeRevision?: string | undefined;
-  content?: string | undefined;
+  formName: redacted.Redacted<string>;
+  typeIdentifier?: redacted.Redacted<string> | undefined;
+  typeRevision?: redacted.Redacted<string> | undefined;
+  content?: redacted.Redacted<string> | undefined;
 }
 export type FormInputList = FormInput[];
 export interface AttributeInput {
@@ -1306,10 +1306,10 @@ export interface AuthorizationCodeProperties {
   redirectUri?: string | undefined;
 }
 export interface GlueOAuth2Credentials {
-  userManagedClientApplicationClientSecret?: string | undefined;
-  accessToken?: string | undefined;
-  refreshToken?: string | undefined;
-  jwtToken?: string | undefined;
+  userManagedClientApplicationClientSecret?: redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
+  jwtToken?: redacted.Redacted<string> | undefined;
 }
 export interface OAuth2Properties {
   oAuth2GrantType?: OAuth2GrantType | undefined;
@@ -1320,17 +1320,19 @@ export interface OAuth2Properties {
   oAuth2Credentials?: GlueOAuth2Credentials | undefined;
 }
 export interface BasicAuthenticationCredentials {
-  userName?: string | undefined;
-  password?: string | undefined;
+  userName?: redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
 }
-export type CredentialMap = { [key: string]: string | undefined };
+export type CredentialMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface AuthenticationConfigurationInput {
   authenticationType?: AuthenticationType | undefined;
   oAuth2Properties?: OAuth2Properties | undefined;
   secretArn?: string | undefined;
   kmsKeyArn?: string | undefined;
   basicAuthenticationCredentials?: BasicAuthenticationCredentials | undefined;
-  customAuthenticationCredentials?: { [key: string]: string | undefined } | undefined;
+  customAuthenticationCredentials?:
+    | { [key: string]: redacted.Redacted<string> | undefined }
+    | undefined;
 }
 export interface GlueConnectionInput {
   connectionProperties?: { [key: string]: string | undefined } | undefined;
@@ -1364,10 +1366,10 @@ export type Password = redacted.Redacted<string>;
 export type Username = string;
 export interface UsernamePassword {
   password: redacted.Redacted<string>;
-  username: string;
+  username: redacted.Redacted<string>;
 }
 export type RedshiftCredentials =
-  | { secretArn: string; usernamePassword?: undefined }
+  | { secretArn: redacted.Redacted<string>; usernamePassword?: undefined }
   | { secretArn?: undefined; usernamePassword: UsernamePassword };
 export interface LineageSyncSchedule {
   schedule?: string | undefined;
@@ -1965,8 +1967,8 @@ export interface RedshiftPropertiesOutput {
 }
 export type GovernanceType = "AWS_MANAGED" | "USER_MANAGED" | (string & {});
 export interface ManagedEndpointCredentials {
-  id?: string | undefined;
-  token?: string | undefined;
+  id?: redacted.Redacted<string> | undefined;
+  token?: redacted.Redacted<string> | undefined;
 }
 export interface SparkEmrPropertiesOutput {
   computeArn?: string | undefined;
@@ -2480,7 +2482,7 @@ export type EnableSetting = "ENABLED" | "DISABLED" | (string & {});
 export type CronString = string;
 export interface ScheduleConfiguration {
   timezone?: Timezone | undefined;
-  schedule?: string | undefined;
+  schedule?: redacted.Redacted<string> | undefined;
 }
 export interface CreateDataSourceInput {
   name: redacted.Redacted<string>;
@@ -2882,7 +2884,7 @@ export interface CreateEnvironmentProfileOutput {
   userParameters?: CustomParameter[] | undefined;
 }
 export type Smithy = string;
-export type Model = { smithy: string };
+export type Model = { smithy: redacted.Redacted<string> };
 export type FormTypeStatus = "ENABLED" | "DISABLED" | (string & {});
 export interface CreateFormTypeInput {
   domainIdentifier: string;
@@ -2989,7 +2991,7 @@ export type MetadataValue = redacted.Redacted<string>;
 export type Metadata = { [key: string]: redacted.Redacted<string> | undefined };
 export type ParameterKey = string;
 export type ParameterValue = string;
-export type Parameters = { [key: string]: string | undefined };
+export type Parameters = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateNotebookInput {
   domainIdentifier: string;
   owningProjectIdentifier: string;
@@ -2997,7 +2999,7 @@ export interface CreateNotebookInput {
   description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
-  parameters?: { [key: string]: string | undefined } | undefined;
+  parameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientToken?: string | undefined;
 }
 export type NotebookId = string;
@@ -3055,7 +3057,7 @@ export interface CreateNotebookOutput {
   lockExpiresAt?: Date | undefined;
   computeId?: string | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
-  parameters?: { [key: string]: string | undefined } | undefined;
+  parameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   error?: NotebookError | undefined;
   gitMetadata?: GitMetadata | undefined;
@@ -3193,7 +3195,7 @@ export type RegionName = string;
 export type Region =
   | { regionName: string; regionNamePath?: undefined }
   | { regionName?: undefined; regionNamePath: string };
-const Region = /*@__PURE__*/ __L.at(__c268, 0);
+const Region = /*@__PURE__*/ __L.at(__c269, 0);
 export type DeploymentOrder = number;
 export interface EnvironmentConfiguration {
   name: redacted.Redacted<string>;
@@ -3847,7 +3849,7 @@ export interface GetConnectionInput {
   withSecret?: boolean | undefined;
 }
 export interface ConnectionCredentials {
-  accessKeyId?: string | undefined;
+  accessKeyId?: redacted.Redacted<string> | undefined;
   secretAccessKey?: redacted.Redacted<string> | undefined;
   sessionToken?: redacted.Redacted<string> | undefined;
   expiration?: Date | undefined;
@@ -4141,7 +4143,7 @@ export interface GetEnvironmentCredentialsInput {
   environmentIdentifier: string;
 }
 export interface GetEnvironmentCredentialsOutput {
-  accessKeyId?: string | undefined;
+  accessKeyId?: redacted.Redacted<string> | undefined;
   secretAccessKey?: redacted.Redacted<string> | undefined;
   sessionToken?: redacted.Redacted<string> | undefined;
   expiration?: Date | undefined;
@@ -4443,7 +4445,7 @@ export interface GetNotebookOutput {
   lockExpiresAt?: Date | undefined;
   computeId?: string | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
-  parameters?: { [key: string]: string | undefined } | undefined;
+  parameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   error?: NotebookError | undefined;
   gitMetadata?: GitMetadata | undefined;
@@ -4544,7 +4546,7 @@ export interface GetNotebookRunOutput {
   status: NotebookRunStatus;
   cellOrder?: CellInformation[] | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
-  parameters?: { [key: string]: string | undefined } | undefined;
+  parameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   computeConfiguration?: ComputeConfig | undefined;
   networkConfiguration?: NetworkConfig | undefined;
   timeoutConfiguration?: TimeoutConfig | undefined;
@@ -6397,7 +6399,7 @@ export interface StartNotebookRunInput {
   notificationConfiguration?: NotificationConfig | undefined;
   triggerSource?: TriggerSource | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
-  parameters?: { [key: string]: string | undefined } | undefined;
+  parameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientToken?: string | undefined;
 }
 export interface StartNotebookRunOutput {
@@ -6409,7 +6411,7 @@ export interface StartNotebookRunOutput {
   status: NotebookRunStatus;
   cellOrder?: CellInformation[] | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
-  parameters?: { [key: string]: string | undefined } | undefined;
+  parameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   computeConfiguration?: ComputeConfig | undefined;
   networkConfiguration?: NetworkConfig | undefined;
   timeoutConfiguration?: TimeoutConfig | undefined;
@@ -7041,7 +7043,7 @@ export interface UpdateNotebookInput {
   cellOrder?: CellInformation[] | undefined;
   type?: NotebookType | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
-  parameters?: { [key: string]: string | undefined } | undefined;
+  parameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   clientToken?: string | undefined;
 }
@@ -7063,7 +7065,7 @@ export interface UpdateNotebookOutput {
   lockExpiresAt?: Date | undefined;
   computeId?: string | undefined;
   metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
-  parameters?: { [key: string]: string | undefined } | undefined;
+  parameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   error?: NotebookError | undefined;
   gitMetadata?: GitMetadata | undefined;
@@ -7267,8 +7269,8 @@ export const acceptPredictions: API.OperationMethod<
   AcceptPredictionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8546, __c267, 2) as any as S.Schema<AcceptPredictionsInput>,
-  output: __S(8547, __c267, 3) as any as S.Schema<AcceptPredictionsOutput>,
+  input: __S(8578, __c268, 2) as any as S.Schema<AcceptPredictionsInput>,
+  output: __S(8579, __c268, 3) as any as S.Schema<AcceptPredictionsOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -7960,8 +7962,8 @@ export const createDataProduct: API.OperationMethod<
   CreateDataProductError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<CreateDataProductInput>,
-  output: __S(5090, __c159, 2) as any as S.Schema<CreateDataProductOutput>,
+  input: __S(5088, __c159, 0) as any as S.Schema<CreateDataProductInput>,
+  output: __S(5122, __c160, 2) as any as S.Schema<CreateDataProductOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8009,8 +8011,8 @@ export const createDataProductRevision: API.OperationMethod<
   CreateDataProductRevisionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<CreateDataProductRevisionInput>,
-  output: __S(5090, __c159, 2) as any as S.Schema<CreateDataProductRevisionOutput>,
+  input: __S(5152, __c161, 0) as any as S.Schema<CreateDataProductRevisionInput>,
+  output: __S(5122, __c160, 2) as any as S.Schema<CreateDataProductRevisionOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8048,8 +8050,8 @@ export const createDataSource: API.OperationMethod<
   CreateDataSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<CreateDataSourceInput>,
-  output: __S(5153, __c161, 1) as any as S.Schema<CreateDataSourceOutput>,
+  input: __S(5184, __c162, 0) as any as S.Schema<CreateDataSourceInput>,
+  output: __S(5185, __c162, 1) as any as S.Schema<CreateDataSourceOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8088,8 +8090,8 @@ export const createDesignation: API.OperationMethod<
   CreateDesignationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<CreateDesignationInput>,
-  output: __S(5376, __c168, 0) as any as S.Schema<CreateDesignationOutput>,
+  input: __S(5376, __c168, 0) as any as S.Schema<CreateDesignationInput>,
+  output: __S(5408, __c169, 0) as any as S.Schema<CreateDesignationOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8128,8 +8130,8 @@ export const createDomain: API.OperationMethod<
   CreateDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<CreateDomainInput>,
-  output: __S(5409, __c169, 1) as any as S.Schema<CreateDomainOutput>,
+  input: __S(5440, __c170, 0) as any as S.Schema<CreateDomainInput>,
+  output: __S(5441, __c170, 1) as any as S.Schema<CreateDomainOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8167,8 +8169,8 @@ export const createDomainUnit: API.OperationMethod<
   CreateDomainUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<CreateDomainUnitInput>,
-  output: __S(5473, __c171, 1) as any as S.Schema<CreateDomainUnitOutput>,
+  input: __S(5504, __c172, 0) as any as S.Schema<CreateDomainUnitInput>,
+  output: __S(5505, __c172, 1) as any as S.Schema<CreateDomainUnitOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8205,8 +8207,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<CreateEnvironmentInput>,
-  output: __S(5735, __c179, 7) as any as S.Schema<CreateEnvironmentOutput>,
+  input: __S(5568, __c174, 0) as any as S.Schema<CreateEnvironmentInput>,
+  output: __S(5767, __c180, 7) as any as S.Schema<CreateEnvironmentOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8243,8 +8245,8 @@ export const createEnvironmentAction: API.OperationMethod<
   CreateEnvironmentActionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<CreateEnvironmentActionInput>,
-  output: __S(5794, __c181, 2) as any as S.Schema<CreateEnvironmentActionOutput>,
+  input: __S(5792, __c181, 0) as any as S.Schema<CreateEnvironmentActionInput>,
+  output: __S(5826, __c182, 2) as any as S.Schema<CreateEnvironmentActionOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8282,8 +8284,8 @@ export const createEnvironmentBlueprint: API.OperationMethod<
   CreateEnvironmentBlueprintError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<CreateEnvironmentBlueprintInput>,
-  output: __S(5856, __c183, 0) as any as S.Schema<CreateEnvironmentBlueprintOutput>,
+  input: __S(5856, __c183, 0) as any as S.Schema<CreateEnvironmentBlueprintInput>,
+  output: __S(5888, __c184, 0) as any as S.Schema<CreateEnvironmentBlueprintOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8322,8 +8324,8 @@ export const createEnvironmentProfile: API.OperationMethod<
   CreateEnvironmentProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<CreateEnvironmentProfileInput>,
-  output: __S(5920, __c185, 0) as any as S.Schema<CreateEnvironmentProfileOutput>,
+  input: __S(5920, __c185, 0) as any as S.Schema<CreateEnvironmentProfileInput>,
+  output: __S(5952, __c186, 0) as any as S.Schema<CreateEnvironmentProfileOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8373,8 +8375,8 @@ export const createFormType: API.OperationMethod<
   CreateFormTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<CreateFormTypeInput>,
-  output: __S(5953, __c186, 1) as any as S.Schema<CreateFormTypeOutput>,
+  input: __S(5984, __c187, 0) as any as S.Schema<CreateFormTypeInput>,
+  output: __S(5985, __c187, 1) as any as S.Schema<CreateFormTypeOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8423,8 +8425,8 @@ export const createGlossary: API.OperationMethod<
   CreateGlossaryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<CreateGlossaryInput>,
-  output: __S(6048, __c189, 0) as any as S.Schema<CreateGlossaryOutput>,
+  input: __S(6048, __c189, 0) as any as S.Schema<CreateGlossaryInput>,
+  output: __S(6080, __c190, 0) as any as S.Schema<CreateGlossaryOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8474,8 +8476,8 @@ export const createGlossaryTerm: API.OperationMethod<
   CreateGlossaryTermError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<CreateGlossaryTermInput>,
-  output: __S(6144, __c192, 0) as any as S.Schema<CreateGlossaryTermOutput>,
+  input: __S(6112, __c191, 0) as any as S.Schema<CreateGlossaryTermInput>,
+  output: __S(6176, __c193, 0) as any as S.Schema<CreateGlossaryTermOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8512,8 +8514,8 @@ export const createGroupProfile: API.OperationMethod<
   CreateGroupProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<CreateGroupProfileInput>,
-  output: __S(6208, __c194, 0) as any as S.Schema<CreateGroupProfileOutput>,
+  input: __S(6208, __c194, 0) as any as S.Schema<CreateGroupProfileInput>,
+  output: __S(6240, __c195, 0) as any as S.Schema<CreateGroupProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -8546,8 +8548,8 @@ export const createListingChangeSet: API.OperationMethod<
   CreateListingChangeSetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<CreateListingChangeSetInput>,
-  output: __S(6241, __c195, 1) as any as S.Schema<CreateListingChangeSetOutput>,
+  input: __S(6272, __c196, 0) as any as S.Schema<CreateListingChangeSetInput>,
+  output: __S(6273, __c196, 1) as any as S.Schema<CreateListingChangeSetOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8586,8 +8588,8 @@ export const createNotebook: API.OperationMethod<
   CreateNotebookError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<CreateNotebookInput>,
-  output: __S(6400, __c200, 0) as any as S.Schema<CreateNotebookOutput>,
+  input: __S(6304, __c197, 0) as any as S.Schema<CreateNotebookInput>,
+  output: __S(6432, __c201, 0) as any as S.Schema<CreateNotebookOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8626,8 +8628,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6434, __c201, 2) as any as S.Schema<CreateProjectInput>,
-  output: __S(6504, __c203, 8) as any as S.Schema<CreateProjectOutput>,
+  input: __S(6466, __c202, 2) as any as S.Schema<CreateProjectInput>,
+  output: __S(6536, __c204, 8) as any as S.Schema<CreateProjectOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8664,7 +8666,7 @@ export const createProjectMembership: API.OperationMethod<
   CreateProjectMembershipError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<CreateProjectMembershipInput>,
+  input: __S(6592, __c206, 0) as any as S.Schema<CreateProjectMembershipInput>,
   output: __S(768, __c24, 0) as any as S.Schema<CreateProjectMembershipOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -8698,8 +8700,8 @@ export const createProjectProfile: API.OperationMethod<
   CreateProjectProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<CreateProjectProfileInput>,
-  output: __S(6632, __c207, 8) as any as S.Schema<CreateProjectProfileOutput>,
+  input: __S(6624, __c207, 0) as any as S.Schema<CreateProjectProfileInput>,
+  output: __S(6664, __c208, 8) as any as S.Schema<CreateProjectProfileOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8738,8 +8740,8 @@ export const createRule: API.OperationMethod<
   CreateRuleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<CreateRuleInput>,
-  output: __S(6657, __c208, 1) as any as S.Schema<CreateRuleOutput>,
+  input: __S(6688, __c209, 0) as any as S.Schema<CreateRuleInput>,
+  output: __S(6689, __c209, 1) as any as S.Schema<CreateRuleOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8777,8 +8779,8 @@ export const createSubscriptionGrant: API.OperationMethod<
   CreateSubscriptionGrantError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6756, __c211, 4) as any as S.Schema<CreateSubscriptionGrantInput>,
-  output: __S(6821, __c213, 5) as any as S.Schema<CreateSubscriptionGrantOutput>,
+  input: __S(6788, __c212, 4) as any as S.Schema<CreateSubscriptionGrantInput>,
+  output: __S(6853, __c214, 5) as any as S.Schema<CreateSubscriptionGrantOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8816,7 +8818,7 @@ export const createSubscriptionRequest: API.OperationMethod<
   CreateSubscriptionRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6851, __c214, 3) as any as S.Schema<CreateSubscriptionRequestInput>,
+  input: __S(6883, __c215, 3) as any as S.Schema<CreateSubscriptionRequestInput>,
   output: __S(320, __c10, 0) as any as S.Schema<CreateSubscriptionRequestOutput>,
   errors: [
     ConflictException,
@@ -8855,8 +8857,8 @@ export const createSubscriptionTarget: API.OperationMethod<
   CreateSubscriptionTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<CreateSubscriptionTargetInput>,
-  output: __S(6914, __c216, 2) as any as S.Schema<CreateSubscriptionTargetOutput>,
+  input: __S(6912, __c216, 0) as any as S.Schema<CreateSubscriptionTargetInput>,
+  output: __S(6946, __c217, 2) as any as S.Schema<CreateSubscriptionTargetOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -8892,8 +8894,8 @@ export const createUserProfile: API.OperationMethod<
   CreateUserProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<CreateUserProfileInput>,
-  output: __S(6976, __c218, 0) as any as S.Schema<CreateUserProfileOutput>,
+  input: __S(6976, __c218, 0) as any as S.Schema<CreateUserProfileInput>,
+  output: __S(7008, __c219, 0) as any as S.Schema<CreateUserProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -8924,7 +8926,7 @@ export const deleteAccountPool: API.OperationMethod<
   DeleteAccountPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<DeleteAccountPoolInput>,
+  input: __S(7040, __c220, 0) as any as S.Schema<DeleteAccountPoolInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteAccountPoolOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -8967,7 +8969,7 @@ export const deleteAsset: API.OperationMethod<
   DeleteAssetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<DeleteAssetInput>,
+  input: __S(7072, __c221, 0) as any as S.Schema<DeleteAssetInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteAssetOutput>,
   errors: [
     ConflictException,
@@ -9013,7 +9015,7 @@ export const deleteAssetFilter: API.OperationMethod<
   DeleteAssetFilterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<DeleteAssetFilterInput>,
+  input: __S(7104, __c222, 0) as any as S.Schema<DeleteAssetFilterInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteAssetFilterResponse>,
   errors: [
     ConflictException,
@@ -9061,7 +9063,7 @@ export const deleteAssetType: API.OperationMethod<
   DeleteAssetTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<DeleteAssetTypeInput>,
+  input: __S(7136, __c223, 0) as any as S.Schema<DeleteAssetTypeInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteAssetTypeOutput>,
   errors: [
     ConflictException,
@@ -9098,8 +9100,8 @@ export const deleteConnection: API.OperationMethod<
   DeleteConnectionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<DeleteConnectionInput>,
-  output: __S(7137, __c223, 1) as any as S.Schema<DeleteConnectionOutput>,
+  input: __S(7168, __c224, 0) as any as S.Schema<DeleteConnectionInput>,
+  output: __S(7169, __c224, 1) as any as S.Schema<DeleteConnectionOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -9135,7 +9137,7 @@ export const deleteDataExportConfiguration: API.OperationMethod<
   DeleteDataExportConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<DeleteDataExportConfigurationInput>,
+  input: __S(7200, __c225, 0) as any as S.Schema<DeleteDataExportConfigurationInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteDataExportConfigurationOutput>,
   errors: [
     ConflictException,
@@ -9181,7 +9183,7 @@ export const deleteDataProduct: API.OperationMethod<
   DeleteDataProductError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<DeleteDataProductInput>,
+  input: __S(7232, __c226, 0) as any as S.Schema<DeleteDataProductInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteDataProductOutput>,
   errors: [
     ConflictException,
@@ -9220,8 +9222,8 @@ export const deleteDataSource: API.OperationMethod<
   DeleteDataSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<DeleteDataSourceInput>,
-  output: __S(7233, __c226, 1) as any as S.Schema<DeleteDataSourceOutput>,
+  input: __S(7264, __c227, 0) as any as S.Schema<DeleteDataSourceInput>,
+  output: __S(7265, __c227, 1) as any as S.Schema<DeleteDataSourceOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -9259,7 +9261,7 @@ export const deleteDesignation: API.OperationMethod<
   DeleteDesignationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<DeleteDesignationInput>,
+  input: __S(7328, __c229, 0) as any as S.Schema<DeleteDesignationInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteDesignationOutput>,
   errors: [
     ConflictException,
@@ -9297,8 +9299,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<DeleteDomainInput>,
-  output: __S(7329, __c229, 1) as any as S.Schema<DeleteDomainOutput>,
+  input: __S(7360, __c230, 0) as any as S.Schema<DeleteDomainInput>,
+  output: __S(7361, __c230, 1) as any as S.Schema<DeleteDomainOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -9335,7 +9337,7 @@ export const deleteDomainUnit: API.OperationMethod<
   DeleteDomainUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<DeleteDomainUnitInput>,
+  input: __S(7392, __c231, 0) as any as S.Schema<DeleteDomainUnitInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteDomainUnitOutput>,
   errors: [
     ConflictException,
@@ -9372,7 +9374,7 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<DeleteEnvironmentInput>,
+  input: __S(7424, __c232, 0) as any as S.Schema<DeleteEnvironmentInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9405,7 +9407,7 @@ export const deleteEnvironmentAction: API.OperationMethod<
   DeleteEnvironmentActionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<DeleteEnvironmentActionInput>,
+  input: __S(7456, __c233, 0) as any as S.Schema<DeleteEnvironmentActionInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentActionResponse>,
   errors: [
     ConflictException,
@@ -9443,7 +9445,7 @@ export const deleteEnvironmentBlueprint: API.OperationMethod<
   DeleteEnvironmentBlueprintError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<DeleteEnvironmentBlueprintInput>,
+  input: __S(7488, __c234, 0) as any as S.Schema<DeleteEnvironmentBlueprintInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentBlueprintResponse>,
   errors: [
     ConflictException,
@@ -9481,7 +9483,7 @@ export const deleteEnvironmentBlueprintConfiguration: API.OperationMethod<
   DeleteEnvironmentBlueprintConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<DeleteEnvironmentBlueprintConfigurationInput>,
+  input: __S(7520, __c235, 0) as any as S.Schema<DeleteEnvironmentBlueprintConfigurationInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentBlueprintConfigurationOutput>,
   errors: [
     InternalServerException,
@@ -9518,7 +9520,7 @@ export const deleteEnvironmentProfile: API.OperationMethod<
   DeleteEnvironmentProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<DeleteEnvironmentProfileInput>,
+  input: __S(7552, __c236, 0) as any as S.Schema<DeleteEnvironmentProfileInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteEnvironmentProfileResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9563,7 +9565,7 @@ export const deleteFormType: API.OperationMethod<
   DeleteFormTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<DeleteFormTypeInput>,
+  input: __S(7584, __c237, 0) as any as S.Schema<DeleteFormTypeInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteFormTypeOutput>,
   errors: [
     ConflictException,
@@ -9613,7 +9615,7 @@ export const deleteGlossary: API.OperationMethod<
   DeleteGlossaryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<DeleteGlossaryInput>,
+  input: __S(7616, __c238, 0) as any as S.Schema<DeleteGlossaryInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteGlossaryOutput>,
   errors: [
     ConflictException,
@@ -9661,7 +9663,7 @@ export const deleteGlossaryTerm: API.OperationMethod<
   DeleteGlossaryTermError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<DeleteGlossaryTermInput>,
+  input: __S(7648, __c239, 0) as any as S.Schema<DeleteGlossaryTermInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteGlossaryTermOutput>,
   errors: [
     ConflictException,
@@ -9698,8 +9700,8 @@ export const deleteLineageEvent: API.OperationMethod<
   DeleteLineageEventError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<DeleteLineageEventInput>,
-  output: __S(7649, __c239, 1) as any as S.Schema<DeleteLineageEventOutput>,
+  input: __S(7680, __c240, 0) as any as S.Schema<DeleteLineageEventInput>,
+  output: __S(7681, __c240, 1) as any as S.Schema<DeleteLineageEventOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -9731,7 +9733,7 @@ export const deleteListing: API.OperationMethod<
   DeleteListingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<DeleteListingInput>,
+  input: __S(7712, __c241, 0) as any as S.Schema<DeleteListingInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteListingOutput>,
   errors: [
     ConflictException,
@@ -9768,7 +9770,7 @@ export const deleteNotebook: API.OperationMethod<
   DeleteNotebookError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<DeleteNotebookInput>,
+  input: __S(7744, __c242, 0) as any as S.Schema<DeleteNotebookInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteNotebookOutput>,
   errors: [ConflictException, InternalServerException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9800,7 +9802,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<DeleteProjectInput>,
+  input: __S(7776, __c243, 0) as any as S.Schema<DeleteProjectInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteProjectOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9833,7 +9835,7 @@ export const deleteProjectMembership: API.OperationMethod<
   DeleteProjectMembershipError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<DeleteProjectMembershipInput>,
+  input: __S(7808, __c244, 0) as any as S.Schema<DeleteProjectMembershipInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteProjectMembershipOutput>,
   errors: [
     InternalServerException,
@@ -9870,7 +9872,7 @@ export const deleteProjectProfile: API.OperationMethod<
   DeleteProjectProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<DeleteProjectProfileInput>,
+  input: __S(7840, __c245, 0) as any as S.Schema<DeleteProjectProfileInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteProjectProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -9903,7 +9905,7 @@ export const deleteRule: API.OperationMethod<
   DeleteRuleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<DeleteRuleInput>,
+  input: __S(7872, __c246, 0) as any as S.Schema<DeleteRuleInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteRuleOutput>,
   errors: [
     ConflictException,
@@ -9941,8 +9943,8 @@ export const deleteSubscriptionGrant: API.OperationMethod<
   DeleteSubscriptionGrantError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<DeleteSubscriptionGrantInput>,
-  output: __S(6821, __c213, 5) as any as S.Schema<DeleteSubscriptionGrantOutput>,
+  input: __S(7904, __c247, 0) as any as S.Schema<DeleteSubscriptionGrantInput>,
+  output: __S(6853, __c214, 5) as any as S.Schema<DeleteSubscriptionGrantOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -9979,7 +9981,7 @@ export const deleteSubscriptionRequest: API.OperationMethod<
   DeleteSubscriptionRequestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<DeleteSubscriptionRequestInput>,
+  input: __S(7936, __c248, 0) as any as S.Schema<DeleteSubscriptionRequestInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteSubscriptionRequestResponse>,
   errors: [
     ConflictException,
@@ -10017,7 +10019,7 @@ export const deleteSubscriptionTarget: API.OperationMethod<
   DeleteSubscriptionTargetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<DeleteSubscriptionTargetInput>,
+  input: __S(7968, __c249, 0) as any as S.Schema<DeleteSubscriptionTargetInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteSubscriptionTargetResponse>,
   errors: [
     ConflictException,
@@ -10054,7 +10056,7 @@ export const deleteTimeSeriesDataPoints: API.OperationMethod<
   DeleteTimeSeriesDataPointsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<DeleteTimeSeriesDataPointsInput>,
+  input: __S(8000, __c250, 0) as any as S.Schema<DeleteTimeSeriesDataPointsInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DeleteTimeSeriesDataPointsOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10087,7 +10089,7 @@ export const disassociateEnvironmentRole: API.OperationMethod<
   DisassociateEnvironmentRoleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<DisassociateEnvironmentRoleInput>,
+  input: __S(8032, __c251, 0) as any as S.Schema<DisassociateEnvironmentRoleInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DisassociateEnvironmentRoleOutput>,
   errors: [
     ConflictException,
@@ -10125,7 +10127,7 @@ export const disassociateGovernedTerms: API.OperationMethod<
   DisassociateGovernedTermsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<DisassociateGovernedTermsInput>,
+  input: __S(8064, __c252, 0) as any as S.Schema<DisassociateGovernedTermsInput>,
   output: __S(768, __c24, 0) as any as S.Schema<DisassociateGovernedTermsOutput>,
   errors: [
     ConflictException,
@@ -10162,7 +10164,7 @@ export const getAccountPool: API.OperationMethod<
   GetAccountPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<GetAccountPoolInput>,
+  input: __S(8096, __c253, 0) as any as S.Schema<GetAccountPoolInput>,
   output: __S(4066, __c127, 2) as any as S.Schema<GetAccountPoolOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10204,8 +10206,8 @@ export const getAsset: API.OperationMethod<
   GetAssetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<GetAssetInput>,
-  output: __S(8097, __c253, 1) as any as S.Schema<GetAssetOutput>,
+  input: __S(8128, __c254, 0) as any as S.Schema<GetAssetInput>,
+  output: __S(8129, __c254, 1) as any as S.Schema<GetAssetOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10244,7 +10246,7 @@ export const getAssetFilter: API.OperationMethod<
   GetAssetFilterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<GetAssetFilterInput>,
+  input: __S(8192, __c256, 0) as any as S.Schema<GetAssetFilterInput>,
   output: __S(4745, __c148, 9) as any as S.Schema<GetAssetFilterOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -10286,8 +10288,8 @@ export const getAssetType: API.OperationMethod<
   GetAssetTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<GetAssetTypeInput>,
-  output: __S(8224, __c257, 0) as any as S.Schema<GetAssetTypeOutput>,
+  input: __S(8224, __c257, 0) as any as S.Schema<GetAssetTypeInput>,
+  output: __S(8256, __c258, 0) as any as S.Schema<GetAssetTypeOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10318,8 +10320,8 @@ export const getConnection: API.OperationMethod<
   GetConnectionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<GetConnectionInput>,
-  output: __S(8257, __c258, 1) as any as S.Schema<GetConnectionOutput>,
+  input: __S(8288, __c259, 0) as any as S.Schema<GetConnectionInput>,
+  output: __S(8289, __c259, 1) as any as S.Schema<GetConnectionOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10350,8 +10352,8 @@ export const getDataExportConfiguration: API.OperationMethod<
   GetDataExportConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<GetDataExportConfigurationInput>,
-  output: __S(8321, __c260, 1) as any as S.Schema<GetDataExportConfigurationOutput>,
+  input: __S(8352, __c261, 0) as any as S.Schema<GetDataExportConfigurationInput>,
+  output: __S(8353, __c261, 1) as any as S.Schema<GetDataExportConfigurationOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10390,8 +10392,8 @@ export const getDataProduct: API.OperationMethod<
   GetDataProductError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<GetDataProductInput>,
-  output: __S(5090, __c159, 2) as any as S.Schema<GetDataProductOutput>,
+  input: __S(8416, __c263, 0) as any as S.Schema<GetDataProductInput>,
+  output: __S(5122, __c160, 2) as any as S.Schema<GetDataProductOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10424,8 +10426,8 @@ export const getDataSource: API.OperationMethod<
   GetDataSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<GetDataSourceInput>,
-  output: __S(8417, __c263, 1) as any as S.Schema<GetDataSourceOutput>,
+  input: __S(8448, __c264, 0) as any as S.Schema<GetDataSourceInput>,
+  output: __S(8449, __c264, 1) as any as S.Schema<GetDataSourceOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -10464,8 +10466,8 @@ export const getDataSourceRun: API.OperationMethod<
   GetDataSourceRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<GetDataSourceRunInput>,
-  output: __S(8449, __c264, 1) as any as S.Schema<GetDataSourceRunOutput>,
+  input: __S(8480, __c265, 0) as any as S.Schema<GetDataSourceRunInput>,
+  output: __S(8481, __c265, 1) as any as S.Schema<GetDataSourceRunOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -10502,8 +10504,8 @@ export const getDesignation: API.OperationMethod<
   GetDesignationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<GetDesignationInput>,
-  output: __S(5376, __c168, 0) as any as S.Schema<GetDesignationOutput>,
+  input: __S(8672, __c271, 0) as any as S.Schema<GetDesignationInput>,
+  output: __S(5408, __c169, 0) as any as S.Schema<GetDesignationOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10535,8 +10537,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<GetDomainInput>,
-  output: __S(8676, __c271, 4) as any as S.Schema<GetDomainOutput>,
+  input: __S(8704, __c272, 0) as any as S.Schema<GetDomainInput>,
+  output: __S(8708, __c272, 4) as any as S.Schema<GetDomainOutput>,
   errors: [
     InternalServerException,
     ResourceNotFoundException,
@@ -10572,8 +10574,8 @@ export const getDomainUnit: API.OperationMethod<
   GetDomainUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<GetDomainUnitInput>,
-  output: __S(8705, __c272, 1) as any as S.Schema<GetDomainUnitOutput>,
+  input: __S(8736, __c273, 0) as any as S.Schema<GetDomainUnitInput>,
+  output: __S(8737, __c273, 1) as any as S.Schema<GetDomainUnitOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10604,8 +10606,8 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<GetEnvironmentInput>,
-  output: __S(5735, __c179, 7) as any as S.Schema<GetEnvironmentOutput>,
+  input: __S(8768, __c274, 0) as any as S.Schema<GetEnvironmentInput>,
+  output: __S(5767, __c180, 7) as any as S.Schema<GetEnvironmentOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10636,8 +10638,8 @@ export const getEnvironmentAction: API.OperationMethod<
   GetEnvironmentActionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<GetEnvironmentActionInput>,
-  output: __S(5794, __c181, 2) as any as S.Schema<GetEnvironmentActionOutput>,
+  input: __S(8800, __c275, 0) as any as S.Schema<GetEnvironmentActionInput>,
+  output: __S(5826, __c182, 2) as any as S.Schema<GetEnvironmentActionOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10668,8 +10670,8 @@ export const getEnvironmentBlueprint: API.OperationMethod<
   GetEnvironmentBlueprintError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<GetEnvironmentBlueprintInput>,
-  output: __S(5856, __c183, 0) as any as S.Schema<GetEnvironmentBlueprintOutput>,
+  input: __S(8832, __c276, 0) as any as S.Schema<GetEnvironmentBlueprintInput>,
+  output: __S(5888, __c184, 0) as any as S.Schema<GetEnvironmentBlueprintOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10700,8 +10702,8 @@ export const getEnvironmentBlueprintConfiguration: API.OperationMethod<
   GetEnvironmentBlueprintConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8832, __c276, 0) as any as S.Schema<GetEnvironmentBlueprintConfigurationInput>,
-  output: __S(8870, __c277, 6) as any as S.Schema<GetEnvironmentBlueprintConfigurationOutput>,
+  input: __S(8864, __c277, 0) as any as S.Schema<GetEnvironmentBlueprintConfigurationInput>,
+  output: __S(8902, __c278, 6) as any as S.Schema<GetEnvironmentBlueprintConfigurationOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10732,8 +10734,8 @@ export const getEnvironmentCredentials: API.OperationMethod<
   GetEnvironmentCredentialsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<GetEnvironmentCredentialsInput>,
-  output: __S(8288, __c259, 0) as any as S.Schema<GetEnvironmentCredentialsOutput>,
+  input: __S(8928, __c279, 0) as any as S.Schema<GetEnvironmentCredentialsInput>,
+  output: __S(8320, __c260, 0) as any as S.Schema<GetEnvironmentCredentialsOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10764,8 +10766,8 @@ export const getEnvironmentProfile: API.OperationMethod<
   GetEnvironmentProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<GetEnvironmentProfileInput>,
-  output: __S(5920, __c185, 0) as any as S.Schema<GetEnvironmentProfileOutput>,
+  input: __S(8960, __c280, 0) as any as S.Schema<GetEnvironmentProfileInput>,
+  output: __S(5952, __c186, 0) as any as S.Schema<GetEnvironmentProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10812,8 +10814,8 @@ export const getFormType: API.OperationMethod<
   GetFormTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<GetFormTypeInput>,
-  output: __S(8961, __c280, 1) as any as S.Schema<GetFormTypeOutput>,
+  input: __S(8992, __c281, 0) as any as S.Schema<GetFormTypeInput>,
+  output: __S(8993, __c281, 1) as any as S.Schema<GetFormTypeOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -10923,7 +10925,7 @@ export const getGroupProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetGroupProfileInput>,
-  output: __S(6208, __c194, 0) as any as S.Schema<GetGroupProfileOutput>,
+  output: __S(6240, __c195, 0) as any as S.Schema<GetGroupProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -11161,7 +11163,7 @@ export const getNotebook: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<GetNotebookInput>,
-  output: __S(6400, __c200, 0) as any as S.Schema<GetNotebookOutput>,
+  output: __S(6432, __c201, 0) as any as S.Schema<GetNotebookOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -11257,7 +11259,7 @@ export const getProject: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<GetProjectInput>,
-  output: __S(6504, __c203, 8) as any as S.Schema<GetProjectOutput>,
+  output: __S(6536, __c204, 8) as any as S.Schema<GetProjectOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -11289,7 +11291,7 @@ export const getProjectProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<GetProjectProfileInput>,
-  output: __S(6632, __c207, 8) as any as S.Schema<GetProjectProfileOutput>,
+  output: __S(6664, __c208, 8) as any as S.Schema<GetProjectProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -11385,7 +11387,7 @@ export const getSubscriptionGrant: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<GetSubscriptionGrantInput>,
-  output: __S(6821, __c213, 5) as any as S.Schema<GetSubscriptionGrantOutput>,
+  output: __S(6853, __c214, 5) as any as S.Schema<GetSubscriptionGrantOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -11449,7 +11451,7 @@ export const getSubscriptionTarget: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<GetSubscriptionTargetInput>,
-  output: __S(6914, __c216, 2) as any as S.Schema<GetSubscriptionTargetOutput>,
+  output: __S(6946, __c217, 2) as any as S.Schema<GetSubscriptionTargetOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -11513,7 +11515,7 @@ export const getUserProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<GetUserProfileInput>,
-  output: __S(6976, __c218, 0) as any as S.Schema<GetUserProfileOutput>,
+  output: __S(7008, __c219, 0) as any as S.Schema<GetUserProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -13126,7 +13128,7 @@ export const putEnvironmentBlueprintConfiguration: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2818, __c88, 2) as any as S.Schema<PutEnvironmentBlueprintConfigurationInput>,
-  output: __S(8870, __c277, 6) as any as S.Schema<PutEnvironmentBlueprintConfigurationOutput>,
+  output: __S(8902, __c278, 6) as any as S.Schema<PutEnvironmentBlueprintConfigurationOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14184,7 +14186,7 @@ export const updateDesignation: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3872, __c121, 0) as any as S.Schema<UpdateDesignationInput>,
-  output: __S(5376, __c168, 0) as any as S.Schema<UpdateDesignationOutput>,
+  output: __S(5408, __c169, 0) as any as S.Schema<UpdateDesignationOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14300,7 +14302,7 @@ export const updateEnvironment: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3968, __c124, 0) as any as S.Schema<UpdateEnvironmentInput>,
-  output: __S(5735, __c179, 7) as any as S.Schema<UpdateEnvironmentOutput>,
+  output: __S(5767, __c180, 7) as any as S.Schema<UpdateEnvironmentOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14338,7 +14340,7 @@ export const updateEnvironmentAction: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4096, __c128, 0) as any as S.Schema<UpdateEnvironmentActionInput>,
-  output: __S(5794, __c181, 2) as any as S.Schema<UpdateEnvironmentActionOutput>,
+  output: __S(5826, __c182, 2) as any as S.Schema<UpdateEnvironmentActionOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14377,7 +14379,7 @@ export const updateEnvironmentBlueprint: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4128, __c129, 0) as any as S.Schema<UpdateEnvironmentBlueprintInput>,
-  output: __S(5856, __c183, 0) as any as S.Schema<UpdateEnvironmentBlueprintOutput>,
+  output: __S(5888, __c184, 0) as any as S.Schema<UpdateEnvironmentBlueprintOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14417,7 +14419,7 @@ export const updateEnvironmentProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4160, __c130, 0) as any as S.Schema<UpdateEnvironmentProfileInput>,
-  output: __S(5920, __c185, 0) as any as S.Schema<UpdateEnvironmentProfileOutput>,
+  output: __S(5952, __c186, 0) as any as S.Schema<UpdateEnvironmentProfileOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14466,7 +14468,7 @@ export const updateGlossary: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4192, __c131, 0) as any as S.Schema<UpdateGlossaryInput>,
-  output: __S(6048, __c189, 0) as any as S.Schema<UpdateGlossaryOutput>,
+  output: __S(6080, __c190, 0) as any as S.Schema<UpdateGlossaryOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14514,7 +14516,7 @@ export const updateGlossaryTerm: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4224, __c132, 0) as any as S.Schema<UpdateGlossaryTermInput>,
-  output: __S(6144, __c192, 0) as any as S.Schema<UpdateGlossaryTermOutput>,
+  output: __S(6176, __c193, 0) as any as S.Schema<UpdateGlossaryTermOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14551,7 +14553,7 @@ export const updateGroupProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4256, __c133, 0) as any as S.Schema<UpdateGroupProfileInput>,
-  output: __S(6208, __c194, 0) as any as S.Schema<UpdateGroupProfileOutput>,
+  output: __S(6240, __c195, 0) as any as S.Schema<UpdateGroupProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -14584,7 +14586,7 @@ export const updateNotebook: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4288, __c134, 0) as any as S.Schema<UpdateNotebookInput>,
-  output: __S(6400, __c200, 0) as any as S.Schema<UpdateNotebookOutput>,
+  output: __S(6432, __c201, 0) as any as S.Schema<UpdateNotebookOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14623,7 +14625,7 @@ export const updateProject: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4320, __c135, 0) as any as S.Schema<UpdateProjectInput>,
-  output: __S(6504, __c203, 8) as any as S.Schema<UpdateProjectOutput>,
+  output: __S(6536, __c204, 8) as any as S.Schema<UpdateProjectOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14663,7 +14665,7 @@ export const updateProjectProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4352, __c136, 0) as any as S.Schema<UpdateProjectProfileInput>,
-  output: __S(6632, __c207, 8) as any as S.Schema<UpdateProjectProfileOutput>,
+  output: __S(6664, __c208, 8) as any as S.Schema<UpdateProjectProfileOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14780,7 +14782,7 @@ export const updateSubscriptionGrantStatus: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4576, __c143, 0) as any as S.Schema<UpdateSubscriptionGrantStatusInput>,
-  output: __S(6821, __c213, 5) as any as S.Schema<UpdateSubscriptionGrantStatusOutput>,
+  output: __S(6853, __c214, 5) as any as S.Schema<UpdateSubscriptionGrantStatusOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14856,7 +14858,7 @@ export const updateSubscriptionTarget: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4640, __c145, 0) as any as S.Schema<UpdateSubscriptionTargetInput>,
-  output: __S(6914, __c216, 2) as any as S.Schema<UpdateSubscriptionTargetOutput>,
+  output: __S(6946, __c217, 2) as any as S.Schema<UpdateSubscriptionTargetOutput>,
   errors: [
     ConflictException,
     InternalServerException,
@@ -14893,7 +14895,7 @@ export const updateUserProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4672, __c146, 0) as any as S.Schema<UpdateUserProfileInput>,
-  output: __S(6976, __c218, 0) as any as S.Schema<UpdateUserProfileOutput>,
+  output: __S(7008, __c219, 0) as any as S.Schema<UpdateUserProfileOutput>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -15210,7 +15212,7 @@ function __c12(j: number): any {
           name: SensitiveString,
           shortDescription: S.optional(SensitiveString),
           longDescription: S.optional(SensitiveString),
-          termRelations: S.optional(__S(6112, __c191, 0)),
+          termRelations: S.optional(__S(6144, __c192, 0)),
           status: S.String,
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
@@ -15309,7 +15311,7 @@ function __c15(j: number): any {
           runMode: S.optional(S.String),
           details: S.optional(__S(483, __c15, 3)),
           status: S.optional(S.String),
-          error: S.optional(__S(6304, __c197, 0)),
+          error: S.optional(__S(6336, __c198, 0)),
           createdBy: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           startTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -15653,7 +15655,7 @@ function __c26(j: number): any {
           fileFormat: S.String,
           status: S.String,
           outputLocation: S.optional(__S(834, __c26, 2)),
-          error: S.optional(__S(6304, __c197, 0)),
+          error: S.optional(__S(6336, __c198, 0)),
           completedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
@@ -15728,17 +15730,17 @@ function __c29(j: number): any {
           notebookId: S.String,
           scheduleId: S.optional(S.String),
           status: S.String,
-          cellOrder: S.optional(__S(6337, __c198, 1)),
-          metadata: S.optional(__S(6336, __c198, 0)),
-          parameters: S.optional(__S(4960, __c155, 0)),
+          cellOrder: S.optional(__S(6368, __c199, 0)),
+          metadata: S.optional(__S(4992, __c156, 0)),
+          parameters: S.optional(__S(4992, __c156, 0)),
           computeConfiguration: S.optional(__S(928, __c29, 0)),
           networkConfiguration: S.optional(__S(929, __c29, 1)),
           timeoutConfiguration: S.optional(__S(930, __c29, 2)),
-          environmentConfiguration: S.optional(__S(6339, __c198, 3)),
+          environmentConfiguration: S.optional(__S(6370, __c199, 2)),
           storageConfiguration: S.optional(__S(931, __c29, 3)),
           notificationConfiguration: S.optional(__S(932, __c29, 4)),
           triggerSource: S.optional(__S(896, __c28, 0)),
-          error: S.optional(__S(6304, __c197, 0)),
+          error: S.optional(__S(6336, __c198, 0)),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -15818,10 +15820,10 @@ function __c32(j: number): any {
           revision: S.String,
           name: SensitiveString,
           ruleType: S.String,
-          target: __S(6689, __c209, 1),
+          target: __S(6721, __c210, 1),
           action: S.String,
-          scope: __S(6692, __c209, 4),
-          detail: __S(6724, __c210, 4),
+          scope: __S(6724, __c210, 4),
+          detail: __S(6756, __c211, 4),
           targetType: S.optional(S.String),
           description: S.optional(SensitiveString),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
@@ -16300,15 +16302,15 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configurations: S.optional(__S(4994, __c156, 2)),
+          configurations: S.optional(__S(5026, __c157, 2)),
           connectionId: S.String,
           domainId: S.String,
           domainUnitId: S.String,
           environmentId: S.optional(S.String),
           name: S.String,
-          physicalEndpoints: __S(5015, __c156, 23),
+          physicalEndpoints: __S(5047, __c157, 23),
           projectId: S.optional(S.String),
-          props: S.optional(__S(5028, __c157, 4)),
+          props: S.optional(__S(5060, __c158, 4)),
           type: S.String,
           scope: S.optional(S.String),
         }),
@@ -16404,7 +16406,7 @@ function __c49(j: number): any {
           projectId: S.String,
           dataAssetId: S.optional(S.String),
           technicalDescription: S.optional(SensitiveString),
-          errorMessage: S.optional(__S(5280, __c165, 0)),
+          errorMessage: S.optional(__S(5312, __c166, 0)),
           lineageSummary: S.optional(__S(1569, __c49, 1)),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -16450,13 +16452,13 @@ function __c50(j: number): any {
           type: S.String,
           status: S.String,
           projectId: S.String,
-          runStatisticsForAssets: S.optional(__S(8512, __c266, 0)),
-          errorMessage: S.optional(__S(5280, __c165, 0)),
+          runStatisticsForAssets: S.optional(__S(8544, __c267, 0)),
+          errorMessage: S.optional(__S(5312, __c166, 0)),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           startedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           stoppedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          lineageSummary: S.optional(__S(8480, __c265, 0)),
+          lineageSummary: S.optional(__S(8512, __c266, 0)),
         }),
       ).annotate({ identifier: "DataSourceRunSummary" });
     case 2:
@@ -16503,10 +16505,10 @@ function __c51(j: number): any {
           type: S.String,
           status: S.String,
           enableSetting: S.optional(S.String),
-          schedule: S.optional(__S(5216, __c163, 0)),
+          schedule: S.optional(__S(5248, __c164, 0)),
           lastRunStatus: S.optional(S.String),
           lastRunAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          lastRunErrorMessage: S.optional(__S(5280, __c165, 0)),
+          lastRunErrorMessage: S.optional(__S(5312, __c166, 0)),
           lastRunAssetCount: S.optional(S.Number),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -16677,7 +16679,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ListEntityOwnersInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ owners: __S(5507, __c172, 3), nextToken: S.optional(S.String) }),
+        S.Struct({ owners: __S(5539, __c173, 3), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListEntityOwnersOutput" });
   }
 }
@@ -16705,7 +16707,7 @@ function __c57(j: number): any {
         ),
       ).annotate({ identifier: "ListEnvironmentActionsInput" });
     case 1:
-      return S.Array(__S(5794, __c181, 2));
+      return S.Array(__S(5826, __c182, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: S.optional(__S(1825, __c57, 1)), nextToken: S.optional(S.String) }),
@@ -16735,7 +16737,7 @@ function __c58(j: number): any {
         ),
       ).annotate({ identifier: "ListEnvironmentBlueprintConfigurationsInput" });
     case 1:
-      return S.Array(__S(8870, __c277, 6));
+      return S.Array(__S(8902, __c278, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: S.optional(__S(1857, __c58, 1)), nextToken: S.optional(S.String) }),
@@ -16770,7 +16772,7 @@ function __c59(j: number): any {
           name: S.String,
           description: S.optional(SensitiveString),
           provider: S.String,
-          provisioningProperties: __S(5601, __c175, 1),
+          provisioningProperties: __S(5633, __c176, 1),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           blueprintCategory: S.optional(S.String),
@@ -16927,7 +16929,7 @@ function __c62(j: number): any {
           runId: S.optional(S.String),
           runMode: S.optional(S.String),
           status: S.optional(S.String),
-          error: S.optional(__S(6304, __c197, 0)),
+          error: S.optional(__S(6336, __c198, 0)),
           createdBy: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           startTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -17468,7 +17470,7 @@ function __c73(j: number): any {
           name: SensitiveString,
           description: S.optional(SensitiveString),
           projectStatus: S.optional(S.String),
-          failureReasons: S.optional(__S(6465, __c202, 1)),
+          failureReasons: S.optional(__S(6497, __c203, 1)),
           createdBy: S.String,
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -17568,9 +17570,9 @@ function __c76(j: number): any {
           ruleType: S.optional(S.String),
           name: S.optional(SensitiveString),
           targetType: S.optional(S.String),
-          target: S.optional(__S(6689, __c209, 1)),
+          target: S.optional(__S(6721, __c210, 1)),
           action: S.optional(S.String),
-          scope: S.optional(__S(6692, __c209, 4)),
+          scope: S.optional(__S(6724, __c210, 4)),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastUpdatedBy: S.optional(S.String),
         }),
@@ -17614,7 +17616,7 @@ function __c77(j: number): any {
         ),
       ).annotate({ identifier: "ListSubscriptionGrantsInput" });
     case 1:
-      return S.Array(__S(6821, __c213, 5));
+      return S.Array(__S(6853, __c214, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: __S(2465, __c77, 1), nextToken: S.optional(S.String) }),
@@ -17754,7 +17756,7 @@ function __c80(j: number): any {
         ),
       ).annotate({ identifier: "ListSubscriptionTargetsInput" });
     case 1:
-      return S.Array(__S(6914, __c216, 2));
+      return S.Array(__S(6946, __c217, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: __S(2561, __c80, 1), nextToken: S.optional(S.String) }),
@@ -17903,7 +17905,7 @@ function __c85(j: number): any {
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           enableExport: S.Boolean,
-          encryptionConfiguration: S.optional(__S(8352, __c261, 0)),
+          encryptionConfiguration: S.optional(__S(8384, __c262, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -17971,10 +17973,10 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          formName: S.String,
-          typeIdentifier: S.optional(S.String),
-          typeRevision: S.optional(S.String),
-          content: S.optional(S.String),
+          formName: SensitiveString,
+          typeIdentifier: S.optional(SensitiveString),
+          typeRevision: S.optional(SensitiveString),
+          content: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "FormInput" });
     case 1:
@@ -18005,11 +18007,11 @@ function __c88(j: number): any {
           manageAccessRoleArn: S.optional(S.String),
           environmentRolePermissionBoundary: S.optional(S.String),
           enabledRegions: __S(32, __c1, 0),
-          regionalParameters: S.optional(__S(8864, __c277, 0)),
+          regionalParameters: S.optional(__S(8896, __c278, 0)),
           resourceConfigurations: S.optional(__S(2817, __c88, 1)),
           allowUserProvidedConfigurations: S.optional(S.Boolean),
           globalParameters: S.optional(__S(4960, __c155, 0)),
-          provisioningConfigurations: S.optional(__S(8869, __c277, 5)),
+          provisioningConfigurations: S.optional(__S(8901, __c278, 5)),
         }).pipe(
           T.all(
             T.Http({
@@ -18154,7 +18156,7 @@ function __c91(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           revision: S.optional(S.String).pipe(T.HttpQuery("revision")),
-          rejectRule: S.optional(__S(8608, __c269, 0)),
+          rejectRule: S.optional(__S(8640, __c270, 0)),
           rejectChoices: S.optional(__S(2914, __c91, 2)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -18336,7 +18338,7 @@ function __c96(j: number): any {
           shortDescription: S.optional(SensitiveString),
           usageRestrictions: S.optional(__S(96, __c3, 0)),
           longDescription: S.optional(SensitiveString),
-          termRelations: S.optional(__S(6112, __c191, 0)),
+          termRelations: S.optional(__S(6144, __c192, 0)),
           status: S.String,
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
@@ -18469,7 +18471,7 @@ function __c99(j: number): any {
         ),
       ).annotate({ identifier: "SearchGroupProfilesInput" });
     case 1:
-      return S.Array(__S(6208, __c194, 0));
+      return S.Array(__S(6240, __c195, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: S.optional(__S(3169, __c99, 1)), nextToken: S.optional(S.String) }),
@@ -18648,7 +18650,7 @@ function __c102(j: number): any {
           domainId: S.String,
           name: SensitiveString,
           revision: S.String,
-          model: S.optional(__S(5984, __c187, 0)),
+          model: S.optional(__S(6016, __c188, 0)),
           status: S.optional(S.String),
           owningProjectId: S.optional(S.String),
           originDomainId: S.optional(S.String),
@@ -18656,7 +18658,7 @@ function __c102(j: number): any {
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
           description: S.optional(SensitiveString),
-          imports: S.optional(__S(8993, __c281, 1)),
+          imports: S.optional(__S(9025, __c282, 1)),
         }),
       ).annotate({ identifier: "FormTypeData" });
     case 2:
@@ -18675,7 +18677,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "LineageNodeTypeItem" });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ assetTypeItem: __S(8224, __c257, 0) }),
+        /*@__PURE__*/ S.Struct({ assetTypeItem: __S(8256, __c258, 0) }),
         /*@__PURE__*/ S.Struct({ formTypeItem: __S(3265, __c102, 1) }),
         /*@__PURE__*/ S.Struct({ lineageNodeTypeItem: __S(3266, __c102, 2) }),
       ]);
@@ -18713,7 +18715,7 @@ function __c103(j: number): any {
         ),
       ).annotate({ identifier: "SearchUserProfilesInput" });
     case 1:
-      return S.Array(__S(6976, __c218, 0));
+      return S.Array(__S(7008, __c219, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ items: S.optional(__S(3297, __c103, 1)), nextToken: S.optional(S.String) }),
@@ -18752,8 +18754,8 @@ function __c104(j: number): any {
           status: S.String,
           type: S.String,
           dataSourceConfigurationSnapshot: S.optional(S.String),
-          runStatisticsForAssets: S.optional(__S(8512, __c266, 0)),
-          errorMessage: S.optional(__S(5280, __c165, 0)),
+          runStatisticsForAssets: S.optional(__S(8544, __c267, 0)),
+          errorMessage: S.optional(__S(5312, __c166, 0)),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           startedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -18909,8 +18911,8 @@ function __c109(j: number): any {
           timeoutConfiguration: S.optional(__S(930, __c29, 2)),
           notificationConfiguration: S.optional(__S(932, __c29, 4)),
           triggerSource: S.optional(__S(896, __c28, 0)),
-          metadata: S.optional(__S(6336, __c198, 0)),
-          parameters: S.optional(__S(4960, __c155, 0)),
+          metadata: S.optional(__S(4992, __c156, 0)),
+          parameters: S.optional(__S(4992, __c156, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -18933,7 +18935,7 @@ function __c110(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           owningProjectIdentifier: S.String,
           sourceLocation: __S(3459, __c108, 3),
-          gitMetadata: S.optional(__S(6368, __c199, 0)),
+          gitMetadata: S.optional(__S(6400, __c200, 0)),
           notebookId: S.optional(S.String),
           name: S.optional(SensitiveString),
           description: S.optional(SensitiveString),
@@ -18957,7 +18959,7 @@ function __c110(j: number): any {
           domainId: S.optional(S.String),
           owningProjectId: S.optional(S.String),
           sourceLocation: S.optional(__S(3459, __c108, 3)),
-          gitMetadata: S.optional(__S(6368, __c199, 0)),
+          gitMetadata: S.optional(__S(6400, __c200, 0)),
           name: S.optional(SensitiveString),
           description: S.optional(SensitiveString),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -19154,7 +19156,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UpdateAssetOwnerInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ id: S.String, revision: S.String, ownershipTransfer: __S(8128, __c254, 0) }),
+        S.Struct({ id: S.String, revision: S.String, ownershipTransfer: __S(8160, __c255, 0) }),
       ).annotate({ identifier: "UpdateAssetOwnerOutput" });
   }
 }
@@ -19164,7 +19166,7 @@ function __c119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           oAuth2GrantType: S.optional(S.String),
-          oAuth2ClientApplication: S.optional(__S(4997, __c156, 5)),
+          oAuth2ClientApplication: S.optional(__S(5029, __c157, 5)),
           tokenUrl: S.optional(S.String),
           tokenUrlParametersMap: S.optional(__S(4960, __c155, 0)),
         }),
@@ -19211,27 +19213,27 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GitPropertiesPatch" });
     case 7:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ athenaProperties: __S(4995, __c156, 3) }),
+        /*@__PURE__*/ S.Struct({ athenaProperties: __S(5027, __c157, 3) }),
         /*@__PURE__*/ S.Struct({ glueProperties: __S(3811, __c119, 3) }),
-        /*@__PURE__*/ S.Struct({ iamProperties: __S(5011, __c156, 19) }),
+        /*@__PURE__*/ S.Struct({ iamProperties: __S(5043, __c157, 19) }),
         /*@__PURE__*/ S.Struct({ redshiftProperties: __S(4898, __c153, 2) }),
         /*@__PURE__*/ S.Struct({ sparkEmrProperties: __S(4899, __c153, 3) }),
         /*@__PURE__*/ S.Struct({ s3Properties: __S(4900, __c153, 4) }),
         /*@__PURE__*/ S.Struct({ snowflakeProperties: __S(3812, __c119, 4) }),
-        /*@__PURE__*/ S.Struct({ amazonQProperties: __S(5008, __c156, 16) }),
-        /*@__PURE__*/ S.Struct({ mlflowProperties: __S(5009, __c156, 17) }),
-        /*@__PURE__*/ S.Struct({ lakehouseProperties: __S(5011, __c156, 19) }),
+        /*@__PURE__*/ S.Struct({ amazonQProperties: __S(5040, __c157, 16) }),
+        /*@__PURE__*/ S.Struct({ mlflowProperties: __S(5041, __c157, 17) }),
+        /*@__PURE__*/ S.Struct({ lakehouseProperties: __S(5043, __c157, 19) }),
         /*@__PURE__*/ S.Struct({ vpcProperties: __S(3813, __c119, 5) }),
         /*@__PURE__*/ S.Struct({ gitProperties: __S(3814, __c119, 6) }),
       ]);
     case 8:
       return S.suspend(() =>
         S.Struct({
-          configurations: S.optional(__S(4994, __c156, 2)),
+          configurations: S.optional(__S(5026, __c157, 2)),
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           description: S.optional(SensitiveString),
-          awsLocation: S.optional(__S(4992, __c156, 0)),
+          awsLocation: S.optional(__S(5024, __c157, 0)),
           props: S.optional(__S(3815, __c119, 7)),
         }).pipe(
           T.all(
@@ -19250,16 +19252,16 @@ function __c119(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          configurations: S.optional(__S(4994, __c156, 2)),
+          configurations: S.optional(__S(5026, __c157, 2)),
           connectionId: S.String,
           description: S.optional(SensitiveString),
           domainId: S.String,
           domainUnitId: S.String,
           environmentId: S.optional(S.String),
           name: S.String,
-          physicalEndpoints: __S(5015, __c156, 23),
+          physicalEndpoints: __S(5047, __c157, 23),
           projectId: S.optional(S.String),
-          props: S.optional(__S(5028, __c157, 4)),
+          props: S.optional(__S(5060, __c158, 4)),
           type: S.String,
           scope: S.optional(S.String),
         }),
@@ -19278,9 +19280,9 @@ function __c120(j: number): any {
           enableSetting: S.optional(S.String),
           publishOnImport: S.optional(S.Boolean),
           assetFormsInput: S.optional(__S(2785, __c87, 1)),
-          schedule: S.optional(__S(5216, __c163, 0)),
-          configuration: S.optional(__S(5187, __c162, 3)),
-          recommendation: S.optional(__S(5312, __c166, 0)),
+          schedule: S.optional(__S(5248, __c164, 0)),
+          configuration: S.optional(__S(5219, __c163, 3)),
+          recommendation: S.optional(__S(5344, __c167, 0)),
           retainPermissionsOnRevokeFailure: S.optional(S.Boolean),
         }).pipe(
           T.all(
@@ -19308,19 +19310,19 @@ function __c120(j: number): any {
           projectId: S.String,
           environmentId: S.optional(S.String),
           connectionId: S.optional(S.String),
-          configuration: S.optional(__S(5259, __c164, 11)),
-          recommendation: S.optional(__S(5312, __c166, 0)),
+          configuration: S.optional(__S(5291, __c165, 11)),
+          recommendation: S.optional(__S(5344, __c167, 0)),
           enableSetting: S.optional(S.String),
           publishOnImport: S.optional(S.Boolean),
           assetFormsOutput: S.optional(__S(65, __c2, 1)),
-          schedule: S.optional(__S(5216, __c163, 0)),
+          schedule: S.optional(__S(5248, __c164, 0)),
           lastRunStatus: S.optional(S.String),
           lastRunAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          lastRunErrorMessage: S.optional(__S(5280, __c165, 0)),
-          errorMessage: S.optional(__S(5280, __c165, 0)),
+          lastRunErrorMessage: S.optional(__S(5312, __c166, 0)),
+          errorMessage: S.optional(__S(5312, __c166, 0)),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          selfGrantStatus: S.optional(__S(7267, __c227, 3)),
+          selfGrantStatus: S.optional(__S(7299, __c228, 3)),
           retainPermissionsOnRevokeFailure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateDataSourceOutput" });
@@ -19360,7 +19362,7 @@ function __c122(j: number): any {
         S.Struct({
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           description: S.optional(S.String),
-          singleSignOn: S.optional(__S(5440, __c170, 0)),
+          singleSignOn: S.optional(__S(5472, __c171, 0)),
           domainExecutionRole: S.optional(S.String),
           serviceRole: S.optional(S.String),
           name: S.optional(S.String),
@@ -19382,7 +19384,7 @@ function __c122(j: number): any {
           id: S.String,
           rootDomainUnitId: S.optional(S.String),
           description: S.optional(S.String),
-          singleSignOn: S.optional(__S(5440, __c170, 0)),
+          singleSignOn: S.optional(__S(5472, __c171, 0)),
           domainExecutionRole: S.optional(S.String),
           serviceRole: S.optional(S.String),
           name: S.optional(S.String),
@@ -19420,7 +19422,7 @@ function __c123(j: number): any {
           id: S.String,
           domainId: S.String,
           name: SensitiveString,
-          owners: __S(5507, __c172, 3),
+          owners: __S(5539, __c173, 3),
           description: S.optional(SensitiveString),
           parentDomainUnitId: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -19442,7 +19444,7 @@ function __c124(j: number): any {
           description: S.optional(S.String),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
           blueprintVersion: S.optional(S.String),
-          userParameters: S.optional(__S(5665, __c177, 1)),
+          userParameters: S.optional(__S(5697, __c178, 1)),
           environmentConfigurationName: S.optional(SensitiveString),
         }).pipe(
           T.all(
@@ -19534,7 +19536,7 @@ function __c128(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           environmentIdentifier: S.String.pipe(T.HttpLabel("environmentIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
-          parameters: S.optional(__S(5793, __c181, 1)),
+          parameters: S.optional(__S(5825, __c182, 1)),
           name: S.optional(S.String),
           description: S.optional(S.String),
         }).pipe(
@@ -19561,8 +19563,8 @@ function __c129(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           description: S.optional(S.String),
-          provisioningProperties: S.optional(__S(5601, __c175, 1)),
-          userParameters: S.optional(__S(5569, __c174, 1)),
+          provisioningProperties: S.optional(__S(5633, __c176, 1)),
+          userParameters: S.optional(__S(5601, __c175, 1)),
           blueprintCategory: S.optional(S.String),
         }).pipe(
           T.all(
@@ -19589,7 +19591,7 @@ function __c130(j: number): any {
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           name: S.optional(SensitiveString),
           description: S.optional(S.String),
-          userParameters: S.optional(__S(5665, __c177, 1)),
+          userParameters: S.optional(__S(5697, __c178, 1)),
           awsAccountId: S.optional(S.String),
           awsAccountRegion: S.optional(S.String),
         }).pipe(
@@ -19646,7 +19648,7 @@ function __c132(j: number): any {
           name: S.optional(SensitiveString),
           shortDescription: S.optional(SensitiveString),
           longDescription: S.optional(SensitiveString),
-          termRelations: S.optional(__S(6112, __c191, 0)),
+          termRelations: S.optional(__S(6144, __c192, 0)),
           status: S.optional(S.String),
         }).pipe(
           T.all(
@@ -19698,11 +19700,11 @@ function __c134(j: number): any {
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
           name: S.optional(SensitiveString),
-          cellOrder: S.optional(__S(6337, __c198, 1)),
+          cellOrder: S.optional(__S(6368, __c199, 0)),
           type: S.optional(S.String),
-          metadata: S.optional(__S(6336, __c198, 0)),
-          parameters: S.optional(__S(4960, __c155, 0)),
-          environmentConfiguration: S.optional(__S(6339, __c198, 3)),
+          metadata: S.optional(__S(4992, __c156, 0)),
+          parameters: S.optional(__S(4992, __c156, 0)),
+          environmentConfiguration: S.optional(__S(6370, __c199, 2)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -19732,8 +19734,8 @@ function __c135(j: number): any {
           resourceTags: S.optional(__S(4960, __c155, 0)),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
           domainUnitId: S.optional(S.String),
-          environmentDeploymentDetails: S.optional(__S(6503, __c203, 7)),
-          userParameters: S.optional(__S(6498, __c203, 2)),
+          environmentDeploymentDetails: S.optional(__S(6535, __c204, 7)),
+          userParameters: S.optional(__S(6530, __c204, 2)),
           projectProfileVersion: S.optional(S.String),
           projectProfileAction: S.optional(S.String),
         }).pipe(
@@ -19762,10 +19764,10 @@ function __c136(j: number): any {
           name: S.optional(SensitiveString),
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
-          projectResourceTags: S.optional(__S(6625, __c207, 1)),
+          projectResourceTags: S.optional(__S(6657, __c208, 1)),
           allowCustomProjectResourceTags: S.optional(S.Boolean),
           projectResourceTagsDescription: S.optional(SensitiveString),
-          environmentConfigurations: S.optional(__S(6631, __c207, 7)),
+          environmentConfigurations: S.optional(__S(6663, __c208, 7)),
           domainUnitIdentifier: S.optional(S.String),
         }).pipe(
           T.all(
@@ -19908,8 +19910,8 @@ function __c142(j: number): any {
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           name: S.optional(SensitiveString),
           description: S.optional(SensitiveString),
-          scope: S.optional(__S(6692, __c209, 4)),
-          detail: S.optional(__S(6724, __c210, 4)),
+          scope: S.optional(__S(6724, __c210, 4)),
+          detail: S.optional(__S(6756, __c211, 4)),
           includeChildDomainUnits: S.optional(S.Boolean),
         }).pipe(
           T.all(
@@ -19929,10 +19931,10 @@ function __c142(j: number): any {
           revision: S.String,
           name: SensitiveString,
           ruleType: S.String,
-          target: __S(6689, __c209, 1),
+          target: __S(6721, __c210, 1),
           action: S.String,
-          scope: __S(6692, __c209, 4),
-          detail: __S(6724, __c210, 4),
+          scope: __S(6724, __c210, 4),
+          detail: __S(6756, __c211, 4),
           description: S.optional(SensitiveString),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
@@ -19951,7 +19953,7 @@ function __c143(j: number): any {
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           assetIdentifier: S.String.pipe(T.HttpLabel("assetIdentifier")),
           status: S.String,
-          failureCause: S.optional(__S(6818, __c213, 2)),
+          failureCause: S.optional(__S(6850, __c214, 2)),
           targetName: S.optional(S.String),
         }).pipe(
           T.all(
@@ -20004,7 +20006,7 @@ function __c145(j: number): any {
           name: S.optional(SensitiveString),
           authorizedPrincipals: S.optional(__S(32, __c1, 0)),
           applicableAssetTypes: S.optional(__S(32, __c1, 0)),
-          subscriptionTargetConfig: S.optional(__S(6913, __c216, 1)),
+          subscriptionTargetConfig: S.optional(__S(6945, __c217, 1)),
           manageAccessRole: S.optional(S.String),
           provider: S.optional(S.String),
           subscriptionGrantCreationMode: S.optional(S.String),
@@ -20255,18 +20257,18 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authenticationType: S.optional(S.String),
-          oAuth2Properties: S.optional(__S(5000, __c156, 8)),
+          oAuth2Properties: S.optional(__S(5032, __c157, 8)),
           secretArn: S.optional(S.String),
           kmsKeyArn: S.optional(S.String),
           basicAuthenticationCredentials: S.optional(__S(4896, __c153, 0)),
-          customAuthenticationCredentials: S.optional(__S(4960, __c155, 0)),
+          customAuthenticationCredentials: S.optional(__S(4992, __c156, 0)),
         }),
       ).annotate({ identifier: "AuthenticationConfigurationInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           connectionProperties: S.optional(__S(4960, __c155, 0)),
-          physicalConnectionRequirements: S.optional(__S(4996, __c156, 4)),
+          physicalConnectionRequirements: S.optional(__S(5028, __c157, 4)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           connectionType: S.optional(S.String),
@@ -20291,7 +20293,7 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connectionProperties: S.optional(__S(4960, __c155, 0)),
-          physicalConnectionRequirements: S.optional(__S(4996, __c156, 4)),
+          physicalConnectionRequirements: S.optional(__S(5028, __c157, 4)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           validateCredentials: S.optional(S.Boolean),
@@ -20307,7 +20309,7 @@ function __c152(j: number): any {
         S.Struct({
           connectivityProperties: S.optional(__S(4868, __c152, 4)),
           snowflakeRole: S.String,
-          identityMapping: __S(5007, __c156, 15),
+          identityMapping: __S(5039, __c157, 15),
           lineageSync: S.optional(__S(4901, __c153, 5)),
         }),
       ).annotate({ identifier: "SnowflakePropertiesInput" });
@@ -20325,29 +20327,29 @@ function __c152(j: number): any {
       ).annotate({ identifier: "GitPropertiesInput" });
     case 8:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ athenaProperties: __S(4995, __c156, 3) }),
+        /*@__PURE__*/ S.Struct({ athenaProperties: __S(5027, __c157, 3) }),
         /*@__PURE__*/ S.Struct({ glueProperties: __S(4866, __c152, 2) }),
         /*@__PURE__*/ S.Struct({ hyperPodProperties: __S(4928, __c154, 0) }),
         /*@__PURE__*/ S.Struct({ iamProperties: __S(4867, __c152, 3) }),
         /*@__PURE__*/ S.Struct({ redshiftProperties: __S(4898, __c153, 2) }),
         /*@__PURE__*/ S.Struct({ sparkEmrProperties: __S(4899, __c153, 3) }),
-        /*@__PURE__*/ S.Struct({ sparkGlueProperties: __S(5006, __c156, 14) }),
+        /*@__PURE__*/ S.Struct({ sparkGlueProperties: __S(5038, __c157, 14) }),
         /*@__PURE__*/ S.Struct({ s3Properties: __S(4900, __c153, 4) }),
         /*@__PURE__*/ S.Struct({ snowflakeProperties: __S(4869, __c152, 5) }),
-        /*@__PURE__*/ S.Struct({ amazonQProperties: __S(5008, __c156, 16) }),
-        /*@__PURE__*/ S.Struct({ mlflowProperties: __S(5009, __c156, 17) }),
-        /*@__PURE__*/ S.Struct({ workflowsMwaaProperties: __S(5010, __c156, 18) }),
+        /*@__PURE__*/ S.Struct({ amazonQProperties: __S(5040, __c157, 16) }),
+        /*@__PURE__*/ S.Struct({ mlflowProperties: __S(5041, __c157, 17) }),
+        /*@__PURE__*/ S.Struct({ workflowsMwaaProperties: __S(5042, __c157, 18) }),
         /*@__PURE__*/ S.Struct({ workflowsServerlessProperties: __S(768, __c24, 0) }),
-        /*@__PURE__*/ S.Struct({ lakehouseProperties: __S(5011, __c156, 19) }),
+        /*@__PURE__*/ S.Struct({ lakehouseProperties: __S(5043, __c157, 19) }),
         /*@__PURE__*/ S.Struct({ vpcProperties: __S(4870, __c152, 6) }),
         /*@__PURE__*/ S.Struct({ gitProperties: __S(4871, __c152, 7) }),
       ]);
     case 9:
       return S.suspend(() =>
         S.Struct({
-          awsLocation: S.optional(__S(4992, __c156, 0)),
+          awsLocation: S.optional(__S(5024, __c157, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          configurations: S.optional(__S(4994, __c156, 2)),
+          configurations: S.optional(__S(5026, __c157, 2)),
           description: S.optional(SensitiveString),
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           environmentIdentifier: S.optional(S.String),
@@ -20370,15 +20372,15 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connectionId: S.String,
-          configurations: S.optional(__S(4994, __c156, 2)),
+          configurations: S.optional(__S(5026, __c157, 2)),
           description: S.optional(SensitiveString),
           domainId: S.String,
           domainUnitId: S.String,
           environmentId: S.optional(S.String),
           name: S.String,
-          physicalEndpoints: __S(5015, __c156, 23),
+          physicalEndpoints: __S(5047, __c157, 23),
           projectId: S.optional(S.String),
-          props: S.optional(__S(5028, __c157, 4)),
+          props: S.optional(__S(5060, __c158, 4)),
           type: S.String,
           scope: S.optional(S.String),
         }),
@@ -20389,20 +20391,20 @@ function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ userName: S.optional(S.String), password: S.optional(S.String) }),
+        S.Struct({ userName: S.optional(SensitiveString), password: S.optional(SensitiveString) }),
       ).annotate({ identifier: "BasicAuthenticationCredentials" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ enabled: S.optional(S.Boolean), schedule: S.optional(__S(5004, __c156, 12)) }),
+        S.Struct({ enabled: S.optional(S.Boolean), schedule: S.optional(__S(5036, __c157, 12)) }),
       ).annotate({ identifier: "RedshiftLineageSyncConfigurationInput" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          storage: S.optional(__S(5001, __c156, 9)),
+          storage: S.optional(__S(5033, __c157, 9)),
           databaseName: S.optional(S.String),
           host: S.optional(S.String),
           port: S.optional(S.Number),
-          credentials: S.optional(__S(5003, __c156, 11)),
+          credentials: S.optional(__S(5035, __c157, 11)),
           lineageSync: S.optional(__S(4897, __c153, 1)),
         }),
       ).annotate({ identifier: "RedshiftPropertiesInput" });
@@ -20454,6 +20456,12 @@ function __c155(j: number): any {
 function __c156(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+  }
+}
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           accessRole: S.optional(S.String),
@@ -20470,7 +20478,7 @@ function __c156(j: number): any {
         }),
       ).annotate({ identifier: "Configuration" });
     case 2:
-      return S.Array(__S(4993, __c156, 1));
+      return S.Array(__S(5025, __c157, 1));
     case 3:
       return S.suspend(() => S.Struct({ workgroupName: S.optional(S.String) })).annotate({
         identifier: "AthenaPropertiesInput",
@@ -20498,21 +20506,21 @@ function __c156(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          userManagedClientApplicationClientSecret: S.optional(S.String),
-          accessToken: S.optional(S.String),
-          refreshToken: S.optional(S.String),
-          jwtToken: S.optional(S.String),
+          userManagedClientApplicationClientSecret: S.optional(SensitiveString),
+          accessToken: S.optional(SensitiveString),
+          refreshToken: S.optional(SensitiveString),
+          jwtToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "GlueOAuth2Credentials" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           oAuth2GrantType: S.optional(S.String),
-          oAuth2ClientApplication: S.optional(__S(4997, __c156, 5)),
+          oAuth2ClientApplication: S.optional(__S(5029, __c157, 5)),
           tokenUrl: S.optional(S.String),
           tokenUrlParametersMap: S.optional(__S(4960, __c155, 0)),
-          authorizationCodeProperties: S.optional(__S(4998, __c156, 6)),
-          oAuth2Credentials: S.optional(__S(4999, __c156, 7)),
+          authorizationCodeProperties: S.optional(__S(5030, __c157, 6)),
+          oAuth2Credentials: S.optional(__S(5031, __c157, 7)),
         }),
       ).annotate({ identifier: "OAuth2Properties" });
     case 9:
@@ -20521,13 +20529,13 @@ function __c156(j: number): any {
         /*@__PURE__*/ S.Struct({ workgroupName: S.String }),
       ]);
     case 10:
-      return S.suspend(() => S.Struct({ password: SensitiveString, username: S.String })).annotate({
-        identifier: "UsernamePassword",
-      });
+      return S.suspend(() =>
+        S.Struct({ password: SensitiveString, username: SensitiveString }),
+      ).annotate({ identifier: "UsernamePassword" });
     case 11:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ secretArn: S.String }),
-        /*@__PURE__*/ S.Struct({ usernamePassword: __S(5002, __c156, 10) }),
+        /*@__PURE__*/ S.Struct({ secretArn: SensitiveString }),
+        /*@__PURE__*/ S.Struct({ usernamePassword: __S(5034, __c157, 10) }),
       ]);
     case 12:
       return S.suspend(() => S.Struct({ schedule: S.optional(S.String) })).annotate({
@@ -20540,7 +20548,7 @@ function __c156(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          additionalArgs: S.optional(__S(5005, __c156, 13)),
+          additionalArgs: S.optional(__S(5037, __c157, 13)),
           glueConnectionName: S.optional(S.String),
           glueConnectionNames: S.optional(__S(32, __c1, 0)),
           glueVersion: S.optional(S.String),
@@ -20580,7 +20588,7 @@ function __c156(j: number): any {
         S.Struct({
           authenticationType: S.optional(S.String),
           secretArn: S.optional(S.String),
-          oAuth2Properties: S.optional(__S(5000, __c156, 8)),
+          oAuth2Properties: S.optional(__S(5032, __c157, 8)),
         }),
       ).annotate({ identifier: "AuthenticationConfiguration" });
     case 21:
@@ -20594,14 +20602,14 @@ function __c156(j: number): any {
           sparkProperties: S.optional(__S(4960, __c155, 0)),
           athenaProperties: S.optional(__S(4960, __c155, 0)),
           pythonProperties: S.optional(__S(4960, __c155, 0)),
-          physicalConnectionRequirements: S.optional(__S(4996, __c156, 4)),
+          physicalConnectionRequirements: S.optional(__S(5028, __c157, 4)),
           creationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastUpdatedTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastUpdatedBy: S.optional(S.String),
           status: S.optional(S.String),
           statusReason: S.optional(S.String),
           lastConnectionValidationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          authenticationConfiguration: S.optional(__S(5012, __c156, 20)),
+          authenticationConfiguration: S.optional(__S(5044, __c157, 20)),
           connectionSchemaVersion: S.optional(S.Number),
           compatibleComputeEnvironments: S.optional(__S(96, __c3, 0)),
         }),
@@ -20609,10 +20617,10 @@ function __c156(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          awsLocation: S.optional(__S(4992, __c156, 0)),
+          awsLocation: S.optional(__S(5024, __c157, 0)),
           glueConnectionName: S.optional(S.String),
           glueConnectionNames: S.optional(__S(32, __c1, 0)),
-          glueConnection: S.optional(__S(5013, __c156, 21)),
+          glueConnection: S.optional(__S(5045, __c157, 21)),
           enableTrustedIdentityPropagation: S.optional(S.Boolean),
           host: S.optional(S.String),
           port: S.optional(S.Number),
@@ -20621,7 +20629,7 @@ function __c156(j: number): any {
         }),
       ).annotate({ identifier: "PhysicalEndpoint" });
     case 23:
-      return S.Array(__S(5014, __c156, 22));
+      return S.Array(__S(5046, __c157, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({ status: S.optional(S.String), errorMessage: S.optional(S.String) }),
@@ -20646,32 +20654,32 @@ function __c156(j: number): any {
         S.Struct({
           lineageJobId: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          schedule: S.optional(__S(5004, __c156, 12)),
+          schedule: S.optional(__S(5036, __c157, 12)),
         }),
       ).annotate({ identifier: "RedshiftLineageSyncConfigurationOutput" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          storage: S.optional(__S(5001, __c156, 9)),
-          credentials: S.optional(__S(5003, __c156, 11)),
+          storage: S.optional(__S(5033, __c157, 9)),
+          credentials: S.optional(__S(5035, __c157, 11)),
           isProvisionedSecret: S.optional(S.Boolean),
           jdbcIamUrl: S.optional(S.String),
           jdbcUrl: S.optional(S.String),
           redshiftTempDir: S.optional(S.String),
-          lineageSync: S.optional(__S(5019, __c156, 27)),
+          lineageSync: S.optional(__S(5051, __c157, 27)),
           status: S.optional(S.String),
           databaseName: S.optional(S.String),
         }),
       ).annotate({ identifier: "RedshiftPropertiesOutput" });
     case 29:
       return S.suspend(() =>
-        S.Struct({ id: S.optional(S.String), token: S.optional(S.String) }),
+        S.Struct({ id: S.optional(SensitiveString), token: S.optional(SensitiveString) }),
       ).annotate({ identifier: "ManagedEndpointCredentials" });
     case 30:
       return S.suspend(() =>
         S.Struct({
           computeArn: S.optional(S.String),
-          credentials: S.optional(__S(5002, __c156, 10)),
+          credentials: S.optional(__S(5034, __c157, 10)),
           credentialsExpiration: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           governanceType: S.optional(S.String),
           instanceProfileArn: S.optional(S.String),
@@ -20683,7 +20691,7 @@ function __c156(j: number): any {
           trustedCertificatesS3Uri: S.optional(S.String),
           certificateData: S.optional(S.String),
           managedEndpointArn: S.optional(S.String),
-          managedEndpointCredentials: S.optional(__S(5021, __c156, 29)),
+          managedEndpointCredentials: S.optional(__S(5053, __c157, 29)),
         }),
       ).annotate({ identifier: "SparkEmrPropertiesOutput" });
     case 31:
@@ -20698,7 +20706,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "S3PropertiesOutput" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20713,8 +20721,8 @@ function __c157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           snowflakeRole: S.String,
-          identityMapping: __S(5007, __c156, 15),
-          lineageSync: __S(5024, __c157, 0),
+          identityMapping: __S(5039, __c157, 15),
+          lineageSync: __S(5056, __c158, 0),
           status: S.String,
           errorMessage: S.optional(S.String),
         }),
@@ -20741,26 +20749,26 @@ function __c157(j: number): any {
       ).annotate({ identifier: "GitPropertiesOutput" });
     case 4:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ athenaProperties: __S(4995, __c156, 3) }),
-        /*@__PURE__*/ S.Struct({ glueProperties: __S(5016, __c156, 24) }),
-        /*@__PURE__*/ S.Struct({ hyperPodProperties: __S(5017, __c156, 25) }),
-        /*@__PURE__*/ S.Struct({ iamProperties: __S(5018, __c156, 26) }),
-        /*@__PURE__*/ S.Struct({ redshiftProperties: __S(5020, __c156, 28) }),
-        /*@__PURE__*/ S.Struct({ sparkEmrProperties: __S(5022, __c156, 30) }),
-        /*@__PURE__*/ S.Struct({ sparkGlueProperties: __S(5006, __c156, 14) }),
-        /*@__PURE__*/ S.Struct({ s3Properties: __S(5023, __c156, 31) }),
-        /*@__PURE__*/ S.Struct({ snowflakeProperties: __S(5025, __c157, 1) }),
-        /*@__PURE__*/ S.Struct({ amazonQProperties: __S(5008, __c156, 16) }),
-        /*@__PURE__*/ S.Struct({ mlflowProperties: __S(5009, __c156, 17) }),
-        /*@__PURE__*/ S.Struct({ workflowsMwaaProperties: __S(5010, __c156, 18) }),
+        /*@__PURE__*/ S.Struct({ athenaProperties: __S(5027, __c157, 3) }),
+        /*@__PURE__*/ S.Struct({ glueProperties: __S(5048, __c157, 24) }),
+        /*@__PURE__*/ S.Struct({ hyperPodProperties: __S(5049, __c157, 25) }),
+        /*@__PURE__*/ S.Struct({ iamProperties: __S(5050, __c157, 26) }),
+        /*@__PURE__*/ S.Struct({ redshiftProperties: __S(5052, __c157, 28) }),
+        /*@__PURE__*/ S.Struct({ sparkEmrProperties: __S(5054, __c157, 30) }),
+        /*@__PURE__*/ S.Struct({ sparkGlueProperties: __S(5038, __c157, 14) }),
+        /*@__PURE__*/ S.Struct({ s3Properties: __S(5055, __c157, 31) }),
+        /*@__PURE__*/ S.Struct({ snowflakeProperties: __S(5057, __c158, 1) }),
+        /*@__PURE__*/ S.Struct({ amazonQProperties: __S(5040, __c157, 16) }),
+        /*@__PURE__*/ S.Struct({ mlflowProperties: __S(5041, __c157, 17) }),
+        /*@__PURE__*/ S.Struct({ workflowsMwaaProperties: __S(5042, __c157, 18) }),
         /*@__PURE__*/ S.Struct({ workflowsServerlessProperties: __S(768, __c24, 0) }),
-        /*@__PURE__*/ S.Struct({ lakehouseProperties: __S(5011, __c156, 19) }),
-        /*@__PURE__*/ S.Struct({ vpcProperties: __S(5026, __c157, 2) }),
-        /*@__PURE__*/ S.Struct({ gitProperties: __S(5027, __c157, 3) }),
+        /*@__PURE__*/ S.Struct({ lakehouseProperties: __S(5043, __c157, 19) }),
+        /*@__PURE__*/ S.Struct({ vpcProperties: __S(5058, __c158, 2) }),
+        /*@__PURE__*/ S.Struct({ gitProperties: __S(5059, __c158, 3) }),
       ]);
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20771,7 +20779,7 @@ function __c158(j: number): any {
           description: S.optional(SensitiveString),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
           formsInput: S.optional(__S(2785, __c87, 1)),
-          items: S.optional(__S(5089, __c159, 1)),
+          items: S.optional(__S(5121, __c160, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -20786,7 +20794,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "CreateDataProductInput" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20798,7 +20806,7 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "DataProductItem" });
     case 1:
-      return S.Array(__S(5088, __c159, 0));
+      return S.Array(__S(5120, __c160, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20810,7 +20818,7 @@ function __c159(j: number): any {
           status: S.String,
           description: S.optional(SensitiveString),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
-          items: S.optional(__S(5089, __c159, 1)),
+          items: S.optional(__S(5121, __c160, 1)),
           formsOutput: S.optional(__S(65, __c2, 1)),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
@@ -20820,7 +20828,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "CreateDataProductOutput" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20830,7 +20838,7 @@ function __c160(j: number): any {
           name: SensitiveString,
           description: S.optional(SensitiveString),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
-          items: S.optional(__S(5089, __c159, 1)),
+          items: S.optional(__S(5121, __c160, 1)),
           formsInput: S.optional(__S(2785, __c87, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -20849,7 +20857,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "CreateDataProductRevisionInput" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20861,10 +20869,10 @@ function __c161(j: number): any {
           environmentIdentifier: S.optional(S.String),
           connectionIdentifier: S.optional(S.String),
           type: S.String,
-          configuration: S.optional(__S(5187, __c162, 3)),
-          recommendation: S.optional(__S(5312, __c166, 0)),
+          configuration: S.optional(__S(5219, __c163, 3)),
+          recommendation: S.optional(__S(5344, __c167, 0)),
           enableSetting: S.optional(S.String),
-          schedule: S.optional(__S(5216, __c163, 0)),
+          schedule: S.optional(__S(5248, __c164, 0)),
           publishOnImport: S.optional(S.Boolean),
           assetFormsInput: S.optional(__S(2785, __c87, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -20891,29 +20899,29 @@ function __c161(j: number): any {
           projectId: S.String,
           environmentId: S.optional(S.String),
           connectionId: S.optional(S.String),
-          configuration: S.optional(__S(5259, __c164, 11)),
-          recommendation: S.optional(__S(5312, __c166, 0)),
+          configuration: S.optional(__S(5291, __c165, 11)),
+          recommendation: S.optional(__S(5344, __c167, 0)),
           enableSetting: S.optional(S.String),
           publishOnImport: S.optional(S.Boolean),
           assetFormsOutput: S.optional(__S(65, __c2, 1)),
-          schedule: S.optional(__S(5216, __c163, 0)),
+          schedule: S.optional(__S(5248, __c164, 0)),
           lastRunStatus: S.optional(S.String),
           lastRunAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          lastRunErrorMessage: S.optional(__S(5280, __c165, 0)),
-          errorMessage: S.optional(__S(5280, __c165, 0)),
+          lastRunErrorMessage: S.optional(__S(5312, __c166, 0)),
+          errorMessage: S.optional(__S(5312, __c166, 0)),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "CreateDataSourceOutput" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dataAccessRole: S.optional(S.String),
-          relationalFilterConfigurations: __S(5251, __c164, 3),
+          relationalFilterConfigurations: __S(5283, __c165, 3),
           autoImportDataQualityResult: S.optional(S.Boolean),
           catalogName: S.optional(S.String),
         }),
@@ -20922,49 +20930,49 @@ function __c162(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataAccessRole: S.optional(S.String),
-          relationalFilterConfigurations: __S(5251, __c164, 3),
-          redshiftCredentialConfiguration: S.optional(__S(5252, __c164, 4)),
-          redshiftStorage: S.optional(__S(5254, __c164, 6)),
+          relationalFilterConfigurations: __S(5283, __c165, 3),
+          redshiftCredentialConfiguration: S.optional(__S(5284, __c165, 4)),
+          redshiftStorage: S.optional(__S(5286, __c165, 6)),
         }),
       ).annotate({ identifier: "RedshiftRunConfigurationInput" });
     case 2:
-      return S.suspend(() => S.Struct({ trackingAssets: __S(5255, __c164, 7) })).annotate({
+      return S.suspend(() => S.Struct({ trackingAssets: __S(5287, __c165, 7) })).annotate({
         identifier: "SageMakerRunConfigurationInput",
       });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ glueRunConfiguration: __S(5184, __c162, 0) }),
-        /*@__PURE__*/ S.Struct({ redshiftRunConfiguration: __S(5185, __c162, 1) }),
-        /*@__PURE__*/ S.Struct({ sageMakerRunConfiguration: __S(5186, __c162, 2) }),
+        /*@__PURE__*/ S.Struct({ glueRunConfiguration: __S(5216, __c163, 0) }),
+        /*@__PURE__*/ S.Struct({ redshiftRunConfiguration: __S(5217, __c163, 1) }),
+        /*@__PURE__*/ S.Struct({ sageMakerRunConfiguration: __S(5218, __c163, 2) }),
       ]);
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ timezone: S.optional(S.String), schedule: S.optional(S.String) }),
+        S.Struct({ timezone: S.optional(S.String), schedule: S.optional(SensitiveString) }),
       ).annotate({ identifier: "ScheduleConfiguration" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ type: S.String, expression: S.String })).annotate({
         identifier: "FilterExpression",
       });
     case 1:
-      return S.Array(__S(5248, __c164, 0));
+      return S.Array(__S(5280, __c165, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           databaseName: S.String,
           schemaName: S.optional(S.String),
-          filterExpressions: S.optional(__S(5249, __c164, 1)),
+          filterExpressions: S.optional(__S(5281, __c165, 1)),
         }),
       ).annotate({ identifier: "RelationalFilterConfiguration" });
     case 3:
-      return S.Array(__S(5250, __c164, 2));
+      return S.Array(__S(5282, __c165, 2));
     case 4:
       return S.suspend(() => S.Struct({ secretManagerArn: S.String })).annotate({
         identifier: "RedshiftCredentialConfiguration",
@@ -20976,7 +20984,7 @@ function __c164(j: number): any {
     case 6:
       return S.Union([
         /*@__PURE__*/ S.Struct({ redshiftClusterSource: __S(4928, __c154, 0) }),
-        /*@__PURE__*/ S.Struct({ redshiftServerlessSource: __S(5253, __c164, 5) }),
+        /*@__PURE__*/ S.Struct({ redshiftServerlessSource: __S(5285, __c165, 5) }),
       ]);
     case 7:
       return S.Record(S.String, /*@__PURE__*/ __S(32, __c1, 0).pipe(S.optional));
@@ -20986,7 +20994,7 @@ function __c164(j: number): any {
           accountId: S.optional(S.String),
           region: S.optional(S.String),
           dataAccessRole: S.optional(S.String),
-          relationalFilterConfigurations: __S(5251, __c164, 3),
+          relationalFilterConfigurations: __S(5283, __c165, 3),
           autoImportDataQualityResult: S.optional(S.Boolean),
           catalogName: S.optional(S.String),
         }),
@@ -20997,9 +21005,9 @@ function __c164(j: number): any {
           accountId: S.optional(S.String),
           region: S.optional(S.String),
           dataAccessRole: S.optional(S.String),
-          relationalFilterConfigurations: __S(5251, __c164, 3),
-          redshiftCredentialConfiguration: S.optional(__S(5252, __c164, 4)),
-          redshiftStorage: __S(5254, __c164, 6),
+          relationalFilterConfigurations: __S(5283, __c165, 3),
+          redshiftCredentialConfiguration: S.optional(__S(5284, __c165, 4)),
+          redshiftStorage: __S(5286, __c165, 6),
         }),
       ).annotate({ identifier: "RedshiftRunConfigurationOutput" });
     case 10:
@@ -21007,18 +21015,18 @@ function __c164(j: number): any {
         S.Struct({
           accountId: S.optional(S.String),
           region: S.optional(S.String),
-          trackingAssets: __S(5255, __c164, 7),
+          trackingAssets: __S(5287, __c165, 7),
         }),
       ).annotate({ identifier: "SageMakerRunConfigurationOutput" });
     case 11:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ glueRunConfiguration: __S(5256, __c164, 8) }),
-        /*@__PURE__*/ S.Struct({ redshiftRunConfiguration: __S(5257, __c164, 9) }),
-        /*@__PURE__*/ S.Struct({ sageMakerRunConfiguration: __S(5258, __c164, 10) }),
+        /*@__PURE__*/ S.Struct({ glueRunConfiguration: __S(5288, __c165, 8) }),
+        /*@__PURE__*/ S.Struct({ redshiftRunConfiguration: __S(5289, __c165, 9) }),
+        /*@__PURE__*/ S.Struct({ sageMakerRunConfiguration: __S(5290, __c165, 10) }),
       ]);
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21026,7 +21034,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "DataSourceErrorMessage" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21034,7 +21042,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "RecommendationConfiguration" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21057,7 +21065,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "CreateDesignationInput" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21076,14 +21084,14 @@ function __c168(j: number): any {
       ).annotate({ identifier: "CreateDesignationOutput" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           description: S.optional(S.String),
-          singleSignOn: S.optional(__S(5440, __c170, 0)),
+          singleSignOn: S.optional(__S(5472, __c171, 0)),
           domainExecutionRole: S.optional(S.String),
           kmsKeyIdentifier: S.optional(S.String),
           tags: S.optional(__S(4960, __c155, 0)),
@@ -21101,7 +21109,7 @@ function __c169(j: number): any {
           rootDomainUnitId: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          singleSignOn: S.optional(__S(5440, __c170, 0)),
+          singleSignOn: S.optional(__S(5472, __c171, 0)),
           domainExecutionRole: S.optional(S.String),
           arn: S.optional(S.String),
           kmsKeyIdentifier: S.optional(S.String),
@@ -21114,7 +21122,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "CreateDomainOutput" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21126,7 +21134,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "SingleSignOn" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21155,7 +21163,7 @@ function __c171(j: number): any {
           name: SensitiveString,
           parentDomainUnitId: S.optional(S.String),
           description: S.optional(SensitiveString),
-          owners: __S(5507, __c172, 3),
+          owners: __S(5539, __c173, 3),
           ancestorDomainUnitIds: __S(32, __c1, 0),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
@@ -21163,7 +21171,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "CreateDomainUnitOutput" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ userId: S.optional(S.String) })).annotate({
@@ -21175,14 +21183,14 @@ function __c172(j: number): any {
       });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ user: __S(5504, __c172, 0) }),
-        /*@__PURE__*/ S.Struct({ group: __S(5505, __c172, 1) }),
+        /*@__PURE__*/ S.Struct({ user: __S(5536, __c173, 0) }),
+        /*@__PURE__*/ S.Struct({ group: __S(5537, __c173, 1) }),
       ]);
     case 3:
-      return S.Array(__S(5506, __c172, 2));
+      return S.Array(__S(5538, __c173, 2));
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21192,7 +21200,7 @@ function __c173(j: number): any {
           description: S.optional(S.String),
           name: S.String,
           environmentProfileIdentifier: S.optional(S.String),
-          userParameters: S.optional(__S(5665, __c177, 1)),
+          userParameters: S.optional(__S(5697, __c178, 1)),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
           environmentAccountIdentifier: S.optional(S.String),
           environmentAccountRegion: S.optional(S.String),
@@ -21213,7 +21221,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentInput" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21228,10 +21236,10 @@ function __c174(j: number): any {
         }),
       ).annotate({ identifier: "CustomParameter" });
     case 1:
-      return S.Array(__S(5568, __c174, 0));
+      return S.Array(__S(5600, __c175, 0));
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ templateUrl: S.String })).annotate({
@@ -21239,12 +21247,12 @@ function __c175(j: number): any {
       });
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ cloudFormation: __S(5600, __c175, 0) }),
+        /*@__PURE__*/ S.Struct({ cloudFormation: __S(5632, __c176, 0) }),
         /*@__PURE__*/ S.Struct({ manual: /*@__PURE__*/ S.Struct({}) }),
       ]);
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21255,17 +21263,17 @@ function __c176(j: number): any {
       ).annotate({ identifier: "DeploymentProperties" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ name: S.optional(S.String), value: S.optional(S.String) }),
       ).annotate({ identifier: "EnvironmentParameter" });
     case 1:
-      return S.Array(__S(5664, __c177, 0));
+      return S.Array(__S(5696, __c178, 0));
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ code: S.optional(S.String), message: S.String })).annotate({
@@ -21273,7 +21281,7 @@ function __c178(j: number): any {
       });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21285,26 +21293,26 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "Resource" });
     case 1:
-      return S.Array(__S(5728, __c179, 0));
+      return S.Array(__S(5760, __c180, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ key: S.optional(S.String), value: S.optional(S.String) }),
       ).annotate({ identifier: "ConfigurableActionParameter" });
     case 3:
-      return S.Array(__S(5730, __c179, 2));
+      return S.Array(__S(5762, __c180, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ type: S.String, auth: S.optional(S.String), parameters: __S(5731, __c179, 3) }),
+        S.Struct({ type: S.String, auth: S.optional(S.String), parameters: __S(5763, __c180, 3) }),
       ).annotate({ identifier: "ConfigurableEnvironmentAction" });
     case 5:
-      return S.Array(__S(5732, __c179, 4));
+      return S.Array(__S(5764, __c180, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           deploymentId: S.optional(S.String),
           deploymentType: S.optional(S.String),
           deploymentStatus: S.optional(S.String),
-          failureReason: S.optional(__S(5696, __c178, 0)),
+          failureReason: S.optional(__S(5728, __c179, 0)),
           messages: S.optional(__S(32, __c1, 0)),
           isDeploymentComplete: S.optional(S.Boolean),
         }),
@@ -21324,14 +21332,14 @@ function __c179(j: number): any {
           awsAccountId: S.optional(S.String),
           awsAccountRegion: S.optional(S.String),
           provider: S.String,
-          provisionedResources: S.optional(__S(5729, __c179, 1)),
+          provisionedResources: S.optional(__S(5761, __c180, 1)),
           status: S.optional(S.String),
-          environmentActions: S.optional(__S(5733, __c179, 5)),
+          environmentActions: S.optional(__S(5765, __c180, 5)),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
-          userParameters: S.optional(__S(5569, __c174, 1)),
-          lastDeployment: S.optional(__S(5734, __c179, 6)),
-          provisioningProperties: S.optional(__S(5601, __c175, 1)),
-          deploymentProperties: S.optional(__S(5632, __c176, 0)),
+          userParameters: S.optional(__S(5601, __c175, 1)),
+          lastDeployment: S.optional(__S(5766, __c180, 6)),
+          provisioningProperties: S.optional(__S(5633, __c176, 1)),
+          deploymentProperties: S.optional(__S(5664, __c177, 0)),
           environmentBlueprintId: S.optional(S.String),
           environmentConfigurationId: S.optional(SensitiveString),
           environmentConfigurationName: S.optional(SensitiveString),
@@ -21339,7 +21347,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentOutput" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21347,7 +21355,7 @@ function __c180(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           environmentIdentifier: S.String.pipe(T.HttpLabel("environmentIdentifier")),
           name: S.String,
-          parameters: __S(5793, __c181, 1),
+          parameters: __S(5825, __c182, 1),
           description: S.optional(S.String),
         }).pipe(
           T.all(
@@ -21365,14 +21373,14 @@ function __c180(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentActionInput" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ uri: S.optional(S.String) })).annotate({
         identifier: "AwsConsoleLinkParameters",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ awsConsoleLink: __S(5792, __c181, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ awsConsoleLink: __S(5824, __c182, 0) })]);
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21380,13 +21388,13 @@ function __c181(j: number): any {
           environmentId: S.String,
           id: S.String,
           name: S.String,
-          parameters: __S(5793, __c181, 1),
+          parameters: __S(5825, __c182, 1),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateEnvironmentActionOutput" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21394,8 +21402,8 @@ function __c182(j: number): any {
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           name: S.String,
           description: S.optional(SensitiveString),
-          provisioningProperties: __S(5601, __c175, 1),
-          userParameters: S.optional(__S(5569, __c174, 1)),
+          provisioningProperties: __S(5633, __c176, 1),
+          userParameters: S.optional(__S(5601, __c175, 1)),
           blueprintCategory: S.optional(S.String),
         }).pipe(
           T.all(
@@ -21413,7 +21421,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentBlueprintInput" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21422,9 +21430,9 @@ function __c183(j: number): any {
           name: S.String,
           description: S.optional(SensitiveString),
           provider: S.String,
-          provisioningProperties: __S(5601, __c175, 1),
-          deploymentProperties: S.optional(__S(5632, __c176, 0)),
-          userParameters: S.optional(__S(5569, __c174, 1)),
+          provisioningProperties: __S(5633, __c176, 1),
+          deploymentProperties: S.optional(__S(5664, __c177, 0)),
+          userParameters: S.optional(__S(5601, __c175, 1)),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
           blueprintCategory: S.optional(S.String),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -21433,7 +21441,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentBlueprintOutput" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21443,7 +21451,7 @@ function __c184(j: number): any {
           description: S.optional(SensitiveString),
           environmentBlueprintIdentifier: S.String,
           projectIdentifier: S.String,
-          userParameters: S.optional(__S(5665, __c177, 1)),
+          userParameters: S.optional(__S(5697, __c178, 1)),
           awsAccountId: S.optional(S.String),
           awsAccountRegion: S.optional(S.String),
         }).pipe(
@@ -21459,7 +21467,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentProfileInput" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21475,19 +21483,19 @@ function __c185(j: number): any {
           description: S.optional(SensitiveString),
           environmentBlueprintId: S.String,
           projectId: S.optional(S.String),
-          userParameters: S.optional(__S(5569, __c174, 1)),
+          userParameters: S.optional(__S(5601, __c175, 1)),
         }),
       ).annotate({ identifier: "CreateEnvironmentProfileOutput" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           name: SensitiveString,
-          model: __S(5984, __c187, 0),
+          model: __S(6016, __c188, 0),
           owningProjectIdentifier: S.String,
           status: S.optional(S.String),
           description: S.optional(SensitiveString),
@@ -21516,13 +21524,13 @@ function __c186(j: number): any {
       ).annotate({ identifier: "CreateFormTypeOutput" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([/*@__PURE__*/ S.Struct({ smithy: S.String })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ smithy: SensitiveString })]);
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21547,7 +21555,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "CreateGlossaryInput" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21563,7 +21571,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "CreateGlossaryOutput" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21574,7 +21582,7 @@ function __c190(j: number): any {
           status: S.optional(S.String),
           shortDescription: S.optional(SensitiveString),
           longDescription: S.optional(SensitiveString),
-          termRelations: S.optional(__S(6112, __c191, 0)),
+          termRelations: S.optional(__S(6144, __c192, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -21589,7 +21597,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "CreateGlossaryTermInput" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21597,7 +21605,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "TermRelations" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21609,13 +21617,13 @@ function __c192(j: number): any {
           status: S.String,
           shortDescription: S.optional(SensitiveString),
           longDescription: S.optional(SensitiveString),
-          termRelations: S.optional(__S(6112, __c191, 0)),
+          termRelations: S.optional(__S(6144, __c192, 0)),
           usageRestrictions: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "CreateGlossaryTermOutput" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21637,7 +21645,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "CreateGroupProfileInput" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21652,7 +21660,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "CreateGroupProfileOutput" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21680,7 +21688,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "CreateListingChangeSetOutput" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21690,8 +21698,8 @@ function __c196(j: number): any {
           name: SensitiveString,
           description: S.optional(SensitiveString),
           type: S.optional(S.String),
-          metadata: S.optional(__S(6336, __c198, 0)),
-          parameters: S.optional(__S(4960, __c155, 0)),
+          metadata: S.optional(__S(4992, __c156, 0)),
+          parameters: S.optional(__S(4992, __c156, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -21706,7 +21714,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "CreateNotebookInput" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ message: S.String })).annotate({
@@ -21714,26 +21722,24 @@ function __c197(j: number): any {
       });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
-    case 1:
       return S.Array(__S(768, __c24, 0));
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({ packageManager: S.String, packageSpecification: S.optional(S.String) }),
       ).annotate({ identifier: "PackageConfig" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           imageVersion: S.optional(S.String),
-          packageConfig: S.optional(__S(6338, __c198, 2)),
+          packageConfig: S.optional(__S(6369, __c199, 1)),
         }),
       ).annotate({ identifier: "EnvironmentConfig" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21749,7 +21755,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GitMetadata" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21758,7 +21764,7 @@ function __c200(j: number): any {
           name: SensitiveString,
           owningProjectId: S.String,
           domainId: S.String,
-          cellOrder: __S(6337, __c198, 1),
+          cellOrder: __S(6368, __c199, 0),
           status: S.String,
           type: S.optional(S.String),
           description: S.optional(SensitiveString),
@@ -21770,27 +21776,27 @@ function __c200(j: number): any {
           lockedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lockExpiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           computeId: S.optional(S.String),
-          metadata: S.optional(__S(6336, __c198, 0)),
-          parameters: S.optional(__S(4960, __c155, 0)),
-          environmentConfiguration: S.optional(__S(6339, __c198, 3)),
-          error: S.optional(__S(6304, __c197, 0)),
-          gitMetadata: S.optional(__S(6368, __c199, 0)),
+          metadata: S.optional(__S(4992, __c156, 0)),
+          parameters: S.optional(__S(4992, __c156, 0)),
+          environmentConfiguration: S.optional(__S(6370, __c199, 2)),
+          error: S.optional(__S(6336, __c198, 0)),
+          gitMetadata: S.optional(__S(6400, __c200, 0)),
         }),
       ).annotate({ identifier: "CreateNotebookOutput" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          member: __S(6528, __c204, 0),
+          member: __S(6560, __c205, 0),
           designation: S.String,
           userCreatedDesignationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectMembershipAssignment" });
     case 1:
-      return S.Array(__S(6432, __c201, 0));
+      return S.Array(__S(6464, __c202, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21801,10 +21807,10 @@ function __c201(j: number): any {
           glossaryTerms: S.optional(__S(32, __c1, 0)),
           domainUnitId: S.optional(S.String),
           projectProfileId: S.optional(S.String),
-          userParameters: S.optional(__S(6498, __c203, 2)),
+          userParameters: S.optional(__S(6530, __c204, 2)),
           projectCategory: S.optional(S.String),
           projectExecutionRole: S.optional(S.String),
-          membershipAssignments: S.optional(__S(6433, __c201, 1)),
+          membershipAssignments: S.optional(__S(6465, __c202, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/domains/{domainIdentifier}/projects" }),
@@ -21818,17 +21824,17 @@ function __c201(j: number): any {
       ).annotate({ identifier: "CreateProjectInput" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ code: S.optional(S.String), message: S.optional(S.String) }),
       ).annotate({ identifier: "ProjectDeletionError" });
     case 1:
-      return S.Array(__S(6464, __c202, 0));
+      return S.Array(__S(6496, __c203, 0));
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21843,28 +21849,28 @@ function __c203(j: number): any {
         S.Struct({
           environmentId: S.optional(S.String),
           environmentBlueprintId: S.optional(S.String),
-          environmentResolvedAccount: S.optional(__S(6496, __c203, 0)),
+          environmentResolvedAccount: S.optional(__S(6528, __c204, 0)),
           environmentConfigurationName: S.optional(SensitiveString),
-          environmentParameters: S.optional(__S(5665, __c177, 1)),
+          environmentParameters: S.optional(__S(5697, __c178, 1)),
         }),
       ).annotate({ identifier: "EnvironmentConfigurationUserParameter" });
     case 2:
-      return S.Array(__S(6497, __c203, 1));
+      return S.Array(__S(6529, __c204, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ key: S.String, value: S.String, source: S.String }),
       ).annotate({ identifier: "ResourceTag" });
     case 4:
-      return S.Array(__S(6499, __c203, 3));
+      return S.Array(__S(6531, __c204, 3));
     case 5:
-      return S.Array(__S(5696, __c178, 0));
+      return S.Array(__S(5728, __c179, 0));
     case 6:
-      return S.Record(S.String, /*@__PURE__*/ __S(6501, __c203, 5).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(6533, __c204, 5).pipe(S.optional));
     case 7:
       return S.suspend(() =>
         S.Struct({
           overallDeploymentStatus: S.optional(S.String),
-          environmentFailureReasons: S.optional(__S(6502, __c203, 6)),
+          environmentFailureReasons: S.optional(__S(6534, __c204, 6)),
         }),
       ).annotate({ identifier: "EnvironmentDeploymentDetails" });
     case 8:
@@ -21875,22 +21881,22 @@ function __c203(j: number): any {
           name: SensitiveString,
           description: S.optional(SensitiveString),
           projectStatus: S.optional(S.String),
-          failureReasons: S.optional(__S(6465, __c202, 1)),
+          failureReasons: S.optional(__S(6497, __c203, 1)),
           createdBy: S.String,
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           lastUpdatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          resourceTags: S.optional(__S(6500, __c203, 4)),
+          resourceTags: S.optional(__S(6532, __c204, 4)),
           glossaryTerms: S.optional(__S(32, __c1, 0)),
           domainUnitId: S.optional(S.String),
           projectProfileId: S.optional(S.String),
-          userParameters: S.optional(__S(6498, __c203, 2)),
-          environmentDeploymentDetails: S.optional(__S(6503, __c203, 7)),
+          userParameters: S.optional(__S(6530, __c204, 2)),
+          environmentDeploymentDetails: S.optional(__S(6535, __c204, 7)),
           projectCategory: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateProjectOutput" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -21899,14 +21905,14 @@ function __c204(j: number): any {
       ]);
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           projectIdentifier: S.String.pipe(T.HttpLabel("projectIdentifier")),
-          member: __S(6528, __c204, 0),
+          member: __S(6560, __c205, 0),
           designation: S.String,
           userCreatedDesignationId: S.optional(S.String),
         }).pipe(
@@ -21925,7 +21931,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "CreateProjectMembershipInput" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21934,10 +21940,10 @@ function __c206(j: number): any {
           name: SensitiveString,
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
-          projectResourceTags: S.optional(__S(6625, __c207, 1)),
+          projectResourceTags: S.optional(__S(6657, __c208, 1)),
           allowCustomProjectResourceTags: S.optional(S.Boolean),
           projectResourceTagsDescription: S.optional(SensitiveString),
-          environmentConfigurations: S.optional(__S(6631, __c207, 7)),
+          environmentConfigurations: S.optional(__S(6663, __c208, 7)),
           domainUnitIdentifier: S.optional(S.String),
         }).pipe(
           T.all(
@@ -21952,14 +21958,14 @@ function __c206(j: number): any {
       ).annotate({ identifier: "CreateProjectProfileInput" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ key: S.String, value: S.String, isValueEditable: S.Boolean }),
       ).annotate({ identifier: "ResourceTagParameter" });
     case 1:
-      return S.Array(__S(6624, __c207, 0));
+      return S.Array(__S(6656, __c208, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21969,13 +21975,13 @@ function __c207(j: number): any {
         }),
       ).annotate({ identifier: "EnvironmentConfigurationParameter" });
     case 3:
-      return S.Array(__S(6626, __c207, 2));
+      return S.Array(__S(6658, __c208, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           ssmPath: S.optional(S.String),
-          parameterOverrides: S.optional(__S(6627, __c207, 3)),
-          resolvedParameters: S.optional(__S(6627, __c207, 3)),
+          parameterOverrides: S.optional(__S(6659, __c208, 3)),
+          resolvedParameters: S.optional(__S(6659, __c208, 3)),
         }),
       ).annotate({ identifier: "EnvironmentConfigurationParametersDetails" });
     case 5:
@@ -21991,15 +21997,15 @@ function __c207(j: number): any {
           environmentBlueprintId: S.String,
           description: S.optional(SensitiveString),
           deploymentMode: S.optional(S.String),
-          configurationParameters: S.optional(__S(6628, __c207, 4)),
-          awsAccount: S.optional(__S(6629, __c207, 5)),
+          configurationParameters: S.optional(__S(6660, __c208, 4)),
+          awsAccount: S.optional(__S(6661, __c208, 5)),
           accountPools: S.optional(__S(32, __c1, 0)),
           awsRegion: S.optional(Region),
           deploymentOrder: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EnvironmentConfiguration" });
     case 7:
-      return S.Array(__S(6630, __c207, 6));
+      return S.Array(__S(6662, __c208, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -22008,10 +22014,10 @@ function __c207(j: number): any {
           name: SensitiveString,
           description: S.optional(SensitiveString),
           status: S.optional(S.String),
-          projectResourceTags: S.optional(__S(6625, __c207, 1)),
+          projectResourceTags: S.optional(__S(6657, __c208, 1)),
           allowCustomProjectResourceTags: S.optional(S.Boolean),
           projectResourceTagsDescription: S.optional(SensitiveString),
-          environmentConfigurations: S.optional(__S(6631, __c207, 7)),
+          environmentConfigurations: S.optional(__S(6663, __c208, 7)),
           createdBy: S.String,
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           lastUpdatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -22020,17 +22026,17 @@ function __c207(j: number): any {
       ).annotate({ identifier: "CreateProjectProfileOutput" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           name: SensitiveString,
-          target: __S(6689, __c209, 1),
+          target: __S(6721, __c210, 1),
           action: S.String,
-          scope: __S(6692, __c209, 4),
-          detail: __S(6724, __c210, 4),
+          scope: __S(6724, __c210, 4),
+          detail: __S(6756, __c211, 4),
           description: S.optional(SensitiveString),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -22050,10 +22056,10 @@ function __c208(j: number): any {
           identifier: S.String,
           name: SensitiveString,
           ruleType: S.String,
-          target: __S(6689, __c209, 1),
+          target: __S(6721, __c210, 1),
           action: S.String,
-          scope: __S(6692, __c209, 4),
-          detail: __S(6724, __c210, 4),
+          scope: __S(6724, __c210, 4),
+          detail: __S(6756, __c211, 4),
           targetType: S.optional(S.String),
           description: S.optional(SensitiveString),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
@@ -22062,14 +22068,14 @@ function __c208(j: number): any {
       ).annotate({ identifier: "CreateRuleOutput" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ domainUnitId: S.String, includeChildDomainUnits: S.optional(S.Boolean) }),
       ).annotate({ identifier: "DomainUnitTarget" });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ domainUnitTarget: __S(6688, __c209, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ domainUnitTarget: __S(6720, __c210, 0) })]);
     case 2:
       return S.suspend(() =>
         S.Struct({ selectionMode: S.String, specificAssetTypes: S.optional(__S(32, __c1, 0)) }),
@@ -22081,24 +22087,24 @@ function __c209(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          assetType: S.optional(__S(6690, __c209, 2)),
+          assetType: S.optional(__S(6722, __c210, 2)),
           dataProduct: S.optional(S.Boolean),
-          project: S.optional(__S(6691, __c209, 3)),
+          project: S.optional(__S(6723, __c210, 3)),
         }),
       ).annotate({ identifier: "RuleScope" });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ typeIdentifier: S.String, typeRevision: S.String }),
       ).annotate({ identifier: "MetadataFormReference" });
     case 1:
-      return S.Array(__S(6720, __c210, 0));
+      return S.Array(__S(6752, __c211, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ requiredMetadataForms: S.optional(__S(6721, __c210, 1)) }),
+        S.Struct({ requiredMetadataForms: S.optional(__S(6753, __c211, 1)) }),
       ).annotate({ identifier: "MetadataFormEnforcementDetail" });
     case 3:
       return S.suspend(() =>
@@ -22106,35 +22112,35 @@ function __c210(j: number): any {
       ).annotate({ identifier: "GlossaryTermEnforcementDetail" });
     case 4:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ metadataFormEnforcementDetail: __S(6722, __c210, 2) }),
-        /*@__PURE__*/ S.Struct({ glossaryTermEnforcementDetail: __S(6723, __c210, 3) }),
+        /*@__PURE__*/ S.Struct({ metadataFormEnforcementDetail: __S(6754, __c211, 2) }),
+        /*@__PURE__*/ S.Struct({ glossaryTermEnforcementDetail: __S(6755, __c211, 3) }),
       ]);
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ identifier: S.String, revision: S.String })).annotate({
         identifier: "ListingRevisionInput",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ listing: __S(6752, __c211, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ listing: __S(6784, __c212, 0) })]);
     case 2:
       return S.suspend(() => S.Struct({ assetId: S.String, targetName: S.String })).annotate({
         identifier: "AssetTargetNameMap",
       });
     case 3:
-      return S.Array(__S(6754, __c211, 2));
+      return S.Array(__S(6786, __c212, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           environmentIdentifier: S.String,
           subscriptionTargetIdentifier: S.optional(S.String),
-          grantedEntity: __S(6753, __c211, 1),
-          assetTargetNames: S.optional(__S(6755, __c211, 3)),
+          grantedEntity: __S(6785, __c212, 1),
+          assetTargetNames: S.optional(__S(6787, __c212, 3)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          subscribedPrincipal: S.optional(__S(6785, __c212, 1)),
+          subscribedPrincipal: S.optional(__S(6817, __c213, 1)),
           subscribedLocation: S.optional(__S(166, __c5, 6)),
         }).pipe(
           T.all(
@@ -22149,7 +22155,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionGrantInput" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ identifier: S.optional(S.String) })).annotate({
@@ -22157,21 +22163,21 @@ function __c212(j: number): any {
       });
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ project: __S(6784, __c212, 0) }),
-        /*@__PURE__*/ S.Struct({ user: __S(6784, __c212, 0) }),
-        /*@__PURE__*/ S.Struct({ group: __S(6784, __c212, 0) }),
-        /*@__PURE__*/ S.Struct({ iam: __S(6784, __c212, 0) }),
+        /*@__PURE__*/ S.Struct({ project: __S(6816, __c213, 0) }),
+        /*@__PURE__*/ S.Struct({ user: __S(6816, __c213, 0) }),
+        /*@__PURE__*/ S.Struct({ group: __S(6816, __c213, 0) }),
+        /*@__PURE__*/ S.Struct({ iam: __S(6816, __c213, 0) }),
       ]);
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ id: S.String, revision: S.String })).annotate({
         identifier: "ListingRevision",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ listing: __S(6816, __c213, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ listing: __S(6848, __c214, 0) })]);
     case 2:
       return S.suspend(() => S.Struct({ message: S.optional(S.String) })).annotate({
         identifier: "FailureCause",
@@ -22183,7 +22189,7 @@ function __c213(j: number): any {
           assetRevision: S.String,
           status: S.String,
           targetName: S.optional(S.String),
-          failureCause: S.optional(__S(6818, __c213, 2)),
+          failureCause: S.optional(__S(6850, __c214, 2)),
           grantedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           failureTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           assetScope: S.optional(__S(165, __c5, 5)),
@@ -22191,7 +22197,7 @@ function __c213(j: number): any {
         }),
       ).annotate({ identifier: "SubscribedAsset" });
     case 4:
-      return S.Array(__S(6819, __c213, 3));
+      return S.Array(__S(6851, __c214, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -22203,9 +22209,9 @@ function __c213(j: number): any {
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           environmentId: S.optional(S.String),
           subscriptionTargetId: S.String,
-          grantedEntity: __S(6817, __c213, 1),
+          grantedEntity: __S(6849, __c214, 1),
           status: S.String,
-          assets: S.optional(__S(6820, __c213, 4)),
+          assets: S.optional(__S(6852, __c214, 4)),
           subscribedPrincipal: S.optional(__S(164, __c5, 4)),
           subscribedLocation: S.optional(__S(166, __c5, 6)),
           subscriptionId: S.optional(S.String),
@@ -22213,22 +22219,22 @@ function __c213(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionGrantOutput" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6785, __c212, 1));
+      return S.Array(__S(6817, __c213, 1));
     case 1:
       return S.suspend(() => S.Struct({ identifier: S.String })).annotate({
         identifier: "SubscribedListingInput",
       });
     case 2:
-      return S.Array(__S(6849, __c214, 1));
+      return S.Array(__S(6881, __c215, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
-          subscribedPrincipals: __S(6848, __c214, 0),
-          subscribedListings: __S(6850, __c214, 2),
+          subscribedPrincipals: __S(6880, __c215, 0),
+          subscribedListings: __S(6882, __c215, 2),
           requestReason: SensitiveString,
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           metadataForms: S.optional(__S(2785, __c87, 1)),
@@ -22248,7 +22254,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionRequestInput" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22257,7 +22263,7 @@ function __c215(j: number): any {
           environmentIdentifier: S.String.pipe(T.HttpLabel("environmentIdentifier")),
           name: SensitiveString,
           type: S.String,
-          subscriptionTargetConfig: __S(6913, __c216, 1),
+          subscriptionTargetConfig: __S(6945, __c217, 1),
           authorizedPrincipals: __S(32, __c1, 0),
           manageAccessRole: S.String,
           applicableAssetTypes: __S(32, __c1, 0),
@@ -22280,14 +22286,14 @@ function __c215(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionTargetInput" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ formName: S.String, content: S.String })).annotate({
         identifier: "SubscriptionTargetForm",
       });
     case 1:
-      return S.Array(__S(6912, __c216, 0));
+      return S.Array(__S(6944, __c217, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22304,14 +22310,14 @@ function __c216(j: number): any {
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           manageAccessRole: S.optional(S.String),
           applicableAssetTypes: __S(32, __c1, 0),
-          subscriptionTargetConfig: __S(6913, __c216, 1),
+          subscriptionTargetConfig: __S(6945, __c217, 1),
           provider: S.String,
           subscriptionGrantCreationMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSubscriptionTargetOutput" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22334,7 +22340,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "CreateUserProfileInput" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22348,7 +22354,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "CreateUserProfileOutput" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22371,7 +22377,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "DeleteAccountPoolInput" });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22391,7 +22397,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "DeleteAssetInput" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22415,7 +22421,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "DeleteAssetFilterInput" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22438,7 +22444,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "DeleteAssetTypeInput" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22465,7 +22471,7 @@ function __c223(j: number): any {
       });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22485,7 +22491,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "DeleteDataExportConfigurationInput" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22508,7 +22514,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "DeleteDataProductInput" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22545,24 +22551,24 @@ function __c226(j: number): any {
           projectId: S.String,
           environmentId: S.optional(S.String),
           connectionId: S.optional(S.String),
-          configuration: S.optional(__S(5259, __c164, 11)),
+          configuration: S.optional(__S(5291, __c165, 11)),
           enableSetting: S.optional(S.String),
           publishOnImport: S.optional(S.Boolean),
           assetFormsOutput: S.optional(__S(65, __c2, 1)),
-          schedule: S.optional(__S(5216, __c163, 0)),
+          schedule: S.optional(__S(5248, __c164, 0)),
           lastRunStatus: S.optional(S.String),
           lastRunAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          lastRunErrorMessage: S.optional(__S(5280, __c165, 0)),
-          errorMessage: S.optional(__S(5280, __c165, 0)),
+          lastRunErrorMessage: S.optional(__S(5312, __c166, 0)),
+          errorMessage: S.optional(__S(5312, __c166, 0)),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          selfGrantStatus: S.optional(__S(7267, __c227, 3)),
+          selfGrantStatus: S.optional(__S(7299, __c228, 3)),
           retainPermissionsOnRevokeFailure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DeleteDataSourceOutput" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22574,19 +22580,19 @@ function __c227(j: number): any {
         }),
       ).annotate({ identifier: "SelfGrantStatusDetail" });
     case 1:
-      return S.Array(__S(7264, __c227, 0));
+      return S.Array(__S(7296, __c228, 0));
     case 2:
-      return S.suspend(() => S.Struct({ selfGrantStatusDetails: __S(7265, __c227, 1) })).annotate({
+      return S.suspend(() => S.Struct({ selfGrantStatusDetails: __S(7297, __c228, 1) })).annotate({
         identifier: "GlueSelfGrantStatusOutput",
       });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ glueSelfGrantStatus: __S(7266, __c227, 2) }),
-        /*@__PURE__*/ S.Struct({ redshiftSelfGrantStatus: __S(7266, __c227, 2) }),
+        /*@__PURE__*/ S.Struct({ glueSelfGrantStatus: __S(7298, __c228, 2) }),
+        /*@__PURE__*/ S.Struct({ redshiftSelfGrantStatus: __S(7298, __c228, 2) }),
       ]);
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22609,7 +22615,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "DeleteDesignationInput" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22635,7 +22641,7 @@ function __c229(j: number): any {
       });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22658,7 +22664,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "DeleteDomainUnitInput" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22681,7 +22687,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentInput" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22705,7 +22711,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentActionInput" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22728,7 +22734,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentBlueprintInput" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22753,7 +22759,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentBlueprintConfigurationInput" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22776,7 +22782,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentProfileInput" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22799,7 +22805,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "DeleteFormTypeInput" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22822,7 +22828,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "DeleteGlossaryInput" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22845,7 +22851,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "DeleteGlossaryTermInput" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22876,7 +22882,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "DeleteLineageEventOutput" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22899,7 +22905,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "DeleteListingInput" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22922,7 +22928,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "DeleteNotebookInput" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22946,14 +22952,14 @@ function __c242(j: number): any {
       ).annotate({ identifier: "DeleteProjectInput" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           projectIdentifier: S.String.pipe(T.HttpLabel("projectIdentifier")),
-          member: __S(6528, __c204, 0),
+          member: __S(6560, __c205, 0),
         }).pipe(
           T.all(
             T.Http({
@@ -22970,7 +22976,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "DeleteProjectMembershipInput" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22993,7 +22999,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "DeleteProjectProfileInput" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23013,7 +23019,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "DeleteRuleInput" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23036,7 +23042,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionGrantInput" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23059,7 +23065,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionRequestInput" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23083,7 +23089,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "DeleteSubscriptionTargetInput" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23109,7 +23115,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "DeleteTimeSeriesDataPointsInput" });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23133,7 +23139,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "DisassociateEnvironmentRoleInput" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23158,7 +23164,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "DisassociateGovernedTermsInput" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23181,7 +23187,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "GetAccountPoolInput" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23222,12 +23228,12 @@ function __c253(j: number): any {
           formsOutput: __S(65, __c2, 1),
           readOnlyFormsOutput: S.optional(__S(65, __c2, 1)),
           latestTimeSeriesDataPointFormsOutput: S.optional(__S(4513, __c141, 1)),
-          ownershipTransfer: S.optional(__S(8128, __c254, 0)),
+          ownershipTransfer: S.optional(__S(8160, __c255, 0)),
         }),
       ).annotate({ identifier: "GetAssetOutput" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23241,7 +23247,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "AssetOwnershipTransfer" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23265,7 +23271,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "GetAssetFilterInput" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23289,7 +23295,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "GetAssetTypeInput" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23310,7 +23316,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "GetAssetTypeOutput" });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23335,8 +23341,8 @@ function __c258(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          connectionCredentials: S.optional(__S(8288, __c259, 0)),
-          configurations: S.optional(__S(4994, __c156, 2)),
+          connectionCredentials: S.optional(__S(8320, __c260, 0)),
+          configurations: S.optional(__S(5026, __c157, 2)),
           connectionId: S.String,
           description: S.optional(SensitiveString),
           domainId: S.String,
@@ -23344,21 +23350,21 @@ function __c258(j: number): any {
           environmentId: S.optional(S.String),
           environmentUserRole: S.optional(S.String),
           name: S.String,
-          physicalEndpoints: __S(5015, __c156, 23),
+          physicalEndpoints: __S(5047, __c157, 23),
           projectId: S.optional(S.String),
-          props: S.optional(__S(5028, __c157, 4)),
+          props: S.optional(__S(5060, __c158, 4)),
           type: S.String,
           scope: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetConnectionOutput" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.optional(S.String),
+          accessKeyId: S.optional(SensitiveString),
           secretAccessKey: S.optional(SensitiveString),
           sessionToken: S.optional(SensitiveString),
           expiration: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -23366,7 +23372,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "ConnectionCredentials" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23389,7 +23395,7 @@ function __c260(j: number): any {
         S.Struct({
           isExportEnabled: S.optional(S.Boolean),
           status: S.optional(S.String),
-          encryptionConfiguration: S.optional(__S(8352, __c261, 0)),
+          encryptionConfiguration: S.optional(__S(8384, __c262, 0)),
           s3TableBucketArn: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -23397,7 +23403,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "GetDataExportConfigurationOutput" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23405,7 +23411,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "EncryptionConfiguration" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23429,7 +23435,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "GetDataProductInput" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23462,25 +23468,25 @@ function __c263(j: number): any {
           projectId: S.String,
           environmentId: S.optional(S.String),
           connectionId: S.optional(S.String),
-          configuration: S.optional(__S(5259, __c164, 11)),
-          recommendation: S.optional(__S(5312, __c166, 0)),
+          configuration: S.optional(__S(5291, __c165, 11)),
+          recommendation: S.optional(__S(5344, __c167, 0)),
           enableSetting: S.optional(S.String),
           publishOnImport: S.optional(S.Boolean),
           assetFormsOutput: S.optional(__S(65, __c2, 1)),
-          schedule: S.optional(__S(5216, __c163, 0)),
+          schedule: S.optional(__S(5248, __c164, 0)),
           lastRunStatus: S.optional(S.String),
           lastRunAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          lastRunErrorMessage: S.optional(__S(5280, __c165, 0)),
+          lastRunErrorMessage: S.optional(__S(5312, __c166, 0)),
           lastRunAssetCount: S.optional(S.Number),
-          errorMessage: S.optional(__S(5280, __c165, 0)),
+          errorMessage: S.optional(__S(5312, __c166, 0)),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          selfGrantStatus: S.optional(__S(7267, __c227, 3)),
+          selfGrantStatus: S.optional(__S(7299, __c228, 3)),
         }),
       ).annotate({ identifier: "GetDataSourceOutput" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23511,9 +23517,9 @@ function __c264(j: number): any {
           status: S.String,
           type: S.String,
           dataSourceConfigurationSnapshot: S.optional(S.String),
-          runStatisticsForAssets: S.optional(__S(8512, __c266, 0)),
-          lineageSummary: S.optional(__S(8480, __c265, 0)),
-          errorMessage: S.optional(__S(5280, __c165, 0)),
+          runStatisticsForAssets: S.optional(__S(8544, __c267, 0)),
+          lineageSummary: S.optional(__S(8512, __c266, 0)),
+          errorMessage: S.optional(__S(5312, __c166, 0)),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           startedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -23522,7 +23528,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "GetDataSourceRunOutput" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ importStatus: S.optional(S.String) })).annotate({
@@ -23530,7 +23536,7 @@ function __c265(j: number): any {
       });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23544,7 +23550,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "RunStatisticsForAssets" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23555,15 +23561,15 @@ function __c267(j: number): any {
         }),
       ).annotate({ identifier: "AcceptChoice" });
     case 1:
-      return S.Array(__S(8544, __c267, 0));
+      return S.Array(__S(8576, __c268, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           domainIdentifier: S.String.pipe(T.HttpLabel("domainIdentifier")),
           identifier: S.String.pipe(T.HttpLabel("identifier")),
           revision: S.optional(S.String).pipe(T.HttpQuery("revision")),
-          acceptRule: S.optional(__S(8608, __c269, 0)),
-          acceptChoices: S.optional(__S(8545, __c267, 1)),
+          acceptRule: S.optional(__S(8640, __c270, 0)),
+          acceptChoices: S.optional(__S(8577, __c268, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -23585,7 +23591,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "AcceptPredictionsOutput" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -23594,7 +23600,7 @@ function __c268(j: number): any {
       ]);
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23602,7 +23608,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "AcceptRule" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23625,7 +23631,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "GetDesignationInput" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23645,7 +23651,7 @@ function __c271(j: number): any {
         S.Struct({ id: S.optional(S.String), message: S.optional(S.String) }),
       ).annotate({ identifier: "FailureReason" });
     case 2:
-      return S.Array(__S(8673, __c271, 1));
+      return S.Array(__S(8705, __c272, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({ successfullyDeletedProjectCount: S.optional(S.Number) }),
@@ -23657,7 +23663,7 @@ function __c271(j: number): any {
           rootDomainUnitId: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          singleSignOn: S.optional(__S(5440, __c170, 0)),
+          singleSignOn: S.optional(__S(5472, __c171, 0)),
           domainExecutionRole: S.String,
           arn: S.optional(S.String),
           kmsKeyIdentifier: S.optional(S.String),
@@ -23668,13 +23674,13 @@ function __c271(j: number): any {
           tags: S.optional(__S(4960, __c155, 0)),
           domainVersion: S.optional(S.String),
           serviceRole: S.optional(S.String),
-          failureReasons: S.optional(__S(8674, __c271, 2)),
-          deleteProgress: S.optional(__S(8675, __c271, 3)),
+          failureReasons: S.optional(__S(8706, __c272, 2)),
+          deleteProgress: S.optional(__S(8707, __c272, 3)),
         }),
       ).annotate({ identifier: "GetDomainOutput" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23703,7 +23709,7 @@ function __c272(j: number): any {
           name: SensitiveString,
           parentDomainUnitId: S.optional(S.String),
           description: S.optional(SensitiveString),
-          owners: __S(5507, __c172, 3),
+          owners: __S(5539, __c173, 3),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastUpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
@@ -23712,7 +23718,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "GetDomainUnitOutput" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23735,7 +23741,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "GetEnvironmentInput" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23759,7 +23765,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "GetEnvironmentActionInput" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23782,7 +23788,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "GetEnvironmentBlueprintInput" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23807,7 +23813,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "GetEnvironmentBlueprintConfigurationInput" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ __S(4960, __c155, 0).pipe(S.optional));
@@ -23822,7 +23828,7 @@ function __c277(j: number): any {
         }),
       ).annotate({ identifier: "ResourceConfiguration" });
     case 2:
-      return S.Array(__S(8865, __c277, 1));
+      return S.Array(__S(8897, __c278, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23832,10 +23838,10 @@ function __c277(j: number): any {
       ).annotate({ identifier: "LakeFormationConfiguration" });
     case 4:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ lakeFormationConfiguration: __S(8867, __c277, 3) }),
+        /*@__PURE__*/ S.Struct({ lakeFormationConfiguration: __S(8899, __c278, 3) }),
       ]);
     case 5:
-      return S.Array(__S(8868, __c277, 4));
+      return S.Array(__S(8900, __c278, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -23845,17 +23851,17 @@ function __c277(j: number): any {
           environmentRolePermissionBoundary: S.optional(S.String),
           manageAccessRoleArn: S.optional(S.String),
           enabledRegions: S.optional(__S(32, __c1, 0)),
-          regionalParameters: S.optional(__S(8864, __c277, 0)),
+          regionalParameters: S.optional(__S(8896, __c278, 0)),
           allowUserProvidedConfigurations: S.optional(S.Boolean),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          resourceConfigurations: S.optional(__S(8866, __c277, 2)),
-          provisioningConfigurations: S.optional(__S(8869, __c277, 5)),
+          resourceConfigurations: S.optional(__S(8898, __c278, 2)),
+          provisioningConfigurations: S.optional(__S(8901, __c278, 5)),
         }),
       ).annotate({ identifier: "GetEnvironmentBlueprintConfigurationOutput" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23878,7 +23884,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "GetEnvironmentCredentialsInput" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23901,7 +23907,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "GetEnvironmentProfileInput" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23929,7 +23935,7 @@ function __c280(j: number): any {
           domainId: S.String,
           name: SensitiveString,
           revision: S.String,
-          model: __S(5984, __c187, 0),
+          model: __S(6016, __c188, 0),
           owningProjectId: S.optional(S.String),
           originDomainId: S.optional(S.String),
           originProjectId: S.optional(S.String),
@@ -23937,19 +23943,19 @@ function __c280(j: number): any {
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           createdBy: S.optional(S.String),
           description: S.optional(SensitiveString),
-          imports: S.optional(__S(8993, __c281, 1)),
+          imports: S.optional(__S(9025, __c282, 1)),
         }),
       ).annotate({ identifier: "GetFormTypeOutput" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: SensitiveString, revision: S.String })).annotate({
         identifier: "Import",
       });
     case 1:
-      return S.Array(__S(8992, __c281, 0));
+      return S.Array(__S(9024, __c282, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -2980,7 +2980,7 @@ export interface InsertIssuerRequest extends Issuer {
 /** A JWT representation of a pass. */
 export interface JwtResource {
   /** Required. A string representing a JWT of the format described at https://developers.google.com/wallet/reference/rest/v1/Jwt */
-  jwt?: string | undefined;
+  jwt?: Redacted.Redacted<string> | undefined;
 }
 export interface InsertJwtRequest extends JwtResource {
   /** Selector specifying which fields to include in a partial response. */
@@ -7600,7 +7600,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jwt: S.optional(S.String),
+          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "JwtResource" });
   }

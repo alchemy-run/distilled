@@ -316,13 +316,13 @@ export type RegistryRecordOAuthGrantType =
   | "AUTHORIZATION_CODE"
   | (string & {});
 export type ScopeList = string[];
-export type CustomParameterMap = { [key: string]: string | undefined };
+export type CustomParameterMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type OAuthReturnUrl = string;
 export interface RegistryRecordOAuthCredentialProvider {
   providerArn: string;
   grantType?: RegistryRecordOAuthGrantType | undefined;
   scopes?: string[] | undefined;
-  customParameters?: { [key: string]: string | undefined } | undefined;
+  customParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   returnUrl?: string | undefined;
 }
 export type IamRoleArn = string;
@@ -2243,11 +2243,11 @@ function __c4(j: number): any {
           displayName: S.optional(S.String),
           description: S.optional(SensitiveString),
           recordType: S.String,
-          descriptors: S.optional(__S(179, __c5, 19)),
+          descriptors: S.optional(__S(180, __c5, 20)),
           artifact: S.optional(__S(192, __c6, 0)),
           recordVersion: S.optional(S.String),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          provenance: S.optional(__S(188, __c5, 28)),
+          provenance: S.optional(__S(189, __c5, 29)),
           customMetadata: S.optional(S.Any),
           tags: S.optional(__S(1280, __c40, 0)),
         }).pipe(
@@ -2282,16 +2282,18 @@ function __c5(j: number): any {
         identifier: "McpServerAdditionalData",
       });
     case 2:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           providerArn: S.String,
           grantType: S.optional(S.String),
           scopes: S.optional(__S(1184, __c37, 0)),
-          customParameters: S.optional(__S(1280, __c40, 0)),
+          customParameters: S.optional(__S(162, __c5, 2)),
           returnUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegistryRecordOAuthCredentialProvider" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           roleArn: S.optional(S.String),
@@ -2299,136 +2301,136 @@ function __c5(j: number): any {
           region: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegistryRecordIamCredentialProvider" });
-    case 4:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ oauthCredentialProvider: __S(162, __c5, 2) }),
-        /*@__PURE__*/ S.Struct({ iamCredentialProvider: __S(163, __c5, 3) }),
-      ]);
     case 5:
-      return S.suspend(() =>
-        S.Struct({ credentialProviderType: S.String, credentialProvider: __S(164, __c5, 4) }),
-      ).annotate({ identifier: "RegistryRecordCredentialProviderConfiguration" });
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ oauthCredentialProvider: __S(163, __c5, 3) }),
+        /*@__PURE__*/ S.Struct({ iamCredentialProvider: __S(164, __c5, 4) }),
+      ]);
     case 6:
-      return S.Array(__S(165, __c5, 5));
+      return S.suspend(() =>
+        S.Struct({ credentialProviderType: S.String, credentialProvider: __S(165, __c5, 5) }),
+      ).annotate({ identifier: "RegistryRecordCredentialProviderConfiguration" });
     case 7:
+      return S.Array(__S(166, __c5, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           url: S.String,
-          credentialProviderConfigurations: S.optional(__S(166, __c5, 6)),
+          credentialProviderConfigurations: S.optional(__S(167, __c5, 7)),
         }),
       ).annotate({ identifier: "DescriptorSourceFromUrl" });
-    case 8:
-      return S.suspend(() => S.Struct({ fromUrl: S.optional(__S(167, __c5, 7)) })).annotate({
+    case 9:
+      return S.suspend(() => S.Struct({ fromUrl: S.optional(__S(168, __c5, 8)) })).annotate({
         identifier: "DescriptorSource",
       });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(SensitiveString),
-          dataSchemaVersion: S.optional(S.String),
-          additionalData: S.optional(__S(161, __c5, 1)),
-          source: S.optional(__S(168, __c5, 8)),
-        }),
-      ).annotate({ identifier: "McpServerDescriptor" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(SensitiveString),
           dataSchemaVersion: S.optional(S.String),
-          source: S.optional(__S(168, __c5, 8)),
+          additionalData: S.optional(__S(161, __c5, 1)),
+          source: S.optional(__S(169, __c5, 9)),
+        }),
+      ).annotate({ identifier: "McpServerDescriptor" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(SensitiveString),
+          dataSchemaVersion: S.optional(S.String),
+          source: S.optional(__S(169, __c5, 9)),
         }),
       ).annotate({ identifier: "A2aAgentCardDescriptor" });
-    case 11:
-      return S.suspend(() => S.Struct({ source: S.optional(__S(168, __c5, 8)) })).annotate({
+    case 12:
+      return S.suspend(() => S.Struct({ source: S.optional(__S(169, __c5, 9)) })).annotate({
         identifier: "AgentSkillsPackageDescriptor",
       });
-    case 12:
+    case 13:
       return S.suspend(() => S.Struct({ bucketOwnerAccountId: S.optional(S.String) })).annotate({
         identifier: "S3SourceConfiguration",
       });
-    case 13:
-      return S.Union([/*@__PURE__*/ S.Struct({ s3: __S(172, __c5, 12) })]);
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          skillMd: S.optional(__S(170, __c5, 10)),
-          skillPackage: S.optional(__S(171, __c5, 11)),
-          repositoryProvider: S.optional(S.String),
-          sourceConfiguration: S.optional(__S(173, __c5, 13)),
-        }),
-      ).annotate({ identifier: "AgentSkillsAdditionalData" });
+      return S.Union([/*@__PURE__*/ S.Struct({ s3: __S(173, __c5, 13) })]);
     case 15:
       return S.suspend(() =>
         S.Struct({
+          skillMd: S.optional(__S(171, __c5, 11)),
+          skillPackage: S.optional(__S(172, __c5, 12)),
+          repositoryProvider: S.optional(S.String),
+          sourceConfiguration: S.optional(__S(174, __c5, 14)),
+        }),
+      ).annotate({ identifier: "AgentSkillsAdditionalData" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
           data: S.optional(SensitiveString),
           dataSchemaVersion: S.optional(S.String),
-          additionalData: S.optional(__S(174, __c5, 14)),
+          additionalData: S.optional(__S(175, __c5, 15)),
         }),
       ).annotate({ identifier: "AgentSkillsDefinitionDescriptor" });
-    case 16:
+    case 17:
       return S.suspend(() => S.Struct({ data: S.optional(SensitiveString) })).annotate({
         identifier: "CustomDescriptor",
       });
-    case 17:
+    case 18:
       return S.suspend(() => S.Struct({ category: S.optional(S.String) })).annotate({
         identifier: "SignatureAgentCardAdditionalData",
       });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(SensitiveString),
           dataSchemaVersion: S.optional(S.String),
-          source: S.optional(__S(168, __c5, 8)),
-          additionalData: S.optional(__S(177, __c5, 17)),
+          source: S.optional(__S(169, __c5, 9)),
+          additionalData: S.optional(__S(178, __c5, 18)),
         }),
       ).annotate({ identifier: "SignatureAgentCardDescriptor" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          mcpServer: S.optional(__S(169, __c5, 9)),
-          a2aAgentCard: S.optional(__S(170, __c5, 10)),
-          agentSkillsDefinition: S.optional(__S(175, __c5, 15)),
-          custom: S.optional(__S(176, __c5, 16)),
-          http: S.optional(__S(171, __c5, 11)),
-          agui: S.optional(__S(171, __c5, 11)),
-          signatureAgentCard: S.optional(__S(178, __c5, 18)),
+          mcpServer: S.optional(__S(170, __c5, 10)),
+          a2aAgentCard: S.optional(__S(171, __c5, 11)),
+          agentSkillsDefinition: S.optional(__S(176, __c5, 16)),
+          custom: S.optional(__S(177, __c5, 17)),
+          http: S.optional(__S(172, __c5, 12)),
+          agui: S.optional(__S(172, __c5, 12)),
+          signatureAgentCard: S.optional(__S(179, __c5, 19)),
         }),
       ).annotate({ identifier: "Descriptors" });
-    case 20:
+    case 21:
       return S.suspend(() => S.Struct({ serverProtocol: S.optional(S.String) })).annotate({
         identifier: "AgentCoreRuntimeProtocolConfiguration",
       });
-    case 21:
+    case 22:
       return S.suspend(() => S.Struct({ workloadIdentityArn: S.String })).annotate({
         identifier: "WorkloadIdentityDetails",
       });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          protocolConfiguration: S.optional(__S(180, __c5, 20)),
+          protocolConfiguration: S.optional(__S(181, __c5, 21)),
           authorizerConfiguration: S.optional(__S(42, __c1, 10)),
-          workloadIdentityDetails: S.optional(__S(181, __c5, 21)),
+          workloadIdentityDetails: S.optional(__S(182, __c5, 22)),
           workloadIdentityTemplateArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentCoreRuntimeSourceDetails" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           protocolType: S.optional(S.String),
           authorizerType: S.optional(S.String),
           authorizerConfiguration: S.optional(__S(42, __c1, 10)),
-          workloadIdentityDetails: S.optional(__S(181, __c5, 21)),
+          workloadIdentityDetails: S.optional(__S(182, __c5, 22)),
           workloadIdentityTemplateArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentCoreGatewaySourceDetails" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "QuickAgentSourceDetails" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           clusterArn: S.String,
@@ -2439,25 +2441,25 @@ function __c5(j: number): any {
           workloadIdentityTemplateArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "EksDeploymentSourceDetails" });
-    case 26:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ agentcoreRuntime: __S(182, __c5, 22) }),
-        /*@__PURE__*/ S.Struct({ agentcoreGateway: __S(183, __c5, 23) }),
-        /*@__PURE__*/ S.Struct({ quickAgent: __S(184, __c5, 24) }),
-        /*@__PURE__*/ S.Struct({ devopsAgentAgentSpace: __S(184, __c5, 24) }),
-        /*@__PURE__*/ S.Struct({ eksDeployment: __S(185, __c5, 25) }),
-      ]);
     case 27:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ agentcoreRuntime: __S(183, __c5, 23) }),
+        /*@__PURE__*/ S.Struct({ agentcoreGateway: __S(184, __c5, 24) }),
+        /*@__PURE__*/ S.Struct({ quickAgent: __S(185, __c5, 25) }),
+        /*@__PURE__*/ S.Struct({ devopsAgentAgentSpace: __S(185, __c5, 25) }),
+        /*@__PURE__*/ S.Struct({ eksDeployment: __S(186, __c5, 26) }),
+      ]);
+    case 28:
       return S.suspend(() =>
         S.Struct({
           relation: S.String,
           sourceId: S.String,
           sourceType: S.optional(S.String),
-          sourceDetails: S.optional(__S(186, __c5, 26)),
+          sourceDetails: S.optional(__S(187, __c5, 27)),
         }),
       ).annotate({ identifier: "Provenance" });
-    case 28:
-      return S.Array(__S(187, __c5, 27));
+    case 29:
+      return S.Array(__S(188, __c5, 28));
   }
 }
 function __c6(j: number): any {
@@ -2698,13 +2700,13 @@ function __c16(j: number): any {
           displayName: S.optional(S.String),
           description: S.optional(SensitiveString),
           recordType: S.String,
-          descriptors: S.optional(__S(179, __c5, 19)),
+          descriptors: S.optional(__S(180, __c5, 20)),
           recordVersion: S.optional(S.String),
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           statusReason: S.optional(S.String),
-          provenance: S.optional(__S(188, __c5, 28)),
+          provenance: S.optional(__S(189, __c5, 29)),
           createdByAutoDetection: S.optional(S.Boolean),
           createdBy: S.optional(S.String),
           customMetadata: S.optional(S.Any),
@@ -3139,7 +3141,7 @@ function __c32(j: number): any {
         identifier: "UpdatedDisplayName",
       });
     case 1:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(168, __c5, 8)) })).annotate({
+      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(169, __c5, 9)) })).annotate({
         identifier: "UpdatedDescriptorSource",
       });
     case 2:
@@ -3187,7 +3189,7 @@ function __c32(j: number): any {
         { identifier: "UpdatedA2aAgentCardDescriptor" },
       );
     case 10:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(171, __c5, 11)) })).annotate({
+      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(172, __c5, 12)) })).annotate({
         identifier: "UpdatedAgentSkillsPackageDescriptor",
       });
     case 11:
@@ -3195,7 +3197,7 @@ function __c32(j: number): any {
         identifier: "UpdatedAgentSkillsRepositoryProvider",
       });
     case 12:
-      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(173, __c5, 13)) })).annotate({
+      return S.suspend(() => S.Struct({ optionalValue: S.optional(__S(174, __c5, 14)) })).annotate({
         identifier: "UpdatedAgentSkillsSourceConfiguration",
       });
     case 13:
@@ -3299,7 +3301,7 @@ function __c32(j: number): any {
           customMetadata: S.optional(__S(1052, __c32, 28)),
           triggerSynchronization: S.optional(S.Boolean),
           forceAuthentication: S.optional(S.Boolean),
-          provenance: S.optional(__S(188, __c5, 28)),
+          provenance: S.optional(__S(189, __c5, 29)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/registries/{registryId}/records/{recordId}" }),
@@ -3321,13 +3323,13 @@ function __c32(j: number): any {
           displayName: S.optional(S.String),
           description: S.optional(SensitiveString),
           recordType: S.String,
-          descriptors: S.optional(__S(179, __c5, 19)),
+          descriptors: S.optional(__S(180, __c5, 20)),
           recordVersion: S.optional(S.String),
           status: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           statusReason: S.optional(S.String),
-          provenance: S.optional(__S(188, __c5, 28)),
+          provenance: S.optional(__S(189, __c5, 29)),
           createdByAutoDetection: S.optional(S.Boolean),
           createdBy: S.optional(S.String),
           customMetadata: S.optional(S.Any),

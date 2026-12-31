@@ -3028,7 +3028,7 @@ export interface ServerThreatProtectionSettingsCreateOrUpdateResponse {
   retryAfter?: number | undefined;
 }
 /** List of SAS uri of storage containers where backup data is to be streamed/copied. */
-export type BackupStoreDetailsSasUriListList = Array<string>;
+export type BackupStoreDetailsSasUriListList = Array<Redacted.Redacted<string>>;
 /** Details about the target where the backup content will be stored. */
 export interface BackupStoreDetails {
   /** List of SAS uri of storage containers where backup data is to be streamed/copied. */
@@ -4726,8 +4726,8 @@ export const StartBackupsLongTermRetention: API.OperationMethod<
   StartBackupsLongTermRetentionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3073, __c96, 1) as any as S.Schema<StartBackupsLongTermRetentionRequest>,
-  output: __S(3074, __c96, 2) as any as S.Schema<BackupsLongTermRetentionResponse>,
+  input: __S(3074, __c96, 2) as any as S.Schema<StartBackupsLongTermRetentionRequest>,
+  output: __S(3075, __c96, 3) as any as S.Schema<BackupsLongTermRetentionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -7537,19 +7537,21 @@ function __c95(j: number): any {
 function __c96(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          sasUriList: __S(576, __c18, 0),
+          sasUriList: __S(3072, __c96, 0),
         }),
       ).annotate({ identifier: "BackupStoreDetails" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           resourceGroupName: S.String.pipe(T.Label()),
           serverName: S.String.pipe(T.Label()),
           backupSettings: __S(1376, __c43, 0),
-          targetDetails: __S(3072, __c96, 0),
+          targetDetails: __S(3073, __c96, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7559,7 +7561,7 @@ function __c96(j: number): any {
           }),
         ),
       ).annotate({ identifier: "StartBackupsLongTermRetentionRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           properties: S.optional(__S(928, __c29, 0)),

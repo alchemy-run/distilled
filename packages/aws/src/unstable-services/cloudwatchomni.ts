@@ -151,7 +151,7 @@ export interface ListAnomaliesInput {
   anomalyIds?: string[] | undefined;
 }
 export type AnomalyDescription = redacted.Redacted<string>;
-export type AnomalyDetails = { [key: string]: string | undefined };
+export type AnomalyDetails = { [key: string]: redacted.Redacted<string> | undefined };
 export type NodeType = "SERVICE" | "RESOURCE" | "REMOTE_SERVICE" | (string & {});
 export type MeasurementQuantity = string;
 export type MeasurementStatistic = string;
@@ -187,8 +187,8 @@ export interface TelemetrySample {
 }
 export type TelemetrySampleList = TelemetrySample[];
 export interface LogEvidenceDetails {
-  statusClass?: string | undefined;
-  statusCodeField?: string | undefined;
+  statusClass?: redacted.Redacted<string> | undefined;
+  statusCodeField?: redacted.Redacted<string> | undefined;
 }
 export interface MetricSignalLoss {
   lastReportedAt?: Date | undefined;
@@ -212,7 +212,7 @@ export type ToolName = redacted.Redacted<string>;
 export type ToolNameList = redacted.Redacted<string>[];
 export interface TraceEvidenceDetails {
   errorCount?: number | undefined;
-  alarmedTools?: redacted.Redacted<string>[] | undefined;
+  alarmedTools?: Array<redacted.Redacted<string>> | undefined;
   alarmedToolsOmitted?: number | undefined;
 }
 export type EvidenceDetails =
@@ -223,8 +223,8 @@ export interface Evidence {
   startedAt?: Date | undefined;
   endedAt?: Date | undefined;
   measurement?: EvidenceMeasurement | undefined;
-  detector?: string | undefined;
-  source?: string | undefined;
+  detector?: redacted.Redacted<string> | undefined;
+  source?: redacted.Redacted<string> | undefined;
   sampledFraction?: number | undefined;
   topContributors?: TopContributor[] | undefined;
   omittedContributors?: number | undefined;
@@ -241,7 +241,7 @@ export interface Anomaly {
   description?: redacted.Redacted<string> | undefined;
   lastSeenAt?: Date | undefined;
   firstSeenAt?: Date | undefined;
-  details?: { [key: string]: string | undefined } | undefined;
+  details?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   title?: redacted.Redacted<string> | undefined;
   occurrenceCount?: number | undefined;
   sourceAccountId?: string | undefined;
@@ -278,7 +278,7 @@ export type AccountId = string;
 export type ObservationTitle = redacted.Redacted<string>;
 export type ObservationSummaryText = redacted.Redacted<string>;
 export type ObservationReasoning = redacted.Redacted<string>;
-export type ObservationAnomalyList = string[];
+export type ObservationAnomalyList = redacted.Redacted<string>[];
 export interface ObservationNode {
   name: string;
   nodeType: NodeType;
@@ -310,7 +310,7 @@ export interface Observation {
   severity: ObservationSeverity;
   status: ObservationStatus;
   reasoning: redacted.Redacted<string>;
-  anomalies: string[];
+  anomalies: redacted.Redacted<string>[];
   affectedNodes?: ObservationNode[] | undefined;
   relatedChanges?: RelatedChange[] | undefined;
   createdAt: Date;
@@ -346,7 +346,7 @@ export const listAnomalies: API.PaginatedOperationMethod<
   Anomaly
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListAnomaliesInput>,
-  output: __S(19, __c0, 19) as any as S.Schema<ListAnomaliesOutput>,
+  output: __S(18, __c0, 18) as any as S.Schema<ListAnomaliesOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -386,8 +386,8 @@ export const listObservations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Observation
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(65, __c2, 1) as any as S.Schema<ListObservationsInput>,
-  output: __S(72, __c2, 8) as any as S.Schema<ListObservationsOutput>,
+  input: __S(66, __c2, 2) as any as S.Schema<ListObservationsInput>,
+  output: __S(73, __c2, 9) as any as S.Schema<ListObservationsOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -460,7 +460,7 @@ function __c0(j: number): any {
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListAnomaliesInput" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -499,7 +499,10 @@ function __c0(j: number): any {
       return S.Array(__S(5, __c0, 5));
     case 7:
       return S.suspend(() =>
-        S.Struct({ statusClass: S.optional(S.String), statusCodeField: S.optional(S.String) }),
+        S.Struct({
+          statusClass: S.optional(SensitiveString),
+          statusCodeField: S.optional(SensitiveString),
+        }),
       ).annotate({ identifier: "LogEvidenceDetails" });
     case 8:
       return S.suspend(() =>
@@ -526,39 +529,37 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "MetricEvidenceDetails" });
     case 12:
-      return S.Array(SensitiveString);
-    case 13:
       return S.suspend(() =>
         S.Struct({
           errorCount: S.optional(S.Number),
-          alarmedTools: S.optional(__S(12, __c0, 12)),
+          alarmedTools: S.optional(S.Array(SensitiveString)),
           alarmedToolsOmitted: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TraceEvidenceDetails" });
-    case 14:
+    case 13:
       return S.Union([
         /*@__PURE__*/ S.Struct({ log: __S(7, __c0, 7) }),
         /*@__PURE__*/ S.Struct({ metric: __S(11, __c0, 11) }),
-        /*@__PURE__*/ S.Struct({ trace: __S(13, __c0, 13) }),
+        /*@__PURE__*/ S.Struct({ trace: __S(12, __c0, 12) }),
       ]);
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           startedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           endedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           measurement: S.optional(__S(2, __c0, 2)),
-          detector: S.optional(S.String),
-          source: S.optional(S.String),
+          detector: S.optional(SensitiveString),
+          source: S.optional(SensitiveString),
           sampledFraction: S.optional(S.Number),
           topContributors: S.optional(__S(4, __c0, 4)),
           omittedContributors: S.optional(S.Number),
           telemetrySamples: S.optional(__S(6, __c0, 6)),
-          signalDetails: S.optional(__S(14, __c0, 14)),
+          signalDetails: S.optional(__S(13, __c0, 13)),
         }),
       ).annotate({ identifier: "Evidence" });
+    case 15:
+      return S.Array(__S(14, __c0, 14));
     case 16:
-      return S.Array(__S(15, __c0, 15));
-    case 17:
       return S.suspend(() =>
         S.Struct({
           anomalyId: S.String,
@@ -577,14 +578,14 @@ function __c0(j: number): any {
           nodeId: S.optional(S.String),
           nodeType: S.optional(S.String),
           cloudProvider: S.optional(S.String),
-          evidenceSamples: S.optional(__S(16, __c0, 16)),
+          evidenceSamples: S.optional(__S(15, __c0, 15)),
         }),
       ).annotate({ identifier: "Anomaly" });
+    case 17:
+      return S.Array(__S(16, __c0, 16));
     case 18:
-      return S.Array(__S(17, __c0, 17));
-    case 19:
       return S.suspend(() =>
-        S.Struct({ items: __S(18, __c0, 18), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(17, __c0, 17), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAnomaliesOutput" });
   }
 }
@@ -606,6 +607,8 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(__S(34, __c1, 2)),
@@ -614,16 +617,16 @@ function __c2(j: number): any {
           timeRange: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ObservationFilters" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          filters: S.optional(__S(64, __c2, 0)),
+          filters: S.optional(__S(65, __c2, 1)),
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
           observationIds: S.optional(__S(33, __c1, 1)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListObservationsInput" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -635,9 +638,9 @@ function __c2(j: number): any {
           nodeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObservationNode" });
-    case 3:
-      return S.Array(__S(66, __c2, 2));
     case 4:
+      return S.Array(__S(67, __c2, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           changeId: S.String,
@@ -645,12 +648,12 @@ function __c2(j: number): any {
           type: S.String,
           source: S.String,
           summary: SensitiveString,
-          node: __S(66, __c2, 2),
+          node: __S(67, __c2, 3),
         }),
       ).annotate({ identifier: "RelatedChange" });
-    case 5:
-      return S.Array(__S(68, __c2, 4));
     case 6:
+      return S.Array(__S(69, __c2, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           observationId: S.String,
@@ -660,18 +663,18 @@ function __c2(j: number): any {
           severity: S.String,
           status: S.String,
           reasoning: SensitiveString,
-          anomalies: __S(33, __c1, 1),
-          affectedNodes: S.optional(__S(67, __c2, 3)),
-          relatedChanges: S.optional(__S(69, __c2, 5)),
+          anomalies: __S(64, __c2, 0),
+          affectedNodes: S.optional(__S(68, __c2, 4)),
+          relatedChanges: S.optional(__S(70, __c2, 6)),
           createdAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           updatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "Observation" });
-    case 7:
-      return S.Array(__S(70, __c2, 6));
     case 8:
+      return S.Array(__S(71, __c2, 7));
+    case 9:
       return S.suspend(() =>
-        S.Struct({ items: __S(71, __c2, 7), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(72, __c2, 8), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListObservationsOutput" });
   }
 }

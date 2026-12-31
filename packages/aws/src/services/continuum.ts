@@ -611,7 +611,7 @@ export interface BatchGetPentestThreatsInput {
 export type SensitiveThreatText = redacted.Redacted<string>;
 export type PentestThreatSeverity = "CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFO" | (string & {});
 export type PentestThreatStatus = "OPEN" | "RESOLVED" | "DISMISSED" | (string & {});
-export type SensitiveThreatTextList = string[];
+export type SensitiveThreatTextList = redacted.Redacted<string>[];
 export interface PentestThreatAnchorShape {
   kind?: string | undefined;
   id?: string | undefined;
@@ -642,7 +642,7 @@ export interface PentestThreat {
   prerequisites?: redacted.Redacted<string> | undefined;
   threatAction?: redacted.Redacted<string> | undefined;
   threatImpact?: redacted.Redacted<string> | undefined;
-  impactedAssets?: string[] | undefined;
+  impactedAssets?: redacted.Redacted<string>[] | undefined;
   anchor?: PentestThreatAnchorShape | undefined;
   evidence?: PentestThreatEvidenceShape[] | undefined;
   stride?: StrideCategory[] | undefined;
@@ -3132,7 +3132,7 @@ export const batchGetPentestThreats: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<BatchGetPentestThreatsInput>,
-  output: __S(166, __c5, 6) as any as S.Schema<BatchGetPentestThreatsOutput>,
+  output: __S(167, __c5, 7) as any as S.Schema<BatchGetPentestThreatsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5925,16 +5925,18 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "BatchGetPentestThreatsInput" });
     case 1:
+      return S.Array(SensitiveString);
+    case 2:
       return S.suspend(() =>
         S.Struct({ kind: S.optional(S.String), id: S.optional(S.String) }),
       ).annotate({ identifier: "PentestThreatAnchorShape" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({ packageId: S.optional(S.String), path: S.optional(SensitiveString) }),
       ).annotate({ identifier: "PentestThreatEvidenceShape" });
-    case 3:
-      return S.Array(__S(162, __c5, 2));
     case 4:
+      return S.Array(__S(163, __c5, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           threatId: S.optional(S.String),
@@ -5947,9 +5949,9 @@ function __c5(j: number): any {
           prerequisites: S.optional(SensitiveString),
           threatAction: S.optional(SensitiveString),
           threatImpact: S.optional(SensitiveString),
-          impactedAssets: S.optional(__S(3328, __c104, 0)),
-          anchor: S.optional(__S(161, __c5, 1)),
-          evidence: S.optional(__S(163, __c5, 3)),
+          impactedAssets: S.optional(__S(161, __c5, 1)),
+          anchor: S.optional(__S(162, __c5, 2)),
+          evidence: S.optional(__S(164, __c5, 4)),
           stride: S.optional(__S(3200, __c100, 0)),
           recommendation: S.optional(SensitiveString),
           createdBy: S.optional(S.String),
@@ -5957,11 +5959,11 @@ function __c5(j: number): any {
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "PentestThreat" });
-    case 5:
-      return S.Array(__S(164, __c5, 4));
     case 6:
+      return S.Array(__S(165, __c5, 5));
+    case 7:
       return S.suspend(() =>
-        S.Struct({ threats: __S(165, __c5, 5), notFound: S.optional(__S(3328, __c104, 0)) }),
+        S.Struct({ threats: __S(166, __c5, 6), notFound: S.optional(__S(3328, __c104, 0)) }),
       ).annotate({ identifier: "BatchGetPentestThreatsOutput" });
   }
 }

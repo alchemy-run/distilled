@@ -43,5 +43,5 @@ Marks returned access tokens (`DelegateAccessToken.accessToken`,
 (`GiftCardCreatePayload.giftCardCode`, `GiftCardCreateInput.code`,
 `ExchangeLineItemInput.giftCardCodes`), and single-use account activation URLs
 (`CustomerGenerateAccountActivationUrlPayload.accountActivationUrl`) as
-`sensitive: true` (`Redacted.Redacted<string>`), and unmarks `appByKey(apiKey)`,
-which takes a public client ID.
+`sensitive: true` (`Redacted.Redacted<string>`), and unmarks `App.apiKey` and
+`appByKey(apiKey)`, which hold a public client ID.

@@ -625,12 +625,12 @@ describe("HTTP/2 on cloudflare:sockets: the request", () => {
     expect(new TextDecoder().decode(peer.writes[0]!.subarray(0, 24))).toBe(PREFACE);
     const [settings, window, headers, ...rest] = peer.frames;
     expect(rest).toEqual([]);
-    // ENABLE_PUSH = 0, INITIAL_WINDOW_SIZE = 1 048 576.
+    // ENABLE_PUSH = 0, INITIAL_WINDOW_SIZE = 1 048 576, MAX_HEADER_LIST_SIZE = 65 536.
     expect(settings).toEqual({
       type: SETTINGS,
       flags: 0,
       stream: 0,
-      payload: Uint8Array.of(0, 2, 0, 0, 0, 0, 0, 4, 0, 0x10, 0, 0),
+      payload: Uint8Array.of(0, 2, 0, 0, 0, 0, 0, 4, 0, 0x10, 0, 0, 0, 6, 0, 1, 0, 0),
     });
     // The connection's window, raised from 65 535 to match.
     expect(window).toEqual({
@@ -1942,6 +1942,31 @@ describe("HTTP/2 on cloudflare:sockets: headers and trailers", () => {
       ),
     ]);
     expect(cut.cause).toBeInstanceOf(HpackError);
+  });
+
+  test("a header block that never ends is refused at 65 536 octets of frames", async () => {
+    const message = "a header block exceeds 65536 octets";
+    for (const size of [0, 1, 16_384]) {
+      const frames = Math.floor((65_536 - 10) / (9 + size));
+      const first = frameOf(HEADERS, 0, 1, [0x88]);
+      const more = frameOf(CONTINUATION, 0, 1, new Uint8Array(size));
+      const upTo = cat(first, ...Array.from({ length: frames }, () => more));
+      const peer = await refusedWith([upTo, more, "hang"], message);
+      expect(peer.reads).toBe(2);
+      await bodyFailsWith([cat(head200, upTo), more, "hang"], message);
+    }
+  });
+
+  test("a small block that decodes to a large header list is refused", async () => {
+    const value = "v".repeat(4000);
+    // The literal is added to the table, and each 0xbe repeats it.
+    const block = cat([0x88, 0x40, 1, 0x78, 0x7f, 0xa1, 0x1e], text(value));
+    const bomb = cat(block, new Uint8Array(12_000).fill(0xbe));
+    const message = "the header list exceeds 65536 octets";
+    const { cause } = await refused([frameOf(HEADERS, END_HEADERS, 1, bomb), "hang"]);
+    expect(cause).toBeInstanceOf(HpackError);
+    expect(cause.message).toBe(message);
+    await bodyFailsWith([head200, frameOf(HEADERS, end, 1, bomb), "hang"], message);
   });
 
   test("trailers that do not decode fail the body", async () => {

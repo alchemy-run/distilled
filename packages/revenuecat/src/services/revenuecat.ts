@@ -8581,7 +8581,7 @@ export interface CreatedSecretApiKey {
   /** The date when the key was created in ms since epoch. */
   created_at: number;
   /** The value of the secret API key. It is returned only in this response: store it securely. */
-  key: string;
+  key: Redacted.Redacted<string>;
 }
 /** The adjustments to the in-app currencies (virtual currencies) */
 export type CreateVirtualCurrenciesTransactionRequestAdjustmentsMap = {
@@ -19892,7 +19892,7 @@ function __c125(j: number): any {
           api_version: S.String,
           permissions: __S(0, __c0, 0),
           created_at: S.Number,
-          key: S.String,
+          key: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreatedSecretApiKey" });
   }
