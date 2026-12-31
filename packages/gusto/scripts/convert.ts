@@ -1,8 +1,9 @@
 #!/usr/bin/env -S node --conditions=bun
 /**
- * convert — turn the Gusto OpenAPI spec into a Smithy 2.0 JSON model.
+ * convert — turn Gusto's OpenAPI documents into a Smithy 2.0 JSON model.
  *
- * Input:  specs/spec-mirror-gusto/specs/openapi.json  (spec submodule)
+ * Input:  specs/spec-mirror-gusto/specs/{embedded-payroll,app-integrations}.json
+ *         (spec submodule); both carry the same component schemas
  * Output: .generated-specs/gusto.json
  *
  * The OpenAPI→Smithy converter lives in
@@ -10,8 +11,24 @@
  * config. `scripts/generate.ts` compiles the model into src/services.
  */
 
+import * as fs from "node:fs";
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
+import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
+
+const root = path.resolve(import.meta.dirname, "..");
+const SPECS = "specs/spec-mirror-gusto/specs";
+
+/** Add the paths of another mirrored document; a path item `spec` already has wins. */
+const addPaths = (spec: any, file: string): void => {
+  const other = JSON.parse(fs.readFileSync(resolveSpecPath(root, `${SPECS}/${file}`), "utf8"));
+  for (const [template, item] of Object.entries<any>(other.paths)) {
+    spec.paths[template] = { ...item, ...spec.paths[template] };
+  }
+  spec.paths = Object.fromEntries(
+    Object.entries(spec.paths).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+  );
+};
 
 const HTTP_METHODS = ["get", "post", "put", "patch", "delete"] as const;
 
@@ -55,12 +72,15 @@ const dropProtocolHeaders = (spec: any): void => {
 };
 
 await runOpenApiConvert({
-  root: path.resolve(import.meta.dirname, ".."),
+  root,
   specs: [
     {
       name: "gusto",
-      specPath: "specs/spec-mirror-gusto/specs/openapi.json",
-      preprocess: dropProtocolHeaders,
+      specPath: `${SPECS}/embedded-payroll.json`,
+      preprocess: (spec) => {
+        addPaths(spec, "app-integrations.json");
+        dropProtocolHeaders(spec);
+      },
     },
   ],
   options: {
