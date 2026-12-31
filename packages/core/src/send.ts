@@ -169,6 +169,41 @@ const detachedResponse = (
     remoteAddress: { value: remoteAddress, enumerable: true },
   });
 
+const sentUrls = (request: HttpClientRequest.HttpClientRequest): ReadonlyArray<string> => {
+  const url = Url.fromString(request.url);
+  if (Result.isFailure(url)) return [request.url];
+  const full = Url.make(request.url, request.urlParams, Option.getOrUndefined(request.hash));
+  const { pathname, search, hash } = Result.isSuccess(full) ? full.success : url.success;
+  const href = Result.isSuccess(full) ? full.success.href : url.success.href;
+  const path = `${pathname}${search}`;
+  return [href, hash === "" ? href : href.slice(0, -hash.length), request.url, path].filter(
+    (text) => text.length > 1,
+  );
+};
+
+const holdsUrl = (value: unknown, sent: ReadonlyArray<string>, depth = 0): boolean => {
+  if (typeof value === "string") return sent.some((url) => value.includes(url));
+  if (typeof value !== "object" || value === null || depth > 3) return false;
+  return Reflect.ownKeys(value).some((key) =>
+    holdsUrl(Reflect.getOwnPropertyDescriptor(value, key)?.value, sent, depth + 1),
+  );
+};
+
+// A runtime's own error can hold the request URL: Bun's fetch error has it in `path`.
+const redactCause = (cause: unknown, redactText: (text: string) => string, depth = 0): unknown => {
+  if (typeof cause === "string") return redactText(cause);
+  const redacted = new Error(cause instanceof Error ? redactText(cause.message) : "");
+  if (cause instanceof Error) {
+    redacted.name = cause.name;
+    if (cause.cause !== undefined && depth < 3) {
+      redacted.cause = redactCause(cause.cause, redactText, depth + 1);
+    }
+  }
+  const code = (cause as { readonly code?: unknown } | null)?.code;
+  if (typeof code === "string") Object.assign(redacted, { code });
+  return redacted;
+};
+
 /** The error with no request body, every header outside {@link CROSS_ORIGIN_HEADERS} redacted, and the origin plus `template` (or `/<redacted>`) as its URL. */
 export const withoutCredentials = (
   { reason }: HttpClientError.HttpClientError,
@@ -176,10 +211,15 @@ export const withoutCredentials = (
 ): HttpClientError.HttpClientError => {
   const { cause, description } = reason;
   const request = redactRequest(reason.request, template);
+  const sent = sentUrls(reason.request);
+  const redactText = (text: string) =>
+    sent.reduce((shown, url) => shown.replaceAll(url, request.url), text);
   const props = {
     request,
-    ...(cause === undefined ? {} : { cause }),
-    ...(description === undefined ? {} : { description }),
+    ...(cause === undefined
+      ? {}
+      : { cause: holdsUrl(cause, sent) ? redactCause(cause, redactText) : cause }),
+    ...(description === undefined ? {} : { description: redactText(description) }),
   };
   return new HttpClientError.HttpClientError({
     reason:
